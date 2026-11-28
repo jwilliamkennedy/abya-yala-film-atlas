@@ -581,7 +581,8 @@ async def run(browser,name,viewport):
                 assert set(await page.locator("#globe-collection-panel [data-collected-id]").evaluate_all("els=>els.map(e=>e.dataset.collectedId)"))==set(fixture["ids"][:2])
                 await page.locator("#globe-draw-link").click()
                 await page.locator('[data-collected-id="'+fixture["ids"][0]+'"]').click()
-                await page.wait_for_function("AtlasGlobe.discovery.menu===''",timeout=15000)
+                # Constellate stays open on a wide screen; the group's list gives way so the second star can be pressed.
+                await page.wait_for_function("AtlasGlobe.discovery.menu===''||!document.querySelector('#globe-star-group-heading')",timeout=15000)
                 await page.mouse.click(x,y)
                 await page.locator("#globe-star-group-heading").wait_for()
                 await page.locator('[data-collected-id="'+fixture["ids"][1]+'"]').click()

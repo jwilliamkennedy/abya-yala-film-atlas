@@ -315,3 +315,12 @@ John: "Map button is still present." and "ensure that the load out of the globe 
 - Not done: the opening view's imagery and label font are still fetched from NASA and OpenFreeMap (shipping them in the repo needs the files, which the build machine cannot download); stills on the opening view.
 - Checks changed with the interface: `globe-discovery.py` no longer opens the menu before pressing the opening-view button; `globe-independent.py` no longer opens the old filter drawer before choosing a form.
 - Local runs passed: `globe-core.cjs`, `globe-discovery.py`, `globe-independent.py` in its terrain, input and discovery modes. `globe.js?v=82-genres`, `globe-experiment.css?v=103-genres`, `i18n-20261107.js?v=44`.
+
+## Constellate stays on (28 Nov, 5:30 pm, beta only)
+John: "constellate toggles off anytime you move the globe or anything. Not good."
+- Reproduced on the beta: with Constellate open, choosing a land closed its panel and turned the sky back to day; after citing a film the panel had to be opened again to see it.
+- Constellate is now a mode on a wide screen (`constellateOn`). Once opened, the sky, the stars and its panel stay while films are found, opened and cited; the panel's count changes as a film is cited. Find, Themes or Genres can open over it, and closing them returns to it. Its own word in the bar, or Escape from its panel, turns it off. On a phone it still closes like a menu, because it covers the globe.
+- In Constellate the lines from a chosen land to lands that share a film credit are not drawn, so the only lines in the sky are the reader's own.
+- When a first star is picked for a link from a group, the group's list gives way and the panel stays (it used to close).
+- Check changed: `globe-independent.py` (discovery) waited for the menu to close at that step; it now accepts the group's list giving way.
+- Local runs passed: `globe-discovery.py`, `globe-independent.py` terrain and discovery. `globe.js?v=83-constellate`.

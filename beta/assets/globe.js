@@ -1256,7 +1256,7 @@ function landTies(id){const idx=C().globeCreditIndex(),mine=matchingFilms(id),wo
  for(const f of idx.films){if(!works.has(f.film||f.id))continue;for(const r of idx.refs.get(f.id)||[]){if(r.id===id||!pointById.has(r.id))continue;out.set(r.id,(out.get(r.id)||0)+1);}}
  return out;}
 function updateTies(){
- if(!liveReady)return;const id=settled&&featured?.land&&pointById.has(featured.land)?featured.land:'',key=id+'|'+filterKey();if(key===tieKey)return;tieKey=key;const src=live.getSource('land-ties');if(!src)return;
+ if(!liveReady)return;const id=!nightOn&&settled&&featured?.land&&pointById.has(featured.land)?featured.land:'',key=id+'|'+filterKey();if(key===tieKey)return;tieKey=key;const src=live.getSource('land-ties');if(!src)return;
  const a=id&&pointById.get(id),features=[],lands=[];
  if(a)for(const [other] of landTies(id)){const b=pointById.get(other);if(d3.geoDistance(a.coord,b.coord)<.004)continue;const segs=core.greatCircleSegments(a.coord,b.coord,d3);if(segs.length){features.push({type:'Feature',properties:{from:id,to:other},geometry:{type:'MultiLineString',coordinates:segs}});lands.push(other);}}
  tieStats={land:id,lines:features.length,lands};src.setData({type:'FeatureCollection',features});
@@ -1359,7 +1359,10 @@ function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLE
  nodeStyleName=make?name:'';if(!nightOn)nightDay=null;renderSoon();return true;}
 // Gather: draw a line across the globe; the lands with films along it are gathered in the order the line meets them.
 let gatherMode=false,gatherPath=[],gatherHits=[],gatherDrawing=false,constellateDraw=false,gatherSeen=new Set(),gatherScreen=null,gatherLast=null;
-function nightWanted(){return menuMode==='collection'||drawingLink||!!readingJourney||constellateDraw;}
+// Constellate is a place to work in, not a pop-up menu. Once opened it stays on (the sky, the stars, its panel) while films are found, opened and cited;
+// another menu can open over it and closing that menu returns to it. Its own word in the bar, or Escape from its panel, turns it off. On a phone it still closes like a menu, because it covers the globe.
+let constellateOn=false;
+function nightWanted(){return menuMode==='collection'||constellateOn||drawingLink||!!readingJourney||constellateDraw;}
 function setGather(on){
  gatherMode=on;const b=$('#globe-gather-toggle');if(b){b.setAttribute('aria-pressed',String(on));}
  host?.classList.toggle('is-gathering',on);setTimeout(updateThumbs,0);if(liveReady&&live){if(on)live.dragPan.disable();else live.dragPan.enable();live.getCanvas().style.cursor=on?'crosshair':'';}
@@ -1573,7 +1576,7 @@ function renderCollection(force=false){
  }
  const group=groupedStars().get(starGroup);if(starGroup&&!group)starGroup='';
  if(group){const header=el('div','globe-star-group'),heading=el('strong',null,byId.get(starGroup)?.name||'Cited films');heading.id='globe-star-group-heading';heading.tabIndex=-1;header.append(heading,el('small',null,group.length+' cited films at this land reference'),button('Show all cited films',()=>{starGroup='';renderCollection(true);}));panel.append(header);}
- const list=el('div','globe-collected-list'),creditsById=new Map(C().globeCreditIndex().films.map(f=>[f.id,f]));const displayed=group?films.filter(x=>group.some(g=>g.id===x.id)):films;for(const x of displayed){const p=C().reference(x),b=button(x.title,()=>{if(!drawingLink){openCollected(x);return;}pickLink(x.id);if(!linkTo&&starGroup){starGroup='';setMenu('');}else if(linkTo){starGroup='';renderCollection(true);$('#globe-link-reason')?.focus({preventScroll:true});}},'globe-collected-item');b.dataset.collectedId=x.id;b.setAttribute('aria-pressed',String(linkFrom===x.id||linkTo===x.id));const row=el('div'),credit=creditsById.get(x.id);if(credit){b.textContent='';b.append(thumbnail(credit,null,true),el('span',null,x.title));}row.append(b,el('small',null,[x.maker,p?.name||'Not mapped'].filter(Boolean).join(' · ')));list.append(row);}
+ const list=el('div','globe-collected-list'),creditsById=new Map(C().globeCreditIndex().films.map(f=>[f.id,f]));const displayed=group?films.filter(x=>group.some(g=>g.id===x.id)):films;for(const x of displayed){const p=C().reference(x),b=button(x.title,()=>{if(!drawingLink){openCollected(x);return;}pickLink(x.id);if(!linkTo&&starGroup){starGroup='';setMenu('');if(menuMode==='collection')renderCollection(true);}else if(linkTo){starGroup='';renderCollection(true);$('#globe-link-reason')?.focus({preventScroll:true});}},'globe-collected-item');b.dataset.collectedId=x.id;b.setAttribute('aria-pressed',String(linkFrom===x.id||linkTo===x.id));const row=el('div'),credit=creditsById.get(x.id);if(credit){b.textContent='';b.append(thumbnail(credit,null,true),el('span',null,x.title));}row.append(b,el('small',null,[x.maker,p?.name||'Not mapped'].filter(Boolean).join(' · ')));list.append(row);}
  list.addEventListener('keydown',e=>{
   if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   const cards=[...list.querySelectorAll('.globe-collected-item')],i=cards.indexOf(e.target.closest('.globe-collected-item'));
@@ -2087,7 +2090,7 @@ function refreshMenuLabels(){
  renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent='Genres';m.classList.toggle('has-filter',!!filters);m.title='Films by form, length and years';}renderGenres();
 }
 function setMenu(mode='',restoreFocus=false){
- if(!host)return;if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);menuMode=mode===menuMode?'':mode;host.dataset.menu=menuMode;applyNight(nightWanted());
+ if(!host)return;if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);{const roomy=host.dataset.layout!=='compact';let next=mode===menuMode?'':mode;if(mode==='collection'||!roomy)constellateOn=next==='collection';else if(!next&&constellateOn)next='collection';menuMode=next;}host.dataset.menu=menuMode;applyNight(nightWanted());
  for(const key of ['find','theme','more','collection']){
   const b=$('#globe-'+key+'-toggle'),p=$('#globe-'+key+'-panel');if(!b||!p)continue;
   b.setAttribute('aria-expanded',String(menuMode===key));p.hidden=menuMode!==key;
@@ -2121,7 +2124,7 @@ function markup(){
    if(menuMode==='theme'&&drum&&(reelOn||drumKeys)){e.preventDefault();e.stopImmediatePropagation();if(side)drum.family(dir);else drum.step(dir);return;}
   }
   if(menuMode==='theme'&&drum&&e.key==='Enter'&&e.target===drum.root){e.preventDefault();e.stopImmediatePropagation();drum.choose();return;}
-  if(e.key==='Escape'&&(gatherMode||!$('#globe-gather-panel')?.hidden)){e.preventDefault();e.stopImmediatePropagation();clearGather();return;}if(e.key==='Escape'&&starDrag){e.preventDefault();e.stopImmediatePropagation();clearStarDrag();return;}if(e.key==='Escape'&&globePlayer){e.preventDefault();e.stopImmediatePropagation();closeGlobePlayer();return;}if(e.key==='Escape'&&menuMode){e.preventDefault();e.stopImmediatePropagation();setMenu('',true);return;}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const popup=$('#constellate-popup');if(popup&&!popup.hidden){C()?.close();returnFromPreview();return;}const open=$('#globe-encounter .globe-encounter-disclosures>details[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});}else if(themeTrace)toggleThemeTrace();else if(targetPrimary&&!encounterClosed&&!readingJourney&&!nightOn)closeEncounter();else if(currentTheme().length||facetFilter.language)clearThemes(true);}},opts);
+  if(e.key==='Escape'&&(gatherMode||!$('#globe-gather-panel')?.hidden)){e.preventDefault();e.stopImmediatePropagation();clearGather();return;}if(e.key==='Escape'&&starDrag){e.preventDefault();e.stopImmediatePropagation();clearStarDrag();return;}if(e.key==='Escape'&&globePlayer){e.preventDefault();e.stopImmediatePropagation();closeGlobePlayer();return;}if(e.key==='Escape'&&menuMode){e.preventDefault();e.stopImmediatePropagation();setMenu(menuMode==='collection'?'collection':'',true);return;}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const popup=$('#constellate-popup');if(popup&&!popup.hidden){C()?.close();returnFromPreview();return;}const open=$('#globe-encounter .globe-encounter-disclosures>details[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});}else if(themeTrace)toggleThemeTrace();else if(targetPrimary&&!encounterClosed&&!readingJourney&&!nightOn)closeEncounter();else if(currentTheme().length||facetFilter.language)clearThemes(true);}},opts);
  $('#weave-map-theme')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});$('#weave-map-theme-second')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});
  canvas=$('#globe-surface');ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
  $('#globe-emergent').onclick=()=>{if(featured){previewFromGlobe(featured.film,featured.land,$('#globe-emergent'));placeEmergent();}};
