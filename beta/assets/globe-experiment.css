@@ -1285,3 +1285,63 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-encounter[data-belt=true][data-reel]:not([data-reel=""]){max-height:min(42%,340px,var(--globe-encounter-room,340px))}
 #atlas-rotational-globe #globe-encounter[data-belt=true][data-reel]:not([data-reel=""]):is([data-expanded=true],:has(.globe-encounter-disclosures>details[open])){max-height:min(70%,570px,var(--globe-encounter-room,570px))}
 
+
+/* The strip, 28 Nov: an arrow at each end, a dock that swells under the pointer, and a reel that answers while the globe turns */
+#atlas-rotational-globe #globe-encounter .globe-strip-row{display:flex;align-items:stretch;gap:8px;min-width:0}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-track{flex:1 1 auto;min-width:0}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end{flex:0 0 44px;align-self:center;width:44px;min-width:44px;height:104px;min-height:64px;padding:0;border-radius:12px!important;font:300 30px/1 Georgia,"Times New Roman",serif;color:var(--p-ink)!important;background:var(--p-fill)!important;border:1px solid var(--p-line)!important;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,transform 120ms ease}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end:hover:not(:disabled){background:var(--p-fill-2)!important;border-color:var(--p-muted)!important}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end:active:not(:disabled){transform:scale(.96)}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end:disabled{opacity:.3;cursor:default}
+#atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end:focus-visible{outline:2px solid var(--p-select);outline-offset:2px}
+#atlas-rotational-globe #globe-encounter[data-collapsed=true] .globe-strip-row>.globe-strip-end{height:44px;min-height:44px}
+@media(max-width:760px){
+ /* On a phone the strip is swiped; the arrows keep their place in the heading row */
+ #atlas-rotational-globe #globe-encounter .globe-film-strip{position:relative}
+ #atlas-rotational-globe #globe-encounter .globe-strip-row{gap:0}
+ #atlas-rotational-globe #globe-encounter .globe-film-strip>.globe-strip-heading{padding-right:72px;min-height:32px}
+ #atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end{position:absolute;top:0;flex:none;width:32px;min-width:32px;height:32px;min-height:32px;font-size:20px;border-radius:8px!important}
+ #atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end[data-end=previous]{right:36px}
+ #atlas-rotational-globe #globe-encounter .globe-strip-row>.globe-strip-end[data-end=next]{right:0}
+}
+/* Dock: the card under the pointer grows from its foot and its neighbours step aside */
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{padding-top:30px}
+#atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true] .globe-strip-track{padding-top:8px}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item{translate:var(--dock-shift,0px) 0}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track.is-docking .globe-strip-item{transition:translate 110ms cubic-bezier(.2,.7,.3,1)}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track.is-docking .globe-strip-item .globe-thumb-frame{transition:transform 110ms cubic-bezier(.2,.7,.3,1),opacity 110ms linear}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track:not(.is-docking) .globe-strip-item{transition:translate 200ms ease}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track:not(.is-docking) .globe-strip-item .globe-thumb-frame{transition:transform 200ms ease,opacity 200ms ease}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track .globe-strip-item:is(:hover,[aria-current=true]:hover){background:transparent!important}
+@media(max-width:760px){#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{padding-top:6px}}
+/* The reel slides when its window moves */
+@keyframes globe-reel-slide{from{transform:translateX(var(--reel-from,0px))}to{transform:none}}
+#atlas-rotational-globe #globe-encounter .globe-theme-reel .globe-strip-track.globe-reel-slide .globe-strip-item{animation:globe-reel-slide 240ms cubic-bezier(.2,.7,.3,1) both}
+/* The reel stays lit and usable while the globe turns to the next film */
+#atlas-rotational-globe.is-moving #globe-encounter[data-reel]:not([data-reel=""]){opacity:1;pointer-events:auto}
+/* The grid under the drum */
+#atlas-rotational-globe .globe-theme-films{margin:12px 0 0;gap:7px}
+#atlas-rotational-globe .globe-menu-panel button.globe-theme-film{position:relative;border-radius:6px!important;transition:transform 140ms ease,box-shadow 140ms ease}
+#atlas-rotational-globe .globe-menu-panel button.globe-theme-film:hover{transform:scale(1.07);z-index:2;box-shadow:0 0 0 1.5px var(--p-ink),0 6px 16px rgba(34,28,18,.22)}
+#atlas-rotational-globe .globe-menu-panel button.globe-theme-film[aria-current=true]{box-shadow:0 0 0 2px var(--p-select)}
+#atlas-rotational-globe .globe-menu-panel button.globe-theme-film:focus-visible{outline:2px solid var(--p-select);outline-offset:2px}
+@media(max-height:820px){#atlas-rotational-globe .globe-theme-films>.globe-theme-film:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-menu-panel button.globe-theme-film,#atlas-rotational-globe #globe-encounter .globe-strip-item{transition:none!important}}
+/* With a theme on, a film comes up as a card beside the drum and above the strip; the page is not washed out */
+#globe-player[data-loose=true]{position:absolute;margin:0;inset:auto;z-index:8;max-width:none}
+#globe-player[data-loose=true]:not([data-state=playing]) .globe-stage-more{display:none}
+#globe-player[data-loose=true]{padding:12px 16px 10px}
+#globe-player[data-loose=true]:focus{outline:none}
+#globe-player[data-loose=true] .globe-stage-step{display:none}
+#globe-player[data-loose=true] .globe-stage-top{margin-bottom:8px}
+#globe-player[data-loose=true] .globe-stage-body{gap:18px}
+#globe-player[data-loose=true] #globe-player-title{font-size:25px;line-height:1.16}
+#globe-player[data-loose=true] .globe-stage-actions{margin-top:12px}
+#globe-player[data-loose=true] .globe-stage-themes{margin-top:10px}
+#globe-player[data-loose=true] .globe-stage-foot{margin-top:10px;padding-top:8px;justify-content:flex-start}
+#atlas-rotational-globe #globe-encounter:is([data-belt-card="136"],[data-belt-card="150"]) .globe-strip-track{gap:10px}
+#atlas-rotational-globe #globe-encounter[data-belt-card="150"] .globe-strip-item{max-width:150px;flex-basis:150px}
+#atlas-rotational-globe #globe-encounter[data-belt-card="136"] .globe-strip-item{max-width:136px;flex-basis:136px}
+#globe-player[data-loose=true] .globe-stage-media{max-width:250px}
+#globe-player[data-loose=true] .globe-stage-media img{max-height:250px}
+#globe-player[data-loose=true] .globe-stage-initials{width:220px;height:160px;font-size:46px}

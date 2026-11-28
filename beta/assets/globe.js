@@ -1012,7 +1012,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   return hide('no-safe-space-or-small-image');
  }
  // A second, bounded film broadcast is an encounter preview, never a second geographic pin.
- function placeEmergent(){syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
+ function placeEmergent(){placeStage();syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
  function placeCommunityBroadcast(){
   const b=$('#globe-community-broadcast');if(!b)return;
   const hide=()=>{b.hidden=true;b.style.visibility='';};
@@ -1086,7 +1086,7 @@ function stageEntries(land,film){
  if(reel?.items.some(v=>v.film.id===film.id))return reel.items;
  return stageFilms(land).map(f=>({film:f,land}));
 }
-function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
+function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
 function stageInitials(title){return String(title||'').split(/[\s/]+/).filter(w=>/^[\p{L}\p{N}]/u.test(w)).slice(0,2).map(w=>[...w][0].toUpperCase()).join('')||'·';}
 function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
 function stageStep(delta,play=false){
@@ -1103,6 +1103,7 @@ function stageStep(delta,play=false){
 }
 function showInStage(film,land,play=false){if(!stage||!globePlayer)return;stage.film=film;stage.land=land;stage.playing=!!play&&viewingOf(film)?.kind==='play';if(land&&featured?.land===land&&featured.film.id!==film.id){pendingFilm=film.id;if(settled){focusKey='';drawEncounter();}}renderStage();}
 function renderStage(focus=''){
+ if(globePlayer?.dataset.loose==='true')requestAnimationFrame(placeStage);
  const d=globePlayer,s=stage;if(!d||!s)return;const film=s.film,land=byId.get(s.land),films=stageFilms(s.land),entries=stageEntries(s.land,film),index=entries.findIndex(v=>v.film.id===film.id),viewing=viewingOf(film);
  const meta=C().globeMetadata(film),row=meta?.row||{},work=meta?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film);
  d.dataset.state=s.playing?'playing':'card';d.replaceChildren();
@@ -1140,18 +1141,29 @@ function renderStage(focus=''){
  const foot=el('div','globe-stage-foot'),links=el('span','globe-stage-links'),record=externalLink('Atlas record ↗',creditProfile(film)),fix=participationLink({film,land:s.land});if(record)links.append(record);if(fix){fix.textContent='Suggest a correction ↗';links.append(fix);}
  if(entries.length>1&&index>=0){const prev=button('‹ Previous',()=>stageStep(-1,false),'globe-stage-step'),next=button('Next ›',()=>stageStep(1,false),'globe-stage-step');prev.dataset.stageAction='previous';next.dataset.stageAction='next';foot.append(prev,links,next);}else foot.append(links);
  d.append(foot);
- const target=focus&&d.querySelector('[data-stage-action="'+focus+'"]:not(:disabled)');(target||d.querySelector('.globe-stage-primary')||dismiss).focus({preventScroll:true});
+ const target=focus&&d.querySelector('[data-stage-action="'+focus+'"]:not(:disabled)');(target||(d.dataset.loose==='true'&&!focus?d:null)||d.querySelector('.globe-stage-primary')||dismiss).focus({preventScroll:true});
+}
+// With a theme on (desktop), the drum, the grid and the strip stay in reach while a film is up, so the film opens beside them instead of over them.
+function stageLoose(){return !!host&&host.dataset.layout!=='compact'&&W>760&&currentTheme().length>0&&menuMode!=='collection'&&!nightOn&&!readingJourney&&!gatherMode;}
+function placeStage(){
+ const d=globePlayer;if(!d||d.dataset.loose!=='true'||!host)return;
+ const h=host.getBoundingClientRect(),panel=$('#globe-encounter'),bar=$('#atlas-rotational-globe .globe-guide .globe-primary'),column=$('#globe-theme-panel');
+ const pr=panel&&!panel.classList.contains('is-empty')&&panel.getClientRects().length?panel.getBoundingClientRect():null,br=bar?.getClientRects().length?bar.getBoundingClientRect():null,open=menuMode==='theme'&&column?.getClientRects().length>0;
+ const left=14,right=(open&&br?br.left-h.left:h.width)-14,top=open||!br?14:br.bottom-h.top+12,bottom=(pr?pr.top-h.top:h.height-60)-12;
+ // The film hangs from the top, in the space left of the drum and above the strip. On an ordinary screen it ends above the centre of the globe, where the chosen land's point is, so the point and its lines stay in view.
+ const playing=d.dataset.state==='playing',width=Math.max(300,Math.min(playing?760:620,right-left)),room=Math.max(240,bottom-top);
+ d.style.width=width+'px';d.style.maxHeight=room+'px';d.style.left=Math.round(left+Math.max(0,(right-left-width)/2))+'px';d.style.top=Math.round(top)+'px';
 }
 function openStage(film,land='',trigger=null,play=false){
  if(!active||!host||host.inert||!film||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return false;
  const from=trigger?.isConnected?(trigger.querySelector('img')||trigger).getBoundingClientRect():null;
- closeGlobePlayer();if(menuMode&&menuMode!=='collection')setMenu('');playerReturn=trigger;
+ const loose=stageLoose();closeGlobePlayer();if(menuMode&&menuMode!=='collection'&&!(loose&&menuMode==='theme'))setMenu('');playerReturn=trigger;
  const d=el('dialog','globe-player globe-stage');d.id='globe-player';d.setAttribute('aria-labelledby','globe-player-title');
  d.addEventListener('cancel',e=>{e.preventDefault();closeGlobePlayer();});d.addEventListener('close',()=>{if(globePlayer===d)closeGlobePlayer();});
- d.addEventListener('click',e=>{if(e.target===d)closeGlobePlayer();});
+ d.addEventListener('click',e=>{if(e.target===d&&d.dataset.loose!=='true')closeGlobePlayer();});
  d.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest?.('input,textarea,select'))return;e.preventDefault();stageStep(e.key==='ArrowLeft'?-1:1,false);const b=d.querySelector('[data-stage-action="'+(e.key==='ArrowLeft'?'previous':'next')+'"]');b?.focus({preventScroll:true});});
  host.append(d);globePlayer=d;stage={film,land,playing:false};host.classList.add('has-stage');
- try{d.showModal();showInStage(film,land,play);}catch{closeGlobePlayer();return false;}
+ try{if(loose){d.dataset.loose='true';d.tabIndex=-1;d.show();d.focus({preventScroll:true});}else d.showModal();showInStage(film,land,play);placeStage();}catch{closeGlobePlayer();return false;}
  // The picture rises from where it stood on the map.
  if(from&&from.width&&!reduced.matches&&d.animate){const media=d.querySelector('.globe-stage-media'),to=media?.getBoundingClientRect();if(to?.width){media.animate([{transform:`translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${Math.max(.08,from.width/to.width)})`,opacity:.9},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.75,.2,1)'});d.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});}}
  return true;
@@ -1628,8 +1640,12 @@ function setBeltCollapsed(value){
 // The strip swells under the pointer the way a dock does: the nearest still most, its neighbours less, falling off smoothly.
 function installDock(track){
  if(track.dataset.dock||!window.matchMedia('(hover:hover)').matches)return;track.dataset.dock='1';let frame=0,x=null;
- const apply=()=>{frame=0;const items=[...track.querySelectorAll('.globe-strip-item')];if(x===null||reduced.matches||beltCollapsed){track.classList.remove('is-docking');for(const b of items){b.style.removeProperty('--dock-scale');b.style.removeProperty('--dock-emphasis');b.style.removeProperty('z-index');}return;}
-  track.classList.add('is-docking');for(const b of items){const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2))/Math.max(1,r.width),k=Math.exp(-d*d/.72);b.style.setProperty('--dock-scale',(.9+.22*k).toFixed(3));b.style.setProperty('--dock-emphasis',(.9+.1*k).toFixed(3));b.style.zIndex=k>.5?'2':'';}};
+ const apply=()=>{frame=0;const items=[...track.querySelectorAll('.globe-strip-item')];if(x===null||reduced.matches||beltCollapsed){track.classList.remove('is-docking');for(const b of items){b.style.removeProperty('--dock-scale');b.style.removeProperty('--dock-emphasis');b.style.removeProperty('--dock-shift');b.style.removeProperty('z-index');}return;}
+  // Sizes come from the pointer; then each card steps aside just far enough that the swollen ones never overlap their neighbours.
+  track.classList.add('is-docking');const edge=track.getBoundingClientRect().left-track.scrollLeft,px=x-edge,m=items.map(b=>{const w=b.offsetWidth,c=b.offsetLeft+w/2,d=Math.abs(px-c)/Math.max(1,w),k=Math.exp(-d*d/.55),cur=b.getAttribute('aria-current')==='true';return {b,w,c,k,s:Math.max(cur?1:.9,.9+.32*k),shift:0};});
+  let a=0;for(let i=1;i<m.length;i++)if(Math.abs(m[i].c-px)<Math.abs(m[a].c-px))a=i;const GAP=6,need=(p,q)=>(p.w*p.s+q.w*q.s)/2+GAP-Math.abs(q.c-p.c);
+  for(let i=a+1;i<m.length;i++)m[i].shift=Math.max(0,m[i-1].shift+need(m[i-1],m[i]));for(let i=a-1;i>=0;i--)m[i].shift=-Math.max(0,-m[i+1].shift+need(m[i+1],m[i]));
+  for(const v of m){v.b.style.setProperty('--dock-scale',v.s.toFixed(3));v.b.style.setProperty('--dock-emphasis',(.9+.1*v.k).toFixed(3));v.b.style.setProperty('--dock-shift',v.shift.toFixed(1)+'px');v.b.style.zIndex=v.k>.5?'2':'';}};
  const queue=()=>{if(!frame)frame=requestAnimationFrame(apply);};
  track.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;x=e.clientX;queue();});
  track.addEventListener('pointerleave',()=>{x=null;queue();});
@@ -1671,9 +1687,33 @@ function decorateDock(track){
 }
 // The film panel is laid out against the whole stage, not the narrower box the globe sits in since it moved left.
 function beltWidth(){return host?.clientWidth||W;}
+// Both strips keep room for an arrow at each end. The theme reel shows five at most, with the current film in the middle.
+const STRIP_ENDS=104;
+function stripLayout(n,position=0,reel=false){return core.beltLayout(beltWidth(),H,n,position,reel?{ends:STRIP_ENDS,limit:5,centre:true}:{ends:STRIP_ENDS});}
 // The theme reel (John, 27 Nov): with a theme on, the strip holds every film of the theme, not one land's films.
 // Lands follow one another by nearness, starting from the open land or the one nearest the view, so stepping through the reel turns the globe a little at a time.
-let themeReelCache=null,reelFocusId='';
+let themeReelCache=null,reelFocusId='',reelAt=-1,reelKey='',reelStart=-1,reelStartKey='';
+// Where the reel stands: the film asked for while the globe is still turning, otherwise the open film.
+function reelIndex(){const reel=themeReel();if(!reel)return -1;if(reelKey===reel.key&&reelAt>=0&&reelAt<reel.items.length&&(!settled||!featured))return reelAt;return featured?reel.items.findIndex(v=>v.film.id===featured.film.id):-1;}
+// Stepping marks the card at once, then turns the globe to that film's land; a film at the open land needs no travel.
+function reelGo(i,focus=false){
+ const reel=themeReel();if(!reel||!reel.items.length)return false;const items=reel.items,n=items.length,k=((i%n)+n)%n,v=items[k],p=pointById.get(v.land);if(!p)return false;
+ reelAt=k;reelKey=reel.key;const panel=$('#globe-encounter'),strip=panel?.querySelector('.globe-theme-reel');
+ if(strip){const count=strip.querySelector('.globe-strip-position');if(count)count.textContent=(k+1)+' of '+n;
+  for(const b of strip.querySelectorAll('[data-strip-film]')){const cur=b.dataset.stripFilm===v.film.id;b.tabIndex=cur?0:-1;if(cur){b.setAttribute('aria-current','true');if(focus)b.focus({preventScroll:true});}else b.removeAttribute('aria-current');}
+  const track=strip.querySelector('.globe-strip-track');if(track)decorateDock(track);}
+ if(focus)reelFocusId=v.film.id;syncThemeGrid(v.film.id);
+ if(settled&&panel&&v.land===panel.dataset.land){const j=rankedFilms(v.land).findIndex(f=>f.id===v.film.id);if(j>=0){filmOffset=j;focusKey='';drawEncounter();return true;}}
+ openFilmAt(p,v.film);return true;
+}
+function reelStep(delta,focus=false){const reel=themeReel();if(!reel||reel.items.length<2)return false;const at=reelIndex();return reelGo(at<0?(delta>0?0:reel.items.length-1):at+delta,focus);}
+// One press brings a film up in the centre. If a film is already up, it changes in place: nothing closes and nothing is washed out.
+function reelOpen(i,trigger=null){
+ const reel=themeReel();if(!reel)return;const n=reel.items.length,v=reel.items[((i%n)+n)%n];if(!v)return;
+ if(globePlayer&&stage){playerReturn=null;stage.film=v.film;stage.land=v.land;stage.playing=false;renderStage();}else openStage(v.film,v.land,trigger);
+ reelGo(i,false);
+}
+function syncThemeGrid(id=featured?.film.id||''){for(const b of document.querySelectorAll('#globe-theme-strip .globe-theme-film')){if(b.dataset.film===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}}
 function themeReel(){
  if(!currentTheme().length){themeReelCache=null;return null;}
  const key=filterKey();if(themeReelCache?.key===key)return themeReelCache;
@@ -1687,36 +1727,32 @@ function themeReel(){
  return themeReelCache;
 }
 function themeStrip(reel,selected,oldStrip=null){
- const items=reel.items,n=items.length,panel=$('#globe-encounter'),at=selected?items.findIndex(v=>v.film.id===selected.id):-1,position=Math.max(0,at),layout=core.beltLayout(beltWidth(),H,n,position),size=layout.size;
+ const items=reel.items,n=items.length,panel=$('#globe-encounter'),at=selected?items.findIndex(v=>v.film.id===selected.id):-1,position=Math.max(0,at),layout=stripLayout(n,position,true),size=layout.size;
+ if(at>=0||reelKey!==reel.key){reelAt=at;reelKey=reel.key;}
  panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
  const strip=el('div','globe-film-strip globe-theme-reel'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track'),count=el('small','globe-strip-position',at>=0?(at+1)+' of '+n:countLabel(n,'film'));
- let asked=at;
- // Stepping marks the card at once, then turns the globe to that film's land; a film at the open land needs no travel.
- const go=(i,focus=false)=>{const k=((i%n)+n)%n,v=items[k],p=pointById.get(v.land);if(!p)return;asked=k;count.textContent=(k+1)+' of '+n;
-  for(const b of track.querySelectorAll('[data-strip-film]')){const cur=b.dataset.stripFilm===v.film.id;b.tabIndex=cur?0:-1;if(cur){b.setAttribute('aria-current','true');if(focus)b.focus({preventScroll:true});}else b.removeAttribute('aria-current');}
-  if(focus)reelFocusId=v.film.id;
-  if(v.land===panel.dataset.land){const j=rankedFilms(v.land).findIndex(f=>f.id===v.film.id);if(j>=0){filmOffset=j;focusKey='';drawEncounter();return;}}
-  openFilmAt(p,v.film);};
- const prev=button('‹',()=>go(asked<0?n-1:asked-1),'globe-cycle'),next=button('›',()=>go(asked<0?0:asked+1),'globe-cycle');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.disabled=next.disabled=n===1;
- head.append(el('strong',null,'Films'),count,prev,next);
- const pageBack=button('«',()=>go(Math.max(0,layout.start-size),true),'globe-cycle'),pageNext=button('»',()=>go(Math.min(n-1,layout.start+size),true),'globe-cycle');pageBack.setAttribute('aria-label','Previous page of film credits');pageNext.setAttribute('aria-label','Next page of film credits');pageBack.disabled=layout.start===0;pageNext.disabled=layout.start+size>=n;if(n>size){head.insertBefore(pageBack,prev);head.append(pageNext);}
+ const go=reelGo,row=el('div','globe-strip-row');
+ const prev=button('‹',()=>reelStep(-1),'globe-cycle globe-strip-end'),next=button('›',()=>reelStep(1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
+ head.append(el('strong',null,'Films'),count);
  track.setAttribute('role','group');track.setAttribute('aria-label','Film thumbnails');track.tabIndex=-1;
- track.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;event.preventDefault();const pos=asked<0?0:asked;go(event.key==='Home'?0:event.key==='End'?n-1:event.key==='PageUp'?Math.max(0,pos-size):event.key==='PageDown'?Math.min(n-1,pos+size):pos+(event.key==='ArrowRight'?1:-1),true);});
- installStripSwipe(track,()=>{if(layout.start+size<n)go(layout.start+size,true);},()=>{if(layout.start>0)go(Math.max(0,layout.start-size),true);});
+ track.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;event.preventDefault();event.stopPropagation();const pos=Math.max(0,reelIndex());go(event.key==='Home'?0:event.key==='End'?n-1:event.key==='PageUp'?Math.max(0,pos-size):event.key==='PageDown'?Math.min(n-1,pos+size):pos+(event.key==='ArrowRight'?1:-1),true);});
+ installStripSwipe(track,()=>go(Math.min(n-1,Math.max(0,reelIndex())+size),true),()=>go(Math.max(0,Math.max(0,reelIndex())-size),true));
  filmStripStart=layout.start;
+ // When the window moves a card or two, the cards slide to their new places.
+ {const moved=reelStartKey===reel.key&&reelStart>=0?layout.start-reelStart:0;reelStart=layout.start;reelStartKey=reel.key;if(moved&&Math.abs(moved)<=size&&!reduced.matches){track.style.setProperty('--reel-from',(moved*(layout.card+(layout.card>=136?10:7)))+'px');track.classList.add('globe-reel-slide');track.addEventListener('animationend',()=>track.classList.remove('globe-reel-slide'),{once:true});}}
  const old=new Map([...(oldStrip?.querySelectorAll('[data-strip-film]')||[])].map(b=>[b.dataset.stripFilm,b.querySelector('.globe-thumb-frame')]));
  items.slice(layout.start,layout.start+size).forEach((v,i)=>{
-  const k=layout.start+i,f=v.film,p=pointById.get(v.land),b=button('',()=>{if(beltCollapsed)setBeltCollapsed(false);if(k===asked&&featured?.film.id===f.id){openStage(f,featured.land,b);return;}go(k,true);},'globe-strip-item');
+  const k=layout.start+i,f=v.film,p=pointById.get(v.land),b=button('',()=>{if(beltCollapsed)setBeltCollapsed(false);reelFocusId=f.id;reelOpen(k,b);},'globe-strip-item');
   b.style.setProperty('--belt-order',String(i));b.dataset.stripFilm=f.id;b.dataset.stripLand=v.land;b.setAttribute('aria-label',f.title+' · '+f.maker);b.tabIndex=(at>=0?k===at:i===0)?0:-1;if(k===at)b.setAttribute('aria-current','true');
   const existing=old.get(f.id),art=existing?.querySelector('.globe-artwork'),thumb=art?.dataset.source===(C().sourceImage(f)||'')&&art.dataset.artState!=='broken'?existing:thumbnail(f);
   thumb.dataset.mark=titleMark(f.title);if(!C().sourceImage(f))thumb.classList.add('globe-no-art');if(!C().sourceImage(f)&&!thumb.querySelector('.globe-text-art'))thumb.append(el('span','globe-text-art',titleMark(f.title)));
   const title=el('span','globe-strip-title',f.title),maker=el('small','globe-strip-maker',f.maker+(f.year?' · '+f.year:'')),land=el('small','globe-strip-land',p?.name||'');title.title=f.title;maker.title=f.maker;land.title=p?.fullName||p?.name||'';b.append(thumb,title,maker,land);track.append(b);});
- strip.append(head,track);decorateDock(track);installDock(track);
- if(reelFocusId&&at>=0&&items[at].film.id===reelFocusId){const want=reelFocusId;reelFocusId='';setTimeout(()=>{if(track.isConnected)track.querySelector('[data-strip-film="'+CSS.escape(want)+'"]')?.focus({preventScroll:true});},0);}
+ row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);
+ if(reelFocusId&&at>=0&&items[at].film.id===reelFocusId&&!globePlayer){const want=reelFocusId;reelFocusId='';setTimeout(()=>{if(track.isConnected)track.querySelector('[data-strip-film="'+CSS.escape(want)+'"]')?.focus({preventScroll:true});},0);}
  return strip;
 }
 function filmStrip(films,oldStrip=null){
- const order=beltOrder(films),selected=films[filmOffset],position=Math.max(0,order.findIndex(f=>f.id===selected.id)),n=order.length,layout=core.beltLayout(beltWidth(),H,n,position),size=layout.size;
+ const order=beltOrder(films),selected=films[filmOffset],position=Math.max(0,order.findIndex(f=>f.id===selected.id)),n=order.length,layout=stripLayout(n,position),size=layout.size;
  const panel=$('#globe-encounter');panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
  const positionNow=()=>Math.max(0,order.findIndex(f=>f.id===films[filmOffset]?.id));
  const select=(i,focus=false)=>{if(!settled)return;filmOffset=films.indexOf(order[(i+n)%n]);focusKey='';drawEncounter();if(focus)$('#globe-encounter .globe-strip-item[aria-current=true]')?.focus({preventScroll:true});};
@@ -1724,9 +1760,9 @@ function filmStrip(films,oldStrip=null){
  const reveal=track=>requestAnimationFrame(()=>{if(!track.isConnected)return;const b=track.querySelector('[aria-current=true]');if(!b)return;if(b.offsetLeft<track.scrollLeft)track.scrollLeft=b.offsetLeft;else if(b.offsetLeft+b.offsetWidth>track.scrollLeft+track.clientWidth)track.scrollLeft=b.offsetLeft+b.offsetWidth-track.clientWidth;});
  if(oldStrip?.dataset.pageKey===pageKey){oldStrip.classList.remove('globe-belt-arrive');const track=oldStrip.querySelector('.globe-strip-track');oldStrip.querySelector('.globe-strip-position').textContent=(position+1)+' of '+n;for(const b of track.querySelectorAll('[data-strip-film]')){const current=b.dataset.stripFilm===selected.id;b.tabIndex=current?0:-1;if(current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}filmStripStart=layout.start;decorateDock(track);reveal(track);return oldStrip;}
  const strip=el('div','globe-film-strip'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track');strip.dataset.pageKey=pageKey;
- const prev=button('‹',()=>select(positionNow()-1),'globe-cycle'),next=button('›',()=>select(positionNow()+1),'globe-cycle');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.disabled=next.disabled=n===1;
- head.append(el('strong',null,'Films'),el('small','globe-strip-position',(position+1)+' of '+n),prev,next);
- const pageBack=button('«',()=>select(Math.max(0,layout.start-size),true),'globe-cycle'),pageNext=button('»',()=>select(layout.start+size,true),'globe-cycle');pageBack.setAttribute('aria-label','Previous page of film credits');pageNext.setAttribute('aria-label','Next page of film credits');pageBack.disabled=layout.start===0;pageNext.disabled=layout.start+size>=n;if(n>size){head.insertBefore(pageBack,prev);head.append(pageNext);}
+ const row=el('div','globe-strip-row'),prev=button('‹',()=>select(positionNow()-1),'globe-cycle globe-strip-end'),next=button('›',()=>select(positionNow()+1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
+ head.append(el('strong',null,'Films'),el('small','globe-strip-position',(position+1)+' of '+n));
+ const pageBack=button('«',()=>select(Math.max(0,layout.start-size),true),'globe-cycle'),pageNext=button('»',()=>select(layout.start+size,true),'globe-cycle');pageBack.setAttribute('aria-label','Previous page of film credits');pageNext.setAttribute('aria-label','Next page of film credits');pageBack.disabled=layout.start===0;pageNext.disabled=layout.start+size>=n;if(n>size)head.append(pageBack,pageNext);
  track.setAttribute('role','group');track.setAttribute('aria-label','Film thumbnails');track.tabIndex=-1;
  track.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;event.preventDefault();const pos=positionNow();select(event.key==='Home'?0:event.key==='End'?n-1:event.key==='PageUp'?Math.max(0,pos-size):event.key==='PageDown'?Math.min(n-1,pos+size-1):pos+(event.key==='ArrowRight'?1:-1),true);});
  installStripSwipe(track,()=>{if(layout.start+size<n)select(layout.start+size,true);},()=>{if(layout.start>0)select(Math.max(0,layout.start-size),true);});
@@ -1738,7 +1774,7 @@ function filmStrip(films,oldStrip=null){
   thumb.dataset.mark=titleMark(f.title);if(!C().sourceImage(f))thumb.classList.add('globe-no-art');
   if(!C().sourceImage(f)&&!thumb.querySelector('.globe-text-art'))thumb.append(el('span','globe-text-art',titleMark(f.title)));const title=el('span','globe-strip-title',f.title),maker=el('small','globe-strip-maker',f.maker+(f.year?' · '+f.year:''));title.title=f.title;maker.title=f.maker;b.append(thumb,title,maker);track.append(b);
  }
- strip.append(head,track);decorateDock(track);installDock(track);reveal(track);return strip;
+ row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);reveal(track);return strip;
 }
 function makerProfile(id){return new URL('maker/'+encodeURIComponent(id)+'.html',document.baseURI).href;}
 function recordedAffiliation(id){
@@ -1807,7 +1843,7 @@ function drawEncounter(){
  if(primary&&lastEncounter!==primary.id){filmOffset=films.length?Math.max(0,films.indexOf(beltOrder(films)[0])):0;filmStripStart=0;lastEncounter=primary.id;}
  if(pendingFilm){const i=films.findIndex(f=>f.id===pendingFilm);if(i>=0){filmOffset=i;pendingFilm='';}}
  filmOffset=Math.min(filmOffset,Math.max(0,films.length-1));
- const sig=JSON.stringify([encounterClosed,focusIds,inside.map(v=>v.id),primary?.id,films.map(f=>f.id),filmOffset,core.beltLayout(beltWidth(),H,reelOn?reel.items.length:films.length).capacity,reel?.key||'',W<=760,H<=500,yearBand,currentTheme(),facetFilter,publicationStatus,pendingFilm,themeTrace,traceTerm,journey.length,readingJourney,readingJourney?collectionState()?.id:null,readingJourney?collectionState()?.activeThread:null,readingJourney?store()?.activeThread().items:null,readingJourney?store()?.activeThread().notes:null]);
+ const sig=JSON.stringify([encounterClosed,focusIds,inside.map(v=>v.id),primary?.id,films.map(f=>f.id),filmOffset,stripLayout(reelOn?reel.items.length:films.length,0,reelOn).capacity,reel?.key||'',W<=760,H<=500,yearBand,currentTheme(),facetFilter,publicationStatus,pendingFilm,themeTrace,traceTerm,journey.length,readingJourney,readingJourney?collectionState()?.id:null,readingJourney?collectionState()?.activeThread:null,readingJourney?store()?.activeThread().items:null,readingJourney?store()?.activeThread().notes:null]);
  if(sig===focusKey){updateCollectButton();const link=panel.querySelector('[data-view-kind^="indexed-"]');if(link&&featured)link.href=watchURL(featured.film);placeEmergent();return;}focusKey=sig;
  const nextFilm=films[filmOffset],sameEncounter=!!primary&&panel.dataset.land===primary.id&&panel.dataset.film===(nextFilm?.id||'');
  const savedScroll=sameEncounter?panel.scrollTop:0,openDetails=[...panel.querySelectorAll('.globe-encounter-disclosures>details[open]')].map(d=>d.classList[0]);
@@ -2012,21 +2048,28 @@ function buildDrum(first){
 function renderThemeList(){
  const panel=$('#globe-theme-panel'),first=$('#weave-map-theme'),second=$('#weave-map-theme-second');if(!panel||!first||!first.options.length)return;
  let box=$('#globe-theme-list');if(!box){box=el('div');box.id='globe-theme-list';panel.prepend(box);}
- if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head');head.id='globe-theme-head';box.append(head,drum.root);}
+ if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head'),grid=el('div','globe-theme-films');head.id='globe-theme-head';grid.id='globe-theme-strip';grid.setAttribute('role','group');grid.setAttribute('aria-label','Films in this theme');box.append(head,drum.root,grid);}
  drum.sync();
  const a=first.value,b=a?second?.value||'':'',cover=a?themeCoverage():null,key=JSON.stringify([a,b,cover,publicationStatus,yearBand,facetFilter]);if(box.dataset.key===key)return;box.dataset.key=key;
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
  const head=$('#globe-theme-head'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
  head.replaceChildren(el('strong',null,'Themes'),el('small',null,a?cover.credits+(cover.credits===1?' film':' films')+' · '+cover.lands+(cover.lands===1?' land':' lands'):''),clear);
+ // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
+ const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
+ if(a)for(const [f,p] of themeFilms()){const t=button('',()=>{const reel=themeReel(),i=reel?reel.items.findIndex(v=>v.film.id===f.id):-1;if(i<0){openFilmAt(p,f);return;}if(globePlayer&&stage)reelOpen(i,t);else reelGo(i,false);},'globe-theme-film');t.dataset.film=f.id;t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));grid.append(t);}
+ syncThemeGrid();
 }
+// Twelve stills for the grid: one from each land first, so the grid shows the theme's reach, then more until it is full.
+function themeFilms(limit=12){const out=[],seen=new Set();for(const p of points){for(const f of matchingFilms(p.id)){if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);break;}}
+ for(const p of points){if(out.length>=limit)break;for(const f of matchingFilms(p.id)){if(out.length>=limit)break;if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);}}return out.slice(0,limit);}
 function refreshMenuLabels(){
  const b=$('#globe-theme-toggle'),t=currentTheme(),period=$('#globe-period')?.value;
  if(b){b.textContent='Themes';b.classList.toggle('has-filter',!!t.length);b.title=t.join(' + ')||'Explore films by theme';}
  const legend=$('#globe-theme-coverage');if(legend){legend.hidden=!t.length;if(t.length){const c=themeCoverage();const label=c.credits+' matching mapped credits · '+c.lands+' lands. Numbers count distinct indexed film IDs at a land reference, not filming locations or cultural significance.';if(legend.textContent!==label)legend.textContent=label;}}
- renderThemeList();renderThemeKey();const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent=filters?'Map ('+filters+')':'Map';m.title=period?'Map settings · '+period+'–'+(Number(period)+19):'Map settings';}
+ renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent=filters?'Map ('+filters+')':'Map';m.title=period?'Map settings · '+period+'–'+(Number(period)+19):'Map settings';}
 }
 function setMenu(mode='',restoreFocus=false){
- if(!host)return;const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);menuMode=mode===menuMode?'':mode;host.dataset.menu=menuMode;applyNight(nightWanted());
+ if(!host)return;if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);menuMode=mode===menuMode?'':mode;host.dataset.menu=menuMode;applyNight(nightWanted());
  for(const key of ['find','theme','more','collection']){
   const b=$('#globe-'+key+'-toggle'),p=$('#globe-'+key+'-panel');if(!b||!p)continue;
   b.setAttribute('aria-expanded',String(menuMode===key));p.hidden=menuMode!==key;
@@ -2047,13 +2090,18 @@ function markup(){
  const stage=$('#atlas-globe-stage');if(!stage)throw Error('Public globe stage missing');stage.append(host);const popup=$('#constellate-popup');if(popup){previewHome={parent:popup.parentNode,next:popup.nextSibling};stage.append(popup);}const lens=$('#weave-theme-lens');if(lens){themeLensHome={parent:lens.parentNode,next:lens.nextSibling};$('#globe-theme-panel').append(lens,el('p','globe-theme-coverage'));const legend=$('.globe-theme-coverage');legend.id='globe-theme-coverage';legend.hidden=true;}
  for(const key of ['find','theme','more','collection'])$('#globe-'+key+'-toggle').onclick=()=>setMenu(key);renderCollection();
  menuListeners=new AbortController();const opts={capture:true,signal:menuListeners.signal};
- document.addEventListener('pointerdown',e=>{const guide=!!e.target.closest('.globe-guide');if(menuMode==='theme')setDrumKeys(guide&&!!e.target.closest('#globe-theme-panel,#globe-theme-families'));
+ document.addEventListener('pointerdown',e=>{if(globePlayer?.dataset.loose==='true'&&!e.target.closest('#globe-player,#globe-encounter,.globe-guide,.globe-zoom'))closeGlobePlayer();const guide=!!e.target.closest('.globe-guide');if(menuMode==='theme')setDrumKeys(guide&&!!e.target.closest('#globe-theme-panel,#globe-theme-families'));
   // Themes (with a theme on) and Constellate are places to work in, not pop-up menus: moving the globe leaves them open. On a phone they still close, because they cover the globe.
   const stays=host?.dataset.layout!=='compact'&&(menuMode==='collection'||menuMode==='theme'&&currentTheme().length>0);
   if(menuMode&&!guide&&!stays){menuClosedAt=nowMs();setMenu('');}},opts);
  // Window capture precedes document-level legacy Escape handlers, which can exit Constellate.
  window.addEventListener('keydown',e=>{
-  if(menuMode==='theme'&&drum&&drumKeys&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"]')){e.preventDefault();e.stopImmediatePropagation();if(e.key==='ArrowUp'||e.key==='ArrowDown')drum.step(e.key==='ArrowDown'?1:-1);else drum.family(e.key==='ArrowRight'?1:-1);return;}
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"],.globe-reading-journey,#constellate-popup')&&menuMode!=='collection'&&!gatherMode&&!readingJourney&&!nightOn){
+   // One rule with a theme on, wherever the last press landed: left and right step the films, up and down roll the drum. Families change by their pills.
+   const side=e.key==='ArrowLeft'||e.key==='ArrowRight',dir=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1,reel=themeReel(),reelOn=!!reel&&reel.items.length>1;
+   if(side&&reelOn){e.preventDefault();e.stopImmediatePropagation();if(globePlayer&&stage)stageStep(dir,false);else reelStep(dir);return;}
+   if(menuMode==='theme'&&drum&&(reelOn||drumKeys)){e.preventDefault();e.stopImmediatePropagation();if(side)drum.family(dir);else drum.step(dir);return;}
+  }
   if(menuMode==='theme'&&drum&&e.key==='Enter'&&e.target===drum.root){e.preventDefault();e.stopImmediatePropagation();drum.choose();return;}
   if(e.key==='Escape'&&(gatherMode||!$('#globe-gather-panel')?.hidden)){e.preventDefault();e.stopImmediatePropagation();clearGather();return;}if(e.key==='Escape'&&starDrag){e.preventDefault();e.stopImmediatePropagation();clearStarDrag();return;}if(e.key==='Escape'&&globePlayer){e.preventDefault();e.stopImmediatePropagation();closeGlobePlayer();return;}if(e.key==='Escape'&&menuMode){e.preventDefault();e.stopImmediatePropagation();setMenu('',true);return;}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const popup=$('#constellate-popup');if(popup&&!popup.hidden){C()?.close();returnFromPreview();return;}const open=$('#globe-encounter .globe-encounter-disclosures>details[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});}else if(themeTrace)toggleThemeTrace();else if(targetPrimary&&!encounterClosed&&!readingJourney&&!nightOn)closeEncounter();else if(currentTheme().length||facetFilter.language)clearThemes(true);}},opts);
  $('#weave-map-theme')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});$('#weave-map-theme-second')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});
@@ -2087,8 +2135,8 @@ function markup(){
  $('#globe-encounter').addEventListener('toggle',()=>placeEmergent(),true);
  // Pointer events are already disabled while moving; keyboard and assistive
  // activation must also wait for the new geographic encounter to resolve.
- $('#globe-encounter').addEventListener('click',e=>{if(!settled){e.preventDefault();e.stopImmediatePropagation();}},true);
- $('#globe-encounter').addEventListener('keydown',e=>{if(!settled&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();}},true);
+ $('#globe-encounter').addEventListener('click',e=>{if(!settled&&!e.target.closest('.globe-theme-reel')){e.preventDefault();e.stopImmediatePropagation();}},true);
+ $('#globe-encounter').addEventListener('keydown',e=>{if(!settled&&['Enter',' '].includes(e.key)&&!e.target.closest('.globe-theme-reel')){e.preventDefault();e.stopImmediatePropagation();}},true);
  // The same Left/Right controls work on the feature thumbnail and film submenu, not just on its focused thumbnail track.
  $('#globe-encounter').addEventListener('keydown',e=>{
   if(!settled||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;

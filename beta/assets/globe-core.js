@@ -65,13 +65,16 @@ function broadcastCredits(credits,selected,sourceImage,limit=6){
  return out;
 }
 function cinemaBeltOrder(credits,image){const first=broadcastCredits(credits,null,image,Math.min(credits.length,12)),seen=new Set(first.map(f=>f.id));return [...first,...credits.filter(f=>!seen.has(f.id))];}
-function beltLayout(width,height,count,position=0){
- const landscape=height<=500&&width>760,mobile=width<=760,roomy=width>=1200&&height>=700,gap=roomy?10:7,side=landscape?210:mobile?0:260,padding=mobile?16:landscape?16:roomy?48:38;
+// opts.ends: width kept for the arrows at the two ends of the strip (none on a phone, where they lie over the track).
+// opts.limit: the most cards to show. opts.centre: the window slides so the current card sits in the middle, instead of turning in pages.
+function beltLayout(width,height,count,position=0,opts=null){
+ const landscape=height<=500&&width>760,mobile=width<=760,roomy=width>=1200&&height>=700,gap=roomy?10:7,side=landscape?210:mobile?0:260,ends=mobile?0:Math.max(0,Number(opts&&opts.ends)||0),limit=Math.max(0,Math.floor(Number(opts&&opts.limit)||0))||6,padding=(mobile?16:landscape?16:roomy?48:38)+ends;
  // On a roomy screen the cards take the largest size at which six still fit.
- const sixFit=c=>Math.floor((width-70-side-padding+gap)/(c+gap))>=6,card=landscape?78:mobile?82:roomy?(sixFit(188)?188:sixFit(176)?176:164):104;
+ // With a limit (the reel's five), the cards take the largest size at which that many fit, down to 136.
+ const want=Math.min(6,limit),fits=c=>Math.floor((width-70-side-padding+gap)/(c+gap))>=want,sixFit=fits,card=landscape?78:mobile?82:roomy?(sixFit(188)?188:sixFit(176)?176:sixFit(164)||!(opts&&opts.limit)?164:fits(150)?150:fits(136)?136:164):104;
  const available=Math.max(card,width-(mobile?62:70));
- const capacity=Math.max(1,Math.min(landscape?5:6,Math.floor((available-side-padding+gap)/(card+gap))));
- const total=Math.max(0,Math.floor(count)),size=Math.min(capacity,total),at=Math.max(0,Math.min(total-1,Math.floor(position))),start=size?Math.floor(at/size)*size:0;
+ const capacity=Math.max(1,Math.min(landscape?5:6,limit,Math.floor((available-side-padding+gap)/(card+gap))));
+ const total=Math.max(0,Math.floor(count)),size=Math.min(capacity,total),at=Math.max(0,Math.min(total-1,Math.floor(position))),start=!size?0:opts&&opts.centre?Math.max(0,Math.min(total-size,at-Math.floor(size/2))):Math.floor(at/size)*size;
  const visible=Math.min(size,total-start),desired=Math.min(available,Math.max(mobile?230:side+padding+card,side+padding+size*(card+gap)-gap));
  return {capacity,size,start,visible,width:Math.floor(desired),card};
 }

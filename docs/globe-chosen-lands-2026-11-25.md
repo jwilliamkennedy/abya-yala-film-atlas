@@ -278,3 +278,29 @@ John, with a capture of MMIWG2S showing one land's two films: "When selected, th
 - A newly chosen theme brings the panel back if it had been closed.
 - `globe.js?v=77-plate`, `globe-experiment.css?v=101-plate`.
 
+
+## The theme path: grid, strip, keys and the film card (28 Nov, beta only)
+John: "You can have the grid below; when you click on it 5 appear in the sub-menu area. Work on the apple dock thing where they enlargen." and "Work on seamlessness." Also: clicking a thumbnail "erases it out"; "Anytime you click on a different image the globe flashes over it"; with a theme open "the left-right toggle moves the globe not between the nodes."
+
+Reproduced on the beta before any change (local browser, 1440 by 900):
+- Opening a film from the strip closed the Themes menu, so the drum went away, and laid a 74% wash over the whole page.
+- With a film up, a press on another still landed on the wash: the film closed, the globe showed, and the still took two more presses.
+- A first press on a strip card only turned the globe; the film opened on the second.
+- With the globe focused and a theme on, the right arrow turned the globe 14 degrees and did not change film.
+
+Changed:
+- **Grid under the drum.** Twelve stills of the chosen theme, one from each land first. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land. The open film is ringed in the grid. On a short window (820 px or less) the grid is one row of six.
+- **The strip shows five, with the current film in the middle.** The window slides a card at a time instead of turning in pages; the cards slide to their places (240 ms).
+- **An arrow at each end of the strip,** at the height of the stills (44 by 104 px), on a land's strip as well as a theme's. The small arrows in the heading are gone; the page arrows stay on a land's strip. On a phone the arrows keep their place in the heading row.
+- **One press opens a film.** With a theme on (desktop), the film comes up as a card in the space left of the drum and above the strip. The Themes menu, the drum, the grid and the strip stay as they are, and nothing is washed out. On an ordinary screen the card ends above the centre of the globe, so the chosen land's point and its lines stay in view (at 720 px of height it covers the point).
+- **A film already up changes in place.** A press on another strip card or grid still, the strip's arrows and the arrow keys all change the film without closing it. A press on the globe, Close or Escape puts it away; it also closes when the drum is rolled to a theme the film does not carry, or the theme is cleared.
+- **One key rule with a theme on,** wherever the last press landed: left and right step the films (the globe follows), up and down roll the drum. Families change by their pills. With no theme on, the arrows turn the globe as before.
+- **The strip stays lit and answers while the globe turns.** Quick presses add up (four presses, four films).
+- **Dock.** The card under the pointer grows from its foot to 1.22, its neighbours to 0.94, and each steps aside just far enough not to overlap. No box behind a card on hover.
+- The film card with a theme on has no Previous and Next of its own (the strip's arrows and the keys do that) and no "To watch from" row.
+
+Not changed: the film stage without a theme (centred, with its wash); Constellate; the phone's stage.
+
+Found, for the load-out work: at close zoom on a wide screen the map ends at a straight vertical edge with blank page to its right. The map's box is inset from the right by the globe's shift (`#globe-live-map{inset:0 var(--globe-shift) 0 0}`), which shows once the Earth is larger than the box.
+
+Checks: `tools/qa/globe-core.cjs`, `globe-discovery.py` and `globe-independent.py` pass against the local beta. `globe.js?v=81-reel`, `globe-experiment.css?v=102-reel`, `globe-core.js?v=11-reel`.
