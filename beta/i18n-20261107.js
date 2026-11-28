@@ -280,6 +280,8 @@ const T=[
 ['. Native Land Digital · overlapping territorial references.','. Native Land Digital · referencias territoriales superpuestas.','. Native Land Digital · referências territoriais sobrepostas.','. Native Land Digital · références territoriales qui se chevauchent.'],
 ['Close (Esc)','Cerrar (Esc)','Fechar (Esc)','Fermer (Esc)'],['Director','Dirección','Direção','Réalisation'],['Interface language','Idioma de la interfaz','Idioma da interface','Langue de l’interface'],
  ["Gather","Reunir","Reunir","Rassembler"],
+["Genres","Géneros","Gêneros","Genres"],
+["Narrative","Narrativa","Narrativa","Narratif"],
  ["Draw","Dibujar","Desenhar","Dessiner"],
  ["Time","Tiempo","Tempo","Temps"],
  ["Move","Mover","Mover","Déplacer"],

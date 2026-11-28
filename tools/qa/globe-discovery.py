@@ -160,7 +160,6 @@ async def check(browser,name,viewport):
     assert not imagery,(name,"satellite or elevation tiles requested",imagery[:3])
     assert await page.evaluate("getComputedStyle(document.querySelector('#globe-aperture')).visibility==='hidden'"),(name,"reticle visible")
     await shot(page,f"shots/globe/{name}-guatemala-overhead.png")
-    await page.locator("#globe-more-toggle").click()
     await page.locator("#globe-home").click()
     await page.wait_for_function("window.AtlasGlobe.focus.settled")
     land=await page.evaluate("window.AtlasGlobe.anchors[0].id")
