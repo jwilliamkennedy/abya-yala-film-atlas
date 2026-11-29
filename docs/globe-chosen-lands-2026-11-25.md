@@ -356,3 +356,12 @@ John: "i dont think users should be inputting in why they think they connect at 
 - **Draw inside Connect.** Found: with Connect on and Draw on, pressing Connect again turned Connect off and the sky went back to day. Pressing Connect now ends the drawing and stays in Connect. The bar's Draw, used while Connect is on, is Connect's own drawing (the films along the line can be kept).
 - **Genres margins.** Each row's label has its own column, so wrapped pills line up under the first pill; the checkbox and the status line share that left edge.
 - Local runs passed: `globe-independent.py` (discovery). `globe.js?v=86-clear`, `globe-experiment.css?v=105-clear`.
+
+## Encounter and encounters (28 Nov, 9 pm, beta only)
+John: "Encounter works." and "Change all words of Constellate and Constellations to Encounter and Encounters etc"
+- **The name is Encounter** wherever it was Constellate or Connect: the globe's bar and panel, the flat map's editor, the menus, the page titles, the Resources and About pages and the translation table (Spanish "Encuentros", Portuguese "Encontros", French "Rencontres"). The bar reads Find, Themes, Surprise, Draw, Genres, Encounter.
+- **What a reader makes is "encounters"** wherever it was "constellation": Untitled encounters, Share encounters, New encounters, Choose encounters, Encounters name. Plural grammar was corrected where the old singular stood ("these encounters are full").
+- **Kept:** the verbs "Connect two films" and "Connect these two"; Native Land Digital's Constellation Map by its own name; every id, class, file name, address (`constellation.html`, `?constellate=1`) and code name.
+- **Not yet done:** the Spanish, Portuguese and French words for the noun still say constelación, constelação and constellation; they need a pass by someone who can set the grammar, not a substitution.
+- Checks changed with the labels: `globe-share.py` ("Share encounters"), `globe-independent.py` ("Choose encounters"), `mobile-first-paint.py` (accepts Encounter).
+- Local runs passed: `globe-independent.py` (discovery) and `globe-share.py`. Every changed file's cache version has `-e` added.

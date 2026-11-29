@@ -168,7 +168,7 @@ function featured(){
  const card=$('#featured-weave');if(!card){setTimeout(featured,800);return;}
  const setup=()=>{
   let pill=card.querySelector('.fw-pill'),min=card.querySelector('.fw-min');
-  if(!pill){pill=el('button',{type:'button',class:'fw-pill'},'<span aria-hidden="true">✦</span> Connect');card.prepend(pill);}
+  if(!pill){pill=el('button',{type:'button',class:'fw-pill'},'<span aria-hidden="true">✦</span> Encounter');card.prepend(pill);}
   if(!min){min=el('button',{type:'button',class:'fw-min','aria-label':'Minimize','title':'Minimize'},'–');card.append(min);}
   if(card.dataset.featuredBound)return;
   card.dataset.featuredBound='1';

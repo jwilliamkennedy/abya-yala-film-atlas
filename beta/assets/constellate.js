@@ -36,8 +36,8 @@ try{
  function urlFor(slug,mode){var u=new URL('flat.html',base());u.searchParams.set('c',slug);if(mode==='play')u.searchParams.set('play','1');return u.href;}
  function getJSON(path){return fetch(path,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('Not found');return r.json();});}
  function loadIndex(){return index?Promise.resolve(index):getJSON('constellations/index.json').then(function(j){index=j;api.example=j.example||'';api.list=j.constellations||[];return j;});}
- function load(slug){if(!SLUG.test(slug))return Promise.reject(Error('Unknown constellation.'));return docs[slug]?Promise.resolve(docs[slug]):getJSON('constellations/'+slug+'.json').then(function(j){docs[slug]=j;return j;});}
- function ready(){return new Promise(function(done,fail){var n=0;(function wait(){if(window.AtlasConstellate&&window.AtlasCollections&&window.Atlas)return done();if(++n>200)return fail(Error('Connect did not start.'));setTimeout(wait,150);})();});}
+ function load(slug){if(!SLUG.test(slug))return Promise.reject(Error('Unknown encounters.'));return docs[slug]?Promise.resolve(docs[slug]):getJSON('constellations/'+slug+'.json').then(function(j){docs[slug]=j;return j;});}
+ function ready(){return new Promise(function(done,fail){var n=0;(function wait(){if(window.AtlasConstellate&&window.AtlasCollections&&window.Atlas)return done();if(++n>200)return fail(Error('Encounter did not start.'));setTimeout(wait,150);})();});}
  function hydrate(doc){
   var A=window.Atlas,w=doc.weave||{},missing=[],items=[];
   (w.items||[]).forEach(function(x){
@@ -51,7 +51,7 @@ try{
  function open(slug,mode){
   return ready().then(function(){return window.Atlas.ready;}).then(function(){return load(slug);}).then(function(doc){
    var S=window.AtlasCollections,C=window.AtlasConstellate,h=hydrate(doc);
-   if(!h.weave.items.length)throw Error('This constellation has no films the atlas can find.');
+   if(!h.weave.items.length)throw Error('These encounters have no films the atlas can find.');
    var fp='pub:'+slug+':'+(doc.updated||''),ids={};h.weave.items.forEach(function(x){ids[x.type+':'+x.record+(x.film?':'+x.film:'')]=1;});
    var sig=content({name:h.weave.name,author:h.weave.author,note:h.weave.note,
      threads:h.weave.threads.map(function(t){var notes={};Object.keys(t.notes||{}).forEach(function(k){if(ids[k])notes[k]=t.notes[k];});return {name:t.name,description:t.description,items:(t.items||[]).filter(function(k){return ids[k];}),notes:notes};}),
@@ -64,13 +64,13 @@ try{
    opened[S.current().id]={slug:slug,doc:doc,sig:sig};
    C.open();if(mode!=='play'&&mode!=='build')C.readFromStart();else C.setRead(false);C.fit('quiet');
    if(mode==='play')C.play();
-   if(h.missing.length){var st=document.querySelector('#constellate-status');if(st)st.textContent=h.missing.length+' film'+(h.missing.length>1?'s':'')+' in this constellation '+(h.missing.length>1?'are':'is')+' no longer on the atlas and '+(h.missing.length>1?'were':'was')+' left out.';}
+   if(h.missing.length){var st=document.querySelector('#constellate-status');if(st)st.textContent=h.missing.length+' film'+(h.missing.length>1?'s':'')+' in these encounters '+(h.missing.length>1?'are':'is')+' no longer on the atlas and '+(h.missing.length>1?'were':'was')+' left out.';}
    cite();return doc;
   });
  }
  /* The published copy, unedited, is cited by its short address. An edited copy is the reader's own work and keeps the ordinary share link. */
  function published(){var S=window.AtlasCollections;if(!S)return null;var c=S.current(),o=opened[c.id];return o&&o.sig===content(c)?o:null;}
- function citation(o){var w=o.doc.weave;return (w.author?w.author+'. ':'')+'“'+w.name+'.” Indigenous Cinema Atlas: Abya Yala and Turtle Island, published constellation, '+(o.doc.updated||'')+'. '+urlFor(o.slug);}
+ function citation(o){var w=o.doc.weave;return (w.author?w.author+'. ':'')+'“'+w.name+'.” Indigenous Cinema Atlas: Abya Yala and Turtle Island, published encounters, '+(o.doc.updated||'')+'. '+urlFor(o.slug);}
  function cite(){
   var o=published();if(!o)return;
   var url=document.querySelector('#weave-url'),panel=document.querySelector('#weave-share-panel'),mode=document.querySelector('#weave-share-mode');
@@ -91,7 +91,7 @@ try{
  var q=new URLSearchParams(location.search),slug=q.get('c');
  if(slug&&!location.hash.startsWith('#weave='))open(slug,q.get('play')==='1'?'play':'read').catch(function(err){ready().then(function(){window.AtlasConstellate.open();var st=document.querySelector('#constellate-status');if(st)st.textContent='Could not open that constellation: '+err.message;});});
 })();
-}catch(error){console.error('Connect section failed: Published constellations (?c=slug)',error);}
+}catch(error){console.error('Encounter section failed: Published encounters (?c=slug)',error);}
 
 /* ================================================================
    Featured constellation on the front page
@@ -105,7 +105,7 @@ try{
  const href=mode=>'./?c=constellations-of-indigenous-cinema'+(mode==='play'?'&play=1':'');
  const panel=document.querySelector('.map-panel');if(!panel||document.querySelector('#featured-weave'))return;
  const initiallyCollapsed=(()=>{try{return localStorage.getItem('atlas-ui-featured-collapsed')!=='false'}catch{return true}})();
- panel.insertAdjacentHTML('beforeend',`<aside id="featured-weave" class="is-collapsed" aria-label="Featured constellation">
+ panel.insertAdjacentHTML('beforeend',`<aside id="featured-weave" class="is-collapsed" aria-label="Featured encounters">
   <button type="button" class="fw-pill"><span aria-hidden="true">✦</span> Connect</button>
   <p class="fw-eyebrow">Featured constellation</p>
   <h2>Story, memory, land</h2>
@@ -134,7 +134,7 @@ try{
    There is no Build / Read switch (reading is a view of the film list in the side panel) and no Link tool
    (the order of a thread is its links; the reason for each pair is written in the list).
    On phones the labels drop and the icons stay; nothing moves to a second row.
-   All toolbar styling is the "Connect toolbar" block at the end of constellate.css. */
+   All toolbar styling is the "Encounter toolbar" block at the end of constellate.css. */
 (function(){
  'use strict';
  function svg(d){return '<svg class="cm-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'+d+'</svg>';}
@@ -204,7 +204,7 @@ try{
    if(!read.dataset.cmToggle){read.dataset.cmToggle='1';read.addEventListener('click',function(e){if(read.getAttribute('aria-pressed')==='true'){e.preventDefault();e.stopImmediatePropagation();var back=document.getElementById('weave-read-back');if(back)back.click();}},true);}
    browse.title='Search films';trace.title='Draw a line to gather films';web.title='Theme web';
    /* end group */
-   var end=bar.querySelector(':scope>.cm-end')||make('div','cm-group cm-end');end.setAttribute('role','group');end.setAttribute('aria-label','Constellation actions');
+   var end=bar.querySelector(':scope>.cm-end')||make('div','cm-group cm-end');end.setAttribute('role','group');end.setAttribute('aria-label','Encounters actions');
    var hist=bar.querySelector('.weave-tool-group')||make('span','weave-tool-group');
    order(hist,[undo,redo]);
    order(end,[hist,$id('constellate-save'),share,more,exit]);
@@ -214,7 +214,7 @@ try{
    [].slice.call(menu.querySelectorAll('.weave-menu-heading')).forEach(function(h){if(h!==layout&&h!==threads)h.remove();});
    var timeline=$id('weave-timeline-toggle'),atlasT=$id('weave-atlas-toggle'),cards=$id('weave-cards-toggle'),compare=$id('weave-compare-open'),fit=$id('constellate-fit');
    order(menu,[layout,unmap,fit,timeline,atlasT,cards,threads,focus,compare,$id('constellate-new'),clear]);
-   if($id('constellate-new')){$id('constellate-new').textContent='New constellation';$id('constellate-new').title='New constellation';}if(newThread&&!newThread.dataset.cm){newThread.dataset.cm='1';newThread.textContent='New thread';newThread.title='New thread';newThread.addEventListener('click',toList,true);}
+   if($id('constellate-new')){$id('constellate-new').textContent='New encounters';$id('constellate-new').title='New encounters';}if(newThread&&!newThread.dataset.cm){newThread.dataset.cm='1';newThread.textContent='New thread';newThread.title='New thread';newThread.addEventListener('click',toList,true);}
    if(idea&&!idea.dataset.cmIdea){idea.dataset.cmIdea='1';idea.title='New star';idea.setAttribute('aria-label','New star');idea.addEventListener('click',toList,true);}dress(idea,ICON.star,'New star');dress(draw,ICON.link,'Link films');draw.setAttribute('aria-label',draw.getAttribute('aria-pressed')==='true'?'Done linking':'Link films');browse.setAttribute('aria-label','Search films');
    if(focus&&focus.hidden)focus.removeAttribute('hidden');
    if(unmap)dress(unmap,ICON.view,'Disappear map');
@@ -223,7 +223,7 @@ try{
    var summary=more.querySelector('summary');
    if(summary&&!summary.dataset.cm){summary.dataset.cm='1';summary.innerHTML=ICON.more+'<span class="cm-label">Options</span>';}
    if(summary){summary.setAttribute('aria-label','Options');summary.title='Options';}
-   bar.setAttribute('aria-label','Connect');
+   bar.setAttribute('aria-label','Encounter');
    play.title='Play';
    undo.title='Undo';redo.title='Redo';undo.setAttribute('aria-label','Undo');redo.setAttribute('aria-label','Redo');
    exit.title='Exit';share.title='Share';
@@ -262,7 +262,7 @@ try{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();
 })();
-}catch(error){console.error('Connect section failed: Toolbar: Options menu on narrow maps',error);}
+}catch(error){console.error('Encounter section failed: Toolbar: Options menu on narrow maps',error);}
 
 /* ================================================================
    Theme web
@@ -501,7 +501,7 @@ try{
     '<p class="tw-claim">Choose any circle to see its films, or choose a line to see films carrying both themes. Colors group themes for navigation; the network is not a ranking of peoples, places or cultures.</p>'+
     '<h4>Start with a question</h4><div class="tw-neighbors">'+
     [...nodeByName.values()].sort((a,b)=>b.films.length-a.films.length).slice(0,8).map(n=>'<button data-open-term="'+esc(n.name)+'">'+esc(n.name)+' <small>'+n.films.length+' films</small></button>').join('')+'</div>'+
-    '<p class="tw-source-note">The underlying map retains sourced land references. Theme nodes have no invented geographical coordinates. Readers can build, annotate, export, and share their own film constellations.</p>';
+    '<p class="tw-source-note">The underlying map retains sourced land references. Theme nodes have no invented geographical coordinates. Readers can build, annotate, export, and share their own film encounters.</p>';
   }
  }
  function renderFilms(arr){
@@ -519,7 +519,7 @@ try{
  }
  function example(){
   var api=atlas(),s=store();if(!api||!s)return;
-  if(s.state.collections.length>=50){notice.textContent='Export or remove an old constellation before creating a new one.';return;}
+  if(s.state.collections.length>=50){notice.textContent='Export or remove an old encounters before creating a new one.';return;}
   var all=[...nodeByName.values()];
   var candidates=[
    'Land Defense','Justice, Truth and Reconciliation','Linguistic Preservation',
@@ -533,7 +533,7 @@ try{
   }
   chosen=chosen.slice(0,3);
   if(chosen.length<2){notice.textContent='More documented theme tags are needed before a sample can be built.';return;}
-  if(!s.create('Across themes · a sourced film constellation')){notice.textContent='Could not create a new constellation.';return;}
+  if(!s.create('Across themes · a sourced film encounters')){notice.textContent='Could not create a new encounters.';return;}
   var c=s.current();c.note='An example for visual research. Each colored thread follows a theme assigned from a published film synopsis. Shared films cross between threads. Co-tagging is evidence of a catalog relationship, not evidence of cultural similarity, collaboration or a filmmaker endorsement. Read the film sources, then revise and annotate these paths. This starting selection is intentionally small; add new films and threads as your question develops.';
   var usedIds=new Set(),seenMakers=new Set(),colors=['star-bluewhite','star-blue','star-yellow','star-red','star-orange','star-white'];
   chosen.forEach(function(node,i){
@@ -575,7 +575,7 @@ try{
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-}catch(error){console.error('Connect section failed: Theme web',error);}
+}catch(error){console.error('Encounter section failed: Theme web',error);}
 
 /* ================================================================
    Stages, start card, guide box, suggestions, legend
@@ -635,7 +635,7 @@ function buildStart(){
  var sec=document.createElement('section');sec.id='weave-start';sec.setAttribute('aria-labelledby','weave-start-title');
  sec.innerHTML=
   '<button type="button" class="ws-close" data-ws-close aria-label="Close this start screen" title="Close (Esc)">×</button>'+
-  '<p class="ws-kicker">Connect</p>'+
+  '<p class="ws-kicker">Encounter</p>'+
   '<h2 id="weave-start-title">How can films encounter each other?</h2>'+
   '<div class="ws-paths">'+
    '<section class="ws-path"><h3>Start from a theme</h3><p>Every film shares the theme, from its published synopsis.</p>'+
@@ -648,8 +648,8 @@ function buildStart(){
     '<button type="button" class="ws-primary" data-ws-trace>Draw a line</button></section>'+
   '</div>'+
   '<div class="ws-examples"><span>Examples</span><button type="button" data-ws-example>Story, memory, land</button><span class="ws-example-more"></span><button type="button" class="ws-link" data-ws-web>Theme web →</button></div>'+
-  '<div class="ws-current" hidden><button type="button" data-ws-continue>Continue this constellation</button><small class="ws-current-name"></small></div>'+ 
-  '<div class="ws-saved" hidden><label for="ws-saved-select">Open a saved constellation</label><select id="ws-saved-select"></select></div>';
+  '<div class="ws-current" hidden><button type="button" data-ws-continue>Continue these encounters</button><small class="ws-current-name"></small></div>'+ 
+  '<div class="ws-saved" hidden><label for="ws-saved-select">Open a saved encounters</label><select id="ws-saved-select"></select></div>';
  host.appendChild(sec);
  
  sec.addEventListener('click',function(e){
@@ -680,7 +680,7 @@ function savedList(){
  var old=$('#weave-start .ws-current');if(old){var oh=!(c&&c.items.length);if(old.hidden!==oh)old.hidden=oh;var label=$('.ws-current-name',old);if(label&&c&&label.textContent!==c.name)label.textContent=c.name;}
  if(box.hidden!==!ws.length)box.hidden=!ws.length;if(!ws.length)return;
  var sel=$('#ws-saved-select',box);if(!sel)return;
-  var html='<option value="">Choose a constellation…</option>'+ws.map(function(w){return '<option value="'+esc(w.id)+'">'+esc(w.name)+' · '+w.items.length+' film'+(w.items.length===1?'':'s')+'</option>';}).join('');
+  var html='<option value="">Choose encounters…</option>'+ws.map(function(w){return '<option value="'+esc(w.id)+'">'+esc(w.name)+' · '+w.items.length+' film'+(w.items.length===1?'':'s')+'</option>';}).join('');
   if(sel.innerHTML!==html){var previous=sel.value;sel.innerHTML=html;if(previous&&[].some.call(sel.options,function(o){return o.value===previous;}))sel.value=previous;}
 }
 
@@ -753,10 +753,10 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
-}catch(error){console.error('Connect section failed: Stages, start card, guide box, suggestions, legend',error);}
+}catch(error){console.error('Encounter section failed: Stages, start card, guide box, suggestions, legend',error);}
 
 /* ================================================================
-   Map page: "Make a constellation from this land" beside Land details & sources (13 Nov 2026).
+   Map page: "Make encounters from this land" beside Land details & sources (13 Nov 2026).
    ================================================================ */
 try{(function(){
  'use strict';
@@ -767,12 +767,12 @@ try{(function(){
   var n=id&&C&&C.landFilmCount?C.landFilmCount(id):0;
   if(!n){if(btn)btn.remove();return;}
   if(!btn){btn=document.createElement('button');btn.type='button';btn.setAttribute('data-land-thread','');btn.className='land-thread';box.appendChild(btn);}
-  if(btn.dataset.land!==id){btn.dataset.land=id;btn.textContent='Make a constellation from this land →';btn.title='Open Connect with this land’s films ('+n+(n===1?' film':' films')+' in the atlas)';}
+  if(btn.dataset.land!==id){btn.dataset.land=id;btn.textContent='Make encounters from this land →';btn.title='Open Encounter with this land’s films ('+n+(n===1?' film':' films')+' in the atlas)';}
  }
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-land-thread]');if(!b)return;e.preventDefault();try{window.AtlasConstellate.landThread(b.dataset.land);}catch(err){console.error(err);}});
  function drawButton(){
   var bar=document.querySelector('.map-panel .map-toolbar .map-actions')||document.querySelector('.map-panel .map-toolbar');if(!bar||document.getElementById('map-draw-line'))return !!bar;
-  var b=document.createElement('button');b.type='button';b.id='map-draw-line';b.setAttribute('aria-pressed','false');b.textContent='Connect';
+  var b=document.createElement('button');b.type='button';b.id='map-draw-line';b.setAttribute('aria-pressed','false');b.textContent='Encounter';
   b.title='Draw a line across the map to gather the films along it: the lands it crosses are listed in order, and can become a thread';
   b.addEventListener('click',function(){var C=window.AtlasConstellate;if(!C)return;if(C.tracing)C.stopTrace();else C.trace({browse:true});});
   bar.appendChild(b);return true;
@@ -780,11 +780,11 @@ try{(function(){
  function start(){var idx=document.getElementById('index');if(!idx)return;new MutationObserver(function(){add();}).observe(idx,{childList:true,subtree:true});add();
   if(!drawButton()){var o=new MutationObserver(function(){if(drawButton())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect();},20000);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();}catch(error){console.error('Connect section failed: land thread',error);}
+})();}catch(error){console.error('Encounter section failed: land thread',error);}
 
 /* ================================================================
    Side panel header (13 Nov 2026): the constellation itself heads the panel.
-   [constellation ▾] [+] [Details] [?] [×]; the word "Connect" stays for screen readers.
+   [constellation ▾] [+] [Details] [?] [×]; the word "Encounter" stays for screen readers.
    ================================================================ */
 try{(function(){
  'use strict';
@@ -795,13 +795,13 @@ try{(function(){
   h.classList.add('cp-tidy');
   var ws=document.getElementById('weave-settings');if(ws&&!ws.querySelector(':scope>.cp-pop')){var pop=document.createElement('div');pop.className='cp-pop';[].slice.call(ws.children).forEach(function(c){if(c.tagName!=='SUMMARY')pop.appendChild(c);});ws.appendChild(pop);}
   var nb=document.getElementById('constellate-new');
-  if(nb&&!nb.dataset.cp){nb.dataset.cp='1';nb.innerHTML='<span aria-hidden="true">+</span><span class="sr-only">New constellation</span>';nb.title='Start a new constellation';}
+  if(nb&&!nb.dataset.cp){nb.dataset.cp='1';nb.innerHTML='<span aria-hidden="true">+</span><span class="sr-only">New encounters</span>';nb.title='Start a new encounters';}
   var ds=document.querySelector('#weave-settings>summary');
   if(ds&&!ds.dataset.cp){ds.dataset.cp='1';ds.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 2.6l2.6 2.6-7.6 7.6H3.2v-2.6z"/></svg><span class="sr-only">Details</span>';ds.title='Details: title, author, introduction, import, delete';}
   var hs=document.querySelector('#constellate-how>summary');
-  if(hs&&!hs.dataset.cp){hs.dataset.cp='1';hs.innerHTML='<span aria-hidden="true">?</span><span class="sr-only">Help</span>';hs.title='How Connect works';}
+  if(hs&&!hs.dataset.cp){hs.dataset.cp='1';hs.innerHTML='<span aria-hidden="true">?</span><span class="sr-only">Help</span>';hs.title='How Encounter works';}
   return true;
  }
  function start(){if(tidy())return;var o=new MutationObserver(function(){if(tidy())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect();},20000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();}catch(error){console.error('Connect section failed: panel header',error);}
+})();}catch(error){console.error('Encounter section failed: panel header',error);}

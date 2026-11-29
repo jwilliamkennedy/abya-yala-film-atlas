@@ -64,7 +64,7 @@ async def check():
         expected = await page.evaluate(CONTENTS)
         featured = await page.evaluate("AtlasGlobe.discovery.featured")
         camera = await page.evaluate("AtlasGlobe.camera")
-        await page.get_by_role("button", name="Share constellation", exact=True).click()
+        await page.get_by_role("button", name="Share encounters", exact=True).click()
         link = await page.evaluate("navigator.clipboard.readText()")
         assert "#weave=" in link and "at=" in link and "territories=off" not in link and "constellate=1" not in link
 
