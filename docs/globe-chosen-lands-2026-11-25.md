@@ -528,4 +528,6 @@ John chose look "A" from two renders shown in chat: "A. then check then push bet
 - **The panel keeps the pair** side by side and joined by the same ochre line, where the question was.
 - In the code the `NIGHT` table and `nightOn` keep their names and now mean "Encounter is on"; the host class is `globe-encounter-on` (the dark `globe-night` chrome no longer comes on).
 - Local runs: the walk-through with two films on different lands (desktop and phone sizes, stills simulated), the earlier walk-through (cite from the card, connect, Play), and `globe-independent.py discovery` passed. The grey imagery itself cannot be drawn in the local test browser (NASA's tiles are blocked there).
-- `globe.js?v=93-encounter-a`, `globe-experiment.css?v=109-encounter-a`.
+- **Second pass, same afternoon.** The joined pair is larger and carries each film's maker and year; Play takes the ochre while Encounter is on; "Choose a film or star." is now "Choose a film." and the Draw tool's tooltip says "across the globe", not "across the sky".
+- Chrome on John's Mac could not be reached for this push (he was on his phone), so the grey imagery was last seen in the render he chose, not in this build.
+- `globe.js?v=94-encounter-a`, `globe-experiment.css?v=110-encounter-a`.
