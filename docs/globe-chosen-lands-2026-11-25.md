@@ -531,3 +531,5 @@ John chose look "A" from two renders shown in chat: "A. then check then push bet
 - **Second pass, same afternoon.** The joined pair is larger and carries each film's maker and year; Play takes the ochre while Encounter is on; "Choose a film or star." is now "Choose a film." and the Draw tool's tooltip says "across the globe", not "across the sky".
 - Chrome on John's Mac could not be reached for this push (he was on his phone), so the grey imagery was last seen in the render he chose, not in this build.
 - `globe.js?v=94-encounter-a`, `globe-experiment.css?v=110-encounter-a`.
+- **Hosted checks, 3:15 pm.** Both pushes passed Site check, Globe acceptance and Globe browser compatibility. Globe terrain and discovery passed on the first push; on the second its discovery job failed once ("grouped star fixtures blocked") and passed when run again on the same commit, so the fault is intermittent and not yet explained. `tools/qa/globe-independent.py` now names what covers the star, and how the film panel is laid out, when that assertion fails.
+- **Promoted to Main** the same afternoon on John's word, by a dated entry in `.github/atlas/promote-request.txt`.

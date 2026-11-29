@@ -573,7 +573,9 @@ async def run(browser,name,viewport):
                 single=next(s for s in stars if s["land"]==fixture["b"])
                 xy=lambda s:(box["x"]+s["screen"][0],box["y"]+s["screen"][1])
                 x,y=xy(group);u,v=xy(single)
-                assert await page.evaluate("pts=>pts.every(([x,y])=>!!document.elementFromPoint(x,y)?.closest('#globe-live-map'))",[[x,y],[u,v]]),(name,"grouped star fixtures blocked",stars)
+                # When a star is covered, the failure names what covers it and how the film panel is laid out.
+                over=await page.evaluate("""pts=>pts.map(([x,y])=>{const e=document.elementFromPoint(x,y);if(e?.closest('#globe-live-map'))return null;const box=n=>{if(!n)return null;const r=n.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]},top=e?.closest('#globe-encounter,#globe-player,.globe-menu-panel,#globe-collection-panel')||e,enc=document.querySelector('#globe-encounter');return {point:[Math.round(x),Math.round(y)],element:e?(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+String(e.className).slice(0,60)):null,within:top?(top.id||String(top.className).slice(0,40)):null,box:box(top),filmPanel:box(enc),playBar:!!document.querySelector('.globe-reading-journey'),panelChildren:enc?[...enc.children].map(c=>String(c.className).slice(0,30)):[]};})""",[[x,y],[u,v]])
+                assert not any(over),(name,"grouped star fixtures blocked",[o for o in over if o],stars)
                 # Allow the GeoJSON source to render before dispatching real input.
                 await page.wait_for_timeout(700)
                 await page.mouse.click(x,y)
