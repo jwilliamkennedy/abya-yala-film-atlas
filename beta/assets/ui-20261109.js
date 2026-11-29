@@ -4,7 +4,7 @@
    share one ⋯ menu; a selected filmmaker scrolls clear of the sticky bar; country markers and play buttons wait until
    the map is closer; thumbnails appear only once their picture has loaded; territory colour outside Abya Yala and
    Turtle Island is muted; one lettered tile replaces every "image unavailable"; plainer labels; zoom-to-land stops at 10×;
-   the map dims while Constellate is open (the weave flow itself is in weave-20261109.js).
+   the map dims while Connect is open (the weave flow itself is in weave-20261109.js).
    Builds on the existing controls (same ids and handlers); no engine code is replaced. */
 (function(){'use strict';
 var root=document.documentElement,$=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -239,7 +239,7 @@ function mapPage(){
   var host=dash?dash.closest('.key-row,li,div'):after;
   if(host&&host.parentNode)host.parentNode.insertBefore(row,host.nextSibling);else key.appendChild(row);
  }
- /* Constellate: the map dims while it is open */
+ /* Connect: the map dims while it is open */
  function constellate(){
   var mode=$('#constellate-mode');
   var globe=!!root.dataset.globeEntry, on=globe||!!(mode&&!mode.hidden&&mode.getBoundingClientRect().height>0);

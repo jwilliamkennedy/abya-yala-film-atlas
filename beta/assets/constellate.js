@@ -1,6 +1,6 @@
-/* Constellate — one module (consolidated 2026-11-12).
+/* Connect — one module (consolidated 2026-11-12).
    Sections keep their original order and code; each was a separate file before, named in its banner.
-   Edit here. Do not add overlay scripts that relabel or restyle Constellate from outside this file. */
+   Edit here. Do not add overlay scripts that relabel or restyle Connect from outside this file. */
 'use strict';
 
 /* ================================================================
@@ -37,7 +37,7 @@ try{
  function getJSON(path){return fetch(path,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('Not found');return r.json();});}
  function loadIndex(){return index?Promise.resolve(index):getJSON('constellations/index.json').then(function(j){index=j;api.example=j.example||'';api.list=j.constellations||[];return j;});}
  function load(slug){if(!SLUG.test(slug))return Promise.reject(Error('Unknown constellation.'));return docs[slug]?Promise.resolve(docs[slug]):getJSON('constellations/'+slug+'.json').then(function(j){docs[slug]=j;return j;});}
- function ready(){return new Promise(function(done,fail){var n=0;(function wait(){if(window.AtlasConstellate&&window.AtlasCollections&&window.Atlas)return done();if(++n>200)return fail(Error('Constellate did not start.'));setTimeout(wait,150);})();});}
+ function ready(){return new Promise(function(done,fail){var n=0;(function wait(){if(window.AtlasConstellate&&window.AtlasCollections&&window.Atlas)return done();if(++n>200)return fail(Error('Connect did not start.'));setTimeout(wait,150);})();});}
  function hydrate(doc){
   var A=window.Atlas,w=doc.weave||{},missing=[],items=[];
   (w.items||[]).forEach(function(x){
@@ -91,7 +91,7 @@ try{
  var q=new URLSearchParams(location.search),slug=q.get('c');
  if(slug&&!location.hash.startsWith('#weave='))open(slug,q.get('play')==='1'?'play':'read').catch(function(err){ready().then(function(){window.AtlasConstellate.open();var st=document.querySelector('#constellate-status');if(st)st.textContent='Could not open that constellation: '+err.message;});});
 })();
-}catch(error){console.error('Constellate section failed: Published constellations (?c=slug)',error);}
+}catch(error){console.error('Connect section failed: Published constellations (?c=slug)',error);}
 
 /* ================================================================
    Featured constellation on the front page
@@ -106,7 +106,7 @@ try{
  const panel=document.querySelector('.map-panel');if(!panel||document.querySelector('#featured-weave'))return;
  const initiallyCollapsed=(()=>{try{return localStorage.getItem('atlas-ui-featured-collapsed')!=='false'}catch{return true}})();
  panel.insertAdjacentHTML('beforeend',`<aside id="featured-weave" class="is-collapsed" aria-label="Featured constellation">
-  <button type="button" class="fw-pill"><span aria-hidden="true">✦</span> Constellate</button>
+  <button type="button" class="fw-pill"><span aria-hidden="true">✦</span> Connect</button>
   <p class="fw-eyebrow">Featured constellation</p>
   <h2>Story, memory, land</h2>
   <ul><li><i style="--dye:#ffd35c"></i>Story-making</li><li><i style="--dye:#8fb4ff"></i>Remembrance</li><li><i style="--dye:#ff6f5a"></i>Land defense</li></ul>
@@ -128,13 +128,13 @@ try{
    (was assets/constellate-bar.js)
    ================================================================ */
 try{
-/* Constellate toolbar (24 Nov 2026). One row, the same in every view and at every width:
+/* Connect toolbar (24 Nov 2026). One row, the same in every view and at every width:
      [+ Add ▾] [▶ Play] ......................... [↶ ↷ 🗑] [Share] [⋯] [× Exit]
    Add holds every way films come in: search, a theme, a line drawn on the map, the theme web.
    There is no Build / Read switch (reading is a view of the film list in the side panel) and no Link tool
    (the order of a thread is its links; the reason for each pair is written in the list).
    On phones the labels drop and the icons stay; nothing moves to a second row.
-   All toolbar styling is the "Constellate toolbar" block at the end of constellate.css. */
+   All toolbar styling is the "Connect toolbar" block at the end of constellate.css. */
 (function(){
  'use strict';
  function svg(d){return '<svg class="cm-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'+d+'</svg>';}
@@ -196,7 +196,7 @@ try{
    var am=add.querySelector('.cm-add-menu');
    am.querySelector('.cm-theme-row')?.remove();
    order(am,[browse,idea,draw,newThread]);
-   /* the tools that make Constellate engaging stay on the bar (24 Nov 2026): Gather, Theme web, Read */
+   /* the tools that make Connect engaging stay on the bar (24 Nov 2026): Gather, Theme web, Read */
    var tools=bar.querySelector(':scope>.cm-tools')||make('div','cm-group cm-tools');tools.setAttribute('role','group');tools.setAttribute('aria-label','Ways to gather and read');
    order(tools,[trace,web]);
    dress(browse,ICON.search,'Search films');dress(trace,ICON.trace,'Draw');dress(web,ICON.web,'Theme web');dress(read,ICON.read,'Read');
@@ -223,7 +223,7 @@ try{
    var summary=more.querySelector('summary');
    if(summary&&!summary.dataset.cm){summary.dataset.cm='1';summary.innerHTML=ICON.more+'<span class="cm-label">Options</span>';}
    if(summary){summary.setAttribute('aria-label','Options');summary.title='Options';}
-   bar.setAttribute('aria-label','Constellate');
+   bar.setAttribute('aria-label','Connect');
    play.title='Play';
    undo.title='Undo';redo.title='Redo';undo.setAttribute('aria-label','Undo');redo.setAttribute('aria-label','Redo');
    exit.title='Exit';share.title='Share';
@@ -262,14 +262,14 @@ try{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();
 })();
-}catch(error){console.error('Constellate section failed: Toolbar: Options menu on narrow maps',error);}
+}catch(error){console.error('Connect section failed: Toolbar: Options menu on narrow maps',error);}
 
 /* ================================================================
    Theme web
    (was assets/constellate-theme-web.js)
    ================================================================ */
 try{
-/* Constellate: sourced, exploratory theme-to-film network.
+/* Connect: sourced, exploratory theme-to-film network.
  * Relationships here mean that the same film has both tags in the published atlas.
  * They are NOT claims of affinity between peoples, territories or filmmakers.
  * No coordinates are assigned to concepts; original map stays present beneath this lens.
@@ -575,21 +575,21 @@ try{
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-}catch(error){console.error('Constellate section failed: Theme web',error);}
+}catch(error){console.error('Connect section failed: Theme web',error);}
 
 /* ================================================================
    Stages, start card, guide box, suggestions, legend
    (was assets/weave-20261109.js)
    ================================================================ */
 try{
-/* Constellate: a clearer way into weaving, 2026-11-09.
+/* Connect: a clearer way into weaving, 2026-11-09.
    Three stages, set on <html data-weave-stage>:
    - start: the weave is empty. One card on the map offers three ways in (a theme, a film, the example), plus the
      theme web and any saved weaves. The side panel and the building tools wait until something is on the map.
    - build: a guide at the top of the panel says where you are (add films, link them, read and share), in plain words,
      with the next useful action. The toolbar shows building tools only while building.
    - read / play: building tools step aside.
-   Uses the existing Constellate API (window.AtlasConstellate, window.AtlasCollections) and its buttons; no engine code
+   Uses the existing Connect API (window.AtlasConstellate, window.AtlasCollections) and its buttons; no engine code
    is replaced. Clear weave stays in the toolbar, behind the existing confirmation and Undo. */
 (function(){'use strict';
 var root=document.documentElement,$=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -611,7 +611,7 @@ function stage(){
  if(C().playing)return 'play';
  if(reading())return 'read';
  if(C().tracing)return 'build';
- /* 24 Nov 2026: no start screen; Constellate opens on the map */keepBuild=true;return 'build';
+ /* 24 Nov 2026: no start screen; Connect opens on the map */keepBuild=true;return 'build';
 }
 
 /* ---------- the start card ---------- */
@@ -635,7 +635,7 @@ function buildStart(){
  var sec=document.createElement('section');sec.id='weave-start';sec.setAttribute('aria-labelledby','weave-start-title');
  sec.innerHTML=
   '<button type="button" class="ws-close" data-ws-close aria-label="Close this start screen" title="Close (Esc)">×</button>'+
-  '<p class="ws-kicker">Constellate</p>'+
+  '<p class="ws-kicker">Connect</p>'+
   '<h2 id="weave-start-title">How can films encounter each other?</h2>'+
   '<div class="ws-paths">'+
    '<section class="ws-path"><h3>Start from a theme</h3><p>Every film shares the theme, from its published synopsis.</p>'+
@@ -753,7 +753,7 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
-}catch(error){console.error('Constellate section failed: Stages, start card, guide box, suggestions, legend',error);}
+}catch(error){console.error('Connect section failed: Stages, start card, guide box, suggestions, legend',error);}
 
 /* ================================================================
    Map page: "Make a constellation from this land" beside Land details & sources (13 Nov 2026).
@@ -767,12 +767,12 @@ try{(function(){
   var n=id&&C&&C.landFilmCount?C.landFilmCount(id):0;
   if(!n){if(btn)btn.remove();return;}
   if(!btn){btn=document.createElement('button');btn.type='button';btn.setAttribute('data-land-thread','');btn.className='land-thread';box.appendChild(btn);}
-  if(btn.dataset.land!==id){btn.dataset.land=id;btn.textContent='Make a constellation from this land →';btn.title='Open Constellate with this land’s films ('+n+(n===1?' film':' films')+' in the atlas)';}
+  if(btn.dataset.land!==id){btn.dataset.land=id;btn.textContent='Make a constellation from this land →';btn.title='Open Connect with this land’s films ('+n+(n===1?' film':' films')+' in the atlas)';}
  }
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-land-thread]');if(!b)return;e.preventDefault();try{window.AtlasConstellate.landThread(b.dataset.land);}catch(err){console.error(err);}});
  function drawButton(){
   var bar=document.querySelector('.map-panel .map-toolbar .map-actions')||document.querySelector('.map-panel .map-toolbar');if(!bar||document.getElementById('map-draw-line'))return !!bar;
-  var b=document.createElement('button');b.type='button';b.id='map-draw-line';b.setAttribute('aria-pressed','false');b.textContent='Constellate';
+  var b=document.createElement('button');b.type='button';b.id='map-draw-line';b.setAttribute('aria-pressed','false');b.textContent='Connect';
   b.title='Draw a line across the map to gather the films along it: the lands it crosses are listed in order, and can become a thread';
   b.addEventListener('click',function(){var C=window.AtlasConstellate;if(!C)return;if(C.tracing)C.stopTrace();else C.trace({browse:true});});
   bar.appendChild(b);return true;
@@ -780,11 +780,11 @@ try{(function(){
  function start(){var idx=document.getElementById('index');if(!idx)return;new MutationObserver(function(){add();}).observe(idx,{childList:true,subtree:true});add();
   if(!drawButton()){var o=new MutationObserver(function(){if(drawButton())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect();},20000);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();}catch(error){console.error('Constellate section failed: land thread',error);}
+})();}catch(error){console.error('Connect section failed: land thread',error);}
 
 /* ================================================================
    Side panel header (13 Nov 2026): the constellation itself heads the panel.
-   [constellation ▾] [+] [Details] [?] [×]; the word "Constellate" stays for screen readers.
+   [constellation ▾] [+] [Details] [?] [×]; the word "Connect" stays for screen readers.
    ================================================================ */
 try{(function(){
  'use strict';
@@ -799,9 +799,9 @@ try{(function(){
   var ds=document.querySelector('#weave-settings>summary');
   if(ds&&!ds.dataset.cp){ds.dataset.cp='1';ds.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 2.6l2.6 2.6-7.6 7.6H3.2v-2.6z"/></svg><span class="sr-only">Details</span>';ds.title='Details: title, author, introduction, import, delete';}
   var hs=document.querySelector('#constellate-how>summary');
-  if(hs&&!hs.dataset.cp){hs.dataset.cp='1';hs.innerHTML='<span aria-hidden="true">?</span><span class="sr-only">Help</span>';hs.title='How Constellate works';}
+  if(hs&&!hs.dataset.cp){hs.dataset.cp='1';hs.innerHTML='<span aria-hidden="true">?</span><span class="sr-only">Help</span>';hs.title='How Connect works';}
   return true;
  }
  function start(){if(tidy())return;var o=new MutationObserver(function(){if(tidy())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect();},20000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();}catch(error){console.error('Constellate section failed: panel header',error);}
+})();}catch(error){console.error('Connect section failed: panel header',error);}

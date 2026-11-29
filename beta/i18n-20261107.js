@@ -43,7 +43,7 @@ const T=[
 ["Create star","Crear estrella","Criar estrela","Créer une étoile"],
 ["Star","Estrella","Estrela","Étoile"],
 ["Freely placed star","Estrella de ubicación libre","Estrela de posição livre","Étoile placée librement"],
-/* Constellate, 24 Nov: labels and accessible names */
+/* Connect, 24 Nov: labels and accessible names */
 ["Choose a theme…","Elige un tema…","Escolha um tema…","Choisissez un thème…"],
 ["Ways to gather and read","Formas de reunir y leer","Formas de reunir e ler","Modes de collecte et de lecture"],
 ["Constellation actions","Acciones de la constelación","Ações da constelação","Actions de la constellation"],
@@ -63,11 +63,11 @@ const T=[
 ["Description (optional)","Descripción (opcional)","Descrição (opcional)","Description (facultative)"],
 ["Create thread","Crear hilo","Criar fio","Créer un fil"],
 ["Close this start screen","Cerrar esta pantalla inicial","Fechar esta tela inicial","Fermer cet écran d’accueil"],
-/* Constellate, 24 Nov 2026: Add menu, the list, reasons between films */
+/* Connect, 24 Nov 2026: Add menu, the list, reasons between films */
 ["No films yet. Click a land to see its films.", "Aún no hay películas. Haz clic en un territorio para ver sus películas.", "Ainda não há filmes. Clique em um território para ver seus filmes.", "Pas encore de films. Cliquez sur un territoire pour voir ses films."],
 ["Read: go through the constellation film by film", "Leer: recorre la constelación película por película", "Ler: percorra a constelação filme por filme", "Lire : parcourez la constellation film par film"],
 ["Why here?", "¿Por qué aquí?", "Por que aqui?", "Pourquoi ici ?"],
-["Constellate: how can films encounter each other?", "Constellar: ¿cómo pueden encontrarse las películas?", "Constellate: como os filmes podem se encontrar?", "Constellate : comment les films peuvent-ils se rencontrer ?"],
+["Connect: how can films encounter each other?", "Conectar: ¿cómo pueden encontrarse las películas?", "Connect: como os filmes podem se encontrar?", "Connect : comment les films peuvent-ils se rencontrer ?"],
 ["By year", "Por año", "Por ano", "Par année"],
 ["By place", "Por lugar", "Por lugar", "Par lieu"],
 ["Edit", "Editar", "Editar", "Modifier"],
@@ -232,13 +232,13 @@ const T=[
 ['Solid lines have an affiliation source. Dashed lines are catalog matches awaiting review. The lines connect index references, not filmmakers’ residences.','Las líneas continuas tienen una fuente de afiliación. Las discontinuas son coincidencias de catálogo pendientes de revisión. Las líneas unen referencias del índice, no residencias de los cineastas.','As linhas contínuas têm uma fonte de afiliação. As tracejadas são correspondências de catálogo aguardando revisão. As linhas ligam referências do índice, não residências dos cineastas.','Les lignes continues ont une source d’affiliation. Les lignes pointillées sont des correspondances de catalogue en attente. Les lignes relient des références de l’index, non les lieux de résidence des cinéastes.'],
 ['Territorial source and attribution ↗','Fuente territorial y atribución ↗','Fonte territorial e atribuição ↗','Source territoriale et attribution ↗'],
 ['Native Land’s separate language constellation ↗','La constelación de lenguas de Native Land ↗','A constelação de línguas da Native Land ↗','La constellation des langues de Native Land ↗'],
-['All films →','Todas las películas →','Todos os filmes →','Tous les films →'],['Threads','Hilos','Fios','Fils'],['Add to a Constellate thread…','Añadir a un hilo de Constellate…','Adicionar a um fio do Constellate…','Ajouter à un fil de Constellate…'],['Read','Leer','Ler','Lire'],['Play','Reproducir','Reproduzir','Lecture'],
+['All films →','Todas las películas →','Todos os filmes →','Tous les films →'],['Threads','Hilos','Fios','Fils'],['Add to a Connect thread…','Añadir a un hilo de Connect…','Adicionar a um fio do Connect…','Ajouter à un fil de Connect…'],['Read','Leer','Ler','Lire'],['Play','Reproducir','Reproduzir','Lecture'],
 ['Share','Compartir','Compartilhar','Partager'],['Clear','Borrar','Limpar','Effacer'],['Fit map to threads','Ajustar el mapa a los hilos','Ajustar o mapa aos fios','Cadrer la carte sur les fils'],
 ['Show timeline','Mostrar cronología','Mostrar linha do tempo','Afficher la chronologie'],['Show atlas markers','Mostrar marcadores del atlas','Mostrar marcadores do atlas','Afficher les marqueurs'],
 ['Show every card','Mostrar todas las tarjetas','Mostrar todos os cartões','Afficher toutes les fiches'],['Compare two threads','Comparar dos hilos','Comparar dois fios','Comparer deux fils'],
 ['Exit','Salir','Sair','Quitter'],['Begin with a question.','Empieza con una pregunta.','Comece com uma pergunta.','Commencez par une question.'],
 ['Or start from a theme','O empieza por un tema','Ou comece por um tema','Ou partez d’un thème'],['← Previous','← Anterior','← Anterior','← Précédent'],
-['Next →','Siguiente →','Próximo →','Suivant →'],['Close ×','Cerrar ×','Fechar ×','Fermer ×'],['Constellations','Constelaciones','Constelações','Constellations'],['Constellate','Constellar','Constellate','Constellate'],['Menu','Menú','Menu','Menu'],['Opening Constellate…','Abriendo Constellar…','Abrindo o Constellate…','Ouverture de Constellate…'],['Open Constellate →','Abrir Constellar →','Abrir o Constellate →','Ouvrir Constellate →'],['Leave Constellate and return to the map','Salir de Constellar y volver al mapa','Sair do Constellate e voltar ao mapa','Quitter Constellate et revenir à la carte'],['How Constellate works','Cómo funciona Constellar','Como funciona o Constellate','Comment fonctionne Constellate'],['Constellate did not start.','Constellar no se inició.','O Constellate não iniciou.','Constellate n’a pas démarré.'],['Constellate could not open','Constellar no pudo abrirse','Não foi possível abrir o Constellate','Impossible d’ouvrir Constellate'],['Added to thread. Open Constellate to follow it.','Añadido al hilo. Abre Constellar para seguirlo.','Adicionado ao fio. Abra o Constellate para segui-lo.','Ajouté au fil. Ouvrez Constellate pour le suivre.'],['Constellate toolbar','Barra de herramientas de Constellar','Barra de ferramentas do Constellate','Barre d’outils de Constellate'],
+['Next →','Siguiente →','Próximo →','Suivant →'],['Close ×','Cerrar ×','Fechar ×','Fermer ×'],['Constellations','Constelaciones','Constelações','Constellations'],['Connect','Conectar','Connect','Connect'],['Menu','Menú','Menu','Menu'],['Opening Connect…','Abriendo Conectar…','Abrindo o Connect…','Ouverture de Connect…'],['Open Connect →','Abrir Conectar →','Abrir o Connect →','Ouvrir Connect →'],['Leave Connect and return to the map','Salir de Conectar y volver al mapa','Sair do Connect e voltar ao mapa','Quitter Connect et revenir à la carte'],['How Connect works','Cómo funciona Conectar','Como funciona o Connect','Comment fonctionne Connect'],['Connect did not start.','Conectar no se inició.','O Connect não iniciou.','Connect n’a pas démarré.'],['Connect could not open','Conectar no pudo abrirse','Não foi possível abrir o Connect','Impossible d’ouvrir Connect'],['Added to thread. Open Connect to follow it.','Añadido al hilo. Abre Conectar para seguirlo.','Adicionado ao fio. Abra o Connect para segui-lo.','Ajouté au fil. Ouvrez Connect pour le suivre.'],['Connect toolbar','Barra de herramientas de Conectar','Barra de ferramentas do Connect','Barre d’outils de Connect'],
 ['Theme-weaving','Tejido de temas','Tecelagem de temas','Tissage de thèmes'],
 ['Story, memory, land','Relato, memoria, tierra','Relato, memória, terra','Récit, mémoire, terre'],
 ['Constellations of Indigenous Cinema','Constelaciones del cine indígena','Constelações do cinema indígena','Constellations du cinéma autochtone'],
@@ -283,6 +283,11 @@ const T=[
 ["Genres","Géneros","Gêneros","Genres"],
 ["Connect","Conectar","Conectar","Relier"],
 ["Not now","Ahora no","Agora não","Pas maintenant"],
+["Connect two films","Conectar dos películas","Conectar dois filmes","Relier deux films"],
+["Open a film and press ＋ Cite.","Abre una película y pulsa ＋ Citar.","Abra um filme e pressione ＋ Citar.","Ouvrez un film et appuyez sur ＋ Citer."],
+["Cite a second film.","Cita una segunda película.","Cite um segundo filme.","Citez un deuxième film."],
+["Say how the two meet.","Di cómo se encuentran las dos.","Diga como os dois se encontram.","Dites comment les deux se rencontrent."],
+["Or draw a line to add films","O dibuja una línea para añadir películas","Ou desenhe uma linha para adicionar filmes","Ou tracez une ligne pour ajouter des films"],
 ["Narrative","Narrativa","Narrativa","Narratif"],
  ["Draw","Dibujar","Desenhar","Dessiner"],
  ["Time","Tiempo","Tempo","Temps"],
@@ -416,7 +421,7 @@ const SKIP='#atlas,#map-caption,#map-tip,#country-rail>button span,script,style,
 const DATA_ZONE='#index-list,#search-relay,#selection-crumbs,#featured-weave .fw-body';
 function tr(en){
  const k=en.trim();if(!k)return null;const i=IDX[lang];
- /* A live Constellate guide includes the actual theme and number of films. */
+ /* A live Connect guide includes the actual theme and number of films. */
  const guide=k.match(/^“(.+?)” runs through ([\d,]+) films\. Connect two films to say how they meet: answers, echoes, shares land, or your own words\.$/);
  if(guide){
   const theme=DICT[guide[1]]?.[i]||guide[1],n=guide[2];
@@ -434,7 +439,7 @@ function tr(en){
  for(const [re,out] of PAT){if(out&&re.test(k))return en.replace(k,k.replace(re,out[i-1]));}
  return null;
 }
-/* A Constellate toolbar label is split in two (.cm-a shows alone when the bar is short): translate the whole label, split at its first space. */
+/* A Connect toolbar label is split in two (.cm-a shows alone when the bar is short): translate the whole label, split at its first space. */
 function cmLabel(n){
  const p=n.parentElement,l=p&&p.parentElement;if(!l||!l.classList||!l.classList.contains('cm-label')||!p.matches('.cm-a,.cm-b'))return false;
  const a=l.querySelector(':scope>.cm-a'),b=l.querySelector(':scope>.cm-b');if(!a||!b)return false;

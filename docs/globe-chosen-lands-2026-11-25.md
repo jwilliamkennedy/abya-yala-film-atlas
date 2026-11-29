@@ -339,3 +339,12 @@ John: "Work on constellate." and "rename Constellate connect"
 - While it is on, the film panel's Cite button stands out in gold.
 - Checked locally: two films cited, one press on "echoes" saved the link; a third film joined in the reader's own words; "Not now" put the prompt away; Escape turned it off. `globe-independent.py` (discovery) passes.
 - `globe.js?v=85-connect`, `globe-experiment.css?v=104-connect`, `i18n-20261107.js?v=45`.
+
+## Constellate is Connect, and a plainer panel (28 Nov, 6:30 pm, beta only)
+John: "Yeah change it connect. Constellate is a little like wow stars native people" and "radically improve the Connection function".
+- **The name.** Every label that said Constellate says Connect: the globe's bar and panel, the flat map's editor, the menus, the page title of `constellation.html`, the Resources page and the translation table (Spanish "Conectar"; Portuguese and French use "Connect" where they used "Constellate"). 104 places in 13 files. Ids, classes, file names, the `?constellate=1` address and the script names are unchanged. **Not changed:** the About page, where the name stands in John's own prose, and the noun "constellation" for what a reader makes.
+- **Opening state.** The panel opens on "How can films encounter each other?" and three steps (Open a film and press ＋ Cite; Cite a second film; Say how the two meet), with "Or draw a line to add films". The name fields, the count and Save wait until a film is cited; "More" stays, so saved work can be reopened.
+- **Plainer words.** "Link films" is "Connect two films"; "Read this thread" is "Play"; "Organize current thread" is "Reorder"; "Other constellations and threads" is "More". The thread's name is tucked away while there is one thread. "Share constellation" is unchanged.
+- **The panel ends above the film strip** when the two would overlap (`fitConnect`), and scrolls inside itself.
+- Check changed: `mobile-first-paint.py` accepts either name for the active menu item.
+- Local runs passed: `globe-discovery.py`, `globe-independent.py` (discovery), `constellate-return.py`. Every changed file's cache version has a `-k` added.
