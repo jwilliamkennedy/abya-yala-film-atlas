@@ -540,3 +540,4 @@ John: "on the map add a shortcut to flip the globe above existing globe center b
 - "Flip" was read as south-up, after the agreed and unbuilt "turning the globe … so north need not be at the top" (26 Nov). The other reading, turning to the far side of the Earth, is not built.
 - Shown only on the detailed globe; the fallback drawing does not turn.
 - Local run with the full scene: flipped, dragged (the land under the pointer follows it), chose a land, Opening view, flipped back; no errors. `globe.js?v=95-flip`, `globe-experiment.css?v=111-flip`.
+- **Flip promoted to Main** at 3:40 pm on John's word ("push the button to main"). The globe checks had passed on 0aa338d; Site check on it was still waiting its turn.
