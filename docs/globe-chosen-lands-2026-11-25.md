@@ -403,3 +403,14 @@ John: "Land, Sovereignty, Knowledge, Relationality, Expressiveness. Make those t
 - Spanish, Portuguese and French: Tierra, Soberanía, Saberes, Relacionalidad, Expresividad · Terra, Soberania, Saberes, Relacionalidade, Expressividade · Territoire, Souveraineté, Savoirs, Relationalité, Expressivité (for John to check).
 - To make it permanent the family names change in the research repo's vocabulary; that needs push access there.
 - Local runs passed: `globe-independent.py` (terrain, discovery), `globe-discovery.py`, the browser compatibility script. `globe.js` and the translation file versions have `-f` added.
+
+## Five on the bar (28 Nov, 11:45 pm, beta only)
+John: "The menu needs 5 items. Here is overloaded. Search is Find. Encounter is good."
+- **The bar reads: Here · Themes · Genres · Find · Encounter.** Each holds one thing.
+- **Here**: the filmmakers of the lands in view, by name, with the languages in their films. Six rows; no pills.
+- **Themes**: the five family pills, the drum, and the grid of stills once a theme is chosen.
+- **Genres**: form, length and years, as before the merge.
+- **Find**: the search panel, named Find again.
+- The summary of genres and themes for the lands in view is removed (`renderToldHere`); Surprise and Draw stay tucked.
+- The browser compatibility check now expects five buttons in use.
+- Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, the browser compatibility script at desktop and phone-landscape sizes. `globe.js`, `globe-experiment.css` and the translation file versions have `-5` added.

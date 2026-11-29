@@ -1474,3 +1474,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-go{width:100%;min-height:36px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;background:transparent!important;color:var(--p-ink)!important;font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
 #atlas-rotational-globe[data-layout=compact] .globe-here-who{display:none}
 #atlas-rotational-globe .globe-primary #globe-theme-toggle{order:-1}
+
+/* Five on the bar (John, 28 Nov): Here · Themes · Genres · Find · Encounter. Each holds one thing. */
+#atlas-rotational-globe .globe-primary #globe-theme-toggle{order:0}
