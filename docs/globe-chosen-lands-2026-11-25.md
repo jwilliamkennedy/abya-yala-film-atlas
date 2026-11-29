@@ -414,3 +414,8 @@ John: "The menu needs 5 items. Here is overloaded. Search is Find. Encounter is 
 - The summary of genres and themes for the lands in view is removed (`renderToldHere`); Surprise and Draw stay tucked.
 - The browser compatibility check now expects five buttons in use.
 - Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, the browser compatibility script at desktop and phone-landscape sizes. `globe.js`, `globe-experiment.css` and the translation file versions have `-5` added.
+
+## Here names no lands (28 Nov, midnight, beta only)
+John: "No, you're not supposed to use Lands." / "YOu used lands in Here."
+- **Here** lists filmmakers by name, nearest the centre of the view first, each with a count of their films, and the languages in the films in view. It no longer names, counts or lists lands, and "Go to another land" is gone.
+- Local runs passed: `globe-independent.py` (discovery) and the browser compatibility script. `globe.js` and the translation file versions have `-n2` added.

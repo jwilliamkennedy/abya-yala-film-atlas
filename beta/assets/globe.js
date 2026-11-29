@@ -1369,15 +1369,17 @@ function landsInView(){const all=points.filter(p=>matchingFilms(p.id).length);if
  for(const p of all){const x=p.coord[0],y=p.coord[1],lb=y*rad,d=Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos((x-c.lng)*rad))))/rad;if(d<=reach)out.push([p,d]);}
  return out.sort((a,b)=>a[1]-b[1]);}
 function renderWho(force=false){
- const panel=$('#globe-who-panel');if(!panel||panel.hidden)return;const lands=landsInView(),chosen=featured?.land||'',key=JSON.stringify([lands.slice(0,6).map(v=>v[0].id),lands.length,chosen,filterKey()]);if(!force&&key===whoKey&&panel.childElementCount)return;whoKey=key;panel.replaceChildren();
- const head=el('div','globe-who-head');head.append(el('strong',null,'Here'),el('small',null,'Filmmakers from '+lands.length+(lands.length===1?' land':' lands')+' in view'));panel.append(head);
- {const langs=new Map();for(const v of lands)for(const f of C().globeLandCatalogFilms(v[0].id))for(const l of (exactFacet(f).l||[]))langs.set(l,(langs.get(l)||0)+1);const top=[...langs].sort((a,b)=>b[1]-a[1]);if(top.length)panel.append(el('p','globe-who-langs','Languages in the films here: '+top.slice(0,8).map(x=>x[0]).join(' · ')+(top.length>8?' · and '+(top.length-8)+' more':'')));}
+ // Here names filmmakers and languages, nearest the centre of the view first. It does not name, count or list lands (John, 28 Nov).
+ const panel=$('#globe-who-panel');if(!panel||panel.hidden)return;const near=landsInView(),makers=new Map(),langs=new Map(),seen=new Set();
+ for(const v of near){for(const f of matchingFilms(v[0].id)){if(!f.maker)continue;let m=makers.get(f.maker);if(!m){m={at:v[0].id,films:new Set()};makers.set(f.maker,m);}m.films.add(f.id);}
+  for(const f of C().globeLandCatalogFilms(v[0].id)){if(seen.has(f.id))continue;seen.add(f.id);for(const l of (exactFacet(f).l||[]))langs.set(l,(langs.get(l)||0)+1);}}
+ const rows=[...makers].slice(0,6),key=JSON.stringify([rows.map(r=>[r[0],r[1].films.size]),makers.size,langs.size,filterKey()]);if(!force&&key===whoKey&&panel.childElementCount)return;whoKey=key;panel.replaceChildren();
+ const head=el('div','globe-who-head');head.append(el('strong',null,'Here'),el('small',null,'Filmmakers in view'));panel.append(head);
+ {const top=[...langs].sort((a,b)=>b[1]-a[1]);if(top.length)panel.append(el('p','globe-who-langs','Languages in the films here: '+top.slice(0,8).map(x=>x[0]).join(' · ')+(top.length>8?' · and '+(top.length-8)+' more':'')));}
  const list=el('div','globe-who-list');
- for(const v of lands.slice(0,6)){const q=v[0],films=matchingFilms(q.id),makers=[...new Set(films.map(f=>f.maker).filter(Boolean))],row=button('',()=>gotoLand(q.id),'globe-who-land');if(q.id===chosen)row.setAttribute('aria-current','true');
-  row.append(el('span','globe-who-name',makers.slice(0,3).join(', ')+(makers.length>3?' and '+(makers.length-3)+' more':'')),el('small',null,films.length+(films.length===1?' film':' films')),el('small','globe-who-makers',q.name));list.append(row);}
- if(!lands.length)list.append(el('p','globe-collection-info','No land with films is in view. Turn the globe.'));panel.append(list);
- if(lands.length>6)panel.append(el('p','globe-who-more','and '+(lands.length-6)+' more; come closer to see them'));
- panel.append(button('Go to another land',()=>surprise(),'globe-who-go'));
+ for(const [name,m] of rows){const row=button('',()=>gotoLand(m.at),'globe-who-land');row.append(el('span','globe-who-name',name),el('small',null,m.films.size+(m.films.size===1?' film':' films')));list.append(row);}
+ if(!rows.length)list.append(el('p','globe-collection-info','No films in view. Turn the globe.'));panel.append(list);
+ if(makers.size>6)panel.append(el('p','globe-who-more','More filmmakers appear as you come closer.'));
 }
 // Two films side by side, as they are when a reader is asked how they meet.
 const pairSkipped=new Set();let clearArmed=false;
