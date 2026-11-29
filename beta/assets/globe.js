@@ -1670,6 +1670,8 @@ function journeyControls(film){if(!readingJourney)return null;const cur=collecti
  return box;}
 function renderCollection(force=false){
  const panel=$('#globe-collection-panel'),toggle=$('#globe-collection-toggle'),cur=collectionState();if(!panel||!toggle||!cur)return;
+ // Play belongs to the encounters it was started in. When the reader moves to other encounters its bar leaves the film panel at once, not at the panel's next redraw.
+ if(readingJourney&&readingJourney.collection!==cur.id){readingJourney=null;live?.getSource('journey-arc')?.setData(emptyGeo());$('#globe-encounter > .globe-reading-journey')?.remove();focusKey='';}
  const films=cur.items.filter(x=>x.type==='film'),summary=collectionSummary();
  const label=(drawingLink?'Linking':'Encounter')+(films.length?' ('+films.length+')':'');if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-label',drawingLink?'Linking films':label);
  const key=JSON.stringify([cur.id,cur.name,cur.activeThread,cur.threads.map(t=>[t.id,t.name,t.visible,t.items,t.notes]),cur.items,cur.links,cur.pins,summary.saved,store().state.collections.map(c=>[c.id,c.name,store().saved(c.id)]),drawingLink,linkFrom,linkTo,collectionNotice,starGroup]);
