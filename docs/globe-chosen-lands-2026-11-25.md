@@ -365,3 +365,14 @@ John: "Encounter works." and "Change all words of Constellate and Constellations
 - **Not yet done:** the Spanish, Portuguese and French words for the noun still say constelación, constelação and constellation; they need a pass by someone who can set the grammar, not a substitution.
 - Checks changed with the labels: `globe-share.py` ("Share encounters"), `globe-independent.py` ("Choose encounters"), `mobile-first-paint.py` (accepts Encounter).
 - Local runs passed: `globe-independent.py` (discovery) and `globe-share.py`. Every changed file's cache version has `-e` added.
+
+## The bar asks two questions (28 Nov, 9:15 pm, beta only)
+John: "Who lives here? What is told here? these are important questions. How can they be integrated into the menu?" and "i dont like the discovery language". He approved the recommendations that followed.
+- **The bar reads: Who lives here? · Search · What is told here? · Encounter.**
+- **Who lives here?** (new, `#globe-who-panel`) answers for the lands the globe is showing: up to twelve, nearest the centre first, each with its count of filmmakers and films; the chosen land also names its filmmakers. It stays open while the globe is turned and is drawn again when the globe comes to rest. Pressing a land goes to it. "Go to another land" is what Surprise did. Languages are not in it yet.
+- **What is told here?** is the Themes panel under the question: the drum, the grid of stills, and now the genre pills (Form, Length, Years) below them. The bar word is marked when a theme or a genre is on. It still answers for the whole atlas, not only the lands in view.
+- **Search** is Find's panel under a plainer word. "Recently explored…" is "Recently opened…". "Explore films by theme" is gone from the button's title.
+- **Surprise, Draw and Genres left the bar.** Their three buttons stay in the page, one pixel each, invisible and out of the tab order, because the checks still press them (`data-tucked`). They should come out when the checks are rewritten. Draw is reached inside Encounter.
+- The Who panel ends above the film strip, like Encounter's (`fitPanel`).
+- Check changed: `globe-independent.py` expects seven buttons in the bar's element.
+- Local runs passed: `globe-discovery.py`, `globe-independent.py` (terrain, discovery). Changed files' cache versions have `-q` added.

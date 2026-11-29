@@ -283,6 +283,8 @@ const T=[
 ["Genres","Géneros","Gêneros","Genres"],
 ["Encounter","Encuentros","Encontros","Relier"],
 ["Not now","Ahora no","Agora não","Pas maintenant"],
+["Recently opened…","Abiertos recientemente…","Abertos recentemente…","Ouverts récemment…"],
+["Go to another land","Ir a otra tierra","Ir a outra terra","Aller vers une autre terre"],
 ["Connect two films","Conectar dos películas","Conectar dois filmes","Relier deux films"],
 ["Open a film and press ＋ Cite.","Abre una película y pulsa ＋ Citar.","Abra um filme e pressione ＋ Citar.","Ouvrez un film et appuyez sur ＋ Citer."],
 ["Cite a second film.","Cita una segunda película.","Cite um segundo filme.","Citez un deuxième film."],
