@@ -2074,7 +2074,7 @@ function buildDrum(first){
  win.append(cyl);body.append(perfs[0].w,win,perfs[1].w);root.append(body);tabs.id='globe-theme-families';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Theme families');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,d={root,tabs,fi:0,pos:0,target:0,raf:0,timer:0,count:first.options.length},kept=fams.map(()=>0);
  const list=()=>fams[d.fi].themes,now=()=>list()[mod(d.target,list().length)];
- const tabButtons=fams.map((g,i)=>{const b=button(g.f,()=>d.family(i,true),'globe-family-pill');b.setAttribute('aria-pressed','false');tabs.append(b);return b;});
+ const tabButtons=fams.map((g,i)=>{const b=button(window.AtlasI18n?.family?.(g.f)||g.f,()=>d.family(i,true),'globe-family-pill');b.setAttribute('aria-pressed','false');tabs.append(b);return b;});
  const place=(e,a,strength=1)=>{const c=Math.cos(a*Math.PI/180);e.style.transform='rotateX('+(-a).toFixed(2)+'deg) translateZ('+R+'px)';e.style.opacity=c>0?(Math.pow(c,1.5)*strength).toFixed(2):'0';};
  d.render=()=>{const themes=list(),n=themes.length,base=Math.round(d.pos),chosen=first.value;
   items.forEach((e,i)=>{const idx=base+i-4,name=themes[mod(idx,n)];if(e.dataset.name!==name){e.dataset.name=name;e.dataset.len=name.length>40?'xl':'';e.textContent=name;}e.dataset.slot=String(idx===d.target);e.dataset.on=String(idx===d.target&&chosen===name);place(e,(idx-d.pos)*STEP);});

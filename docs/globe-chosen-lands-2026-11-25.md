@@ -395,3 +395,11 @@ John: "You took my questions too literally for the mock up"; "Peoples goes back 
 ## Browser compatibility check (28 Nov, 10:30 pm, no change to the site)
 - The check had failed on the last three pushes (d7258db, 24afb68, 311122f): it expected six bar buttons and found seven once the Who button was added and then tucked. It now counts the buttons in use (Here, Search, Encounter) and still requires all of them in view.
 - Local runs passed at 1440×900 and at 844×390 with touch and reduced motion. No asset changed, so no version was bumped.
+
+## Five families, one word each (28 Nov, 11 pm, beta only)
+John: "Land, Sovereignty, Knowledge, Relationality, Expressiveness. Make those the themes, if you concur they're better."
+- The five theme families are shown as **Land · Sovereignty · Knowledge · Relationality · Expressiveness** on the globe, Themes, Watch and the flat map (pills, headings, theme menus).
+- The data keeps its longer keys (Land and Environment, and so on) in `film-facets`, `atlas-data.js` and `watch-data.js`; the shown word is set in one place, `FAMILY` in `i18n-20261107.js`, which now also runs in English. The Data page still describes the keys as they are in the files.
+- Spanish, Portuguese and French: Tierra, Soberanía, Saberes, Relacionalidad, Expresividad · Terra, Soberania, Saberes, Relacionalidade, Expressividade · Territoire, Souveraineté, Savoirs, Relationalité, Expressivité (for John to check).
+- To make it permanent the family names change in the research repo's vocabulary; that needs push access there.
+- Local runs passed: `globe-independent.py` (terrain, discovery), `globe-discovery.py`, the browser compatibility script. `globe.js` and the translation file versions have `-f` added.
