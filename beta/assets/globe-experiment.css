@@ -1477,3 +1477,34 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 
 /* Five on the bar (John, 28 Nov): Here · Themes · Genres · Find · Encounter. Each holds one thing. */
 #atlas-rotational-globe .globe-primary #globe-theme-toggle{order:0}
+
+/* The bar, piece by piece (John, 28 Nov): Filmmakers · Themes · Genres · Find · Encounter.
+   Five equal cells, so no word moves when another is translated. One ochre thread means "on" and nothing else uses it. A hairline sets Encounter apart. */
+#atlas-rotational-globe:not([data-layout=compact]) .globe-guide .globe-primary{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;padding:0 8px!important;align-items:stretch}
+#atlas-rotational-globe:not([data-layout=compact]) .globe-guide .globe-primary button:not([data-tucked]){width:100%;min-width:0!important;margin:0!important;padding:0 2px!important}
+#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked]){position:relative;text-align:center;white-space:nowrap;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--p-muted)!important;transition:color .16s ease-out}
+#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked]):hover,#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked])[aria-expanded=true]{color:var(--p-ink)!important}
+#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked])::after{content:"";position:absolute;left:50%;bottom:7px;width:24px;height:2px;margin-left:-12px;border-radius:2px;background:#b3883f;transform:scaleX(0);transition:transform .16s ease-out}
+#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked])[aria-expanded=true]::after{transform:scaleX(1)}
+#atlas-rotational-globe .globe-guide .globe-primary button:not([data-tucked]):focus-visible{outline:2px solid #b3883f;outline-offset:-6px;border-radius:999px!important}
+#atlas-rotational-globe .globe-guide .globe-primary #globe-collection-toggle::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:var(--p-line)}
+@media (prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-guide .globe-primary button::after{transition:none}}
+/* Panels carry no title: the bar already says the word. A state line sits under the control and appears only when something is chosen. */
+#atlas-rotational-globe .globe-theme-head{margin:0 0 12px;min-height:28px}
+#atlas-rotational-globe .globe-theme-head[hidden]{display:none!important}
+#atlas-rotational-globe #globe-more-panel .globe-genre-head{display:flex;align-items:center;min-height:28px;margin:6px 0 0}
+#atlas-rotational-globe #globe-more-panel .globe-genre-head>small{font-size:12.5px;font-variant-numeric:tabular-nums}
+#atlas-rotational-globe #globe-more-panel button.globe-genre-pill em{display:none}
+#atlas-rotational-globe #globe-more-panel #globe-csv-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Filmmakers: names first, in serif; a count shows only for the row under the pointer or focus; languages beneath. */
+#atlas-rotational-globe #globe-who-panel{padding:8px 8px 12px!important}
+#atlas-rotational-globe #globe-who-panel .globe-who-list{display:grid;gap:0;margin:0}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land{min-height:44px!important;padding:0 12px!important;align-items:center;border-radius:0!important}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land+button.globe-who-land{box-shadow:inset 0 1px 0 var(--p-line)}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land:hover{background:var(--p-fill)!important}
+#atlas-rotational-globe #globe-who-panel .globe-who-name{font:400 17px/1.25 Georgia,"Times New Roman",serif;color:var(--p-ink);text-align:left}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land>small{font:400 12px/1.3 var(--ui-sans,system-ui,sans-serif);color:var(--p-muted);white-space:nowrap;opacity:0;transition:opacity .16s ease-out}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land:hover>small,#atlas-rotational-globe #globe-who-panel button.globe-who-land:focus-visible>small{opacity:1}
+#atlas-rotational-globe #globe-who-panel .globe-who-more{margin:10px 12px 0;font-size:12px;color:var(--p-muted)}
+#atlas-rotational-globe #globe-who-panel .globe-who-langs{margin:12px 12px 0;padding:12px 0 0;border-top:1px solid var(--p-line);font-size:12.5px;line-height:1.55;color:var(--p-muted)}
+#atlas-rotational-globe #globe-who-panel .globe-who-langs>small{display:block;margin:0 0 3px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}

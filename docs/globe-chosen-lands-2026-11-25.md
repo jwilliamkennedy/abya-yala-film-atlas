@@ -419,3 +419,13 @@ John: "The menu needs 5 items. Here is overloaded. Search is Find. Encounter is 
 John: "No, you're not supposed to use Lands." / "YOu used lands in Here."
 - **Here** lists filmmakers by name, nearest the centre of the view first, each with a count of their films, and the languages in the films in view. It no longer names, counts or lists lands, and "Go to another land" is gone.
 - Local runs passed: `globe-independent.py` (discovery) and the browser compatibility script. `globe.js` and the translation file versions have `-n2` added.
+
+## Filmmakers, and the bar piece by piece (29 Nov, 12:30 am, beta only)
+John: "Here is vague. Come on be less muddy."
+- **The bar reads: Filmmakers · Themes · Genres · Find · Encounter.** "Here" is gone: its referent was the camera frame. The first item now names what its panel holds.
+- **Bar**: five equal cells, so no word moves in translation; one ochre thread under the word means "on" and nothing else uses it; a hairline sets Encounter apart; Left and Right move along the bar.
+- **Panels carry no title.** The bar already says the word. A state line sits under the control and appears only when something is chosen (Themes: films in the theme and Clear; Genres: the filter count and Clear). The theme line no longer counts lands.
+- **Filmmakers**: six names in serif, nearest the centre of the view first; pressing a name opens one of that filmmaker's films; the film count shows only for the row under the pointer or focus; languages beneath.
+- **Genres**: no numbers on the pills; the count for the word under the pointer or focus shows in the state line.
+- Phone keeps its one-row bar.
+- Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, the browser compatibility script at desktop and phone-landscape sizes. `globe.js` and `globe-experiment.css` versions have `-b` added.
