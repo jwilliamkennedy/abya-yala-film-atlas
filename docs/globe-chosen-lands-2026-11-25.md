@@ -391,3 +391,7 @@ John: "You took my questions too literally for the mock up"; "Peoples goes back 
 - The separate "Who lives here?" panel is no longer on the bar (its button is tucked with the other three).
 - Every menu panel now ends above the film strip when the two would overlap and never runs past the footer (`fitPanel`), scrolling inside itself.
 - Local runs passed: `globe-independent.py` (terrain, discovery). `globe.js` and `globe-experiment.css` versions have `-h` added.
+
+## Browser compatibility check (28 Nov, 10:30 pm, no change to the site)
+- The check had failed on the last three pushes (d7258db, 24afb68, 311122f): it expected six bar buttons and found seven once the Who button was added and then tucked. It now counts the buttons in use (Here, Search, Encounter) and still requires all of them in view.
+- Local runs passed at 1440×900 and at 844×390 with touch and reduced motion. No asset changed, so no version was bumped.
