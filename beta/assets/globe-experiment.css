@@ -1586,3 +1586,15 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-encounter .globe-featured .globe-film-title{font:400 24px/1.14 Georgia,"Times New Roman",serif!important;letter-spacing:0!important;color:var(--p-ink)!important;text-align:left;white-space:normal!important;height:auto!important}
 #atlas-rotational-globe #globe-encounter .globe-credit-details .globe-encounter-evidence{margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #atlas-rotational-globe #globe-encounter .globe-credit-details>details.globe-overlap{margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--p-line)}
+/* 29 Nov: the Earth's edge. Shade inside it and a haze outside it in the sea's own blue-grey, so the globe is a lit body the page shares a colour with, not a cut-out on paper. --limb-x, --limb-y and --limb-r are set from the map as it moves. */
+#atlas-rotational-globe{--limb-haze:62,92,134;--limb-haze-far:120,146,180}
+#atlas-rotational-globe.globe-night,html[data-reading-theme="night"] #atlas-rotational-globe{--limb-haze:104,146,216;--limb-haze-far:72,112,190}
+#atlas-rotational-globe.globe-live[data-limb=on] #globe-live-map{background:radial-gradient(circle at var(--limb-x) var(--limb-y),rgba(var(--limb-haze),0) calc(var(--limb-r) - 1px),rgba(var(--limb-haze),.46) var(--limb-r),rgba(var(--limb-haze),.22) calc(var(--limb-r)*1.045),rgba(var(--limb-haze-far),.09) calc(var(--limb-r)*1.14),rgba(var(--limb-haze-far),0) calc(var(--limb-r)*1.34)),var(--p-ground)}
+#globe-limb{position:absolute;inset:0;pointer-events:none;display:none}
+#atlas-rotational-globe.globe-live[data-limb=on] #globe-limb{display:block;opacity:var(--limb-a,1);background:radial-gradient(circle at var(--limb-x) var(--limb-y),rgba(6,14,30,0) calc(var(--limb-r)*.6),rgba(6,14,30,.08) calc(var(--limb-r)*.8),rgba(6,14,30,.26) calc(var(--limb-r)*.94),rgba(6,14,30,.44) calc(var(--limb-r) - .5px),rgba(6,14,30,0) calc(var(--limb-r) + 1px))}
+/* Stills on the globe at rest: smaller than the close-in thumbnails, no count, the caption on hover or focus, and a slow fade as one film gives way to the next. */
+#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{width:92px;height:66px;box-shadow:0 8px 22px rgba(6,14,30,.45);transition:opacity .6s ease,transform .6s ease,border-color .15s ease}
+#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:hover,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:focus-visible{transition:opacity .25s ease,transform .18s ease,border-color .15s ease}
+#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb-count{display:none}
+@media(max-width:760px){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{width:60px;height:44px}}
+@media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{transition:none}}

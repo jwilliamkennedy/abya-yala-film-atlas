@@ -575,8 +575,8 @@ let hoverShown='';
  }
  function failLive(reason){
   if(!active)return;liveFailure=String(reason||'');clearStarDrag();console.warn('Native globe unavailable; using local fallback',reason);const focused=!!liveHost?.contains(document.activeElement);if(liveReady&&live){try{readLiveCamera();}catch{}}stopWheel();zoomListeners?.abort();zoomListeners=null;
-  clearTimeout(liveTimer);liveReady=false;try{live?.remove();}catch{}live=null;liveHost?.remove();liveHost=null;activeMapPointers.clear();requestedPitch=0;
-  host?.classList.remove('globe-live','globe-revealed');landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');$('#globe-landscape').hidden=true;updateMapCredits();if(focused)canvas.focus({preventScroll:true});const e=$('#globe-detail-status');if(e)e.textContent='Overview only · detailed map unavailable';movement();draw();showFirstScene('overview');loadRelief();scheduleSettle(100);
+  clearTimeout(liveTimer);liveReady=false;for(const m of thumbMarkers.values()){try{m.remove();}catch{}}thumbMarkers.clear();farShown=[];thumbHover=0;try{live?.remove();}catch{}live=null;liveHost?.remove();liveHost=null;activeMapPointers.clear();requestedPitch=0;
+  host?.classList.remove('globe-live','globe-revealed');limbKey='';if(host)host.dataset.limb='off';landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');$('#globe-landscape').hidden=true;updateMapCredits();if(focused)canvas.focus({preventScroll:true});const e=$('#globe-detail-status');if(e)e.textContent='Overview only · detailed map unavailable';movement();draw();showFirstScene('overview');loadRelief();scheduleSettle(100);
   // A way back. After a slow start the detailed globe is tried once more by itself; after any failure it can be asked for again.
   const again=$('#globe-live-retry');if(again)again.hidden=false;clearTimeout(retryTimer);if(/timeout|stabilize/i.test(liveFailure)&&liveRetries<1){liveRetries++;retryTimer=setTimeout(()=>retryLive(false),4000);}
  }
@@ -592,7 +592,7 @@ let hoverShown='';
    liveBaseZoom=overviewBase(W,H);
    const ambient=ambientLandData();const style={version:8,projection:{type:['interpolate',['linear'],['zoom'],5,'vertical-perspective',7,'mercator']},sky:siteNight()?SKY_SITE_NIGHT:SKY_DAY,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
     earth:{type:'geojson',data:{type:'Feature',properties:{},geometry:planarRings(geoPolygon(earthParts||earth))}},
-    marble:{type:'raster',tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
+    marble:{type:'raster',tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
     rivers:{type:'geojson',data:new URL('assets/rivers-ne-50m.geojson',document.baseURI).href},
     places:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'OpenStreetMap contributors / OpenFreeMap'},
     'native-ambient':{type:'geojson',data:ambient,tolerance:.375,buffer:64,maxzoom:12},
@@ -605,11 +605,11 @@ let hoverShown='';
    },layers:[
     {id:'sea',type:'background',paint:{'background-color':'#4f6f99'}},
     {id:'fallback-land',type:'fill',source:'earth',paint:{'fill-color':'#56614a'}},
-    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320}},
-    // A sea wash over Blue Marble's dark ocean: lighter water, land unchanged, the coast from OpenStreetMap.
-    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#566d8f','fill-opacity':.82,'fill-antialias':false}},
+    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320,'raster-brightness-min':.06,'raster-saturation':.12,'raster-contrast':.06}},
+    // A thin sea wash over Blue Marble's ocean: the water is lifted to blue-grey and the sea floor's depth still shows through it. Land unchanged, the coast from OpenStreetMap.
+    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#7d9cc2','fill-opacity':.38,'fill-antialias':false}},
     // Web map imagery stops at 85 degrees. These two caps carry the Arctic Ocean's washed colour and Antarctica's ice up to the poles, where a pale disc used to show.
-    {id:'pole-caps',type:'fill',source:'pole-caps',paint:{'fill-color':['match',['get','pole'],'n','#495a7c','#eceef2'],'fill-antialias':false}},
+    {id:'pole-caps',type:'fill',source:'pole-caps',paint:{'fill-color':['match',['get','pole'],'n','#3b5a8c','#eceef2'],'fill-antialias':false}},
     {id:'lake-context',type:'fill',source:'places','source-layer':'water',minzoom:6,filter:['==',['get','class'],'lake'],paint:{'fill-color':'#2d4f86','fill-opacity':['interpolate',['linear'],['zoom'],6,0,6.8,.9]}},
     {id:'river-context',type:'line',source:'places','source-layer':'waterway',minzoom:7,filter:['==',['get','class'],'river'],paint:{'line-color':'#8fb8d8','line-opacity':['interpolate',['linear'],['zoom'],7,0,7.8,.8],'line-width':['interpolate',['linear'],['zoom'],7,.35,12,1.4]}},
     {id:'ne-rivers',type:'line',source:'rivers',minzoom:3.5,maxzoom:7.5,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#8fb8d8','line-opacity':['interpolate',['linear'],['zoom'],3.5,0,4.5,.85,7,.85,7.5,0],'line-width':['interpolate',['linear'],['zoom'],3.5,.6,7,1.6]}},
@@ -683,13 +683,13 @@ let hoverShown='';
     const hLat=clamp(center[1],-LAT_WALL,LAT_WALL),target={center:[wrap(center[0]),hLat],zoom:clamp(mapZoomFor(zoom,hLat),minMapZoom(hLat),live.getMaxZoom())};
     target.pitch=target.zoom>5.4?Math.min(requestedPitch,42*clamp((target.zoom-5.4)/1.6,0,1)):0;requestedPitch=0;landscape=target.pitch>0;$('#globe-landscape').setAttribute('aria-pressed',String(landscape));
     const focused=document.activeElement===canvas;
-    draw();atlasFlight=true;live.jumpTo(target,{atlasFlight:true});liveReady=true;startup.handoff=nowMs();host.classList.add('globe-live');readLiveCamera();installZoom();
+    draw();atlasFlight=true;live.jumpTo(target,{atlasFlight:true});liveReady=true;startup.handoff=nowMs();host.classList.add('globe-live');readLiveCamera();installZoom();installLimb();
     canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true');if(focused)live.getCanvas().focus({preventScroll:true});
     syncTerrain();syncLandVisibility();settle();updateLive();updateDetailStatus(true);
     // Wait for a rendered frame with local geometry, not remote imagery or global idle.
     const map=live,core=['earth','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
     let revealed=false,stableSince=null,stableSignature='',stableFrames=0;
-    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);}
+    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);setTimeout(updateThumbs,600);if(!stillTimer)stillTimer=setInterval(turnStill,4200);}
     function check(){
      if(revealed||!active||live!==map)return;
      const t=nowMs(),elapsed=t-startup.handoff,local=core.every(id=>map.isSourceLoaded(id));
@@ -716,7 +716,7 @@ let hoverShown='';
     awaitFrame();
     /* Initial theme already applied in overview; preserve visitor choices. */
     restoreEncounter();
-    live.on('render',()=>{const t=nowMs();if(lastRender&&t-lastRender<250){frameTimes.push(t-lastRender);if(frameTimes.length>120)frameTimes.shift();}lastRender=t;});
+    live.on('render',()=>{updateLimb();const t=nowMs();if(lastRender&&t-lastRender<250){frameTimes.push(t-lastRender);if(frameTimes.length>120)frameTimes.shift();}lastRender=t;});
     live.on('zoom',()=>{inputStats.zoomEvents++;inputStats.lastAfter=live.getZoom();});
     live.addControl(new ml.ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
     // Keep the default overhead view. An explicit landscape button exposes the actual mesh.
@@ -728,7 +728,7 @@ let hoverShown='';
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
     live.on('zoomend',()=>updateClusters());live.on('moveend',()=>updateThumbs());
     live.on('moveend',()=>{if(!liveReady)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
-    installStarDrawing();installGather();{const n=new URLSearchParams(location.search).get('nodes')||'shadow';if(n!=='default')nodeStyle(n);}
+    installStarDrawing();installGather();{const n=new URLSearchParams(location.search).get('nodes')||'ochre';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
      const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],land=gatherMode?null:landAt(xy);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land){tip.hidden=true;return;}{const n=cinemaStats(matchingFilms(land.id)).films;tip.textContent=land.name+(n?' · '+n+(n===1?' film':' films'):'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',()=>{tip.hidden=true;hoverLand('');});}
@@ -757,6 +757,8 @@ let hoverShown='';
  updateProjection();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
  ctx.fillStyle=siteNight()?'#0f1830':'#f4f5f6';ctx.fillRect(0,0,W,H);
  const r=radius(),ocean=ctx.createRadialGradient(W/2-r*.25,H/2-r*.3,0,W/2,H/2,r);
+ // Once the overview's Earth is larger than its box, the box is cut to a circle the size the detailed globe's edge would have, so the Earth keeps a round edge and the two globes meet at one size.
+ {const m=Math.min(W,H),clip=r>m/2?'circle('+Math.max(limbRadius(Math.log2(.4805*m*zoom*2*Math.PI/512),0,H),m/2).toFixed(1)+'px at 50% 50%)':'';if(canvas.style.clipPath!==clip)canvas.style.clipPath=clip;}
  ocean.addColorStop(0,'#6a89ad');ocean.addColorStop(.72,'#55759d');ocean.addColorStop(1,'#3f5d85');
  shape(sphere,ocean,null);shape(earth,'#56614a',null);
  if(relief){try{relief.draw();}catch(e){reliefState='unavailable';relief.dispose();relief=null;}}
@@ -1091,7 +1093,7 @@ function stageEntries(land,film){
  if(reel?.items.some(v=>v.film.id===film.id))return reel.items;
  return stageFilms(land).map(f=>({film:f,land}));
 }
-function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
+function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;setTimeout(updateThumbs,0);d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
 function stageInitials(title){return String(title||'').split(/[\s/]+/).filter(w=>/^[\p{L}\p{N}]/u.test(w)).slice(0,2).map(w=>[...w][0].toUpperCase()).join('')||'·';}
 function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
 function stageStep(delta,play=false){
@@ -1292,6 +1294,26 @@ let nightOn=false,nightDay=null;
 // By day the globe stands on the page's own paper; the dark sky belongs to Encounter's night.
 const SKY_DAY={'sky-color':'#f4f5f6','horizon-color':'#c3ced6','fog-color':'#dfe5e9','atmosphere-blend':['interpolate',['linear'],['zoom'],0,.24,5,.10,8,0],'horizon-fog-blend':.25,'sky-horizon-blend':.45,'fog-ground-blend':.15},SKY_NIGHT={...SKY_DAY,'sky-color':'#060a14','horizon-color':'#40566a','fog-color':'#1b2733'},SKY_SITE_NIGHT={...SKY_DAY,'sky-color':'#0f1830','horizon-color':'#4a5f86','fog-color':'#22304f'};
 const siteNight=()=>document.documentElement.dataset.readingTheme==='night';
+// The Earth's edge on screen: where its centre is and how wide it stands, for the shade inside the edge and the haze outside it (drawn in CSS).
+// The map's globe is seen from one and a half frame-heights above the ground, so its edge stands nearer than its radius: r = 1.5hR / sqrt(3hR + 2.25h^2).
+let limbKey='';
+function limbRadius(mapZoom,lat,h){const R=512*Math.pow(2,mapZoom)/(2*Math.PI*Math.max(.05,Math.cos(lat*Math.PI/180)));return 1.5*h*R/Math.sqrt(3*h*R+2.25*h*h);}
+function updateLimb(){
+ if(!host)return;let key='off';
+ if(liveReady&&live){const z=live.getZoom(),c=live.getCenter(),h=live.getCanvas().clientHeight;
+  if(h&&z<5&&live.getPitch()<1){const q=live.project(c),half=v=>Math.round(v*2)/2;key=[half(q.x),half(q.y),half(limbRadius(z,c.lat,h)),Math.round(clamp((5-z)/.6,0,1)*20)/20].join(',');}}
+ if(key===limbKey)return;limbKey=key;
+ if(key==='off'){host.dataset.limb='off';return;}
+ const [x,y,r,a]=key.split(',');host.style.setProperty('--limb-x',x+'px');host.style.setProperty('--limb-y',y+'px');host.style.setProperty('--limb-r',r+'px');host.style.setProperty('--limb-a',a);host.dataset.limb='on';
+}
+function installLimb(){if(!live)return;const c=live.getCanvas();if(!c.parentNode.querySelector('#globe-limb')){const d=el('div');d.id='globe-limb';d.setAttribute('aria-hidden','true');c.after(d);}limbKey='';updateLimb();}
+// The opening view. The Earth runs off the top and bottom of the frame (its edge stands about 1.18 frame-heights across), so the page opens on the Americas and not on a ball set on paper.
+// On an upright phone it runs off the sides. The whole Earth is still one zoom-out away.
+function openingScale(){
+ if(!W||!H)return 1;
+ const sigma=W>=H?.59:Math.min(.59,Math.max(1.5*W,.8*H)/(2*H)),s2=sigma*sigma,rho=(3*s2+Math.sqrt(9*s2*s2+20.25*s2))/4.5;
+ return clamp(rho*H/(.4805*Math.min(W,H)),1,2.6);
+}
 function applySky(){if(!liveReady||!live)return;try{live.setSky(nightOn?SKY_NIGHT:siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
 new MutationObserver(()=>{if(active){applySky();renderSoon();}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-theme']});
 // Connect's view is dusk, not night (John, 26 Nov: "too dark to even work"): the sky stays dark, the land stays readable and the film lights stay bright.
@@ -1348,7 +1370,10 @@ const NODE_STYLES={
   // 13 ember: a grain of light inside its pool at every scale; the pool draws in as you come closer
   ember:F=>({'cinema-glow':{'circle-color':['get','tone'],'circle-blur':1,'circle-radius':['interpolate',['linear'],['zoom'],1,['interpolate',['linear'],F,1,8,100,18],6,['interpolate',['linear'],F,1,6,100,10]],'circle-opacity':['interpolate',['linear'],['zoom'],2.6,['case',M,.46,0],5.5,['case',M,.24,0]]},
    'cinema-light':{'circle-radius':rad(F,[1.1,1.4,1.8,2.2],[2,2.5,3.1,3.7]),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':'#f2d99b','circle-stroke-width':['case',FOC,2,0],'circle-stroke-opacity':['case',FOC,1,0]}}),
-  shadow:F=>({'cinema-light':{'circle-radius':rad(F,small,smallNear),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':['case',FOC,'#f2d99b','#fdf8ea'],'circle-stroke-width':['case',FOC,1.8,0],'circle-stroke-opacity':['case',FOC,1,0]},'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#0d141b'],'circle-opacity':['case',FOC,.5,M,.5,0],'circle-blur':['case',FOC,1,.9],'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,4.5,100,8]],6,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,7,100,12]]]}})
+  shadow:F=>({'cinema-light':{'circle-radius':rad(F,small,smallNear),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':['case',FOC,'#f2d99b','#fdf8ea'],'circle-stroke-width':['case',FOC,1.8,0],'circle-stroke-opacity':['case',FOC,1,0]},'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#0d141b'],'circle-opacity':['case',FOC,.5,M,.5,0],'circle-blur':['case',FOC,1,.9],'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,4.5,100,8]],6,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,7,100,12]]]}}),
+  // 14 ochre (29 Nov): the site's one accent as the light itself. A warm grain in a soft ochre pool, a little larger where there are more films; the chosen land is ringed in cream.
+  ochre:F=>({'cinema-light':{'circle-radius':rad(F,[1.9,2.5,3.2,4],[2.7,3.5,4.4,5.4]),'circle-color':['case',FOC,'#fff3d1','#f4cd7c'],'circle-opacity':['case',M,.97,.06],'circle-stroke-color':['case',FOC,'#fff8e4','#3a2a10'],'circle-stroke-width':['case',FOC,1.8,.6],'circle-stroke-opacity':['case',FOC,1,M,.5,0]},
+   'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#d99a3a'],'circle-opacity':['case',FOC,.55,M,.36,0],'circle-blur':1,'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,6,8,8,30,11,100,14]],6,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,8.5,8,11,30,14.5,100,18]]]}})
  });}
 let nodeStyleName='';const nodeDefaults={};
 function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLES[name];
@@ -1472,28 +1497,59 @@ function updateClusters(){
 }
 // Close in, each land's films rise as a thumbnail above its node (DOM markers: artwork from other sites needs no CORS).
 let mlLib=null;const thumbMarkers=new Map();
+// At rest the stills turn over: each land steps through its films with a still, one land at a time, until the reader chooses something.
+const thumbTurn=new Map(),stillCache=new Map();let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0;
+function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>400)stillCache.clear();v=rankedFilms(id).filter(f=>C().sourceImage(f)).slice(0,6);stillCache.set(key,v);}return v;}
+// A still keeps clear of the middle of the view, where the opening light and the reader's eye are, and of the menus and buttons that float on the map.
+function stillRoom(q,tw,th,midQ){
+ const box={l:q.x-tw/2,r:q.x+tw/2,t:q.y-th-16,b:q.y},hit=(l,t,r,b)=>box.l<r&&box.r>l&&box.t<b&&box.b>t;
+ if(hit(midQ.x-64,midQ.y-64,midQ.x+64,midQ.y+64))return false;
+ const o=live.getCanvas().getBoundingClientRect();
+ for(const sel of ['.globe-primary','.globe-view-tools','.globe-zoom','.maplibregl-ctrl-scale']){const e=host.querySelector(sel);if(!e||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(hit(r.left-o.left-10,r.top-o.top-10,r.right-o.left+10,r.bottom-o.top+10))return false;}
+ return true;
+}
+function turnStill(){
+ if(!active||!liveReady||!live||document.hidden||reduced.matches||navigator.webdriver||thumbHover||!farShown.length||live.isMoving()||!settled||live.getZoom()>=7)return;
+ // One land per turn, in order; a land with a single still is passed over. The next still is fetched before the old one leaves.
+ for(let i=0;i<farShown.length;i++){
+  const id=farShown[(stillCursor+i)%farShown.length],list=stillsOf(id);if(list.length<2)continue;
+  stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
+  img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
+  img.onerror=()=>{thumbTurn.set(id,turn);};
+  try{img.src=new URL(C().sourceImage(next),location.href).href;}catch{}
+  return;
+ }
+}
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
-function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);const card=m.getElement()?.firstElementChild;if(card&&!reduced.matches){card.classList.remove('is-ready');setTimeout(()=>m.remove(),230);}else m.remove();}
+function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;if(card&&!reduced.matches){card.classList.remove('is-ready');setTimeout(()=>m.remove(),m.getElement().classList.contains('is-far')?620:230);}else m.remove();}
 function updateThumbs(){
  if(!liveReady||!live||!mlLib?.Marker)return;const starsOnly=nightOn&&menuMode==='collection'&&!drawingLink;
- const show=live.getZoom()>=7&&!gatherMode&&(!nightOn||starsOnly);
- if(!show){for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
- const cap=W<=760?6:16,tw=W<=760?64:116,th=W<=760?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
+ const z=live.getZoom(),far=z<7,rest=far&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
+ const show=!gatherMode&&(far?rest:!nightOn||starsOnly);
+ if(!show){farShown=[];for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
+ const phone=W<=760,cap=far?(phone?3:7):phone?6:16,tw=far?(phone?60:92):phone?64:116,th=far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ // On the globe a point past the Earth's edge still has a place on screen; only those well inside the edge carry a still.
+ const mid=live.getCenter(),midXY=[wrap(mid.lng),mid.lat],midQ=live.project(mid),reach=z<5?.8*Math.acos(clamp((()=>{const R=512*Math.pow(2,z)/(2*Math.PI*Math.max(.05,Math.cos(mid.lat*Math.PI/180)));return R/(R+1.5*ch);})(),0,1)):Infinity;
  // Day: the land's most-seen film. Connect: the films you cited, one card per land.
  let cands;
  if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
- else cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ else cands=points.filter(p=>matchingFilms(p.id).length&&(!far||d3.geoDistance(midXY,p.coord)<reach)).map(p=>{const turn=far?thumbTurn.get(p.id)||0:0,film=turn?stillsOf(p.id)[turn%stillsOf(p.id).length]:rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
- const visible=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)).filter(({q})=>{if(kept.length>=cap||kept.some(k=>Math.abs(k.x-q.x)<tw+6&&Math.abs(k.y-q.y)<th+6))return false;kept.push(q);return true;});
+ const gx=far?tw*1.7:tw+6,gy=far?th*1.9:th+6;
+ const visible=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ))).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)).filter(({q})=>{if(kept.length>=cap||kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy))return false;kept.push(q);return true;});
+ farShown=far?visible.map(c=>c.p.id):[];
+ for(const m of thumbMarkers.values())m.getElement().classList.toggle('is-far',far);
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
-  const holder=el('div','globe-map-thumb-anchor'),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
+  const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
-  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
+  // Far off the caption is the film and who made it; close in, where the still stands on its land, it also names the land.
+  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far?(film.maker||''):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
   // A thumbnail brings its film up into the centre; the map turns to the film's land beneath it.
   b.addEventListener('click',e=>{e.stopPropagation();if(starsOnly){const x=collectedPoints().find(v=>v.id===film.id);if(x){openCollected(x);return;}}const staged=openStage(film,p.id,b);openFilmAt(p,film);if(!staged)focusEncounter();});
-  holder.addEventListener('mouseenter',()=>{const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});
+  holder.addEventListener('mouseenter',()=>{thumbHover++;const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});holder.addEventListener('mouseleave',()=>{thumbHover=Math.max(0,thumbHover-1);});
   thumbMarkers.set(key,new mlLib.Marker({element:holder,anchor:'bottom',offset:[0,-12]}).setLngLat(p.coord).addTo(live));}
 }
 function updateCollectionMap(){if(!liveReady)return;updateClusters();if(nightOn)setTimeout(updateThumbs,0);const key=collectionGeometryKey();if(key===collectionSourceKey)return;collectionSourceKey=key;const g=collectionGeometry();live.getSource('globe-collected')?.setData(g.stars);live.getSource('globe-authored-links')?.setData(g.lines);}
@@ -1653,7 +1709,7 @@ function thumbnail(f,owner=null,collectionLazy=false){
 const beltOrders=new WeakMap();
 function beltOrder(films){let order=beltOrders.get(films);if(!order){order=core.cinemaBeltOrder(films,f=>C().sourceImage(f));beltOrders.set(films,order);}return order;}
 // The film panel closes (button, Escape, a click on open globe) and reopens when a land or film is chosen.
-function closeEncounter(){if(encounterClosed)return;encounterClosed=true;{const f=$('#globe-find');if(f)f.value='';}preferredLand='';heldLand='';pendingFilm='';focusKey='';pointSourceKey='';if(themeTrace){themeTrace=false;traceTerm='';}drawEncounter();if(liveReady)updateLive();renderThemeKey();renderSoon();$('#globe-status')&&($('#globe-status').textContent='Closed. Choose a point to open a land.');}
+function closeEncounter(){if(encounterClosed)return;encounterClosed=true;setTimeout(updateThumbs,0);{const f=$('#globe-find');if(f)f.value='';}preferredLand='';heldLand='';pendingFilm='';focusKey='';pointSourceKey='';if(themeTrace){themeTrace=false;traceTerm='';}drawEncounter();if(liveReady)updateLive();renderThemeKey();renderSoon();$('#globe-status')&&($('#globe-status').textContent='Closed. Choose a point to open a land.');}
 function reopenEncounter(){if(!encounterClosed)return;encounterClosed=false;focusKey='';pointSourceKey='';}
 // Its height: a ribbon, the standard strip, or any taller height the reader drags it to. The choice is kept.
 const panelHeights={ribbon:124,standard:248};
@@ -1729,7 +1785,7 @@ let inviteMarker=null,inviteDone=false;try{inviteDone=sessionStorage.getItem('at
 function endInvite(){if(inviteMarker){inviteMarker.remove();inviteMarker=null;}if(!inviteDone){inviteDone=true;try{sessionStorage.setItem('atlas-invited','1');}catch{}}}
 function startInvite(){
  if(inviteDone||inviteMarker||!active||!liveReady||!mlLib||!settled||nightOn||menuMode||gatherMode||targetPrimary||['land','film','maker','menu','open'].some(k=>params.get(k)))return;
- const pool=points.filter(p=>d3.geoDistance(p.coord,center)<.7&&matchingFilms(p.id).length>=4).sort((a,b)=>a.id.localeCompare(b.id));if(!pool.length)return;
+ const cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,pool=points.filter(p=>{if(d3.geoDistance(p.coord,center)>=.7||matchingFilms(p.id).length<4)return false;const q=live.project(p.coord);return q.x>90&&q.x<cw-90&&q.y>110&&q.y<ch-110;}).sort((a,b)=>a.id.localeCompare(b.id));if(!pool.length)return;
  const p=pool[Math.floor(Date.now()/864e5)%pool.length],b=el('button','globe-invite');b.type='button';b.setAttribute('aria-label','Open '+p.name);b.title=p.name;b.dataset.land=p.id;b.append(el('i'),el('i'));
  b.addEventListener('click',e=>{e.stopPropagation();endInvite();selectMapLand(p.id,p.coord);});
  inviteMarker=new mlLib.Marker({element:b,anchor:'center'}).setLngLat(p.coord).addTo(live);
@@ -2000,7 +2056,7 @@ function settle(){
  // Preserve the exact credit only if the resolved territory remains the same.
  // Do not carry a pending credit into an unrelated overlapping territory.
  if(!pendingFilm&&featured&&chooseTarget(next.map(id=>byId.get(id)).filter(Boolean))?.id===featured.land&&matchingFilms(featured.land).some(f=>f.id===featured.film.id))pendingFilm=featured.film.id;
- lastSettledFilter=filterKey();drawEncounter();renderFilmComparison();updateTerritoryLabels();placeEmergent();renderSoon();
+ lastSettledFilter=filterKey();drawEncounter();renderFilmComparison();updateTerritoryLabels();placeEmergent();renderSoon();if(liveReady&&live&&live.getZoom()<7)updateThumbs();
  if(inboundStage&&!inboundEncounter&&publicationStatus==='ready'&&featured&&[featured.film.id,featured.film.film].includes(params.get('film'))){if(globePlayer||openStage(featured.film,featured.land,null,false))inboundStage=false;}
 }
 function scheduleSettle(ms=180){clearTimeout(settleTimer);settleTimer=setTimeout(settle,ms);}
@@ -2149,7 +2205,7 @@ function refreshMenuLabels(){
  renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent='Genres';m.classList.toggle('has-filter',!!filters);m.title='Films by form, length and years';}b?.classList.toggle('has-filter',!!t.length||!!filters);renderGenres();
 }
 function setMenu(mode='',restoreFocus=false){
- if(!host)return;if(mode==='collection'&&menuMode==='collection'&&constellateOn&&gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();return;}if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);{const roomy=host.dataset.layout!=='compact';let next=mode===menuMode?'':mode;if(mode==='collection'||!roomy)constellateOn=next==='collection';else if(!next&&constellateOn)next='collection';menuMode=next;}host.dataset.menu=menuMode;applyNight(nightWanted());
+ if(!host)return;if(mode==='collection'&&menuMode==='collection'&&constellateOn&&gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();return;}if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);{const roomy=host.dataset.layout!=='compact';let next=mode===menuMode?'':mode;if(mode==='collection'||!roomy)constellateOn=next==='collection';else if(!next&&constellateOn)next='collection';menuMode=next;}host.dataset.menu=menuMode;applyNight(nightWanted());setTimeout(updateThumbs,0);
  for(const key of ['who','find','theme','more','collection']){
   const b=$('#globe-'+key+'-toggle'),p=$('#globe-'+key+'-panel');if(!b||!p)continue;
   b.setAttribute('aria-expanded',String(menuMode===key));p.hidden=menuMode!==key;
@@ -2231,7 +2287,7 @@ function markup(){
  });
  $('#globe-share').onclick=async()=>{const u=shareView();try{await navigator.clipboard.writeText(u);const b=$('#globe-share');b.dataset.copied='true';b.title='Link copied';setTimeout(()=>{const b=$('#globe-share');if(b){delete b.dataset.copied;b.title='Copy a link to this view';}},1600);}catch{const input=el('input','globe-share-url');input.value=u;input.readOnly=true;input.setAttribute('aria-label','Shareable globe link');$('#globe-share').after(input);input.select();}};
 
- $('#globe-home').onclick=()=>{filmComparison=null;renderFilmComparison();setMenu('');sel.value='';preferredLand='';heldLand='';filmOffset=0;landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');setCamera([-91,12],1,Math.round(clamp(600+d3.geoDistance(center,[-91,12])*160,600,1100)),0);};
+ $('#globe-home').onclick=()=>{filmComparison=null;renderFilmComparison();setMenu('');sel.value='';preferredLand='';heldLand='';filmOffset=0;landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');setCamera([-91,12],openingScale(),Math.round(clamp(600+d3.geoDistance(center,[-91,12])*160,600,1100)),0);};
  $('#globe-landscape').onclick=()=>{if(!liveReady)return;setMenu('');stopWheel();landscape=!landscape;$('#globe-landscape').setAttribute('aria-pressed',String(landscape));if(landscape&&!live.getTerrain())live.setTerrain({source:'dem',exaggeration:1});live.easeTo({zoom:landscape?Math.max(live.getZoom(),7):live.getZoom(),pitch:landscape?42:0,duration:reduced.matches?0:350});};
  $('#globe-live-retry').onclick=()=>retryLiveHook?.(true);
  $('#globe-plus').onclick=()=>stepZoom(ZOOM_STEP);$('#globe-minus').onclick=()=>stepZoom(-ZOOM_STEP);
@@ -2249,7 +2305,7 @@ async function boot(){
   collect();if(!points.length)throw Error('No mapped cinema references');
   proj=d3.geoOrthographic().clipAngle(90).precision(.65);markup();path=d3.geoPath(proj,ctx);
   active=true;C().close();document.body.classList.add('atlas-globe-experiment');C().refreshDiscoveryMode();refreshFacetOptions();synchronizePublication();
-  ro=new ResizeObserver(resize);ro.observe(canvas);ro.observe($('.globe-footer'));ro.observe($('.globe-primary'));resize();if(initialCamera){center=[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)];const base=overviewBase(W,H);zoom=Math.pow(2,initialCamera[2]-latShare(center[1])+baseShare-base);}try{const t=JSON.parse(params.get('themes')||'[]');if(Array.isArray(t)&&t.every(x=>typeof x==='string')&&t.length)C().showThemeLens(t);}catch{}settle();draw();
+  ro=new ResizeObserver(resize);ro.observe(canvas);ro.observe($('.globe-footer'));ro.observe($('.globe-primary'));resize();if(initialCamera){center=[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)];const base=overviewBase(W,H);zoom=Math.pow(2,initialCamera[2]-latShare(center[1])+baseShare-base);}else zoom=openingScale();try{const t=JSON.parse(params.get('themes')||'[]');if(Array.isArray(t)&&t.every(x=>typeof x==='string')&&t.length)C().showThemeLens(t);}catch{}settle();draw();
   // The loading screen stays still while the native scene is prepared. A slow
   // module/connection still gets a usable local overview, not a blank map.
   firstSceneTimer=setTimeout(()=>{if(startup.firstVisible===null){showFirstScene('overview');draw();}},9000);
