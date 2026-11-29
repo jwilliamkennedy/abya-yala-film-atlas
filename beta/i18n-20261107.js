@@ -281,6 +281,8 @@ const T=[
 ['Close (Esc)','Cerrar (Esc)','Fechar (Esc)','Fermer (Esc)'],['Director','Dirección','Direção','Réalisation'],['Interface language','Idioma de la interfaz','Idioma da interface','Langue de l’interface'],
  ["Gather","Reunir","Reunir","Rassembler"],
 ["Genres","Géneros","Gêneros","Genres"],
+["Connect","Conectar","Conectar","Relier"],
+["Not now","Ahora no","Agora não","Pas maintenant"],
 ["Narrative","Narrativa","Narrativa","Narratif"],
  ["Draw","Dibujar","Desenhar","Dessiner"],
  ["Time","Tiempo","Tempo","Temps"],

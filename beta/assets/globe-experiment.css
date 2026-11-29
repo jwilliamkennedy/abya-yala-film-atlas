@@ -1375,3 +1375,18 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-live-retry:hover{border-color:var(--p-muted)}
 #atlas-rotational-globe #globe-more-panel #globe-detail-status{display:none}
 #atlas-rotational-globe #globe-more-panel #globe-csv-status{margin-top:8px;font-size:11.5px;color:var(--p-muted)}
+
+/* Connect (Constellate), 28 Nov: the newest pair side by side under the question; Cite stands out while it is on */
+#atlas-rotational-globe .globe-pair{margin:4px 0 14px;padding:12px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-fill)}
+#atlas-rotational-globe .globe-pair-stills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+#atlas-rotational-globe .globe-pair-film{display:grid;gap:6px;min-width:0;text-align:center}
+#atlas-rotational-globe .globe-pair-film .globe-stage-thumb{display:grid;place-items:center;aspect-ratio:16/9;max-height:92px;width:100%;border-radius:8px;overflow:hidden;background:var(--p-fill-2)}
+#atlas-rotational-globe .globe-pair-film img{display:block;width:100%;height:100%;object-fit:cover}
+#atlas-rotational-globe .globe-pair-film i{font:400 22px/1 Georgia,"Times New Roman",serif;font-style:normal;color:var(--p-select)}
+#atlas-rotational-globe .globe-pair-film>span{font:400 14px/1.25 Georgia,"Times New Roman",serif;color:var(--p-ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#atlas-rotational-globe .globe-pair-question{display:block;margin:2px 0 10px;text-align:center;font:400 17px/1.25 Georgia,"Times New Roman",serif;color:var(--p-ink)}
+#atlas-rotational-globe .globe-pair .globe-link-reasons{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 10px}
+#atlas-rotational-globe .globe-pair input{display:block;width:100%;box-sizing:border-box;min-height:36px;padding:7px 11px;border-radius:9px;border:1px solid var(--p-line);background:transparent;color:var(--p-ink);font:400 13.5px/1.3 var(--ui-sans,system-ui,sans-serif)}
+#atlas-rotational-globe .globe-menu-panel button.globe-pair-skip{display:block;margin:8px auto 0;min-height:0!important;height:auto!important;padding:2px 6px!important;border:0!important;background:transparent!important;color:var(--p-muted)!important;font-size:12px!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#atlas-rotational-globe .globe-link-form .globe-pair-stills{margin-bottom:8px}
+#atlas-rotational-globe.globe-night #globe-encounter #globe-collect-film:not(:disabled){background:var(--p-select)!important;border-color:var(--p-select)!important;color:#15191d!important;font-weight:600}

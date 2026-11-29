@@ -330,3 +330,12 @@ John: "Gather should be Draw"
 - The bar reads Find, Themes, Surprise, Draw, Genres, Constellate. The tool is unchanged: draw a line across the globe and the films along it light up. Its options are labelled "Draw options".
 - "Draw" was already translated (Dibujar, Desenhar, Dessiner). The tool's element ids keep the old name (`#globe-gather-toggle`, `#globe-gather-panel`), so the checks are unchanged.
 - `globe.js?v=84-draw`.
+
+## Connect: the bar's word, and the newest pair side by side (28 Nov, 6 pm, beta only)
+John: "Work on constellate." and "rename Constellate connect"
+- **The bar's word is Connect** (was Constellate), with its count: "Connect (2)". Only the bar's word changed; the feature is still called Constellate on the About page, in the page titles and in the saved-constellation wording, and its element ids are unchanged.
+- **The newest pair.** Once a second film is cited, the two stand side by side at the top of the panel under "How can films encounter each other?", with the one-word reasons (answers, echoes, counterpoint; shares land when they share one), a line for the reader's own words, and "Not now". One press on a word joins the two; the line is drawn and the count changes. Each newly cited film is offered with the one before it. No mode has to be entered.
+- "Link films" stays for joining any other two; its form now shows the two stills as well.
+- While it is on, the film panel's Cite button stands out in gold.
+- Checked locally: two films cited, one press on "echoes" saved the link; a third film joined in the reader's own words; "Not now" put the prompt away; Escape turned it off. `globe-independent.py` (discovery) passes.
+- `globe.js?v=85-connect`, `globe-experiment.css?v=104-connect`, `i18n-20261107.js?v=45`.
