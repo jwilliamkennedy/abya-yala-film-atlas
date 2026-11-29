@@ -606,7 +606,8 @@ let hoverShown='';
     // The same imagery twice more, coarse: the whole Earth as one tile, and as sixteen. They lie under the detailed tiles, so a view the detailed tiles have not reached yet shows a softer Earth and never the flat fallback shapes.
     'marble-far':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:0,attribution:'NASA Blue Marble / GIBS'},
     'marble-mid':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:2,attribution:'NASA Blue Marble / GIBS'},
-    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:6},
+    // The sea's outline comes cut along the map's own tile lines at zoom 4, and the map makes no finer tiles of it: a coast ring split by a tile edge is what drew a stray lighter shape over the Guianas (29 Nov).
+    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:4},
     rivers:{type:'geojson',data:new URL('assets/rivers-ne-50m.geojson',document.baseURI).href},
     places:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'OpenStreetMap contributors / OpenFreeMap'},
     'native-ambient':{type:'geojson',data:ambient,tolerance:.375,buffer:64,maxzoom:12},
