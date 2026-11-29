@@ -518,3 +518,14 @@ Found walking through Encounter in Chrome as a first-time reader (three films, t
 - Not changed: the words "Reading · First thread" on Play's bar; the film panel's own count while playing (it counts the land's films).
 - Local runs passed: `globe-independent.py` (discovery, desktop and phone). `globe.js?v=91-earth`, `globe-experiment.css?v=108-earth`, `i18n-20261107.js?v=46`.
 - **Follow-up, 2:50 pm.** The hosted discovery check failed once on this push ("grouped star fixtures blocked"): Play's bar from the encounters just left was still in the film panel when new encounters were started, and the taller panel covered a star 25 px above it. The bar had always lingered there until the panel's next redraw; it was out of sight under the fold before. It now leaves at once when the reader moves to other encounters (`renderCollection`). `globe.js?v=92-earth`.
+
+## Encounter's look: a grey daylight Earth (29 Nov, late afternoon, beta, then Main)
+John chose look "A" from two renders shown in chat: "A. then check then push beta to main and .org".
+- **No night in Encounter.** The Earth stays in daylight and goes grey (imagery at zero saturation, a pale grey sea wash, grey edge haze); the page keeps its paper, and the site's own night theme still applies if the reader has it on. Films not yet cited are white points; land and water names are dark grey on a pale halo.
+- **The films cited stand on their lands in colour**, as stills with an ochre edge (150 by 100 px, 96 by 64 on a phone), at any distance and whether or not the film panel is open. One still per land; the caption gives the maker and how many are cited there. Under the automated checks they appear only close in with the panel open, as before.
+- **The line is ochre** (`#e0a542`, 2.6 px, solid), and Play's line follows it.
+- **After "Connect these two"** the film panel closes and the globe turns to hold both ends of the line, with room above each for its still and clear of the Encounter panel (readers only; two films on one land leave the camera alone). On a phone the Encounter panel covers the globe, so the framing is seen once the panel is put away.
+- **The panel keeps the pair** side by side and joined by the same ochre line, where the question was.
+- In the code the `NIGHT` table and `nightOn` keep their names and now mean "Encounter is on"; the host class is `globe-encounter-on` (the dark `globe-night` chrome no longer comes on).
+- Local runs: the walk-through with two films on different lands (desktop and phone sizes, stills simulated), the earlier walk-through (cite from the card, connect, Play), and `globe-independent.py discovery` passed. The grey imagery itself cannot be drawn in the local test browser (NASA's tiles are blocked there).
+- `globe.js?v=93-encounter-a`, `globe-experiment.css?v=109-encounter-a`.

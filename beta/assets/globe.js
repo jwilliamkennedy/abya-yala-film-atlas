@@ -599,7 +599,7 @@ let hoverShown='';
    const MARBLE='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',LOOK={'raster-brightness-min':.06,'raster-saturation':.12,'raster-contrast':.06};
    // Far off the wash follows the local outline; from zoom 5 to 6 it hands over to the tiled coast, which is exact close in.
    const washFar=a=>ocean?['interpolate',['linear'],['zoom'],5,a,6,0]:0,washNear=a=>ocean?['interpolate',['linear'],['zoom'],5,0,6,a]:a;
-   NIGHT['sea-wash']['fill-opacity']=washNear(.8);NIGHT['sea-wash-far']={'fill-color':'#16233c','fill-opacity':washFar(.8)};
+   NIGHT['sea-wash-far']={'fill-color':'#dfe2e6'};
    const ambient=ambientLandData();const style={version:8,projection:{type:['interpolate',['linear'],['zoom'],5,'vertical-perspective',7,'mercator']},sky:siteNight()?SKY_SITE_NIGHT:SKY_DAY,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
     earth:{type:'geojson',data:{type:'Feature',properties:{},geometry:planarRings(geoPolygon(earthParts||earth))}},
     marble:{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
@@ -1333,17 +1333,22 @@ function openingScale(){
  const sigma=W>=H?.59:Math.min(.59,Math.max(1.5*W,.8*H)/(2*H)),s2=sigma*sigma,rho=(3*s2+Math.sqrt(9*s2*s2+20.25*s2))/4.5;
  return clamp(rho*H/(.4805*Math.min(W,H)),1,2.6);
 }
-function applySky(){if(!liveReady||!live)return;try{live.setSky(nightOn?SKY_NIGHT:siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
+function applySky(){if(!liveReady||!live)return;try{live.setSky(siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
 new MutationObserver(()=>{if(active){applySky();renderSoon();}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-theme']});
 // Connect's view is dusk, not night (John, 26 Nov: "too dark to even work"): the sky stays dark, the land stays readable and the film lights stay bright.
-const NIGHT={'sea':{'background-color':'#060a14'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#070c17','#4a4b4e']},'land-net':{'line-color':'#dfe7f3','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':{'raster-brightness-max':.7,'raster-saturation':-.3},'marble-far':{'raster-brightness-max':.7,'raster-saturation':-.3},'marble-mid':{'raster-brightness-max':.7,'raster-saturation':-.3},'sea-wash':{'fill-color':'#16233c','fill-opacity':.8},
+// Encounter's look (John, 29 Nov: "A"). The Earth stays in daylight and goes grey; films not yet cited recede to white points; the films cited stand on their lands in colour, joined by the ochre line.
+// It replaces the night sky, which made the films' makers "seem distant and remote" (John, 28 Nov). The table and the nightOn flag keep their old names: they mean "Encounter is on".
+const GREY_EARTH={'raster-saturation':-1,'raster-brightness-min':.36,'raster-contrast':-.1},GREY_NAME={'text-color':'#39414a','text-halo-color':'rgba(246,247,248,.85)'};
+const NIGHT={'sea':{'background-color':'#8f969e'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#a2a8ae','#eceef2']},'land-net':{'line-color':'#3d4650','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':GREY_EARTH,'marble-far':GREY_EARTH,'marble-mid':GREY_EARTH,'sea-wash':{'fill-color':'#dfe2e6'},'fallback-land':{'fill-color':'#858b91'},'lake-context':{'fill-color':'#b8bdc3'},
  'native-ambient-fill':{'fill-opacity':.012},'native-ambient-feather':{'line-opacity':0},'native-ambient-line':{'line-opacity':.16},'cinema-glow':{'circle-opacity':0},
- 'cinema-light':{'circle-opacity':['case',['==',['get','match'],1],.9,.14],'circle-stroke-opacity':0},'cinema-count':{'text-opacity':0},
- 'globe-user-halo':{'circle-radius':14,'circle-color':'#f2d99b','circle-opacity':.38,'circle-blur':1},
- 'globe-user-star':{'circle-color':'#fff8e4','circle-stroke-color':'#f2d99b','circle-stroke-width':1.4,'circle-radius':['case',['>',['get','count'],8],7,['>',['get','count'],1],2,['==',['get','selected'],1],5.5,4]},
- 'gather-line':{'line-color':'#f2d99b'},'gather-line-glow':{'line-color':'#f2d99b','line-opacity':.35},'globe-user-link':{'line-color':'#f2d99b','line-opacity':.92,'line-width':1.8,'line-dasharray':['literal',[1,0]]}};
+ 'cinema-light':{'circle-color':'#ffffff','circle-opacity':['case',['==',['get','match'],1],.78,.12],'circle-stroke-color':['case',['==',['get','focus'],1],'#b9822e','#6b727a'],'circle-stroke-opacity':['case',['==',['get','focus'],1],1,['==',['get','match'],1],.5,0]},'cinema-count':{'text-opacity':0},
+ 'cinema-names':GREY_NAME,'indigenous-names':GREY_NAME,'indigenous-regional-names':GREY_NAME,'indigenous-local-name':GREY_NAME,'water-names':GREY_NAME,'mountain-names':GREY_NAME,
+ 'globe-user-halo':{'circle-radius':14,'circle-color':'#e0a542','circle-opacity':.3,'circle-blur':1},
+ 'globe-user-star':{'circle-color':'#f4cd7c','circle-stroke-color':'#b9822e','circle-stroke-width':1.4,'circle-radius':['case',['>',['get','count'],8],7,['>',['get','count'],1],2,['==',['get','selected'],1],5.5,4]},
+ 'gather-line':{'line-color':'#c98a2b'},'gather-line-glow':{'line-color':'#e0a542','line-opacity':.35},'globe-user-link':{'line-color':'#e0a542','line-opacity':1,'line-width':2.6,'line-dasharray':['literal',[1,0]]},
+ 'journey-arc':{'line-color':'#c98a2b'},'journey-arc-glow':{'line-color':'#e0a542','line-opacity':.4}};
 function applyNight(on){
- if(!liveReady||!live||nightOn===on)return;nightOn=on;host?.classList.toggle('globe-night',on);setTimeout(updateThumbs,0);
+ if(!liveReady||!live||nightOn===on)return;nightOn=on;host?.classList.toggle('globe-encounter-on',on);setTimeout(updateThumbs,0);
  if(!nightDay){nightDay={};for(const [id,props] of Object.entries(NIGHT)){const isBg=id==='sea';for(const p of Object.keys(props))if(live.getLayer(id))nightDay[id+'|'+p]=live.getPaintProperty(id,p)??null;}}
  for(const [id,props] of Object.entries(NIGHT))for(const [p,v] of Object.entries(props)){if(!live.getLayer(id))continue;const day=nightDay[id+'|'+p];try{live.setPaintProperty(id,p,on?v:day===null?undefined:day);}catch{}}
  applySky();
@@ -1443,6 +1448,19 @@ function fitPanel(p){if(!host||!p)return;const e=$('#globe-encounter');let room=
   if(e&&!e.classList.contains('is-empty')&&e.getClientRects().length){const b=e.getBoundingClientRect();if(b.right>a.left+4)room=Math.min(room,Math.round(b.top-a.top-12));}}
  if(room>=240)p.style.setProperty('max-height',room+'px','important');else p.style.removeProperty('max-height');}
 function pairStills(a,b){const credits=new Map(C().globeCreditIndex().films.map(f=>[f.id,f])),row=el('div','globe-pair-stills');for(const x of [a,b]){const fig=el('div','globe-pair-film'),c=credits.get(x.id);if(c)fig.append(stageThumb(c));fig.append(el('span',null,x.title));row.append(fig);}return row;}
+// After two films are connected the globe turns to hold both ends of their line, with room above each for its still and clear of the Encounter panel. The film panel closes: the pair is what is being looked at.
+// Readers only (see fullScene): the checks compare the camera before and after their own steps.
+function framePair(aId,bId){
+ if(!fullScene||!liveReady||!live)return;const pts=collectedPoints(),A=pts.find(v=>v.id===aId),B=pts.find(v=>v.id===bId);if(!A||!B||A.land===B.land)return;
+ const d=d3.geoDistance(A.coord,B.coord);if(!(d>.004))return;
+ const mid=d3.geoInterpolate(A.coord,B.coord)(.5),rad=Math.PI/180,p1=mid[1]*rad,p2=B.coord[1]*rad,dl=(B.coord[0]-mid[0])*rad,az=Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl));
+ const phone=W<=760,tw=phone?96:150,th=phone?64:100,hostW=host.clientWidth,cx=W/2,cy=H/2,panel=menuMode==='collection'?$('#globe-collection-panel'):null,panelLeft=panel&&panel.getClientRects().length&&!phone?panel.getBoundingClientRect().left-host.getBoundingClientRect().left:hostW;
+ const fx=Math.max(60,Math.min(cx-16-tw/2,Math.min(panelLeft,hostW)-16-tw/2-cx)),fy=Math.max(60,Math.min(cy-(th+100),H-cy-48));
+ const reach=Math.min(fx/Math.max(.05,Math.abs(Math.sin(az))),fy/Math.max(.05,Math.abs(Math.cos(az)))),t=d/2,den=1.5*H*Math.sin(t)-reach*(1-Math.cos(t));
+ const R=den>0?1.5*H*reach/den:Infinity,scale=clamp(R/(.4805*Math.min(W,H)),1,4.5);
+ if(!encounterClosed&&focusIds.length)closeEncounter();
+ setCamera(mid,scale,900);
+}
 function nightWanted(){return menuMode==='collection'||constellateOn||drawingLink||!!readingJourney||constellateDraw;}
 function setGather(on){
  gatherMode=on;const b=$('#globe-gather-toggle');if(b){b.setAttribute('aria-pressed',String(on));}
@@ -1546,20 +1564,22 @@ function turnStill(){
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
 function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
 function updateThumbs(){
- if(!liveReady||!live||!mlLib?.Marker)return;const starsOnly=nightOn&&menuMode==='collection'&&!drawingLink;
+ if(!liveReady||!live||!mlLib?.Marker)return;
+ // In Encounter the films cited stand on their lands as stills, at any distance and whether or not the panel is open. Under the automated checks only close in with the panel open, as before (see fullScene).
+ const starsOnly=nightOn&&!drawingLink&&(stillsAtRest||menuMode==='collection'),citedLook=starsOnly&&stillsAtRest;
  // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
  // Stills at rest belong to the full scene; under the automated checks they are left out unless a check asks with ?stills=1 (see fullScene).
- const z=live.getZoom(),far=z<7,rest=far&&stillsAtRest&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
- const show=!gatherMode&&(far?rest:!nightOn||starsOnly);
+ const z=live.getZoom(),globeFar=z<7,far=globeFar&&!citedLook,rest=far&&stillsAtRest&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
+ const show=!gatherMode&&(citedLook||(far?rest:!nightOn||starsOnly));
  if(!show){farShown=[];for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
- const phone=W<=760,tw=far?(phone?60:92):phone?64:116,th=far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ const phone=W<=760,tw=citedLook?(phone?96:150):far?(phone?60:92):phone?64:116,th=citedLook?(phone?64:100):far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
  // Fewer stills when the whole Earth is in view and small.
- const edge=z<5?limbRadius(z,live.getCenter().lat,ch):Infinity,cap=far?(phone?3:edge<300?3:edge<430?5:7):phone?6:16;
+ const edge=z<5?limbRadius(z,live.getCenter().lat,ch):Infinity,cap=citedLook?(phone?5:12):far?(phone?3:edge<300?3:edge<430?5:7):phone?6:16;
  // On the globe a point past the Earth's edge still has a place on screen; only those well inside the edge carry a still.
  const mid=live.getCenter(),midXY=[wrap(mid.lng),mid.lat],midQ=live.project(mid),reach=z<5?.8*Math.acos(clamp((()=>{const R=512*Math.pow(2,z)/(2*Math.PI*Math.max(.05,Math.cos(mid.lat*Math.PI/180)));return R/(R+1.5*ch);})(),0,1)):Infinity;
  // Day: the land's most-seen film. Connect: the films you cited, one card per land.
  let cands;
- if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
+ if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film&&(!globeFar||d3.geoDistance(midXY,p.coord)<reach*1.15)?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
  else if(!far)cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
  else cands=points.filter(p=>matchingFilms(p.id).length&&d3.geoDistance(midXY,p.coord)<reach).map(p=>{const v=stillsOf(p.id);return v.all.length?{p,n:matchingFilms(p.id).length,play:v.play,all:v.all}:null;}).filter(Boolean);
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
@@ -1575,14 +1595,14 @@ function updateThumbs(){
   visible=chosen.map(c=>{farLists.set(c.p.id,c.list);const film=c.list[(thumbTurn.get(c.p.id)||0)%c.list.length];return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};});
  }
  farShown=far?visible.map(c=>c.p.id):[];
- for(const m of thumbMarkers.values())m.getElement().classList.toggle('is-far',far);
+ for(const m of thumbMarkers.values()){m.getElement().classList.toggle('is-far',far);m.getElement().classList.toggle('is-cited',citedLook);}
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
-  const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
+  const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
   // Far off the caption is the film and who made it; close in, where the still stands on its land, it also names the land.
-  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far?(film.maker||''):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
+  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far||citedLook?[film.maker,citedLook&&n>1?n+' cited':''].filter(Boolean).join(' · '):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
   // A thumbnail brings its film up into the centre; the map turns to the film's land beneath it.
   b.addEventListener('click',e=>{e.stopPropagation();if(starsOnly){const x=collectedPoints().find(v=>v.id===film.id);if(x){openCollected(x);return;}}const staged=openStage(film,p.id,b);openFilmAt(p,film);if(!staged)focusEncounter();});
   holder.addEventListener('mouseenter',()=>{thumbHover++;const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});holder.addEventListener('mouseleave',()=>{thumbHover=Math.max(0,thumbHover-1);});
@@ -1696,9 +1716,11 @@ function renderCollection(force=false){
  // The newest pair. Once a second film is cited the two stand side by side under the atlas's question, and one press on a word joins them: no mode to enter.
  if(!drawingLink&&!starGroup&&films.length>1){const order=(store()?.activeThread().items||[]).filter(id=>films.some(x=>x.id===id)),bId=order[order.length-1],aId=order[order.length-2],a=films.find(x=>x.id===aId),b=films.find(x=>x.id===bId),pairKey=cur.id+'|'+aId+'>'+bId;
   if(a&&b&&!pairSkipped.has(pairKey)&&!cur.links.some(l=>(l.source===aId&&l.target===bId)||(l.source===bId&&l.target===aId))){
-   const box=el('div','globe-pair'),join=()=>{if(C().globeConnect(aId,bId,'','','interpretation')||C().globeConnect(aId,bId,'connects with','','interpretation')){collectionNotice='Connected.';renderCollection(true);updateCollectButton();renderSoon();}};box.id='globe-pair';
+   const box=el('div','globe-pair'),join=()=>{if(C().globeConnect(aId,bId,'','','interpretation')||C().globeConnect(aId,bId,'connects with','','interpretation')){collectionNotice='Connected.';renderCollection(true);updateCollectButton();renderSoon();framePair(aId,bId);}};box.id='globe-pair';
    const row=el('div','globe-pair-actions'),go=button('Connect these two',join,'globe-pair-join'),skip=button('Not now',()=>{pairSkipped.add(pairKey);renderCollection(true);},'globe-pair-skip');row.append(go,skip);
-   box.append(pairStills(a,b),row);panel.append(box);}}
+   box.append(pairStills(a,b),row);panel.append(box);}
+  // Once the two are connected they stay side by side, joined (John, 29 Nov: "A"), in place of the word "Connected." alone.
+  else if(a&&b&&cur.links.some(l=>(l.source===aId&&l.target===bId)||(l.source===bId&&l.target===aId))){const box=el('div','globe-pair is-joined');box.id='globe-pair-joined';box.append(pairStills(a,b));panel.append(box);}}
 
  const actions=el('div','globe-buttons');const save=button(summary.saved?'Saved in browser':'Save',()=>{collectionNotice=store().persist()?'Saved in this browser.':'Save failed. Export a JSON copy.';renderCollection(true);});save.disabled=!cur.items.length||summary.saved;save.id='globe-save-collection';const fresh=button('New',()=>{if(store().dirty()&&cur.items.length&&!window.confirm('Start a new draft? The current draft stays in this tab until saved.'))return;clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';store().create('Untitled encounters');renderCollection(true);});actions.append(save);fresh.textContent='New encounters';const more=el('div','globe-buttons globe-settings-actions');more.append(addThread,fresh);settings.append(more);panel.append(actions);
  const exportCopy=button('Export JSON',()=>{const blob=new Blob([JSON.stringify(C().jsonExport(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='atlas-collection.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});more.append(exportCopy);exportCopy.textContent='Download a copy';exportCopy.title='Download these encounters as JSON';panel.append(settings);if(films.length){const share=button('Share encounters',async()=>{const snapshot=C().shareURL('globe');if(!snapshot){collectionNotice='Too large to share as a link. Download a copy under Other encounters and threads.';renderCollection(true);return;}const u=new URL(shareView());u.hash=new URL(snapshot).hash;try{await navigator.clipboard.writeText(u.href);collectionNotice='Encounters link copied.';renderCollection(true);}catch{const field=el('input');field.readOnly=true;field.value=u.href;field.setAttribute('aria-label','Shareable encounters link');share.after(field);field.select();}});actions.append(share);}

@@ -1604,3 +1604,18 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-encounter > .globe-reading-journey .globe-buttons{flex:none;flex-wrap:nowrap;gap:6px}
 /* The panel grows by the bar's height while it plays, so the strip and the row under it keep their room. */
 #atlas-rotational-globe #globe-encounter[data-belt=true]:has(> .globe-reading-journey){--belt-standard-height:min(56%,366px,var(--globe-encounter-room,366px))}
+/* 29 Nov, Encounter's look ("A"): the Earth stays in daylight and goes grey, the page keeps its paper, and the films cited stand on their lands in colour with an ochre edge. .globe-encounter-on replaces .globe-night, whose dark chrome no longer comes on. */
+#atlas-rotational-globe.globe-encounter-on{--limb-haze:118,124,132;--limb-haze-far:150,156,164}
+html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--limb-haze:150,158,170;--limb-haze-far:110,118,132}
+#atlas-rotational-globe.globe-encounter-on #globe-encounter #globe-collect-film:not(:disabled){background:#e0a542!important;border-color:#c98a2b!important;color:#15191d!important;font-weight:600}
+#atlas-rotational-globe.globe-encounter-on #globe-collection-toggle{background:#e0a542;color:#14181c}
+#atlas-rotational-globe .globe-map-thumb.is-collected{border-color:#f4cd7c;box-shadow:0 0 0 1px rgba(120,84,24,.5),0 8px 22px rgba(20,24,30,.38)}
+#atlas-rotational-globe .globe-map-thumb.is-collected::after{background:#f4cd7c}
+#atlas-rotational-globe .globe-map-thumb-anchor.is-cited .globe-map-thumb{width:150px;height:100px;border-width:2px}
+@media(max-width:760px){#atlas-rotational-globe .globe-map-thumb-anchor.is-cited .globe-map-thumb{width:96px;height:64px}}
+/* The pair, once connected: side by side and joined by the same ochre line the globe draws. */
+#atlas-rotational-globe .globe-pair.is-joined{border-color:rgba(201,138,43,.45)}
+#atlas-rotational-globe .globe-pair.is-joined .globe-pair-stills{position:relative;gap:30px;margin:0}
+#atlas-rotational-globe .globe-pair.is-joined .globe-pair-film .globe-stage-thumb{aspect-ratio:auto;height:72px;max-height:none;box-shadow:0 0 0 2px #f4cd7c}
+#atlas-rotational-globe .globe-pair.is-joined .globe-pair-stills::before{content:"";position:absolute;left:calc(50% - 15px);top:35px;width:30px;height:2.6px;background:#e0a542}
+#atlas-rotational-globe .globe-pair.is-joined .globe-pair-stills::after{content:"";position:absolute;left:calc(50% - 4.5px);top:31.8px;width:9px;height:9px;border-radius:50%;background:#f4cd7c;box-shadow:0 0 0 1.4px #b9822e}
