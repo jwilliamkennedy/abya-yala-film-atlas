@@ -1526,3 +1526,12 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 /* Once a film is open, the notice about the detailed globe recedes; it returns under the pointer or focus. */
 #atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry{opacity:.45;transition:opacity .16s ease-out}
 #atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry:hover,#atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry:focus-visible{opacity:1}
+
+/* Review, 29 Nov. Filmmakers ends above the view and zoom buttons instead of covering them. */
+#atlas-rotational-globe:not([data-layout=compact]) #globe-who-panel .globe-who-all{max-height:clamp(140px,calc(100vh - 640px),400px)}
+/* Encounter, before anything is cited: the question comes first; "More" follows it, without a stray rule above. */
+#atlas-rotational-globe #globe-collection-panel[data-films="0"] .globe-collection-settings{order:9;border-top:0!important;margin:8px 0 0!important;padding-top:0!important}
+#atlas-rotational-globe #globe-collection-panel[data-films="0"] .globe-collection-heading{display:none!important}
+/* Phone: all five families fit on one row. */
+#atlas-rotational-globe[data-layout=compact] #globe-theme-families{gap:4px!important}
+#atlas-rotational-globe[data-layout=compact] #globe-theme-families .globe-family-pill{flex:1 1 auto!important;min-width:0!important;padding:0 6px!important;font-size:11px!important;letter-spacing:0!important}

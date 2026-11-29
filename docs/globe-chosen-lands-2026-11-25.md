@@ -444,3 +444,10 @@ John: "Use what works from Chat. Disregard the rest."
 - **The "Detailed globe unavailable" notice recedes** once a film is open and returns under the pointer or focus.
 - Not taken: relabelling the search field's reach, moving the film card, save-versus-cite wording, the Watch page notes.
 - Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, `globe-share.py`. `globe.js` and `globe-experiment.css` versions have `-k` added.
+
+## Review pass (29 Nov, 2 am, beta only)
+John: "Review, refine, improve"
+- Filmmakers no longer covers the view and zoom buttons: its A to Z list is shorter on desktop, so the panel ends above them.
+- Encounter, before anything is cited, opens on the question; "More" follows the steps and the stray rule above it is gone.
+- Phone: the five theme families fit on one row (Expressiveness was cut off).
+- Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, `globe-share.py`. `globe-experiment.css` version has `-r` added.
