@@ -1017,7 +1017,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   return hide('no-safe-space-or-small-image');
  }
  // A second, bounded film broadcast is an encounter preview, never a second geographic pin.
- function placeEmergent(){placeStage();fitConnect();if(menuMode==='who'&&settled)renderWho();syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
+ function placeEmergent(){placeStage();fitConnect();if(menuMode==='who'&&settled)renderWho();if(menuMode==='theme'&&settled)renderToldHere();syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
  function placeCommunityBroadcast(){
   const b=$('#globe-community-broadcast');if(!b)return;
   const hide=()=>{b.hidden=true;b.style.visibility='';};
@@ -1363,7 +1363,17 @@ let gatherMode=false,gatherPath=[],gatherHits=[],gatherDrawing=false,constellate
 // another menu can open over it and closing that menu returns to it. Its own word in the bar, or Escape from its panel, turns it off. On a phone it still closes like a menu, because it covers the globe.
 let constellateOn=false;
 // Who lives here? answers for the lands the globe is showing, nearest the centre first, and is drawn again when the globe comes to rest.
-let whoKey='';
+let whoKey='',toldKey='';
+// What is told here? first answers for the lands in view: how many films, in which genres, and the themes told most. Each word can be pressed.
+function renderToldHere(){
+ const box=$('#globe-told-here');if(!box||menuMode!=='theme')return;const lands=landsInView(),seen=new Set(),forms=new Map(),themes=new Map();
+ for(const v of lands)for(const f of C().globeLandCatalogFilms(v[0].id)){if(seen.has(f.id))continue;seen.add(f.id);const x=exactFacet(f);if(x.f)forms.set(x.f,(forms.get(x.f)||0)+1);for(const t of (C().terms(f)||[])){const name=typeof t==='string'?t:(t&&(t.term||t.name||t.label))||'';if(name)themes.set(name,(themes.get(name)||0)+1);}}
+ const key=JSON.stringify([seen.size,lands.length,[...forms],[...themes],facetFilter.form,currentTheme()]);if(key===toldKey)return;toldKey=key;box.replaceChildren();
+ box.append(el('small','globe-told-count',seen.size+(seen.size===1?' film':' films')+' from '+lands.length+(lands.length===1?' land':' lands')+' in view'));
+ const row=(label,entries,press,on)=>{if(!entries.length)return;const r=el('div','globe-pill-row');r.setAttribute('role','group');r.setAttribute('aria-label',label);r.append(el('small','globe-pill-label',label));for(const [name,n] of entries){const b=button('',()=>press(name),'globe-genre-pill');b.append(el('span',null,GENRE_LABEL[name]||name),el('em',null,String(n)));b.setAttribute('aria-pressed',String(on(name)));r.append(b);}box.append(r);};
+ row('Genres',[...forms].sort((a,b)=>b[1]-a[1]),name=>{const s=$('#globe-filter-form');if(s){s.value=s.value===name?'':name;s.dispatchEvent(new Event('change',{bubbles:true}));}},name=>facetFilter.form===name);
+ row('Themes',[...themes].sort((a,b)=>b[1]-a[1]).slice(0,6),name=>{const s=$('#weave-map-theme');if(s)setThemeSelect(s,currentTheme()[0]===name?'':name);},name=>currentTheme().includes(name));
+}
 function landsInView(){const all=points.filter(p=>matchingFilms(p.id).length);if(!live||!liveReady)return all.map(p=>[p,0]);
  const c=live.getCenter(),z=live.getZoom(),reach=Math.max(2.5,Math.min(75,75*Math.pow(2,1.6-z))),rad=Math.PI/180,la=c.lat*rad,out=[];
  for(const p of all){const x=p.coord[0],y=p.coord[1],lb=y*rad,d=Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos((x-c.lng)*rad))))/rad;if(d<=reach)out.push([p,d]);}
@@ -1371,6 +1381,7 @@ function landsInView(){const all=points.filter(p=>matchingFilms(p.id).length);if
 function renderWho(force=false){
  const panel=$('#globe-who-panel');if(!panel||panel.hidden)return;const lands=landsInView(),chosen=featured?.land||'',key=JSON.stringify([lands.slice(0,12).map(v=>v[0].id),lands.length,chosen,filterKey()]);if(!force&&key===whoKey)return;whoKey=key;panel.replaceChildren();
  const head=el('div','globe-who-head');head.append(el('strong',null,'Who lives here?'),el('small',null,lands.length+(lands.length===1?' land':' lands')+' in view'));panel.append(head);
+ {const langs=new Map();for(const v of lands)for(const f of C().globeLandCatalogFilms(v[0].id))for(const l of (exactFacet(f).l||[]))langs.set(l,(langs.get(l)||0)+1);const top=[...langs].sort((a,b)=>b[1]-a[1]);if(top.length)panel.append(el('p','globe-who-langs','Languages in the films here: '+top.slice(0,8).map(x=>x[0]).join(' · ')+(top.length>8?' · and '+(top.length-8)+' more':'')));}
  const list=el('div','globe-who-list');
  for(const v of lands.slice(0,12)){const q=v[0],films=matchingFilms(q.id),makers=[...new Set(films.map(f=>f.maker).filter(Boolean))],row=button('',()=>gotoLand(q.id),'globe-who-land');if(q.id===chosen)row.setAttribute('aria-current','true');
   row.append(el('span','globe-who-name',q.name),el('small',null,makers.length+(makers.length===1?' filmmaker':' filmmakers')+' · '+films.length+(films.length===1?' film':' films')));
@@ -2090,7 +2101,7 @@ function buildDrum(first){
 function renderThemeList(){
  const panel=$('#globe-theme-panel'),first=$('#weave-map-theme'),second=$('#weave-map-theme-second');if(!panel||!first||!first.options.length)return;
  let box=$('#globe-theme-list');if(!box){box=el('div');box.id='globe-theme-list';panel.prepend(box);}
- if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head'),grid=el('div','globe-theme-films');head.id='globe-theme-head';grid.id='globe-theme-strip';grid.setAttribute('role','group');grid.setAttribute('aria-label','Films in this theme');const told=el('div','globe-told-genres');told.id='globe-told-genres';box.append(head,drum.root,grid,told);}
+ if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head'),grid=el('div','globe-theme-films');head.id='globe-theme-head';grid.id='globe-theme-strip';grid.setAttribute('role','group');grid.setAttribute('aria-label','Films in this theme');const told=el('div','globe-told-genres'),here=el('div','globe-told-here');told.id='globe-told-genres';here.id='globe-told-here';box.append(head,here,drum.root,grid,told);}
  drum.sync();
  const a=first.value,b=a?second?.value||'':'',cover=a?themeCoverage():null,key=JSON.stringify([a,b,cover,publicationStatus,yearBand,facetFilter]);if(box.dataset.key===key)return;box.dataset.key=key;
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
@@ -2099,7 +2110,7 @@ function renderThemeList(){
  // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
  const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
  if(a)for(const [f,p] of themeFilms()){const t=button('',()=>{const reel=themeReel(),i=reel?reel.items.findIndex(v=>v.film.id===f.id):-1;if(i<0){openFilmAt(p,f);return;}if(globePlayer&&stage)reelOpen(i,t);else reelGo(i,false);},'globe-theme-film');t.dataset.film=f.id;t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));grid.append(t);}
- syncThemeGrid();
+ syncThemeGrid();renderToldHere();
 }
 // Twelve stills for the grid: one from each land first, so the grid shows the theme's reach, then more until it is full.
 function themeFilms(limit=12){const out=[],seen=new Set();for(const p of points){for(const f of matchingFilms(p.id)){if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);break;}}

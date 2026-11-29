@@ -1440,3 +1440,17 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-told-genres button.globe-genre-pill[aria-pressed=true] em{color:var(--p-bg);opacity:.7}
 #atlas-rotational-globe .globe-primary #globe-gather-toggle[data-tucked=true]{left:6px}
 #atlas-rotational-globe .globe-primary #globe-more-toggle[data-tucked=true]{left:10px}
+
+/* What is told here? answers first for the lands in view; Who lives here? names the languages */
+#atlas-rotational-globe .globe-told-here{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--p-line)}
+#atlas-rotational-globe .globe-told-here:empty{display:none}
+#atlas-rotational-globe .globe-told-here .globe-told-count{display:block;margin:0 0 10px;font-size:13px;color:var(--p-muted)}
+#atlas-rotational-globe .globe-told-here .globe-pill-row{position:relative;display:flex;flex-wrap:wrap;gap:7px;padding-left:64px;margin:0 0 8px}
+#atlas-rotational-globe .globe-told-here .globe-pill-label{position:absolute;left:0;top:9px;font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
+#atlas-rotational-globe .globe-told-here button.globe-genre-pill{display:inline-flex;align-items:baseline;gap:5px;min-height:30px!important;height:auto!important;padding:5px 11px!important;border-radius:999px!important;border:1px solid var(--p-line)!important;background:var(--p-fill)!important;color:var(--p-ink)!important;font:500 12.5px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
+#atlas-rotational-globe .globe-told-here button.globe-genre-pill em{font-style:normal;font-size:10.5px;color:var(--p-muted)}
+#atlas-rotational-globe .globe-told-here button.globe-genre-pill[aria-pressed=true]{background:var(--p-ink)!important;border-color:var(--p-ink)!important;color:var(--p-bg)!important}
+#atlas-rotational-globe .globe-told-here button.globe-genre-pill[aria-pressed=true] em{color:var(--p-bg);opacity:.7}
+#atlas-rotational-globe #globe-who-panel .globe-who-langs{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--p-soft)}
+/* On a phone the second question's "here" summary waits for the phone layout; the panel must end above the footer. */
+#atlas-rotational-globe[data-layout=compact] .globe-told-here{display:none}

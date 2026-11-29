@@ -376,3 +376,10 @@ John: "Who lives here? What is told here? these are important questions. How can
 - The Who panel ends above the film strip, like Encounter's (`fitPanel`).
 - Check changed: `globe-independent.py` expects seven buttons in the bar's element.
 - Local runs passed: `globe-discovery.py`, `globe-independent.py` (terrain, discovery). Changed files' cache versions have `-q` added.
+
+## The two questions answer for the lands in view (28 Nov, 9:45 pm, beta only)
+John: "Make the corrections." (the shortfalls listed after the two-question bar went up)
+- **What is told here?** now begins with the lands in view: how many films from how many lands, their genres with counts, and the six themes told most there. Each word can be pressed: a genre sets the form, a theme turns the drum to it. The drum, the grid and the full pills follow. It is drawn again when the globe comes to rest. Not shown on a phone yet (the panel has to end above the footer).
+- **Who lives here?** names the languages recorded in the films of the lands in view (up to eight, most frequent first, as recorded, which includes Spanish and English).
+- Not done: the genre ring; the Spanish, Portuguese and French wording of the two questions (John's sentences); the three tucked buttons.
+- Local runs passed: `globe-independent.py` (terrain, discovery). `globe.js` and `globe-experiment.css` versions have `-r` added.
