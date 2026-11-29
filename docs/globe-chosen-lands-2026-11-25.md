@@ -436,3 +436,11 @@ John: "Filmamkers is broken ... itshows 5 random names." / "Do both; a-z and abo
 - A press on any name turns the globe to that filmmaker and opens one of their films.
 - The panel has no counts, no lands and no languages line.
 - Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, the browser compatibility script. `globe.js`, `globe-experiment.css` and the translation file versions have `-az` added.
+
+## Three changes from ChatGPT's visit report (29 Nov, 1:30 am, beta only)
+John: "Use what works from Chat. Disregard the rest."
+- **Following a film no longer switches a theme on.** Choosing a thematic connection keeps the pairing as two films; the theme select stays as the visitor left it, and the comparison card returns to the first film in its own context (`followRelated`).
+- **A filter does not make films vanish.** A land whose films are hidden by filters reads "n of N films with filters on"; an opened land reads "None of the N films here match the filters that are on."
+- **The "Detailed globe unavailable" notice recedes** once a film is open and returns under the pointer or focus.
+- Not taken: relabelling the search field's reach, moving the film card, save-versus-cite wording, the Watch page notes.
+- Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, `globe-share.py`. `globe.js` and `globe-experiment.css` versions have `-k` added.

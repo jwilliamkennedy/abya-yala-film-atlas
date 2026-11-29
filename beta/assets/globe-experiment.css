@@ -1522,3 +1522,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-who-panel .globe-who-near button.globe-who-land{font-size:17px!important;min-height:38px!important}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land:hover,#atlas-rotational-globe #globe-who-panel button.globe-who-land:focus-visible{background:var(--p-fill)!important}
 #atlas-rotational-globe #globe-who-panel .globe-who-none{margin:10px 8px;font-size:13px;color:var(--p-muted)}
+
+/* Once a film is open, the notice about the detailed globe recedes; it returns under the pointer or focus. */
+#atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry{opacity:.45;transition:opacity .16s ease-out}
+#atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry:hover,#atlas-rotational-globe:has(#globe-encounter:not(.is-empty)) #globe-live-retry:focus-visible{opacity:1}
