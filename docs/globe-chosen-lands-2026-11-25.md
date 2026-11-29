@@ -533,3 +533,10 @@ John chose look "A" from two renders shown in chat: "A. then check then push bet
 - `globe.js?v=94-encounter-a`, `globe-experiment.css?v=110-encounter-a`.
 - **Hosted checks, 3:15 pm.** Both pushes passed Site check, Globe acceptance and Globe browser compatibility. Globe terrain and discovery passed on the first push; on the second its discovery job failed once ("grouped star fixtures blocked") and passed when run again on the same commit, so the fault is intermittent and not yet explained. `tools/qa/globe-independent.py` now names what covers the star, and how the film panel is laid out, when that assertion fails.
 - **Promoted to Main** the same afternoon on John's word, by a dated entry in `.github/atlas/promote-request.txt`.
+
+## Flip (29 Nov, 3:40 pm, beta only)
+John: "on the map add a shortcut to flip the globe above existing globe center button".
+- A button at the head of the small view buttons, above Opening view, turns the globe to stand **south at the top**, and back. It is the map's bearing (180 degrees), so lands, lights, lines and stills keep their places on the Earth and the names stay upright. It stays on through choosing a land and through Opening view until pressed again; it is not kept across a reload or carried in a shared link.
+- "Flip" was read as south-up, after the agreed and unbuilt "turning the globe … so north need not be at the top" (26 Nov). The other reading, turning to the far side of the Earth, is not built.
+- Shown only on the detailed globe; the fallback drawing does not turn.
+- Local run with the full scene: flipped, dragged (the land under the pointer follows it), chose a land, Opening view, flipped back; no errors. `globe.js?v=95-flip`, `globe-experiment.css?v=111-flip`.

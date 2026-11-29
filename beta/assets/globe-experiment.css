@@ -1623,3 +1623,5 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe .globe-pair.is-joined .globe-pair-stills::after{content:"";position:absolute;left:calc(50% - 4.5px);top:31.8px;top:calc(var(--pair-h)/2 - 4.5px);width:9px;height:9px;border-radius:50%;background:#f4cd7c;box-shadow:0 0 0 1.4px #b9822e}
 /* Play is what a connected pair is for: it takes the ochre while Encounter is on. */
 #atlas-rotational-globe.globe-encounter-on #globe-read-thread{background:#e0a542!important;border-color:#c98a2b!important;color:#15191d!important;font-weight:600}
+/* Flip (29 Nov): only the detailed globe turns south-up, so the button waits for it. */
+#atlas-rotational-globe:not(.globe-live) #globe-flip{display:none}
