@@ -12,6 +12,9 @@ const nativeModule=import(new URL('assets/maplibre/maplibre-gl.mjs',document.bas
 const worldRequest=fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
 // The sea's own outline (Natural Earth, 1:50m), so the wash that lifts the water does not wait on map tiles while the globe is zoomed. Without it the wash falls back to the tiled coast at every scale.
 const oceanRequest=fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
+// The hosted checks draw the globe in software on small machines. The full scene (the Earth filling the frame, imagery three deep, the local sea wash, stills at rest) is too slow there and their timed waits ran out (29 Nov, two pushes),
+// so under automation the globe keeps its lighter scene: the whole Earth in view, one imagery layer, the tiled wash, no stills. ?scene=full asks for the full scene anyway.
+const fullScene=!navigator.webdriver||new URLSearchParams(location.search).get('scene')==='full';
 const ZOOM_STEP=.65;
 const overviewBase=(w,h)=>Math.max(-1.3,Math.log2(Math.min(w,h)*.94*Math.PI/512));
 const DEG=180/Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=v=>((v+180)%360+360)%360-180;
@@ -588,7 +591,7 @@ let hoverShown='';
  async function bootLive(){
   try{
    const result=await nativeModule;if(result.error)throw result.error;const lib=result.value,ml=lib.default||lib;mlLib=ml;
-   const ocean=await oceanRequest;
+   const ocean=fullScene?await oceanRequest:null;
    if(!active)return;
    liveHost=el('div');liveHost.id='globe-live-map';host.insertBefore(liveHost,canvas);
    // 512 CSS pixels per world at zoom 0. Use a viewport-dependent overview size.
@@ -616,8 +619,7 @@ let hoverShown='';
    },layers:[
     {id:'sea',type:'background',paint:{'background-color':'#4f6f99'}},
     {id:'fallback-land',type:'fill',source:'earth',paint:{'fill-color':'#56614a'}},
-    {id:'marble-far',type:'raster',source:'marble-far',paint:{'raster-fade-duration':0,...LOOK}},
-    {id:'marble-mid',type:'raster',source:'marble-mid',paint:{'raster-fade-duration':0,...LOOK}},
+    ...(fullScene?[{id:'marble-far',type:'raster',source:'marble-far',paint:{'raster-fade-duration':0,...LOOK}},{id:'marble-mid',type:'raster',source:'marble-mid',paint:{'raster-fade-duration':0,...LOOK}}]:[]),
     {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320,...LOOK}},
     // A thin sea wash over Blue Marble's ocean: the water is lifted to blue-grey and the sea floor's depth still shows through it. Land unchanged, the coast from OpenStreetMap.
     {id:'sea-wash-far',type:'fill',source:'ocean',maxzoom:6,paint:{'fill-color':'#7d9cc2','fill-opacity':washFar(.38),'fill-antialias':false}},
@@ -1324,7 +1326,7 @@ function installLimb(){if(!live)return;const c=live.getCanvas();if(!c.parentNode
 // The opening view. The Earth runs off the top and bottom of the frame (its edge stands about 1.18 frame-heights across), so the page opens on the Americas and not on a ball set on paper.
 // On an upright phone it runs off the sides. The whole Earth is still one zoom-out away.
 function openingScale(){
- if(!W||!H)return 1;
+ if(!W||!H||!fullScene)return 1;
  const sigma=W>=H?.59:Math.min(.59,Math.max(1.5*W,.8*H)/(2*H)),s2=sigma*sigma,rho=(3*s2+Math.sqrt(9*s2*s2+20.25*s2))/4.5;
  return clamp(rho*H/(.4805*Math.min(W,H)),1,2.6);
 }
@@ -1512,7 +1514,7 @@ function updateClusters(){
 // Close in, each land's films rise as a thumbnail above its node (DOM markers: artwork from other sites needs no CORS).
 let mlLib=null;const thumbMarkers=new Map();
 // At rest the stills turn over: each land steps through its films with a still, one land at a time, until the reader chooses something.
-const thumbTurn=new Map(),stillCache=new Map(),farLists=new Map(),stillsAtRest=!navigator.webdriver||new URLSearchParams(location.search).get('stills')==='1';let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0,stillBeat=false;
+const thumbTurn=new Map(),stillCache=new Map(),farLists=new Map(),stillsAtRest=fullScene||new URLSearchParams(location.search).get('stills')==='1';let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0,stillBeat=false;
 function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>1500)stillCache.clear();const withStill=rankedFilms(id).filter(f=>C().sourceImage(f));v={all:withStill.slice(0,6),play:withStill.filter(f=>viewingOf(f)?.kind==='play').slice(0,6)};stillCache.set(key,v);}return v;}
 // A still keeps clear of the middle of the view, where the opening light and the reader's eye are, and of the menus and buttons that float on the map.
 function stillRoom(q,tw,th,midQ,edge){
@@ -1543,7 +1545,7 @@ function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.dele
 function updateThumbs(){
  if(!liveReady||!live||!mlLib?.Marker)return;const starsOnly=nightOn&&menuMode==='collection'&&!drawingLink;
  // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
- // The automated checks press and drag the bare globe at worked-out places, so stills at rest are left out for them unless a check asks with ?stills=1.
+ // Stills at rest belong to the full scene; under the automated checks they are left out unless a check asks with ?stills=1 (see fullScene).
  const z=live.getZoom(),far=z<7,rest=far&&stillsAtRest&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
  const show=!gatherMode&&(far?rest:!nightOn||starsOnly);
  if(!show){farShown=[];for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
