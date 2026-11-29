@@ -249,7 +249,7 @@ try{(function(){
 // Beta 86: About in the header, a featured card that never covers the map controls, and a quieter selection panel.
 (async()=>{
  const A=window.Atlas;if(!A||!A.ready)return;await A.ready;
- // About sits with the main sections, after Constellate.
+ // About sits with the main sections, after Connect.
  const nav=document.querySelector('header nav.primary');
  if(nav&&!nav.querySelector('.about-link')){const c=nav.querySelector('.constellate-link');const a=document.createElement('a');a.href='about.html';a.className='about-link';a.textContent='About';(c||nav.lastElementChild).after(a);}
  // The featured weave card rests just above the zoom and Surprise controls.
@@ -261,7 +261,7 @@ try{(function(){
   for(const el of document.querySelectorAll('#index .index-header button,#index .index-header a,#index .index-command-bar>button,#index .index-command-bar>a'))el.classList.toggle('trail-duplicate',/^←\s*(Land index|Back to )/.test(el.textContent.trim()));}
  const list=document.querySelector('#index');if(list)new MutationObserver(pagers).observe(list,{childList:true,subtree:true});pagers();
 })();
-// Constellate notices fade after a few seconds instead of sitting over the map controls.
+// Connect notices fade after a few seconds instead of sitting over the map controls.
 (function fade(){const n=document.querySelector('#weave-notice');if(!n)return setTimeout(fade,800);let t=null;new MutationObserver(()=>{if(n.hidden||!n.textContent)return;clearTimeout(t);t=setTimeout(()=>{n.hidden=true;},4500);}).observe(n,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']});})();
 // Floating film boxes close when you click away from them or press Escape.
 (function dismiss(){
@@ -381,12 +381,12 @@ panel.addEventListener('gestureend',e=>{if(inPanel(e))e.preventDefault();last=1;
 /* ==== minimal-pass.js (2026-11-15) ==== */
 try{(function(){
 'use strict';
-// One map toolbar: the Constellate button joins it and opens Constellate (24 Nov 2026; it used to open the featured-constellation card).
+// One map toolbar: the Connect button joins it and opens Connect (24 Nov 2026; it used to open the featured-constellation card).
 const addProxy=(tries)=>{const actions=document.querySelector('.map-toolbar .map-actions'),weave=document.getElementById('featured-weave');
 if(!actions||!weave){if(tries<60)setTimeout(()=>addProxy(tries+1),250);return;}
 if(!actions.querySelector('.fw-proxy')){
   const pill=weave.querySelector('.fw-pill');
-  const b=document.createElement('button');b.type='button';b.className='fw-proxy';b.innerHTML='<span aria-hidden="true">✦</span> Constellate';b.title='Constellate: how can films encounter each other?';
+  const b=document.createElement('button');b.type='button';b.className='fw-proxy';b.innerHTML='<span aria-hidden="true">✦</span> Encounter';b.title='Encounter: how can films encounter each other?';
   b.addEventListener('click',()=>{document.querySelector('.constellate-link')?.click();});
   actions.appendChild(b);
 }};

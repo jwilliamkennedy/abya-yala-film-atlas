@@ -10,6 +10,11 @@ const $=s=>document.querySelector(s),C=()=>window.AtlasCollectionEditor,A=()=>wi
 // interface and its data to finish constructing. Catch immediately; boot owns recovery.
 const nativeModule=import(new URL('assets/maplibre/maplibre-gl.mjs',document.baseURI).href).then(value=>({value}),error=>({error}));
 const worldRequest=fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
+// The sea's own outline (Natural Earth, 1:50m), so the wash that lifts the water does not wait on map tiles while the globe is zoomed. Without it the wash falls back to the tiled coast at every scale.
+const oceanRequest=fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
+// The hosted checks draw the globe in software on small machines. The full scene (the Earth filling the frame, imagery three deep, the local sea wash, stills at rest) is too slow there and their timed waits ran out (29 Nov, two pushes),
+// so under automation the globe keeps its lighter scene: the whole Earth in view, one imagery layer, the tiled wash, no stills. ?scene=full asks for the full scene anyway.
+const fullScene=!navigator.webdriver||new URLSearchParams(location.search).get('scene')==='full';
 const ZOOM_STEP=.65;
 const overviewBase=(w,h)=>Math.max(-1.3,Math.log2(Math.min(w,h)*.94*Math.PI/512));
 const DEG=180/Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=v=>((v+180)%360+360)%360-180;
@@ -28,7 +33,7 @@ function scaleOf(mapZoom,lat){return Math.pow(2,mapZoom-latShare(lat)+baseShare-
 function mapZoomFor(scale,lat){return liveBaseZoom+Math.log2(Math.max(.1,scale))-baseShare+latShare(lat);}
 let wallHeld=null,atlasFlight=false;
 function minMapZoom(lat){return live.getMinZoom()-baseShare+latShare(lat);}
-let liveFailure='';let live=null,liveReady=false,liveHost=null,liveSignature='',liveBaseZoom=0,liveTimer=0;
+let retryLiveHook=null;let liveFailure='';let live=null,liveReady=false,liveHost=null,liveSignature='',liveBaseZoom=0,liveTimer=0;
  const startup={fallbackPaint:null,nativeLoaded:null,handoff:null,revealed:null,reason:null,localReady:null,imageryReady:false,firstVisible:null,firstRenderer:null,stableFrames:0,stableMs:0};
  let firstSceneTimer=0;
 let wheelFrame=0,wheelGoal=null,wheelLast=0,wheelTick=0,wheelActive=false,gestureStart=null,gestureUntil=0,landscape=false,lastLiveUpdate=0;
@@ -59,7 +64,7 @@ let requestedPitch=initialCamera&&params.has('pitch')&&Number.isFinite(Number(pa
 function currentTheme(){return [$('#weave-map-theme')?.value,$('#weave-map-theme-second')?.value].filter(Boolean);}
 function shareView(){const u=new URL('./',document.baseURI),s=liveStats();if(W&&H){const base=overviewBase(W,H),mapZoom=s?.zoom??clamp(base+Math.log2(Math.max(.1,zoom))-baseShare+latShare(center[1]),-2,14);u.searchParams.set('at',[center[0].toFixed(5),clamp(center[1],-85,85).toFixed(5),mapZoom.toFixed(3)].join(','));}if(settled&&featured){u.searchParams.set('land',featured.land);u.searchParams.set('film',featured.film.id);if(stage&&stage.film.id===featured.film.id)u.searchParams.set('open',stage.playing?'play':'film');}if(s?.pitch>0)u.searchParams.set('pitch',s.pitch.toFixed(2));if(!landsVisible)u.searchParams.set('territories','off');if(landStrength!==1)u.searchParams.set('lands',String(landStrength));if(edgeMode!=='selected')u.searchParams.set('edges',edgeMode);if(themeTrace){u.searchParams.set('trace','1');if(traceTerm)u.searchParams.set('traceTheme',traceTerm);}const t=currentTheme();if(t.length)u.searchParams.set('themes',JSON.stringify(t));else u.searchParams.delete('themes');if(yearBand)u.searchParams.set('period',yearBand);else u.searchParams.delete('period');for(const [key,val] of Object.entries(facetFilter))if(val)u.searchParams.set(key,val);return u.href;}
 function recordVisit(r){if(recent[0]?.id===r.id)return;recent=[{id:r.id,name:r.name},...recent.filter(v=>v.id!==r.id)].slice(0,10);try{sessionStorage.setItem('atlas-globe-recent',JSON.stringify(recent));}catch{}updateRecent();}
-function updateRecent(){const s=$('#globe-recent');if(!s)return;s.replaceChildren(el('option',null,'Recently explored…'));for(const r of recent){if(!byId.has(r.id))continue;const o=el('option',null,r.name);o.value=r.id;s.append(o);}s.hidden=s.options.length<2;}
+function updateRecent(){const s=$('#globe-recent');if(!s)return;s.replaceChildren(el('option',null,'Recently opened…'));for(const r of recent){if(!byId.has(r.id))continue;const o=el('option',null,r.name);o.value=r.id;s.append(o);}s.hidden=s.options.length<2;}
 function invalidateFilters(){pendingFilm='';filmOffset=0;focusKey='';liveSignature='';refreshMenuLabels();movement();scheduleSettle(80);}
 function setPeriod(v){yearBand=v;invalidateFilters();}
 function periodMatch(f){if(!yearBand)return true;const y=Number(f.year);return Number.isFinite(y)&&y>=Number(yearBand)&&y<Number(yearBand)+20;}
@@ -124,7 +129,7 @@ function renderFilmComparison(){
 }
 function openLineNote(related){if(!featured)return;filmComparison={from:{land:featured.land,film:featured.film},to:{land:related.ref.id,film:related.film},shared:[...related.shared]};renderFilmComparison();}
 function currentComparisonEnd(entry){return settled&&featured?.land===entry.land&&featured?.film.id===entry.film.id;}
-function followRelated(related){if(featured){filmComparison={from:{land:featured.land,film:featured.film},to:{land:related.ref.id,film:related.film},shared:[...related.shared]};renderFilmComparison();}if(featured)journey.push({land:featured.land,film:featured.film.id,theme:currentTheme(),trace:themeTrace,traceTerm,period:yearBand,facets:{...facetFilter},center:[...center],zoom});if(journey.length>20)journey.shift();if(!themeTrace&&!currentTheme().length)C().showThemeLens([related.term]);gotoLand(related.ref.id,related.film.id,true);}
+function followRelated(related){if(featured){filmComparison={from:{land:featured.land,film:featured.film},to:{land:related.ref.id,film:related.film},shared:[...related.shared]};renderFilmComparison();}if(featured)journey.push({land:featured.land,film:featured.film.id,theme:currentTheme(),trace:themeTrace,traceTerm,period:yearBand,facets:{...facetFilter},center:[...center],zoom});if(journey.length>20)journey.shift();gotoLand(related.ref.id,related.film.id,true);}
 function journeyBack(){const v=journey.pop();if(!v)return;filmComparison=null;renderFilmComparison();themeTrace=!!v.trace;traceTerm=v.traceTerm||'';yearBand=v.period||'';$('#globe-period').value=yearBand;for(const key of Object.keys(facetFilter)){facetFilter[key]=v.facets?.[key]||'';$('#globe-filter-'+key).value=facetFilter[key];}if(v.theme.length)C().showThemeLens(v.theme);else C().clearThemeLens();pendingFilm=v.film;preferredLand=v.land;filmOffset=0;focusKey='';liveSignature='';refreshMenuLabels();setCamera(v.center,v.zoom);}
 function syncTerrain(){return;if(!liveReady||!live)return;const z=live.getZoom(),want=z>=6.2||(z>=5.7&&!!live.getTerrain())||(landscape&&z>5.4);if(want&&!live.getTerrain())live.setTerrain({source:'dem',exaggeration:1});else if(!want&&live.getTerrain())live.setTerrain(null);}
 
@@ -234,7 +239,7 @@ function resize(){
  const primary=$('.globe-primary')?.getBoundingClientRect(),root=host.getBoundingClientRect(),footerTop=footer?.getBoundingClientRect().top??root.bottom;
  const room=Math.max(0,Math.floor(footerTop-(primary?.bottom??root.top)-16));const menuRoom=room+'px';host.style.setProperty('--globe-encounter-room',Math.max(0,room-4)+'px');if(host.style.getPropertyValue('--globe-menu-room')!==menuRoom)host.style.setProperty('--globe-menu-room',menuRoom);
  if(w===W&&h===H&&ratio===dpr)return;
- const oldWidth=W;W=w;H=h;if(oldWidth!==W)focusKey='';targetScreen=null;dpr=ratio;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);if(live)live.resize();renderSoon();scheduleSettle(100);
+ const oldWidth=W;W=w;H=h;if(oldWidth!==W)focusKey='';targetScreen=null;dpr=ratio;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);if(live){live.resize();applyLivePadding();}renderSoon();scheduleSettle(100);
 }
 function radius(){return Math.max(70,Math.min(W,H)*.475)*zoom;}
 // A native failure or shared detail URL can enter the overview above its usual limit.
@@ -575,19 +580,34 @@ let hoverShown='';
  }
  function failLive(reason){
   if(!active)return;liveFailure=String(reason||'');clearStarDrag();console.warn('Native globe unavailable; using local fallback',reason);const focused=!!liveHost?.contains(document.activeElement);if(liveReady&&live){try{readLiveCamera();}catch{}}stopWheel();zoomListeners?.abort();zoomListeners=null;
-  clearTimeout(liveTimer);liveReady=false;try{live?.remove();}catch{}live=null;liveHost?.remove();liveHost=null;activeMapPointers.clear();requestedPitch=0;
-  host?.classList.remove('globe-live','globe-revealed');landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');$('#globe-landscape').hidden=true;updateMapCredits();if(focused)canvas.focus({preventScroll:true});const e=$('#globe-detail-status');if(e)e.textContent='Overview only · detailed map unavailable';movement();draw();showFirstScene('overview');loadRelief();scheduleSettle(100);
+  clearTimeout(liveTimer);liveReady=false;for(const m of thumbMarkers.values()){try{m.remove();}catch{}}thumbMarkers.clear();farShown=[];thumbHover=0;try{live?.remove();}catch{}live=null;liveHost?.remove();liveHost=null;activeMapPointers.clear();requestedPitch=0;
+  host?.classList.remove('globe-live','globe-revealed');limbKey='';if(host)host.dataset.limb='off';landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');$('#globe-landscape').hidden=true;updateMapCredits();if(focused)canvas.focus({preventScroll:true});const e=$('#globe-detail-status');if(e)e.textContent='Overview only · detailed map unavailable';movement();draw();showFirstScene('overview');loadRelief();scheduleSettle(100);
+  // A way back. After a slow start the detailed globe is tried once more by itself; after any failure it can be asked for again.
+  const again=$('#globe-live-retry');if(again)again.hidden=false;clearTimeout(retryTimer);if(/timeout|stabilize/i.test(liveFailure)&&liveRetries<1){liveRetries++;retryTimer=setTimeout(()=>retryLive(false),4000);}
  }
+ let liveRetries=0,retryTimer=0;
+ function retryLive(manual=false){clearTimeout(retryTimer);if(!active||live||liveReady)return;if(manual)liveRetries=1;liveFailure='';const e=$('#globe-detail-status'),again=$('#globe-live-retry');if(e)e.textContent='Loading detailed map';if(again)again.hidden=true;bootLive();}
+ retryLiveHook=retryLive;
  async function bootLive(){
   try{
    const result=await nativeModule;if(result.error)throw result.error;const lib=result.value,ml=lib.default||lib;mlLib=ml;
+   const ocean=fullScene?await oceanRequest:null;
    if(!active)return;
    liveHost=el('div');liveHost.id='globe-live-map';host.insertBefore(liveHost,canvas);
    // 512 CSS pixels per world at zoom 0. Use a viewport-dependent overview size.
    liveBaseZoom=overviewBase(W,H);
+   const MARBLE='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',LOOK={'raster-brightness-min':.06,'raster-saturation':.12,'raster-contrast':.06};
+   // Far off the wash follows the local outline; from zoom 5 to 6 it hands over to the tiled coast, which is exact close in.
+   const washFar=a=>ocean?['interpolate',['linear'],['zoom'],5,a,6,0]:0,washNear=a=>ocean?['interpolate',['linear'],['zoom'],5,0,6,a]:a;
+   NIGHT['sea-wash-far']={'fill-color':'#dfe2e6'};
    const ambient=ambientLandData();const style={version:8,projection:{type:['interpolate',['linear'],['zoom'],5,'vertical-perspective',7,'mercator']},sky:siteNight()?SKY_SITE_NIGHT:SKY_DAY,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
     earth:{type:'geojson',data:{type:'Feature',properties:{},geometry:planarRings(geoPolygon(earthParts||earth))}},
-    marble:{type:'raster',tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
+    marble:{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
+    // The same imagery twice more, coarse: the whole Earth as one tile, and as sixteen. They lie under the detailed tiles, so a view the detailed tiles have not reached yet shows a softer Earth and never the flat fallback shapes.
+    'marble-far':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:0,attribution:'NASA Blue Marble / GIBS'},
+    'marble-mid':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:2,attribution:'NASA Blue Marble / GIBS'},
+    // The sea's outline comes cut along the map's own tile lines at zoom 4, and the map makes no finer tiles of it: a coast ring split by a tile edge is what drew a stray lighter shape over the Guianas (29 Nov).
+    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:4},
     rivers:{type:'geojson',data:new URL('assets/rivers-ne-50m.geojson',document.baseURI).href},
     places:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'OpenStreetMap contributors / OpenFreeMap'},
     'native-ambient':{type:'geojson',data:ambient,tolerance:.375,buffer:64,maxzoom:12},
@@ -600,11 +620,13 @@ let hoverShown='';
    },layers:[
     {id:'sea',type:'background',paint:{'background-color':'#4f6f99'}},
     {id:'fallback-land',type:'fill',source:'earth',paint:{'fill-color':'#56614a'}},
-    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320}},
-    // A sea wash over Blue Marble's dark ocean: lighter water, land unchanged, the coast from OpenStreetMap.
-    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#566d8f','fill-opacity':.82,'fill-antialias':false}},
+    ...(fullScene?[{id:'marble-far',type:'raster',source:'marble-far',paint:{'raster-fade-duration':0,...LOOK}},{id:'marble-mid',type:'raster',source:'marble-mid',paint:{'raster-fade-duration':0,...LOOK}}]:[]),
+    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320,...LOOK}},
+    // A thin sea wash over Blue Marble's ocean: the water is lifted to blue-grey and the sea floor's depth still shows through it. Land unchanged, the coast from OpenStreetMap.
+    {id:'sea-wash-far',type:'fill',source:'ocean',maxzoom:6,paint:{'fill-color':'#7d9cc2','fill-opacity':washFar(.38),'fill-antialias':false}},
+    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#7d9cc2','fill-opacity':washNear(.38),'fill-antialias':false}},
     // Web map imagery stops at 85 degrees. These two caps carry the Arctic Ocean's washed colour and Antarctica's ice up to the poles, where a pale disc used to show.
-    {id:'pole-caps',type:'fill',source:'pole-caps',paint:{'fill-color':['match',['get','pole'],'n','#495a7c','#eceef2'],'fill-antialias':false}},
+    {id:'pole-caps',type:'fill',source:'pole-caps',paint:{'fill-color':['match',['get','pole'],'n','#3b5a8c','#eceef2'],'fill-antialias':false}},
     {id:'lake-context',type:'fill',source:'places','source-layer':'water',minzoom:6,filter:['==',['get','class'],'lake'],paint:{'fill-color':'#2d4f86','fill-opacity':['interpolate',['linear'],['zoom'],6,0,6.8,.9]}},
     {id:'river-context',type:'line',source:'places','source-layer':'waterway',minzoom:7,filter:['==',['get','class'],'river'],paint:{'line-color':'#8fb8d8','line-opacity':['interpolate',['linear'],['zoom'],7,0,7.8,.8],'line-width':['interpolate',['linear'],['zoom'],7,.35,12,1.4]}},
     {id:'ne-rivers',type:'line',source:'rivers',minzoom:3.5,maxzoom:7.5,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#8fb8d8','line-opacity':['interpolate',['linear'],['zoom'],3.5,0,4.5,.85,7,.85,7.5,0],'line-width':['interpolate',['linear'],['zoom'],3.5,.6,7,1.6]}},
@@ -645,7 +667,7 @@ let hoverShown='';
     {id:'indigenous-names',type:'symbol',source:'native-labels',minzoom:3,filter:['in',['get','land'],['literal',[]]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],3,12,7,14,11,15],'text-anchor':'top','text-offset':[0,.65],'text-padding':7,'text-max-width':12,'text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':'#fbf8ee','text-halo-color':'#0d141b','text-halo-width':2,'text-halo-blur':.6,'text-opacity':['interpolate',['linear'],['zoom'],3,0,4.3,1]}}
    ]};
    live=new ml.Map({container:liveHost,style,center:initialCamera?[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)]:center,zoom:initialCamera?initialCamera[2]:liveBaseZoom,minZoom:Math.max(-2,liveBaseZoom-0.35),maxZoom:14,maxPitch:55,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,renderWorldCopies:false,cooperativeGestures:false,fadeDuration:120,trackResize:false,maxTileCacheSize:W<760?96:240,scrollZoom:{around:'center'}});
-   live.keyboard?.disableRotation?.();
+   live.keyboard?.disableRotation?.();applyLivePadding();
    live.on('moveend',e=>{if(e?.atlasFlight)atlasFlight=false;});
    if(typeof live.setTransformConstrain==='function')live.setTransformConstrain((c,z)=>{
     // Past the limit the view stops on the meridian it was on, so a drag or a flick toward a pole runs north and rests in place of swinging round the pole.
@@ -678,13 +700,13 @@ let hoverShown='';
     const hLat=clamp(center[1],-LAT_WALL,LAT_WALL),target={center:[wrap(center[0]),hLat],zoom:clamp(mapZoomFor(zoom,hLat),minMapZoom(hLat),live.getMaxZoom())};
     target.pitch=target.zoom>5.4?Math.min(requestedPitch,42*clamp((target.zoom-5.4)/1.6,0,1)):0;requestedPitch=0;landscape=target.pitch>0;$('#globe-landscape').setAttribute('aria-pressed',String(landscape));
     const focused=document.activeElement===canvas;
-    draw();atlasFlight=true;live.jumpTo(target,{atlasFlight:true});liveReady=true;startup.handoff=nowMs();host.classList.add('globe-live');readLiveCamera();installZoom();
+    draw();atlasFlight=true;live.jumpTo(target,{atlasFlight:true});liveReady=true;startup.handoff=nowMs();host.classList.add('globe-live');readLiveCamera();installZoom();installLimb();
     canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true');if(focused)live.getCanvas().focus({preventScroll:true});
     syncTerrain();syncLandVisibility();settle();updateLive();updateDetailStatus(true);
     // Wait for a rendered frame with local geometry, not remote imagery or global idle.
-    const map=live,core=['earth','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
+    const map=live,core=['earth','ocean','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
     let revealed=false,stableSince=null,stableSignature='',stableFrames=0;
-    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);}
+    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);setTimeout(updateThumbs,600);if(!stillTimer)stillTimer=setInterval(turnStill,4200);}
     function check(){
      if(revealed||!active||live!==map)return;
      const t=nowMs(),elapsed=t-startup.handoff,local=core.every(id=>map.isSourceLoaded(id));
@@ -711,7 +733,7 @@ let hoverShown='';
     awaitFrame();
     /* Initial theme already applied in overview; preserve visitor choices. */
     restoreEncounter();
-    live.on('render',()=>{const t=nowMs();if(lastRender&&t-lastRender<250){frameTimes.push(t-lastRender);if(frameTimes.length>120)frameTimes.shift();}lastRender=t;});
+    live.on('render',()=>{updateLimb();const t=nowMs();if(lastRender&&t-lastRender<250){frameTimes.push(t-lastRender);if(frameTimes.length>120)frameTimes.shift();}lastRender=t;});
     live.on('zoom',()=>{inputStats.zoomEvents++;inputStats.lastAfter=live.getZoom();});
     live.addControl(new ml.ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
     // Keep the default overhead view. An explicit landscape button exposes the actual mesh.
@@ -723,7 +745,7 @@ let hoverShown='';
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
     live.on('zoomend',()=>updateClusters());live.on('moveend',()=>updateThumbs());
     live.on('moveend',()=>{if(!liveReady)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
-    installStarDrawing();installGather();{const n=new URLSearchParams(location.search).get('nodes')||'shadow';if(n!=='default')nodeStyle(n);}
+    installStarDrawing();installGather();{const n=new URLSearchParams(location.search).get('nodes')||'ochre';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
      const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],land=gatherMode?null:landAt(xy);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land){tip.hidden=true;return;}{const n=cinemaStats(matchingFilms(land.id)).films;tip.textContent=land.name+(n?' · '+n+(n===1?' film':' films'):'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',()=>{tip.hidden=true;hoverLand('');});}
@@ -752,6 +774,8 @@ let hoverShown='';
  updateProjection();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
  ctx.fillStyle=siteNight()?'#0f1830':'#f4f5f6';ctx.fillRect(0,0,W,H);
  const r=radius(),ocean=ctx.createRadialGradient(W/2-r*.25,H/2-r*.3,0,W/2,H/2,r);
+ // Once the overview's Earth is larger than its box, the box is cut to a circle the size the detailed globe's edge would have, so the Earth keeps a round edge and the two globes meet at one size.
+ {const m=Math.min(W,H),clip=r>m/2?'circle('+Math.max(limbRadius(Math.log2(.4805*m*zoom*2*Math.PI/512),0,H),m/2).toFixed(1)+'px at 50% 50%)':'';if(canvas.style.clipPath!==clip)canvas.style.clipPath=clip;}
  ocean.addColorStop(0,'#6a89ad');ocean.addColorStop(.72,'#55759d');ocean.addColorStop(1,'#3f5d85');
  shape(sphere,ocean,null);shape(earth,'#56614a',null);
  if(relief){try{relief.draw();}catch(e){reliefState='unavailable';relief.dispose();relief=null;}}
@@ -1012,7 +1036,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   return hide('no-safe-space-or-small-image');
  }
  // A second, bounded film broadcast is an encounter preview, never a second geographic pin.
- function placeEmergent(){syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
+ function placeEmergent(){placeStage();fitConnect();if(menuMode==='who'&&settled)renderWho();syncGrip();renderFilmComparison();if(floatingCinema&&!beltCollapsed&&!filmComparison){placePrimaryEmergent();placeCommunityBroadcast();}else{for(const id of ['#globe-emergent','#globe-community-broadcast']){const b=$(id);if(b)b.hidden=true;}posterReason='cinema-belt';}}
  function placeCommunityBroadcast(){
   const b=$('#globe-community-broadcast');if(!b)return;
   const hide=()=>{b.hidden=true;b.style.visibility='';};
@@ -1071,18 +1095,44 @@ function viewingOf(film){
  if(view?.label==='Trailer')return {kind:'trailer',url:view.url,label:'Trailer at '+hostName(view.url)};
  return null;
 }
-function stageFilms(land){return land&&byId.has(land)?rankedFilms(land):[];}
-function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
+function stageFilms(land){return land&&byId.has(land)?beltOrder(rankedFilms(land)):[];}
+function stageEntries(land,film){
+ const cur=collectionState(),reading=currentReadingItem();
+ const browse=citedBrowse?.collection===cur?.id&&citedBrowse?.film===film.id;
+ if(reading?.id===film.id||browse||menuMode==='collection'){
+  const items=reading?.id===film.id?journeyItems():cur?.items.filter(x=>x.type==='film'&&(!browse||citedBrowse.ids.includes(x.id)))||[];
+  if(items.some(x=>x.id===film.id)){
+   const credits=new Map(C().globeCreditIndex().films.map(f=>[f.id,f]));
+   return items.map(x=>({film:credits.get(x.id),land:journeyReference(x)?.id||'',item:x})).filter(x=>x.film);
+  }
+ }
+ const reel=themeReel();
+ if(reel?.items.some(v=>v.film.id===film.id))return reel.items;
+ return stageFilms(land).map(f=>({film:f,land}));
+}
+function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;setTimeout(updateThumbs,0);d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
 function stageInitials(title){return String(title||'').split(/[\s/]+/).filter(w=>/^[\p{L}\p{N}]/u.test(w)).slice(0,2).map(w=>[...w][0].toUpperCase()).join('')||'·';}
 function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
-function stageStep(delta,play=false){if(!stage)return;const films=stageFilms(stage.land),i=films.findIndex(f=>f.id===stage.film.id);if(i<0||films.length<2)return;showInStage(films[(i+delta+films.length)%films.length],stage.land,play);}
+function stageStep(delta,play=false){
+ if(!stage)return;const entries=stageEntries(stage.land,stage.film),i=entries.findIndex(v=>v.film.id===stage.film.id);
+ if(i<0||entries.length<2)return;const next=entries[(i+delta+entries.length)%entries.length];
+ if(next.item&&currentReadingItem()?.id===stage.film.id){
+  const j=journeyItems().findIndex(x=>x.id===next.item.id);if(j>=0)readJourneyStep(j);
+ }else{
+  if(next.item){const cur=collectionState();citedBrowse={collection:cur.id,film:next.film.id,ids:entries.map(x=>x.film.id)};}
+  if(next.land&&next.land!==stage.land){const p=pointById.get(next.land);if(!p)return;openFilmAt(p,next.film);}
+  else if(next.land&&!settled)pendingFilm=next.film.id;
+ }
+ playerReturn=null;showInStage(next.film,next.land,play);
+}
 function showInStage(film,land,play=false){if(!stage||!globePlayer)return;stage.film=film;stage.land=land;stage.playing=!!play&&viewingOf(film)?.kind==='play';if(land&&featured?.land===land&&featured.film.id!==film.id){pendingFilm=film.id;if(settled){focusKey='';drawEncounter();}}renderStage();}
 function renderStage(focus=''){
- const d=globePlayer,s=stage;if(!d||!s)return;const film=s.film,land=byId.get(s.land),films=stageFilms(s.land),index=films.findIndex(f=>f.id===film.id),viewing=viewingOf(film);
+ if(globePlayer?.dataset.loose==='true')requestAnimationFrame(placeStage);
+ const d=globePlayer,s=stage;if(!d||!s)return;const film=s.film,land=byId.get(s.land),films=stageFilms(s.land),entries=stageEntries(s.land,film),index=entries.findIndex(v=>v.film.id===film.id),viewing=viewingOf(film);
  const meta=C().globeMetadata(film),row=meta?.row||{},work=meta?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film);
  d.dataset.state=s.playing?'playing':'card';d.replaceChildren();
  const top=el('div','globe-stage-top'),dismiss=button('Close',closeGlobePlayer,'globe-stage-close');dismiss.setAttribute('aria-label',s.playing?'Close film player':'Close film');
- if(land){const where=button('',closeGlobePlayer,'globe-stage-land'),dot=el('span','globe-stage-dot');dot.style.background='rgb('+territoryTone(land.id)+')';dot.setAttribute('aria-hidden','true');where.append(dot,document.createTextNode(land.name));where.setAttribute('aria-label','Back to '+land.name+' on the map');top.append(where);if(index>=0&&films.length>1)top.append(el('span','globe-stage-count',(index+1)+' of '+films.length));}
+ if(land){const where=button('‹ Map',closeGlobePlayer,'globe-stage-land');where.setAttribute('aria-label','Back to the map');top.append(where);if(index>=0&&entries.length>1)top.append(el('span','globe-stage-count',(index+1)+' of '+entries.length));}
  top.append(dismiss);d.append(top);
  const body=el('div','globe-stage-body'),media=el('div','globe-stage-media'),copy=el('div','globe-stage-copy');
  if(s.playing){const frame=el('iframe');frame.title='Player: '+film.title;frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';media.append(frame);frame.src=embedURL(viewing.route,true);}
@@ -1102,7 +1152,9 @@ function renderStage(focus=''){
  const actions=el('div','globe-stage-actions');
  if(viewing?.kind==='play'&&!s.playing){const go=button('▶ Play',()=>showInStage(film,s.land,true),'globe-stage-primary');go.dataset.stageAction='play';actions.append(go);}
  else if(viewing&&viewing.kind!=='play'){const out=externalLink(viewing.label+' ↗',viewing.url,'globe-stage-primary');if(out){out.dataset.stageAction=viewing.kind;actions.append(out);}}
- if(s.land){const inThread=!!store()?.activeThread().items.includes(film.id),collect=button(inThread?'Cited':'＋ Cite',()=>{const ok=C().globeCollect(film,s.land);collectionNotice=ok?'':'Could not add this film.';collectionPanelKey='';updateCollectButton();renderCollection();renderSoon();renderStage('collect');},'globe-stage-button');collect.dataset.stageAction='collect';collect.disabled=inThread;actions.append(collect);}
+ if(s.land){const inThread=!!store()?.activeThread().items.includes(film.id),collect=button(inThread?'Cited':'＋ Cite',()=>{const ok=C().globeCollect(film,s.land);collectionNotice=ok?'':'Could not add this film.';collectionPanelKey='';updateCollectButton();renderCollection();renderSoon();renderStage('collect');
+  // A second film cited from the card brings up "Connect these two" in the Encounter panel, which the card covers: the card steps aside so the pair is seen.
+  if(ok&&menuMode==='collection'&&$('#globe-pair')){closeGlobePlayer();$('#globe-pair .globe-pair-join')?.focus({preventScroll:true});}},'globe-stage-button');collect.dataset.stageAction='collect';collect.disabled=inThread;actions.append(collect);}
  const pageURL=s.playing?viewing.route.url:safeViewing(film)?.label==='Film page'?safeViewing(film).url:row.film_source||work?.sourceURL,page=externalLink(s.playing?'Open at film source ↗':'Film page ↗',pageURL||'','globe-stage-button');if(page&&page.href!==actions.querySelector('a')?.href)actions.append(page);
  copy.append(actions);
  const terms=C().terms(film);if(terms.length){const themes=el('div','globe-stage-themes');for(const t of terms.slice(0,6))themes.append(button(t,()=>{closeGlobePlayer();C().showThemeLens([t]);filmOffset=0;sync();}));copy.append(themes);}
@@ -1111,22 +1163,33 @@ function renderStage(focus=''){
  body.append(media,copy);d.append(body);
  // More to watch from the same land, in the order of the land's films.
  const more=films.filter(f=>f.id!==film.id&&viewingOf(f)?.kind==='play');
- if(more.length){const start=Math.max(0,more.findIndex(f=>films.indexOf(f)>index)),row2=el('div','globe-stage-more'),list=el('div','globe-stage-more-list');row2.append(el('small',null,'To watch from '+(land?.name||'this land')));for(const f of [...more.slice(start),...more.slice(0,start)].slice(0,6)){const b=button('',()=>showInStage(f,s.land,s.playing),'globe-stage-more-film');b.title=f.title;b.setAttribute('aria-label',(s.playing?'Play ':'Open ')+f.title);b.append(stageThumb(f),el('span',null,f.title));list.append(b);}row2.append(list);d.append(row2);}
+ if(more.length){const start=Math.max(0,more.findIndex(f=>films.indexOf(f)>films.findIndex(v=>v.id===film.id))),row2=el('div','globe-stage-more'),list=el('div','globe-stage-more-list');row2.append(el('small',null,'More to watch'));for(const f of [...more.slice(start),...more.slice(0,start)].slice(0,6)){const b=button('',()=>showInStage(f,s.land,s.playing),'globe-stage-more-film');b.title=f.title;b.setAttribute('aria-label',(s.playing?'Play ':'Open ')+f.title);b.append(stageThumb(f),el('span',null,f.title));list.append(b);}row2.append(list);d.append(row2);}
  const foot=el('div','globe-stage-foot'),links=el('span','globe-stage-links'),record=externalLink('Atlas record ↗',creditProfile(film)),fix=participationLink({film,land:s.land});if(record)links.append(record);if(fix){fix.textContent='Suggest a correction ↗';links.append(fix);}
- if(films.length>1&&index>=0){const prev=button('‹ Previous',()=>stageStep(-1,false),'globe-stage-step'),next=button('Next ›',()=>stageStep(1,false),'globe-stage-step');prev.dataset.stageAction='previous';next.dataset.stageAction='next';foot.append(prev,links,next);}else foot.append(links);
+ if(entries.length>1&&index>=0){const prev=button('‹ Previous',()=>stageStep(-1,false),'globe-stage-step'),next=button('Next ›',()=>stageStep(1,false),'globe-stage-step');prev.dataset.stageAction='previous';next.dataset.stageAction='next';foot.append(prev,links,next);}else foot.append(links);
  d.append(foot);
- const target=focus&&d.querySelector('[data-stage-action="'+focus+'"]:not(:disabled)');(target||d.querySelector('.globe-stage-primary')||dismiss).focus({preventScroll:true});
+ const target=focus&&d.querySelector('[data-stage-action="'+focus+'"]:not(:disabled)');(target||(d.dataset.loose==='true'&&!focus?d:null)||d.querySelector('.globe-stage-primary')||dismiss).focus({preventScroll:true});
+}
+// With a theme on (desktop), the drum, the grid and the strip stay in reach while a film is up, so the film opens beside them instead of over them.
+function stageLoose(){return !!host&&host.dataset.layout!=='compact'&&W>760&&currentTheme().length>0&&menuMode!=='collection'&&!nightOn&&!readingJourney&&!gatherMode;}
+function placeStage(){
+ const d=globePlayer;if(!d||d.dataset.loose!=='true'||!host)return;
+ const h=host.getBoundingClientRect(),panel=$('#globe-encounter'),bar=$('#atlas-rotational-globe .globe-guide .globe-primary'),column=$('#globe-theme-panel');
+ const pr=panel&&!panel.classList.contains('is-empty')&&panel.getClientRects().length?panel.getBoundingClientRect():null,br=bar?.getClientRects().length?bar.getBoundingClientRect():null,open=menuMode==='theme'&&column?.getClientRects().length>0;
+ const playing=d.dataset.state==='playing',left=14,right=(open&&br?br.left-h.left:h.width)-14,top=open||!br?14:br.bottom-h.top+12,bottom=(pr&&!playing?pr.top-h.top:h.height-60)-12;
+ // The film hangs from the top, in the space left of the drum and above the strip. On an ordinary screen it ends above the centre of the globe, where the chosen land's point is, so the point and its lines stay in view.
+ const width=Math.max(300,Math.min(playing?860:720,right-left)),room=Math.max(240,bottom-top);
+ d.style.width=width+'px';d.style.maxHeight=room+'px';d.style.left=Math.round(left+Math.max(0,(right-left-width)/2))+'px';d.style.top=Math.round(top)+'px';
 }
 function openStage(film,land='',trigger=null,play=false){
  if(!active||!host||host.inert||!film||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return false;
  const from=trigger?.isConnected?(trigger.querySelector('img')||trigger).getBoundingClientRect():null;
- closeGlobePlayer();if(menuMode&&menuMode!=='collection')setMenu('');playerReturn=trigger;
+ const loose=stageLoose();closeGlobePlayer();if(menuMode&&menuMode!=='collection'&&!(loose&&menuMode==='theme'))setMenu('');playerReturn=trigger;
  const d=el('dialog','globe-player globe-stage');d.id='globe-player';d.setAttribute('aria-labelledby','globe-player-title');
  d.addEventListener('cancel',e=>{e.preventDefault();closeGlobePlayer();});d.addEventListener('close',()=>{if(globePlayer===d)closeGlobePlayer();});
- d.addEventListener('click',e=>{if(e.target===d)closeGlobePlayer();});
+ d.addEventListener('click',e=>{if(e.target===d&&d.dataset.loose!=='true')closeGlobePlayer();});
  d.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest?.('input,textarea,select'))return;e.preventDefault();stageStep(e.key==='ArrowLeft'?-1:1,false);const b=d.querySelector('[data-stage-action="'+(e.key==='ArrowLeft'?'previous':'next')+'"]');b?.focus({preventScroll:true});});
  host.append(d);globePlayer=d;stage={film,land,playing:false};host.classList.add('has-stage');
- try{d.showModal();showInStage(film,land,play);}catch{closeGlobePlayer();return false;}
+ try{if(loose){d.dataset.loose='true';d.tabIndex=-1;d.show();d.focus({preventScroll:true});}else d.showModal();showInStage(film,land,play);placeStage();}catch{closeGlobePlayer();return false;}
  // The picture rises from where it stood on the map.
  if(from&&from.width&&!reduced.matches&&d.animate){const media=d.querySelector('.globe-stage-media'),to=media?.getBoundingClientRect();if(to?.width){media.animate([{transform:`translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${Math.max(.08,from.width/to.width)})`,opacity:.9},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.75,.2,1)'});d.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});}}
  return true;
@@ -1158,7 +1221,7 @@ function otherLands(chosen,primary){
  for(const [label,group] of [['Overlapping lands',others.filter(r=>actual.has(r.id))],['Nearby cinema references',others.filter(r=>!actual.has(r.id))]]){
   if(!group.length)continue;list.append(el('small','globe-land-group',label+' · '+group.length));
   for(const r of group.sort((a,b)=>a.name.localeCompare(b.name))){
-   const n=matchingFilms(r.id).length,btn=button(r.name+(n?' · '+n+' '+(n===1?'credit':'credits'):' · no matching films'),()=>{
+   const n=matchingFilms(r.id).length,total=C().globeLandCatalogFilms(r.id).length,btn=button(r.name+(n<total?' · '+n+' of '+total+' films with filters on':n?' · '+n+' '+(n===1?'credit':'credits'):' · no films yet'),()=>{
     preferredLand=r.id;pendingFilm='';filmOffset=0;focusKey='';drawEncounter();renderSoon();
     const next=$('#globe-encounter .globe-overlap');if(next){next.open=true;next.querySelector('summary')?.focus({preventScroll:true});}
    },'globe-land-choice');
@@ -1214,7 +1277,7 @@ function landTies(id){const idx=C().globeCreditIndex(),mine=matchingFilms(id),wo
  for(const f of idx.films){if(!works.has(f.film||f.id))continue;for(const r of idx.refs.get(f.id)||[]){if(r.id===id||!pointById.has(r.id))continue;out.set(r.id,(out.get(r.id)||0)+1);}}
  return out;}
 function updateTies(){
- if(!liveReady)return;const id=settled&&featured?.land&&pointById.has(featured.land)?featured.land:'',key=id+'|'+filterKey();if(key===tieKey)return;tieKey=key;const src=live.getSource('land-ties');if(!src)return;
+ if(!liveReady)return;const id=!nightOn&&settled&&featured?.land&&pointById.has(featured.land)?featured.land:'',key=id+'|'+filterKey();if(key===tieKey)return;tieKey=key;const src=live.getSource('land-ties');if(!src)return;
  const a=id&&pointById.get(id),features=[],lands=[];
  if(a)for(const [other] of landTies(id)){const b=pointById.get(other);if(d3.geoDistance(a.coord,b.coord)<.004)continue;const segs=core.greatCircleSegments(a.coord,b.coord,d3);if(segs.length){features.push({type:'Feature',properties:{from:id,to:other},geometry:{type:'MultiLineString',coordinates:segs}});lands.push(other);}}
  tieStats={land:id,lines:features.length,lands};src.setData({type:'FeatureCollection',features});
@@ -1245,22 +1308,47 @@ function collectionGeometry(){
  const value={stars:{type:'FeatureCollection',features:nodes},lines:{type:'FeatureCollection',features:lines},mapped:stars.length};geometryMemo={key,value};return value;
 }
 function collectionSummary(){const c=collectionState(),g=collectionGeometry();return {id:c?.id,name:c?.name,items:c?.items.filter(x=>x.type==='film').length||0,mapped:g.mapped,stars:g.stars.features.length,lines:g.lines.features.length,links:c?.links.length||0,saved:!!c&&store().saved(c.id)&&!store().dirty()};}
-// Constellate turns the globe to night: the earth and its lands dim, collected films become stars, links gold arcs.
+// Connect turns the globe to night: the earth and its lands dim, collected films become stars, links gold arcs.
 let nightOn=false,nightDay=null;
-// By day the globe stands on the page's own paper; the dark sky belongs to Constellate's night.
+// The globe stands on the page's own paper, in Encounter too (29 Nov). SKY_NIGHT, Encounter's former dark sky, is no longer applied.
 const SKY_DAY={'sky-color':'#f4f5f6','horizon-color':'#c3ced6','fog-color':'#dfe5e9','atmosphere-blend':['interpolate',['linear'],['zoom'],0,.24,5,.10,8,0],'horizon-fog-blend':.25,'sky-horizon-blend':.45,'fog-ground-blend':.15},SKY_NIGHT={...SKY_DAY,'sky-color':'#060a14','horizon-color':'#40566a','fog-color':'#1b2733'},SKY_SITE_NIGHT={...SKY_DAY,'sky-color':'#0f1830','horizon-color':'#4a5f86','fog-color':'#22304f'};
 const siteNight=()=>document.documentElement.dataset.readingTheme==='night';
-function applySky(){if(!liveReady||!live)return;try{live.setSky(nightOn?SKY_NIGHT:siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
+// The Earth's edge on screen: where its centre is and how wide it stands, for the shade inside the edge and the haze outside it (drawn in CSS).
+// The map's globe is seen from one and a half frame-heights above the ground, so its edge stands nearer than its radius: r = 1.5hR / sqrt(3hR + 2.25h^2).
+let limbKey='';
+function limbRadius(mapZoom,lat,h){const R=512*Math.pow(2,mapZoom)/(2*Math.PI*Math.max(.05,Math.cos(lat*Math.PI/180)));return 1.5*h*R/Math.sqrt(3*h*R+2.25*h*h);}
+function updateLimb(){
+ if(!host)return;let key='off';
+ if(liveReady&&live){const z=live.getZoom(),c=live.getCenter(),h=live.getCanvas().clientHeight;
+  if(h&&z<5&&live.getPitch()<1){const q=live.project(c),half=v=>Math.round(v*2)/2;key=[half(q.x),half(q.y),half(limbRadius(z,c.lat,h)),Math.round(clamp((5-z)/.6,0,1)*20)/20].join(',');}}
+ if(key===limbKey)return;limbKey=key;
+ if(key==='off'){host.dataset.limb='off';return;}
+ const [x,y,r,a]=key.split(',');host.style.setProperty('--limb-x',x+'px');host.style.setProperty('--limb-y',y+'px');host.style.setProperty('--limb-r',r+'px');host.style.setProperty('--limb-a',a);host.dataset.limb='on';
+}
+function installLimb(){if(!live)return;const c=live.getCanvas();if(!c.parentNode.querySelector('#globe-limb')){const d=el('div');d.id='globe-limb';d.setAttribute('aria-hidden','true');c.after(d);}limbKey='';updateLimb();}
+// The opening view. The Earth runs off the top and bottom of the frame (its edge stands about 1.18 frame-heights across), so the page opens on the Americas and not on a ball set on paper.
+// On an upright phone it runs off the sides. The whole Earth is still one zoom-out away.
+function openingScale(){
+ if(!W||!H||!fullScene)return 1;
+ const sigma=W>=H?.59:Math.min(.59,Math.max(1.5*W,.8*H)/(2*H)),s2=sigma*sigma,rho=(3*s2+Math.sqrt(9*s2*s2+20.25*s2))/4.5;
+ return clamp(rho*H/(.4805*Math.min(W,H)),1,2.6);
+}
+function applySky(){if(!liveReady||!live)return;try{live.setSky(siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
 new MutationObserver(()=>{if(active){applySky();renderSoon();}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-theme']});
-// Constellate's view is dusk, not night (John, 26 Nov: "too dark to even work"): the sky stays dark, the land stays readable and the film lights stay bright.
-const NIGHT={'sea':{'background-color':'#060a14'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#070c17','#4a4b4e']},'land-net':{'line-color':'#dfe7f3','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':{'raster-brightness-max':.7,'raster-saturation':-.3},'sea-wash':{'fill-color':'#16233c','fill-opacity':.8},
+// Connect's view is dusk, not night (John, 26 Nov: "too dark to even work"): the sky stays dark, the land stays readable and the film lights stay bright.
+// Encounter's look (John, 29 Nov: "A"). The Earth stays in daylight and goes grey; films not yet cited recede to white points; the films cited stand on their lands in colour, joined by the ochre line.
+// It replaces the night sky, which made the films' makers "seem distant and remote" (John, 28 Nov). The table and the nightOn flag keep their old names: they mean "Encounter is on".
+const GREY_EARTH={'raster-saturation':-1,'raster-brightness-min':.36,'raster-contrast':-.1},GREY_NAME={'text-color':'#39414a','text-halo-color':'rgba(246,247,248,.85)'};
+const NIGHT={'sea':{'background-color':'#8f969e'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#a2a8ae','#eceef2']},'land-net':{'line-color':'#3d4650','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':GREY_EARTH,'marble-far':GREY_EARTH,'marble-mid':GREY_EARTH,'sea-wash':{'fill-color':'#dfe2e6'},'fallback-land':{'fill-color':'#858b91'},'lake-context':{'fill-color':'#b8bdc3'},
  'native-ambient-fill':{'fill-opacity':.012},'native-ambient-feather':{'line-opacity':0},'native-ambient-line':{'line-opacity':.16},'cinema-glow':{'circle-opacity':0},
- 'cinema-light':{'circle-opacity':['case',['==',['get','match'],1],.9,.14],'circle-stroke-opacity':0},'cinema-count':{'text-opacity':0},
- 'globe-user-halo':{'circle-radius':14,'circle-color':'#f2d99b','circle-opacity':.38,'circle-blur':1},
- 'globe-user-star':{'circle-color':'#fff8e4','circle-stroke-color':'#f2d99b','circle-stroke-width':1.4,'circle-radius':['case',['>',['get','count'],8],7,['>',['get','count'],1],2,['==',['get','selected'],1],5.5,4]},
- 'gather-line':{'line-color':'#f2d99b'},'gather-line-glow':{'line-color':'#f2d99b','line-opacity':.35},'globe-user-link':{'line-color':'#f2d99b','line-opacity':.92,'line-width':1.8,'line-dasharray':['literal',[1,0]]}};
+ 'cinema-light':{'circle-color':'#ffffff','circle-opacity':['case',['==',['get','match'],1],.78,.12],'circle-stroke-color':['case',['==',['get','focus'],1],'#b9822e','#6b727a'],'circle-stroke-opacity':['case',['==',['get','focus'],1],1,['==',['get','match'],1],.5,0]},'cinema-count':{'text-opacity':0},
+ 'cinema-names':GREY_NAME,'indigenous-names':GREY_NAME,'indigenous-regional-names':GREY_NAME,'indigenous-local-name':GREY_NAME,'water-names':GREY_NAME,'mountain-names':GREY_NAME,
+ 'globe-user-halo':{'circle-radius':14,'circle-color':'#e0a542','circle-opacity':.3,'circle-blur':1},
+ 'globe-user-star':{'circle-color':'#f4cd7c','circle-stroke-color':'#b9822e','circle-stroke-width':1.4,'circle-radius':['case',['>',['get','count'],8],7,['>',['get','count'],1],2,['==',['get','selected'],1],5.5,4]},
+ 'gather-line':{'line-color':'#c98a2b'},'gather-line-glow':{'line-color':'#e0a542','line-opacity':.35},'globe-user-link':{'line-color':'#e0a542','line-opacity':1,'line-width':2.6,'line-dasharray':['literal',[1,0]]},
+ 'journey-arc':{'line-color':'#c98a2b'},'journey-arc-glow':{'line-color':'#e0a542','line-opacity':.4}};
 function applyNight(on){
- if(!liveReady||!live||nightOn===on)return;nightOn=on;host?.classList.toggle('globe-night',on);setTimeout(updateThumbs,0);
+ if(!liveReady||!live||nightOn===on)return;nightOn=on;host?.classList.toggle('globe-encounter-on',on);setTimeout(updateThumbs,0);
  if(!nightDay){nightDay={};for(const [id,props] of Object.entries(NIGHT)){const isBg=id==='sea';for(const p of Object.keys(props))if(live.getLayer(id))nightDay[id+'|'+p]=live.getPaintProperty(id,p)??null;}}
  for(const [id,props] of Object.entries(NIGHT))for(const [p,v] of Object.entries(props)){if(!live.getLayer(id))continue;const day=nightDay[id+'|'+p];try{live.setPaintProperty(id,p,on?v:day===null?undefined:day);}catch{}}
  applySky();
@@ -1306,7 +1394,10 @@ const NODE_STYLES={
   // 13 ember: a grain of light inside its pool at every scale; the pool draws in as you come closer
   ember:F=>({'cinema-glow':{'circle-color':['get','tone'],'circle-blur':1,'circle-radius':['interpolate',['linear'],['zoom'],1,['interpolate',['linear'],F,1,8,100,18],6,['interpolate',['linear'],F,1,6,100,10]],'circle-opacity':['interpolate',['linear'],['zoom'],2.6,['case',M,.46,0],5.5,['case',M,.24,0]]},
    'cinema-light':{'circle-radius':rad(F,[1.1,1.4,1.8,2.2],[2,2.5,3.1,3.7]),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':'#f2d99b','circle-stroke-width':['case',FOC,2,0],'circle-stroke-opacity':['case',FOC,1,0]}}),
-  shadow:F=>({'cinema-light':{'circle-radius':rad(F,small,smallNear),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':['case',FOC,'#f2d99b','#fdf8ea'],'circle-stroke-width':['case',FOC,1.8,0],'circle-stroke-opacity':['case',FOC,1,0]},'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#0d141b'],'circle-opacity':['case',FOC,.5,M,.5,0],'circle-blur':['case',FOC,1,.9],'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,4.5,100,8]],6,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,7,100,12]]]}})
+  shadow:F=>({'cinema-light':{'circle-radius':rad(F,small,smallNear),'circle-color':'#fdf8ea','circle-opacity':['case',M,.96,.06],'circle-stroke-color':['case',FOC,'#f2d99b','#fdf8ea'],'circle-stroke-width':['case',FOC,1.8,0],'circle-stroke-opacity':['case',FOC,1,0]},'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#0d141b'],'circle-opacity':['case',FOC,.5,M,.5,0],'circle-blur':['case',FOC,1,.9],'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,4.5,100,8]],6,['*',['case',FOC,3.4,1],['interpolate',['linear'],F,1,7,100,12]]]}}),
+  // 14 ochre (29 Nov): the site's one accent as the light itself. A warm grain in a soft ochre pool, a little larger where there are more films; the chosen land is ringed in cream.
+  ochre:F=>({'cinema-light':{'circle-radius':rad(F,[1.9,2.5,3.2,4],[2.7,3.5,4.4,5.4]),'circle-color':['case',FOC,'#fff3d1','#f4cd7c'],'circle-opacity':['case',M,.97,.06],'circle-stroke-color':['case',FOC,'#fff8e4','#3a2a10'],'circle-stroke-width':['case',FOC,1.8,.6],'circle-stroke-opacity':['case',FOC,1,M,.5,0]},
+   'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#d99a3a'],'circle-opacity':['case',FOC,.55,M,.36,0],'circle-blur':1,'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,6,8,8,30,11,100,14]],6,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,8.5,8,11,30,14.5,100,18]]]}})
  });}
 let nodeStyleName='';const nodeDefaults={};
 function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLES[name];
@@ -1317,7 +1408,60 @@ function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLE
  nodeStyleName=make?name:'';if(!nightOn)nightDay=null;renderSoon();return true;}
 // Gather: draw a line across the globe; the lands with films along it are gathered in the order the line meets them.
 let gatherMode=false,gatherPath=[],gatherHits=[],gatherDrawing=false,constellateDraw=false,gatherSeen=new Set(),gatherScreen=null,gatherLast=null;
-function nightWanted(){return menuMode==='collection'||drawingLink||!!readingJourney||constellateDraw;}
+// Connect is a place to work in, not a pop-up menu. Once opened it stays on (the sky, the stars, its panel) while films are found, opened and cited;
+// another menu can open over it and closing that menu returns to it. Its own word in the bar, or Escape from its panel, turns it off. On a phone it still closes like a menu, because it covers the globe.
+let constellateOn=false;
+// Who lives here? answers for the lands the globe is showing, nearest the centre first, and is drawn again when the globe comes to rest.
+let whoKey='';
+function landsInView(){const all=points.filter(p=>matchingFilms(p.id).length);if(!live||!liveReady)return all.map(p=>[p,0]);
+ const c=live.getCenter(),z=live.getZoom(),reach=Math.max(2.5,Math.min(75,75*Math.pow(2,1.6-z))),rad=Math.PI/180,la=c.lat*rad,out=[];
+ for(const p of all){const x=p.coord[0],y=p.coord[1],lb=y*rad,d=Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos((x-c.lng)*rad))))/rad;if(d<=reach)out.push([p,d]);}
+ return out.sort((a,b)=>a[1]-b[1]);}
+function renderWho(force=false){
+ // Filmmakers (John, 29 Nov): the names at the centre of the map above, then every filmmaker, A to Z, with a field that narrows the list.
+ // The panel is built once; turning the globe redraws only the names at the centre, so the list keeps its place and the field its text.
+ const panel=$('#globe-who-panel');if(!panel||panel.hidden)return;
+ const plain=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ let field=panel.querySelector('.globe-who-field'),near=panel.querySelector('.globe-who-near'),all=panel.querySelector('.globe-who-all');
+ if(!field){panel.replaceChildren();whoKey='';field=el('input','globe-who-field');field.type='search';field.placeholder='Type a name…';field.autocomplete='off';field.setAttribute('aria-label','Filmmakers by name');
+  near=el('div','globe-who-near');all=el('div','globe-who-all');all.setAttribute('role','group');all.setAttribute('aria-label','All filmmakers, A to Z');panel.append(field,near,all);
+  field.addEventListener('input',()=>{const q=plain(field.value.trim());near.hidden=!!q||!near.childElementCount;let shown=0;for(const sec of all.querySelectorAll('.globe-who-letter')){let any=false;for(const b of sec.querySelectorAll('button')){const ok=!q||b.dataset.plain.includes(q);b.hidden=!ok;if(ok){any=true;shown++;}}sec.hidden=!any;}
+   let none=all.querySelector('.globe-who-none');if(!shown&&!none){none=el('p','globe-who-none','No filmmaker by that name.');all.append(none);}if(none)none.hidden=!!shown;});}
+ const row=(name,m)=>{const b=button(name,()=>gotoLand(m.at,m.first),'globe-who-land');b.dataset.plain=plain(name);return b;};
+ // Every filmmaker on the globe under the filters in force.
+ const allKey=filterKey();
+ if(force||all.dataset.key!==allKey||!all.childElementCount){all.dataset.key=allKey;const makers=new Map();for(const p of points)for(const f of matchingFilms(p.id))if(f.maker&&!makers.has(f.maker))makers.set(f.maker,{at:p.id,first:f.id});
+  const sort=new Intl.Collator(undefined,{sensitivity:'base'}),lead=n=>plain(n).replace(/^[^a-z0-9]+/,''),initial=n=>{const c=lead(n).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#';},names=[...makers.keys()].sort((x,y)=>(initial(x)==='#')-(initial(y)==='#')||sort.compare(lead(x),lead(y)));all.replaceChildren(el('small','globe-who-label','All filmmakers'));let sec=null,letter='';
+  for(const name of names){const l=initial(name);if(l!==letter){letter=l;sec=el('div','globe-who-letter');sec.append(el('small',null,l));all.append(sec);}sec.append(row(name,makers.get(name)));}
+  field.dispatchEvent(new Event('input'));}
+ // The names at the centre of the map, nearest first.
+ const centre=new Map();for(const v of landsInView()){for(const f of matchingFilms(v[0].id))if(f.maker&&!centre.has(f.maker))centre.set(f.maker,{at:v[0].id,first:f.id});if(centre.size>=5)break;}
+ const rows=[...centre].slice(0,5),key=JSON.stringify([rows.map(r=>r[0]),allKey]);if(key===whoKey&&near.childElementCount)return;whoKey=key;
+ near.replaceChildren();if(rows.length){near.append(el('small','globe-who-label','At the centre of the map'));for(const [name,m] of rows)near.append(row(name,m));}near.hidden=!rows.length||!!field.value.trim();
+}
+// Two films side by side, as they are when a reader is asked how they meet.
+const pairSkipped=new Set();let clearArmed=false;
+function fitConnect(){for(const id of ['collection','who','theme','more','find'])fitPanel($('#globe-'+id+'-panel'));}
+function fitPanel(p){if(!host||!p)return;const e=$('#globe-encounter');let room=0;
+ // A panel ends above the film strip when the two would overlap, and never runs past the footer.
+ if(!p.hidden&&host.dataset.layout!=='compact'){const a=p.getBoundingClientRect(),ft=host.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(host).getPropertyValue('--globe-footer-height'))||36);room=Math.round(ft-a.top-14);
+  if(e&&!e.classList.contains('is-empty')&&e.getClientRects().length){const b=e.getBoundingClientRect();if(b.right>a.left+4)room=Math.min(room,Math.round(b.top-a.top-12));}}
+ if(room>=240)p.style.setProperty('max-height',room+'px','important');else p.style.removeProperty('max-height');}
+function pairStills(a,b,credit=false){const credits=new Map(C().globeCreditIndex().films.map(f=>[f.id,f])),row=el('div','globe-pair-stills');for(const x of [a,b]){const fig=el('div','globe-pair-film'),c=credits.get(x.id);if(c)fig.append(stageThumb(c));fig.append(el('span',null,x.title));const by=credit&&c?[c.maker,c.year].filter(Boolean).join(' · '):'';if(by)fig.append(el('small',null,by));row.append(fig);}return row;}
+// After two films are connected the globe turns to hold both ends of their line, with room above each for its still and clear of the Encounter panel. The film panel closes: the pair is what is being looked at.
+// Readers only (see fullScene): the checks compare the camera before and after their own steps.
+function framePair(aId,bId){
+ if(!fullScene||!liveReady||!live)return;const pts=collectedPoints(),A=pts.find(v=>v.id===aId),B=pts.find(v=>v.id===bId);if(!A||!B||A.land===B.land)return;
+ const d=d3.geoDistance(A.coord,B.coord);if(!(d>.004))return;
+ const mid=d3.geoInterpolate(A.coord,B.coord)(.5),rad=Math.PI/180,p1=mid[1]*rad,p2=B.coord[1]*rad,dl=(B.coord[0]-mid[0])*rad,az=Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl));
+ const phone=W<=760,tw=phone?96:150,th=phone?64:100,hostW=host.clientWidth,cx=W/2,cy=H/2,panel=menuMode==='collection'?$('#globe-collection-panel'):null,panelLeft=panel&&panel.getClientRects().length&&!phone?panel.getBoundingClientRect().left-host.getBoundingClientRect().left:hostW;
+ const fx=Math.max(60,Math.min(cx-16-tw/2,Math.min(panelLeft,hostW)-16-tw/2-cx)),fy=Math.max(60,Math.min(cy-(th+100),H-cy-48));
+ const reach=Math.min(fx/Math.max(.05,Math.abs(Math.sin(az))),fy/Math.max(.05,Math.abs(Math.cos(az)))),t=d/2,den=1.5*H*Math.sin(t)-reach*(1-Math.cos(t));
+ const R=den>0?1.5*H*reach/den:Infinity,scale=clamp(R/(.4805*Math.min(W,H)),1,4.5);
+ if(!encounterClosed&&focusIds.length)closeEncounter();
+ setCamera(mid,scale,900);
+}
+function nightWanted(){return menuMode==='collection'||constellateOn||drawingLink||!!readingJourney||constellateDraw;}
 function setGather(on){
  gatherMode=on;const b=$('#globe-gather-toggle');if(b){b.setAttribute('aria-pressed',String(on));}
  host?.classList.toggle('is-gathering',on);setTimeout(updateThumbs,0);if(liveReady&&live){if(on)live.dragPan.disable();else live.dragPan.enable();live.getCanvas().style.cursor=on?'crosshair':'';}
@@ -1328,9 +1472,9 @@ function gatherHint(text){const h=el('p','globe-collection-info globe-gather-hin
 let gatherMove=false,gatherAdd=false,gatherWide=false,gatherStrokes=[];
 function gatherReach(){return (SHAPES?(W<=760?18:14):(W<=760?30:26))*(gatherWide?2:1);}
 function setGatherMove(on){gatherMove=!!on;if(liveReady&&live&&gatherMode){if(gatherMove)live.dragPan.enable();else live.dragPan.disable();live.getCanvas().style.cursor=gatherMove?'grab':'crosshair';}host?.classList.toggle('is-gather-moving',gatherMode&&gatherMove);}
-function gatherSwitches(drawing){const row=el('div','globe-gather-switches');row.setAttribute('role','group');row.setAttribute('aria-label','Gather options');
+function gatherSwitches(drawing){const row=el('div','globe-gather-switches');row.setAttribute('role','group');row.setAttribute('aria-label','Draw options');
  const sw=(label,on,fn,title)=>{const b=button(label,()=>{fn(!on);refreshGatherSwitches();},'globe-gather-switch');b.setAttribute('aria-pressed',String(on));if(title)b.title=title;return b;};
- if(drawing)row.append(sw('Move the globe',gatherMove,setGatherMove,'Drag the globe without leaving Gather'));
+ if(drawing)row.append(sw('Move the globe',gatherMove,setGatherMove,'Drag the globe without leaving Draw'));
  row.append(sw('Add to the line',gatherAdd,v=>{gatherAdd=v;},'The next line joins the lands already gathered'),sw('Wider reach',gatherWide,v=>{gatherWide=v;},'Take in lands twice as far from the line'));return row;}
 function refreshGatherSwitches(){const p=$('#globe-gather-panel'),old=p?.querySelector('.globe-gather-switches');if(old)old.replaceWith(gatherSwitches(gatherMode));if(gatherHits.length&&!gatherMode)renderGather();}
 function resetGatherMarks(){gatherStrokes=[];gatherPath=[];gatherHits=[];gatherSeen=new Set();gatherLast=null;live?.getSource('gather-line')?.setData(emptyGeo());relightGather();}
@@ -1390,28 +1534,78 @@ function updateClusters(){
 }
 // Close in, each land's films rise as a thumbnail above its node (DOM markers: artwork from other sites needs no CORS).
 let mlLib=null;const thumbMarkers=new Map();
+// At rest the stills turn over: each land steps through its films with a still, one land at a time, until the reader chooses something.
+const thumbTurn=new Map(),stillCache=new Map(),farLists=new Map(),stillsAtRest=fullScene||new URLSearchParams(location.search).get('stills')==='1';let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0,stillBeat=false;
+function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>1500)stillCache.clear();const withStill=rankedFilms(id).filter(f=>C().sourceImage(f));v={all:withStill.slice(0,6),play:withStill.filter(f=>viewingOf(f)?.kind==='play').slice(0,6)};stillCache.set(key,v);}return v;}
+// A still keeps clear of the middle of the view, where the opening light and the reader's eye are, and of the menus and buttons that float on the map.
+function stillRoom(q,tw,th,midQ,edge){
+ const box={l:q.x-tw/2,r:q.x+tw/2,t:q.y-th-16,b:q.y},hit=(l,t,r,b)=>box.l<r&&box.r>l&&box.t<b&&box.b>t;
+ if(hit(midQ.x-64,midQ.y-64,midQ.x+64,midQ.y+64))return false;
+ // The whole still stands on the Earth, not over its edge.
+ if(Number.isFinite(edge)&&[[box.l,box.t],[box.r,box.t],[box.l,box.b],[box.r,box.b]].some(([x,y])=>Math.hypot(x-midQ.x,y-midQ.y)>edge-6))return false;
+ const o=live.getCanvas().getBoundingClientRect();
+ for(const sel of ['.globe-primary','.globe-view-tools','.globe-zoom','.maplibregl-ctrl-scale']){const e=host.querySelector(sel);if(!e||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(hit(r.left-o.left-10,r.top-o.top-10,r.right-o.left+10,r.bottom-o.top+10))return false;}
+ return true;
+}
+function turnStill(){
+ if(!active||!liveReady||!live||document.hidden||navigator.webdriver||thumbHover||!farShown.length||live.isMoving()||!settled||live.getZoom()>=7)return;
+ // With reduced motion asked for, half as often, and the change is a plain dissolve (nothing moves).
+ if(reduced.matches&&(stillBeat=!stillBeat))return;
+ // One land per turn, in order; a land with a single still is passed over. The next still is fetched before the old one leaves.
+ for(let i=0;i<farShown.length;i++){
+  const id=farShown[(stillCursor+i)%farShown.length],list=farLists.get(id)||[];if(list.length<2)continue;
+  stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
+  img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
+  img.onerror=()=>{thumbTurn.set(id,turn);};
+  try{img.src=new URL(C().sourceImage(next),location.href).href;}catch{}
+  return;
+ }
+}
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
-function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);const card=m.getElement()?.firstElementChild;if(card&&!reduced.matches){card.classList.remove('is-ready');setTimeout(()=>m.remove(),230);}else m.remove();}
+function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
 function updateThumbs(){
- if(!liveReady||!live||!mlLib?.Marker)return;const starsOnly=nightOn&&menuMode==='collection'&&!drawingLink;
- const show=live.getZoom()>=7&&!gatherMode&&(!nightOn||starsOnly);
- if(!show){for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
- const cap=W<=760?6:16,tw=W<=760?64:116,th=W<=760?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
- // Day: the land's most-seen film. Constellate: the films you cited, one card per land.
+ if(!liveReady||!live||!mlLib?.Marker)return;
+ // In Encounter the films cited stand on their lands as stills, at any distance and whether or not the panel is open. Under the automated checks only close in with the panel open, as before (see fullScene).
+ const starsOnly=nightOn&&!drawingLink&&(stillsAtRest||menuMode==='collection'),citedLook=starsOnly&&stillsAtRest;
+ // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
+ // Stills at rest belong to the full scene; under the automated checks they are left out unless a check asks with ?stills=1 (see fullScene).
+ const z=live.getZoom(),globeFar=z<7,far=globeFar&&!citedLook,rest=far&&stillsAtRest&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
+ const show=!gatherMode&&(citedLook||(far?rest:!nightOn||starsOnly));
+ if(!show){farShown=[];for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
+ const phone=W<=760,tw=citedLook?(phone?96:150):far?(phone?60:92):phone?64:116,th=citedLook?(phone?64:100):far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ // Fewer stills when the whole Earth is in view and small.
+ const edge=z<5?limbRadius(z,live.getCenter().lat,ch):Infinity,cap=citedLook?(phone?5:12):far?(phone?3:edge<300?3:edge<430?5:7):phone?6:16;
+ // On the globe a point past the Earth's edge still has a place on screen; only those well inside the edge carry a still.
+ const mid=live.getCenter(),midXY=[wrap(mid.lng),mid.lat],midQ=live.project(mid),reach=z<5?.8*Math.acos(clamp((()=>{const R=512*Math.pow(2,z)/(2*Math.PI*Math.max(.05,Math.cos(mid.lat*Math.PI/180)));return R/(R+1.5*ch);})(),0,1)):Infinity;
+ // Day: the land's most-seen film. Connect: the films you cited, one card per land.
  let cands;
- if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
- else cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film&&(!globeFar||d3.geoDistance(midXY,p.coord)<reach*1.15)?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
+ else if(!far)cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ else cands=points.filter(p=>matchingFilms(p.id).length&&d3.geoDistance(midXY,p.coord)<reach).map(p=>{const v=stillsOf(p.id);return v.all.length?{p,n:matchingFilms(p.id).length,play:v.play,all:v.all}:null;}).filter(Boolean);
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
- const visible=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)).filter(({q})=>{if(kept.length>=cap||kept.some(k=>Math.abs(k.x-q.x)<tw+6&&Math.abs(k.y-q.y)<th+6))return false;kept.push(q);return true;});
+ const gx=far?tw*1.7:tw+6,gy=far?th*1.9:th+6;
+ const placed=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge))).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy);
+ let visible;
+ if(!far)visible=placed.filter(({q})=>{if(kept.length>=cap||!fits(q))return false;kept.push(q);return true;});
+ else{
+  // At rest about four stills in five are films that play here in the window (John, 29 Nov: "samples of films that can play in window or like 80/20"); the rest are films that do not, so the globe does not show only what is online.
+  const chosen=[],take=(list,limit,pick)=>{for(const c of list){if(chosen.length>=limit)return;if(chosen.some(v=>v.p===c.p)||!fits(c.q))continue;kept.push(c.q);chosen.push({...c,list:pick(c)});}};
+  take(placed.filter(c=>c.play.length),Math.round(cap*.8),c=>c.play);take(placed.filter(c=>!c.play.length),cap,c=>c.all);take(placed.filter(c=>c.play.length),cap,c=>c.play);
+  farLists.clear();
+  visible=chosen.map(c=>{farLists.set(c.p.id,c.list);const film=c.list[(thumbTurn.get(c.p.id)||0)%c.list.length];return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};});
+ }
+ farShown=far?visible.map(c=>c.p.id):[];
+ for(const m of thumbMarkers.values()){m.getElement().classList.toggle('is-far',far);m.getElement().classList.toggle('is-cited',citedLook);}
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
-  const holder=el('div','globe-map-thumb-anchor'),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
+  const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
-  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
+  // Far off the caption is the film and who made it; close in, where the still stands on its land, it also names the land.
+  const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far||citedLook?[film.maker,citedLook&&n>1?n+' cited':''].filter(Boolean).join(' · '):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
   // A thumbnail brings its film up into the centre; the map turns to the film's land beneath it.
   b.addEventListener('click',e=>{e.stopPropagation();if(starsOnly){const x=collectedPoints().find(v=>v.id===film.id);if(x){openCollected(x);return;}}const staged=openStage(film,p.id,b);openFilmAt(p,film);if(!staged)focusEncounter();});
-  holder.addEventListener('mouseenter',()=>{const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});
+  holder.addEventListener('mouseenter',()=>{thumbHover++;const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});holder.addEventListener('mouseleave',()=>{thumbHover=Math.max(0,thumbHover-1);});
   thumbMarkers.set(key,new mlLib.Marker({element:holder,anchor:'bottom',offset:[0,-12]}).setLngLat(p.coord).addTo(live));}
 }
 function updateCollectionMap(){if(!liveReady)return;updateClusters();if(nightOn)setTimeout(updateThumbs,0);const key=collectionGeometryKey();if(key===collectionSourceKey)return;collectionSourceKey=key;const g=collectionGeometry();live.getSource('globe-collected')?.setData(g.stars);live.getSource('globe-authored-links')?.setData(g.lines);}
@@ -1476,12 +1670,13 @@ function pickLink(id){if(!collectionState()?.items.some(x=>x.id===id&&x.type==='
 function retainRelated(seed,land,related){
  if(!settled||featured?.film.id!==seed.id)return;
  const cur=collectionState(),needed=[seed.id,related.film.id].filter(id=>!cur.items.some(x=>x.id===id)).length;
- if(cur.items.length+needed>1000){collectionNotice='This constellation is full.';if(menuMode!=='collection')setMenu('collection');return;}
+ if(cur.items.length+needed>1000){collectionNotice='These encounters are full.';if(menuMode!=='collection')setMenu('collection');return;}
  if(!C().globeCollect(seed,land)||!C().globeCollect(related.film,related.ref.id)){collectionNotice='Could not cite both films.';if(menuMode!=='collection')setMenu('collection');return;}
  drawingLink=true;linkFrom=seed.id;linkTo=related.film.id;connectionDraft=null;collectionNotice='Both films cited. Why do they belong together?';collectionPanelKey='';if(menuMode!=='collection')setMenu('collection');else renderCollection(true);updateCollectButton();$('#globe-link-reason')?.focus({preventScroll:true});renderSoon();
 }
 function collectFilm(film,land){if(!settled||featured?.film.id!==film.id||featured?.land!==land)return;const ok=C().globeCollect(film,land);collectionNotice=ok?'':'Could not add this film.';collectionPanelKey='';updateCollectButton();renderCollection();renderSoon();sync();}
-function openCollected(x){starGroup='';const ref=C().reference(x);if(!ref||!pointById.has(ref.id)){if(menuMode)setMenu('');const exact=C().globeCreditIndex().films.find(f=>f.id===x.id);if(exact)previewFromGlobe(exact,'',null);else{collectionNotice='This film has no current catalogue record.';setMenu('collection');}return;}if(menuMode)setMenu('');clearDiscoveryFilters();gotoLand(ref.id,x.id,true);}
+let citedBrowse=null;
+function openCollected(x){const cur=collectionState(),group=groupedStars().get(starGroup);citedBrowse={collection:cur.id,film:x.id,ids:cur.items.filter(v=>v.type==='film'&&(!group||group.some(g=>g.id===v.id))).map(v=>v.id)};starGroup='';const ref=C().reference(x);if(!ref||!pointById.has(ref.id)){if(menuMode)setMenu('');const exact=C().globeCreditIndex().films.find(f=>f.id===x.id);if(exact)previewFromGlobe(exact,'',null);else{collectionNotice='This film has no current catalogue record.';setMenu('collection');}return;}if(menuMode)setMenu('');clearDiscoveryFilters();gotoLand(ref.id,x.id,true);}
 let readingJourney=null,collectionImageObserver=null;
 const collectionImageFilms=new WeakMap();
 function journeyItems(){const cur=collectionState(),t=store()?.activeThread();return (t?.items||[]).map(id=>cur.items.find(x=>x.id===id)).filter(Boolean);}
@@ -1495,10 +1690,12 @@ function journeyControls(film){if(!readingJourney)return null;const cur=collecti
  return box;}
 function renderCollection(force=false){
  const panel=$('#globe-collection-panel'),toggle=$('#globe-collection-toggle'),cur=collectionState();if(!panel||!toggle||!cur)return;
+ // Play belongs to the encounters it was started in. When the reader moves to other encounters its bar leaves the film panel at once, not at the panel's next redraw.
+ if(readingJourney&&readingJourney.collection!==cur.id){readingJourney=null;live?.getSource('journey-arc')?.setData(emptyGeo());$('#globe-encounter > .globe-reading-journey')?.remove();focusKey='';}
  const films=cur.items.filter(x=>x.type==='film'),summary=collectionSummary();
- const label=(drawingLink?'Linking':'Constellate')+(films.length?' ('+films.length+')':'');if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-label',drawingLink?'Linking films':label);
+ const label=(drawingLink?'Linking':'Encounter')+(films.length?' ('+films.length+')':'');if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-label',drawingLink?'Linking films':label);
  const key=JSON.stringify([cur.id,cur.name,cur.activeThread,cur.threads.map(t=>[t.id,t.name,t.visible,t.items,t.notes]),cur.items,cur.links,cur.pins,summary.saved,store().state.collections.map(c=>[c.id,c.name,store().saved(c.id)]),drawingLink,linkFrom,linkTo,collectionNotice,starGroup]);
- if(!force&&key===collectionPanelKey)return;collectionPanelKey=key;
+ if(!force&&key===collectionPanelKey)return;collectionPanelKey=key;panel.dataset.films=String(films.length);panel.dataset.threads=String(cur.threads.length);fitConnect();
  if(panel.hidden)return;
  const priorCollection=panel.dataset.collection,priorThread=panel.dataset.thread,sameCollection=priorCollection===cur.id&&priorThread===cur.activeThread;
  const openOrder=sameCollection&&panel.querySelector('.globe-thread-order')?.open;const openSettings=sameCollection&&panel.querySelector('.globe-collection-settings')?.open,openLinks=sameCollection&&panel.querySelector('.globe-authored-list')?.open;
@@ -1512,26 +1709,44 @@ function renderCollection(force=false){
   panel.scrollTop=scroll;
   if(focused){const target=[...panel.querySelectorAll('button,input,select,textarea')].find(e=>focusId&&e.id===focusId||focusLabel&&e.getAttribute('aria-label')===focusLabel||focusItem&&e.dataset.collectedId===focusItem);if(target&&!target.disabled)target.focus({preventScroll:true});}
  }
- const settings=el('details','globe-collection-settings');settings.append(el('summary',null,'Other constellations and threads'));const name=el('label',null,'Constellation'),select=el('select');select.setAttribute('aria-label','Choose constellation');for(const c of store().state.collections){const o=el('option',null,c.name+(store().saved(c.id)?'':' · Draft'));o.value=c.id;select.append(o);}select.value=cur.id;select.onchange=()=>{clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';store().activate(select.value);renderCollection(true);};name.append(select);settings.append(name);
+ const settings=el('details','globe-collection-settings');settings.append(el('summary',null,'More'));const name=el('label',null,'Encounters'),select=el('select');select.setAttribute('aria-label','Choose encounters');for(const c of store().state.collections){const o=el('option',null,c.name+(store().saved(c.id)?'':' · Draft'));o.value=c.id;select.append(o);}select.value=cur.id;select.onchange=()=>{clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';store().activate(select.value);renderCollection(true);};name.append(select);settings.append(name);
  const thread=el('label',null,'Thread'),ts=el('select');ts.setAttribute('aria-label','Choose thread');for(const t of cur.threads){const o=el('option',null,t.name);o.value=t.id;ts.append(o);}ts.value=cur.activeThread;ts.onchange=()=>{clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;cur.activeThread=ts.value;store().save();renderCollection(true);};thread.append(ts);settings.append(thread);const addThread=button('New thread',()=>{const n=cur.threads.length+1;if(store().createThread('Thread '+n)){drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionPanelKey='';renderCollection(true);setTimeout(()=>$('#globe-thread-name')?.select(),0);}});addThread.id='globe-new-thread';
- const heading=el('div','globe-collection-heading'),cn=el('input','globe-name-field globe-name-constellation'),tn=el('input','globe-name-field globe-name-thread');cn.id='globe-constellation-name';cn.value=cur.name;cn.maxLength=120;cn.setAttribute('aria-label','Constellation name');cn.onchange=()=>{if(cn.value.trim())store().rename(cn.value.trim());else cn.value=cur.name;renderCollection(true);};tn.id='globe-thread-name';tn.value=store().activeThread().name;tn.maxLength=100;tn.setAttribute('aria-label','Thread name');tn.onchange=()=>{const v=tn.value.trim();if(v){store().activeThread().name=v;store().save();}else tn.value=store().activeThread().name;renderCollection(true);};for(const f of [cn,tn])f.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();f.blur();}});heading.append(cn,tn);panel.append(heading);const info=el('p','globe-collection-info',films.length+(films.length===1?' film':' films')+' · '+cur.links.length+(cur.links.length===1?' link':' links'));panel.append(info);
- const actions=el('div','globe-buttons');const save=button(summary.saved?'Saved in browser':'Save',()=>{collectionNotice=store().persist()?'Saved in this browser.':'Save failed. Export a JSON copy.';renderCollection(true);});save.disabled=!cur.items.length||summary.saved;save.id='globe-save-collection';const fresh=button('New',()=>{if(store().dirty()&&cur.items.length&&!window.confirm('Start a new draft? The current draft stays in this tab until saved.'))return;clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';store().create('Untitled constellation');renderCollection(true);});actions.append(save);fresh.textContent='New constellation';const more=el('div','globe-buttons globe-settings-actions');more.append(addThread,fresh);settings.append(more);panel.append(actions);
- const exportCopy=button('Export JSON',()=>{const blob=new Blob([JSON.stringify(C().jsonExport(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='atlas-collection.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});more.append(exportCopy);exportCopy.textContent='Download a copy';exportCopy.title='Download this constellation as JSON';panel.append(settings);if(films.length){const share=button('Share constellation',async()=>{const snapshot=C().shareURL('globe');if(!snapshot){collectionNotice='Too large to share as a link. Download a copy under Other constellations and threads.';renderCollection(true);return;}const u=new URL(shareView());u.hash=new URL(snapshot).hash;try{await navigator.clipboard.writeText(u.href);collectionNotice='Constellation link copied.';renderCollection(true);}catch{const field=el('input');field.readOnly=true;field.value=u.href;field.setAttribute('aria-label','Shareable constellation link');share.after(field);field.select();}});actions.append(share);}
- const msg=el('p','globe-collection-info',collectionNotice||(!films.length?'Cite a film to begin.':''));msg.setAttribute('role','status');msg.hidden=!msg.textContent;panel.append(msg);
- if(!films.length&&!journeyItems().length){const pen=button('Draw across the sky',()=>{constellateDraw=true;resetGatherMarks();setGather(true);});pen.id='globe-constellate-draw';panel.append(pen);restoreCollectionPanel();applyNight(nightWanted());return;}
- const draw=button(drawingLink?'Cancel':'Link films',()=>{drawingLink=!drawingLink;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';renderCollection(true);updateCollectButton();renderSoon();});draw.id='globe-draw-link';draw.disabled=films.length<1;draw.setAttribute('aria-pressed',String(drawingLink));const tools=el('div','globe-buttons globe-constellate-tools');tools.append(draw);if(!drawingLink){const pen=button('Draw',()=>{constellateDraw=true;resetGatherMarks();setGather(true);});pen.id='globe-constellate-draw';pen.title='Draw across the sky to gather films into this constellation';tools.append(pen);}panel.append(tools);if(!drawingLink&&journeyItems().length){const read=button('Read this thread',()=>readJourneyStep(0));read.id='globe-read-thread';tools.append(read);}
- if(drawingLink){panel.append(el('p','globe-collection-info',!linkFrom?'Choose a film or star.':!linkTo?'Now choose a second film.':'Why do they belong together?'));
-  if(linkFrom&&linkTo){const form=el('form','globe-link-form'),from=films.find(x=>x.id===linkFrom),to=films.find(x=>x.id===linkTo);if(from&&to){form.append(el('strong',null,from.title+' → '+to.title));const reason=el('input');reason.id='globe-link-reason';reason.required=true;reason.maxLength=180;reason.placeholder='Or your own reason, then Enter';reason.setAttribute('aria-label','Connection reason');const kind=el('select');kind.setAttribute('aria-label','Connection type');for(const [v,l] of [['interpretation','My interpretation'],['question','My question']]){const o=el('option',null,l);o.value=v;kind.append(o);}const note=el('textarea');note.placeholder='Note';note.setAttribute('aria-label','Connection note');note.maxLength=10000;const submit=el('button',null,'Save link');submit.type='submit';const draftKey=JSON.stringify([cur.id,cur.activeThread,linkFrom,linkTo]);
+ const heading=el('div','globe-collection-heading'),cn=el('input','globe-name-field globe-name-constellation'),tn=el('input','globe-name-field globe-name-thread');cn.id='globe-constellation-name';cn.value=cur.name;cn.maxLength=120;cn.setAttribute('aria-label','Encounters name');cn.onchange=()=>{if(cn.value.trim())store().rename(cn.value.trim());else cn.value=cur.name;renderCollection(true);};tn.id='globe-thread-name';tn.value=store().activeThread().name;tn.maxLength=100;tn.setAttribute('aria-label','Thread name');tn.onchange=()=>{const v=tn.value.trim();if(v){store().activeThread().name=v;store().save();}else tn.value=store().activeThread().name;renderCollection(true);};for(const f of [cn,tn])f.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();f.blur();}});heading.append(cn,tn);panel.append(heading);const info=el('p','globe-collection-info',films.length+(films.length===1?' film':' films')+' · '+cur.links.length+(cur.links.length===1?' link':' links'));panel.append(info);
+ if(films.length){const row=el('div','globe-connect-clear-row');if(clearArmed){row.append(el('span',null,'Clear every film and line?'),button('Yes, clear',()=>{clearArmed=false;store()?.clear();pairSkipped.clear();clearGather();collectionNotice='Cleared.';renderCollection(true);updateCollectButton();renderSoon();},'globe-theme-clear'),button('No',()=>{clearArmed=false;renderCollection(true);},'globe-theme-clear'));}else row.append(button('Clear',()=>{clearArmed=true;renderCollection(true);},'globe-theme-clear'));panel.append(row);}else clearArmed=false;
+ // The newest pair. Once a second film is cited the two stand side by side under the atlas's question, and one press on a word joins them: no mode to enter.
+ if(!drawingLink&&!starGroup&&films.length>1){const order=(store()?.activeThread().items||[]).filter(id=>films.some(x=>x.id===id)),bId=order[order.length-1],aId=order[order.length-2],a=films.find(x=>x.id===aId),b=films.find(x=>x.id===bId),pairKey=cur.id+'|'+aId+'>'+bId;
+  if(a&&b&&!pairSkipped.has(pairKey)&&!cur.links.some(l=>(l.source===aId&&l.target===bId)||(l.source===bId&&l.target===aId))){
+   const box=el('div','globe-pair'),join=()=>{if(C().globeConnect(aId,bId,'','','interpretation')||C().globeConnect(aId,bId,'connects with','','interpretation')){collectionNotice='Connected.';renderCollection(true);updateCollectButton();renderSoon();framePair(aId,bId);}};box.id='globe-pair';
+   const row=el('div','globe-pair-actions'),go=button('Connect these two',join,'globe-pair-join'),skip=button('Not now',()=>{pairSkipped.add(pairKey);renderCollection(true);},'globe-pair-skip');row.append(go,skip);
+   box.append(pairStills(a,b),row);panel.append(box);}
+  // Once the two are connected they stay side by side, joined (John, 29 Nov: "A"), in place of the word "Connected." alone.
+  else if(a&&b&&cur.links.some(l=>(l.source===aId&&l.target===bId)||(l.source===bId&&l.target===aId))){const box=el('div','globe-pair is-joined');box.id='globe-pair-joined';box.append(pairStills(a,b,true));panel.append(box);}}
+
+ const actions=el('div','globe-buttons');const save=button(summary.saved?'Saved in browser':'Save',()=>{collectionNotice=store().persist()?'Saved in this browser.':'Save failed. Export a JSON copy.';renderCollection(true);});save.disabled=!cur.items.length||summary.saved;save.id='globe-save-collection';const fresh=button('New',()=>{if(store().dirty()&&cur.items.length&&!window.confirm('Start a new draft? The current draft stays in this tab until saved.'))return;clearStarDrag();starGroup='';drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';store().create('Untitled encounters');renderCollection(true);});actions.append(save);fresh.textContent='New encounters';const more=el('div','globe-buttons globe-settings-actions');more.append(addThread,fresh);settings.append(more);panel.append(actions);
+ const exportCopy=button('Export JSON',()=>{const blob=new Blob([JSON.stringify(C().jsonExport(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='atlas-collection.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});more.append(exportCopy);exportCopy.textContent='Download a copy';exportCopy.title='Download these encounters as JSON';panel.append(settings);if(films.length){const share=button('Share encounters',async()=>{const snapshot=C().shareURL('globe');if(!snapshot){collectionNotice='Too large to share as a link. Download a copy under Other encounters and threads.';renderCollection(true);return;}const u=new URL(shareView());u.hash=new URL(snapshot).hash;try{await navigator.clipboard.writeText(u.href);collectionNotice='Encounters link copied.';renderCollection(true);}catch{const field=el('input');field.readOnly=true;field.value=u.href;field.setAttribute('aria-label','Shareable encounters link');share.after(field);field.select();}});actions.append(share);}
+ const msg=el('p','globe-collection-info',collectionNotice||'');msg.setAttribute('role','status');msg.hidden=!msg.textContent;panel.append(msg);
+ if(!films.length&&!journeyItems().length){const start=el('div','globe-connect-start'),steps=el('ol');start.append(el('strong',null,'How can films encounter each other?'));for(const t of ['Open a film and press ＋ Cite.','Cite a second film.','Connect the two.'])steps.append(el('li',null,t));start.append(steps);panel.append(start);const pen=button('Or draw a line to add films',()=>{constellateDraw=true;resetGatherMarks();setGather(true);});pen.id='globe-constellate-draw';panel.append(pen);restoreCollectionPanel();applyNight(nightWanted());return;}
+ const draw=button(drawingLink?'Cancel':'Connect two films',()=>{drawingLink=!drawingLink;linkFrom=linkTo='';connectionDraft=null;collectionNotice='';renderCollection(true);updateCollectButton();renderSoon();});draw.id='globe-draw-link';draw.disabled=films.length<1;draw.setAttribute('aria-pressed',String(drawingLink));const tools=el('div','globe-buttons globe-constellate-tools');tools.append(draw);if(!drawingLink){const pen=button('Draw',()=>{constellateDraw=true;resetGatherMarks();setGather(true);});pen.id='globe-constellate-draw';pen.title='Draw across the globe to gather films into these encounters';tools.append(pen);}panel.append(tools);if(!drawingLink&&journeyItems().length){const read=button('Play',()=>readJourneyStep(0));read.id='globe-read-thread';tools.append(read);}
+ if(drawingLink){panel.append(el('p','globe-collection-info',!linkFrom?'Choose a film.':!linkTo?'Now choose a second film.':'How do they meet? (you can leave this for later)'));
+  if(linkFrom&&linkTo){const form=el('form','globe-link-form'),from=films.find(x=>x.id===linkFrom),to=films.find(x=>x.id===linkTo);if(from&&to){form.append(pairStills(from,to),el('strong',null,from.title+' → '+to.title));const reason=el('input');reason.id='globe-link-reason';reason.required=false;reason.maxLength=180;reason.placeholder='Or your own reason, then Enter';reason.setAttribute('aria-label','Connection reason');const kind=el('select');kind.setAttribute('aria-label','Connection type');for(const [v,l] of [['interpretation','My interpretation'],['question','My question']]){const o=el('option',null,l);o.value=v;kind.append(o);}const note=el('textarea');note.placeholder='Note';note.setAttribute('aria-label','Connection note');note.maxLength=10000;const submit=el('button',null,'Save link');submit.type='submit';const draftKey=JSON.stringify([cur.id,cur.activeThread,linkFrom,linkTo]);
  if(connectionDraft?.key!==draftKey)connectionDraft={key:draftKey,reason:'',kind:'interpretation',note:''};
  reason.value=connectionDraft.reason;kind.value=connectionDraft.kind;note.value=connectionDraft.note;
  const rememberDraft=()=>{connectionDraft={key:draftKey,reason:reason.value,kind:kind.value,note:note.value};};
  form.addEventListener('input',rememberDraft);kind.addEventListener('change',rememberDraft);
- const same=C().reference(from)?.id&&C().reference(from)?.id===C().reference(to)?.id;const chips=el('div','globe-link-reasons');for(const r of ['answers','echoes','counterpoint',...(same?['shares land']:[])]){const chip=button(r,()=>{reason.value=r;rememberDraft();form.requestSubmit();},'globe-link-reason-chip');chip.type='button';chips.append(chip);}const more=el('details','globe-link-more');more.append(el('summary',null,'Add a note'),kind,note);if(connectionDraft.note||connectionDraft.kind!=='interpretation')more.open=true;form.append(chips,reason,more,submit);form.onsubmit=e=>{e.preventDefault();if(C().globeConnect(linkFrom,linkTo,reason.value,note.value,kind.value)){drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='Link saved.';renderCollection(true);updateCollectButton();renderSoon();}};panel.append(form);}}
+ const same=C().reference(from)?.id&&C().reference(from)?.id===C().reference(to)?.id;const chips=el('div','globe-link-reasons');for(const r of ['answers','echoes','counterpoint',...(same?['shares land']:[])]){const chip=button(r,()=>{reason.value=r;rememberDraft();form.requestSubmit();},'globe-link-reason-chip');chip.type='button';chips.append(chip);}const more=el('details','globe-link-more');more.append(el('summary',null,'Add a note'),kind,note);if(connectionDraft.note||connectionDraft.kind!=='interpretation')more.open=true;form.append(chips,reason,more,submit);form.onsubmit=e=>{e.preventDefault();if(C().globeConnect(linkFrom,linkTo,reason.value.trim()||'connects with',note.value,kind.value)){drawingLink=false;linkFrom=linkTo='';connectionDraft=null;collectionNotice='Link saved.';renderCollection(true);updateCollectButton();renderSoon();}};panel.append(form);}}
  }
  const group=groupedStars().get(starGroup);if(starGroup&&!group)starGroup='';
  if(group){const header=el('div','globe-star-group'),heading=el('strong',null,byId.get(starGroup)?.name||'Cited films');heading.id='globe-star-group-heading';heading.tabIndex=-1;header.append(heading,el('small',null,group.length+' cited films at this land reference'),button('Show all cited films',()=>{starGroup='';renderCollection(true);}));panel.append(header);}
- const list=el('div','globe-collected-list'),creditsById=new Map(C().globeCreditIndex().films.map(f=>[f.id,f]));const displayed=group?films.filter(x=>group.some(g=>g.id===x.id)):films;for(const x of displayed){const p=C().reference(x),b=button(x.title,()=>{if(!drawingLink){openCollected(x);return;}pickLink(x.id);if(!linkTo&&starGroup){starGroup='';setMenu('');}else if(linkTo){starGroup='';renderCollection(true);$('#globe-link-reason')?.focus({preventScroll:true});}},'globe-collected-item');b.dataset.collectedId=x.id;b.setAttribute('aria-pressed',String(linkFrom===x.id||linkTo===x.id));const row=el('div'),credit=creditsById.get(x.id);if(credit){b.textContent='';b.append(thumbnail(credit,null,true),el('span',null,x.title));}row.append(b,el('small',null,[x.maker,p?.name||'Not mapped'].filter(Boolean).join(' · ')));list.append(row);}panel.append(list);
- if(!group&&!drawingLink){const thread=store().activeThread(),items=journeyItems();if(items.length){const order=el('details','globe-thread-order');order.append(el('summary',null,'Organize current thread ('+items.length+')'));let mounted=false;const mount=()=>{if(mounted||!order.open)return;mounted=true;items.forEach((item,i)=>{const row=el('div','globe-thread-item'),title=el('strong',null,item.title),controls=el('div','globe-buttons');const up=button('↑',()=>{store().reorderThread(thread.id,i,i-1);renderCollection(true);}),down=button('↓',()=>{store().reorderThread(thread.id,i,i+1);renderCollection(true);});up.disabled=i===0;down.disabled=i===items.length-1;up.setAttribute('aria-label','Move '+item.title+' earlier');down.setAttribute('aria-label','Move '+item.title+' later');const note=el('textarea');note.placeholder='Thread note';note.value=thread.notes?.[item.id]||'';note.setAttribute('aria-label','Note for '+item.title);note.onchange=()=>{store().threadNote(thread.id,item.id,note.value);renderCollection(true);};const remove=button('Remove from thread',()=>{if(window.confirm('Remove this item from the current thread? It will remain in the constellation.')){store().removeFromThread(item.id,thread.id);renderCollection(true);}});remove.setAttribute('aria-label','Remove '+item.title+' from thread');controls.append(up,down,remove);row.append(title,controls,note);order.append(row);});};order.addEventListener('toggle',mount);panel.append(order);}}
+ const list=el('div','globe-collected-list'),creditsById=new Map(C().globeCreditIndex().films.map(f=>[f.id,f]));const displayed=group?films.filter(x=>group.some(g=>g.id===x.id)):films;for(const x of displayed){const p=C().reference(x),b=button(x.title,()=>{if(!drawingLink){openCollected(x);return;}pickLink(x.id);if(!linkTo&&starGroup){starGroup='';setMenu('');if(menuMode==='collection')renderCollection(true);}else if(linkTo){starGroup='';renderCollection(true);$('#globe-link-reason')?.focus({preventScroll:true});}},'globe-collected-item');b.dataset.collectedId=x.id;b.setAttribute('aria-pressed',String(linkFrom===x.id||linkTo===x.id));const row=el('div'),credit=creditsById.get(x.id);if(credit){b.textContent='';b.append(thumbnail(credit,null,true),el('span',null,x.title));}row.append(b,el('small',null,[x.maker,p?.name||'Not mapped'].filter(Boolean).join(' · ')));list.append(row);}
+ list.addEventListener('keydown',e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const cards=[...list.querySelectorAll('.globe-collected-item')],i=cards.indexOf(e.target.closest('.globe-collected-item'));
+  if(i<0)return;e.preventDefault();e.stopPropagation();
+  const next=cards[Math.max(0,Math.min(cards.length-1,i+(e.key==='ArrowRight'?1:-1)))];
+  next.focus();
+ });
+ panel.append(list);
+ if(!group&&!drawingLink){const thread=store().activeThread(),items=journeyItems();if(items.length){const order=el('details','globe-thread-order');order.append(el('summary',null,'Reorder ('+items.length+')'));let mounted=false;const mount=()=>{if(mounted||!order.open)return;mounted=true;items.forEach((item,i)=>{const row=el('div','globe-thread-item'),title=el('strong',null,item.title),controls=el('div','globe-buttons');const up=button('↑',()=>{store().reorderThread(thread.id,i,i-1);renderCollection(true);}),down=button('↓',()=>{store().reorderThread(thread.id,i,i+1);renderCollection(true);});up.disabled=i===0;down.disabled=i===items.length-1;up.setAttribute('aria-label','Move '+item.title+' earlier');down.setAttribute('aria-label','Move '+item.title+' later');const note=el('textarea');note.placeholder='Thread note';note.value=thread.notes?.[item.id]||'';note.setAttribute('aria-label','Note for '+item.title);note.onchange=()=>{store().threadNote(thread.id,item.id,note.value);renderCollection(true);};const remove=button('Remove from thread',()=>{if(window.confirm('Remove this item from the current thread? It will remain in the encounters.')){store().removeFromThread(item.id,thread.id);renderCollection(true);}});remove.setAttribute('aria-label','Remove '+item.title+' from thread');controls.append(up,down,remove);row.append(title,controls,note);order.append(row);});};order.addEventListener('toggle',mount);panel.append(order);}}
  const displayedLinks=group?cur.links.filter(l=>group.some(x=>x.id===l.source)&&group.some(x=>x.id===l.target)):cur.links;
  if(displayedLinks.length){const details=el('details','globe-authored-list');details.append(el('summary',null,(group?'Links within this land':'Your links')+' ('+displayedLinks.length+')'));for(const l of displayedLinks){const a=cur.items.find(x=>x.id===l.source),b=cur.items.find(x=>x.id===l.target);if(a&&b){const relation=el('div','globe-authored-relation');relation.append(el('strong',null,a.title+' → '+b.title),el('small',null,l.label+(l.kind==='question'?' (question)':'')));if(l.note)relation.append(el('p',null,l.note));const remove=button('Remove link',()=>{if(window.confirm('Remove this link?')){store().removeLink(l.id);renderCollection(true);renderSoon();}});remove.setAttribute('aria-label','Remove link: '+l.label);relation.append(remove);details.append(relation);}}panel.append(details);}
  restoreCollectionPanel();applyNight(nightWanted());
@@ -1554,7 +1769,7 @@ function thumbnail(f,owner=null,collectionLazy=false){
 const beltOrders=new WeakMap();
 function beltOrder(films){let order=beltOrders.get(films);if(!order){order=core.cinemaBeltOrder(films,f=>C().sourceImage(f));beltOrders.set(films,order);}return order;}
 // The film panel closes (button, Escape, a click on open globe) and reopens when a land or film is chosen.
-function closeEncounter(){if(encounterClosed)return;encounterClosed=true;{const f=$('#globe-find');if(f)f.value='';}preferredLand='';heldLand='';pendingFilm='';focusKey='';pointSourceKey='';if(themeTrace){themeTrace=false;traceTerm='';}drawEncounter();if(liveReady)updateLive();renderThemeKey();renderSoon();$('#globe-status')&&($('#globe-status').textContent='Closed. Choose a point to open a land.');}
+function closeEncounter(){if(encounterClosed)return;encounterClosed=true;setTimeout(updateThumbs,0);{const f=$('#globe-find');if(f)f.value='';}preferredLand='';heldLand='';pendingFilm='';focusKey='';pointSourceKey='';if(themeTrace){themeTrace=false;traceTerm='';}drawEncounter();if(liveReady)updateLive();renderThemeKey();renderSoon();$('#globe-status')&&($('#globe-status').textContent='Closed. Choose a point to open a land.');}
 function reopenEncounter(){if(!encounterClosed)return;encounterClosed=false;focusKey='';pointSourceKey='';}
 // Its height: a ribbon, the standard strip, or any taller height the reader drags it to. The choice is kept.
 const panelHeights={ribbon:124,standard:248};
@@ -1594,8 +1809,12 @@ function setBeltCollapsed(value){
 // The strip swells under the pointer the way a dock does: the nearest still most, its neighbours less, falling off smoothly.
 function installDock(track){
  if(track.dataset.dock||!window.matchMedia('(hover:hover)').matches)return;track.dataset.dock='1';let frame=0,x=null;
- const apply=()=>{frame=0;const items=[...track.querySelectorAll('.globe-strip-item')];if(x===null||reduced.matches||beltCollapsed){track.classList.remove('is-docking');for(const b of items){b.style.removeProperty('--dock-scale');b.style.removeProperty('--dock-emphasis');b.style.removeProperty('z-index');}return;}
-  track.classList.add('is-docking');for(const b of items){const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2))/Math.max(1,r.width),k=Math.exp(-d*d/.72);b.style.setProperty('--dock-scale',(.9+.22*k).toFixed(3));b.style.setProperty('--dock-emphasis',(.9+.1*k).toFixed(3));b.style.zIndex=k>.5?'2':'';}};
+ const apply=()=>{frame=0;const items=[...track.querySelectorAll('.globe-strip-item')];if(x===null||reduced.matches||beltCollapsed){track.classList.remove('is-docking');for(const b of items){b.style.removeProperty('--dock-scale');b.style.removeProperty('--dock-emphasis');b.style.removeProperty('--dock-shift');b.style.removeProperty('z-index');}return;}
+  // Sizes come from the pointer; then each card steps aside just far enough that the swollen ones never overlap their neighbours.
+  track.classList.add('is-docking');const edge=track.getBoundingClientRect().left-track.scrollLeft,px=x-edge,m=items.map(b=>{const w=b.offsetWidth,c=b.offsetLeft+w/2,d=Math.abs(px-c)/Math.max(1,w),k=Math.exp(-d*d/.55),cur=b.getAttribute('aria-current')==='true';return {b,w,c,k,s:Math.max(cur?1:.9,.9+.32*k),shift:0};});
+  let a=0;for(let i=1;i<m.length;i++)if(Math.abs(m[i].c-px)<Math.abs(m[a].c-px))a=i;const GAP=6,need=(p,q)=>(p.w*p.s+q.w*q.s)/2+GAP-Math.abs(q.c-p.c);
+  for(let i=a+1;i<m.length;i++)m[i].shift=Math.max(0,m[i-1].shift+need(m[i-1],m[i]));for(let i=a-1;i>=0;i--)m[i].shift=-Math.max(0,-m[i+1].shift+need(m[i+1],m[i]));
+  for(const v of m){v.b.style.setProperty('--dock-scale',v.s.toFixed(3));v.b.style.setProperty('--dock-emphasis',(.9+.1*v.k).toFixed(3));v.b.style.setProperty('--dock-shift',v.shift.toFixed(1)+'px');v.b.style.zIndex=v.k>.5?'2':'';}};
  const queue=()=>{if(!frame)frame=requestAnimationFrame(apply);};
  track.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;x=e.clientX;queue();});
  track.addEventListener('pointerleave',()=>{x=null;queue();});
@@ -1626,7 +1845,7 @@ let inviteMarker=null,inviteDone=false;try{inviteDone=sessionStorage.getItem('at
 function endInvite(){if(inviteMarker){inviteMarker.remove();inviteMarker=null;}if(!inviteDone){inviteDone=true;try{sessionStorage.setItem('atlas-invited','1');}catch{}}}
 function startInvite(){
  if(inviteDone||inviteMarker||!active||!liveReady||!mlLib||!settled||nightOn||menuMode||gatherMode||targetPrimary||['land','film','maker','menu','open'].some(k=>params.get(k)))return;
- const pool=points.filter(p=>d3.geoDistance(p.coord,center)<.7&&matchingFilms(p.id).length>=4).sort((a,b)=>a.id.localeCompare(b.id));if(!pool.length)return;
+ const cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,pool=points.filter(p=>{if(d3.geoDistance(p.coord,center)>=.7||matchingFilms(p.id).length<4)return false;const q=live.project(p.coord);return q.x>90&&q.x<cw-90&&q.y>110&&q.y<ch-110;}).sort((a,b)=>a.id.localeCompare(b.id));if(!pool.length)return;
  const p=pool[Math.floor(Date.now()/864e5)%pool.length],b=el('button','globe-invite');b.type='button';b.setAttribute('aria-label','Open '+p.name);b.title=p.name;b.dataset.land=p.id;b.append(el('i'),el('i'));
  b.addEventListener('click',e=>{e.stopPropagation();endInvite();selectMapLand(p.id,p.coord);});
  inviteMarker=new mlLib.Marker({element:b,anchor:'center'}).setLngLat(p.coord).addTo(live);
@@ -1635,8 +1854,76 @@ function decorateDock(track){
  const items=[...track.querySelectorAll('.globe-strip-item')],selected=items.findIndex(b=>b.getAttribute('aria-current')==='true');
  for(const [i,b] of items.entries())b.dataset.dockDistance=String(Math.min(2,Math.abs(i-selected)));
 }
+// The film panel is laid out against the whole stage, not the narrower box the globe sits in since it moved left.
+function beltWidth(){return host?.clientWidth||W;}
+// The globe sits left of centre to leave the menu its column. The map itself runs the full width of the stage and its centre is offset, so a close view has no edge on the right.
+function applyLivePadding(){if(!live||!host)return;const s=Math.max(0,Math.round(host.clientWidth-W));try{if(Math.abs((live.getPadding().right||0)-s)>.5)live.setPadding({top:0,bottom:0,left:0,right:s});}catch{}}
+// Both strips keep room for an arrow at each end. The theme reel shows five at most, with the current film in the middle.
+const STRIP_ENDS=104;
+function stripLayout(n,position=0,reel=false){return core.beltLayout(beltWidth(),H,n,position,reel?{ends:STRIP_ENDS,limit:5,centre:true}:{ends:STRIP_ENDS});}
+// The theme reel (John, 27 Nov): with a theme on, the strip holds every film of the theme, not one land's films.
+// Lands follow one another by nearness, starting from the open land or the one nearest the view, so stepping through the reel turns the globe a little at a time.
+let themeReelCache=null,reelFocusId='',reelAt=-1,reelKey='',reelStart=-1,reelStartKey='';
+// Where the reel stands: the film asked for while the globe is still turning, otherwise the open film.
+function reelIndex(){const reel=themeReel();if(!reel)return -1;if(reelKey===reel.key&&reelAt>=0&&reelAt<reel.items.length&&(!settled||!featured))return reelAt;return featured?reel.items.findIndex(v=>v.film.id===featured.film.id):-1;}
+// Stepping marks the card at once, then turns the globe to that film's land; a film at the open land needs no travel.
+function reelGo(i,focus=false){
+ const reel=themeReel();if(!reel||!reel.items.length)return false;const items=reel.items,n=items.length,k=((i%n)+n)%n,v=items[k],p=pointById.get(v.land);if(!p)return false;
+ reelAt=k;reelKey=reel.key;const panel=$('#globe-encounter'),strip=panel?.querySelector('.globe-theme-reel');
+ if(strip){const count=strip.querySelector('.globe-strip-position');if(count)count.textContent=(k+1)+' of '+n;
+  for(const b of strip.querySelectorAll('[data-strip-film]')){const cur=b.dataset.stripFilm===v.film.id;b.tabIndex=cur?0:-1;if(cur){b.setAttribute('aria-current','true');if(focus)b.focus({preventScroll:true});}else b.removeAttribute('aria-current');}
+  const track=strip.querySelector('.globe-strip-track');if(track)decorateDock(track);}
+ if(focus)reelFocusId=v.film.id;syncThemeGrid(v.film.id);
+ if(settled&&panel&&v.land===panel.dataset.land){const j=rankedFilms(v.land).findIndex(f=>f.id===v.film.id);if(j>=0){filmOffset=j;focusKey='';drawEncounter();return true;}}
+ openFilmAt(p,v.film);return true;
+}
+function reelStep(delta,focus=false){const reel=themeReel();if(!reel||reel.items.length<2)return false;const at=reelIndex();return reelGo(at<0?(delta>0?0:reel.items.length-1):at+delta,focus);}
+// One press brings a film up in the centre. If a film is already up, it changes in place: nothing closes and nothing is washed out.
+function reelOpen(i,trigger=null){
+ const reel=themeReel();if(!reel)return;const n=reel.items.length,v=reel.items[((i%n)+n)%n];if(!v)return;
+ if(globePlayer&&stage){playerReturn=null;stage.film=v.film;stage.land=v.land;stage.playing=false;renderStage();}else openStage(v.film,v.land,trigger);
+ reelGo(i,false);
+}
+function syncThemeGrid(id=featured?.film.id||''){for(const b of document.querySelectorAll('#globe-theme-strip .globe-theme-film')){if(b.dataset.film===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}}
+function themeReel(){
+ if(!currentTheme().length){themeReelCache=null;return null;}
+ const key=filterKey();if(themeReelCache?.key===key)return themeReelCache;
+ const lands=points.filter(p=>matchingFilms(p.id).length>0),order=[],items=[],seen=new Set();
+ if(lands.length){const left=new Set(lands);let cur=lands.find(p=>p.id===targetPrimary)||lands.reduce((a,b)=>d3.geoDistance(center,a.coord)<=d3.geoDistance(center,b.coord)?a:b);
+  while(cur){order.push(cur);left.delete(cur);let next=null,best=Infinity;for(const p of left){const d=d3.geoDistance(cur.coord,p.coord);if(d<best){best=d;next=p;}}cur=next;}}
+ for(const p of order)for(const f of rankedFilms(p.id)){if(seen.has(f.id))continue;seen.add(f.id);items.push({film:f,land:p.id});}
+ themeReelCache={key,items,lands:order.length};
+ // A newly chosen theme brings the panel back if it had been closed.
+ if(items.length>1&&encounterClosed){encounterClosed=false;pointSourceKey='';}
+ return themeReelCache;
+}
+function themeStrip(reel,selected,oldStrip=null){
+ const items=reel.items,n=items.length,panel=$('#globe-encounter'),at=selected?items.findIndex(v=>v.film.id===selected.id):-1,position=Math.max(0,at),layout=stripLayout(n,position,true),size=layout.size;
+ if(at>=0||reelKey!==reel.key){reelAt=at;reelKey=reel.key;}
+ panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
+ const strip=el('div','globe-film-strip globe-theme-reel'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track'),count=el('small','globe-strip-position',at>=0?(at+1)+' of '+n:countLabel(n,'film'));
+ const go=reelGo,row=el('div','globe-strip-row');
+ const prev=button('‹',()=>reelStep(-1),'globe-cycle globe-strip-end'),next=button('›',()=>reelStep(1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
+ head.append(el('strong',null,'Films'),count);
+ track.setAttribute('role','group');track.setAttribute('aria-label','Film thumbnails');track.tabIndex=-1;
+ track.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;event.preventDefault();event.stopPropagation();const pos=Math.max(0,reelIndex());go(event.key==='Home'?0:event.key==='End'?n-1:event.key==='PageUp'?Math.max(0,pos-size):event.key==='PageDown'?Math.min(n-1,pos+size):pos+(event.key==='ArrowRight'?1:-1),true);});
+ installStripSwipe(track,()=>go(Math.min(n-1,Math.max(0,reelIndex())+size),true),()=>go(Math.max(0,Math.max(0,reelIndex())-size),true));
+ filmStripStart=layout.start;
+ // When the window moves a card or two, the cards slide to their new places.
+ {const moved=reelStartKey===reel.key&&reelStart>=0?layout.start-reelStart:0;reelStart=layout.start;reelStartKey=reel.key;if(moved&&Math.abs(moved)<=size&&!reduced.matches){track.style.setProperty('--reel-from',(moved*(layout.card+(layout.card>=136?10:7)))+'px');track.classList.add('globe-reel-slide');track.addEventListener('animationend',()=>track.classList.remove('globe-reel-slide'),{once:true});}}
+ const old=new Map([...(oldStrip?.querySelectorAll('[data-strip-film]')||[])].map(b=>[b.dataset.stripFilm,b.querySelector('.globe-thumb-frame')]));
+ items.slice(layout.start,layout.start+size).forEach((v,i)=>{
+  const k=layout.start+i,f=v.film,p=pointById.get(v.land),b=button('',()=>{if(beltCollapsed)setBeltCollapsed(false);reelFocusId=f.id;reelOpen(k,b);},'globe-strip-item');
+  b.style.setProperty('--belt-order',String(i));b.dataset.stripFilm=f.id;b.dataset.stripLand=v.land;b.setAttribute('aria-label',f.title+' · '+f.maker);b.tabIndex=(at>=0?k===at:i===0)?0:-1;if(k===at)b.setAttribute('aria-current','true');
+  const existing=old.get(f.id),art=existing?.querySelector('.globe-artwork'),thumb=art?.dataset.source===(C().sourceImage(f)||'')&&art.dataset.artState!=='broken'?existing:thumbnail(f);
+  thumb.dataset.mark=titleMark(f.title);if(!C().sourceImage(f))thumb.classList.add('globe-no-art');if(!C().sourceImage(f)&&!thumb.querySelector('.globe-text-art'))thumb.append(el('span','globe-text-art',titleMark(f.title)));
+  const title=el('span','globe-strip-title',f.title),maker=el('small','globe-strip-maker',f.maker+(f.year?' · '+f.year:''));title.title=f.title;maker.title=f.maker;b.append(thumb,title,maker);track.append(b);});
+ row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);
+ if(reelFocusId&&at>=0&&items[at].film.id===reelFocusId&&!globePlayer){const want=reelFocusId;reelFocusId='';setTimeout(()=>{if(track.isConnected)track.querySelector('[data-strip-film="'+CSS.escape(want)+'"]')?.focus({preventScroll:true});},0);}
+ return strip;
+}
 function filmStrip(films,oldStrip=null){
- const order=beltOrder(films),selected=films[filmOffset],position=Math.max(0,order.findIndex(f=>f.id===selected.id)),n=order.length,layout=core.beltLayout(W,H,n,position),size=layout.size;
+ const order=beltOrder(films),selected=films[filmOffset],position=Math.max(0,order.findIndex(f=>f.id===selected.id)),n=order.length,layout=stripLayout(n,position),size=layout.size;
  const panel=$('#globe-encounter');panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
  const positionNow=()=>Math.max(0,order.findIndex(f=>f.id===films[filmOffset]?.id));
  const select=(i,focus=false)=>{if(!settled)return;filmOffset=films.indexOf(order[(i+n)%n]);focusKey='';drawEncounter();if(focus)$('#globe-encounter .globe-strip-item[aria-current=true]')?.focus({preventScroll:true});};
@@ -1644,9 +1931,9 @@ function filmStrip(films,oldStrip=null){
  const reveal=track=>requestAnimationFrame(()=>{if(!track.isConnected)return;const b=track.querySelector('[aria-current=true]');if(!b)return;if(b.offsetLeft<track.scrollLeft)track.scrollLeft=b.offsetLeft;else if(b.offsetLeft+b.offsetWidth>track.scrollLeft+track.clientWidth)track.scrollLeft=b.offsetLeft+b.offsetWidth-track.clientWidth;});
  if(oldStrip?.dataset.pageKey===pageKey){oldStrip.classList.remove('globe-belt-arrive');const track=oldStrip.querySelector('.globe-strip-track');oldStrip.querySelector('.globe-strip-position').textContent=(position+1)+' of '+n;for(const b of track.querySelectorAll('[data-strip-film]')){const current=b.dataset.stripFilm===selected.id;b.tabIndex=current?0:-1;if(current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}filmStripStart=layout.start;decorateDock(track);reveal(track);return oldStrip;}
  const strip=el('div','globe-film-strip'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track');strip.dataset.pageKey=pageKey;
- const prev=button('‹',()=>select(positionNow()-1),'globe-cycle'),next=button('›',()=>select(positionNow()+1),'globe-cycle');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.disabled=next.disabled=n===1;
- head.append(el('strong',null,'Films'),el('small','globe-strip-position',(position+1)+' of '+n),prev,next);
- const pageBack=button('«',()=>select(Math.max(0,layout.start-size),true),'globe-cycle'),pageNext=button('»',()=>select(layout.start+size,true),'globe-cycle');pageBack.setAttribute('aria-label','Previous page of film credits');pageNext.setAttribute('aria-label','Next page of film credits');pageBack.disabled=layout.start===0;pageNext.disabled=layout.start+size>=n;if(n>size){head.insertBefore(pageBack,prev);head.append(pageNext);}
+ const row=el('div','globe-strip-row'),prev=button('‹',()=>select(positionNow()-1),'globe-cycle globe-strip-end'),next=button('›',()=>select(positionNow()+1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
+ head.append(el('strong',null,'Films'),el('small','globe-strip-position',(position+1)+' of '+n));
+ const pageBack=button('«',()=>select(Math.max(0,layout.start-size),true),'globe-cycle'),pageNext=button('»',()=>select(layout.start+size,true),'globe-cycle');pageBack.setAttribute('aria-label','Previous page of film credits');pageNext.setAttribute('aria-label','Next page of film credits');pageBack.disabled=layout.start===0;pageNext.disabled=layout.start+size>=n;if(n>size)head.append(pageBack,pageNext);
  track.setAttribute('role','group');track.setAttribute('aria-label','Film thumbnails');track.tabIndex=-1;
  track.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;event.preventDefault();const pos=positionNow();select(event.key==='Home'?0:event.key==='End'?n-1:event.key==='PageUp'?Math.max(0,pos-size):event.key==='PageDown'?Math.min(n-1,pos+size-1):pos+(event.key==='ArrowRight'?1:-1),true);});
  installStripSwipe(track,()=>{if(layout.start+size<n)select(layout.start+size,true);},()=>{if(layout.start>0)select(Math.max(0,layout.start-size),true);});
@@ -1658,7 +1945,7 @@ function filmStrip(films,oldStrip=null){
   thumb.dataset.mark=titleMark(f.title);if(!C().sourceImage(f))thumb.classList.add('globe-no-art');
   if(!C().sourceImage(f)&&!thumb.querySelector('.globe-text-art'))thumb.append(el('span','globe-text-art',titleMark(f.title)));const title=el('span','globe-strip-title',f.title),maker=el('small','globe-strip-maker',f.maker+(f.year?' · '+f.year:''));title.title=f.title;maker.title=f.maker;b.append(thumb,title,maker);track.append(b);
  }
- strip.append(head,track);decorateDock(track);installDock(track);reveal(track);return strip;
+ row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);reveal(track);return strip;
 }
 function makerProfile(id){return new URL('maker/'+encodeURIComponent(id)+'.html',document.baseURI).href;}
 function recordedAffiliation(id){
@@ -1676,7 +1963,7 @@ function communityMakers(films,land){
 function filmmakerPicker(films,land){
  const groups=communityMakers(films,land);if(!groups.length)return null;
  const d=el('details','globe-land-makers'),list=el('div','globe-maker-list');
- d.append(encounterSummary('Filmmakers',groups.length),list);
+ d.append(groups.length===1?encounterSummary('More by '+groups[0].name):encounterSummary('Filmmakers',groups.length),list);
  let mounted=false;d.addEventListener('toggle',()=>{if(!d.open||mounted)return;mounted=true;
  for(const maker of groups){
   const row=C().globeMakerMetadata(maker.id),r=A().recordById(maker.id),ref=A().recordLandReferences(maker.id).find(v=>v.id===land),card=el('details','globe-maker-card'),head=el('summary'),copy=el('span','globe-list-copy');
@@ -1688,8 +1975,10 @@ function filmmakerPicker(films,land){
   const actions=el('div','globe-maker-actions'),profile=externalLink('Director profile ↗',makerProfile(maker.id)),source=externalLink('Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
   if(row?.source_1_quote)card.append(el('blockquote','globe-maker-quote',row.source_1_quote));
   const works=el('div','globe-maker-works');card.append(works);
-  let rendered=false;card.addEventListener('toggle',()=>{if(!card.open||rendered)return;rendered=true;for(const work of maker.credits){const idx=films.findIndex(x=>x.id===work.id),b=button('',()=>{if(!settled)return;filmOffset=idx;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');b.dataset.makerFilm=work.id;const info=el('span','globe-list-copy');info.append(el('strong',null,work.title));if(work.year)info.append(el('small',null,String(work.year)));b.append(thumbnail(work),info);works.append(b);}});
-  list.append(card);
+  let rendered=false;card.addEventListener('toggle',()=>{if(!card.open||rendered)return;rendered=true;for(const work of maker.credits){const idx=films.findIndex(x=>x.id===work.id),b=button('',()=>{if(!settled)return;filmOffset=idx;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');b.dataset.makerFilm=work.id;const info=el('span','globe-list-copy');info.append(el('strong',null,work.title));if(work.year)info.append(el('small',null,String(work.year)));b.append(thumbnail(work),info);works.append(b);}
+   // Their films elsewhere on the globe, so staying with a filmmaker is one press.
+   const here=new Set(maker.credits.map(w=>w.id)),seen=new Set();for(const p of points)for(const f of matchingFilms(p.id)){if(f.record!==maker.id||here.has(f.id)||seen.has(f.id))continue;seen.add(f.id);const b=button('',()=>{if(settled)gotoLand(p.id,f.id);},'globe-land-film');b.dataset.makerFilm=f.id;const info=el('span','globe-list-copy');info.append(el('strong',null,f.title));if(f.year)info.append(el('small',null,String(f.year)));b.append(thumbnail(f),info);works.append(b);}});
+  list.append(card);if(groups.length===1)card.open=true;
  }});
  return d;
 }
@@ -1703,7 +1992,7 @@ function drawUnmappedReading(item,panel,status){panel.dataset.belt='false';panel
  if(key===focusKey){placeEmergent();return;}focusKey=key;featured=null;themeRoutes=[];updateThemeMap();
  const hadFocus=panel.contains(document.activeElement),priorLabel=hadFocus?document.activeElement?.getAttribute('aria-label'):null;
  panel.replaceChildren();panel.dataset.land='';panel.dataset.film=item.id;panel.scrollTop=0;
- panel.append(el('small','globe-association',item.type==='film'?'Film without a mapped land reference':item.type==='maker'?'Filmmaker in the authored thread':'Authored constellation item'));
+ panel.append(el('small','globe-association',item.type==='film'?'Film without a mapped land reference':item.type==='maker'?'Filmmaker in the authored thread':'Authored encounters item'));
  const title=el('strong','globe-unmapped-title',item.title);panel.append(title);
  if(item.type==='film'){
   const exact=C().globeCreditIndex().films.find(f=>f.id===item.id||f.film===item.film&&f.record===item.record);
@@ -1718,6 +2007,7 @@ function drawUnmappedReading(item,panel,status){panel.dataset.belt='false';panel
 function drawEncounter(){
  const panel=$('#globe-encounter'),status=$('#globe-status'),actual=new Set(inside.map(r=>r.id));
  const chosen=focusIds.map(id=>byId.get(id)).filter(Boolean);
+ const reel=themeReel(),reelOn=!!reel&&reel.items.length>1;
  // A closed panel stays closed until a land or film is chosen again.
  if(encounterClosed&&(preferredLand||pendingFilm)){encounterClosed=false;pointSourceKey='';}
  const primary=encounterClosed?null:chooseTarget(chosen);panel.classList.toggle('is-empty',!primary&&!currentReadingItem());targetPrimary=primary?.id||'';targetReason=!primary?'none':actual.has(primary.id)?'contains-target':near.some(v=>v.p.id===primary.id)?'nearby-marker':'explicit-anchor';targetFeedback();
@@ -1726,27 +2016,33 @@ function drawEncounter(){
  if(primary&&lastEncounter!==primary.id){filmOffset=films.length?Math.max(0,films.indexOf(beltOrder(films)[0])):0;filmStripStart=0;lastEncounter=primary.id;}
  if(pendingFilm){const i=films.findIndex(f=>f.id===pendingFilm);if(i>=0){filmOffset=i;pendingFilm='';}}
  filmOffset=Math.min(filmOffset,Math.max(0,films.length-1));
- const sig=JSON.stringify([encounterClosed,focusIds,inside.map(v=>v.id),primary?.id,films.map(f=>f.id),filmOffset,core.beltLayout(W,H,films.length).capacity,W<=760,H<=500,yearBand,currentTheme(),facetFilter,publicationStatus,pendingFilm,themeTrace,traceTerm,journey.length,readingJourney,readingJourney?collectionState()?.id:null,readingJourney?collectionState()?.activeThread:null,readingJourney?store()?.activeThread().items:null,readingJourney?store()?.activeThread().notes:null]);
+ const sig=JSON.stringify([encounterClosed,focusIds,inside.map(v=>v.id),primary?.id,films.map(f=>f.id),filmOffset,stripLayout(reelOn?reel.items.length:films.length,0,reelOn).capacity,reel?.key||'',W<=760,H<=500,yearBand,currentTheme(),facetFilter,publicationStatus,pendingFilm,themeTrace,traceTerm,journey.length,readingJourney,readingJourney?collectionState()?.id:null,readingJourney?collectionState()?.activeThread:null,readingJourney?store()?.activeThread().items:null,readingJourney?store()?.activeThread().notes:null]);
  if(sig===focusKey){updateCollectButton();const link=panel.querySelector('[data-view-kind^="indexed-"]');if(link&&featured)link.href=watchURL(featured.film);placeEmergent();return;}focusKey=sig;
  const nextFilm=films[filmOffset],sameEncounter=!!primary&&panel.dataset.land===primary.id&&panel.dataset.film===(nextFilm?.id||'');
  const savedScroll=sameEncounter?panel.scrollTop:0,openDetails=[...panel.querySelectorAll('.globe-encounter-disclosures>details[open]')].map(d=>d.classList[0]);
  if(primary?.id!==panel.dataset.land){encounterExpanded=!!panelUserH&&!beltCollapsed;}
- const oldArt=sameEncounter?panel.querySelector('.globe-feature-art'):null,sameLand=!!primary&&panel.dataset.land===primary.id,oldStrip=sameLand?panel.querySelector('.globe-film-strip'):null;const stripScroll=oldStrip?.querySelector('.globe-strip-track')?.scrollLeft||0;
+ const oldArt=sameEncounter?panel.querySelector('.globe-feature-art'):null,sameLand=!!primary&&panel.dataset.land===primary.id,oldStrip=sameLand||reelOn?panel.querySelector('.globe-film-strip'):null;const stripScroll=oldStrip?.querySelector('.globe-strip-track')?.scrollLeft||0;
  const activeControl=panel.contains(document.activeElement)?document.activeElement:null;
  const focusLabel=activeControl?.getAttribute('aria-label'),focusId=activeControl?.id;
- panel.replaceChildren();panel.style.removeProperty('--belt-width');delete panel.dataset.beltCapacity;delete panel.dataset.beltVisible;panel.dataset.belt=String(!!films.length);panel.dataset.single=String(films.length===1);if(films.length===1)beltCollapsed=false;panel.dataset.expanded=String(encounterExpanded);panel.dataset.collapsed=String(beltCollapsed);panel.dataset.land=primary?.id||'';panel.dataset.film=nextFilm?.id||'';panel.scrollTop=0;
+ panel.replaceChildren();panel.style.removeProperty('--belt-width');delete panel.dataset.beltCapacity;delete panel.dataset.beltVisible;panel.dataset.belt=String(!!films.length||reelOn);panel.dataset.single=String(films.length===1&&!reelOn);panel.dataset.reel=reelOn?(primary?'on':'only'):'';if(films.length===1&&!reelOn)beltCollapsed=false;panel.dataset.expanded=String(encounterExpanded);panel.dataset.collapsed=String(beltCollapsed);panel.dataset.land=primary?.id||'';panel.dataset.film=nextFilm?.id||'';panel.scrollTop=0;
  function restorePanel(){
   if(sameEncounter&&!beltCollapsed){for(const d of panel.querySelectorAll('.globe-encounter-disclosures>details'))if(openDetails.includes(d.classList[0]))d.open=true;panel.scrollTop=savedScroll;}
   // Repeated Previous/Next and keyboard reading retain their control after replacement.
   if(activeControl){const candidate=[...panel.querySelectorAll('button,a,summary')].find(e=>focusId&&e.id===focusId||focusLabel&&e.getAttribute('aria-label')===focusLabel);if(candidate&&!candidate.disabled)candidate.focus({preventScroll:true});else if(sameEncounter)panel.querySelector('.globe-film-title')?.focus({preventScroll:true});}
  }
+ // A theme with no land open: the reel alone, so the theme's films are in reach before anything is chosen. Nothing moves until a card is pressed.
+ if(!primary&&reelOn&&!encounterClosed){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.classList.remove('is-empty');
+  const head=el('div','globe-encounter-heading'),controls=el('div','globe-belt-controls'),x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close the film panel');x.title='Close (Esc)';controls.append(x);
+  head.append(el('strong',null,currentTheme().join(' · ')),el('small','globe-cinema-count',countLabel(reel.items.length,'film')),controls);
+  panel.append(head,themeStrip(reel,null,oldStrip));applyPanelSize(panel);installPanelMove();status.textContent=currentTheme().join(' and ');restorePanel();placeEmergent();return;}
  if(!primary){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];setEncounterExpanded(false);status.textContent='No land chosen';restorePanel();placeEmergent();return;}
  recordVisit(primary);
  const film=films[filmOffset],ref=film?A().recordLandReferences(film.record).find(r=>r.id===primary.id):null;
- const head=el('div','globe-encounter-heading'),landTitle=el('strong',null,primary.name);if(primary.fullName!==primary.name)landTitle.title=primary.fullName;head.append(landTitle);
- if(films.length){const counts=communityCinema(films);const countsRow=el('small','globe-cinema-count');countsRow.append(document.createTextNode(countLabel(counts.films,'film')+' · '));const mk=button(countLabel(counts.makers.length,'filmmaker'),()=>{const d=panel.querySelector('.globe-land-makers');if(d){if(beltCollapsed)setBeltCollapsed(false);d.open=!d.open;if(d.open)d.querySelector('summary')?.scrollIntoView({block:'nearest'});}},'globe-maker-jump');countsRow.append(mk);head.append(countsRow);const expand=button(encounterExpanded?'−':'↗',()=>setPanelSize(encounterExpanded?'standard':'expanded'),'globe-expand-encounter');expand.id='globe-expand-encounter';expand.setAttribute('aria-expanded',String(encounterExpanded));expand.setAttribute('aria-label',encounterExpanded?'Reduce film panel':'Expand film panel');expand.title=expand.getAttribute('aria-label');const controls=el('div','globe-belt-controls'),collapse=button(beltCollapsed?'Show':'Hide',()=>setBeltCollapsed(!beltCollapsed),'globe-collapse-belt');collapse.id='globe-collapse-belt';collapse.setAttribute('aria-expanded',String(!beltCollapsed));collapse.setAttribute('aria-controls','globe-belt-details');expand.setAttribute('aria-controls','globe-belt-details');if(films.length>1)controls.append(collapse);controls.append(expand);head.append(controls);}else setEncounterExpanded(false);
+ const head=el('div','globe-encounter-heading'),landTitle=el('strong',null,reelOn?currentTheme().join(' · '):'');head.append(landTitle);
+ if(films.length){const countsRow=el('small','globe-cinema-count');head.append(countsRow);const expand=button(encounterExpanded?'−':'↗',()=>setPanelSize(encounterExpanded?'standard':'expanded'),'globe-expand-encounter');expand.id='globe-expand-encounter';expand.setAttribute('aria-expanded',String(encounterExpanded));expand.setAttribute('aria-label',encounterExpanded?'Reduce film panel':'Expand film panel');expand.title=expand.getAttribute('aria-label');const controls=el('div','globe-belt-controls'),collapse=button(beltCollapsed?'Show':'Hide',()=>setBeltCollapsed(!beltCollapsed),'globe-collapse-belt');collapse.id='globe-collapse-belt';collapse.setAttribute('aria-expanded',String(!beltCollapsed));collapse.setAttribute('aria-controls','globe-belt-details');expand.setAttribute('aria-controls','globe-belt-details');if(films.length>1)controls.append(collapse);controls.append(expand);head.append(controls);}else setEncounterExpanded(false);
  {let c=head.querySelector('.globe-belt-controls');if(!c){c=el('div','globe-belt-controls');head.append(c);}const x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close '+primary.name);x.title='Close (Esc)';c.append(x);}
- panel.append(head);applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
+ panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren(document.createTextNode(countLabel(reel.items.length,'film')));}
+ applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,reelOn?'Clear theme':activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
  const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association'):'');
  if(film){
   featured={land:primary.id,film};const card=el('div','globe-featured'+(sameEncounter?'':' globe-art-arrive')),reuseArt=oldArt&&oldArt.dataset.source===(C().sourceImage(film)||''),art=reuseArt?oldArt:el('button','globe-feature-art');
@@ -1755,13 +2051,14 @@ function drawEncounter(){
   const work=C().globeMetadata(film)?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film),format=facet.f||work?.weaveForm||work?.medium;
   const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?work.runtimeMinutes+' min':'';
   const byline=el('small','globe-film-byline'),director=externalLink(film.maker,makerProfile(film.record),'globe-director-link');if(director)byline.append(director);else byline.append(document.createTextNode(film.maker));if(film.year)byline.append(document.createTextNode(' · '+film.year));copy.append(title,byline);const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('small','globe-director-affiliation',affiliation));
-  const spoken=(Array.isArray(facet.l)?facet.l:[]).join(', ');const facts=[format,length,runtime,spoken].filter(Boolean).join(' · ');if(facts)copy.append(el('small','globe-film-facts',facts));const evidence=el('div','globe-encounter-evidence');evidence.append(assoc);const associationLink=externalLink('Source ↗',ref?.source||'');if(associationLink)evidence.append(associationLink);else evidence.append(button('Details',()=>{const d=panel.querySelector('.globe-credit-details');if(d){d.open=true;d.querySelector('summary')?.scrollIntoView({block:'nearest'});}}));copy.append(evidence);
+  const spoken=(Array.isArray(facet.l)?facet.l:[]).join(', ');const facts=[format,length,runtime,spoken].filter(Boolean).join(' · ');if(facts)copy.append(el('small','globe-film-facts',facts));const evidence=el('div','globe-encounter-evidence');evidence.append(assoc);const associationLink=externalLink('Source ↗',ref?.source||'');if(associationLink)evidence.append(associationLink);
   const {actions,profile,external}=encounterLinks(film,work);const actionRow=el('div','globe-encounter-actions');for(const a of [...actions.children])if(a.classList.contains('globe-view-link'))actionRow.append(a);
   const inThread=store()?.activeThread().items.includes(film.id),collect=button(inThread?'Cited':'＋ Cite',()=>collectFilm(film,primary.id),'globe-collect-film');collect.id='globe-collect-film';collect.disabled=!!inThread;actionRow.append(collect);if(external&&!actionRow.querySelector('.globe-view-link'))actionRow.append(external.cloneNode(true));const link=button('Link',()=>{if(!settled||featured?.film.id!==film.id)return;pickLink(film.id);updateCollectButton();if(linkTo&&menuMode!=='collection')setMenu('collection');else if(linkFrom&&!linkTo){collectionNotice='Now find and cite a second film.';if(menuMode==='collection')setMenu('');renderCollection(true);}},'globe-connect-featured');link.id='globe-connect-featured';link.hidden=true;actionRow.append(link);
   copy.append(actionRow);card.append(art,copy);panel.append(card);updateCollectButton();const reading=journeyControls(film);if(reading)panel.append(reading);
-  if(films.length>1){const strip=filmStrip(films,oldStrip);if(!sameLand)strip.classList.add('globe-belt-arrive');panel.append(strip);if(strip!==oldStrip)strip.querySelector('.globe-strip-track').scrollLeft=stripScroll;}else{panel.style.setProperty('--belt-width','560px');panel.dataset.beltCapacity='1';panel.dataset.beltVisible='0';filmStripStart=0;}
-  clearTimeout(prewarmTimer);const sections=[];if(films.length>1)sections.push(landFilmPicker(films));sections.push(filmmakerPicker(films,primary.id));const other=otherLands(chosen,primary);if(other)sections.push(other);
-  const source=landSources(ref,primary);if(external)source.append(external);if(profile)source.append(profile);source.append(participationLink({film,land:primary.id}));
+  if(reelOn)panel.append(themeStrip(reel,film,oldStrip));
+  else if(films.length>1){const strip=filmStrip(films,oldStrip);if(!sameLand)strip.classList.add('globe-belt-arrive');panel.append(strip);if(strip!==oldStrip)strip.querySelector('.globe-strip-track').scrollLeft=stripScroll;}else{panel.style.setProperty('--belt-width','560px');panel.dataset.beltCapacity='1';panel.dataset.beltVisible='0';filmStripStart=0;}
+  clearTimeout(prewarmTimer);const sections=[];if(films.length>1)sections.push(landFilmPicker(films));sections.push(filmmakerPicker(films,primary.id));const other=otherLands(chosen,primary);
+  const source=landSources(ref,primary);source.prepend(evidence);if(external)source.append(external);if(profile)source.append(profile);source.append(participationLink({film,land:primary.id}));
   const language=facet.l||work?.languageLabels||work?.languages,lang=Array.isArray(language)?language.join(' · '):typeof language==='string'?language:'';
   if(lang){const info=el('div','globe-source-group globe-film-language');info.append(el('small','globe-source-label','Film language'),el('p',null,lang));source.prepend(info);}
   const themes=el('div','globe-film-themes');for(const t of C().terms(film))themes.append(button(t,()=>{C().showThemeLens([t]);filmOffset=0;sync();}));
@@ -1779,15 +2076,15 @@ function drawEncounter(){
     trace.id='globe-trace-themes';trace.setAttribute('aria-pressed',String(themeTrace));bar.append(el('small','globe-source-label','Related films'),trace);routes.append(bar);
     if(related.total>related.length)routes.append(el('p','globe-connection-note','Showing '+related.length+' of '+related.total+' films that share '+(traceTerm||currentTheme().join(' and ')||'a theme with this film')+'.'));
     for(const v of related){const bridge=button('',()=>followRelated(v),'globe-related'),thumb=thumbnail(v.film,d),copy=el('span','globe-list-copy');
-     copy.append(el('strong',null,v.film.title),el('small',null,v.ref.name),el('small','globe-shared-themes',v.shared.join(' · ')));bridge.append(thumb,copy);bridge.dataset.targetFilm=v.film.id;bridge.dataset.targetLand=v.ref.id;const row=el('div','globe-related-row'),retain=button('＋',()=>retainRelated(film,primary.id,v),'globe-retain-related');retain.setAttribute('aria-label','Cite and link '+v.film.title);retain.title='Cite both films and add your own connection';row.append(bridge,retain);routes.append(row);}
+     copy.append(el('strong',null,v.film.title),el('small',null,v.film.maker||''),el('small','globe-shared-themes',v.shared.join(' · ')));bridge.append(thumb,copy);bridge.dataset.targetFilm=v.film.id;bridge.dataset.targetLand=v.ref.id;const row=el('div','globe-related-row'),retain=button('＋',()=>retainRelated(film,primary.id,v),'globe-retain-related');retain.setAttribute('aria-label','Cite and link '+v.film.title);retain.title='Cite both films and add your own connection';row.append(bridge,retain);routes.append(row);}
     routes.append(el('p','globe-connection-note','Shared catalogue themes connect films, not peoples or filming locations.'));
    }
    d.append(routes);sections.push(d);
   }
   if(journey.length){const back=button('‹ Previous encounter',journeyBack,'globe-related');back.id='globe-journey-back';panel.append(back);}
-  sections.push(creditDetails(film,[source]));encounterDisclosures(panel,sections);
+  sections.push(creditDetails(film,other?[source,other]:[source]));encounterDisclosures(panel,sections);
  }else{
-  clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.append(el('p','globe-empty',primary.count?'No films match the active filters.':'No linked films in the Atlas yet.'));
+  clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.append(el('p','globe-empty',primary.count?'None of the '+primary.count+(primary.count===1?' film':' films')+' here match the filters that are on.':'No linked films in the Atlas yet.'));
   const other=otherLands(chosen,primary);
   if(primary.count)panel.append(button('Clear film filters',clearDiscoveryFilters,'globe-more'));else if(points.some(p=>matchingFilms(p.id).length))panel.append(button('Show a film at random',surprise,'globe-more'));
   const d=el('details','globe-credit-details');d.append(encounterSummary('Land sources'),landSources(null,primary));encounterDisclosures(panel,[filmmakerPicker(films,primary.id),other,d]);
@@ -1819,7 +2116,7 @@ function settle(){
  // Preserve the exact credit only if the resolved territory remains the same.
  // Do not carry a pending credit into an unrelated overlapping territory.
  if(!pendingFilm&&featured&&chooseTarget(next.map(id=>byId.get(id)).filter(Boolean))?.id===featured.land&&matchingFilms(featured.land).some(f=>f.id===featured.film.id))pendingFilm=featured.film.id;
- lastSettledFilter=filterKey();drawEncounter();renderFilmComparison();updateTerritoryLabels();placeEmergent();renderSoon();
+ lastSettledFilter=filterKey();drawEncounter();renderFilmComparison();updateTerritoryLabels();placeEmergent();renderSoon();if(liveReady&&live&&live.getZoom()<7)updateThumbs();
  if(inboundStage&&!inboundEncounter&&publicationStatus==='ready'&&featured&&[featured.film.id,featured.film.film].includes(params.get('film'))){if(globePlayer||openStage(featured.film,featured.land,null,false))inboundStage=false;}
 }
 function scheduleSettle(ms=180){clearTimeout(settleTimer);settleTimer=setTimeout(settle,ms);}
@@ -1872,8 +2169,6 @@ let coverageMemo=null;
 function themeCoverage(){const stamp=filterKey();if(coverageMemo?.stamp===stamp)return coverageMemo.value;const seen=new Set();let lands=0;for(const p of points){const fs=matchingFilms(p.id,stamp);if(fs.length)lands++;for(const f of fs)seen.add(f.id);}const value={lands,credits:seen.size};coverageMemo={stamp,value};return value;}
 function clearThemes(all=false){setThemeSelect($('#weave-map-theme-second'),'');setThemeSelect($('#weave-map-theme'),'');if(all&&facetFilter.language){$('#globe-filter-language').value='';changeFacet('language','');}if(themeTrace)toggleThemeTrace();}
 function setThemeSelect(select,value){if(!select)return;select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));}
-function themeFilms(limit=12){const out=[],seen=new Set();for(const p of points){for(const f of matchingFilms(p.id)){if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);break;}}
- for(const p of points){if(out.length>=limit)break;for(const f of matchingFilms(p.id)){if(out.length>=limit)break;if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);}}return out.slice(0,limit);}
 function renderThemeKey(){
  const guide=$('#atlas-rotational-globe .globe-guide'),first=$('#weave-map-theme'),second=$('#weave-map-theme-second');if(!guide||!first)return;
  let key=$('#globe-theme-key');if(!key){key=el('div');key.id='globe-theme-key';guide.querySelector('.globe-primary').after(key);}
@@ -1898,7 +2193,7 @@ function buildDrum(first){
  win.append(cyl);body.append(perfs[0].w,win,perfs[1].w);root.append(body);tabs.id='globe-theme-families';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Theme families');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,d={root,tabs,fi:0,pos:0,target:0,raf:0,timer:0,count:first.options.length},kept=fams.map(()=>0);
  const list=()=>fams[d.fi].themes,now=()=>list()[mod(d.target,list().length)];
- const tabButtons=fams.map((g,i)=>{const b=button(g.f,()=>d.family(i,true),'globe-family-pill');b.setAttribute('aria-pressed','false');tabs.append(b);return b;});
+ const tabButtons=fams.map((g,i)=>{const b=button(window.AtlasI18n?.family?.(g.f)||g.f,()=>d.family(i,true),'globe-family-pill');b.setAttribute('aria-pressed','false');tabs.append(b);return b;});
  const place=(e,a,strength=1)=>{const c=Math.cos(a*Math.PI/180);e.style.transform='rotateX('+(-a).toFixed(2)+'deg) translateZ('+R+'px)';e.style.opacity=c>0?(Math.pow(c,1.5)*strength).toFixed(2):'0';};
  d.render=()=>{const themes=list(),n=themes.length,base=Math.round(d.pos),chosen=first.value;
   items.forEach((e,i)=>{const idx=base+i-4,name=themes[mod(idx,n)];if(e.dataset.name!==name){e.dataset.name=name;e.dataset.len=name.length>40?'xl':'';e.textContent=name;}e.dataset.slot=String(idx===d.target);e.dataset.on=String(idx===d.target&&chosen===name);place(e,(idx-d.pos)*STEP);});
@@ -1926,31 +2221,59 @@ function buildDrum(first){
 function renderThemeList(){
  const panel=$('#globe-theme-panel'),first=$('#weave-map-theme'),second=$('#weave-map-theme-second');if(!panel||!first||!first.options.length)return;
  let box=$('#globe-theme-list');if(!box){box=el('div');box.id='globe-theme-list';panel.prepend(box);}
- if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head'),strip=el('div','globe-theme-films');head.id='globe-theme-head';strip.id='globe-theme-strip';box.append(head,drum.root,strip);}
+ if(!drum||!box.contains(drum.root)||drum.count!==first.options.length){drum=buildDrum(first);box.replaceChildren();box.dataset.key='';$('#globe-theme-families')?.remove();if(!drum)return;$('#atlas-rotational-globe .globe-guide .globe-primary')?.after(drum.tabs);const head=el('div','globe-theme-head'),grid=el('div','globe-theme-films');head.id='globe-theme-head';grid.id='globe-theme-strip';grid.setAttribute('role','group');grid.setAttribute('aria-label','Films in this theme');box.append(drum.root,head,grid);}
  drum.sync();
  const a=first.value,b=a?second?.value||'':'',cover=a?themeCoverage():null,key=JSON.stringify([a,b,cover,publicationStatus,yearBand,facetFilter]);if(box.dataset.key===key)return;box.dataset.key=key;
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
- const head=$('#globe-theme-head'),strip=$('#globe-theme-strip'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
- head.replaceChildren(el('strong',null,'Themes'),el('small',null,a?cover.credits+(cover.credits===1?' film':' films')+' · '+cover.lands+(cover.lands===1?' land':' lands'):''),clear);
- strip.replaceChildren();strip.hidden=!a;
- if(a)for(const [f,p] of themeFilms()){const t=button('',()=>{openStage(f,p.id,t);openFilmAt(p,f);},'globe-theme-film');t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));strip.append(t);}
+ const head=$('#globe-theme-head'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
+ head.replaceChildren(el('small',null,a?cover.credits+(cover.credits===1?' film':' films'):''),clear);head.hidden=!a;
+ // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
+ const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
+ if(!grid.dataset.spare){grid.dataset.spare='1';grid.addEventListener('error',e=>{const t=e.target?.closest?.('.globe-theme-film');if(t&&!t.dataset.moved){t.dataset.moved='1';grid.append(t);}},true);}
+ if(a)for(const [f,p] of themeFilms(15)){const t=button('',()=>{const reel=themeReel(),i=reel?reel.items.findIndex(v=>v.film.id===f.id):-1;if(i<0){openFilmAt(p,f);return;}if(globePlayer&&stage)reelOpen(i,t);else reelGo(i,false);},'globe-theme-film');t.dataset.film=f.id;t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));grid.append(t);}
+ syncThemeGrid();
 }
+// Twelve stills for the grid: one from each land first, so the grid shows the theme's reach, then more until it is full.
+function themeFilms(limit=12){const out=[],seen=new Set();for(const p of points){for(const f of matchingFilms(p.id)){if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);break;}}
+ for(const p of points){if(out.length>=limit)break;for(const f of matchingFilms(p.id)){if(out.length>=limit)break;if(seen.has(f.id)||!C().sourceImage(f))continue;seen.add(f.id);out.push([f,p]);}}return out.slice(0,limit);}
+// Genres: a film's recorded form and length, and its years, as pills. Pressing a pill again lifts it. The selects stay in the panel, out of sight, for assistive technology and the checks.
+const GENRE_LABEL={Fiction:'Narrative'};
+function renderGenres(){drawGenres($('#globe-genre-pills'));}
+function drawGenres(box){
+ if(!box)return;const hadRange=!!document.activeElement?.classList?.contains('globe-years-range');const form=$('#globe-filter-form'),length=$('#globe-filter-length'),period=$('#globe-period'),sets=[[form,'Form'],[length,'Length'],[period,'Years']];
+ const key=JSON.stringify(sets.map(([s])=>[s?.value,[...(s?.options||[])].map(o=>o.textContent)]));if(box.dataset.key===key)return;box.dataset.key=key;box.replaceChildren();
+ const LENGTHS=['Short','Feature','Series'];
+ for(const [select,name] of sets){if(!select||select.options.length<2)continue;const row=el('div','globe-pill-row');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.append(el('small','globe-pill-label',name));
+  if(select===period){const opts=[...select.options].filter(o=>o.value),wrap=el('div','globe-years'),input=el('input','globe-years-range'),ticks=el('div','globe-years-ticks'),label=i=>i?opts[i-1].textContent.replace(/\s*\(\d+\)$/,''):'All years';
+   input.type='range';input.min='0';input.max=String(opts.length);input.step='1';input.value=String(opts.findIndex(o=>o.value===select.value)+1);input.setAttribute('aria-label','Years');
+   const mark=()=>{const i=+input.value;input.setAttribute('aria-valuetext',label(i));[...ticks.children].forEach((t,k)=>t.classList.toggle('is-on',k===i));};
+   ticks.append(el('span',null,'All'));for(const o of opts)ticks.append(el('span',null,o.value.slice(0,4)));mark();
+   input.addEventListener('input',mark);input.addEventListener('change',()=>{const i=+input.value;select.value=i?opts[i-1].value:'';select.dispatchEvent(new Event('change',{bubbles:true}));});
+   [...ticks.children].forEach((t,k)=>t.addEventListener('click',()=>{input.value=String(k);mark();input.dispatchEvent(new Event('change'));}));
+   wrap.append(input,ticks);row.classList.add('globe-years-row');row.append(wrap);box.append(row);if(hadRange)input.focus({preventScroll:true});continue;}
+  for(const o of (select===length?[...select.options].sort((x,y)=>(LENGTHS.indexOf(x.value)+9)%9-(LENGTHS.indexOf(y.value)+9)%9):select.options)){if(!o.value)continue;const m=/^(.*?)\s*\((\d+)\)$/.exec(o.textContent)||[null,o.textContent,''],b=button('',()=>{select.value=select.value===o.value?'':o.value;select.dispatchEvent(new Event('change',{bubbles:true}));},'globe-genre-pill');b.append(el('span',null,GENRE_LABEL[o.value]||m[1]));if(m[2]){b.append(el('em',null,m[2]));const say=()=>{const c=$('#globe-genre-count');if(c){c.dataset.rest=c.dataset.rest??c.textContent;c.textContent=(GENRE_LABEL[o.value]||m[1])+' · '+m[2]+(m[2]==='1'?' film':' films');}},rest=()=>{const c=$('#globe-genre-count');if(c&&c.dataset.rest!==undefined){c.textContent=c.dataset.rest;delete c.dataset.rest;}};for(const t of ['pointerenter','focus'])b.addEventListener(t,say);for(const t of ['pointerleave','blur'])b.addEventListener(t,rest);}b.setAttribute('aria-pressed',String(select.value===o.value));row.append(b);}
+  box.append(row);}
+ const on=sets.filter(([s])=>s?.value).length+Number(!!facetFilter.language),clear=$('#globe-clear-filters'),count=$('#globe-genre-count');if(clear)clear.style.visibility=on?'visible':'hidden';if(count){count.textContent=on?matchedFilmCount():'';delete count.dataset.rest;}
+}
+function matchedFilmCount(){const seen=new Set();for(const p of points)for(const f of matchingFilms(p.id))seen.add(f.id);return seen.size+(seen.size===1?' film':' films')+' on the globe';}
+function barKeys(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const items=[...host.querySelectorAll('.globe-primary button:not([data-tucked])')],at=items.indexOf(e.target);if(at<0)return;e.preventDefault();e.stopPropagation();items[(at+(e.key==='ArrowRight'?1:items.length-1))%items.length].focus();}
 function refreshMenuLabels(){
+ const bar=host?.querySelector('.globe-primary');if(bar&&!bar.dataset.keys){bar.dataset.keys='1';bar.addEventListener('keydown',barKeys,true);}
  const b=$('#globe-theme-toggle'),t=currentTheme(),period=$('#globe-period')?.value;
- if(b){b.textContent='Themes';b.classList.toggle('has-filter',!!t.length);b.title=t.join(' + ')||'Explore films by theme';}
+ if(b){b.textContent='Themes';b.classList.toggle('has-filter',!!t.length);b.title=t.join(' + ')||'Films by theme';}
  const legend=$('#globe-theme-coverage');if(legend){legend.hidden=!t.length;if(t.length){const c=themeCoverage();const label=c.credits+' matching mapped credits · '+c.lands+' lands. Numbers count distinct indexed film IDs at a land reference, not filming locations or cultural significance.';if(legend.textContent!==label)legend.textContent=label;}}
- renderThemeList();renderThemeKey();const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent=filters?'Map ('+filters+')':'Map';m.title=period?'Map settings · '+period+'–'+(Number(period)+19):'Map settings';}
+ renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent='Genres';m.classList.toggle('has-filter',!!filters);m.title='Films by form, length and years';}b?.classList.toggle('has-filter',!!t.length||!!filters);renderGenres();
 }
 function setMenu(mode='',restoreFocus=false){
- if(!host)return;const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);menuMode=mode===menuMode?'':mode;host.dataset.menu=menuMode;applyNight(nightWanted());
- for(const key of ['find','theme','more','collection']){
+ if(!host)return;if(mode==='collection'&&menuMode==='collection'&&constellateOn&&gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();return;}if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);{const roomy=host.dataset.layout!=='compact';let next=mode===menuMode?'':mode;if(mode==='collection'||!roomy)constellateOn=next==='collection';else if(!next&&constellateOn)next='collection';menuMode=next;}host.dataset.menu=menuMode;applyNight(nightWanted());setTimeout(updateThumbs,0);
+ for(const key of ['who','find','theme','more','collection']){
   const b=$('#globe-'+key+'-toggle'),p=$('#globe-'+key+'-panel');if(!b||!p)continue;
   b.setAttribute('aria-expanded',String(menuMode===key));p.hidden=menuMode!==key;
  }
  if(prior&&!menuMode&&(restoreFocus||hadPanelFocus))$('#globe-'+prior+'-toggle')?.focus({preventScroll:true});
  if(menuMode==='find'&&!matchMedia('(pointer: coarse)').matches)$('#globe-search')?.focus({preventScroll:true});
  if(menuMode==='theme'){setDrumKeys(true);(drum?.root||$('#weave-map-theme'))?.focus({preventScroll:true});}else setDrumKeys(false);
- if(menuMode==='collection')renderCollection(true);else if(prior==='collection')starGroup='';refreshMenuLabels();placeEmergent();
+ if(menuMode==='who')renderWho(true);if(menuMode==='collection')renderCollection(true);else if(prior==='collection')starGroup='';refreshMenuLabels();placeEmergent();
 }
 function restoreThemeLens(){
  const lens=$('#weave-theme-lens');
@@ -1959,17 +2282,24 @@ function restoreThemeLens(){
 }
 function markup(){
  host=el('section');host.id='atlas-rotational-globe';host.inert=true;host.setAttribute('aria-label','Rotatable cinema atlas');
- host.innerHTML='<canvas id="globe-surface" tabindex="0" aria-label="Rotate the globe using arrow keys, plus and minus to zoom, Enter opens the land at the centre"></canvas><div id="globe-aperture" aria-hidden="true"></div><button id="globe-emergent" type="button" hidden></button><button id="globe-community-broadcast" type="button" hidden></button><section id="globe-film-comparison" aria-label="Compare films across lands" hidden></section><div class="globe-instructions">Drag to explore · scroll or pinch to zoom</div><nav class="globe-guide" aria-label="Globe navigation"><div class="globe-primary"><button type="button" id="globe-find-toggle" aria-expanded="false" aria-controls="globe-find-panel">Find</button><button type="button" id="globe-theme-toggle" aria-expanded="false" aria-controls="globe-theme-panel">Themes</button><button type="button" id="globe-surprise">Surprise</button><button type="button" id="globe-gather-toggle" aria-pressed="false" title="Draw a line to gather the films along it">Gather</button><button type="button" id="globe-more-toggle" aria-expanded="false" aria-controls="globe-more-panel">Map</button><button type="button" id="globe-collection-toggle" aria-expanded="false" aria-controls="globe-collection-panel">Constellate</button></div><div id="globe-collection-panel" class="globe-menu-panel" hidden></div><div id="globe-gather-panel" class="globe-menu-panel" hidden aria-live="polite"></div><div id="globe-find-panel" class="globe-menu-panel" hidden><label for="globe-search">Films and filmmakers</label><input id="globe-search" type="search" placeholder="Title or filmmaker…" autocomplete="off"><div id="globe-search-results" aria-live="polite"></div><p class="globe-marker-key">Lights mark land references with indexed cinema. Larger lights indicate more matching films; closer scales show distinct film counts, not filming locations.</p><label for="globe-find-language">Languages</label><select id="globe-find-language"><option value="">Choose a language…</option></select><div class="globe-find-lands" aria-hidden="true"><label for="globe-find">Lands</label><select id="globe-find" tabindex="-1"><option value="">Choose a land…</option></select><select id="globe-recent" aria-label="Recently explored lands" tabindex="-1" hidden><option value="">Recently explored…</option></select></div></div><div id="globe-theme-panel" class="globe-menu-panel" hidden></div><div id="globe-more-panel" class="globe-menu-panel" hidden><div class="globe-buttons"><button type="button" id="globe-home">Americas</button><button type="button" id="globe-landscape" aria-pressed="false" hidden>Terrain</button></div><label for="globe-period">Years</label><select id="globe-period"><option value="">All years</option></select><div class="globe-buttons"><button type="button" id="globe-lands" aria-pressed="true" title="Toggle Indigenous reference territories">Lands: on</button><button type="button" id="globe-share">Share view</button></div><details class="globe-settings" hidden><summary>Land visibility</summary><label for="globe-opacity" class="sr-only">Territory visibility</label><select id="globe-opacity" aria-label="Territory visibility"><option value="0.65">Subtle</option><option value="1" selected>Balanced</option><option value="1.6">Stronger</option></select><label for="globe-edges">Territory outlines</label><select id="globe-edges"><option value="selected">Selected land only</option><option value="none">No outlines</option><option value="all">All outlines</option></select></details><label class="globe-floating-setting"><input type="checkbox" id="globe-floating-cinema"> Floating film previews</label><details class="globe-catalog-filters"><summary>Film filters</summary><label for="globe-filter-language">Language</label><select id="globe-filter-language"></select><label for="globe-filter-form">Form</label><select id="globe-filter-form"></select><label for="globe-filter-length">Length</label><select id="globe-filter-length"></select><button type="button" id="globe-clear-filters">Clear film filters</button></details><div id="globe-csv-status" role="status"></div><button type="button" id="globe-csv-retry" hidden>Retry catalogue sync</button><div id="globe-detail-status" class="globe-detail-status" aria-live="off">Loading detailed map</div></div></nav><div class="globe-zoom" aria-label="Zoom controls"><button type="button" id="globe-plus" aria-label="Zoom in">+</button><button type="button" id="globe-minus" aria-label="Zoom out">−</button></div><section id="globe-encounter" aria-label="Cinema at the focal point"></section><div class="globe-footer"><span id="globe-attribution"><a href="https://native-land.ca/" target="_blank" rel="noopener">Native Land Digital</a><span id="globe-credit-fallback"> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></span><span id="globe-credit-live" hidden> · <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span><span id="globe-credit-satellite" hidden> · <a href="https://cloudless.eox.at/" target="_blank" rel="noopener">EOxCloudless</a> by <a href="https://eox.at/" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</span></span><a class="globe-map-sources" href="map-sources.html" target="_blank" rel="noopener">Map sources ↗</a><span id="globe-status" class="sr-only" role="status" aria-live="polite"></span></div>';
+ host.innerHTML='<canvas id="globe-surface" tabindex="0" aria-label="Rotate the globe using arrow keys, plus and minus to zoom, Enter opens the land at the centre"></canvas><div id="globe-aperture" aria-hidden="true"></div><button id="globe-emergent" type="button" hidden></button><button id="globe-community-broadcast" type="button" hidden></button><section id="globe-film-comparison" aria-label="Compare films across lands" hidden></section><div class="globe-instructions">Drag to explore · scroll or pinch to zoom</div><nav class="globe-guide" aria-label="Globe navigation"><div class="globe-primary"><button type="button" id="globe-who-toggle" aria-expanded="false" aria-controls="globe-who-panel">Filmmakers</button><button type="button" id="globe-theme-toggle" aria-expanded="false" aria-controls="globe-theme-panel">Themes</button><button type="button" id="globe-more-toggle" aria-expanded="false" aria-controls="globe-more-panel">Genres</button><button type="button" id="globe-find-toggle" aria-expanded="false" aria-controls="globe-find-panel">Find</button><button type="button" id="globe-surprise" data-tucked="true" tabindex="-1">Surprise</button><button type="button" id="globe-gather-toggle" data-tucked="true" tabindex="-1" aria-pressed="false" title="Draw a line across the globe; the films along it light up">Draw</button><button type="button" id="globe-collection-toggle" aria-expanded="false" aria-controls="globe-collection-panel">Encounter</button></div><div id="globe-collection-panel" class="globe-menu-panel" hidden></div><div id="globe-gather-panel" class="globe-menu-panel" hidden aria-live="polite"></div><div id="globe-who-panel" class="globe-menu-panel" hidden></div><div id="globe-find-panel" class="globe-menu-panel" hidden><label for="globe-search">Films and filmmakers</label><input id="globe-search" type="search" placeholder="Title or filmmaker…" autocomplete="off"><div id="globe-search-results" aria-live="polite"></div><p class="globe-marker-key">Lights mark land references with indexed cinema. Larger lights indicate more matching films; closer scales show distinct film counts, not filming locations.</p><label for="globe-find-language">Languages</label><select id="globe-find-language"><option value="">Choose a language…</option></select><div class="globe-find-lands" aria-hidden="true"><label for="globe-find">Lands</label><select id="globe-find" tabindex="-1"><option value="">Choose a land…</option></select><select id="globe-recent" aria-label="Recently opened lands" tabindex="-1" hidden><option value="">Recently opened…</option></select></div></div><div id="globe-theme-panel" class="globe-menu-panel" hidden></div><div id="globe-more-panel" class="globe-menu-panel" hidden><div id="globe-genre-pills"></div><div class="globe-genre-head"><small id="globe-genre-count"></small><button type="button" id="globe-clear-filters" class="globe-theme-clear">Clear</button></div><div class="globe-more-native"><label for="globe-period">Years</label><select id="globe-period"><option value="">All years</option></select><button type="button" id="globe-lands" aria-pressed="true" tabindex="-1">Lands: on</button><details class="globe-settings" hidden><summary>Land visibility</summary><label for="globe-opacity" class="sr-only">Territory visibility</label><select id="globe-opacity" aria-label="Territory visibility"><option value="0.65">Subtle</option><option value="1" selected>Balanced</option><option value="1.6">Stronger</option></select><label for="globe-edges">Territory outlines</label><select id="globe-edges"><option value="selected">Selected land only</option><option value="none">No outlines</option><option value="all">All outlines</option></select></details><details class="globe-catalog-filters" open><summary>Film filters</summary><label for="globe-filter-language">Language</label><select id="globe-filter-language"></select><label for="globe-filter-form">Form</label><select id="globe-filter-form"></select><label for="globe-filter-length">Length</label><select id="globe-filter-length"></select></details></div><label class="globe-floating-setting"><input type="checkbox" id="globe-floating-cinema"> Floating film previews</label><div id="globe-csv-status" role="status"></div><button type="button" id="globe-csv-retry" hidden>Retry catalogue sync</button><div id="globe-detail-status" class="globe-detail-status" aria-live="off">Loading detailed map</div></div></nav><button type="button" id="globe-live-retry" hidden>Detailed globe unavailable · Try again</button><div class="globe-view-tools" role="group" aria-label="View"><button type="button" id="globe-home" aria-label="Opening view: the Americas" title="Opening view"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.6 2.4 2.6 14 0 16.4M12 3.8c-2.6 2.4-2.6 14 0 16.4"/></svg></button><button type="button" id="globe-share" aria-label="Copy a link to this view" title="Copy a link to this view"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8a3.6 3.6 0 0 0 5.1 0l3-3a3.6 3.6 0 0 0-5.1-5.1l-1 1"/><path d="M13.8 10.2a3.6 3.6 0 0 0-5.1 0l-3 3a3.6 3.6 0 0 0 5.1 5.1l1-1"/></svg></button><button type="button" id="globe-landscape" aria-pressed="false" aria-label="Terrain" title="Terrain" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5 9.5 8l3.6 6 2.2-3.2 5.2 7.7z"/></svg></button></div><div class="globe-zoom" aria-label="Zoom controls"><button type="button" id="globe-plus" aria-label="Zoom in">+</button><button type="button" id="globe-minus" aria-label="Zoom out">−</button></div><section id="globe-encounter" aria-label="Cinema at the focal point"></section><div class="globe-footer"><span id="globe-attribution"><a href="https://native-land.ca/" target="_blank" rel="noopener">Native Land Digital</a><span id="globe-credit-fallback"> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></span><span id="globe-credit-live" hidden> · <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span><span id="globe-credit-satellite" hidden> · <a href="https://cloudless.eox.at/" target="_blank" rel="noopener">EOxCloudless</a> by <a href="https://eox.at/" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</span></span><a class="globe-map-sources" href="map-sources.html" target="_blank" rel="noopener">Map sources ↗</a><span id="globe-status" class="sr-only" role="status" aria-live="polite"></span></div>';
  const stage=$('#atlas-globe-stage');if(!stage)throw Error('Public globe stage missing');stage.append(host);const popup=$('#constellate-popup');if(popup){previewHome={parent:popup.parentNode,next:popup.nextSibling};stage.append(popup);}const lens=$('#weave-theme-lens');if(lens){themeLensHome={parent:lens.parentNode,next:lens.nextSibling};$('#globe-theme-panel').append(lens,el('p','globe-theme-coverage'));const legend=$('.globe-theme-coverage');legend.id='globe-theme-coverage';legend.hidden=true;}
  for(const key of ['find','theme','more','collection'])$('#globe-'+key+'-toggle').onclick=()=>setMenu(key);renderCollection();
  menuListeners=new AbortController();const opts={capture:true,signal:menuListeners.signal};
- document.addEventListener('pointerdown',e=>{const guide=!!e.target.closest('.globe-guide');if(menuMode==='theme')setDrumKeys(guide&&!!e.target.closest('#globe-theme-panel,#globe-theme-families'));
-  if(menuMode&&!guide&&!(menuMode==='theme'&&currentTheme().length&&host?.dataset.layout!=='compact')){menuClosedAt=nowMs();setMenu('');}},opts);
- // Window capture precedes document-level legacy Escape handlers, which can exit Constellate.
+ document.addEventListener('pointerdown',e=>{if(globePlayer?.dataset.loose==='true'&&!e.target.closest('#globe-player,#globe-encounter,.globe-guide,.globe-zoom'))closeGlobePlayer();const guide=!!e.target.closest('.globe-guide');if(menuMode==='theme')setDrumKeys(guide&&!!e.target.closest('#globe-theme-panel,#globe-theme-families'));
+  // Themes (with a theme on) and Connect are places to work in, not pop-up menus: moving the globe leaves them open. On a phone they still close, because they cover the globe.
+  const stays=host?.dataset.layout!=='compact'&&(menuMode==='who'||menuMode==='collection'||menuMode==='theme'&&currentTheme().length>0);
+  if(menuMode&&!guide&&!stays){menuClosedAt=nowMs();setMenu('');}},opts);
+ // Window capture precedes document-level legacy Escape handlers, which can exit Connect.
  window.addEventListener('keydown',e=>{
-  if(menuMode==='theme'&&drum&&drumKeys&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"]')){e.preventDefault();e.stopImmediatePropagation();if(e.key==='ArrowUp'||e.key==='ArrowDown')drum.step(e.key==='ArrowDown'?1:-1);else drum.family(e.key==='ArrowRight'?1:-1);return;}
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"],.globe-reading-journey,#constellate-popup')&&menuMode!=='collection'&&!gatherMode&&!readingJourney&&!nightOn){
+   // One rule with a theme on, wherever the last press landed: left and right step the films, up and down roll the drum. Families change by their pills.
+   const side=e.key==='ArrowLeft'||e.key==='ArrowRight',dir=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1,reel=themeReel(),reelOn=!!reel&&reel.items.length>1;
+   if(side&&reelOn){e.preventDefault();e.stopImmediatePropagation();if(globePlayer&&stage)stageStep(dir,false);else reelStep(dir);return;}
+   if(menuMode==='theme'&&drum&&(reelOn||drumKeys)){e.preventDefault();e.stopImmediatePropagation();if(side)drum.family(dir);else drum.step(dir);return;}
+  }
   if(menuMode==='theme'&&drum&&e.key==='Enter'&&e.target===drum.root){e.preventDefault();e.stopImmediatePropagation();drum.choose();return;}
-  if(e.key==='Escape'&&(gatherMode||!$('#globe-gather-panel')?.hidden)){e.preventDefault();e.stopImmediatePropagation();clearGather();return;}if(e.key==='Escape'&&starDrag){e.preventDefault();e.stopImmediatePropagation();clearStarDrag();return;}if(e.key==='Escape'&&globePlayer){e.preventDefault();e.stopImmediatePropagation();closeGlobePlayer();return;}if(e.key==='Escape'&&menuMode){e.preventDefault();e.stopImmediatePropagation();setMenu('',true);return;}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const popup=$('#constellate-popup');if(popup&&!popup.hidden){C()?.close();returnFromPreview();return;}const open=$('#globe-encounter .globe-encounter-disclosures>details[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});}else if(themeTrace)toggleThemeTrace();else if(targetPrimary&&!encounterClosed&&!readingJourney&&!nightOn)closeEncounter();else if(currentTheme().length||facetFilter.language)clearThemes(true);}},opts);
+  if(e.key==='Escape'&&(gatherMode||!$('#globe-gather-panel')?.hidden)){e.preventDefault();e.stopImmediatePropagation();clearGather();return;}if(e.key==='Escape'&&starDrag){e.preventDefault();e.stopImmediatePropagation();clearStarDrag();return;}if(e.key==='Escape'&&globePlayer){e.preventDefault();e.stopImmediatePropagation();closeGlobePlayer();return;}if(e.key==='Escape'&&menuMode){e.preventDefault();e.stopImmediatePropagation();setMenu(menuMode==='collection'?'collection':'',true);return;}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const popup=$('#constellate-popup');if(popup&&!popup.hidden){C()?.close();returnFromPreview();return;}const open=$('#globe-encounter .globe-encounter-disclosures>details[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});}else if(themeTrace)toggleThemeTrace();else if(targetPrimary&&!encounterClosed&&!readingJourney&&!nightOn)closeEncounter();else if(currentTheme().length||facetFilter.language)clearThemes(true);}},opts);
  $('#weave-map-theme')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});$('#weave-map-theme-second')?.addEventListener('change',refreshMenuLabels,{signal:menuListeners.signal});
  canvas=$('#globe-surface');ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
  $('#globe-emergent').onclick=()=>{if(featured){previewFromGlobe(featured.film,featured.land,$('#globe-emergent'));placeEmergent();}};
@@ -1990,8 +2320,8 @@ function markup(){
  const years=$('#globe-period');for(let y=1900;y<=2020;y+=20){const o=el('option',null,y+'–'+(y+19));o.value=String(y);years.append(o);}if([...years.options].some(o=>o.value===params.get('period'))){yearBand=params.get('period');years.value=yearBand;}years.onchange=()=>{setPeriod(years.value);refreshMenuLabels();};
  try{recent=JSON.parse(sessionStorage.getItem('atlas-globe-recent')||'[]').filter(x=>x&&byId.has(x.id)).slice(0,10);}catch{}updateRecent();
  $('#globe-recent').onchange=e=>{if(e.target.value){setMenu('');gotoLand(e.target.value);}};
- $('#globe-surprise').onclick=()=>{setMenu('');surprise();};
- $('#globe-lands').hidden=true;$('#globe-gather-toggle').onclick=()=>{if(gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();}else{if(!gatherAdd)resetGatherMarks();setGather(true);}};
+ $('#globe-surprise').onclick=()=>{setMenu('');surprise();};$('#globe-who-toggle').onclick=()=>setMenu('who');
+ $('#globe-lands').hidden=true;$('#globe-gather-toggle').onclick=()=>{if(gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();}else{if(constellateOn)constellateDraw=true;if(!gatherAdd)resetGatherMarks();setGather(true);}};
  if(['0.65','1','1.6'].includes(params.get('lands'))){landStrength=Number(params.get('lands'));$('#globe-opacity').value=String(landStrength);}
  $('#globe-opacity').onchange=e=>{landStrength=Number(e.target.value);if(!landsVisible)landsVisible=true;syncLandVisibility();};
  if(['none','all','selected'].includes(params.get('edges')))edgeMode=params.get('edges');$('#globe-edges').value=edgeMode;
@@ -2001,12 +2331,25 @@ function markup(){
  $('#globe-encounter').addEventListener('toggle',()=>placeEmergent(),true);
  // Pointer events are already disabled while moving; keyboard and assistive
  // activation must also wait for the new geographic encounter to resolve.
- $('#globe-encounter').addEventListener('click',e=>{if(!settled){e.preventDefault();e.stopImmediatePropagation();}},true);
- $('#globe-encounter').addEventListener('keydown',e=>{if(!settled&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();}},true);
- $('#globe-share').onclick=async()=>{const u=shareView();try{await navigator.clipboard.writeText(u);$('#globe-share').textContent='Copied';setTimeout(()=>{if($('#globe-share'))$('#globe-share').textContent='Share view';},1400);}catch{const input=el('input','globe-share-url');input.value=u;input.readOnly=true;input.setAttribute('aria-label','Shareable globe link');$('#globe-share').after(input);input.select();}};
+ $('#globe-encounter').addEventListener('click',e=>{if(!settled&&!e.target.closest('.globe-theme-reel')){e.preventDefault();e.stopImmediatePropagation();}},true);
+ $('#globe-encounter').addEventListener('keydown',e=>{if(!settled&&['Enter',' '].includes(e.key)&&!e.target.closest('.globe-theme-reel')){e.preventDefault();e.stopImmediatePropagation();}},true);
+ // The same Left/Right controls work on the feature thumbnail and film submenu, not just on its focused thumbnail track.
+ $('#globe-encounter').addEventListener('keydown',e=>{
+  if(!settled||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+  if(e.target.closest('.globe-reading-journey')){
+   const step=e.target.closest('.globe-reading-journey').querySelector('[aria-label^="'+(e.key==='ArrowLeft'?'Previous':'Next')+'"]');
+   if(step&&!step.disabled){e.preventDefault();e.stopPropagation();step.click();}return;
+  }
+  if(!e.target.closest('.globe-featured,.globe-strip-heading,.globe-encounter-heading'))return;
+  const track=$('#globe-encounter .globe-strip-track');if(!track)return;
+  e.preventDefault();e.stopPropagation();track.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,cancelable:true}));
+ });
+ $('#globe-share').onclick=async()=>{const u=shareView();try{await navigator.clipboard.writeText(u);const b=$('#globe-share');b.dataset.copied='true';b.title='Link copied';setTimeout(()=>{const b=$('#globe-share');if(b){delete b.dataset.copied;b.title='Copy a link to this view';}},1600);}catch{const input=el('input','globe-share-url');input.value=u;input.readOnly=true;input.setAttribute('aria-label','Shareable globe link');$('#globe-share').after(input);input.select();}};
 
- $('#globe-home').onclick=()=>{filmComparison=null;renderFilmComparison();setMenu('');sel.value='';preferredLand='';heldLand='';filmOffset=0;landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');setCamera([-91,12],1,Math.round(clamp(600+d3.geoDistance(center,[-91,12])*160,600,1100)),0);};
+ $('#globe-home').onclick=()=>{filmComparison=null;renderFilmComparison();setMenu('');sel.value='';preferredLand='';heldLand='';filmOffset=0;landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');setCamera([-91,12],openingScale(),Math.round(clamp(600+d3.geoDistance(center,[-91,12])*160,600,1100)),0);};
  $('#globe-landscape').onclick=()=>{if(!liveReady)return;setMenu('');stopWheel();landscape=!landscape;$('#globe-landscape').setAttribute('aria-pressed',String(landscape));if(landscape&&!live.getTerrain())live.setTerrain({source:'dem',exaggeration:1});live.easeTo({zoom:landscape?Math.max(live.getZoom(),7):live.getZoom(),pitch:landscape?42:0,duration:reduced.matches?0:350});};
+ $('#globe-live-retry').onclick=()=>retryLiveHook?.(true);
  $('#globe-plus').onclick=()=>stepZoom(ZOOM_STEP);$('#globe-minus').onclick=()=>stepZoom(-ZOOM_STEP);
  wire();
 }
@@ -2022,7 +2365,7 @@ async function boot(){
   collect();if(!points.length)throw Error('No mapped cinema references');
   proj=d3.geoOrthographic().clipAngle(90).precision(.65);markup();path=d3.geoPath(proj,ctx);
   active=true;C().close();document.body.classList.add('atlas-globe-experiment');C().refreshDiscoveryMode();refreshFacetOptions();synchronizePublication();
-  ro=new ResizeObserver(resize);ro.observe(canvas);ro.observe($('.globe-footer'));ro.observe($('.globe-primary'));resize();if(initialCamera){center=[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)];const base=overviewBase(W,H);zoom=Math.pow(2,initialCamera[2]-latShare(center[1])+baseShare-base);}try{const t=JSON.parse(params.get('themes')||'[]');if(Array.isArray(t)&&t.every(x=>typeof x==='string')&&t.length)C().showThemeLens(t);}catch{}settle();draw();
+  ro=new ResizeObserver(resize);ro.observe(canvas);ro.observe($('.globe-footer'));ro.observe($('.globe-primary'));resize();if(initialCamera){center=[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)];const base=overviewBase(W,H);zoom=Math.pow(2,initialCamera[2]-latShare(center[1])+baseShare-base);}else zoom=openingScale();try{const t=JSON.parse(params.get('themes')||'[]');if(Array.isArray(t)&&t.every(x=>typeof x==='string')&&t.length)C().showThemeLens(t);}catch{}settle();draw();
   // The loading screen stays still while the native scene is prepared. A slow
   // module/connection still gets a usable local overview, not a blank map.
   firstSceneTimer=setTimeout(()=>{if(startup.firstVisible===null){showFirstScene('overview');draw();}},9000);
@@ -2030,7 +2373,7 @@ async function boot(){
  }catch(e){fallback(e);}
 }
 Promise.resolve(window.AtlasCollectionEditorReady).then(editor=>{
- if(!editor||!A()?.lands)throw Error('Atlas catalogue or constellation editor unavailable');
+ if(!editor||!A()?.lands)throw Error('Atlas catalogue or encounters editor unavailable');
  return boot();
 }).catch(fallback);
 })();

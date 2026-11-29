@@ -20,7 +20,7 @@ const T=[
 ["Atlas film record ↗","Ficha de la película en el atlas ↗","Registro do filme no atlas ↗","Fiche du film dans l’atlas ↗"],
 ["← Back","← Atrás","← Voltar","← Retour"],
 ["On thread","En el hilo","No fio","Dans le fil"],
-["Save constellation","Guardar constelación","Salvar constelação","Enregistrer la constellation"],
+["Save encounters","Guardar constelación","Salvar constelação","Enregistrer la constellation"],
 ["Not saved · temporary in this tab","Sin guardar · temporal en esta pestaña","Não salva · temporária nesta aba","Non enregistrée · temporaire dans cet onglet"],
 ["Saved in this browser","Guardada en este navegador","Salva neste navegador","Enregistrée dans ce navigateur"],
 ["Show on map","Mostrar en el mapa","Mostrar no mapa","Afficher sur la carte"],
@@ -43,18 +43,18 @@ const T=[
 ["Create star","Crear estrella","Criar estrela","Créer une étoile"],
 ["Star","Estrella","Estrela","Étoile"],
 ["Freely placed star","Estrella de ubicación libre","Estrela de posição livre","Étoile placée librement"],
-/* Constellate, 24 Nov: labels and accessible names */
+/* Connect, 24 Nov: labels and accessible names */
 ["Choose a theme…","Elige un tema…","Escolha um tema…","Choisissez un thème…"],
 ["Ways to gather and read","Formas de reunir y leer","Formas de reunir e ler","Modes de collecte et de lecture"],
-["Constellation actions","Acciones de la constelación","Ações da constelação","Actions de la constellation"],
-["Constellation editor","Editor de constelaciones","Editor de constelações","Éditeur de constellations"],
+["Encounters actions","Acciones de la constelación","Ações da constelação","Actions de la constellation"],
+["Encounters editor","Editor de constelaciones","Editor de constelações","Éditeur de constellations"],
 ["Films of the selected land","Películas del territorio seleccionado","Filmes do território selecionado","Films du territoire sélectionné"],
 ["Close sharing","Cerrar opciones para compartir","Fechar opções de compartilhamento","Fermer les options de partage"],
 ["Add to thread","Añadir al hilo","Adicionar ao fio","Ajouter au fil"],
 ["Quiet atlas markers","Atenuar los marcadores del atlas","Atenuar os marcadores do atlas","Atténuer les repères de l’atlas"],
 ["This land","Este territorio","Este território","Ce territoire"],
 ["Search titles, filmmakers, peoples or themes…","Buscar títulos, cineastas, pueblos o temas…","Buscar títulos, cineastas, povos ou temas…","Chercher des titres, cinéastes, peuples ou thèmes…"],
-["Choose a constellation…","Elige una constelación…","Escolha uma constelação…","Choisissez une constellation…"],
+["Choose encounters…","Elige una constelación…","Escolha uma constelação…","Choisissez une constellation…"],
 ["Why this follows","Por qué viene después","Por que vem depois","Pourquoi ce film suit"],
 ["Save note","Guardar nota","Salvar nota","Enregistrer la note"],
 ["Remove from thread","Quitar del hilo","Remover do fio","Retirer du fil"],
@@ -63,11 +63,11 @@ const T=[
 ["Description (optional)","Descripción (opcional)","Descrição (opcional)","Description (facultative)"],
 ["Create thread","Crear hilo","Criar fio","Créer un fil"],
 ["Close this start screen","Cerrar esta pantalla inicial","Fechar esta tela inicial","Fermer cet écran d’accueil"],
-/* Constellate, 24 Nov 2026: Add menu, the list, reasons between films */
+/* Connect, 24 Nov 2026: Add menu, the list, reasons between films */
 ["No films yet. Click a land to see its films.", "Aún no hay películas. Haz clic en un territorio para ver sus películas.", "Ainda não há filmes. Clique em um território para ver seus filmes.", "Pas encore de films. Cliquez sur un territoire pour voir ses films."],
-["Read: go through the constellation film by film", "Leer: recorre la constelación película por película", "Ler: percorra a constelação filme por filme", "Lire : parcourez la constellation film par film"],
+["Read: go through the encounters film by film", "Leer: recorre la constelación película por película", "Ler: percorra a constelação filme por filme", "Lire : parcourez la constellation film par film"],
 ["Why here?", "¿Por qué aquí?", "Por que aqui?", "Pourquoi ici ?"],
-["Constellate: how can films encounter each other?", "Constellar: ¿cómo pueden encontrarse las películas?", "Constellate: como os filmes podem se encontrar?", "Constellate : comment les films peuvent-ils se rencontrer ?"],
+["Encounter: how can films encounter each other?", "Encuentros: ¿cómo pueden encontrarse las películas?", "Encontros: como os filmes podem se encontrar?", "Rencontres : comment les films peuvent-ils se rencontrer ?"],
 ["By year", "Por año", "Por ano", "Par année"],
 ["By place", "Por lugar", "Por lugar", "Par lieu"],
 ["Edit", "Editar", "Editar", "Modifier"],
@@ -83,7 +83,7 @@ const T=[
 ["← The list", "← La lista", "← A lista", "← La liste"],
 ["← Back to the list", "← Volver a la lista", "← Voltar à lista", "← Retour à la liste"],
 ["Read ▸", "Leer ▸", "Ler ▸", "Lire ▸"],
-["Remove from the constellation", "Quitar de la constelación", "Remover da constelação", "Retirer de la constellation"],
+["Remove from the encounters", "Quitar de la constelación", "Remover da constelação", "Retirer de la constellation"],
 ["Opening note", "Nota inicial", "Nota de abertura", "Note d’ouverture"],
 ["shown before the first film", "se muestra antes de la primera película", "exibida antes do primeiro filme", "affichée avant le premier film"],
 ["No films yet. Use Add, above the map.", "Aún no hay películas. Usa Añadir, sobre el mapa.", "Ainda não há filmes. Use Adicionar, acima do mapa.", "Pas encore de films. Utilisez Ajouter, au-dessus de la carte."],
@@ -109,9 +109,9 @@ const T=[
 ["Draw a line across the map: the lands it crosses give their films, in order", "Traza una línea sobre el mapa: los territorios que cruza aportan sus películas, en orden", "Trace uma linha no mapa: os territórios que ela cruza trazem seus filmes, em ordem", "Tracez une ligne sur la carte : les territoires qu’elle traverse apportent leurs films, dans l’ordre"],
 ["Browse the themes documented together in film synopses", "Explora los temas documentados juntos en las sinopsis", "Explore os temas documentados juntos nas sinopses", "Parcourez les thèmes documentés ensemble dans les synopsis"],
 ["Options: map, display and threads", "Opciones: mapa, vista e hilos", "Opções: mapa, exibição e fios", "Options : carte, affichage et fils"],
-["Clear this constellation (Undo restores it)", "Vaciar esta constelación (Deshacer la restaura)", "Limpar esta constelação (Desfazer a restaura)", "Vider cette constellation (Annuler la rétablit)"],
-["Split this constellation into a second thread", "Dividir esta constelación en un segundo hilo", "Dividir esta constelação em um segundo fio", "Diviser cette constellation en un second fil"],
-["Go through the constellation film by film", "Recorre la constelación película por película", "Percorra a constelação filme por filme", "Parcourez la constellation film par film"],
+["Clear these encounters (Undo restores it)", "Vaciar esta constelación (Deshacer la restaura)", "Limpar esta constelação (Desfazer a restaura)", "Vider cette constellation (Annuler la rétablit)"],
+["Split these encounters into a second thread", "Dividir esta constelación en un segundo hilo", "Dividir esta constelação em um segundo fio", "Diviser cette constellation en un second fil"],
+["Go through the encounters film by film", "Recorre la constelación película por película", "Percorra a constelação filme por filme", "Parcourez la constellation film par film"],
 ["Back to the film list", "Volver a la lista de películas", "Voltar à lista de filmes", "Retour à la liste des films"],
 ["Films that could come next", "Películas que podrían venir después", "Filmes que poderiam vir depois", "Films qui pourraient suivre"],
 ["Map views","Vistas del mapa","Vistas do mapa","Vues de la carte"],["Open on the map","Abrir en el mapa","Abrir no mapa","Ouvrir sur la carte"],
@@ -122,7 +122,7 @@ const T=[
 ["About the atlas","Acerca del atlas","Sobre o atlas","À propos de l’atlas"],
 ["Link copied","Enlace copiado","Link copiado","Lien copié"],["Copy failed","No se pudo copiar","Não foi possível copiar","Échec de la copie"],["Share this film","Compartir esta película","Compartilhar este filme","Partager ce film"],
 ["Layers (changed from the usual view)","Capas (cambiadas respecto a la vista habitual)","Camadas (alteradas em relação à vista habitual)","Calques (modifiés par rapport à la vue habituelle)"],
-["Lands","Tierras","Terras","Territoires"],["Search","Buscar","Buscar","Rechercher"],["Indexes","Índices","Índices","Index"],
+["Lands","Tierras","Terras","Territoires"],["Search","Buscar","Buscar","Rechercher"],["Find","Buscar","Buscar","Chercher"],["More filmmakers appear as you come closer.","Aparecen más cineastas al acercarte.","Aparecem mais cineastas ao se aproximar.","D’autres cinéastes apparaissent en vous rapprochant."],["Type a name…","Escribe un nombre…","Digite um nome…","Saisissez un nom…"],["At the centre of the map","En el centro del mapa","No centro do mapa","Au centre de la carte"],["All filmmakers","Todos los cineastas","Todos os cineastas","Tous les cinéastes"],["No filmmaker by that name.","Ningún cineasta con ese nombre.","Nenhum cineasta com esse nome.","Aucun cinéaste de ce nom."],["Filmmakers by name","Cineastas por nombre","Cineastas por nome","Cinéastes par nom"],["All filmmakers, A to Z","Todos los cineastas, de la A a la Z","Todos os cineastas, de A a Z","Tous les cinéastes, de A à Z"],["Filmmakers in view","Cineastas a la vista","Cineastas à vista","Cinéastes en vue"],["No films in view. Turn the globe.","No hay películas a la vista. Gira el globo.","Não há filmes à vista. Gire o globo.","Aucun film en vue. Tournez le globe."],["Here","Aquí","Aqui","Ici"],["Indexes","Índices","Índices","Index"],
 ["Your atlas","Tu atlas","Seu atlas","Votre atlas"],["The project","El proyecto","O projeto","Le projet"],["Data and CARE","Datos y CARE","Dados e CARE","Données et CARE"],
 ["Screening","Proyección","Exibição","Projection"],["Collapse menu","Contraer el menú","Recolher o menu","Réduire le menu"],["Expand menu","Expandir el menú","Expandir o menu","Développer le menu"],
 ["Atlas menu","Menú del atlas","Menu do atlas","Menu de l’atlas"],
@@ -132,8 +132,8 @@ const T=[
 ["Select a card…", "Selecciona una ficha…", "Selecione uma ficha…", "Sélectionnez une fiche…"],
 ["Add another card to make a connection.", "Añade otra ficha para crear una conexión.", "Adicione outra ficha para criar uma conexão.", "Ajoutez une autre fiche pour créer un lien."],
 ["Most frequently tagged themes", "Temas más etiquetados", "Temas mais marcados", "Thèmes les plus fréquemment attribués"],
-["Open a published constellation.", "Abre una constelación publicada.", "Abra uma constelação publicada.", "Ouvrez une constellation publiée."],
-["Continue exploring","Seguir explorando","Continuar explorando","Poursuivre l’exploration"],["Shared land references · a route through the index, not evidence of collaboration or residence.","Referencias territoriales compartidas · un recorrido por el índice, no prueba de colaboración ni residencia.","Referências territoriais compartilhadas · um percurso pelo índice, não uma prova de colaboração ou residência.","Références territoriales partagées · un parcours dans l’index, sans preuve de collaboration ni de résidence."],["sourced links","vínculos documentados","vínculos documentados","liens documentés"],["includes provisional links","incluye vínculos provisionales","inclui vínculos provisórios","comprend des liens provisoires"],["Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.","Las películas que agregas desde las páginas de cineastas, la cronología y Ver se reúnen aquí, guardadas en este navegador. Reordénalas, agrega notas y copia la lista en un programa de curso.","Os filmes que você adiciona nas páginas de cineastas, na linha do tempo e em Assistir ficam reunidos aqui, guardados neste navegador. Reordene-os, acrescente notas e copie a lista para um programa de curso.","Les films que vous ajoutez depuis les pages des cinéastes, la chronologie et Regarder se rassemblent ici, conservés dans ce navigateur. Réordonnez-les, ajoutez des notes et copiez la liste dans un plan de cours."],["Copy as syllabus","Copiar como programa","Copiar como programa","Copier comme plan de cours"],["Download CSV","Descargar CSV","Baixar CSV","Télécharger le CSV"],["Clear list","Vaciar la lista","Limpar a lista","Vider la liste"],["Filmmakers, communities and researchers can correct a record or suggest a filmmaker or film the atlas is missing.","Cineastas, comunidades e investigadores pueden corregir un registro o sugerir un cineasta o una película que falte en el atlas.","Cineastas, comunidades e pesquisadores podem corrigir um registro ou sugerir um cineasta ou filme que falte no atlas.","Cinéastes, communautés et chercheurs peuvent corriger une fiche ou signaler un cinéaste ou un film absent de l’atlas."],["Corrections and additions","Correcciones y adiciones","Correções e acréscimos","Corrections et ajouts"],["On the map","En el mapa","No mapa","Sur la carte"],["Plays here","Se reproduce aquí","Toca aqui","Lecture ici"],["All languages","Todas las lenguas","Todas as línguas","Toutes les langues"],["Choose a language","Elige una lengua","Escolha uma língua","Choisir une langue"],["Previous language","Lengua anterior","Língua anterior","Langue précédente"],["Next language","Lengua siguiente","Próxima língua","Langue suivante"],["Choose a theme","Elige un tema","Escolha um tema","Choisir un thème"],["Previous theme","Tema anterior","Tema anterior","Thème précédent"],["Next theme","Tema siguiente","Próximo tema","Thème suivant"],["All themes","Todos los temas","Todos os temas","Tous les thèmes"],["Language","Idioma","Idioma","Langue"],["Another film","Otra película","Outro filme","Un autre film"],["Related films","Películas relacionadas","Filmes relacionados","Films apparentés"],["Browse","Explorar","Explorar","Parcourir"],["Now showing","En pantalla","Em exibição","À l’écran"],["See all","Ver todo","Ver tudo","Tout voir"],["Newest","Lo más reciente","Mais recentes","Les plus récents"],["Short films","Cortometrajes","Curtas-metragens","Courts métrages"],["Feature films","Largometrajes","Longas-metragens","Longs métrages"],["By theme","Por tema","Por tema","Par thème"],["By country","Por país","Por país","Par pays"],["Add to screening list","Agregar a la lista de proyección","Adicionar à lista de exibição","Ajouter à la liste de projection"],["On your screening list","En tu lista de proyección","Na sua lista de exibição","Dans votre liste de projection"],["Jump to","Ir a","Ir para","Aller à"],["View","Vista","Visualização","Affichage"],["Land and Environment","Tierra y medio ambiente","Terra e meio ambiente","Terre et environnement"],["Sovereignty and Politics","Soberanía y política","Soberania e política","Souveraineté et politique"],["Knowledge and Continuity","Saberes y continuidad","Saberes e continuidade","Savoirs et continuité"],["Lives and Relations","Vidas y relaciones","Vidas e relações","Vies et relations"],["Expression and Representation","Expresión y representación","Expressão e representação","Expression et représentation"],["Filmmaker A–Z","Cineasta A–Z","Cineasta A–Z","Cinéaste A–Z"],["Newest first","Más recientes primero","Mais recentes primeiro","Plus récents d’abord"],["Title A–Z","Título A–Z","Título A–Z","Titre A–Z"],["Search films, filmmakers, peoples","Buscar películas, cineastas, pueblos","Buscar filmes, cineastas, povos","Chercher des films, cinéastes, peuples"],["Something wrong or missing?","¿Algo está mal o falta?","Algo errado ou faltando?","Une erreur ou un oubli ?"],["films by filmmakers on the atlas.","películas de cineastas del atlas.","filmes de cineastas do atlas.","films de cinéastes de l’atlas."],["play here.","se ven aquí.","podem ser vistos aqui.","se regardent ici."],["▶ Play on Watch","▶ Reproducir en Ver","▶ Reproduzir em Assistir","▶ Lire dans Regarder"],["Film credits","Créditos","Créditos","Crédits"],
+["Open a published encounters.", "Abre una constelación publicada.", "Abra uma constelação publicada.", "Ouvrez une constellation publiée."],
+["Continue exploring","Seguir explorando","Continuar explorando","Poursuivre l’exploration"],["Shared land references · a route through the index, not evidence of collaboration or residence.","Referencias territoriales compartidas · un recorrido por el índice, no prueba de colaboración ni residencia.","Referências territoriais compartilhadas · um percurso pelo índice, não uma prova de colaboração ou residência.","Références territoriales partagées · un parcours dans l’index, sans preuve de collaboration ni de résidence."],["sourced links","vínculos documentados","vínculos documentados","liens documentés"],["includes provisional links","incluye vínculos provisionales","inclui vínculos provisórios","comprend des liens provisoires"],["Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.","Las películas que agregas desde las páginas de cineastas, la cronología y Ver se reúnen aquí, guardadas en este navegador. Reordénalas, agrega notas y copia la lista en un programa de curso.","Os filmes que você adiciona nas páginas de cineastas, na linha do tempo e em Assistir ficam reunidos aqui, guardados neste navegador. Reordene-os, acrescente notas e copie a lista para um programa de curso.","Les films que vous ajoutez depuis les pages des cinéastes, la chronologie et Regarder se rassemblent ici, conservés dans ce navigateur. Réordonnez-les, ajoutez des notes et copiez la liste dans un plan de cours."],["Copy as syllabus","Copiar como programa","Copiar como programa","Copier comme plan de cours"],["Download CSV","Descargar CSV","Baixar CSV","Télécharger le CSV"],["Clear list","Vaciar la lista","Limpar a lista","Vider la liste"],["Filmmakers, communities and researchers can correct a record or suggest a filmmaker or film the atlas is missing.","Cineastas, comunidades e investigadores pueden corregir un registro o sugerir un cineasta o una película que falte en el atlas.","Cineastas, comunidades e pesquisadores podem corrigir um registro ou sugerir um cineasta ou filme que falte no atlas.","Cinéastes, communautés et chercheurs peuvent corriger une fiche ou signaler un cinéaste ou un film absent de l’atlas."],["Corrections and additions","Correcciones y adiciones","Correções e acréscimos","Corrections et ajouts"],["On the map","En el mapa","No mapa","Sur la carte"],["Plays here","Se reproduce aquí","Toca aqui","Lecture ici"],["All languages","Todas las lenguas","Todas as línguas","Toutes les langues"],["Choose a language","Elige una lengua","Escolha uma língua","Choisir une langue"],["Previous language","Lengua anterior","Língua anterior","Langue précédente"],["Next language","Lengua siguiente","Próxima língua","Langue suivante"],["Choose a theme","Elige un tema","Escolha um tema","Choisir un thème"],["Previous theme","Tema anterior","Tema anterior","Thème précédent"],["Next theme","Tema siguiente","Próximo tema","Thème suivant"],["All themes","Todos los temas","Todos os temas","Tous les thèmes"],["Language","Idioma","Idioma","Langue"],["Another film","Otra película","Outro filme","Un autre film"],["Related films","Películas relacionadas","Filmes relacionados","Films apparentés"],["Browse","Explorar","Explorar","Parcourir"],["Now showing","En pantalla","Em exibição","À l’écran"],["See all","Ver todo","Ver tudo","Tout voir"],["Newest","Lo más reciente","Mais recentes","Les plus récents"],["Short films","Cortometrajes","Curtas-metragens","Courts métrages"],["Feature films","Largometrajes","Longas-metragens","Longs métrages"],["By theme","Por tema","Por tema","Par thème"],["By country","Por país","Por país","Par pays"],["Add to screening list","Agregar a la lista de proyección","Adicionar à lista de exibição","Ajouter à la liste de projection"],["On your screening list","En tu lista de proyección","Na sua lista de exibição","Dans votre liste de projection"],["Jump to","Ir a","Ir para","Aller à"],["View","Vista","Visualização","Affichage"],["Land and Environment","Tierra","Terra","Territoire"],["Sovereignty and Politics","Soberanía","Soberania","Souveraineté"],["Sovereignty","Soberanía","Soberania","Souveraineté"],["Knowledge and Continuity","Saberes","Saberes","Savoirs"],["Knowledge","Saberes","Saberes","Savoirs"],["Lives and Relations","Relacionalidad","Relacionalidade","Relationalité"],["Relationality","Relacionalidad","Relacionalidade","Relationalité"],["Expression and Representation","Expresividad","Expressividade","Expressivité"],["Expressiveness","Expresividad","Expressividade","Expressivité"],["Filmmaker A–Z","Cineasta A–Z","Cineasta A–Z","Cinéaste A–Z"],["Newest first","Más recientes primero","Mais recentes primeiro","Plus récents d’abord"],["Title A–Z","Título A–Z","Título A–Z","Titre A–Z"],["Search films, filmmakers, peoples","Buscar películas, cineastas, pueblos","Buscar filmes, cineastas, povos","Chercher des films, cinéastes, peuples"],["Something wrong or missing?","¿Algo está mal o falta?","Algo errado ou faltando?","Une erreur ou un oubli ?"],["films by filmmakers on the atlas.","películas de cineastas del atlas.","filmes de cineastas do atlas.","films de cinéastes de l’atlas."],["play here.","se ven aquí.","podem ser vistos aqui.","se regardent ici."],["▶ Play on Watch","▶ Reproducir en Ver","▶ Reproduzir em Assistir","▶ Lire dans Regarder"],["Film credits","Créditos","Créditos","Crédits"],
 ["How can films encounter each other?", "¿Cómo pueden encontrarse las películas?", "Como os filmes podem se encontrar?", "Comment les films peuvent-ils se rencontrer ?"],
 ["Map", "Mapa", "Mapa", "Carte"],
 ["Zoom to selection", "Acercar a la selección", "Aproximar da seleção", "Zoomer sur la sélection"],
@@ -232,16 +232,16 @@ const T=[
 ['Solid lines have an affiliation source. Dashed lines are catalog matches awaiting review. The lines connect index references, not filmmakers’ residences.','Las líneas continuas tienen una fuente de afiliación. Las discontinuas son coincidencias de catálogo pendientes de revisión. Las líneas unen referencias del índice, no residencias de los cineastas.','As linhas contínuas têm uma fonte de afiliação. As tracejadas são correspondências de catálogo aguardando revisão. As linhas ligam referências do índice, não residências dos cineastas.','Les lignes continues ont une source d’affiliation. Les lignes pointillées sont des correspondances de catalogue en attente. Les lignes relient des références de l’index, non les lieux de résidence des cinéastes.'],
 ['Territorial source and attribution ↗','Fuente territorial y atribución ↗','Fonte territorial e atribuição ↗','Source territoriale et attribution ↗'],
 ['Native Land’s separate language constellation ↗','La constelación de lenguas de Native Land ↗','A constelação de línguas da Native Land ↗','La constellation des langues de Native Land ↗'],
-['All films →','Todas las películas →','Todos os filmes →','Tous les films →'],['Threads','Hilos','Fios','Fils'],['Add to a Constellate thread…','Añadir a un hilo de Constellate…','Adicionar a um fio do Constellate…','Ajouter à un fil de Constellate…'],['Read','Leer','Ler','Lire'],['Play','Reproducir','Reproduzir','Lecture'],
+['All films →','Todas las películas →','Todos os filmes →','Tous les films →'],['Threads','Hilos','Fios','Fils'],['Add to a Encounter thread…','Añadir a un hilo de Encuentros…','Adicionar a um fio do Encontros…','Ajouter à un fil de Rencontres…'],['Read','Leer','Ler','Lire'],['Play','Reproducir','Reproduzir','Lecture'],
 ['Share','Compartir','Compartilhar','Partager'],['Clear','Borrar','Limpar','Effacer'],['Fit map to threads','Ajustar el mapa a los hilos','Ajustar o mapa aos fios','Cadrer la carte sur les fils'],
 ['Show timeline','Mostrar cronología','Mostrar linha do tempo','Afficher la chronologie'],['Show atlas markers','Mostrar marcadores del atlas','Mostrar marcadores do atlas','Afficher les marqueurs'],
 ['Show every card','Mostrar todas las tarjetas','Mostrar todos os cartões','Afficher toutes les fiches'],['Compare two threads','Comparar dos hilos','Comparar dois fios','Comparer deux fils'],
 ['Exit','Salir','Sair','Quitter'],['Begin with a question.','Empieza con una pregunta.','Comece com uma pergunta.','Commencez par une question.'],
 ['Or start from a theme','O empieza por un tema','Ou comece por um tema','Ou partez d’un thème'],['← Previous','← Anterior','← Anterior','← Précédent'],
-['Next →','Siguiente →','Próximo →','Suivant →'],['Close ×','Cerrar ×','Fechar ×','Fermer ×'],['Constellations','Constelaciones','Constelações','Constellations'],['Constellate','Constellar','Constellate','Constellate'],['Menu','Menú','Menu','Menu'],['Opening Constellate…','Abriendo Constellar…','Abrindo o Constellate…','Ouverture de Constellate…'],['Open Constellate →','Abrir Constellar →','Abrir o Constellate →','Ouvrir Constellate →'],['Leave Constellate and return to the map','Salir de Constellar y volver al mapa','Sair do Constellate e voltar ao mapa','Quitter Constellate et revenir à la carte'],['How Constellate works','Cómo funciona Constellar','Como funciona o Constellate','Comment fonctionne Constellate'],['Constellate did not start.','Constellar no se inició.','O Constellate não iniciou.','Constellate n’a pas démarré.'],['Constellate could not open','Constellar no pudo abrirse','Não foi possível abrir o Constellate','Impossible d’ouvrir Constellate'],['Added to thread. Open Constellate to follow it.','Añadido al hilo. Abre Constellar para seguirlo.','Adicionado ao fio. Abra o Constellate para segui-lo.','Ajouté au fil. Ouvrez Constellate pour le suivre.'],['Constellate toolbar','Barra de herramientas de Constellar','Barra de ferramentas do Constellate','Barre d’outils de Constellate'],
+['Next →','Siguiente →','Próximo →','Suivant →'],['Close ×','Cerrar ×','Fechar ×','Fermer ×'],['Encounters','Constelaciones','Constelações','Constellations'],['Encounter','Encuentros','Encontros','Rencontres'],['Menu','Menú','Menu','Menu'],['Opening Encounter…','Abriendo Encuentros…','Abrindo o Encontros…','Ouverture de Rencontres…'],['Open Encounter →','Abrir Encuentros →','Abrir o Encontros →','Ouvrir Rencontres →'],['Leave Encounter and return to the map','Salir de Encuentros y volver al mapa','Sair do Encontros e voltar ao mapa','Quitter Rencontres et revenir à la carte'],['How Encounter works','Cómo funciona Encuentros','Como funciona o Encontros','Comment fonctionne Rencontres'],['Encounter did not start.','Encuentros no se inició.','O Encontros não iniciou.','Rencontres n’a pas démarré.'],['Encounter could not open','Encuentros no pudo abrirse','Não foi possível abrir o Encontros','Impossible d’ouvrir Rencontres'],['Added to thread. Open Encounter to follow it.','Añadido al hilo. Abre Encuentros para seguirlo.','Adicionado ao fio. Abra o Encontros para segui-lo.','Ajouté au fil. Ouvrez Rencontres pour le suivre.'],['Encounter toolbar','Barra de herramientas de Encuentros','Barra de ferramentas do Encontros','Barre d’outils de Rencontres'],
 ['Theme-weaving','Tejido de temas','Tecelagem de temas','Tissage de thèmes'],
 ['Story, memory, land','Relato, memoria, tierra','Relato, memória, terra','Récit, mémoire, terre'],
-['Constellations of Indigenous Cinema','Constelaciones del cine indígena','Constelações do cinema indígena','Constellations du cinéma autochtone'],
+['Encounters of Indigenous Cinema','Constelaciones del cine indígena','Constelações do cinema indígena','Constellations du cinéma autochtone'],
 ['Play the weave','Reproducir el tejido','Reproduzir a tecelagem','Dérouler le tissage'],['Read it','Leerlo','Ler','Le lire'],
 ['← Back','← Atrás','← Voltar','← Retour'],['Forward →','Adelante →','Avançar →','Avancer →'],['Map ↑','Mapa ↑','Mapa ↑','Carte ↑'],
 ['One result · press Enter to open','Un resultado · pulsa Intro para abrir','Um resultado · pressione Enter para abrir','Un résultat · appuyez sur Entrée pour ouvrir'],
@@ -280,6 +280,18 @@ const T=[
 ['. Native Land Digital · overlapping territorial references.','. Native Land Digital · referencias territoriales superpuestas.','. Native Land Digital · referências territoriais sobrepostas.','. Native Land Digital · références territoriales qui se chevauchent.'],
 ['Close (Esc)','Cerrar (Esc)','Fechar (Esc)','Fermer (Esc)'],['Director','Dirección','Direção','Réalisation'],['Interface language','Idioma de la interfaz','Idioma da interface','Langue de l’interface'],
  ["Gather","Reunir","Reunir","Rassembler"],
+["Genres","Géneros","Gêneros","Genres"],
+["Encounter","Encuentros","Encontros","Relier"],
+["Not now","Ahora no","Agora não","Pas maintenant"],
+["Recently opened…","Abiertos recientemente…","Abertos recentemente…","Ouverts récemment…"],
+["Go to another land","Ir a otra tierra","Ir a outra terra","Aller vers une autre terre"],
+["Connect two films","Conectar dos películas","Conectar dois filmes","Relier deux films"],
+["Open a film and press ＋ Cite.","Abre una película y pulsa ＋ Citar.","Abra um filme e pressione ＋ Citar.","Ouvrez un film et appuyez sur ＋ Citer."],
+["Cite a second film.","Cita una segunda película.","Cite um segundo filme.","Citez un deuxième film."],
+["Say how the two meet.","Di cómo se encuentran las dos.","Diga como os dois se encontram.","Dites comment les deux se rencontrent."],
+["Connect the two.","Conecta las dos.","Conecte os dois.","Reliez les deux."],
+["Or draw a line to add films","O dibuja una línea para añadir películas","Ou desenhe uma linha para adicionar filmes","Ou tracez une ligne pour ajouter des films"],
+["Narrative","Narrativa","Narrativa","Narratif"],
  ["Draw","Dibujar","Desenhar","Dessiner"],
  ["Time","Tiempo","Tempo","Temps"],
  ["Move","Mover","Mover","Déplacer"],
@@ -303,7 +315,7 @@ const T=[
  ["One land: Wayúu", "Un territorio: Wayúu", "Um território: Wayúu", "Un territoire : Wayúu"],
  ["One line: Misak → Wallmapu", "Una línea: Misak → Wallmapu", "Uma linha: Misak → Wallmapu", "Une ligne : Misak → Wallmapu"],
  ["All 30 themes…", "Los 30 temas…", "Os 30 temas…", "Les 30 thèmes…"],
- ["Open a saved constellation", "Abrir una constelación guardada", "Abrir uma constelação salva", "Ouvrir une constellation enregistrée"],
+ ["Open a saved encounters", "Abrir una constelación guardada", "Abrir uma constelação salva", "Ouvrir une constellation enregistrée"],
  ["Click two films and say why they connect", "Haz clic en dos películas y di por qué se relacionan", "Clique em dois filmes e diga por que se relacionam", "Cliquez sur deux films et dites ce qui les relie"],
  ["Click two films, then say why they connect.", "Haz clic en dos películas y luego di por qué se relacionan.", "Clique em dois filmes e depois diga por que se relacionam.", "Cliquez sur deux films, puis dites ce qui les relie."],
  ["Click two films, then say why they connect. Choose Done linking to finish.", "Haz clic en dos películas y luego di por qué se relacionan. Elige Terminar de vincular para acabar.", "Clique em dois filmes e depois diga por que se relacionam. Escolha Terminar vínculos para concluir.", "Cliquez sur deux films, puis dites ce qui les relie. Choisissez Terminer les liens pour finir."],
@@ -334,7 +346,7 @@ const T=[
  ["https source (optional)", "Fuente https (opcional)", "Fonte https (opcional)", "Source https (facultative)"],
  ["Save connection", "Guardar relación", "Salvar relação", "Enregistrer le lien"],
  ["Cancel", "Cancelar", "Cancelar", "Annuler"],
- ["Connect to", "Relacionar con", "Relacionar com", "Relier à"],
+ ["Encounter to", "Relacionar con", "Relacionar com", "Relier à"],
  ["Choose a different card…", "Elige otra tarjeta…", "Escolha outro cartão…", "Choisissez une autre carte…"],
  ["Add the first film: search, gather films along a line, or click a film on the map.", "Añade la primera película: busca, reúne películas a lo largo de una línea o haz clic en una película del mapa.", "Adicione o primeiro filme: busque, reúna filmes ao longo de uma linha ou clique em um filme no mapa.", "Ajoutez le premier film : cherchez, rassemblez des films le long d’une ligne ou cliquez sur un film de la carte."],
  ["Connection saved.", "Relación guardada.", "Relação salva.", "Lien enregistré."],
@@ -344,8 +356,8 @@ const T=[
  ["Click the first film.", "Haz clic en la primera película.", "Clique no primeiro filme.", "Cliquez sur le premier film."],
  ["Solid line: sourced connection.", "Línea continua: relación con fuente.", "Linha contínua: relação com fonte.", "Ligne continue : lien sourcé."],
  ["Dotted line: interpretation.", "Línea punteada: interpretación.", "Linha pontilhada: interpretação.", "Ligne pointillée : interprétation."],
- ["Make a constellation from this land", "Crear una constelación con este territorio", "Criar uma constelação com este território", "Créer une constellation avec ce territoire"],
- ["Make a constellation", "Crear una constelación", "Criar uma constelação", "Créer une constellation"],
+ ["Make encounters from this land", "Crear una constelación con este territorio", "Criar uma constelação com este território", "Créer une constellation avec ce territoire"],
+ ["Make encounters", "Crear una constelación", "Criar uma constelação", "Créer une constellation"],
  ["+ Add", "+ Añadir", "+ Adicionar", "+ Ajouter"],
  ["Link", "Vincular", "Vincular", "Relier"],
  ["Chosen", "Elegida", "Escolhido", "Choisi"],
@@ -408,11 +420,14 @@ let lang='en';
 try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('atlas-ui-lang')||'en';}catch(e){}
 if(!LANGS[lang])lang='en';
 const orig=new WeakMap(),origAttr=new WeakMap();
+/* The five theme families are shown as single words (John, 28 Nov). The data keeps its longer keys; this is the one place the shown word is set. */
+const FAMILY={'Land and Environment':'Land','Sovereignty and Politics':'Sovereignty','Knowledge and Continuity':'Knowledge','Lives and Relations':'Relationality','Expression and Representation':'Expressiveness'};
+function shownEn(v){let s=String(v);if(s.indexOf(' and ')<0)return v;for(const k in FAMILY)if(s.includes(k))s=s.replace(k,FAMILY[k]);return s===String(v)?v:s;}
 const SKIP='#atlas,#map-caption,#map-tip,#country-rail>button span,script,style,.land-word-label';
 const DATA_ZONE='#index-list,#search-relay,#selection-crumbs,#featured-weave .fw-body';
 function tr(en){
  const k=en.trim();if(!k)return null;const i=IDX[lang];
- /* A live Constellate guide includes the actual theme and number of films. */
+ /* A live Connect guide includes the actual theme and number of films. */
  const guide=k.match(/^“(.+?)” runs through ([\d,]+) films\. Connect two films to say how they meet: answers, echoes, shares land, or your own words\.$/);
  if(guide){
   const theme=DICT[guide[1]]?.[i]||guide[1],n=guide[2];
@@ -430,7 +445,7 @@ function tr(en){
  for(const [re,out] of PAT){if(out&&re.test(k))return en.replace(k,k.replace(re,out[i-1]));}
  return null;
 }
-/* A Constellate toolbar label is split in two (.cm-a shows alone when the bar is short): translate the whole label, split at its first space. */
+/* A Connect toolbar label is split in two (.cm-a shows alone when the bar is short): translate the whole label, split at its first space. */
 function cmLabel(n){
  const p=n.parentElement,l=p&&p.parentElement;if(!l||!l.classList||!l.classList.contains('cm-label')||!p.matches('.cm-a,.cm-b'))return false;
  const a=l.querySelector(':scope>.cm-a'),b=l.querySelector(':scope>.cm-b');if(!a||!b)return false;
@@ -448,7 +463,7 @@ function textNode(n){
  if(p.closest(DATA_ZONE)&&!p.closest('button,summary,label,select,option,optgroup,.index-tools,#index-tools')&&!p.closest('.adjacent-visible h3,.adjacent-visible p.meta'))return;
  let o=orig.get(n);const cur=n.nodeValue;
  if(o===undefined||(cur!==o&&cur!==n.__atlasT)){o=cur;orig.set(n,o);}
- if(lang==='en'){if(cur!==o)n.nodeValue=o;return;}
+ if(lang==='en'){const w=shownEn(o);if(cur!==w){n.__atlasT=w;n.nodeValue=w;}return;}
  let t=tr(o);
  if(t==null&&p.matches('option')&&p.closest('#weave-theme-start,.cm-theme-select,#ws-theme-all')){const m=o.trim().match(/^(.+) \(([\d,]+)\)$/);if(m&&DICT[m[1]])t=DICT[m[1]][IDX[lang]]+' ('+m[2]+')';}
  if(t!=null&&cur!==t){n.__atlasT=t;n.nodeValue=t;}
@@ -458,7 +473,7 @@ function attrs(e){
  for(const a of ['placeholder','aria-label','aria-valuetext','title','label']){if(!e.hasAttribute(a))continue;
   let m=origAttr.get(e);if(!m){m={};origAttr.set(e,m);}const cur=e.getAttribute(a);
   if(m[a]===undefined||(cur!==m[a]&&cur!==m['_'+a]))m[a]=cur;
-  if(lang==='en'){if(cur!==m[a])e.setAttribute(a,m[a]);continue;}
+  if(lang==='en'){const w=shownEn(m[a]);if(cur!==w){m['_'+a]=w;e.setAttribute(a,w);}continue;}
   const t=tr(m[a]);if(t!=null&&cur!==t){m['_'+a]=t;e.setAttribute(a,t);}}
 }
 function walk(root){
@@ -471,7 +486,7 @@ function walk(root){
 }
 let pending=new Set(),raf=0;
 const mo=new MutationObserver(list=>{for(const m of list){if(m.type==='characterData')pending.add(m.target);else if(m.type==='attributes')pending.add(m.target);else m.addedNodes.forEach(x=>pending.add(x));}
- if(!raf)raf=requestAnimationFrame(()=>{raf=0;const s=pending;pending=new Set();if(lang==='en'&&!document.documentElement.dataset.i18nTouched)return;for(const x of s)walk(x.nodeType===2?x.ownerElement:x);});});
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;const s=pending;pending=new Set();for(const x of s)walk(x.nodeType===2?x.ownerElement:x);});});
 function apply(next){
  lang=next;try{localStorage.setItem('atlas-ui-lang',lang);}catch(e){}
  document.documentElement.lang=lang;if(lang!=='en')document.documentElement.dataset.i18nTouched='1';
@@ -483,8 +498,8 @@ function switcher(){
  wrap.innerHTML=`<span class="visually-hidden">Interface language</span><select id="ui-lang" aria-label="Interface language">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" lang="${k}">${k.toUpperCase()} · ${v}</option>`).join('')}</select>`;
  nav.after(wrap);const sel=wrap.querySelector('select');sel.value=lang;sel.addEventListener('change',()=>apply(sel.value));
 }
-function start(){switcher();mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','aria-valuetext','title','label']});if(lang!=='en')apply(lang);
- setTimeout(()=>{switcher();if(lang!=='en')walk(document.body);},2500);}
+function start(){switcher();mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','aria-valuetext','title','label']});if(lang!=='en')apply(lang);else walk(document.body);
+ setTimeout(()=>{switcher();walk(document.body);},2500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-window.AtlasI18n={set:apply,get:()=>lang};
+window.AtlasI18n={set:apply,get:()=>lang,family:k=>FAMILY[k]||k};
 })();
