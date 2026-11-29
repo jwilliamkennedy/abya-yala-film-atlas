@@ -451,3 +451,12 @@ John: "Review, refine, improve"
 - Encounter, before anything is cited, opens on the question; "More" follows the steps and the stray rule above it is gone.
 - Phone: the five theme families fit on one row (Expressiveness was cut off).
 - Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, `globe-share.py`. `globe-experiment.css` version has `-r` added.
+
+## From John's five screenshots (29 Nov, 10:30 am, beta only)
+John: "Enlargen thumbnail in this menu; the play in the second image is too small; the theme for kinship seems to break in producing thumbnails ... the aesthetics on genre are very mid ... Possibly a slider for time ... Thumbnail preview in constellate is broken compared to themes." / "Up and down on themes with arrows doesnt work."
+- **Film card**: the still is 360 px wide (was 250) and the card up to 720 px. A playing film fills the card's width; the card may then be 860 px wide and run over the strip.
+- **Theme arrows**: Up and Down roll the drum again after a family pill is pressed. The bar's own arrow keys had been taking them (29 Nov, 12:30 am change).
+- **Kinship**: the data is sound. `film-facets.csv` has 10,077 rows, none malformed, no duplicate tags, 472 Kinship films; 45 films stepped in a row all opened. The blank "BV" still is *Boca Vieja*, whose image is hotlinked from nvinoticias.com and does not load. The theme grid now keeps three spare stills and gives a failed still's place to a spare. The image link itself needs replacing in the research repo.
+- **Genres**: Form and Length are words marked by the bar's ochre thread (Length in order of duration); Years is a slider over the atlas's twenty-year periods with "All" at the left; the empty band under it is gone. One period at a time: a from-to range would need the filter, the share link and the journey state changed.
+- **Encounter**: stills along a drawn line fill their cards, and the panel beneath no longer shows through.
+- Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, `globe-share.py`, the browser compatibility script. `globe.js` and `globe-experiment.css` versions have `-s` added.

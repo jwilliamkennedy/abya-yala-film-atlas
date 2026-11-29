@@ -1154,9 +1154,9 @@ function placeStage(){
  const d=globePlayer;if(!d||d.dataset.loose!=='true'||!host)return;
  const h=host.getBoundingClientRect(),panel=$('#globe-encounter'),bar=$('#atlas-rotational-globe .globe-guide .globe-primary'),column=$('#globe-theme-panel');
  const pr=panel&&!panel.classList.contains('is-empty')&&panel.getClientRects().length?panel.getBoundingClientRect():null,br=bar?.getClientRects().length?bar.getBoundingClientRect():null,open=menuMode==='theme'&&column?.getClientRects().length>0;
- const left=14,right=(open&&br?br.left-h.left:h.width)-14,top=open||!br?14:br.bottom-h.top+12,bottom=(pr?pr.top-h.top:h.height-60)-12;
+ const playing=d.dataset.state==='playing',left=14,right=(open&&br?br.left-h.left:h.width)-14,top=open||!br?14:br.bottom-h.top+12,bottom=(pr&&!playing?pr.top-h.top:h.height-60)-12;
  // The film hangs from the top, in the space left of the drum and above the strip. On an ordinary screen it ends above the centre of the globe, where the chosen land's point is, so the point and its lines stay in view.
- const playing=d.dataset.state==='playing',width=Math.max(300,Math.min(playing?760:620,right-left)),room=Math.max(240,bottom-top);
+ const width=Math.max(300,Math.min(playing?860:720,right-left)),room=Math.max(240,bottom-top);
  d.style.width=width+'px';d.style.maxHeight=room+'px';d.style.left=Math.round(left+Math.max(0,(right-left-width)/2))+'px';d.style.top=Math.round(top)+'px';
 }
 function openStage(film,land='',trigger=null,play=false){
@@ -2111,7 +2111,8 @@ function renderThemeList(){
  head.replaceChildren(el('small',null,a?cover.credits+(cover.credits===1?' film':' films'):''),clear);head.hidden=!a;
  // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
  const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
- if(a)for(const [f,p] of themeFilms()){const t=button('',()=>{const reel=themeReel(),i=reel?reel.items.findIndex(v=>v.film.id===f.id):-1;if(i<0){openFilmAt(p,f);return;}if(globePlayer&&stage)reelOpen(i,t);else reelGo(i,false);},'globe-theme-film');t.dataset.film=f.id;t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));grid.append(t);}
+ if(!grid.dataset.spare){grid.dataset.spare='1';grid.addEventListener('error',e=>{const t=e.target?.closest?.('.globe-theme-film');if(t&&!t.dataset.moved){t.dataset.moved='1';grid.append(t);}},true);}
+ if(a)for(const [f,p] of themeFilms(15)){const t=button('',()=>{const reel=themeReel(),i=reel?reel.items.findIndex(v=>v.film.id===f.id):-1;if(i<0){openFilmAt(p,f);return;}if(globePlayer&&stage)reelOpen(i,t);else reelGo(i,false);},'globe-theme-film');t.dataset.film=f.id;t.title=f.title+' · '+p.name;t.setAttribute('aria-label',f.title+' · '+p.name);t.append(stageThumb(f));grid.append(t);}
  syncThemeGrid();
 }
 // Twelve stills for the grid: one from each land first, so the grid shows the theme's reach, then more until it is full.
@@ -2121,10 +2122,18 @@ function themeFilms(limit=12){const out=[],seen=new Set();for(const p of points)
 const GENRE_LABEL={Fiction:'Narrative'};
 function renderGenres(){drawGenres($('#globe-genre-pills'));}
 function drawGenres(box){
- if(!box)return;const form=$('#globe-filter-form'),length=$('#globe-filter-length'),period=$('#globe-period'),sets=[[form,'Form'],[length,'Length'],[period,'Years']];
+ if(!box)return;const hadRange=!!document.activeElement?.classList?.contains('globe-years-range');const form=$('#globe-filter-form'),length=$('#globe-filter-length'),period=$('#globe-period'),sets=[[form,'Form'],[length,'Length'],[period,'Years']];
  const key=JSON.stringify(sets.map(([s])=>[s?.value,[...(s?.options||[])].map(o=>o.textContent)]));if(box.dataset.key===key)return;box.dataset.key=key;box.replaceChildren();
+ const LENGTHS=['Short','Feature','Series'];
  for(const [select,name] of sets){if(!select||select.options.length<2)continue;const row=el('div','globe-pill-row');row.setAttribute('role','group');row.setAttribute('aria-label',name);row.append(el('small','globe-pill-label',name));
-  for(const o of select.options){if(!o.value)continue;const m=/^(.*?)\s*\((\d+)\)$/.exec(o.textContent)||[null,o.textContent,''],b=button('',()=>{select.value=select.value===o.value?'':o.value;select.dispatchEvent(new Event('change',{bubbles:true}));},'globe-genre-pill');b.append(el('span',null,GENRE_LABEL[o.value]||m[1]));if(m[2]){b.append(el('em',null,m[2]));const say=()=>{const c=$('#globe-genre-count');if(c){c.dataset.rest=c.dataset.rest??c.textContent;c.textContent=(GENRE_LABEL[o.value]||m[1])+' · '+m[2]+(m[2]==='1'?' film':' films');}},rest=()=>{const c=$('#globe-genre-count');if(c&&c.dataset.rest!==undefined){c.textContent=c.dataset.rest;delete c.dataset.rest;}};for(const t of ['pointerenter','focus'])b.addEventListener(t,say);for(const t of ['pointerleave','blur'])b.addEventListener(t,rest);}b.setAttribute('aria-pressed',String(select.value===o.value));row.append(b);}
+  if(select===period){const opts=[...select.options].filter(o=>o.value),wrap=el('div','globe-years'),input=el('input','globe-years-range'),ticks=el('div','globe-years-ticks'),label=i=>i?opts[i-1].textContent.replace(/\s*\(\d+\)$/,''):'All years';
+   input.type='range';input.min='0';input.max=String(opts.length);input.step='1';input.value=String(opts.findIndex(o=>o.value===select.value)+1);input.setAttribute('aria-label','Years');
+   const mark=()=>{const i=+input.value;input.setAttribute('aria-valuetext',label(i));[...ticks.children].forEach((t,k)=>t.classList.toggle('is-on',k===i));};
+   ticks.append(el('span',null,'All'));for(const o of opts)ticks.append(el('span',null,o.value.slice(0,4)));mark();
+   input.addEventListener('input',mark);input.addEventListener('change',()=>{const i=+input.value;select.value=i?opts[i-1].value:'';select.dispatchEvent(new Event('change',{bubbles:true}));});
+   [...ticks.children].forEach((t,k)=>t.addEventListener('click',()=>{input.value=String(k);mark();input.dispatchEvent(new Event('change'));}));
+   wrap.append(input,ticks);row.classList.add('globe-years-row');row.append(wrap);box.append(row);if(hadRange)input.focus({preventScroll:true});continue;}
+  for(const o of (select===length?[...select.options].sort((x,y)=>(LENGTHS.indexOf(x.value)+9)%9-(LENGTHS.indexOf(y.value)+9)%9):select.options)){if(!o.value)continue;const m=/^(.*?)\s*\((\d+)\)$/.exec(o.textContent)||[null,o.textContent,''],b=button('',()=>{select.value=select.value===o.value?'':o.value;select.dispatchEvent(new Event('change',{bubbles:true}));},'globe-genre-pill');b.append(el('span',null,GENRE_LABEL[o.value]||m[1]));if(m[2]){b.append(el('em',null,m[2]));const say=()=>{const c=$('#globe-genre-count');if(c){c.dataset.rest=c.dataset.rest??c.textContent;c.textContent=(GENRE_LABEL[o.value]||m[1])+' · '+m[2]+(m[2]==='1'?' film':' films');}},rest=()=>{const c=$('#globe-genre-count');if(c&&c.dataset.rest!==undefined){c.textContent=c.dataset.rest;delete c.dataset.rest;}};for(const t of ['pointerenter','focus'])b.addEventListener(t,say);for(const t of ['pointerleave','blur'])b.addEventListener(t,rest);}b.setAttribute('aria-pressed',String(select.value===o.value));row.append(b);}
   box.append(row);}
  const on=sets.filter(([s])=>s?.value).length+Number(!!facetFilter.language),clear=$('#globe-clear-filters'),count=$('#globe-genre-count');if(clear)clear.style.visibility=on?'visible':'hidden';if(count){count.textContent=on?matchedFilmCount():'';delete count.dataset.rest;}
 }
@@ -2165,7 +2174,7 @@ function markup(){
   if(menuMode&&!guide&&!stays){menuClosedAt=nowMs();setMenu('');}},opts);
  // Window capture precedes document-level legacy Escape handlers, which can exit Connect.
  window.addEventListener('keydown',e=>{
-  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"],.globe-reading-journey,#constellate-popup,.globe-primary')&&menuMode!=='collection'&&!gatherMode&&!readingJourney&&!nightOn){
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"],.globe-reading-journey,#constellate-popup')&&menuMode!=='collection'&&!gatherMode&&!readingJourney&&!nightOn){
    // One rule with a theme on, wherever the last press landed: left and right step the films, up and down roll the drum. Families change by their pills.
    const side=e.key==='ArrowLeft'||e.key==='ArrowRight',dir=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1,reel=themeReel(),reelOn=!!reel&&reel.items.length>1;
    if(side&&reelOn){e.preventDefault();e.stopImmediatePropagation();if(globePlayer&&stage)stageStep(dir,false);else reelStep(dir);return;}
