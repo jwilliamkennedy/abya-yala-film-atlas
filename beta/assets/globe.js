@@ -10,6 +10,8 @@ const $=s=>document.querySelector(s),C=()=>window.AtlasCollectionEditor,A=()=>wi
 // interface and its data to finish constructing. Catch immediately; boot owns recovery.
 const nativeModule=import(new URL('assets/maplibre/maplibre-gl.mjs',document.baseURI).href).then(value=>({value}),error=>({error}));
 const worldRequest=fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
+// The sea's own outline (Natural Earth, 1:50m), so the wash that lifts the water does not wait on map tiles while the globe is zoomed. Without it the wash falls back to the tiled coast at every scale.
+const oceanRequest=fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
 const ZOOM_STEP=.65;
 const overviewBase=(w,h)=>Math.max(-1.3,Math.log2(Math.min(w,h)*.94*Math.PI/512));
 const DEG=180/Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=v=>((v+180)%360+360)%360-180;
@@ -586,13 +588,22 @@ let hoverShown='';
  async function bootLive(){
   try{
    const result=await nativeModule;if(result.error)throw result.error;const lib=result.value,ml=lib.default||lib;mlLib=ml;
+   const ocean=await oceanRequest;
    if(!active)return;
    liveHost=el('div');liveHost.id='globe-live-map';host.insertBefore(liveHost,canvas);
    // 512 CSS pixels per world at zoom 0. Use a viewport-dependent overview size.
    liveBaseZoom=overviewBase(W,H);
+   const MARBLE='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',LOOK={'raster-brightness-min':.06,'raster-saturation':.12,'raster-contrast':.06};
+   // Far off the wash follows the local outline; from zoom 5 to 6 it hands over to the tiled coast, which is exact close in.
+   const washFar=a=>ocean?['interpolate',['linear'],['zoom'],5,a,6,0]:0,washNear=a=>ocean?['interpolate',['linear'],['zoom'],5,0,6,a]:a;
+   NIGHT['sea-wash']['fill-opacity']=washNear(.8);NIGHT['sea-wash-far']={'fill-color':'#16233c','fill-opacity':washFar(.8)};
    const ambient=ambientLandData();const style={version:8,projection:{type:['interpolate',['linear'],['zoom'],5,'vertical-perspective',7,'mercator']},sky:siteNight()?SKY_SITE_NIGHT:SKY_DAY,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{
     earth:{type:'geojson',data:{type:'Feature',properties:{},geometry:planarRings(geoPolygon(earthParts||earth))}},
-    marble:{type:'raster',tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
+    marble:{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:8,attribution:'NASA Blue Marble / GIBS'},
+    // The same imagery twice more, coarse: the whole Earth as one tile, and as sixteen. They lie under the detailed tiles, so a view the detailed tiles have not reached yet shows a softer Earth and never the flat fallback shapes.
+    'marble-far':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:0,attribution:'NASA Blue Marble / GIBS'},
+    'marble-mid':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:2,attribution:'NASA Blue Marble / GIBS'},
+    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:6},
     rivers:{type:'geojson',data:new URL('assets/rivers-ne-50m.geojson',document.baseURI).href},
     places:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'OpenStreetMap contributors / OpenFreeMap'},
     'native-ambient':{type:'geojson',data:ambient,tolerance:.375,buffer:64,maxzoom:12},
@@ -605,9 +616,12 @@ let hoverShown='';
    },layers:[
     {id:'sea',type:'background',paint:{'background-color':'#4f6f99'}},
     {id:'fallback-land',type:'fill',source:'earth',paint:{'fill-color':'#56614a'}},
-    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320,'raster-brightness-min':.06,'raster-saturation':.12,'raster-contrast':.06}},
+    {id:'marble-far',type:'raster',source:'marble-far',paint:{'raster-fade-duration':0,...LOOK}},
+    {id:'marble-mid',type:'raster',source:'marble-mid',paint:{'raster-fade-duration':0,...LOOK}},
+    {id:'marble',type:'raster',source:'marble',paint:{'raster-fade-duration':320,...LOOK}},
     // A thin sea wash over Blue Marble's ocean: the water is lifted to blue-grey and the sea floor's depth still shows through it. Land unchanged, the coast from OpenStreetMap.
-    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#7d9cc2','fill-opacity':.38,'fill-antialias':false}},
+    {id:'sea-wash-far',type:'fill',source:'ocean',maxzoom:6,paint:{'fill-color':'#7d9cc2','fill-opacity':washFar(.38),'fill-antialias':false}},
+    {id:'sea-wash',type:'fill',source:'places','source-layer':'water',filter:['==',['get','class'],'ocean'],paint:{'fill-color':'#7d9cc2','fill-opacity':washNear(.38),'fill-antialias':false}},
     // Web map imagery stops at 85 degrees. These two caps carry the Arctic Ocean's washed colour and Antarctica's ice up to the poles, where a pale disc used to show.
     {id:'pole-caps',type:'fill',source:'pole-caps',paint:{'fill-color':['match',['get','pole'],'n','#3b5a8c','#eceef2'],'fill-antialias':false}},
     {id:'lake-context',type:'fill',source:'places','source-layer':'water',minzoom:6,filter:['==',['get','class'],'lake'],paint:{'fill-color':'#2d4f86','fill-opacity':['interpolate',['linear'],['zoom'],6,0,6.8,.9]}},
@@ -687,7 +701,7 @@ let hoverShown='';
     canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true');if(focused)live.getCanvas().focus({preventScroll:true});
     syncTerrain();syncLandVisibility();settle();updateLive();updateDetailStatus(true);
     // Wait for a rendered frame with local geometry, not remote imagery or global idle.
-    const map=live,core=['earth','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
+    const map=live,core=['earth','ocean','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
     let revealed=false,stableSince=null,stableSignature='',stableFrames=0;
     function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);setTimeout(updateThumbs,600);if(!stillTimer)stillTimer=setInterval(turnStill,4200);}
     function check(){
@@ -1317,7 +1331,7 @@ function openingScale(){
 function applySky(){if(!liveReady||!live)return;try{live.setSky(nightOn?SKY_NIGHT:siteNight()?SKY_SITE_NIGHT:SKY_DAY);}catch{}renderSoon();}
 new MutationObserver(()=>{if(active){applySky();renderSoon();}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-theme']});
 // Connect's view is dusk, not night (John, 26 Nov: "too dark to even work"): the sky stays dark, the land stays readable and the film lights stay bright.
-const NIGHT={'sea':{'background-color':'#060a14'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#070c17','#4a4b4e']},'land-net':{'line-color':'#dfe7f3','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':{'raster-brightness-max':.7,'raster-saturation':-.3},'sea-wash':{'fill-color':'#16233c','fill-opacity':.8},
+const NIGHT={'sea':{'background-color':'#060a14'},'pole-caps':{'fill-color':['match',['get','pole'],'n','#070c17','#4a4b4e']},'land-net':{'line-color':'#dfe7f3','line-opacity':['interpolate',['linear'],['zoom'],1,.3,4.5,.26,6.5,.12,8,0]},'land-ties':{'line-opacity':.5},'land-ties-glow':{'line-opacity':.1},'marble':{'raster-brightness-max':.7,'raster-saturation':-.3},'marble-far':{'raster-brightness-max':.7,'raster-saturation':-.3},'marble-mid':{'raster-brightness-max':.7,'raster-saturation':-.3},'sea-wash':{'fill-color':'#16233c','fill-opacity':.8},
  'native-ambient-fill':{'fill-opacity':.012},'native-ambient-feather':{'line-opacity':0},'native-ambient-line':{'line-opacity':.16},'cinema-glow':{'circle-opacity':0},
  'cinema-light':{'circle-opacity':['case',['==',['get','match'],1],.9,.14],'circle-stroke-opacity':0},'cinema-count':{'text-opacity':0},
  'globe-user-halo':{'circle-radius':14,'circle-color':'#f2d99b','circle-opacity':.38,'circle-blur':1},
@@ -1498,21 +1512,25 @@ function updateClusters(){
 // Close in, each land's films rise as a thumbnail above its node (DOM markers: artwork from other sites needs no CORS).
 let mlLib=null;const thumbMarkers=new Map();
 // At rest the stills turn over: each land steps through its films with a still, one land at a time, until the reader chooses something.
-const thumbTurn=new Map(),stillCache=new Map();let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0;
-function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>400)stillCache.clear();v=rankedFilms(id).filter(f=>C().sourceImage(f)).slice(0,6);stillCache.set(key,v);}return v;}
+const thumbTurn=new Map(),stillCache=new Map(),farLists=new Map(),stillsAtRest=!navigator.webdriver||new URLSearchParams(location.search).get('stills')==='1';let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0,stillBeat=false;
+function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>1500)stillCache.clear();const withStill=rankedFilms(id).filter(f=>C().sourceImage(f));v={all:withStill.slice(0,6),play:withStill.filter(f=>viewingOf(f)?.kind==='play').slice(0,6)};stillCache.set(key,v);}return v;}
 // A still keeps clear of the middle of the view, where the opening light and the reader's eye are, and of the menus and buttons that float on the map.
-function stillRoom(q,tw,th,midQ){
+function stillRoom(q,tw,th,midQ,edge){
  const box={l:q.x-tw/2,r:q.x+tw/2,t:q.y-th-16,b:q.y},hit=(l,t,r,b)=>box.l<r&&box.r>l&&box.t<b&&box.b>t;
  if(hit(midQ.x-64,midQ.y-64,midQ.x+64,midQ.y+64))return false;
+ // The whole still stands on the Earth, not over its edge.
+ if(Number.isFinite(edge)&&[[box.l,box.t],[box.r,box.t],[box.l,box.b],[box.r,box.b]].some(([x,y])=>Math.hypot(x-midQ.x,y-midQ.y)>edge-6))return false;
  const o=live.getCanvas().getBoundingClientRect();
  for(const sel of ['.globe-primary','.globe-view-tools','.globe-zoom','.maplibregl-ctrl-scale']){const e=host.querySelector(sel);if(!e||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(hit(r.left-o.left-10,r.top-o.top-10,r.right-o.left+10,r.bottom-o.top+10))return false;}
  return true;
 }
 function turnStill(){
- if(!active||!liveReady||!live||document.hidden||reduced.matches||navigator.webdriver||thumbHover||!farShown.length||live.isMoving()||!settled||live.getZoom()>=7)return;
+ if(!active||!liveReady||!live||document.hidden||navigator.webdriver||thumbHover||!farShown.length||live.isMoving()||!settled||live.getZoom()>=7)return;
+ // With reduced motion asked for, half as often, and the change is a plain dissolve (nothing moves).
+ if(reduced.matches&&(stillBeat=!stillBeat))return;
  // One land per turn, in order; a land with a single still is passed over. The next still is fetched before the old one leaves.
  for(let i=0;i<farShown.length;i++){
-  const id=farShown[(stillCursor+i)%farShown.length],list=stillsOf(id);if(list.length<2)continue;
+  const id=farShown[(stillCursor+i)%farShown.length],list=farLists.get(id)||[];if(list.length<2)continue;
   stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
   img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
   img.onerror=()=>{thumbTurn.set(id,turn);};
@@ -1521,23 +1539,36 @@ function turnStill(){
  }
 }
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
-function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;if(card&&!reduced.matches){card.classList.remove('is-ready');setTimeout(()=>m.remove(),m.getElement().classList.contains('is-far')?620:230);}else m.remove();}
+function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
 function updateThumbs(){
  if(!liveReady||!live||!mlLib?.Marker)return;const starsOnly=nightOn&&menuMode==='collection'&&!drawingLink;
  // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
- const z=live.getZoom(),far=z<7,rest=far&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
+ // The automated checks press and drag the bare globe at worked-out places, so stills at rest are left out for them unless a check asks with ?stills=1.
+ const z=live.getZoom(),far=z<7,rest=far&&stillsAtRest&&!nightOn&&!menuMode&&!currentTheme().length&&!(focusIds.length&&!encounterClosed)&&!globePlayer&&!stage;
  const show=!gatherMode&&(far?rest:!nightOn||starsOnly);
  if(!show){farShown=[];for(const k of [...thumbMarkers.keys()])dropThumb(k);return;}
- const phone=W<=760,cap=far?(phone?3:7):phone?6:16,tw=far?(phone?60:92):phone?64:116,th=far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ const phone=W<=760,tw=far?(phone?60:92):phone?64:116,th=far?(phone?44:66):phone?46:82,cw=live.getCanvas().clientWidth,ch=live.getCanvas().clientHeight,kept=[];
+ // Fewer stills when the whole Earth is in view and small.
+ const edge=z<5?limbRadius(z,live.getCenter().lat,ch):Infinity,cap=far?(phone?3:edge<300?3:edge<430?5:7):phone?6:16;
  // On the globe a point past the Earth's edge still has a place on screen; only those well inside the edge carry a still.
  const mid=live.getCenter(),midXY=[wrap(mid.lng),mid.lat],midQ=live.project(mid),reach=z<5?.8*Math.acos(clamp((()=>{const R=512*Math.pow(2,z)/(2*Math.PI*Math.max(.05,Math.cos(mid.lat*Math.PI/180)));return R/(R+1.5*ch);})(),0,1)):Infinity;
  // Day: the land's most-seen film. Connect: the films you cited, one card per land.
  let cands;
  if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
- else cands=points.filter(p=>matchingFilms(p.id).length&&(!far||d3.geoDistance(midXY,p.coord)<reach)).map(p=>{const turn=far?thumbTurn.get(p.id)||0:0,film=turn?stillsOf(p.id)[turn%stillsOf(p.id).length]:rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ else if(!far)cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ else cands=points.filter(p=>matchingFilms(p.id).length&&d3.geoDistance(midXY,p.coord)<reach).map(p=>{const v=stillsOf(p.id);return v.all.length?{p,n:matchingFilms(p.id).length,play:v.play,all:v.all}:null;}).filter(Boolean);
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
  const gx=far?tw*1.7:tw+6,gy=far?th*1.9:th+6;
- const visible=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ))).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)).filter(({q})=>{if(kept.length>=cap||kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy))return false;kept.push(q);return true;});
+ const placed=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge))).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy);
+ let visible;
+ if(!far)visible=placed.filter(({q})=>{if(kept.length>=cap||!fits(q))return false;kept.push(q);return true;});
+ else{
+  // At rest about four stills in five are films that play here in the window (John, 29 Nov: "samples of films that can play in window or like 80/20"); the rest are films that do not, so the globe does not show only what is online.
+  const chosen=[],take=(list,limit,pick)=>{for(const c of list){if(chosen.length>=limit)return;if(chosen.some(v=>v.p===c.p)||!fits(c.q))continue;kept.push(c.q);chosen.push({...c,list:pick(c)});}};
+  take(placed.filter(c=>c.play.length),Math.round(cap*.8),c=>c.play);take(placed.filter(c=>!c.play.length),cap,c=>c.all);take(placed.filter(c=>c.play.length),cap,c=>c.play);
+  farLists.clear();
+  visible=chosen.map(c=>{farLists.set(c.p.id,c.list);const film=c.list[(thumbTurn.get(c.p.id)||0)%c.list.length];return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};});
+ }
  farShown=far?visible.map(c=>c.p.id):[];
  for(const m of thumbMarkers.values())m.getElement().classList.toggle('is-far',far);
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);

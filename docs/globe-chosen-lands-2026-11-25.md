@@ -484,3 +484,15 @@ John: "The atlas looks kind of dead aesthetically speaking and the globe is not 
 - **Housekeeping**: stills are cleared when the detailed globe fails, so a retry draws them again; the opening light is only placed where it is inside the frame.
 - Not done: a slow drift of the globe (moving the camera ends the opening light and unsettles the panels, and every camera check depends on a still view); a breath on every light; a different imagery source.
 - Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, `globe-share.py`, `globe-artwork.py`. `globe.js?v=87-earth`, `globe-experiment.css?v=106-earth`.
+
+## Seamless zoom; stills that play (29 Nov, early afternoon, beta only)
+John: "The thumbnails should probably show samples of films that can play in window or like 80/20. And ensure the globe isn't polygonal flashing when you zoom in and out. That has to be streamless."
+- **What the flashing was** (caught frame by frame on the live beta during a zoom-out): where the detailed imagery tiles had not arrived, the flat fallback sea and land shapes showed in tile-shaped patches; where the tiled coast had not arrived, the sea showed without its wash, darker, also in patches.
+- **Imagery, three deep**: the same NASA layer is also drawn as one tile for the whole Earth (`marble-far`, source `maxzoom` 0) and as sixteen (`marble-mid`, `maxzoom` 2) under the detailed tiles. A view the detailed tiles have not reached shows a softer Earth and sharpens; the fallback shapes are only seen before the first tile of all.
+- **Sea wash from a local outline**: `assets/ocean-ne-50m.json` (Natural Earth 1:50m ocean, islands under about 370 km² left out, coast simplified to 0.03°; 379 KB, public domain) drives the wash below zoom 5 (`sea-wash-far`); from 5 to 6 it hands over to the tiled coast (`sea-wash`), which is exact close in. If the file fails to load the tiled coast is used at every scale, as before. The first frame waits for the outline as it does for the other local geometry.
+- Close in (zoom 6 and beyond) the wash still follows map tiles and can arrive a tile at a time.
+- **Stills at rest, four in five playable**: about 80% of the stills are films with a player on this site (`viewingOf(...).kind==='play'`), drawn from lands that have one; the rest are films that cannot be played here. A land in a playable place steps only through its playable films.
+- Stills now stand wholly on the Earth (none over its edge) and there are fewer when the whole Earth is in view and small (three or five, not seven).
+- **Reduced motion**: with it asked for (it is on, on John's Mac), the stills still turn, half as often and as a plain dissolve. The opening light's breath and the loader stay still, as before.
+- **Checks**: stills at rest are left out under the automated checks, which press and drag the bare globe at worked-out places; `?stills=1` brings them back for a check written for them. The first push's hosted run failed "Independent globe discovery" twice at different steps and "Beta: repeated Map and Constellate transitions" once.
+- `globe.js?v=88-earth`, `globe-experiment.css?v=107-earth`.

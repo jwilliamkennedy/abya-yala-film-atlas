@@ -1597,4 +1597,5 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:hover,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:focus-visible{transition:opacity .25s ease,transform .18s ease,border-color .15s ease}
 #atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb-count{display:none}
 @media(max-width:760px){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{width:60px;height:44px}}
-@media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{transition:none}}
+/* With reduced motion asked for, a still gives way to the next as a plain dissolve: nothing moves. */
+@media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:hover,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:focus-visible{transition:opacity .6s ease;transform:none}}
