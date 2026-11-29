@@ -429,3 +429,10 @@ John: "Here is vague. Come on be less muddy."
 - **Genres**: no numbers on the pills; the count for the word under the pointer or focus shows in the state line.
 - Phone keeps its one-row bar.
 - Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, the browser compatibility script at desktop and phone-landscape sizes. `globe.js` and `globe-experiment.css` versions have `-b` added.
+
+## Filmmakers: the centre of the map, then A to Z (29 Nov, 1 am, beta only)
+John: "Filmamkers is broken ... itshows 5 random names." / "Do both; a-z and above names at center of map or something like that"
+- **Filmmakers** now holds: a field that narrows the list as you type; **At the centre of the map**, five names, nearest first, which change as the globe turns; **All filmmakers**, every filmmaker with a film on the globe (885), A to Z under letter headings. Only the A to Z list scrolls, and turning the globe does not move it or clear the field.
+- A press on any name turns the globe to that filmmaker and opens one of their films.
+- The panel has no counts, no lands and no languages line.
+- Local runs passed: `globe-independent.py` (input, discovery), `globe-discovery.py`, the browser compatibility script. `globe.js`, `globe-experiment.css` and the translation file versions have `-az` added.
