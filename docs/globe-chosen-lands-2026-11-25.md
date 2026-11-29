@@ -509,3 +509,11 @@ John, with a screenshot of a lighter four-sided shape lying over the Guianas and
 - **Fix**: `assets/ocean-ne-50m.json` is rebuilt from the full Natural Earth outline, cut cleanly along the map's tile lines at zoom 4 (363 pieces; islets under about 4 km² left out; no coast simplification; 1.06 MB, about 350 KB sent). The source makes no tiles finer than zoom 4, so no ring is split again.
 - Twelve views rendered in the local test browser with the full scene (`?scene=full`): the Guianas at two zooms, the Caribbean at two, the Arctic archipelago, Patagonia, the opening view, the whole Earth, the mid-Atlantic and the Pacific. Ten drew, all clean; two did not draw (the local graphics fault). Not yet seen in Chrome.
 - `globe.js?v=90-earth`.
+
+## Encounter: three faults (29 Nov, 2:30 pm, beta only)
+Found walking through Encounter in Chrome as a first-time reader (three films, two links, Play). John: "Fine."
+- **Play's bar heads the film panel.** It was laid out as a fourth row under the strip, below the panel's own fold and behind the footer (914 to 1011 px down a 952 px window), so Play looked as if it did nothing. It is now the panel's first row in every layout (a row before the first named row), on one line, and the panel grows by its height while it plays.
+- **The pair is not left behind the film card.** A second film cited from the card brought up "Connect these two" in the Encounter panel under the card's shade. The card now closes at that moment and the button takes focus.
+- **Step 3** of the opening panel reads "Connect the two." (was "Say how the two meet.", which no longer happens first). Spanish "Conecta las dos.", Portuguese "Conecte os dois.", French "Reliez les deux." need John's eye.
+- Not changed: the words "Reading · First thread" on Play's bar; the film panel's own count while playing (it counts the land's films).
+- Local runs passed: `globe-independent.py` (discovery, desktop and phone). `globe.js?v=91-earth`, `globe-experiment.css?v=108-earth`, `i18n-20261107.js?v=46`.

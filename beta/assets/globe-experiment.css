@@ -1599,3 +1599,8 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 @media(max-width:760px){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb{width:60px;height:44px}}
 /* With reduced motion asked for, a still gives way to the next as a plain dissolve: nothing moves. */
 @media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:hover,#atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb:focus-visible{transition:opacity .6s ease;transform:none}}
+/* 29 Nov: Play's bar heads the film panel. It was laid out as a fourth row under the strip, below the panel's own fold and behind the footer, so Play looked as if it did nothing. A row before the first named row holds it in every layout of the panel; one line: what is playing on the left, the steps on the right. */
+#atlas-rotational-globe #globe-encounter > .globe-reading-journey{grid-row:-5/-4;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 6px;border-top:0;border-bottom:1px solid var(--p-line)}
+#atlas-rotational-globe #globe-encounter > .globe-reading-journey .globe-buttons{flex:none;flex-wrap:nowrap;gap:6px}
+/* The panel grows by the bar's height while it plays, so the strip and the row under it keep their room. */
+#atlas-rotational-globe #globe-encounter[data-belt=true]:has(> .globe-reading-journey){--belt-standard-height:min(56%,366px,var(--globe-encounter-room,366px))}

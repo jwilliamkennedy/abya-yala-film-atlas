@@ -289,6 +289,7 @@ const T=[
 ["Open a film and press ＋ Cite.","Abre una película y pulsa ＋ Citar.","Abra um filme e pressione ＋ Citar.","Ouvrez un film et appuyez sur ＋ Citer."],
 ["Cite a second film.","Cita una segunda película.","Cite um segundo filme.","Citez un deuxième film."],
 ["Say how the two meet.","Di cómo se encuentran las dos.","Diga como os dois se encontram.","Dites comment les deux se rencontrent."],
+["Connect the two.","Conecta las dos.","Conecte os dois.","Reliez les deux."],
 ["Or draw a line to add films","O dibuja una línea para añadir películas","Ou desenhe uma linha para adicionar filmes","Ou tracez une ligne pour ajouter des films"],
 ["Narrative","Narrativa","Narrativa","Narratif"],
  ["Draw","Dibujar","Desenhar","Dessiner"],
