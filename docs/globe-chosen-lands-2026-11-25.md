@@ -324,3 +324,9 @@ John: "constellate toggles off anytime you move the globe or anything. Not good.
 - When a first star is picked for a link from a group, the group's list gives way and the panel stays (it used to close).
 - Check changed: `globe-independent.py` (discovery) waited for the menu to close at that step; it now accepts the group's list giving way.
 - Local runs passed: `globe-discovery.py`, `globe-independent.py` terrain and discovery. `globe.js?v=83-constellate`.
+
+## Gather is Draw (28 Nov, 5:30 pm, beta only)
+John: "Gather should be Draw"
+- The bar reads Find, Themes, Surprise, Draw, Genres, Constellate. The tool is unchanged: draw a line across the globe and the films along it light up. Its options are labelled "Draw options".
+- "Draw" was already translated (Dibujar, Desenhar, Dessiner). The tool's element ids keep the old name (`#globe-gather-toggle`, `#globe-gather-panel`), so the checks are unchanged.
+- `globe.js?v=84-draw`.
