@@ -383,3 +383,11 @@ John: "Make the corrections." (the shortfalls listed after the two-question bar 
 - **Who lives here?** names the languages recorded in the films of the lands in view (up to eight, most frequent first, as recorded, which includes Spanish and English).
 - Not done: the genre ring; the Spanish, Portuguese and French wording of the two questions (John's sentences); the three tucked buttons.
 - Local runs passed: `globe-independent.py` (terrain, discovery). `globe.js` and `globe-experiment.css` versions have `-r` added.
+
+## Here (28 Nov, 10 pm, beta only)
+John: "You took my questions too literally for the mock up"; "Peoples goes back to land and ethnicity....no."; "Its not about anthropology. It's about film."
+- **The bar reads: Here · Search · Encounter.** The two questions are no longer labels.
+- **Here** is one panel that answers for the lands in view and leads with film: the count of films, their genres, the themes told most; then the drum, the grid of stills and the full genre pills; then **Filmmakers**, each row leading with the filmmakers' names, with the film count and the land's name beneath, and the languages recorded in the films there.
+- The separate "Who lives here?" panel is no longer on the bar (its button is tucked with the other three).
+- Every menu panel now ends above the film strip when the two would overlap and never runs past the footer (`fitPanel`), scrolling inside itself.
+- Local runs passed: `globe-independent.py` (terrain, discovery). `globe.js` and `globe-experiment.css` versions have `-h` added.

@@ -1454,3 +1454,23 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-who-panel .globe-who-langs{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--p-soft)}
 /* On a phone the second question's "here" summary waits for the phone layout; the panel must end above the footer. */
 #atlas-rotational-globe[data-layout=compact] .globe-told-here{display:none}
+
+/* Here: one word, one panel. What is told in the lands in view, then who makes the films. */
+#atlas-rotational-globe .globe-primary #globe-who-toggle[data-tucked=true]{left:14px}
+#atlas-rotational-globe #globe-theme-panel{overflow:auto}
+#atlas-rotational-globe .globe-here-who{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--p-line)}
+#atlas-rotational-globe .globe-here-who .globe-who-head{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+#atlas-rotational-globe .globe-here-who .globe-who-head>strong{font:400 18px/1.2 Georgia,"Times New Roman",serif;color:var(--p-ink)}
+#atlas-rotational-globe .globe-here-who .globe-who-head>small{color:var(--p-muted);font-size:12.5px}
+#atlas-rotational-globe .globe-here-who .globe-who-langs{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--p-soft)}
+#atlas-rotational-globe .globe-here-who .globe-who-list{display:grid;gap:1px;margin:0 0 8px}
+#atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-land,#atlas-rotational-globe #globe-who-panel button.globe-who-land{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1px 12px;width:100%;min-height:0!important;height:auto!important;padding:8px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--p-ink)!important;text-align:left;cursor:pointer}
+#atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-land:hover{background:var(--p-fill)!important}
+#atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-land[aria-current=true]{background:var(--p-fill-2)!important}
+#atlas-rotational-globe .globe-here-who .globe-who-name{font:400 15.5px/1.3 Georgia,"Times New Roman",serif}
+#atlas-rotational-globe .globe-here-who button.globe-who-land>small{font:400 12px/1.3 var(--ui-sans,system-ui,sans-serif);color:var(--p-muted);white-space:nowrap}
+#atlas-rotational-globe .globe-here-who button.globe-who-land>small.globe-who-makers{grid-column:1/-1;white-space:normal}
+#atlas-rotational-globe .globe-here-who .globe-who-more{margin:0 0 8px 10px;font-size:12px;color:var(--p-muted)}
+#atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-go{width:100%;min-height:36px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;background:transparent!important;color:var(--p-ink)!important;font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
+#atlas-rotational-globe[data-layout=compact] .globe-here-who{display:none}
+#atlas-rotational-globe .globe-primary #globe-theme-toggle{order:-1}
