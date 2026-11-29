@@ -1579,3 +1579,10 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe[data-layout=compact] #globe-more-panel .globe-years{padding-right:10px}
 #atlas-rotational-globe[data-layout=compact] #globe-more-panel .globe-years-ticks{margin:2px -6px 0;font-size:10px}
 #atlas-rotational-globe[data-layout=compact] #globe-more-panel .globe-years-ticks>span{flex:0 0 26px}
+
+/* The film heads its panel (John, 29 Nov). The heading row keeps only the theme's name, small, and the panel's buttons. */
+#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong{font:600 10.5px/1.3 var(--ui-sans,system-ui,sans-serif)!important;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted)!important}
+#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong:empty,#atlas-rotational-globe #globe-encounter .globe-encounter-heading>.globe-cinema-count:empty{display:none!important}
+#atlas-rotational-globe #globe-encounter .globe-featured .globe-film-title{font:400 24px/1.14 Georgia,"Times New Roman",serif!important;letter-spacing:0!important;color:var(--p-ink)!important;text-align:left;white-space:normal!important;height:auto!important}
+#atlas-rotational-globe #globe-encounter .globe-credit-details .globe-encounter-evidence{margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#atlas-rotational-globe #globe-encounter .globe-credit-details>details.globe-overlap{margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--p-line)}

@@ -460,3 +460,15 @@ John: "Enlargen thumbnail in this menu; the play in the second image is too smal
 - **Genres**: Form and Length are words marked by the bar's ochre thread (Length in order of duration); Years is a slider over the atlas's twenty-year periods with "All" at the left; the empty band under it is gone. One period at a time: a from-to range would need the filter, the share link and the journey state changed.
 - **Encounter**: stills along a drawn line fill their cards, and the panel beneath no longer shows through.
 - Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, `globe-share.py`, the browser compatibility script. `globe.js` and `globe-experiment.css` versions have `-s` added.
+
+## The film heads its panel (29 Nov, 11:15 am, beta only)
+John approved the suggestion ("Good." / "Do it"): the film is the heading everywhere; the land appears once, as the filmmaker's own stated affiliation.
+- **Film panel**: the heading is the film's title. The land's name and "1 film · 1 filmmaker" are gone from the top.
+- **Sections**: with one filmmaker at the point, "Filmmakers 1" reads "More by <name>" and opens on their films, including their films elsewhere on the globe. With several, it stays "Filmmakers N".
+- **Details & sources** now holds the land association note and "Other land references".
+- **With a theme on**: the theme's name is a small label over the panel with its film count; no land count. Strip cards show title, filmmaker and year; the land line under each is gone.
+- **Related films** name their maker, not a land.
+- **Film card**: the land chip is "‹ Map"; "To watch from <land>" is "More to watch".
+- The globe itself still shows lands as points and names.
+- Check edited: `globe-independent.py` opens Details with `.globe-credit-details > summary`, since a second summary now sits inside it.
+- Local runs passed: `globe-independent.py` (terrain, input, discovery), `globe-discovery.py`, `globe-share.py`; a shared link opened alone restores its film. The compatibility script's second-tab step timed out locally twice (two software-rendered globes at once); the hosted run decides.

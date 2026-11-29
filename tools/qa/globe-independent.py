@@ -407,7 +407,7 @@ async def run(browser,name,viewport):
             assert await page.evaluate("window.AtlasGlobe.discovery.featured")==featured_before
             await page.wait_for_function("document.activeElement?.classList.contains('globe-film-title')")
             assert await page.locator("#globe-encounter .globe-section-summary").count() >= 2
-            await page.locator(".globe-credit-details summary").click()
+            await page.locator(".globe-credit-details > summary").click()
             assert await page.locator("#globe-encounter .globe-encounter-disclosures > details[open]").count()==1
             await page.wait_for_function("document.querySelector('.globe-credit-data dl') || document.querySelector('.globe-credit-data p')?.textContent.includes('No exact row')",timeout=30000)
             assert await page.locator(".globe-credit-data dl").count()>0,(name,"featured credit missing from public CSV")
@@ -426,7 +426,7 @@ async def run(browser,name,viewport):
             assert 1 <= await page.locator("#globe-encounter .globe-strip-item").count() <= 6
             assert await page.locator("#globe-encounter .globe-strip-item[aria-current=true]").count()==1
             assert await page.locator("#globe-encounter .globe-credit-details").count()==1
-            await page.locator(".globe-credit-details summary").click()
+            await page.locator(".globe-credit-details > summary").click()
             # Roving focus must navigate the real film credits, including after
             # a render replaces the thumbnail strip.
             selected=page.locator("#globe-encounter .globe-strip-item[aria-current=true]")
@@ -503,7 +503,7 @@ async def run(browser,name,viewport):
             assert await page.evaluate("JSON.stringify(window.AtlasCollections.current())")==initial
             assert await page.evaluate("window.AtlasGlobe.discovery.collection.stars===0")
             if not await page.locator("#globe-encounter .globe-credit-details").evaluate("(d)=>d.open"):
-                await page.locator("#globe-encounter .globe-credit-details summary").click()
+                await page.locator("#globe-encounter .globe-credit-details > summary").click()
             await page.wait_for_function("document.querySelector('#globe-encounter .globe-credit-details')?.open")
             before_collect=await page.evaluate("""()=>{const p=document.querySelector('#globe-encounter');window.__qaEncounterArt=p.querySelector('.globe-feature-art');return {featured:AtlasGlobe.discovery.featured,open:p.querySelector('.globe-credit-details').open,art:window.__qaEncounterArt?.dataset.source,camera:AtlasGlobe.camera}}""")
             await page.locator("#globe-collect-film").click()
