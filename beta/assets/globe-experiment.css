@@ -1400,3 +1400,18 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-connect-start li:first-child::before{background:var(--p-select);border-color:var(--p-select);color:#15191d}
 #atlas-rotational-globe #globe-collection-panel[data-films="0"]>.globe-buttons,#atlas-rotational-globe #globe-collection-panel[data-films="0"]>.globe-collection-info:not([role=status]){display:none}
 #atlas-rotational-globe #globe-collection-panel[data-films="0"] :is(#globe-constellation-name,#globe-thread-name),#atlas-rotational-globe #globe-collection-panel[data-threads="1"] #globe-thread-name{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+
+/* Genres: one left edge. The row's label sits in its own column and wrapped pills line up under the first pill. */
+#atlas-rotational-globe #globe-more-panel .globe-genre-head{margin:0 0 16px}
+#atlas-rotational-globe #globe-more-panel .globe-pill-row{position:relative;padding-left:72px;gap:8px;margin:0 0 14px;align-items:flex-start}
+#atlas-rotational-globe #globe-more-panel .globe-pill-label{position:absolute;left:0;top:11px;flex:none}
+#atlas-rotational-globe #globe-more-panel #globe-genre-pills{margin:0 0 4px}
+#atlas-rotational-globe #globe-more-panel .globe-floating-setting{display:flex!important;align-items:center;gap:9px;margin:14px 0 0 72px!important}
+#atlas-rotational-globe #globe-more-panel #globe-csv-status{margin:10px 0 0 72px}
+
+/* Connect: one press joins the newest pair; an easy Clear */
+#atlas-rotational-globe .globe-pair-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 0}
+#atlas-rotational-globe .globe-menu-panel button.globe-pair-join{min-height:38px!important;padding:8px 18px!important;border-radius:999px!important;border:1px solid var(--p-select)!important;background:var(--p-select)!important;color:#15191d!important;font:600 13.5px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
+#atlas-rotational-globe .globe-pair-actions .globe-pair-skip{margin:0!important}
+#atlas-rotational-globe .globe-connect-clear-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-4px 0 8px;font-size:12.5px;color:var(--p-soft)}
+#atlas-rotational-globe .globe-connect-clear-row .globe-theme-clear{visibility:visible}

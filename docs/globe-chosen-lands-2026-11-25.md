@@ -348,3 +348,11 @@ John: "Yeah change it connect. Constellate is a little like wow stars native peo
 - **The panel ends above the film strip** when the two would overlap (`fitConnect`), and scrolls inside itself.
 - Check changed: `mobile-first-paint.py` accepts either name for the active menu item.
 - Local runs passed: `globe-discovery.py`, `globe-independent.py` (discovery), `constellate-return.py`. Every changed file's cache version has a `-k` added.
+
+## Connect: one press to connect, Clear, Draw inside Connect; Genres margins (28 Nov, 8:30 pm, beta only)
+John: "i dont think users should be inputting in why they think they connect at first - so remove that"; "connect needs an easy way to clear"; "toggling with draw reverts back to liught"; "the genres menu has odd margins".
+- **No reason is asked for at first.** The newest pair shows its two stills and one button, "Connect these two" (and "Not now"). The link is saved with the neutral label "connects with" (the store does not accept an empty one). In the "Connect two films" form the reason is optional.
+- **Clear.** With films cited, the panel has Clear; one confirming press ("Clear every film and line? Yes, clear / No") empties the current work. Connect stays on.
+- **Draw inside Connect.** Found: with Connect on and Draw on, pressing Connect again turned Connect off and the sky went back to day. Pressing Connect now ends the drawing and stays in Connect. The bar's Draw, used while Connect is on, is Connect's own drawing (the films along the line can be kept).
+- **Genres margins.** Each row's label has its own column, so wrapped pills line up under the first pill; the checkbox and the status line share that left edge.
+- Local runs passed: `globe-independent.py` (discovery). `globe.js?v=86-clear`, `globe-experiment.css?v=105-clear`.
