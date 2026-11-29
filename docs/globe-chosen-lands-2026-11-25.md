@@ -541,3 +541,10 @@ John: "on the map add a shortcut to flip the globe above existing globe center b
 - Shown only on the detailed globe; the fallback drawing does not turn.
 - Local run with the full scene: flipped, dragged (the land under the pointer follows it), chose a land, Opening view, flipped back; no errors. `globe.js?v=95-flip`, `globe-experiment.css?v=111-flip`.
 - **Flip promoted to Main** at 3:40 pm on John's word ("push the button to main"). The globe checks had passed on 0aa338d; Site check on it was still waiting its turn.
+
+## Encounter on a phone: Play's bar (29 Nov, 3:55 pm, beta only)
+John, from his phone: "the connect function on mobile get overlapped and jumbled and is almost there".
+- Walked through Encounter at phone size (390 by 844, touch). One overlap found: on an upright phone the film panel's first row holds Hide and its two neighbours, and Play's bar had been placed in that same row, so "1 / 2" and "End" lay across them. The bar now has a row of its own above them.
+- The panel had also grown by 86 px while playing and covered the film's land and the foot of its still; on an upright phone it now grows by the bar's own height (46 px).
+- Not changed: on a phone the Encounter panel covers the globe while it is open; choosing a film closes it and with it Encounter's grey Earth, until the panel is opened again.
+- `globe-experiment.css?v=112-phone-play`.

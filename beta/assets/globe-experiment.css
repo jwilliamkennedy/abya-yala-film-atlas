@@ -1625,3 +1625,8 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe.globe-encounter-on #globe-read-thread{background:#e0a542!important;border-color:#c98a2b!important;color:#15191d!important;font-weight:600}
 /* Flip (29 Nov): only the detailed globe turns south-up, so the button waits for it. */
 #atlas-rotational-globe:not(.globe-live) #globe-flip{display:none}
+/* Phone, upright (29 Nov): the film panel's first named row holds Hide and its neighbours there, so Play's bar takes a row of its own above them and no longer lies across them; the panel grows only by that row, so the film's land and its still stay in view above it. */
+@media(max-width:760px) and (min-height:501px),(max-width:760px) and (orientation:portrait){
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-collapsed=true]):not([data-single=true]):not([data-reel=only]) > .globe-reading-journey{grid-row:-6/-5}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:has(> .globe-reading-journey){--belt-standard-height:min(45%,326px,var(--globe-encounter-room,326px))}
+}
