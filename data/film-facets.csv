@@ -2229,7 +2229,7 @@ Q20261114-96-F11,Saeta 1986,2005,form,Experimental,,https://cinechile.cl/persona
 Q20261114-96-F11,Saeta 1986,2005,length,Short,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Experimental short"""
 Q20261114-96-F12,Palmer Cortez,2005,form,Animation,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Animated short"""
 Q20261114-96-F12,Palmer Cortez,2005,length,Short,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Animated short"""
-Q20261114-96-F13,Altrove semilla,2005,form,Experimental,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Experimental short"""
+Q20261114-96-F13,Altrove semilla,2005,form,Experimental,,https://cinechile.cl/persona/francisco-huichaqueo/,recorded in Published
 Q20261114-96-F13,Altrove semilla,2005,length,Short,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Experimental short"""
 Q20261114-96-F14,Cadenza,2005,form,Experimental,,https://cinechile.cl/pelicula/cadenza/,recorded in Published
 Q20261114-96-F14,Cadenza,2005,length,Short,,https://cinechile.cl/pelicula/cadenza/,recorded in Published
@@ -2639,6 +2639,7 @@ Q20261126-168-F1,Mujeres de barro,2015,form,Documentary,,https://moreliafilmfest
 Q20261126-168-F1,Mujeres de barro,2015,length,Short,,https://moreliafilmfest.com/sites/default/files/2021-08/17-ficm-cat-todo.pdf,recorded in Published
 Q20261126-169-F1,Ilk’in,2015,form,Documentary,,https://moreliafilmfest.com/sites/default/files/2021-08/17-ficm-cat-todo.pdf,recorded in Published
 Q20261126-169-F1,Ilk’in,2015,length,Short,,https://moreliafilmfest.com/sites/default/files/2021-08/17-ficm-cat-todo.pdf,recorded in Published
+Q20261126-170-F1,Memorias del basquetbol,2019,form,Documentary,,https://revistas.inah.gob.mx/index.php/diariodecampo/article/download/19380/21254/42421,recorded in Published
 FILM-0183,Gente de mar y viento,2016,theme,Land Defense,Land and Environment,https://ambulante.org/catalogo/gente-de-mar-y-viento-largometraje,tagged from a published synopsis; primary theme
 FILM-0183,Gente de mar y viento,2016,theme,Extractivism,Land and Environment,https://ambulante.org/catalogo/gente-de-mar-y-viento-largometraje,tagged from a published synopsis
 FILM-0183,Gente de mar y viento,2016,form,Documentary,,https://ambulante.org/catalogo/gente-de-mar-y-viento-largometraje,recorded in Published
@@ -6877,11 +6878,6 @@ BETA30B-20261107-F13,Kunhangue – Universo de um novo mundo,2020,theme,Health a
 BETA30B-20261107-F13,Kunhangue – Universo de um novo mundo,2020,theme,Elders and Knowledge,Knowledge and Continuity,https://sites.ufpe.br/filmedorecife/mostra-mulheres-indigenas-realizadoras/,tagged from a published synopsis
 BETA30B-20261107-F13,Kunhangue – Universo de um novo mundo,2020,form,Documentary,,https://sites.ufpe.br/filmedorecife/mostra-mulheres-indigenas-realizadoras/,recorded in Published
 BETA30B-20261107-F13,Kunhangue – Universo de um novo mundo,2020,length,Short,,https://sites.ufpe.br/filmedorecife/mostra-mulheres-indigenas-realizadoras/,recorded in Published
-NEW-084a145f8fa7-QM6ced28,Meu Sangue é Vermelho (My Blood Is Red),2020,theme,Youth,Lives and Relations,https://cartografiadecolonial.com.br/filme/my-blood-is-red-meu-sangue-e-vermelho/,tagged from a published synopsis; primary theme
-NEW-084a145f8fa7-QM6ced28,Meu Sangue é Vermelho (My Blood Is Red),2020,theme,State Violence and Genocide,Sovereignty and Politics,https://cartografiadecolonial.com.br/filme/my-blood-is-red-meu-sangue-e-vermelho/,tagged from a published synopsis
-NEW-084a145f8fa7-QM6ced28,Meu Sangue é Vermelho (My Blood Is Red),2020,theme,Music and Performance,Expression and Representation,https://cartografiadecolonial.com.br/filme/my-blood-is-red-meu-sangue-e-vermelho/,tagged from a published synopsis
-NEW-084a145f8fa7-QM6ced28,Meu Sangue é Vermelho (My Blood Is Red),2020,form,Documentary,,https://cartografiadecolonial.com.br/filme/my-blood-is-red-meu-sangue-e-vermelho/,recorded in Published
-NEW-084a145f8fa7-QM6ced28,Meu Sangue é Vermelho (My Blood Is Red),2020,length,Feature,,https://cartografiadecolonial.com.br/filme/my-blood-is-red-meu-sangue-e-vermelho/,recorded in Published
 Q20261121-18-F1,Opará: Morada dos Nossos Ancestrais,2020,theme,Water,Land and Environment,https://narrativasindigenas.ensp.fiocruz.br/filme/opara-morada-de-nossos-ancestrais/,tagged from a published synopsis; primary theme
 Q20261121-18-F1,Opará: Morada dos Nossos Ancestrais,2020,theme,Land Defense,Land and Environment,https://narrativasindigenas.ensp.fiocruz.br/filme/opara-morada-de-nossos-ancestrais/,tagged from a published synopsis
 Q20261121-18-F1,Opará: Morada dos Nossos Ancestrais,2020,theme,Elders and Knowledge,Knowledge and Continuity,https://narrativasindigenas.ensp.fiocruz.br/filme/opara-morada-de-nossos-ancestrais/,tagged from a published synopsis
@@ -7164,6 +7160,7 @@ BETA30-20261106-F17,Kaj aba obiryakaro – Cuidando la sangre de la tierra,2020,
 BETA30-20261106-F17,Kaj aba obiryakaro – Cuidando la sangre de la tierra,2020,theme,Extractivism,Land and Environment,https://elbuenvivir.co/index.php/series-tv/cuidar-tierra/,tagged from a published synopsis
 BETA30-20261106-F17,Kaj aba obiryakaro – Cuidando la sangre de la tierra,2020,theme,Elders and Knowledge,Knowledge and Continuity,https://elbuenvivir.co/index.php/series-tv/cuidar-tierra/,tagged from a published synopsis
 BETA30-20261106-F20,El regreso: tras las huellas del tiempo,2010,language,Spanish,stan1288,https://www.unesco.org/archives/multimedia/document-3033,recorded in Published
+BETA30-20261106-F20,El regreso: tras las huellas del tiempo,2010,theme,Collective and Community Media,Expression and Representation,https://www.unesco.org/archives/multimedia/document-3033,tagged from a published synopsis; primary theme
 Q20261126-107-F1,Kupixá asui peé itá – A roça e seus caminhos,2020,form,Documentary,,https://www.iea.usp.br/pessoas/pasta-pessoaf/francy-baniwa,"normalised from the recorded form ""Documentary"""
 BETA30-20261106-F24,A Caminhada Sagrada de Tatatxi Ywarete,2026,theme,Women and Gender,Lives and Relations,https://festivaldevitoria.com.br/33fv/2026/06/17/longa-capixaba-a-caminhada-sagrada-de-tatatxi-ywarete-eterniza-a-trajetoria-de-lider-espiritual-guarani/,tagged from a published synopsis; primary theme
 BETA30-20261106-F24,A Caminhada Sagrada de Tatatxi Ywarete,2026,theme,Memory and Oral History,Knowledge and Continuity,https://festivaldevitoria.com.br/33fv/2026/06/17/longa-capixaba-a-caminhada-sagrada-de-tatatxi-ywarete-eterniza-a-trajetoria-de-lider-espiritual-guarani/,tagged from a published synopsis
