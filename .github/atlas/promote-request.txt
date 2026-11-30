@@ -54,3 +54,6 @@ Requested by atlas owner ("A. then check then push beta to main and .org"): prom
 
 2026-11-29 (afternoon, second)
 Requested by atlas owner ("push the button to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Adds the flip button above Opening view (the globe stands south at the top, and back). Beta commit 0aa338d passed Globe acceptance, Globe browser compatibility and Globe terrain and discovery; Site check on it had not started when this was requested.
+
+2026-11-30
+Requested by atlas owner ("Check queue and verification passes; push when ready to main/globe"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta data rebuilt on 30 November (100 corrections, six records off the beta, one added) and the Encounter fix on a phone (Play's bar no longer lies across Hide). Beta commit f77eef3 passed Site check, Globe terrain and discovery and the Queue validation tests; Globe acceptance passed on 665f1f9, the same interface. The audit passes still waiting on the research repository's Actions (163 removals and 179 corrections accepted, 392 new rows for the source check) go to the beta on December 1 and to main after that.
