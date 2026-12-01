@@ -5,7 +5,7 @@
 const LANGS={en:'English',es:'Español',pt:'Português',fr:'Français'};
 // [English, Español, Português, Français]
 const T=[
-["Map themes","Temas del mapa","Temas do mapa","Thèmes de la carte"],
+["Map themes","Temas del mapa","Temas do mapa","Thèmes de la carte"],["Producer","Producción","Produção","Production"],["Writer","Guion","Roteiro","Scénario"],["Crew","Equipo","Equipe","Équipe"],
 ["In their own words","En sus propias palabras","Nas suas próprias palavras","Dans ses propres mots"],
 ["Membership or citizenship","Pertenencia o ciudadanía","Pertencimento ou cidadania","Appartenance ou citoyenneté"],
 ["From a biography or programme","Según una biografía o un programa","Segundo uma biografia ou um programa","D’après une biographie ou un programme"],

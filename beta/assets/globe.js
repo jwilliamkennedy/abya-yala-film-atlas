@@ -1152,7 +1152,8 @@ function renderStage(focus=''){
  const byline=el('p','globe-stage-byline'),director=externalLink(film.maker,makerProfile(film.record));if(director)byline.append(director);else byline.append(document.createTextNode(film.maker||''));if(film.year)byline.append(document.createTextNode(' · '+film.year));copy.append(byline);
  const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('p','globe-stage-affiliation',affiliation));{const how=affiliationBasis(film.record);if(how)copy.append(el('p','globe-stage-basis',how));}
  const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?work.runtimeMinutes+' min':'',language=facet.l||work?.languageLabels||work?.languages,lang=Array.isArray(language)?language.join(', '):typeof language==='string'?language:'';
- const facts=[facet.f||work?.weaveForm||work?.medium,length,runtime,lang].filter(Boolean).join(' · ');if(facts)copy.append(el('p','globe-stage-facts',facts));
+ const facts=[facet.f||work?.weaveForm||work?.medium,length,runtime,lang].filter(Boolean).join(' · '),role=creditRole(work?.credit||row.credit);
+ if(facts||role){const line=el('p','globe-stage-facts');if(role)line.append(el('span','globe-stage-role',role));line.append(document.createTextNode((role&&facts?' · ':'')+facts));copy.append(line);}
  const actions=el('div','globe-stage-actions');
  if(viewing?.kind==='play'&&!s.playing){const go=button('▶ Play',()=>showInStage(film,s.land,true),'globe-stage-primary');go.dataset.stageAction='play';actions.append(go);}
  else if(viewing&&viewing.kind!=='play'){const out=externalLink(viewing.label+' ↗',viewing.url,'globe-stage-primary');if(out){out.dataset.stageAction=viewing.kind;actions.append(out);}}
@@ -2013,6 +2014,14 @@ function recordedAffiliation(id){
 }
 // How the affiliation is known, in the record's own word for it (affiliation_basis). The note after the dash stays in the record; nothing is said of a record under review.
 const BASIS_WORDS={'own words':'In their own words','membership or citizenship':'Membership or citizenship','biography or programme':'From a biography or programme','heritage or descent':'Heritage or descent','collective':'A collective'};
+// A credit that is not a directing one says so on the film's card, in the filmmaker page's order: role, then form, length, language.
+// The role is the record's own word (credit); for "Other role" it is the detail after the dash, when that detail is a role and not a review note.
+const DIRECTING=/^(director|co-direct|filmmaker|collective direction|segment director)/i,NOT_A_ROLE=/verif|pending|confirm|review|research|funding|listed|programme|program |catalog|source|credit/i;
+function creditRole(credit){
+ const [role,detail='']=String(credit||'').split(' — ').map(s=>s.trim());if(!role||DIRECTING.test(role))return '';
+ if(role!=='Other role')return role;
+ const said=detail.split(/\s*[(;]/)[0].trim();return said&&!NOT_A_ROLE.test(said)?said.charAt(0).toUpperCase()+said.slice(1):'';
+}
 function affiliationBasis(id){
  const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||!said||said==='Affiliation under review')return '';
  return BASIS_WORDS[String(row.affiliation_basis||'').split(/\s+[—–-]\s+/)[0].trim().toLowerCase()]||'';
@@ -2113,7 +2122,7 @@ function drawEncounter(){
   const work=C().globeMetadata(film)?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film),format=facet.f||work?.weaveForm||work?.medium;
   const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?work.runtimeMinutes+' min':'';
   const byline=el('small','globe-film-byline'),director=externalLink(film.maker,makerProfile(film.record),'globe-director-link');if(director)byline.append(director);else byline.append(document.createTextNode(film.maker));if(film.year)byline.append(document.createTextNode(' · '+film.year));copy.append(title,byline);const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('small','globe-director-affiliation',affiliation));
-  const spoken=(Array.isArray(facet.l)?facet.l:[]).join(', ');const facts=[format,length,runtime,spoken].filter(Boolean).join(' · ');if(facts)copy.append(el('small','globe-film-facts',facts));const evidence=el('div','globe-encounter-evidence');evidence.append(assoc);const associationLink=externalLink('Source ↗',ref?.source||'');if(associationLink)evidence.append(associationLink);
+  const spoken=(Array.isArray(facet.l)?facet.l:[]).join(', ');const facts=[format,length,runtime,spoken].filter(Boolean).join(' · '),role=creditRole(work?.credit);if(facts||role){const line=el('small','globe-film-facts');if(role)line.append(el('span','globe-stage-role',role));line.append(document.createTextNode((role&&facts?' · ':'')+facts));copy.append(line);}const evidence=el('div','globe-encounter-evidence');evidence.append(assoc);const associationLink=externalLink('Source ↗',ref?.source||'');if(associationLink)evidence.append(associationLink);
   const {actions,profile,external}=encounterLinks(film,work);const actionRow=el('div','globe-encounter-actions');for(const a of [...actions.children])if(a.classList.contains('globe-view-link'))actionRow.append(a);
   const inThread=store()?.activeThread().items.includes(film.id),collect=button(inThread?'Cited':'＋ Cite',()=>collectFilm(film,primary.id),'globe-collect-film');collect.id='globe-collect-film';collect.disabled=!!inThread;actionRow.append(collect);if(external&&!actionRow.querySelector('.globe-view-link'))actionRow.append(external.cloneNode(true));const link=button('Link',()=>{if(!settled||featured?.film.id!==film.id)return;pickLink(film.id);updateCollectButton();if(linkTo&&menuMode!=='collection')setMenu('collection');else if(linkFrom&&!linkTo){collectionNotice='Now find and cite a second film.';if(menuMode==='collection')setMenu('');renderCollection(true);}},'globe-connect-featured');link.id='globe-connect-featured';link.hidden=true;actionRow.append(link);
   copy.append(actionRow);card.append(art,copy);panel.append(card);updateCollectButton();const reading=journeyControls(film);if(reading)panel.append(reading);
