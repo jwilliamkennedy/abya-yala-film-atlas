@@ -1661,7 +1661,8 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
  /* A film with no image leaves its room to the strip, which stands in the middle of it; the sections stay on the bottom edge. */
  #atlas-rotational-globe #globe-encounter[data-belt=true]:has(>.globe-featured):not([data-collapsed=true]){grid-template-rows:auto minmax(min-content,1fr) auto}
  #atlas-rotational-globe #globe-encounter[data-belt=true]:has(>.globe-featured):not([data-collapsed=true])>.globe-film-strip{align-self:center}
- #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured{display:flex;flex-direction:column;gap:8px;align-self:stretch;min-height:0;container-type:inline-size}
+ /* Only a film with an image is laid out this way; without one the block stays the one-column grid it was. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){display:flex;flex-direction:column;gap:8px;align-self:stretch;min-height:0;container-type:inline-size}
  #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured>.globe-feature-copy{flex:0 0 auto;min-width:0;width:100%}
  /* The frame keeps the image's own shape and never draws it larger than it is: its height is what the text leaves, no more than 150 px, the image's own height, or the height at which it would fill the column's width. */
  #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(150px,var(--art-natural-height,150px),calc(100cqw / var(--art-ratio,1.5)));flex:1 1 0;align-self:flex-start;width:auto!important;max-width:100%;aspect-ratio:var(--art-ratio,1.5)!important;min-height:min(64px,var(--art-room));max-height:var(--art-room)!important;background:transparent!important}
