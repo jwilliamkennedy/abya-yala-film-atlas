@@ -1403,7 +1403,9 @@ const NODE_STYLES={
   // John, 30 Nov: "the ochre lights from the directors are not okay". The points stay in the data, unseen, so a place can still be pressed where its name stands.
   names:F=>({'cinema-light':{'circle-opacity':0,'circle-stroke-opacity':0},'cinema-glow':{'circle-opacity':0},'cinema-count':{'text-opacity':0},
    'theme-weave-nodes':{'circle-opacity':0,'circle-stroke-opacity':0},'theme-weave-halo':{'circle-opacity':0},
-   'cinema-names':{'text-color':'#fbf8ee','text-opacity':['interpolate',['linear'],['zoom'],5.2,1,5.6,0]},'indigenous-names':{'text-color':'#fbf8ee','text-opacity':1}}),
+   'cinema-names':{'text-color':'#fbf8ee','text-opacity':['interpolate',['linear'],['zoom'],5.45,1,5.8,0]},'indigenous-names':{'text-color':'#fbf8ee','text-opacity':1},
+   // closer in the label layer takes over at once; it used to reach full strength only at zoom 7, which left the names faint from 5.6 to 6.5
+   'indigenous-regional-names':{'text-opacity':['interpolate',['linear'],['zoom'],5.5,0,5.8,.9,10,.94]}}),
   // 14 ochre (29 Nov): the site's one accent as the light itself. A warm grain in a soft ochre pool, a little larger where there are more films; the chosen land is ringed in cream.
   ochre:F=>({'cinema-light':{'circle-radius':rad(F,[1.9,2.5,3.2,4],[2.7,3.5,4.4,5.4]),'circle-color':['case',FOC,'#fff3d1','#f4cd7c'],'circle-opacity':['case',M,.97,.06],'circle-stroke-color':['case',FOC,'#fff8e4','#3a2a10'],'circle-stroke-width':['case',FOC,1.8,.6],'circle-stroke-opacity':['case',FOC,1,M,.5,0]},
    'cinema-glow':{'circle-color':['case',FOC,'#fdf3d0','#d99a3a'],'circle-opacity':['case',FOC,.55,M,.36,0],'circle-blur':1,'circle-radius':['interpolate',['linear'],['zoom'],1,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,6,8,8,30,11,100,14]],6,['*',['case',FOC,2.2,1],['interpolate',['linear'],F,1,8.5,8,11,30,14.5,100,18]]]}})
@@ -1416,11 +1418,11 @@ const NAMES_LAYOUT={'cinema-names':{'text-anchor':'center','text-offset':[0,0],'
  'indigenous-names':{'text-anchor':'center','text-offset':[0,0]},'indigenous-regional-names':{'text-anchor':'center','text-offset':[0,0]}};
 // Names from the widest view wait for the globe to be shown: until then the opening needs no letterforms from the font server, so a slow or absent font server cannot keep the detailed globe from starting.
 const nameLayoutDefaults={};let namesOn=false,namesFar=false;
-function namesFromFar(){namesFar=true;try{if(namesOn&&liveReady&&live?.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',0,5.6);}catch{}}
+function namesFromFar(){namesFar=true;try{if(namesOn&&liveReady&&live?.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',0,5.8);}catch{}}
 function namesLayout(on){namesOn=on;
  for(const [id,props] of Object.entries(NAMES_LAYOUT)){if(!live.getLayer(id))continue;if(!nameLayoutDefaults[id])nameLayoutDefaults[id]={};
   for(const [p,v] of Object.entries(props)){if(!(p in nameLayoutDefaults[id]))nameLayoutDefaults[id][p]=live.getLayoutProperty(id,p)??null;const d=nameLayoutDefaults[id][p];live.setLayoutProperty(id,p,on?v:d===null?undefined:d);}}
- if(live.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',on&&namesFar?0:3.4,5.6);}
+ if(live.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',on&&namesFar?0:3.4,on?5.8:5.6);}
 const NAME_LAYERS=['cinema-names','indigenous-names','indigenous-regional-names'];
 // A still stands over the names near it. A neighbour's name cut off behind a still is taken off while the still stands; the still's own place keeps its name beneath it.
 let nameHidden=[],nameHideKey='',nameHidePass=0,nameHideTimer=0;
@@ -1453,7 +1455,7 @@ function namePrimary(force=false){if(!namesOn||!liveReady||!live||nightOn)return
   if(live.getLayer('indigenous-names'))live.setLayoutProperty('indigenous-names','symbol-sort-key',id?['case',is,0,1]:1);}catch{}}
 function nameLandAt(pt,reach=3){if(!namesOn||!liveReady||!live)return null;try{const f=live.queryRenderedFeatures([[pt.x-reach,pt.y-reach],[pt.x+reach,pt.y+reach]],{layers:NAME_LAYERS.filter(id=>live.getLayer(id))}).find(f=>byId.has(f.properties.land)&&matchingFilms(f.properties.land).length);return f?byId.get(f.properties.land):null;}catch{return null;}}
 function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLES[name];
- for(const id of ['cinema-light','cinema-glow','cinema-count','cinema-names','indigenous-names','theme-weave-nodes','theme-weave-halo'])if(!nodeDefaults[id]){nodeDefaults[id]={};}
+ for(const id of ['cinema-light','cinema-glow','cinema-count','cinema-names','indigenous-names','indigenous-regional-names','theme-weave-nodes','theme-weave-halo'])if(!nodeDefaults[id]){nodeDefaults[id]={};}
  namesLayout(name==='names');
  const want=make?make(['get','films']):{};
  for(const [id,props] of Object.entries(nodeDefaults))for(const [p,v] of Object.entries(props))if(!(want[id]&&p in want[id]))live.setPaintProperty(id,p,v);
