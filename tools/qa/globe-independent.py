@@ -322,7 +322,8 @@ async def run(browser,name,viewport):
             dock=await panel.locator(".globe-strip-item").evaluate_all("""els=>els.map(e=>({selected:e.getAttribute('aria-current')==='true',distance:Number(e.dataset.dockDistance),scale:Number(getComputedStyle(e).getPropertyValue('--dock-scale'))}))""")
             assert sum(d["selected"] for d in dock)==1
             assert all(d["scale"]==1 if d["selected"] else d["scale"]<1 for d in dock),(name,dock)
-            assert belt_geometry["height"]<=belt_geometry["hostHeight"]*.42+2,(name,"unexpanded belt too tall",belt_geometry)
+            # 46% since 1 Dec 2026 (John: the left image stays large); it was 42%.
+            assert belt_geometry["height"]<=belt_geometry["hostHeight"]*.46+2,(name,"unexpanded belt too tall",belt_geometry)
             await page.locator("#globe-collapse-belt").click()
             assert await panel.get_attribute("data-collapsed")=="true"
             assert await page.locator(".globe-film-strip").is_visible()

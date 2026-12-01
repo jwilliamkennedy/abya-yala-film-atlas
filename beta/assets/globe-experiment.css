@@ -1642,3 +1642,31 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 /* How an affiliation is known, under the affiliation (1 Dec 2026) */
 #globe-player .globe-stage-basis{margin-top:1px;color:var(--p-muted);font-size:11.5px}
 #globe-encounter .globe-maker-basis{display:block;font-size:10.5px;margin:0 0 1px;opacity:.82;overflow-wrap:anywhere}
+/* A credit's role on the card, before the form (1 Dec 2026) */
+#globe-player .globe-stage-role,#globe-encounter .globe-stage-role{color:var(--p-ink)}
+/* The film panel (1 Dec, John: "Ensure thumbnail remains large - the left one. Place the X in the upper right."). The size button is a word, like Hide: an arrow means a link that leaves the atlas. */
+#atlas-rotational-globe #globe-encounter .globe-belt-controls .globe-expand-encounter{font:500 10px/1.2 system-ui,sans-serif!important;padding:4px 7px;min-width:0}
+@media(min-width:761px){
+ /* With a strip of films: Hide, Expand and × stand together in the upper right corner, × last; the strip's own arrows keep clear of them. */
+ /* The heading holds nothing else here, so the row of the strip's own heading is the handle the panel is moved by. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-encounter-heading{min-height:0}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-heading{cursor:grab}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-heading button{cursor:pointer}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-encounter-heading>.globe-belt-controls{position:absolute;top:9px;right:12px;z-index:3;gap:4px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-film-strip>.globe-strip-heading{padding-right:150px;box-sizing:border-box}
+}
+@media(min-width:761px) and (min-height:620px){
+ /* The chosen film's image stands above its title on the left and takes the room the text leaves, between 64 and 150 px tall (it was at most 85, beside the title). The panel may take up to 46% of the globe's height for it (it was 42%). */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:has(>.globe-featured):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open])):not(:has(> .globe-reading-journey)){--belt-standard-height:min(45.5%,372px,var(--globe-encounter-room,372px))}
+ /* A film with no image leaves its room to the strip, which stands in the middle of it; the sections stay on the bottom edge. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:has(>.globe-featured):not([data-collapsed=true]){grid-template-rows:auto minmax(min-content,1fr) auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:has(>.globe-featured):not([data-collapsed=true])>.globe-film-strip{align-self:center}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured{display:flex;flex-direction:column;gap:8px;align-self:stretch;min-height:0;container-type:inline-size}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured>.globe-feature-copy{flex:0 0 auto;min-width:0;width:100%}
+ /* The frame keeps the image's own shape and never draws it larger than it is: its height is what the text leaves, no more than 150 px, the image's own height, or the height at which it would fill the column's width. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(150px,var(--art-natural-height,150px),calc(100cqw / var(--art-ratio,1.5)));flex:1 1 0;align-self:flex-start;width:auto!important;max-width:100%;aspect-ratio:var(--art-ratio,1.5)!important;min-height:min(64px,var(--art-room));max-height:var(--art-room)!important;background:transparent!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-featured>.globe-art-feature img{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;object-fit:contain}
+ /* With the panel expanded or a section open the panel scrolls, so the image takes a set height. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:0 0 auto;height:min(138px,var(--art-room))!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])) .globe-encounter-actions{margin-left:0}
+}
