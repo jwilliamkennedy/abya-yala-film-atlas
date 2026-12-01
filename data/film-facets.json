@@ -136,7 +136,7 @@
     "match": "group",
     "indigenous": "yes",
     "note": "Credits name Ayuujk without a variety",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog coordinates",
     "films": 1
    },
@@ -248,7 +248,7 @@
     "match": "exact",
     "indigenous": "yes",
     "note": "",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
     "films": 2
    },
@@ -402,7 +402,7 @@
     "match": "exact",
     "indigenous": "yes",
     "note": "",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
     "films": 2
    },
@@ -430,7 +430,7 @@
     "match": "exact",
     "indigenous": "yes",
     "note": "",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
     "films": 1
    },
@@ -584,7 +584,7 @@
     "match": "group",
     "indigenous": "yes",
     "note": "Credits name Me'phaa without a variety",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog coordinates",
     "films": 1
    },
@@ -598,7 +598,7 @@
     "match": "exact",
     "indigenous": "yes",
     "note": "",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
     "films": 2
    },
@@ -696,7 +696,7 @@
     "match": "group",
     "indigenous": "yes",
     "note": "Credits say huave without a variety",
-    "region": "Central America and the Caribbean",
+    "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog coordinates",
     "films": 2
    },

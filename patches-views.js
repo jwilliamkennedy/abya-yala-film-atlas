@@ -386,7 +386,7 @@ const addProxy=(tries)=>{const actions=document.querySelector('.map-toolbar .map
 if(!actions||!weave){if(tries<60)setTimeout(()=>addProxy(tries+1),250);return;}
 if(!actions.querySelector('.fw-proxy')){
   const pill=weave.querySelector('.fw-pill');
-  const b=document.createElement('button');b.type='button';b.className='fw-proxy';b.innerHTML='<span aria-hidden="true">✦</span> Encounter';b.title='Encounter: how can films encounter each other?';
+  const b=document.createElement('button');b.type='button';b.className='fw-proxy';b.innerHTML='<span aria-hidden="true">✦</span> Connect';b.title='Connect: how can films encounter each other?';
   b.addEventListener('click',()=>{document.querySelector('.constellate-link')?.click();});
   actions.appendChild(b);
 }};

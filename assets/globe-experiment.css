@@ -1635,3 +1635,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe .globe-theme-with em{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:var(--p-muted);font-size:14px;line-height:1}
 #atlas-rotational-globe .globe-theme-with:hover em{background:var(--p-ink);color:var(--p-bg)}
 #atlas-rotational-globe .globe-theme-with:focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
+
+
+/* Counters (1 Dec, John: "You decide on counters"). The tallies that read as a catalogue are off the screen: a film's place in the strip and the card ("4 of 156") and the count on a still. They stay in the page for screen readers. Counts that explain something stay: the numbers on the panel's sections, and what the filters are hiding. */
+#atlas-rotational-globe .globe-strip-position,#atlas-rotational-globe .globe-stage-count,#atlas-rotational-globe .globe-map-thumb-count{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
