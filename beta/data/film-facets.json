@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-01",
  "license": "See data.html",
- "films_on_public_map": 3267,
- "film_entries": 3267,
+ "films_on_public_map": 3266,
+ "film_entries": 3266,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -32297,28 +32297,6 @@
    "form": "Fiction",
    "length": "Short"
   },
-  "NEW-65dc33c64059-WORK-1": {
-   "title": "The Business of Fancydancing",
-   "year": null,
-   "makers": [
-    {
-     "id": "NEW-65dc33c64059",
-     "name": "Sherman Alexie"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "LGBTQIA2S",
-    "Art, Craft and Making"
-   ],
-   "primary_theme": "LGBTQIA2S",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Feature"
-  },
   "NEW-938e5240b40b-WORK-1": {
    "title": "Visitant",
    "year": 2026,
@@ -45769,8 +45747,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "NEW-ef23f002b91c-WORK-1": {
    "title": "Up and Down the River",
