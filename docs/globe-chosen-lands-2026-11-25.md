@@ -563,3 +563,11 @@ John's rulings of 30 Nov, late evening: "counts are not necessary"; "No survey i
 - Local run with the full scene: opening, a name pressed 26 px from its point, the film panel, Connect on and off; no errors. NASA's imagery cannot be drawn locally, so the look over the real Earth was checked on the live beta after the push.
 - `globe.js?v=98-names`, `i18n-20261107.js?v=47-connect`, `rail-20261121.css?v=10`.
 - Not built, waiting on John: the regional opening on one film, what happens on zooming in, a theme's lines, the grey Earth for chosen activations.
+
+## Names under stills, counters, and a start that does not wait for the font server (1 Dec, 1:45 am, beta, then Main)
+John, 1 Dec: "Connect only greys."; "You decide on counters"; "Keep encounter in question"; "When done push to main".
+- **Names under stills.** A still stands over the names near it, and neighbours' names were cut off behind it. While a still stands, the names it would cover are taken off: first by where each name would stand, then whatever is still drawn under the still (`namesUnderStills`, six passes at most). The still's own place keeps its name beneath it, like a caption.
+- **Counters** (decided here, on John's word). Off the screen, kept in the page for screen readers: a film's place in the strip and on the card ("4 of 156") and the count on a still. No longer written: a theme's film total in the panel heading and in the Themes menu. Kept, because they explain something: the numbers on the panel's sections, what the filters are hiding, and the counts inside Draw and Connect.
+- **Start.** With names shown from the widest view, the opening needed letterforms from the font server before the detailed globe could be shown; locally, where that server cannot be reached, the globe failed to start about one time in four. Names from the widest view now wait until the globe is shown (`namesFromFar`), so the start depends on the font server no more than it did before. If the detailed globe is tried again after a failure, the names style is set up afresh on the new map.
+- Only Connect greys the Earth: nothing to change, that is how it stands.
+- Local run, five starts: no failure; a name pressed 26 px from its point; Connect on. `globe.js?v=99-names`, `globe-experiment.css?v=114-names`.

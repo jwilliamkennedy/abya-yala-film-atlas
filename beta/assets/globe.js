@@ -706,7 +706,7 @@ let hoverShown='';
     // Wait for a rendered frame with local geometry, not remote imagery or global idle.
     const map=live,core=['earth','ocean','native-ambient','native-ambient-edges','native-lands','native-focus-edges','native-labels','native-local-label','cinema-points','globe-collected','globe-authored-links','globe-theme-links','globe-theme-destinations'];
     let revealed=false,stableSince=null,stableSignature='',stableFrames=0;
-    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');setTimeout(startInvite,1800);setTimeout(updateThumbs,600);if(!stillTimer)stillTimer=setInterval(turnStill,4200);}
+    function reveal(reason){if(revealed||!active||live!==map)return;revealed=true;clearTimeout(liveTimer);map.off('render',check);startup.revealed=nowMs();startup.reason=reason;host.classList.add('globe-revealed');showFirstScene('native');namesFromFar();setTimeout(startInvite,1800);setTimeout(updateThumbs,600);if(!stillTimer)stillTimer=setInterval(turnStill,4200);}
     function check(){
      if(revealed||!active||live!==map)return;
      const t=nowMs(),elapsed=t-startup.handoff,local=core.every(id=>map.isSourceLoaded(id));
@@ -733,6 +733,7 @@ let hoverShown='';
     awaitFrame();
     /* Initial theme already applied in overview; preserve visitor choices. */
     restoreEncounter();
+    live.on('idle',()=>namesUnderStills());
     live.on('render',()=>{updateLimb();namePrimary();const t=nowMs();if(lastRender&&t-lastRender<250){frameTimes.push(t-lastRender);if(frameTimes.length>120)frameTimes.shift();}lastRender=t;});
     live.on('zoom',()=>{inputStats.zoomEvents++;inputStats.lastAfter=live.getZoom();});
     // No scale bar (John, 30 Nov: "No survey instrument needed").
@@ -745,7 +746,7 @@ let hoverShown='';
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
     live.on('zoomend',()=>updateClusters());live.on('moveend',()=>updateThumbs());
     live.on('moveend',()=>{if(!liveReady)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
-    installStarDrawing();installGather();{const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
+    installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameHidden=[];nameHideKey='';const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
      const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],named=gatherMode?null:nameLandAt(e.point),land=gatherMode?null:(landAt(xy)||named);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land||(named&&named.id===land.id)){tip.hidden=true;return;}{const n=namesOn?0:cinemaStats(matchingFilms(land.id)).films;tip.textContent=land.name+(n?' · '+n+(n===1?' film':' films'):'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',()=>{tip.hidden=true;hoverLand('');});}
@@ -1413,12 +1414,31 @@ const NAME_SHUFFLE=Math.floor(Math.random()*23);
 const NAME_ORDER=['%',['+',['*',['length',['get','name']],31],['*',['get','count'],17],NAME_SHUFFLE],23];
 const NAMES_LAYOUT={'cinema-names':{'text-anchor':'center','text-offset':[0,0],'text-padding':7,'text-letter-spacing':.02,'text-size':['interpolate',['linear'],['zoom'],1.5,11.5,4,13,5.6,14],'symbol-sort-key':NAME_ORDER},
  'indigenous-names':{'text-anchor':'center','text-offset':[0,0]},'indigenous-regional-names':{'text-anchor':'center','text-offset':[0,0]}};
-const nameLayoutDefaults={};let namesOn=false;
-function namesLayout(on){if(on===namesOn)return;namesOn=on;
+// Names from the widest view wait for the globe to be shown: until then the opening needs no letterforms from the font server, so a slow or absent font server cannot keep the detailed globe from starting.
+const nameLayoutDefaults={};let namesOn=false,namesFar=false;
+function namesFromFar(){namesFar=true;try{if(namesOn&&liveReady&&live?.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',0,5.6);}catch{}}
+function namesLayout(on){namesOn=on;
  for(const [id,props] of Object.entries(NAMES_LAYOUT)){if(!live.getLayer(id))continue;if(!nameLayoutDefaults[id])nameLayoutDefaults[id]={};
   for(const [p,v] of Object.entries(props)){if(!(p in nameLayoutDefaults[id]))nameLayoutDefaults[id][p]=live.getLayoutProperty(id,p)??null;const d=nameLayoutDefaults[id][p];live.setLayoutProperty(id,p,on?v:d===null?undefined:d);}}
- if(live.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',on?0:3.4,5.6);}
+ if(live.getLayer('cinema-names'))live.setLayerZoomRange('cinema-names',on&&namesFar?0:3.4,5.6);}
 const NAME_LAYERS=['cinema-names','indigenous-names','indigenous-regional-names'];
+// A still stands over the names near it. A neighbour's name cut off behind a still is taken off while the still stands; the still's own place keeps its name beneath it.
+let nameHidden=[],nameHideKey='',nameHidePass=0,nameHideTimer=0;
+function nameHideFilter(){const m=['==',['get','match'],1];return nameHidden.length?['all',m,['!',['in',['get','land'],['literal',nameHidden]]]]:m;}
+function namesUnderStills(){
+ if(!namesOn||!liveReady||!live||!live.getLayer('cinema-names'))return;
+ const c=live.getCenter(),key=[...thumbMarkers.keys()].map(k=>k.split(':')[1]).sort().join('|')+'@'+live.getZoom().toFixed(2)+','+c.lng.toFixed(2)+','+c.lat.toFixed(2)+','+Math.round(live.getBearing());
+ if(key!==nameHideKey){nameHideKey=key;nameHidePass=0;if(nameHidden.length){nameHidden=[];live.setFilter('cinema-names',nameHideFilter());}}
+ if(!thumbMarkers.size||nameHidePass>=6)return;const first=!nameHidePass;nameHidePass++;
+ const box=live.getCanvas().getBoundingClientRect(),add=new Set(nameHidden);
+ try{for(const [k,m] of thumbMarkers){const own=k.split(':')[1],r=m.getElement().getBoundingClientRect();if(!r.width||!r.height)continue;
+  const L=r.left-box.left,T=r.top-box.top,R=r.right-box.left,B=r.bottom-box.top;
+  // First by where each name would stand (its centre and a measure of its width), so a name does not appear only to be taken off; then, on later passes, whatever is still drawn under the still.
+  if(first)for(const p of points){if(p.id===own||!visible(p.coord))continue;const q=live.project(p.coord),half=Math.min(60,3.4*String(p.name||'').length)+4;if(q.x>L-half&&q.x<R+half&&q.y>T-10&&q.y<B+10)add.add(p.id);}
+  for(const f of live.queryRenderedFeatures([[L-3,T-3],[R+3,B+3]],{layers:['cinema-names']}))if(f.properties.land!==own)add.add(f.properties.land);}}catch{return;}
+ if(add.size!==nameHidden.length){nameHidden=[...add];live.setFilter('cinema-names',nameHideFilter());}
+ clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,500);
+}
 // The chosen place's name alone takes the ochre and is placed first, so it is never the one a neighbour's name pushes out. (The 'focus' flag marks every place near the centre, not the one chosen.)
 let namePrimaryId=null;
 function namePrimary(force=false){if(!namesOn||!liveReady||!live||nightOn)return;const id=(!encounterClosed&&targetPrimary)||'';if(!force&&id===namePrimaryId)return;namePrimaryId=id;
@@ -1593,6 +1613,7 @@ function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;
 function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
 function updateThumbs(){
  if(!liveReady||!live||!mlLib?.Marker)return;
+ clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,600);
  // In Connect the films cited stand on their lands as stills, at any distance and whether or not the panel is open. Under the automated checks only close in with the panel open, as before (see fullScene).
  const starsOnly=nightOn&&!drawingLink&&(stillsAtRest||menuMode==='collection'),citedLook=starsOnly&&stillsAtRest;
  // Far off, with nothing chosen and no menu open, a few films stand over the globe so the opening view shows cinema and not only points.
@@ -2061,7 +2082,7 @@ function drawEncounter(){
  // A theme with no land open: the reel alone, so the theme's films are in reach before anything is chosen. Nothing moves until a card is pressed.
  if(!primary&&reelOn&&!encounterClosed){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.classList.remove('is-empty');
   const head=el('div','globe-encounter-heading'),controls=el('div','globe-belt-controls'),x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close the film panel');x.title='Close (Esc)';controls.append(x);
-  head.append(el('strong',null,currentTheme().join(' · ')),el('small','globe-cinema-count',countLabel(reel.items.length,'film')),controls);
+  head.append(el('strong',null,currentTheme().join(' · ')),el('small','globe-cinema-count'),controls);
   panel.append(head,themeStrip(reel,null,oldStrip));applyPanelSize(panel);installPanelMove();status.textContent=currentTheme().join(' and ');restorePanel();placeEmergent();return;}
  if(!primary){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];setEncounterExpanded(false);status.textContent='No land chosen';restorePanel();placeEmergent();return;}
  recordVisit(primary);
@@ -2069,7 +2090,7 @@ function drawEncounter(){
  const head=el('div','globe-encounter-heading'),landTitle=el('strong',null,reelOn?currentTheme().join(' · '):'');head.append(landTitle);
  if(films.length){const countsRow=el('small','globe-cinema-count');head.append(countsRow);const expand=button(encounterExpanded?'−':'↗',()=>setPanelSize(encounterExpanded?'standard':'expanded'),'globe-expand-encounter');expand.id='globe-expand-encounter';expand.setAttribute('aria-expanded',String(encounterExpanded));expand.setAttribute('aria-label',encounterExpanded?'Reduce film panel':'Expand film panel');expand.title=expand.getAttribute('aria-label');const controls=el('div','globe-belt-controls'),collapse=button(beltCollapsed?'Show':'Hide',()=>setBeltCollapsed(!beltCollapsed),'globe-collapse-belt');collapse.id='globe-collapse-belt';collapse.setAttribute('aria-expanded',String(!beltCollapsed));collapse.setAttribute('aria-controls','globe-belt-details');expand.setAttribute('aria-controls','globe-belt-details');if(films.length>1)controls.append(collapse);controls.append(expand);head.append(controls);}else setEncounterExpanded(false);
  {let c=head.querySelector('.globe-belt-controls');if(!c){c=el('div','globe-belt-controls');head.append(c);}const x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close '+primary.name);x.title='Close (Esc)';c.append(x);}
- panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren(document.createTextNode(countLabel(reel.items.length,'film')));}
+ panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren();}
  applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,reelOn?'Clear theme':activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
  const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association'):'');
  if(film){
@@ -2257,7 +2278,7 @@ function renderThemeList(){
  const a=first.value,b=a?second?.value||'':'',cover=a?themeCoverage():null,key=JSON.stringify([a,b,cover,publicationStatus,yearBand,facetFilter]);if(box.dataset.key===key)return;box.dataset.key=key;
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
  const head=$('#globe-theme-head'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
- head.replaceChildren(el('small',null,a?cover.credits+(cover.credits===1?' film':' films'):''),clear);head.hidden=!a;
+ head.replaceChildren(el('small',null,''),clear);head.hidden=!a;
  if(a)for(const g of genreChoices()){const b=button('',g.clear,'globe-theme-with');b.setAttribute('aria-label','Clear '+g.label);b.title='Clear '+g.label;b.append(el('span',null,g.label),el('em',null,'×'));clear.before(b);}
  // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
  const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
