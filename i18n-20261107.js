@@ -6,6 +6,12 @@ const LANGS={en:'English',es:'Español',pt:'Português',fr:'Français'};
 // [English, Español, Português, Français]
 const T=[
 ["Map themes","Temas del mapa","Temas do mapa","Thèmes de la carte"],
+["In their own words","En sus propias palabras","Nas suas próprias palavras","Dans ses propres mots"],
+["Membership or citizenship","Pertenencia o ciudadanía","Pertencimento ou cidadania","Appartenance ou citoyenneté"],
+["From a biography or programme","Según una biografía o un programa","Segundo uma biografia ou um programa","D’après une biographie ou un programme"],
+["Heritage or descent","Herencia o ascendencia","Herança ou ascendência","Héritage ou ascendance"],
+["A collective","Un colectivo","Um coletivo","Un collectif"],
+["Collective profile ↗","Perfil del colectivo ↗","Perfil do coletivo ↗","Profil du collectif ↗"],
 ["Filter map by theme","Filtrar mapa por tema","Filtrar mapa por tema","Filtrer la carte par thème"],
 ["Intersect with a second theme","Cruzar con otro tema","Cruzar com outro tema","Croiser avec un second thème"],
 ["Intersect with…","Cruzar con…","Cruzar com…","Croiser avec…"],
