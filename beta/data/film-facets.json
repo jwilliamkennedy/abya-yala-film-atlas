@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-01",
  "license": "See data.html",
- "films_on_public_map": 3261,
- "film_entries": 3261,
+ "films_on_public_map": 3266,
+ "film_entries": 3266,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 228
+    "films": 231
    },
    {
     "label": "Spanish",
@@ -23041,6 +23041,10 @@
     {
      "id": "DIR-0307",
      "name": "Sky Hopinka"
+    },
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
     }
    ],
    "languages": [
@@ -25537,6 +25541,40 @@
     "Sovereignty and Politics"
    ],
    "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261201-01-F1": {
+   "title": "Halpate",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "NEW-902ec5c62298",
+     "name": "Adam Khalil"
+    },
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vdb.vdb.org/product/9292"
+    }
+   ],
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "NEW-3b7e9c5a5cc1-WORK-1": {
@@ -70350,6 +70388,111 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-01-F2": {
+   "title": "Yaangna Plays Itself",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vdb.vdb.org/product/9637"
+    }
+   ],
+   "themes": [
+    "Memory and Oral History",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261201-01-F3": {
+   "title": "Dau:añcut (Moving Along Image)",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261201-01-F4": {
+   "title": "Black Glass",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vdb.vdb.org/product/9635"
+    }
+   ],
+   "themes": [
+    "State Violence and Genocide",
+    "Archives, Museums and Repatriation"
+   ],
+   "primary_theme": "State Violence and Genocide",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261201-01-F5": {
+   "title": "The Early Sun, Red As A Hunter's Moon",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
    "length": "Short"
   }
  }
