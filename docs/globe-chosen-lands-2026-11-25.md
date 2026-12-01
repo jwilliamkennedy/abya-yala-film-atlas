@@ -556,9 +556,10 @@ John's rulings of 30 Nov, late evening: "counts are not necessary"; "No survey i
 - The chosen place's name alone is ochre and is placed first (`namePrimary`). The data's `focus` flag marks every place near the centre, so it could not be used for this.
 - Under the pointer: a name shown on the Earth gets no second label; a place whose name is not shown gets its name, without a count.
 - Connect's grey Earth does not bring the lights back as white points.
+- The drawing shown while the detailed globe loads no longer shows points: it is the Earth alone until the names arrive. If the detailed globe fails and that drawing is all there is, the points return, without counts, so a place can still be pressed.
 - **Connect.** Every shown "Encounter" is "Connect" and what a reader makes is "connections" (Spanish and Portuguese Conectar, conexiones / conexões; French Connecter, liens). Ids, classes, file names and `?constellate=1` are unchanged. The question "How can films encounter each other?" is John's and is unchanged. On the About page two sentences changed by that one word ("The Connect function …", "The idea of Connect …").
 - **No scale bar** on the globe. **No counts** under the title in the rail or in the phone header; the numbers stay in the page for the flat map's tabs. Counters inside the film panel ("4 of 156") are unchanged: not ruled on.
 - **Languages.** The region is "Mexico, Central America and the Caribbean" (was "Central America and the Caribbean") in `tools/facets/languages_authority.csv`, `tools/facets/build.py`, `beta/data/languages.csv`, `beta/data/film-facets.json`, the Languages page and the globe's language list, with its three translations. The value now holds a comma and is quoted in the CSV files.
 - Local run with the full scene: opening, a name pressed 26 px from its point, the film panel, Connect on and off; no errors. NASA's imagery cannot be drawn locally, so the look over the real Earth was checked on the live beta after the push.
-- `globe.js?v=97-names`, `i18n-20261107.js?v=47-connect`, `rail-20261121.css?v=10`.
+- `globe.js?v=98-names`, `i18n-20261107.js?v=47-connect`, `rail-20261121.css?v=10`.
 - Not built, waiting on John: the regional opening on one film, what happens on zooming in, a theme's lines, the grey Earth for chosen activations.

@@ -801,8 +801,11 @@ let hoverShown='';
  for(const f of themeGeometry().features)shape(f,null,'rgba(235,204,135,.72)',1.4);
  shape(sphere,null,'rgba(190,212,220,.36)',.75);
  if(!liveReady)near=ps.filter(v=>v.match&&v.distance<=aperture()).sort((a,b)=>a.distance-b.distance||a.p.name.localeCompare(b.p.name));
+ // With names as the default there are no lights: while the detailed globe loads this drawing shows the Earth alone. Only if the detailed globe fails, and this drawing is all there is, do the points return (without counts), so a place can still be found and pressed.
+ const namesWanted=(new URLSearchParams(location.search).get('nodes')||'names')==='names';
  for(const {p,xy,match} of ps){
-  const chosen=focused.has(p.id)||selected.has(p.id)||preview.has(p.id),countAlpha=match?clamp((mapScale()-3.8)/.8,0,1):0,rr=chosen?3:2,rgb=territoryTone(p.id);
+  if(namesWanted&&!liveFailure)continue;
+  const chosen=focused.has(p.id)||selected.has(p.id)||preview.has(p.id),countAlpha=match&&!namesWanted?clamp((mapScale()-3.8)/.8,0,1):0,rr=chosen?3:2,rgb=territoryTone(p.id);
   if(chosen&&match){ctx.beginPath();ctx.arc(xy[0],xy[1],rr+3,0,2*Math.PI);ctx.fillStyle=rgba(rgb,.23);ctx.fill();}
   ctx.beginPath();ctx.arc(xy[0],xy[1],rr,0,2*Math.PI);ctx.fillStyle=match?(chosen?'#fff3d1':'#fbf9f2'):'rgba(251,249,242,.12)';ctx.fill();if(match){ctx.lineWidth=1;ctx.strokeStyle='#101820';ctx.stroke();}
   if(countAlpha>0){ctx.save();ctx.globalAlpha=countAlpha;ctx.font='500 11px '+(getComputedStyle(host).getPropertyValue('--ui-sans').trim()||'system-ui');ctx.fillStyle='#fbf8ee';ctx.textAlign='left';ctx.textBaseline='middle';const label=String(cinemaStats(matchingFilms(p.id)).films);ctx.strokeStyle='#0d141b';ctx.lineWidth=2;ctx.strokeText(label,xy[0]+6,xy[1]);ctx.fillText(label,xy[0]+6,xy[1]);ctx.restore();}
