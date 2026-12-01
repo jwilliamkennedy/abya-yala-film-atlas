@@ -1644,29 +1644,47 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #globe-encounter .globe-maker-basis{display:block;font-size:10.5px;margin:0 0 1px;opacity:.82;overflow-wrap:anywhere}
 /* A credit's role on the card, before the form (1 Dec 2026) */
 #globe-player .globe-stage-role,#globe-encounter .globe-stage-role{color:var(--p-ink)}
-/* The film panel (1 Dec, John: "Ensure thumbnail remains large - the left one. Place the X in the upper right."). The size button is a word, like Hide: an arrow means a link that leaves the atlas. */
-#atlas-rotational-globe #globe-encounter .globe-belt-controls .globe-expand-encounter{font:500 10px/1.2 system-ui,sans-serif!important;padding:4px 7px;min-width:0}
+/* The film panel (1 Dec, John: "Ensure thumbnail remains large - the left one. Place the X in the upper right."; later: "Left-right is not aligned … clean lines. Enlarge the word films").
+   The size button is a word, like Hide: an arrow means a link that leaves the atlas. The panel's small labels and buttons share one size. */
+#atlas-rotational-globe #globe-encounter .globe-belt-controls :is(.globe-expand-encounter,.globe-collapse-belt){font:500 12.5px/1.2 var(--ui-sans,system-ui,sans-serif)!important;padding:4px 10px;min-width:0;min-height:30px}
+#atlas-rotational-globe #globe-encounter .globe-strip-heading>strong,#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong{font-size:14px!important;letter-spacing:.09em}
 @media(min-width:761px){
- /* With a strip of films: Hide, Expand and × stand together in the upper right corner, × last; the strip's own arrows keep clear of them. */
+ /* With a strip of films: Hide, Expand and × stand together in the upper right corner, × last; the strip's own arrows keep clear of them, on the same line and at the same height. */
  /* The heading holds nothing else here, so the row of the strip's own heading is the handle the panel is moved by. */
  #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-encounter-heading{min-height:0}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-heading{cursor:grab}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-heading button{cursor:pointer}
- #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-encounter-heading>.globe-belt-controls{position:absolute;top:9px;right:12px;z-index:3;gap:4px}
- #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-film-strip>.globe-strip-heading{padding-right:150px;box-sizing:border-box}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-encounter-heading>.globe-belt-controls{position:absolute;top:0;right:12px;z-index:3;gap:4px;align-items:flex-start;height:30px;min-height:0}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-film-strip>.globe-strip-heading{padding-right:196px;box-sizing:border-box;min-height:30px;align-items:center}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-heading .globe-cycle{min-width:30px!important;min-height:30px!important;border-radius:8px!important}
 }
-@media(min-width:761px) and (min-height:620px){
- /* Where the panel holds a strip of films (a land with one film keeps its own layout, with the image at the panel's width). The chosen film's image stands above its title on the left and takes the room the text leaves, between 56 and 150 px tall (it was at most 85, beside the title). The panel keeps the height it had: a taller one covered the map just below its centre. */
- /* A film with no image leaves its room to the strip, which stands in the middle of it; the sections stay on the bottom edge. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):has(>.globe-featured):not([data-collapsed=true]){grid-template-rows:auto minmax(min-content,1fr) auto}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):has(>.globe-featured):not([data-collapsed=true])>.globe-film-strip{align-self:center}
- /* Only a film with an image is laid out this way; without one the block stays the one-column grid it was. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){display:flex;flex-direction:column;gap:8px;align-self:stretch;min-height:0;container-type:inline-size}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-copy{flex:0 0 auto;min-width:0;width:100%}
- /* The frame keeps the image's own shape and never draws it larger than it is: its height is what the text leaves, no more than 150 px, the image's own height, or the height at which it would fill the column's width. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(150px,var(--art-natural-height,150px),calc(100cqw / var(--art-ratio,1.5)));flex:1 1 0;align-self:flex-start;width:auto!important;max-width:100%;aspect-ratio:var(--art-ratio,1.5)!important;min-height:min(56px,var(--art-room));max-height:var(--art-room)!important;background:transparent!important}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-art-feature img{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;object-fit:contain}
- /* With the panel expanded or a section open the panel scrolls, so the image takes a set height. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):is([data-expanded=true],:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:0 0 auto;height:min(138px,var(--art-room))!important}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]) .globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])) .globe-encounter-actions{margin-left:0}
-}
+/* The wide panel (the page names it: data-layout=wide; a desktop window and a strip of films). Three lines run across it: the top (the image, the word Films, the buttons), the bottom of the films (the text on the left, the names in the strip) and the bottom row (the film's buttons under the film, the sections under the strip). The left column is one width from top to bottom. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true]){grid-template-columns:260px minmax(0,1fr);grid-template-areas:"head strip" "film strip" "acts branches";grid-template-rows:auto minmax(0,1fr) auto}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open])):not([data-collapsed=true]){grid-template-rows:auto minmax(min-content,1fr) auto}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-reel=on])>.globe-featured{grid-column:1;grid-row:1/3}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-film-strip{align-self:stretch;display:flex;flex-direction:column}
+/* The cards keep the headroom they grow into under the pointer; that headroom lies under the row of the word Films, whose buttons stay on top. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-row{margin-top:auto;margin-bottom:0}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-heading{position:relative;z-index:2;margin-bottom:-18px}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-actions{grid-row:3!important;grid-column:1/2!important;align-self:start;display:flex;flex-wrap:wrap;gap:6px;width:auto;max-width:none!important;margin:0 -12px 0 0;padding:8px 12px 0 0;border-top:1px solid var(--p-line)}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-actions>:is(a,button){min-height:30px!important;font-size:13px!important;padding:4px 10px!important}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-disclosures{grid-area:branches;border-top:1px solid var(--p-line)!important;padding-top:8px!important;margin-top:0;align-items:center;gap:2px 18px}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-disclosures>details>summary{font-size:13px!important;min-height:30px!important}
+#atlas-rotational-globe #globe-encounter[data-layout=wide][data-collapsed=true]>.globe-encounter-actions{display:none}
+/* Hidden, the strip keeps its names whole: it was 27 px short for them. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide][data-collapsed=true]:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]){--belt-ribbon-height:min(34%,226px,var(--globe-encounter-room,226px))}
+/* The film on the left: its image on a mat the width of the column, the text below it, set on the bottom line. The image is whole, in its own shape, never larger than the file; its height is what the text leaves, up to 170 px. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured{display:flex;flex-direction:column;justify-content:space-between;gap:8px;align-self:stretch;min-height:0;margin:0;padding-bottom:13px;overflow:hidden;box-sizing:border-box;container-type:inline-size;grid-template-columns:none}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured>.globe-feature-copy{flex:0 0 auto;min-width:0;width:100%}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured .globe-film-title{min-height:0!important;max-height:2.3em}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured>.globe-feature-art:not([data-art-state=ready]){display:none!important}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,var(--art-natural-height,170px),calc(100cqw / var(--art-ratio,1.5)));flex:1 1 0;align-self:center;width:auto!important;max-width:100%;aspect-ratio:var(--art-ratio,1.5)!important;min-height:min(56px,var(--art-room));max-height:var(--art-room)!important;background:transparent!important;overflow:visible!important;border-radius:0!important}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured>.globe-feature-art[data-art-state=ready]::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100cqw;transform:translateX(-50%);background:var(--p-fill-2);border-radius:8px}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured>.globe-art-feature img{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;object-fit:contain;border-radius:6px}
+/* A film with no image keeps the same place: the mat with the title's letters, as in the strip. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{content:attr(data-mark);flex:1 1 0;align-self:stretch;box-sizing:border-box;min-height:56px;max-height:150px;display:flex;align-items:center;justify-content:center;background:var(--p-fill-2);color:var(--p-select);border-radius:8px;font:400 30px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+/* With the panel expanded or a section open the panel scrolls, so the image takes a set height. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:0 0 auto;height:min(150px,var(--art-room))!important}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open]))>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:0 0 120px}
+#atlas-rotational-globe #globe-encounter[data-layout=wide][data-expanded=true]>.globe-featured{justify-content:flex-start}
+#atlas-rotational-globe #globe-encounter[data-layout=wide][data-expanded=true]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-row{margin-top:0}
