@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-01",
  "license": "See data.html",
- "films_on_public_map": 3259,
- "film_entries": 3259,
+ "films_on_public_map": 3261,
+ "film_entries": 3261,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -2751,6 +2751,10 @@
     {
      "id": "DIR-0042",
      "name": "Morzaniel Ɨramari"
+    },
+    {
+     "id": "Q20261130-97",
+     "name": "Dário Vitório Kopenawa Yanomami"
     }
    ],
    "languages": [],
@@ -17748,9 +17752,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "MMIWG2S",
+    "Women and Gender"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -58046,6 +58056,10 @@
     {
      "id": "Q20261114-83",
      "name": "Joaquim Tashka Yawanawá"
+    },
+    {
+     "id": "Q20261130-98",
+     "name": "Laura Soriano Yawanawá"
     }
    ],
    "languages": [],
@@ -70294,6 +70308,48 @@
    "primary_theme": null,
    "families": [],
    "form": "Music Video",
+   "length": "Short"
+  },
+  "Q20261130-94-F1": {
+   "title": "Yube Nawa Aîbu (Mulher Jibóia Encantada)",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261130-94",
+     "name": "Vandete Cerqueira Sereno Kaxinawá"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261130-96-F1": {
+   "title": "Yvy Reñoi, Semente da Terra",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261130-96",
+     "name": "ASCURI – Associação Cultural dos Realizadores Indígenas"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Land Defense",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
    "length": "Short"
   }
  }

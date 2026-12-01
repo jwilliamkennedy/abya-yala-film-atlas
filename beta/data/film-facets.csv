@@ -2369,8 +2369,10 @@ DIR-0184-QMb170d7,Magnolia del mar,2018,form,Documentary,,https://www.elciudadan
 DIR-0184-QMb170d7,Magnolia del mar,2018,length,Short,,https://www.elciudadano.com/latinoamerica/8va-muestra-de-cine-y-video-wayuu-audiovisuales-narraran-historias-de-los-pueblos/09/04/,recorded in Published
 FILM-0133,Nu Usri - Big Mama,2021,form,Documentary,,https://miradanativa.org/pelicula/nu-usri-gran-mama-2/,recorded in Published
 FILM-0133,Nu Usri - Big Mama,2021,length,Short,,https://miradanativa.org/pelicula/nu-usri-gran-mama-2/,recorded in Published
-DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,form,Fiction,,https://miradanativa.org/pelicula/yalo-poninkau-2/,recorded in Published
-DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,length,Short,,https://miradanativa.org/pelicula/yalo-poninkau-2/,recorded in Published
+DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,theme,MMIWG2S,Sovereignty and Politics,https://cinecorto.co/yalo-poninkau/,tagged from a published synopsis; primary theme
+DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,theme,Women and Gender,Lives and Relations,https://cinecorto.co/yalo-poninkau/,tagged from a published synopsis
+DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,form,Fiction,,https://cinecorto.co/yalo-poninkau/,recorded in Published
+DIR-0186-F1,Yalo Poñinkau (Mariposa Negra),2021,length,Short,,https://cinecorto.co/yalo-poninkau/,recorded in Published
 FILM-0134,Pawa,2026,theme,Elders and Knowledge,Knowledge and Continuity,https://ficcifestival.com/proyecciones/pawa,tagged from a published synopsis; primary theme
 FILM-0134,Pawa,2026,theme,Memory and Oral History,Knowledge and Continuity,https://ficcifestival.com/proyecciones/pawa,tagged from a published synopsis
 FILM-0134,Pawa,2026,form,Fiction,,https://ficcifestival.com/proyecciones/pawa,recorded in Published
@@ -7937,7 +7939,7 @@ Q20261114-61-F1,Palabras de las hijas del Mayab,2018,theme,Resistance Movements,
 Q20261114-61-F1,Palabras de las hijas del Mayab,2018,theme,Collective and Community Media,Expression and Representation,https://miradanativa.org/pelicula/palabras-de-las-hijas-del-mayab/,tagged from a published synopsis
 Q20261114-61-F1,Palabras de las hijas del Mayab,2018,form,Documentary,,https://miradanativa.org/pelicula/palabras-de-las-hijas-del-mayab/,recorded in Published
 Q20261114-61-F1,Palabras de las hijas del Mayab,2018,length,Short,,https://miradanativa.org/pelicula/palabras-de-las-hijas-del-mayab/,recorded in Published
-Q20261114-83-F1,Yawá – A história do povo Yawanawá,2004,form,Documentary,,https://www.povosindigenas.org.br/pt/Not%C3%ADcias?id=11441,"normalised from the recorded form ""Documentary"""
+Q20261114-83-F1,Yawá – A história do povo Yawanawá,2004,form,Documentary,,https://cpiacre.org.br/publicacao-acervo/yawa-historia-do-povo-yawanawa/,recorded in Published
 Q20261115-955-F1,Loon Lake,1969,form,Documentary,,https://blog.nfb.ca/blog/2024/02/26/celebrating-the-50th-anniversary-of-studio-ds-founding-part-1-kathleen-shannon-and-the-formative-years/,recorded in Published
 Q20261115-955-F1,Loon Lake,1969,length,Short,,https://blog.nfb.ca/blog/2024/02/26/celebrating-the-50th-anniversary-of-studio-ds-founding-part-1-kathleen-shannon-and-the-formative-years/,recorded in Published
 Q20261115-950-F1,De raza azteca,1921,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://cinema.ucla.edu/blog/guillermo-calles-mexicos-first-indigenous-filmmaker/,tagged from a published synopsis; primary theme
@@ -9330,3 +9332,10 @@ Q20261126-95-F5,Enjay - Akimbo,2023,form,Music Video,,https://www.dorothystudios
 Q20261126-95-F5,Enjay - Akimbo,2023,length,Short,,https://www.dorothystudios.com/akimbo,recorded in Published
 Q20261126-95-F6,Axis Decade - Front Page Challenge,2022,form,Music Video,,https://www.dorothystudios.com/front-page-challenge,recorded in Published
 Q20261126-95-F6,Axis Decade - Front Page Challenge,2022,length,Short,,https://www.dorothystudios.com/front-page-challenge,recorded in Published
+Q20261130-94-F1,Yube Nawa Aîbu (Mulher Jibóia Encantada),2008,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://lisa.fflch.usp.br/en/node/1641,tagged from a published synopsis; primary theme
+Q20261130-94-F1,Yube Nawa Aîbu (Mulher Jibóia Encantada),2008,form,Fiction,,https://lisa.fflch.usp.br/en/node/1641,recorded in Published
+Q20261130-94-F1,Yube Nawa Aîbu (Mulher Jibóia Encantada),2008,length,Short,,https://lisa.fflch.usp.br/en/node/1641,recorded in Published
+Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,theme,Land Defense,Land and Environment,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,tagged from a published synopsis; primary theme
+Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,theme,Resistance Movements,Sovereignty and Politics,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,tagged from a published synopsis
+Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,form,Documentary,,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,recorded in Published
+Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,length,Short,,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,recorded in Published
