@@ -66,3 +66,6 @@ Requested by atlas owner (30 November: "push"): promote current beta/ to publish
 
 2026-12-01 (third request)
 Requested by atlas owner (30 November: "push beta to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at deaf39d: 57 source corrections merged after the second request (51 rows that cite the Internet Archive copy of the Native Networks list by director, five published sources repointed to it, one article followed to its new address). Site check and Globe terrain and discovery passed on deaf39d.
+
+2026-12-01 (fourth request)
+Requested by atlas owner (1 December: "When done push to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta at f5291db: place names in place of the lights, shuffled and pressable, with the chosen place in ochre; names kept clear of the stills; Connect for Encounter in four languages; no scale bar and no counts under the title; tally counters off the screen; "Mexico, Central America and the Caribbean" on the Languages page; a start that does not wait for the font server. Site check, Globe acceptance, Globe terrain and discovery and Globe browser compatibility passed on f5291db.
