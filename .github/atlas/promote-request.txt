@@ -63,3 +63,6 @@ Requested by atlas owner (30 November: "Check queue and verification passes; pus
 
 2026-12-01 (second request)
 Requested by atlas owner (30 November: "push"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at 8d4b383 from the atlas: the watch links published on 1 December (221 links on 203 rows; 202 show the film's own title on the linked page), thirteen source corrections from the comparison of recorded words with their pages, and the films and credits added that day. Site check, Globe acceptance, Globe terrain and discovery and the Queue validation tests passed on 8d4b383.
+
+2026-12-01 (third request)
+Requested by atlas owner (30 November: "push beta to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at deaf39d: 57 source corrections merged after the second request (51 rows that cite the Internet Archive copy of the Native Networks list by director, five published sources repointed to it, one article followed to its new address). Site check and Globe terrain and discovery passed on deaf39d.
