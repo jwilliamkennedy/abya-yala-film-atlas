@@ -311,11 +311,18 @@ async def con_connect(page, base):
       return { h: r.height, link: shown('weave-draw-thread'), build: shown('constellate-edit'), read: shown('constellate-read'), add: !!b.querySelector('.cm-add'), phone: innerWidth <= 700 }; }""")
     need(bar["h"] <= 56 and not bar["build"] and (bar["read"] or bar["phone"]) and bar["add"], "compact toolbar should be one row with Add and Read, without the hidden Build control", bar)
     need(await page.locator("#weave-draw-thread").count()==1, "Link control should have one live instance")
-    before = await page.evaluate("""() => { const C = window.AtlasConstellate, c = window.AtlasCollections.current();
-      const have = new Set(c.items.map(x => x.film).filter(Boolean)), x = C.catalog.find(x => x.type === 'film' && !have.has(x.film));
-      if (!x || !C.add(x)) return null;
-      document.querySelector('[data-weave-back]')?.click();
-      return window.AtlasCollections.current().links.length; }""")
+    # A film that shares a theme or a land with the one before it arrives with that reason already shown, and no "Why here?" to press.
+    # Which film comes first in the catalogue changes with the data, so take the first one that makes a pair with no reason yet.
+    before = await page.evaluate("""async () => { const C = window.AtlasConstellate, c = window.AtlasCollections.current();
+      const have = new Set(c.items.map(x => x.film).filter(Boolean)), pool = C.catalog.filter(x => x.type === 'film' && !have.has(x.film)).slice(0, 40);
+      for (const x of pool) {
+        if (!C.add(x)) continue;
+        document.querySelector('[data-weave-back]')?.click();
+        await new Promise(r => setTimeout(r, 350));
+        if (document.querySelector('#weave-order-list .weave-why-add')) return window.AtlasCollections.current().links.length;
+        C.undo(); await new Promise(r => setTimeout(r, 150));
+      }
+      return null; }""")
     need(before is not None, "could not add a film to make a new pair")
     await page.wait_for_timeout(400)
     await page.click("#weave-order-list .weave-why-add >> nth=0", force=True)
