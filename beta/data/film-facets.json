@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-01",
  "license": "See data.html",
- "films_on_public_map": 3269,
- "film_entries": 3269,
+ "films_on_public_map": 3267,
+ "film_entries": 3267,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -432,7 +432,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 1
+    "films": 0
    },
    {
     "label": "Tewa",
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 232
+    "films": 231
    },
    {
     "label": "Spanish",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 59
+    "films": 58
    },
    {
     "label": "Portuguese",
@@ -24245,82 +24245,6 @@
    "form": "Fiction",
    "length": "Feature"
   },
-  "FILM-0243": {
-   "title": "Taíno Daka (I Am)",
-   "year": null,
-   "makers": [
-    {
-     "id": "DIR-0325",
-     "name": "Alex Zacarias"
-    }
-   ],
-   "languages": [
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": ""
-    },
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": ""
-    }
-   ],
-   "themes": [
-    "Memory and Oral History",
-    "Self-Representation and Countering Stereotypes"
-   ],
-   "primary_theme": "Memory and Oral History",
-   "families": [
-    "Expression and Representation",
-    "Knowledge and Continuity"
-   ],
-   "form": "Documentary",
-   "length": "Feature"
-  },
-  "FILM-0244": {
-   "title": "Mayfly",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "DIR-0326",
-     "name": "Rahe-Wanitanama"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Taíno",
-     "as_credited": "Taíno",
-     "glottocode": "tain1254",
-     "iso639_3": "tnq",
-     "match": "exact",
-     "indigenous": true,
-     "source": ""
-    },
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": ""
-    }
-   ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Short"
-  },
   "FILM-0245": {
    "title": "Spirit Emulsion",
    "year": 2022,
@@ -41863,6 +41787,10 @@
     {
      "id": "NEW-138ff8267c5d",
      "name": "Peter Scriver"
+    },
+    {
+     "id": "Q20261201-06",
+     "name": "Jason Ryle"
     }
    ],
    "languages": [],
@@ -44657,6 +44585,10 @@
     {
      "id": "NEW-dc54dcde5a1a",
      "name": "Cody Lucich"
+    },
+    {
+     "id": "Q20261201-08",
+     "name": "Ben-Alex Dupris"
     }
    ],
    "languages": [],
@@ -45470,6 +45402,14 @@
     {
      "id": "NEW-d5797dcfcb56",
      "name": "Jesse Short Bull"
+    },
+    {
+     "id": "Q20261201-04",
+     "name": "Jhane Myers"
+    },
+    {
+     "id": "Q20261201-05",
+     "name": "Bird Runningwater"
     }
    ],
    "languages": [
@@ -45852,28 +45792,6 @@
     "Sovereignty and Politics"
    ],
    "form": null,
-   "length": "Short"
-  },
-  "NEW-9b9fb3c007eb-WORK-1": {
-   "title": "Real Indian",
-   "year": 1996,
-   "makers": [
-    {
-     "id": "NEW-9b9fb3c007eb",
-     "name": "Malinda Maynor"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Self-Representation and Countering Stereotypes",
-    "Kinship"
-   ],
-   "primary_theme": "Self-Representation and Countering Stereotypes",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Documentary",
    "length": "Short"
   },
   "NEW-b4c4bb8e722d-WORK-1": {
@@ -64576,22 +64494,6 @@
    "form": "Documentary",
    "length": "Feature"
   },
-  "Q20261124-64-F1": {
-   "title": "Courage",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261124-64",
-     "name": "Eric Hernandez"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
   "Q20261124-65-F1": {
    "title": "Camera Roll",
    "year": 2024,
@@ -70535,6 +70437,32 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261201-01-F6": {
+   "title": "Deerfoot of the Diamond",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261201-01",
+     "name": "Adam Piron"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261201-02-F1": {
    "title": "N. Scott Momaday: Words from a Bear",
    "year": 2019,
@@ -70570,6 +70498,22 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261201-07-F1": {
+   "title": "We the Animals",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261201-07",
+     "name": "Christina D. King"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
   }
  }
 }

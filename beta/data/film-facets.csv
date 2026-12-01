@@ -3197,15 +3197,6 @@ FILM-0241,Garifuna in Peril,2012,theme,Linguistic Preservation,Knowledge and Con
 FILM-0241,Garifuna in Peril,2012,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/309936,tagged from a published synopsis
 FILM-0241,Garifuna in Peril,2012,form,Fiction,,https://www.themoviedb.org/movie/309936,recorded in Published
 FILM-0241,Garifuna in Peril,2012,length,Feature,,https://www.themoviedb.org/movie/309936,recorded in Published
-FILM-0243,Taíno Daka (I Am),,language,English,stan1293,,recorded in Published
-FILM-0243,Taíno Daka (I Am),,language,Spanish,stan1288,,recorded in Published
-FILM-0243,Taíno Daka (I Am),,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/586042,tagged from a published synopsis; primary theme
-FILM-0243,Taíno Daka (I Am),,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.themoviedb.org/movie/586042,tagged from a published synopsis
-FILM-0243,Taíno Daka (I Am),,form,Documentary,,https://www.themoviedb.org/movie/586042,recorded in Published
-FILM-0243,Taíno Daka (I Am),,length,Feature,,https://www.themoviedb.org/movie/586042,recorded in Published
-FILM-0244,Mayfly,2021,language,Taíno,tain1254,,recorded in Published
-FILM-0244,Mayfly,2021,language,English,stan1293,,recorded in Published
-FILM-0244,Mayfly,2021,length,Short,,,"normalised from the recorded form ""Short film"""
 FILM-0245,Spirit Emulsion,2022,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/946809,tagged from a published synopsis; primary theme
 FILM-0245,Spirit Emulsion,2022,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/946809,tagged from a published synopsis
 FILM-0245,Spirit Emulsion,2022,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/946809,tagged from a published synopsis
@@ -6226,10 +6217,6 @@ NEW-7909ccbab30d-WORK-1,Native New Yorkers,1999,length,Short,,https://americanin
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/1585312,tagged from a published synopsis; primary theme
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/1585312,tagged from a published synopsis
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,length,Short,,https://www.themoviedb.org/movie/1585312,recorded in Published
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,tagged from a published synopsis; primary theme
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,theme,Kinship,Lives and Relations,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,tagged from a published synopsis
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,form,Documentary,,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,recorded in Published
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,length,Short,,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,recorded in Published
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/289473,tagged from a published synopsis; primary theme
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,form,Experimental,,https://www.themoviedb.org/movie/289473,recorded in Published
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,length,Short,,https://www.themoviedb.org/movie/289473,recorded in Published
@@ -9365,8 +9352,13 @@ Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,theme,Memory and Or
 Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.vdb.org/product/9634,tagged from a published synopsis
 Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,form,Experimental,,https://www.vdb.org/product/9634,recorded in Published
 Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,length,Short,,https://www.vdb.org/product/9634,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,language,English,stan1293,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,form,Documentary,,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,length,Short,,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
 Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,theme,Memory and Oral History,Knowledge and Continuity,https://history.sundance.org/project/15501,tagged from a published synopsis; primary theme
 Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,form,Documentary,,https://history.sundance.org/project/15501,recorded in Published
 Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,length,Feature,,https://history.sundance.org/project/15501,recorded in Published
 Q20261201-02-F2,Disqualified Warriors,2019,form,Documentary,,https://www.pbs.org/wned/warrior-tradition/watch/disqualified-warriors,recorded in Published
 Q20261201-02-F2,Disqualified Warriors,2019,length,Short,,https://www.pbs.org/wned/warrior-tradition/watch/disqualified-warriors,recorded in Published
+Q20261201-07-F1,We the Animals,2018,form,Fiction,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
+Q20261201-07-F1,We the Animals,2018,length,Feature,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
