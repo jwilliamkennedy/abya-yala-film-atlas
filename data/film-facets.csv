@@ -3197,15 +3197,6 @@ FILM-0241,Garifuna in Peril,2012,theme,Linguistic Preservation,Knowledge and Con
 FILM-0241,Garifuna in Peril,2012,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/309936,tagged from a published synopsis
 FILM-0241,Garifuna in Peril,2012,form,Fiction,,https://www.themoviedb.org/movie/309936,recorded in Published
 FILM-0241,Garifuna in Peril,2012,length,Feature,,https://www.themoviedb.org/movie/309936,recorded in Published
-FILM-0243,Taíno Daka (I Am),,language,English,stan1293,,recorded in Published
-FILM-0243,Taíno Daka (I Am),,language,Spanish,stan1288,,recorded in Published
-FILM-0243,Taíno Daka (I Am),,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/586042,tagged from a published synopsis; primary theme
-FILM-0243,Taíno Daka (I Am),,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.themoviedb.org/movie/586042,tagged from a published synopsis
-FILM-0243,Taíno Daka (I Am),,form,Documentary,,https://www.themoviedb.org/movie/586042,recorded in Published
-FILM-0243,Taíno Daka (I Am),,length,Feature,,https://www.themoviedb.org/movie/586042,recorded in Published
-FILM-0244,Mayfly,2021,language,Taíno,tain1254,,recorded in Published
-FILM-0244,Mayfly,2021,language,English,stan1293,,recorded in Published
-FILM-0244,Mayfly,2021,length,Short,,,"normalised from the recorded form ""Short film"""
 FILM-0245,Spirit Emulsion,2022,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/946809,tagged from a published synopsis; primary theme
 FILM-0245,Spirit Emulsion,2022,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/946809,tagged from a published synopsis
 FILM-0245,Spirit Emulsion,2022,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/946809,tagged from a published synopsis
@@ -3389,6 +3380,15 @@ Q20261126-28402-F1,Nosferasta: First Bite,2021,theme,State Violence and Genocide
 Q20261126-28402-F1,Nosferasta: First Bite,2021,theme,Displacement and Migration,Sovereignty and Politics,https://www.batalhacentrodecinema.pt/en/filme/fc-film-86/,tagged from a published synopsis
 Q20261126-28402-F1,Nosferasta: First Bite,2021,form,Fiction,,https://www.batalhacentrodecinema.pt/en/filme/fc-film-86/,recorded in Published
 Q20261126-28402-F1,Nosferasta: First Bite,2021,length,Short,,https://www.batalhacentrodecinema.pt/en/filme/fc-film-86/,recorded in Published
+Q20261201-01-F1,Halpate,2020,language,English,stan1293,https://vdb.vdb.org/product/9292,recorded in Published
+Q20261201-01-F1,Halpate,2020,theme,Memory and Oral History,Knowledge and Continuity,https://www.adampiron.com/halpate,tagged from a published synopsis; primary theme
+Q20261201-01-F1,Halpate,2020,form,Documentary,,https://www.adampiron.com/halpate,recorded in Published
+Q20261201-01-F1,Halpate,2020,length,Short,,https://www.adampiron.com/halpate,recorded in Published
+Q20261201-03-F1,The Violence of a Civilization Without Secrets,2017,language,English,stan1293,https://www.vdb.org/product/4162,recorded in Published
+Q20261201-03-F1,The Violence of a Civilization Without Secrets,2017,theme,"Archives, Museums and Repatriation",Knowledge and Continuity,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,tagged from a published synopsis; primary theme
+Q20261201-03-F1,The Violence of a Civilization Without Secrets,2017,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,tagged from a published synopsis
+Q20261201-03-F1,The Violence of a Civilization Without Secrets,2017,form,Experimental,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
+Q20261201-03-F1,The Violence of a Civilization Without Secrets,2017,length,Short,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
 NEW-3b7e9c5a5cc1-WORK-1,Itseetamapi,2026,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-3b7e9c5a5cc1-WORK-1,Itseetamapi,2026,language,Blackfoot,siks1238,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-3b7e9c5a5cc1-WORK-1,Itseetamapi,2026,form,Fiction,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
@@ -6217,10 +6217,6 @@ NEW-7909ccbab30d-WORK-1,Native New Yorkers,1999,length,Short,,https://americanin
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/1585312,tagged from a published synopsis; primary theme
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/1585312,tagged from a published synopsis
 NEW-ef23f002b91c-WORK-1,Up and Down the River,2025,length,Short,,https://www.themoviedb.org/movie/1585312,recorded in Published
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,tagged from a published synopsis; primary theme
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,theme,Kinship,Lives and Relations,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,tagged from a published synopsis
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,form,Documentary,,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,recorded in Published
-NEW-9b9fb3c007eb-WORK-1,Real Indian,1996,length,Short,,https://s3.amazonaws.com/isuma.attachments/Native_Networks_list_by_director.pdf,recorded in Published
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/289473,tagged from a published synopsis; primary theme
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,form,Experimental,,https://www.themoviedb.org/movie/289473,recorded in Published
 NEW-b4c4bb8e722d-WORK-1,The Spirit of the Navajos,1966,length,Short,,https://www.themoviedb.org/movie/289473,recorded in Published
@@ -9339,3 +9335,30 @@ Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,theme,Land Defense,Land and 
 Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,theme,Resistance Movements,Sovereignty and Politics,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,tagged from a published synopsis
 Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,form,Documentary,,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,recorded in Published
 Q20261130-96-F1,"Yvy Reñoi, Semente da Terra",2019,length,Short,,https://www.scielo.br/scielo.php?pid=S2237-26602024000100204&script=sci_arttext,recorded in Published
+Q20261201-01-F2,Yaangna Plays Itself,2022,language,English,stan1293,https://vdb.vdb.org/product/9637,recorded in Published
+Q20261201-01-F2,Yaangna Plays Itself,2022,theme,Memory and Oral History,Knowledge and Continuity,https://www.adampiron.com/yaangnaplaysitself,tagged from a published synopsis; primary theme
+Q20261201-01-F2,Yaangna Plays Itself,2022,theme,Urban Indigeneity,Lives and Relations,https://www.adampiron.com/yaangnaplaysitself,tagged from a published synopsis
+Q20261201-01-F2,Yaangna Plays Itself,2022,form,Experimental,,https://www.adampiron.com/yaangnaplaysitself,recorded in Published
+Q20261201-01-F2,Yaangna Plays Itself,2022,length,Short,,https://www.adampiron.com/yaangnaplaysitself,recorded in Published
+Q20261201-01-F3,Dau:añcut (Moving Along Image),2023,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://vdb.vdb.org/product/9636,tagged from a published synopsis; primary theme
+Q20261201-01-F3,Dau:añcut (Moving Along Image),2023,form,Experimental,,https://vdb.vdb.org/product/9636,recorded in Published
+Q20261201-01-F3,Dau:añcut (Moving Along Image),2023,length,Short,,https://vdb.vdb.org/product/9636,recorded in Published
+Q20261201-01-F4,Black Glass,2024,language,English,stan1293,https://vdb.vdb.org/product/9635,recorded in Published
+Q20261201-01-F4,Black Glass,2024,theme,State Violence and Genocide,Sovereignty and Politics,https://www.adampiron.com/blackglass,tagged from a published synopsis; primary theme
+Q20261201-01-F4,Black Glass,2024,theme,"Archives, Museums and Repatriation",Knowledge and Continuity,https://www.adampiron.com/blackglass,tagged from a published synopsis
+Q20261201-01-F4,Black Glass,2024,form,Experimental,,https://www.adampiron.com/blackglass,recorded in Published
+Q20261201-01-F4,Black Glass,2024,length,Short,,https://www.adampiron.com/blackglass,recorded in Published
+Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,theme,Memory and Oral History,Knowledge and Continuity,https://www.vdb.org/product/9634,tagged from a published synopsis; primary theme
+Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.vdb.org/product/9634,tagged from a published synopsis
+Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,form,Experimental,,https://www.vdb.org/product/9634,recorded in Published
+Q20261201-01-F5,"The Early Sun, Red As A Hunter's Moon",2025,length,Short,,https://www.vdb.org/product/9634,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,language,English,stan1293,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,form,Documentary,,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
+Q20261201-01-F6,Deerfoot of the Diamond,2022,length,Short,,https://www.docnyc.net/film/mtpff-program-the-win-when-athletes-shake-the-world/deerfoot-of-the-diamond/,recorded in Published
+Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,theme,Memory and Oral History,Knowledge and Continuity,https://history.sundance.org/project/15501,tagged from a published synopsis; primary theme
+Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,form,Documentary,,https://history.sundance.org/project/15501,recorded in Published
+Q20261201-02-F1,N. Scott Momaday: Words from a Bear,2019,length,Feature,,https://history.sundance.org/project/15501,recorded in Published
+Q20261201-02-F2,Disqualified Warriors,2019,form,Documentary,,https://www.pbs.org/wned/warrior-tradition/watch/disqualified-warriors,recorded in Published
+Q20261201-02-F2,Disqualified Warriors,2019,length,Short,,https://www.pbs.org/wned/warrior-tradition/watch/disqualified-warriors,recorded in Published
+Q20261201-07-F1,We the Animals,2018,form,Fiction,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
+Q20261201-07-F1,We the Animals,2018,length,Feature,,https://www.sundance.org/blogs/8-indigenous-made-films-premiering-at-the-sundance-film-festival-and-a-20th-anniversary-screening-of-smoke-signals-3/,recorded in Published
