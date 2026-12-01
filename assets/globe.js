@@ -2169,14 +2169,17 @@ let coverageMemo=null;
 function themeCoverage(){const stamp=filterKey();if(coverageMemo?.stamp===stamp)return coverageMemo.value;const seen=new Set();let lands=0;for(const p of points){const fs=matchingFilms(p.id,stamp);if(fs.length)lands++;for(const f of fs)seen.add(f.id);}const value={lands,credits:seen.size};coverageMemo={stamp,value};return value;}
 function clearThemes(all=false){setThemeSelect($('#weave-map-theme-second'),'');setThemeSelect($('#weave-map-theme'),'');if(all&&facetFilter.language){$('#globe-filter-language').value='';changeFacet('language','');}if(themeTrace)toggleThemeTrace();}
 function setThemeSelect(select,value){if(!select)return;select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));}
+// Genres chosen in the Genres menu keep narrowing the films after that menu closes. They are named wherever themes are read, so a theme never comes up short without saying why.
+function genreChoices(){const out=[];for(const id of ['#globe-filter-form','#globe-filter-length','#globe-period']){const s=$(id);if(!s?.value)continue;const label=GENRE_LABEL[s.value]||(s.selectedOptions[0]?.textContent||s.value).replace(/\s*\(\d+\)$/,'');out.push({label,clear:()=>{s.value='';s.dispatchEvent(new Event('change',{bubbles:true}));}});}return out;}
 function renderThemeKey(){
  const guide=$('#atlas-rotational-globe .globe-guide'),first=$('#weave-map-theme'),second=$('#weave-map-theme-second');if(!guide||!first)return;
  let key=$('#globe-theme-key');if(!key){key=el('div');key.id='globe-theme-key';guide.querySelector('.globe-primary').after(key);}
- const t=currentTheme(),lang=facetFilter.language||'',sig=t.join('|')+'||'+lang+'||'+themeTrace;{const pick=$('#globe-find-language');if(pick&&pick.value!==lang)pick.value=lang;}if(key.dataset.key===sig)return;key.dataset.key=sig;key.replaceChildren();key.hidden=!t.length&&!lang&&!themeTrace;
+ const t=currentTheme(),lang=facetFilter.language||'',genres=genreChoices(),sig=t.join('|')+'||'+lang+'||'+themeTrace+'||'+genres.map(g=>g.label).join('|');{const pick=$('#globe-find-language');if(pick&&pick.value!==lang)pick.value=lang;}if(key.dataset.key===sig)return;key.dataset.key=sig;key.replaceChildren();key.hidden=!t.length&&!lang&&!themeTrace&&!genres.length;
  t.forEach((name,i)=>{const b=button('',()=>{if(i)setThemeSelect(second,'');else setThemeSelect(first,t[1]||'');},'globe-theme-key-item');b.dataset.web=i?'b':'a';b.setAttribute('aria-label','Clear '+name);b.title='Clear '+name;b.append(el('i'),el('span',null,name),el('em',null,'×'));key.append(b);});
  if(lang){const b=button('',()=>{$('#globe-filter-language').value='';changeFacet('language','');},'globe-theme-key-item');b.dataset.web='language';b.setAttribute('aria-label','Clear language '+lang);b.title='Clear '+lang;b.append(el('span',null,'Language · '+lang),el('em',null,'×'));key.append(b);}
+ for(const g of genres){const b=button('',g.clear,'globe-theme-key-item');b.dataset.web='genre';b.setAttribute('aria-label','Clear '+g.label);b.title='Clear '+g.label;b.append(el('span',null,g.label),el('em',null,'×'));key.append(b);}
  if(themeTrace){const b=button('',toggleThemeTrace,'globe-theme-key-item');b.dataset.web='trace';b.setAttribute('aria-label','Close theme web');b.title='Close theme web';b.append(el('i'),el('span',null,'Theme web'),el('em',null,'×'));key.append(b);}
- if(key.childElementCount>1){const b=button('Clear all',()=>clearThemes(true),'globe-theme-key-item globe-theme-key-all');key.append(b);}
+ if(key.childElementCount>1){const b=button('Clear all',()=>{if(themeTrace)toggleThemeTrace();clearDiscoveryFilters();},'globe-theme-key-item globe-theme-key-all');key.append(b);}
 }
 
 // The theme drum (John, 26 Nov): the five families are a row of pills under the upper-right bar; the chosen family's themes roll into the drum's slot beneath.
@@ -2227,6 +2230,7 @@ function renderThemeList(){
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
  const head=$('#globe-theme-head'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
  head.replaceChildren(el('small',null,a?cover.credits+(cover.credits===1?' film':' films'):''),clear);head.hidden=!a;
+ if(a)for(const g of genreChoices()){const b=button('',g.clear,'globe-theme-with');b.setAttribute('aria-label','Clear '+g.label);b.title='Clear '+g.label;b.append(el('span',null,g.label),el('em',null,'×'));clear.before(b);}
  // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
  const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
  if(!grid.dataset.spare){grid.dataset.spare='1';grid.addEventListener('error',e=>{const t=e.target?.closest?.('.globe-theme-film');if(t&&!t.dataset.moved){t.dataset.moved='1';grid.append(t);}},true);}
@@ -2262,7 +2266,7 @@ function refreshMenuLabels(){
  const b=$('#globe-theme-toggle'),t=currentTheme(),period=$('#globe-period')?.value;
  if(b){b.textContent='Themes';b.classList.toggle('has-filter',!!t.length);b.title=t.join(' + ')||'Films by theme';}
  const legend=$('#globe-theme-coverage');if(legend){legend.hidden=!t.length;if(t.length){const c=themeCoverage();const label=c.credits+' matching mapped credits · '+c.lands+' lands. Numbers count distinct indexed film IDs at a land reference, not filming locations or cultural significance.';if(legend.textContent!==label)legend.textContent=label;}}
- renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent='Genres';m.classList.toggle('has-filter',!!filters);m.title='Films by form, length and years';}b?.classList.toggle('has-filter',!!t.length||!!filters);renderGenres();
+ renderThemeList();renderThemeKey();if(globePlayer?.dataset.loose==='true'){const r=themeReel();if(!r||!r.items.some(v=>v.film.id===stage?.film.id))closeGlobePlayer();}const m=$('#globe-more-toggle'),filters=Object.values(facetFilter).filter(Boolean).length+Number(!!period);if(m){m.textContent='Genres';m.classList.toggle('has-filter',!!filters);m.title='Films by form, length and years';}renderGenres();
 }
 function setMenu(mode='',restoreFocus=false){
  if(!host)return;if(mode==='collection'&&menuMode==='collection'&&constellateOn&&gatherMode){setGather(false);if(!gatherHits.length)clearGather();else renderGather();return;}if(mode==='collection'&&globePlayer?.dataset.loose==='true')closeGlobePlayer();const prior=menuMode,hadPanelFocus=!!prior&&!!$('#globe-'+prior+'-panel')?.contains(document.activeElement);{const roomy=host.dataset.layout!=='compact';let next=mode===menuMode?'':mode;if(mode==='collection'||!roomy)constellateOn=next==='collection';else if(!next&&constellateOn)next='collection';menuMode=next;}host.dataset.menu=menuMode;applyNight(nightWanted());setTimeout(updateThumbs,0);
