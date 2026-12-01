@@ -1639,3 +1639,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 
 /* Counters (1 Dec, John: "You decide on counters"). The tallies that read as a catalogue are off the screen: a film's place in the strip and the card ("4 of 156") and the count on a still. They stay in the page for screen readers. Counts that explain something stay: the numbers on the panel's sections, and what the filters are hiding. */
 #atlas-rotational-globe .globe-strip-position,#atlas-rotational-globe .globe-stage-count,#atlas-rotational-globe .globe-map-thumb-count{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+/* How an affiliation is known, under the affiliation (1 Dec 2026) */
+#globe-player .globe-stage-basis{margin-top:1px;color:var(--p-muted);font-size:11.5px}
+#globe-encounter .globe-maker-basis{display:block;font-size:10.5px;margin:0 0 1px;opacity:.82;overflow-wrap:anywhere}

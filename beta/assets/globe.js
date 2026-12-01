@@ -433,7 +433,7 @@ let hoverShown='';
   const z=live.getZoom();if(z<3)return;
   for(const id of focusIds)territoryAnchor(byId.get(id));
   const key=focusIds.slice().sort().join('|');
-  if(key!==labelFocusKey){labelFocusKey=key;const selected=['in',['get','land'],['literal',focusIds]];live.setFilter('indigenous-names',selected);live.setFilter('indigenous-regional-names',['!',selected]);}
+  if(key!==labelFocusKey){labelFocusKey=key;const selected=['in',['get','land'],['literal',focusIds]];live.setFilter('indigenous-names',labelFilter('indigenous-names',selected));live.setFilter('indigenous-regional-names',labelFilter('indigenous-regional-names',['!',selected]));}
   if(labelUploaded!==labelAnchors.size){labelUploaded=labelAnchors.size;live.getSource('native-labels')?.setData(territoryLabelData());}
   // At close scale a vast territory's ordinary label anchor can be far offscreen.
   // Use the actual contained focal point, not a fabricated settlement or film location.
@@ -607,7 +607,7 @@ let hoverShown='';
     'marble-far':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:0,attribution:'NASA Blue Marble / GIBS'},
     'marble-mid':{type:'raster',tiles:[MARBLE],tileSize:256,maxzoom:2,attribution:'NASA Blue Marble / GIBS'},
     // The sea's outline comes cut along the map's own tile lines at zoom 4, and the map makes no finer tiles of it: a coast ring split by a tile edge is what drew a stray lighter shape over the Guianas (29 Nov).
-    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:4},
+    ocean:{type:'geojson',data:ocean?{type:'Feature',properties:{},geometry:ocean}:emptyGeo(),maxzoom:4,tolerance:0},
     rivers:{type:'geojson',data:new URL('assets/rivers-ne-50m.geojson',document.baseURI).href},
     places:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'OpenStreetMap contributors / OpenFreeMap'},
     'native-ambient':{type:'geojson',data:ambient,tolerance:.375,buffer:64,maxzoom:12},
@@ -746,7 +746,7 @@ let hoverShown='';
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
     live.on('zoomend',()=>updateClusters());live.on('moveend',()=>updateThumbs());
     live.on('moveend',()=>{if(!liveReady)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
-    installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameHidden=[];nameHideKey='';const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
+    installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameHidden=[];nameHideKey='';labelBase=labelBaseAtStart();const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
      const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],named=gatherMode?null:nameLandAt(e.point),land=gatherMode?null:(landAt(xy)||named);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land||(named&&named.id===land.id)){tip.hidden=true;return;}{const n=namesOn?0:cinemaStats(matchingFilms(land.id)).films;tip.textContent=land.name+(n?' · '+n+(n===1?' film':' films'):'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',()=>{tip.hidden=true;hoverLand('');});}
@@ -1150,7 +1150,7 @@ function renderStage(focus=''){
  }
  const heading=el('h2',null,film.title);heading.id='globe-player-title';heading.tabIndex=-1;copy.append(heading);
  const byline=el('p','globe-stage-byline'),director=externalLink(film.maker,makerProfile(film.record));if(director)byline.append(director);else byline.append(document.createTextNode(film.maker||''));if(film.year)byline.append(document.createTextNode(' · '+film.year));copy.append(byline);
- const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('p','globe-stage-affiliation',affiliation));
+ const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('p','globe-stage-affiliation',affiliation));{const how=affiliationBasis(film.record);if(how)copy.append(el('p','globe-stage-basis',how));}
  const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?work.runtimeMinutes+' min':'',language=facet.l||work?.languageLabels||work?.languages,lang=Array.isArray(language)?language.join(', '):typeof language==='string'?language:'';
  const facts=[facet.f||work?.weaveForm||work?.medium,length,runtime,lang].filter(Boolean).join(' · ');if(facts)copy.append(el('p','globe-stage-facts',facts));
  const actions=el('div','globe-stage-actions');
@@ -1424,19 +1424,24 @@ function namesLayout(on){namesOn=on;
 const NAME_LAYERS=['cinema-names','indigenous-names','indigenous-regional-names'];
 // A still stands over the names near it. A neighbour's name cut off behind a still is taken off while the still stands; the still's own place keeps its name beneath it.
 let nameHidden=[],nameHideKey='',nameHidePass=0,nameHideTimer=0;
+// Closer in, names come from the two label layers. Each keeps the filter the labels set, less the names a still would cover.
+const labelBaseAtStart=()=>({'indigenous-names':['in',['get','land'],['literal',[]]]});
+let labelBase=labelBaseAtStart();
+function labelFilter(id,base){if(base!==undefined)labelBase[id]=base;const b=labelBase[id]||null,h=namesOn&&nameHidden.length?['!',['in',['get','land'],['literal',nameHidden]]]:null;return b&&h?['all',b,h]:b||h;}
+function labelHide(){for(const id of ['indigenous-names','indigenous-regional-names'])if(live.getLayer(id))live.setFilter(id,labelFilter(id));}
 function nameHideFilter(){const m=['==',['get','match'],1];return nameHidden.length?['all',m,['!',['in',['get','land'],['literal',nameHidden]]]]:m;}
 function namesUnderStills(){
  if(!namesOn||!liveReady||!live||!live.getLayer('cinema-names'))return;
  const c=live.getCenter(),key=[...thumbMarkers.keys()].map(k=>k.split(':')[1]).sort().join('|')+'@'+live.getZoom().toFixed(2)+','+c.lng.toFixed(2)+','+c.lat.toFixed(2)+','+Math.round(live.getBearing());
- if(key!==nameHideKey){nameHideKey=key;nameHidePass=0;if(nameHidden.length){nameHidden=[];live.setFilter('cinema-names',nameHideFilter());}}
+ if(key!==nameHideKey){nameHideKey=key;nameHidePass=0;if(nameHidden.length){nameHidden=[];live.setFilter('cinema-names',nameHideFilter());labelHide();}}
  if(!thumbMarkers.size||nameHidePass>=6)return;const first=!nameHidePass;nameHidePass++;
  const box=live.getCanvas().getBoundingClientRect(),add=new Set(nameHidden);
  try{for(const [k,m] of thumbMarkers){const own=k.split(':')[1],r=m.getElement().getBoundingClientRect();if(!r.width||!r.height)continue;
   const L=r.left-box.left,T=r.top-box.top,R=r.right-box.left,B=r.bottom-box.top;
   // First by where each name would stand (its centre and a measure of its width), so a name does not appear only to be taken off; then, on later passes, whatever is still drawn under the still.
   if(first)for(const p of points){if(p.id===own||!visible(p.coord))continue;const q=live.project(p.coord),half=Math.min(60,3.4*String(p.name||'').length)+4;if(q.x>L-half&&q.x<R+half&&q.y>T-10&&q.y<B+10)add.add(p.id);}
-  for(const f of live.queryRenderedFeatures([[L-3,T-3],[R+3,B+3]],{layers:['cinema-names']}))if(f.properties.land!==own)add.add(f.properties.land);}}catch{return;}
- if(add.size!==nameHidden.length){nameHidden=[...add];live.setFilter('cinema-names',nameHideFilter());}
+  for(const f of live.queryRenderedFeatures([[L-3,T-3],[R+3,B+3]],{layers:NAME_LAYERS.filter(id=>live.getLayer(id))}))if(f.properties.land!==own)add.add(f.properties.land);}}catch{return;}
+ if(add.size!==nameHidden.length){nameHidden=[...add];live.setFilter('cinema-names',nameHideFilter());labelHide();}
  clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,500);
 }
 // The chosen place's name alone takes the ochre and is placed first, so it is never the one a neighbour's name pushes out. (The 'focus' flag marks every place near the centre, not the one chosen.)
@@ -2004,6 +2009,12 @@ function recordedAffiliation(id){
  if(fields.some(x=>/\b(?:confirm|unverified|needs verification|surname;|check identity)\b/i.test(x)))return 'Affiliation under review';
  return fields.join(' · ');
 }
+// How the affiliation is known, in the record's own word for it (affiliation_basis). The note after the dash stays in the record; nothing is said of a record under review.
+const BASIS_WORDS={'own words':'In their own words','membership or citizenship':'Membership or citizenship','biography or programme':'From a biography or programme','heritage or descent':'Heritage or descent','collective':'A collective'};
+function affiliationBasis(id){
+ const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||!said||said==='Affiliation under review')return '';
+ return BASIS_WORDS[String(row.affiliation_basis||'').split(/\s+[—–-]\s+/)[0].trim().toLowerCase()]||'';
+}
 function communityMakers(films,land){
  const groups=new Map(communityCinema(films).makers.map(m=>[m.id,m]));
  for(const edge of A().landLinks(land)){const r=A().recordById(edge.record);if(r&&!groups.has(r.id))groups.set(r.id,{id:r.id,name:r.name,credits:[],works:0});}
@@ -2017,11 +2028,11 @@ function filmmakerPicker(films,land){
  for(const maker of groups){
   const row=C().globeMakerMetadata(maker.id),r=A().recordById(maker.id),ref=A().recordLandReferences(maker.id).find(v=>v.id===land),card=el('details','globe-maker-card'),head=el('summary'),copy=el('span','globe-list-copy');
   copy.append(el('strong',null,maker.name));
-  const affiliation=recordedAffiliation(maker.id);if(affiliation)copy.append(el('small','globe-maker-affiliation',affiliation));
+  const affiliation=recordedAffiliation(maker.id);if(affiliation)copy.append(el('small','globe-maker-affiliation',affiliation));{const how=affiliationBasis(maker.id);if(how)copy.append(el('small','globe-maker-basis',how));}
   copy.append(el('small',null,countLabel(maker.works,'matching film')+' · '+countLabel(new Set((r?.films||[]).map(v=>v.id)).size,'film')+' in Atlas'));
   head.append(copy);card.append(head);
   if(ref)card.append(el('small','globe-maker-evidence',ref.status==='sourced'?'Sourced land association':'Provisional land association'));
-  const actions=el('div','globe-maker-actions'),profile=externalLink('Director profile ↗',makerProfile(maker.id)),source=externalLink('Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
+  const actions=el('div','globe-maker-actions'),profile=externalLink(row?.entity==='Collective'?'Collective profile ↗':'Director profile ↗',makerProfile(maker.id)),source=externalLink('Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
   if(row?.source_1_quote)card.append(el('blockquote','globe-maker-quote',row.source_1_quote));
   const works=el('div','globe-maker-works');card.append(works);
   let rendered=false;card.addEventListener('toggle',()=>{if(!card.open||rendered)return;rendered=true;for(const work of maker.credits){const idx=films.findIndex(x=>x.id===work.id),b=button('',()=>{if(!settled)return;filmOffset=idx;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');b.dataset.makerFilm=work.id;const info=el('span','globe-list-copy');info.append(el('strong',null,work.title));if(work.year)info.append(el('small',null,String(work.year)));b.append(thumbnail(work),info);works.append(b);}
