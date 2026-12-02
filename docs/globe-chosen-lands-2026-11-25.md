@@ -680,3 +680,15 @@ Two faults in what went to Main at 5:35 pm, found while checking this and fixed 
 
 - `globe.js?v=105-counts`, `globe-experiment.css?v=122-counts`, `rail-20261121.css?v=11` on the Atlas pages and by its own hash on the other 1,477 pages (`tools/pages/nav.py beta`).
 - Local run: desktop 1440 × 900 and 1280 × 760 in four languages, phone 390 × 844; a land’s panel, a theme’s panel with and without a film, the Themes line, the rail open, the label under the pointer; six starts without a failure. Discovery, input, terrain and the artwork check pass on desktop and phone; core tests pass; page check 13 pages × 3 widths, 0 problems.
+- Checks on 0241079: Site check, Globe acceptance, Globe terrain and discovery, Globe browser compatibility and the Queue tests all passed on the first run.
+
+## The Queue’s open rows, first pass (1 Dec, 8:45 pm, beta, then Main)
+
+John, 7:08 pm: “review queue and push stragglers”. 268 proposals were open: 267 held as “needs more” and one new; two of the 268 are removals.
+
+- **Merged: 40 corrections** (research repo 8e708a7 and a56dfea, merge d3e0b7e; beta rebuilt at 67ae6c0). 19 source corrections whose words a browser check had read on the page on 30 November; 13 land links by existing practice; 6 nation fields that said only “First Nations” and now name the people the page names (Asia Youngman, Cody Lightning, Dana Claxton, Loretta Todd, Mary Galloway, Walter Scott), the five Wikipedia pages read again today; 2 of ChatGPT’s rows that passed the automatic check on a second read.
+- **Rejected: 1.** A source correction for a record taken off this afternoon. It was accepted by mistake in the first commit, the publish run failed on the format check, and the second commit put it right four minutes later.
+- **Read again by the automatic check and refused again: 23** (isuma.tv 504, collection.nfb.ca 500, Wikipedia and Wikidata 429). These sites answer a browser and not the check.
+- **Still open: 227.** 103 whose page the check cannot open; 7 whose page is gone; 65 whose page was read and does not show what the row says (34 of them the languages); 48 held by an earlier browser check; 2 other holds; 2 removals.
+- A browser read of the 246 unread rows is prepared (263 pages, 977 tests, by the automatic check’s own rules; scratch branch `ci-browser-check` in the research repo). Chrome dropped its connection before the first page, so none has been read. The branch is to be deleted after the read.
+- Three records still say only “First Nations”: Ervin Chartrand, Eva Thomas, Michael Greyeyes. Five of the six renamed today have no land link yet (Cody Lightning, Dana Claxton, Loretta Todd, Mary Galloway, Walter Scott), so they are in the lists and not on the globe.
