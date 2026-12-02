@@ -1,0 +1,27 @@
+name: Link and source audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests >/dev/null
+      - run: |
+          mkdir -p out
+          python3 tools/health/link_audit.py beta/data/atlas-published.csv out
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to ci-link-audit branch (not deployed)
+        if: always()
+        run: |
+          cd out
+          git init -q -b ci-link-audit
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Link audit $(date -u +%F) of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-link-audit
