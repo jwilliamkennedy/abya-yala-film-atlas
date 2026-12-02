@@ -84,3 +84,6 @@ Requested by atlas owner (1 December: "restore film counts across beta and main.
 
 2026-12-01 (ninth request)
 Requested by atlas owner (1 December: "review queue and push stragglers" and "close out all remaining queue and CSV files … Get it done"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta at 338df69: the Queue closed out, with 8 films and 1 filmmaker added (Jen Loren), 17 corrections, and one directing credit taken off (Fique Viva, Brisa Flow; the filmmaker stays). Site check, Globe acceptance, Globe terrain and discovery and the Queue validation tests passed on 338df69.
+
+2026-12-02 (tenth request)
+Requested by atlas owner (2 December: "Just push"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the type and menu audit and image credits linked to their source pages.
