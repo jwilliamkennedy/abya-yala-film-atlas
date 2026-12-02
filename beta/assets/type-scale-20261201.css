@@ -63,9 +63,3 @@ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-
 
 /* 11. Bottom row: actions (boxed) and sections (text) are two kinds of thing; a hairline now separates them. */
 html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{background:linear-gradient(var(--p-line),var(--p-line)) no-repeat;background-size:1px 20px;background-position:calc(max(272px,calc(var(--acts-w,260px) + 14px)) - 9px) calc(50% + 4px)}
-
-/* 12. Phone: the film panel takes the full width; while it is open the zoom and view buttons step aside (pinch still zooms). */
-@media (max-width:760px){
-  html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]{left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
-  html body #atlas-rotational-globe:not(#_):has(#globe-encounter[data-belt=true]:not([hidden])) :is(.globe-view-tools,.globe-zoom){visibility:hidden}
-}
