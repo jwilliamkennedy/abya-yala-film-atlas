@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3325,
- "film_entries": 3325,
+ "films_on_public_map": 3320,
+ "film_entries": 3320,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -62237,26 +62237,6 @@
    "form": "Fiction",
    "length": "Short"
   },
-  "Q20261122-73-F1": {
-   "title": "Sedna, Empress of the Sea",
-   "year": 2022,
-   "makers": [
-    {
-     "id": "Q20261122-73",
-     "name": "Jerry Thevenet"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Cosmology and Origin Stories"
-   ],
-   "primary_theme": "Cosmology and Origin Stories",
-   "families": [
-    "Knowledge and Continuity"
-   ],
-   "form": "Animation",
-   "length": "Feature"
-  },
   "Q20261122-74-F1": {
    "title": "Sometimes",
    "year": null,
@@ -63837,80 +63817,6 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": "Short"
-  },
-  "Q20261114-40-F1": {
-   "title": "Super Autochtone",
-   "year": 2025,
-   "makers": [
-    {
-     "id": "Q20261114-40",
-     "name": "Clément Lagouarde"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Residential and Boarding Schools",
-    "Youth"
-   ],
-   "primary_theme": "Residential and Boarding Schools",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261114-40-F2": {
-   "title": "Qui veut la peau de Nanabozo",
-   "year": 2025,
-   "makers": [
-    {
-     "id": "Q20261114-40",
-     "name": "Clément Lagouarde"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Animation",
-   "length": "Short"
-  },
-  "Q20261114-40-F3": {
-   "title": "Notre Père",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261114-40",
-     "name": "Clément Lagouarde"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261114-40-F4": {
-   "title": "13 Octobre",
-   "year": 2023,
-   "makers": [
-    {
-     "id": "Q20261114-40",
-     "name": "Clément Lagouarde"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
    "length": "Short"
   },
   "Q20261121-102-F1": {
