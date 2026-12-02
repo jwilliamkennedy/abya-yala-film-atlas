@@ -2052,7 +2052,7 @@ function filmmakerPicker(films,land){
  let mounted=false;d.addEventListener('toggle',()=>{if(!d.open||mounted)return;mounted=true;
  for(const maker of groups){
   const row=C().globeMakerMetadata(maker.id),r=A().recordById(maker.id),ref=A().recordLandReferences(maker.id).find(v=>v.id===land),card=el('details','globe-maker-card'),head=el('summary'),copy=el('span','globe-list-copy');
-  const collab=isCollaborator(r||row);if(collab){card.classList.add('is-collaborator');copy.append(el('small','globe-collab-tag','Collaborator (non-Indigenous)'));}
+  const collab=isCollaborator(r||row);if(collab){card.classList.add('is-collaborator');copy.append(el('small','globe-collab-tag','Collaborator (Non-Indigenous)'));}
   copy.append(el('strong',null,maker.name));
   const affiliation=recordedAffiliation(maker.id);if(affiliation)copy.append(el('small','globe-maker-affiliation',affiliation));{const how=affiliationBasis(maker.id);if(how)copy.append(el('small','globe-maker-basis',how));}
   copy.append(el('small',null,countLabel(maker.works,'matching film')+' · '+countLabel(new Set((r?.films||[]).map(v=>v.id)).size,'film')+' in Atlas'));

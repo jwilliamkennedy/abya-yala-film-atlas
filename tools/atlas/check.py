@@ -46,7 +46,7 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
         if statuses and v(r.get('status')) not in statuses:
             errors.append(f"{where}: status \"{v(r.get('status'))}\" is not one of {statuses}")
         if v(r.get('entity')) and v(r.get('entity')) not in entities:
-            errors.append(f"{where}: entity \"{v(r.get('entity'))}\" (use Person, Collective or Collaborator (non-Indigenous))")
+            errors.append(f"{where}: entity \"{v(r.get('entity'))}\" (use Person, Collective or Collaborator (Non-Indigenous))")
         for c in split_list(r.get('country_codes')):
             if c not in countries:
                 errors.append(f'{where}: country code "{c}" is not in the Lists sheet')
