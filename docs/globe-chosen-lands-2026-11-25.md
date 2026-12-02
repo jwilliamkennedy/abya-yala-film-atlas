@@ -701,3 +701,18 @@ John, 7:08 pm: “restore film counts across beta and main. review queue and pus
 - Carried to Main: the film counts; the two repairs to the film panel (a theme’s panel on a phone; the bottom row in Spanish, Portuguese and French); the 40 Queue corrections.
 - Cloudflare’s build of aeee1e0 for indigenouscinemaatlas.org succeeded at 8:01 pm. The .org was not opened in a browser this time: Chrome was not reachable.
 - Site check passed on aeee1e0 (Main and beta).
+
+## The Queue closed out (1 Dec, 9:55 pm, beta, then Main)
+
+John, 8:42 pm: “I need you to close out all remaining queue and CSV files. This is already too much. Get it done; come back here with simple text if you need my input after that.”
+
+Research repo: commit 3ec0b95; merges 5ab4d43 (8 films added, 17 corrected, 1 credit removed) and 6c13aaa (1 filmmaker added); beta rebuilt at fb82c51 and 338df69. Issue #1 has the full note.
+
+- **Proposals: 246 open** (the 227 of the first pass, plus 19 Watch rows another agent added at 8:50 pm). 26 accepted after a browser read; 220 closed unverified, each with its reason.
+- **The browser read.** Of 263 pages on the list, 139 were opened one site at a time in John’s Chrome before Chrome dropped its connection, and 88 of those gave readable text. isuma.tv was down (504) in the browser too. Pages behind a bot check or a login, gone, or PDFs could not be read.
+- **Leads: 757 open.** One promoted and merged (Jen Loren, “a Cherokee Nation citizen”, cherokee.film). 756 closed unverified: 413 with no source naming their people; 166 Wapikoni credits with no such page; 159 whose recorded source does not show their people in its own words; 9 Wapikoni biographies naming only a community; 5 held for John (ancestry, heritage through a parent, a retomada); 4 possible minors.
+- One credit removed: “Fique Viva”, credited to Brisa Flow and already marked “title-specific role pending”; ChatGPT reported the official upload credits Talita Brito as director. Brisa Flow stays. The removal of Puhipau’s Kahoʻolawe credit was not made: the broadcaster’s page credits him.
+- Every closing note says that “not verified” is not a finding about the person, and that a row can be proposed again with a page that shows it. The rows are in `history-rejected-*.csv`.
+- The Queue’s proposals and leads files now hold no open rows.
+- Not done: the scratch branch `ci-browser-check` (the reading list, private repo) could not be deleted from here; the proxy refused the deletion.
+- Site check, Globe acceptance, Globe terrain and discovery and the Queue tests passed on 338df69. Promoted to Main as the ninth request, on John’s word of 7:08 pm (“push stragglers”).
