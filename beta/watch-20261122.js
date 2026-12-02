@@ -111,7 +111,7 @@ function picture(f,named=true){const l=playable(f),people=named?peopleText(f):''
  const imgs=[f.img,l&&ytId(l.embed)&&`https://i.ytimg.com/vi/${ytId(l.embed)}/mqdefault.jpg`].filter(Boolean);
  const vim=!imgs.length&&l&&vimeoId(l.embed);
  return `<span class="tile" aria-hidden="true">${THREAD}${people?`<i>${esc(people)}</i>`:''}</span>`
-  +`<img alt="" loading="lazy" decoding="async"${imgs.length?` src="${esc(imgs[0])}" data-next="${esc(imgs.slice(1).join(' '))}"`:''}${vim?` data-vimeo="${vim}"`:''}>`;}
+  +`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${imgs.length?` src="${esc(imgs[0])}" data-next="${esc(imgs.slice(1).join(' '))}"`:''}${vim?` data-vimeo="${vim}"`:''}>`;}
 function card(f){const l=playable(f),out=f.links[0];
  const face=picture(f)+`<span class="badge">${l?'▶ Play':esc(host(out.url))+' ↗'}</span>`;
  const pic=l?`<button type="button" class="pic" aria-label="Play ${esc(f.t)}">${face}</button>`

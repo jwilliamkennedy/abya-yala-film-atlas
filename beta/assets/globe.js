@@ -978,7 +978,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
    if(warmedArtwork.size>=8)break;
    const source=C().sourceImage(f);if(!artSizes.canWarm(source)||warmedArtwork.has(source))continue;
    let url;try{url=new URL(source,location.href);if(!['http:','https:'].includes(url.protocol))continue;}catch{continue;}
-   const image=new Image();image.fetchPriority='low';image.decoding='async';image.referrerPolicy='strict-origin-when-cross-origin';
+   const image=new Image();image.fetchPriority='low';image.decoding='async';image.referrerPolicy='no-referrer';
    let timer,finished=false;const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);image.onload=image.onerror=null;warmedArtwork.delete(source);if(!active||closed)return;if(ok)artSizes.remember(source,image.naturalWidth,image.naturalHeight);else artSizes.fail(source);};
    image.onload=()=>finish(true);image.onerror=()=>finish(false);warmedArtwork.set(source,image);timer=setTimeout(()=>finish(false),12000);image.src=url.href;
   }
@@ -991,7 +991,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   container.replaceChildren();container.hidden=true;
   if(!source){container.dataset.artState='missing';return;}
   let url;try{url=new URL(source,location.href);if(!['http:','https:'].includes(url.protocol))throw Error('invalid image');}catch{container.dataset.artState='missing';return;}
-  const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.loading='eager';img.fetchPriority=kind==='feature'?'high':kind==='emergent'?'auto':'low';img.referrerPolicy='strict-origin-when-cross-origin';
+  const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.loading='eager';img.fetchPriority=kind==='feature'?'high':kind==='emergent'?'auto':'low';img.referrerPolicy='no-referrer';
   let timer=0,finished=false;
   const measure=()=>{
    if(finished||!img.naturalWidth||!img.naturalHeight)return;finished=true;clearTimeout(timer);
@@ -1116,7 +1116,7 @@ function stageEntries(land,film){
 }
 function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;setTimeout(updateThumbs,0);d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
 function stageInitials(title){return String(title||'').split(/[\s/]+/).filter(w=>/^[\p{L}\p{N}]/u.test(w)).slice(0,2).map(w=>[...w][0].toUpperCase()).join('')||'·';}
-function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
+function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='no-referrer';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
 function stageStep(delta,play=false){
  if(!stage)return;const entries=stageEntries(stage.land,stage.film),i=entries.findIndex(v=>v.film.id===stage.film.id);
  if(i<0||entries.length<2)return;const next=entries[(i+delta+entries.length)%entries.length];
@@ -1143,7 +1143,7 @@ function renderStage(focus=''){
  else{
   const source=C().sourceImage(film),blank=()=>{media.replaceChildren(el('span','globe-stage-initials',stageInitials(film.title)));media.dataset.art='none';};
   let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}
-  if(!url)blank();else{const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('load',()=>{media.dataset.art=img.naturalWidth/img.naturalHeight<.86?'portrait':'landscape';},{once:true});img.addEventListener('error',blank,{once:true});
+  if(!url)blank();else{const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{media.dataset.art=img.naturalWidth/img.naturalHeight<.86?'portrait':'landscape';},{once:true});img.addEventListener('error',blank,{once:true});
    // Artwork stays where it is published: shown small, and linked back to the page it comes from.
    const page=externalLink('',row.image_page||row.film_source||'','globe-stage-art');if(page){page.setAttribute('aria-label','Image source for '+film.title);page.append(img);media.append(page);}else media.append(img);media.dataset.art='loading';img.src=url;
    if(viewing?.kind==='play'){const go=button('',()=>showInStage(film,s.land,true),'globe-stage-playmark');go.setAttribute('aria-label','Play '+film.title);go.append(el('span',null,'▶'));media.append(go);}}
@@ -1164,7 +1164,7 @@ function renderStage(focus=''){
  copy.append(actions);
  const terms=C().terms(film);if(terms.length){const themes=el('div','globe-stage-themes');for(const t of terms.slice(0,6))themes.append(button(t,()=>{closeGlobePlayer();C().showThemeLens([t]);filmOffset=0;sync();}));copy.append(themes);}
  if(s.land){const ref=A().recordLandReferences(film.record).find(r=>r.id===s.land),note=el('p','globe-stage-note',ref?.status==='sourced'?'Documented land association':'Provisional land association'),why=externalLink(ref?.source?'Source ↗':'How this is recorded ↗',ref?.source||creditProfile(film));if(why){note.append(document.createTextNode(' · '),why);}copy.append(note);}
- if(!s.playing&&row.image_credit&&media.dataset.art!=='none')copy.append(el('p','globe-stage-note','Image: '+row.image_credit));
+ if(!s.playing&&(row.image_credit||row.image_page)&&media.dataset.art!=='none'){const note=el('p','globe-stage-note','Image: '),label=row.image_credit||new URL(row.image_page).hostname.replace(/^www\./,''),src=row.image_page&&externalLink(label+' ↗',row.image_page);note.append(src||document.createTextNode(label));copy.append(note);}
  body.append(media,copy);d.append(body);
  // More to watch from the same land, in the order of the land's films.
  const more=films.filter(f=>f.id!==film.id&&viewingOf(f)?.kind==='play');
@@ -1613,7 +1613,7 @@ function turnStill(){
  for(let i=0;i<farShown.length;i++){
   const id=farShown[(stillCursor+i)%farShown.length],list=farLists.get(id)||[];if(list.length<2)continue;
   stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
-  img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
+  img.referrerPolicy='no-referrer';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
   img.onerror=()=>{thumbTurn.set(id,turn);};
   try{img.src=new URL(C().sourceImage(next),location.href).href;}catch{}
   return;
@@ -1658,7 +1658,7 @@ function updateThumbs(){
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
   const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
-  const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
+  const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
   // Far off the caption is the film and who made it; close in, where the still stands on its land, it also names the land.
   const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far||citedLook?[film.maker,citedLook&&n>1?n+' cited':''].filter(Boolean).join(' · '):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);

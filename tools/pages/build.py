@@ -83,7 +83,9 @@ for r in data:
         host = lambda u: urlparse(u).netloc.replace('www.', '')
         for w in f['watch'][:2]:
             if w not in used: used.add(w); links.append(f'<a href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>')
-        if f['source'] and f['source'] not in used: used.add(f['source']); links.append(f'<a href="{esc(f["source"])}" target="_blank" rel="noopener">Credit source · {esc(host(f["source"]))} ↗</a>')
+        same = f['image'] and f['imagePage'] and f['imagePage'] == f['source']
+        if f['source'] and f['source'] not in used: used.add(f['source']); links.append(f'<a href="{esc(f["source"])}" target="_blank" rel="noopener">{"Credit and image source" if same else "Credit source"} · {esc(host(f["source"]))} ↗</a>')
+        if f['image'] and f['imagePage'] and f['imagePage'] not in used: used.add(f['imagePage']); links.append(f'<a href="{esc(f["imagePage"])}" target="_blank" rel="noopener">Image · {esc(host(f["imagePage"]))} ↗</a>')
         links.append(f'<a href="../?maker={esc(r["id"])}&amp;film={esc(f["id"])}">On the map</a>')
         request_url = f'../corrections.html?about={quote(f["title"] + " — " + nm)}&maker={quote(r["id"])}&film={quote(f["id"])}&page={quote(BASE + "/maker/" + r["id"] + ".html#" + f["id"])}'
         links.append(f'<a href="{esc(request_url)}">Request a correction or withdrawal</a>')
