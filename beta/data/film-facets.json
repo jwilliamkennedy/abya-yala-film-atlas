@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3288,
- "film_entries": 3288,
+ "films_on_public_map": 3292,
+ "film_entries": 3292,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -66557,6 +66557,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261201-13-F1": {
+   "title": "Guerreiros Xukuru em combate ao COVID-19",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261124-77",
+     "name": "Kléber Xukuru"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261124-81-F1": {
    "title": "El canto del maguaré. Palabra de consejo de Dújdulli",
    "year": 2022,
@@ -70884,6 +70900,38 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261201-10-F1": {
+   "title": "É tempo de parar",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261201-14-F1": {
+   "title": "Guardiões de um Tesouro Linguístico",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261126-58273-F1": {
    "title": "Leave It On the Water",
    "year": 2018,
@@ -71128,6 +71176,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261201-11-F1": {
+   "title": "Fôlego Vivo",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261201-11",
+     "name": "Juma Jandaíra"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
   }
  }
 }
