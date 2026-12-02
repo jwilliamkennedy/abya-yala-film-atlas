@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3320,
- "film_entries": 3320,
+ "films_on_public_map": 3325,
+ "film_entries": 3325,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 241
+    "films": 244
    },
    {
     "label": "Spanish",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 65
+    "films": 66
    },
    {
     "label": "Portuguese",
@@ -516,7 +516,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 23
+    "films": 24
    },
    {
     "label": "Vietnamese",
@@ -4238,7 +4238,7 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-077": {
@@ -11552,7 +11552,17 @@
      "name": "Neegan Trudel"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://watch.eventive.org/kinomontreal/play/61f4316ed9f0cb00797b7c1c"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -24875,6 +24885,22 @@
    "form": "Music Video",
    "length": null
   },
+  "Q20261202-71-F1": {
+   "title": "Hawaii's homeless have few places to go: 'They don't know what to do with us'",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "DIR-0332",
+     "name": "Ciara Lacy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-0273": {
    "title": "Fancy Dance",
    "year": 2023,
@@ -29752,6 +29778,22 @@
    "form": "Fiction",
    "length": null
   },
+  "Q20261201-15-F1": {
+   "title": "Forerunner",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "NEW-910d2e1ea6f9",
+     "name": "Jared Lank"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "NEW-9a693520a54d-F1": {
    "title": "Holy Angels",
    "year": 2017,
@@ -32348,7 +32390,17 @@
      "name": "Segundo Fuérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://miradanativa.org/ca/pelicula/juegos-tradicionales-kuchiku/"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Youth"
@@ -40080,6 +40132,43 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261201-09-F1": {
+   "title": "Forró de Natal na casa do Pajé Vicente",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "NEW-a211900b73fd",
+     "name": "Edgar Kanaykõ"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261201-09-F2": {
+   "title": "Xakriabá – Reconstrução do Mundo",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-a211900b73fd",
+     "name": "Edgar Kanaykõ"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Environmental Change",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
   "NEW-796258423fc1-WORK-1": {
    "title": "Estamos Vivos e Atentos: Mutirão Payayá",
    "year": 2024,
@@ -44904,7 +44993,17 @@
      "name": "Beverly R. Singer"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://film.twn.org/products/a-1994-video-book"
+    }
+   ],
    "themes": [
     "Health and Healing",
     "Kinship"
@@ -45167,7 +45266,17 @@
      "name": "Deron Twohatchet"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://film.twn.org/products/detour-or-how-i-spent-my-weekend"
+    }
+   ],
    "themes": [
     "LGBTQIA2S"
    ],
@@ -49455,6 +49564,10 @@
     {
      "id": "QM-8b5196af40",
      "name": "Béatrice Noël"
+    },
+    {
+     "id": "Q20261201-67",
+     "name": "Sabryna Godbout"
     }
    ],
    "languages": [],
@@ -49477,6 +49590,10 @@
     {
      "id": "QM-8b5196af40",
      "name": "Béatrice Noël"
+    },
+    {
+     "id": "Q20261201-67",
+     "name": "Sabryna Godbout"
     }
    ],
    "languages": [],
@@ -66503,12 +66620,22 @@
      "name": "Derek Sands"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/canoe-carry-me-home/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261124-18-F1": {
    "title": "My First Dance",
@@ -71367,6 +71494,10 @@
     {
      "id": "Q20261201-92",
      "name": "Mullu"
+    },
+    {
+     "id": "Q20261201-91",
+     "name": "Confederación de Nacionalidades Indígenas del Ecuador (CONAIE)"
     }
    ],
    "languages": [
@@ -71792,6 +71923,22 @@
    "families": [],
    "form": null,
    "length": "Short"
+  },
+  "Q20261201-12-F1": {
+   "title": "Guerreiros Tinguí Botó",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261201-12",
+     "name": "Tinguí Filmes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   }
  }
 }
