@@ -15,6 +15,7 @@ EXTRA_CSS = '''<style>.bars{display:flex;align-items:flex-end;gap:6px;height:150
 .tl .y{color:var(--muted);font-size:14px}.tl .t{font:400 18px/1.3 var(--serif);color:var(--ink);border:0;overflow-wrap:anywhere}.tl small{display:block;color:var(--muted);font-size:13px;grid-column:2/3}
 .scr{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:1px 10px;cursor:pointer;white-space:nowrap}.scr[aria-pressed=true]{background:var(--ui-accent,#3d6178);color:var(--ui-accent-ink,#fff)}
 #list li{grid-template-columns:28px 1fr auto}#list textarea{grid-column:2/4;width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);min-height:38px}
+.ctag{display:inline-block;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
 .mv{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}</style>'''
 films = []
 for r in d:
@@ -32,12 +33,17 @@ decades = {}
 for f, r in dated: decades.setdefault(f['year'] // 10 * 10, []).append((f, r))
 mx = max(len(v) for v in decades.values())
 bars = ''.join(f'<a href="#d{k}" title="{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'} in the {k}s"><span style="height:{max(2, round(130 * len(decades[k]) / mx))}px"></span>{k}s</a>' for k in sorted(decades))
+# Non-Indigenous collaborators carry their label beside their name (John, 1 Dec 2026); the people shown is an Indigenous co-director's.
+def is_collab(x): return str(x.get('entity') or '').lower().startswith('collaborator')
+def who(f, r):
+    rs = co.get(f['id'], [r]); named = next((x for x in rs if not is_collab(x) and x['nation']), None)
+    return ', '.join(esc(x['name']) + (' <span class="ctag">Collaborator (Non-Indigenous)</span>' if is_collab(x) else '') for x in rs) + (' · ' + esc(named['nation'].split(';')[0]) if named else '')
 def row(f, r):
     return (f'<li><span class="y">{f["year"]}</span><span><a class="t" href="maker/{esc(r["id"])}.html#{esc(f["id"])}">{esc(f["title"])}</a>'
-            f'<small>{esc(", ".join(x["name"] for x in co.get(f["id"], [r])))}{" · " + esc(r["nation"].split(";")[0]) if r["nation"] else ""}</small></span>'
+            f'<small>{who(f, r)}</small></span>'
             f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{f["year"]}" data-maker="{esc(", ".join(x["name"] for x in co.get(f["id"], [r])))}" data-page="maker/{esc(r["id"])}.html#{esc(f["id"])}" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button></li>')
 secs = ''.join(f'<h2 id="d{k}">{k}s <small>{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'}</small></h2><ol class="tl">' + ''.join(row(f, r) for f, r in sorted(decades[k], key=lambda x: (x[0]['year'], x[0]['title'].lower()))) + '</ol>' for k in sorted(decades))
-write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{len(dated)} dated films by Indigenous filmmakers, by decade.',
+write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{len(dated)} dated films on the public map, by decade.',
       EXTRA_CSS + f'<h1>Timeline</h1><p class="who">{len(dated)} dated films on the public map, by decade. {len([x for x in films if not isinstance(x[0]["year"], int)])} more film credits have no year recorded yet. <a href="./?menu=more">Explore film periods on the map</a>.</p><nav class="bars" aria-label="Films per decade">{bars}</nav>{secs}')
 write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and saved map views from the Indigenous Cinema Atlas.', EXTRA_CSS + '''
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}

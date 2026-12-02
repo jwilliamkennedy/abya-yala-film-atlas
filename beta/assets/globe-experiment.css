@@ -1735,3 +1735,5 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #globe-encounter .globe-collab-tag{display:inline-block;margin:0 0 3px;padding:1px 6px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 9px/1.5 "Atlas Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 #atlas-rotational-globe #globe-encounter .globe-feature-copy.is-collaborator,#globe-encounter .globe-feature-copy.is-collaborator{border-left:5px solid #d9a25a!important;border-left-color:#d9a25a!important;padding-left:10px}
 #globe-encounter .globe-feature-copy .globe-collab-tag{align-self:flex-start;justify-self:start;width:fit-content;max-width:max-content;margin:4px 0}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land.is-collaborator{border-left:4px solid #d9a25a!important;border-radius:0 8px 8px 0!important}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land>small.globe-collab-tag{opacity:1;align-self:center;margin-left:8px;vertical-align:2px;white-space:nowrap;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 9px/1.6 "Atlas Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}

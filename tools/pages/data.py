@@ -4,9 +4,9 @@ d = json.load(open(sys.argv[1])); out = sys.argv[2]; BASE = sys.argv[3].rstrip('
 os.makedirs(os.path.join(out, 'data'), exist_ok=True)
 today = datetime.date.today().isoformat()
 with open(os.path.join(out, 'data', 'atlas-filmmakers.csv'), 'w', newline='', encoding='utf-8') as fh:
-    w = csv.writer(fh); w.writerow(['record_id', 'filmmaker', 'also_credited_as', 'people_as_recorded', 'country_index', 'land_references', 'film_count', 'identity_and_credit_sources', 'atlas_page'])
+    w = csv.writer(fh); w.writerow(['record_id', 'filmmaker', 'also_credited_as', 'people_as_recorded', 'country_index', 'land_references', 'film_count', 'identity_and_credit_sources', 'atlas_page', 'entity'])
     for r in sorted(d, key=lambda r: r['name'].lower()):
-        w.writerow([r['id'], r['name'], '; '.join(r['aliases']), r['nation'], r['country'], '; '.join(r['lands']), len(r['films']), ' '.join(s['url'] for s in r['sources']), f'{BASE}/maker/{r["id"]}.html'])
+        w.writerow([r['id'], r['name'], '; '.join(r['aliases']), r['nation'], r['country'], '; '.join(r['lands']), len(r['films']), ' '.join(s['url'] for s in r['sources']), f'{BASE}/maker/{r["id"]}.html', r.get('entity') or ''])
 n = 0
 with open(os.path.join(out, 'data', 'atlas-films.csv'), 'w', newline='', encoding='utf-8') as fh:
     w = csv.writer(fh); w.writerow(['film_id', 'title', 'year', 'filmmaker', 'record_id', 'credit', 'form', 'languages', 'credit_source', 'watch_links', 'atlas_page'])

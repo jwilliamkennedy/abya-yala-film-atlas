@@ -37,6 +37,8 @@ ul.src{padding-left:18px;font-size:14px}ul.src li{margin:4px 0}
 .az{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}.az a{min-width:30px;text-align:center;padding:4px 6px;border:1px solid var(--line);border-radius:4px;font-size:14px}
 ul.dir{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:28px}ul.dir li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}ul.dir small{display:block;color:var(--muted);font-size:13px}
 #q{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);margin:10px 0}
+.collab{display:inline-block;margin:0 0 4px;padding:1px 7px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 11px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+main.is-collaborator .who{border-left:4px solid #d9a25a;padding-left:10px}ul.dir li.is-collaborator{border-left:4px solid #d9a25a;padding-left:8px}ul.dir small .collab{font-size:10px;margin:0 6px 0 0;padding:0 5px}
 @media (max-width:560px){ol.films li{grid-template-columns:88px 1fr}.thumb,.noimg{width:88px}}
 '''
 INTERNAL = re.compile(r'verif|pending|confirm|do not|not imported|inferred|secure|rights|audit|research|mirror|staged|promot|checked|retain|import|lead\b|workbook|queue|assess|establish|independent|catalog|discovery|evidence|programme|program |listed|documented|review|preserve|per source|attribution|credits? the|describes', re.I)
@@ -65,11 +67,17 @@ for(const e of document.querySelectorAll('[data-acc]'))e.textContent=d.getDate()
 for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).innerText.trim();try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch{b.textContent='Select to copy';}};
 const ris=document.getElementById('ris');if(ris){ris.onclick=()=>{const t=ris.dataset.ris.replace('{URL}',u).replace('{Y}',d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/x-research-info-systems'}));a.download=ris.dataset.name+'.ris';a.click();};}})();</script>'''
 
+# A non-Indigenous director credited with a named Indigenous community (John, 1 Dec 2026): listed with a label, never counted as an Indigenous filmmaker.
+COLLAB = 'Collaborator (Non-Indigenous)'
+def is_collab(r): return str(r.get('entity') or '').lower().startswith('collaborator')
+def works_with(r): return ' · '.join(dict.fromkeys(x.strip() for x in [r.get('nation') or '', r.get('community') or ''] if x.strip()))
+
 pages = []
 for r in data:
     films = sorted(r['films'], key=lambda f: (f['year'] or 9999, sortkey(f['title'])))
     nm = r['name']
-    who = ' · '.join(x for x in [r['nation'], r['country']] if x)
+    collab = is_collab(r)
+    who = ' · '.join(x for x in [('Works with ' + works_with(r)) if collab and works_with(r) else '' if collab else r['nation'], r['country']] if x)
     items = []
     for f in films:
         thumb = f['image'].replace('assets/film-images/', 'assets/film-thumbs/') if f['image'] else ''
@@ -112,7 +120,7 @@ for r in data:
     ld = {k: v for k, v in ld.items() if v}
     movies = [{'@context': 'https://schema.org', '@type': 'Movie', 'name': f['title'], 'dateCreated': str(f['year']) if f['year'] else None, 'director': {'@type': 'Person', 'name': nm}} for f in films]
     movies = [{k: v for k, v in m.items() if v} for m in movies]
-    body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p><h1>{esc(nm)}</h1>'
+    body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p>' + (f'<p class="collab">{COLLAB}</p>' if collab else '') + f'<h1>{esc(nm)}</h1>'
             + (f'<p class="who">{esc(who)}</p>' if who else '')
             + ('<p class="unverified">Ancestral affiliation unverified: the only sources describe ancestry in third-party words. Not shown on the map by default.</p>' if r.get('unverified') else '')
             + (f'<p class="lands">Land references on the atlas: {esc(", ".join(r["lands"]))}</p>' if r['lands'] else '')
@@ -123,11 +131,12 @@ for r in data:
             + f'<h2 id="cite">Cite this page</h2><div class="cite"><p><b>MLA</b><button type="button" data-copy="mla-{esc(r["id"])}">Copy</button></p><p id="mla-{esc(r["id"])}">{mla}</p>'
             + f'<p><b>Chicago</b><button type="button" data-copy="chi-{esc(r["id"])}">Copy</button></p><p id="chi-{esc(r["id"])}">{chi}</p>'
             + f'<p><button type="button" id="ris" data-name="{esc(r["id"])}" data-ris="{esc(ris)}">Download for Zotero (RIS)</button></p></div>'
-            + '<p class="note">Identity is recorded only from the filmmaker’s own words or an explicit biographical source; it is never inferred from a film’s subject, language or setting. Images remain with their rights holders.</p>'
+            + ('<p class="note">A non-Indigenous filmmaker credited with the community named above. Listed as a collaborator; not counted among the atlas’s Indigenous filmmakers. Images remain with their rights holders.</p>' if collab else
+               '<p class="note">Identity is recorded only from the filmmaker’s own words or an explicit biographical source; it is never inferred from a film’s subject, language or setting. Images remain with their rights holders.</p>')
             + CITE_JS + '<script src="../assets/screening.js"></script>')
     head = '<script type="application/ld+json">' + json.dumps([ld] + movies, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-    desc = f'{nm}{" (" + r["nation"] + ")" if r["nation"] else ""}: {len(films)} film{"s" if len(films) != 1 else ""} on the Indigenous Cinema Atlas.'
-    open(os.path.join(out, 'maker', r['id'] + '.html'), 'w', encoding='utf-8').write(page(f'{nm} · Indigenous Cinema Atlas', desc, body, 1, head))
+    desc = f'{nm}{(", " + COLLAB + (", works with " + works_with(r) if works_with(r) else "")) if collab else (" (" + r["nation"] + ")" if r["nation"] else "")}: {len(films)} film{"s" if len(films) != 1 else ""} on the Indigenous Cinema Atlas.'
+    open(os.path.join(out, 'maker', r['id'] + '.html'), 'w', encoding='utf-8').write(page(f'{nm} · Indigenous Cinema Atlas', desc, body, 1, head).replace('<main>', '<main class="is-collaborator">' if collab else '<main>', 1))
     pages.append(r)
 
 # A–Z directory
@@ -139,13 +148,15 @@ for r in pages:
 order = sorted(k for k in letters if k != '#') + (['#'] if '#' in letters else [])
 az = ''.join(f'<a href="#L-{k}">{k}</a>' for k in order)
 blocks = ''.join(f'<h2 id="L-{k}">{k}</h2><ul class="dir">' + ''.join(
-    f'<li data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"])).lower())}"><a href="{esc(r["id"])}.html">{esc(r["name"])}</a><small>{esc(r["nation"] or r["country"])} · {len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</small></li>'
+    f'<li{" class=is-collaborator" if is_collab(r) else ""} data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"]) + (" collaborator" if is_collab(r) else "")).lower())}"><a href="{esc(r["id"])}.html">{esc(r["name"])}</a><small>{f"<span class=collab>{COLLAB}</span>Works with {esc(works_with(r) or r['country'])}" if is_collab(r) else esc(r["nation"] or r["country"])} · {len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</small></li>'
     for r in letters[k]) + '</ul>' for k in order)
-body = (f'<h1>Filmmakers A–Z</h1><p class="who">{len(pages)} filmmakers on the public map, each with a permanent page you can cite.</p>'
+makers_n = sum(1 for r in pages if not is_collab(r)); collab_n = len(pages) - makers_n
+body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n} filmmakers on the public map, each with a permanent page you can cite.'
+        + (f' {collab_n} {COLLAB if collab_n == 1 else "Collaborators (Non-Indigenous)"} {"is" if collab_n == 1 else "are"} also listed, labeled, and not counted.' if collab_n else '') + '</p>'
         f'<input id="q" type="search" placeholder="Find a filmmaker or people" aria-label="Find a filmmaker or people"><nav class="az" aria-label="Jump to letter">{az}</nav>{blocks}'
         '<script>(()=>{const q=document.getElementById("q");q.oninput=()=>{const t=q.value.trim().toLowerCase();for(const li of document.querySelectorAll("ul.dir li"))li.hidden=!!t&&!li.dataset.q.includes(t);'
         'for(const h of document.querySelectorAll("main h2")){const ul=h.nextElementSibling;const any=[...ul.children].some(li=>!li.hidden);h.hidden=ul.hidden=!any;}};})();</script>')
-open(os.path.join(out, 'maker', 'index.html'), 'w', encoding='utf-8').write(page('Filmmakers A–Z · Indigenous Cinema Atlas', f'{len(pages)} Indigenous filmmakers on the atlas, A to Z.', body, 1))
+open(os.path.join(out, 'maker', 'index.html'), 'w', encoding='utf-8').write(page('Filmmakers A–Z · Indigenous Cinema Atlas', f'{makers_n} Indigenous filmmakers on the atlas, A to Z.', body, 1))
 urls = [f'{BASE}/', f'{BASE}/about.html', f'{BASE}/resources.html', f'{BASE}/watch.html', f'{BASE}/maker/'] + [f'{BASE}/maker/{r["id"]}.html' for r in pages]
 open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{esc(u)}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls) + '</urlset>\n')
 print('pages', len(pages), '+ index + sitemap')

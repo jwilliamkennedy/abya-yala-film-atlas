@@ -21,7 +21,7 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
       'Chrome/131.0.0.0 Safari/537.36')
 HDR = {'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9,es;q=0.8,pt;q=0.7,fr;q=0.6',
        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'}
-REFERER = 'https://indigenouscinemaatlas.org/'
+# The site loads every image with no referrer (since 2 Dec 2026), so images are tested the same way.
 
 rows = list(csv.DictReader(open(SRC, newline='', encoding='utf-8')))
 
@@ -123,7 +123,7 @@ def get(u, image=False, tries=3):
             pace(u)
             try:
                 h = dict(HDR)
-                if image: h['Referer'] = REFERER; h['Accept'] = 'image/avif,image/webp,image/*,*/*;q=0.8'
+                if image: h['Accept'] = 'image/avif,image/webp,image/*,*/*;q=0.8'
                 r = S.get(u, headers=h, timeout=(10, 25), allow_redirects=True, stream=True)
                 body = b''
                 if not image or r.status_code >= 400:
@@ -197,7 +197,7 @@ def check(u):
         res['ok'] = st == 200 and (ct.startswith('image') or body[:4] in (b'\xff\xd8\xff\xe0', b'\x89PNG') or body[:3] == b'\xff\xd8\xff' or body[8:12] == b'WEBP')
         if st == 200 and not res['ok']: res['note'] = 'not an image (' + (ct or '?') + ')'
         if yid and res['ok'] and len(body) < 2000: res['ok'] = False; res['note'] = 'YouTube placeholder (video gone)'
-        if 'image' in ks and not any(x in ks for x in ('image page', 'watch', 'credit source')):
+        if not (ks - {'image', 'image original'}):
             results[u] = res; return res
     if yid or (is_vimeo(u) and re.search(r'vimeo\.com/(?:video/|channels/[^/]+/|showcase/\d+/video/)?\d+', u)):
         st, info = oembed(u)
@@ -273,6 +273,7 @@ for f in films:
         if img.startswith('http'):
             ri = R(img)
             if ri.get('ok') is False: flags.append(f"image broken ({ri.get('status')}{', ' + ri['note'] if ri.get('note') else ''})")
+            elif ri.get('status') == 'skipped': flags.append('image not reached (time budget)')
             elif ri.get('ok') is None: flags.append('image not testable (' + str(ri.get('status')) + ')')
         else:
             if not os.path.exists(os.path.join(ROOT, 'beta', img)): flags.append('local image file missing')
@@ -281,6 +282,7 @@ for f in films:
         if page:
             rp = R(page)
             if rp.get('ok') is False: flags.append(f"image source page broken ({rp.get('status')}{', ' + rp['note'] if rp.get('note') else ''})")
+            elif rp.get('status') == 'skipped': flags.append('image source page not reached (time budget)')
             elif rp.get('ok') is None: flags.append('image source page not testable (' + str(rp.get('status')) + ')')
             else:
                 if rp.get('title_hit') is False and rp.get('name_hit') is False: flags.append('image source page names neither film nor filmmaker')
@@ -298,6 +300,7 @@ for f in films:
         if not u: continue
         rw = R(u)
         if rw.get('ok') is False: flags.append(f"watch link broken ({rw.get('status')}{', ' + rw['note'] if rw.get('note') else ''})")
+        elif rw.get('status') == 'skipped': flags.append('watch link not reached (time budget)')
         elif rw.get('ok') is None: flags.append('watch link not testable (' + str(rw.get('status')) + ')')
         elif rw.get('title_hit') is False and rw.get('name_hit') is False: flags.append('watch page names neither film nor filmmaker')
         elif rw.get('title_hit') is False: flags.append('watch page does not name the film')
@@ -327,8 +330,8 @@ with open(os.path.join(OUT, 'maker-sources-broken.csv'), 'w', newline='', encodi
 
 st = Counter()
 for u in urls:
-    r = results.get(u, {}); st['ok' if r.get('ok') else ('not testable' if r.get('ok') is None else 'broken')] += 1
-rep = [f"# Link and source audit\n\nURLs tested: {len(urls)} ({st['ok']} working, {st['broken']} broken, {st['not testable']} refused or not testable). "
+    r = results.get(u, {}); st['ok' if r.get('ok') else ('skipped' if r.get('status') == 'skipped' else 'not testable' if r.get('ok') is None else 'broken')] += 1
+rep = [f"# Link and source audit\n\nURLs tested: {len(urls)} ({st['ok']} working, {st['broken']} broken, {st['not testable']} refused or not testable" + (f", {st['skipped']} not reached in the time budget" if st['skipped'] else '') + "). "
        f"Film credits: {len(films)}; filmmakers: {len(makers)}.\n\n## Film issues (credits affected)\n"]
 for k, v in issues.most_common(): rep.append(f"- {k}: {v}")
 rep.append(f"\n## Filmmaker identity sources broken: {len(mk_issues)}\n")
