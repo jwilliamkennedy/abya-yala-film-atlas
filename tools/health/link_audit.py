@@ -135,8 +135,8 @@ def get(u, image=False, tries=3):
                         body += chunk
                         if len(body) > 200_000: break
                 r.close()
-                if r.status_code in (429, 503) and a < tries - 1:
-                    time.sleep(20 * (a + 1)); continue
+                if r.status_code in (429, 503) and a < 1:
+                    time.sleep(8); continue
                 return r.status_code, r.url, r.headers.get('content-type', ''), body
             except requests.exceptions.SSLError as e:
                 last_err = 'ssl'
@@ -185,8 +185,11 @@ def img_key(i):
     return {k for k in keys if k}
 
 results = {}
+BUDGET = float(os.environ.get('BUDGET', '4800'))
 def check(u):
     ks = kinds[u]; res = {'url': u, 'kinds': '; '.join(sorted(ks))}
+    if time.time() - t0 > BUDGET:
+        res.update(ok=None, status='skipped', note='not checked (time budget)'); results[u] = res; return res
     yid = yt_id(u)
     if 'image' in ks or 'image original' in ks:
         st, fu, ct, body = get(u, image=True)
@@ -246,13 +249,15 @@ def check(u):
     results[u] = res; return res
 
 urls = sorted(kinds)
+import random; random.Random(7).shuffle(urls)  # spread hosts across the run
 if os.environ.get('LIMIT'): urls = urls[:int(os.environ['LIMIT'])]
 print(len(urls), 'URLs', flush=True)
 t0 = time.time()
 with ThreadPoolExecutor(48) as ex:
     for i, _ in enumerate(ex.map(check, urls)):
-        if i % 500 == 0: print(i, int(time.time() - t0), 's', flush=True)
+        if i % 250 == 0: print(i, int(time.time() - t0), 's', flush=True)
 
+urls.sort()
 with open(os.path.join(OUT, 'urls.csv'), 'w', newline='', encoding='utf-8') as fh:
     cols = ['url', 'kinds', 'ok', 'status', 'note', 'final', 'ctype', 'title_hit', 'name_hit', 'img_hit', 'otitle', 'oauthor', 'othumb']
     w = csv.DictWriter(fh, cols, extrasaction='ignore'); w.writeheader()
