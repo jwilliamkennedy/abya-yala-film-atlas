@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3287,
- "film_entries": 3287,
+ "films_on_public_map": 3288,
+ "film_entries": 3288,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -3303,7 +3303,7 @@
   },
   "FILM-0058": {
    "title": "No Tempo do Verão",
-   "year": null,
+   "year": 2012,
    "makers": [
     {
      "id": "DIR-0055",
@@ -47134,6 +47134,26 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261201-42-F1": {
+   "title": "Xe ñe’e (My Being / Meu Ser)",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-084a145f8fa7",
+     "name": "Graciela Guarani"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "NEW-f51c22579e1e-WORK-1": {
    "title": "Ayllu: Memorias y Visiones",

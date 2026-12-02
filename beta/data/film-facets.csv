@@ -343,9 +343,9 @@ FILM-0032,Antônio e Piti,,theme,Extractivism,Land and Environment,https://www.t
 FILM-0032,Antônio e Piti,,theme,Borders,Sovereignty and Politics,https://www.themoviedb.org/movie/640892,tagged from a published synopsis
 FILM-0032,Antônio e Piti,,form,Documentary,,https://www.themoviedb.org/movie/640892,recorded in Published
 FILM-0032,Antônio e Piti,,length,Feature,,https://www.themoviedb.org/movie/640892,recorded in Published
-FILM-0058,No Tempo do Verão,,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/692981,tagged from a published synopsis; primary theme
-FILM-0058,No Tempo do Verão,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/692981,tagged from a published synopsis
-FILM-0058,No Tempo do Verão,,length,Short,,https://www.themoviedb.org/movie/692981,recorded in Published
+FILM-0058,No Tempo do Verão,2012,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/692981,tagged from a published synopsis; primary theme
+FILM-0058,No Tempo do Verão,2012,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/692981,tagged from a published synopsis
+FILM-0058,No Tempo do Verão,2012,length,Short,,https://www.themoviedb.org/movie/692981,recorded in Published
 FILM-0059,Shomõtsi,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/279561,tagged from a published synopsis; primary theme
 FILM-0059,Shomõtsi,,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/279561,tagged from a published synopsis
 FILM-0059,Shomõtsi,,theme,Food Sovereignty,Land and Environment,https://www.themoviedb.org/movie/279561,tagged from a published synopsis
@@ -6407,6 +6407,9 @@ Q20261126-94573-F1,Sekhdese,2023,theme,Land Defense,Land and Environment,https:/
 Q20261126-94573-F1,Sekhdese,2023,theme,State Violence and Genocide,Sovereignty and Politics,https://ecofalante.org.br/filme/sekhdese,tagged from a published synopsis
 Q20261126-94573-F1,Sekhdese,2023,form,Documentary,,https://ecofalante.org.br/filme/sekhdese,recorded in Published
 Q20261126-94573-F1,Sekhdese,2023,length,Feature,,https://ecofalante.org.br/filme/sekhdese,recorded in Published
+Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,tagged from a published synopsis; primary theme
+Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,form,Experimental,,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,recorded in Published
+Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,length,Short,,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,recorded in Published
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,theme,Water,Land and Environment,https://ayllulandes.wordpress.com/,tagged from a published synopsis; primary theme
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://ayllulandes.wordpress.com/,tagged from a published synopsis
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,form,Documentary,,https://ayllulandes.wordpress.com/,recorded in Published
