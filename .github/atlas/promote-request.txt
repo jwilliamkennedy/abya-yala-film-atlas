@@ -93,3 +93,6 @@ Requested by atlas owner (2 December: "Try again; then push beta to main after")
 
 2026-12-02 (twelfth request)
 Requested by atlas owner (2 December: "Yes", to removing the NunatuKavut and Natchitoches records from beta and main): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at c6f24e8 (two records removed) and their two filmmaker pages deleted.
+
+2026-12-02 (thirteenth request)
+Requested by atlas owner (2 December: "promote the beta to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the collaborator label on filmmaker pages, the A–Z, the timeline and the globe’s Filmmakers list, and the link audit without a referrer (75d2c04).
