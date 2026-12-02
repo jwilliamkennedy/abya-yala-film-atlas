@@ -662,7 +662,7 @@ John, 4:43 pm: “All right fix phone; push beta to main after that.” 5:06 pm:
 - Cloudflare’s build of 93435b8 succeeded at 5:32 pm. Checked from a browser a few minutes later, on indigenouscinemaatlas.org and on www: the Lookout 32 poster is at the root address (it was only under `beta/` before this promotion), and the stylesheet at the root carries tonight’s phone rule (the panel’s buttons at 34 px). The GitHub address gives the same two results.
 - Site check passed on 93435b8 (Main and beta).
 
-## Film counts restored (1 Dec, 8:15 pm, beta, then Main)
+## Film counts restored (1 Dec, 7:30 pm, beta, then Main)
 
 John, 7:08 pm: “restore film counts across beta and main. review queue and push stragglers”. This reverses the counts part of 30 November (“counts are not necessary”) and the counters decision of 1 December. The scale bar stays off: it was ruled on separately (“No survey instrument needed (meters)”).
 
@@ -675,14 +675,14 @@ John, 7:08 pm: “restore film counts across beta and main. review queue and pus
 
 Two faults in what went to Main at 5:35 pm, found while checking this and fixed in the same push:
 
-- **A theme’s panel on a phone, before a film is chosen, was empty.** The phone rules of 5:15 pm left out a theme’s panel with a film chosen (`data-reel=on`) but not one without (`data-reel=only`), so the card rules applied to a panel that has no card: the arrows lay over the theme’s name and the strip was pushed out of sight. Both are now left out. It stood on Main for about three hours.
+- **A theme’s panel on a phone, before a film is chosen, was empty.** The phone rules of 5:15 pm left out a theme’s panel with a film chosen (`data-reel=on`) but not one without (`data-reel=only`), so the card rules applied to a panel that has no card: the arrows lay over the theme’s name and the strip was pushed out of sight. Both are now left out. It stood on Main from 5:35 pm to 8:00 pm.
 - **In Spanish, Portuguese and French the film’s buttons wrapped to a second row** in the wide desktop panel (their words are longer than the 260 px column), and the strip’s names ran under the sections. The bottom row is now one line under one rule: the buttons on one row, then the sections. In English the sections still start on the strip’s line; in the other three they start after the buttons (`--acts-w`, measured as the words change).
 
 - `globe.js?v=105-counts`, `globe-experiment.css?v=122-counts`, `rail-20261121.css?v=11` on the Atlas pages and by its own hash on the other 1,477 pages (`tools/pages/nav.py beta`).
 - Local run: desktop 1440 × 900 and 1280 × 760 in four languages, phone 390 × 844; a land’s panel, a theme’s panel with and without a film, the Themes line, the rail open, the label under the pointer; six starts without a failure. Discovery, input, terrain and the artwork check pass on desktop and phone; core tests pass; page check 13 pages × 3 widths, 0 problems.
 - Checks on 0241079: Site check, Globe acceptance, Globe terrain and discovery, Globe browser compatibility and the Queue tests all passed on the first run.
 
-## The Queue’s open rows, first pass (1 Dec, 8:45 pm, beta, then Main)
+## The Queue’s open rows, first pass (1 Dec, 7:35 pm, beta, then Main)
 
 John, 7:08 pm: “review queue and push stragglers”. 268 proposals were open: 267 held as “needs more” and one new; two of the 268 are removals.
 
@@ -690,5 +690,14 @@ John, 7:08 pm: “review queue and push stragglers”. 268 proposals were open: 
 - **Rejected: 1.** A source correction for a record taken off this afternoon. It was accepted by mistake in the first commit, the publish run failed on the format check, and the second commit put it right four minutes later.
 - **Read again by the automatic check and refused again: 23** (isuma.tv 504, collection.nfb.ca 500, Wikipedia and Wikidata 429). These sites answer a browser and not the check.
 - **Still open: 227.** 103 whose page the check cannot open; 7 whose page is gone; 65 whose page was read and does not show what the row says (34 of them the languages); 48 held by an earlier browser check; 2 other holds; 2 removals.
-- A browser read of the 246 unread rows is prepared (263 pages, 977 tests, by the automatic check’s own rules; scratch branch `ci-browser-check` in the research repo). Chrome dropped its connection before the first page, so none has been read. The branch is to be deleted after the read.
+- A browser read of the 246 unread rows is prepared (263 pages, 977 tests, by the automatic check’s own rules; scratch branch `ci-browser-check` in the research repo). Chrome dropped its connection before the first page. At 8:06 pm John wrote “Proceed” and “You have access”; the browser answered, one page was read, and the connection dropped again on the next four batches, sent at once to four tabs (one tab at a time next time). The branch is to be deleted after the read.
 - Three records still say only “First Nations”: Ervin Chartrand, Eva Thomas, Michael Greyeyes. Five of the six renamed today have no land link yet (Cody Lightning, Dana Claxton, Loretta Todd, Mary Galloway, Walter Scott), so they are in the lists and not on the globe.
+
+## Beta to Main, eighth request (1 Dec, 8:00 pm)
+
+John, 7:08 pm: “restore film counts across beta and main. review queue and push stragglers”.
+
+- Request 9a8b0ab; promotion aeee1e0. Main serves `globe.js?v=105-counts`, `globe-experiment.css?v=122-counts`, `rail-20261121.css?v=11`.
+- Carried to Main: the film counts; the two repairs to the film panel (a theme’s panel on a phone; the bottom row in Spanish, Portuguese and French); the 40 Queue corrections.
+- Cloudflare’s build of aeee1e0 for indigenouscinemaatlas.org succeeded at 8:01 pm. The .org was not opened in a browser this time: Chrome was not reachable.
+- Site check passed on aeee1e0 (Main and beta).
