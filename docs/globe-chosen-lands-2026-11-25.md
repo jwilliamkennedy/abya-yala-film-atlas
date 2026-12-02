@@ -633,3 +633,20 @@ John, 1 Dec, 4:12 pm, with a screenshot of the panel: "Thumbnail at left is stil
 - **Expanded** with no section open: image and strip stay at the top.
 - Local run at 1280 × 800, 1280 × 720 and 1440 × 900: a 16:9 still, a tall poster under a two-line title (70 × 93 on its mat: the worst case), a film with no image, a theme chosen, a section open, expanded, hidden, Spanish; 1000 × 700, 1280 × 600 and a phone unchanged from before today. `globe.js?v=104-lines`, `globe-experiment.css?v=120-lines`.
 - Local tests: discovery and input pass on desktop and phone; the artwork check passes through every land it visits (its last part, playback from a close view, does not run in the local browser, as before); core tests and the page check pass.
+- Checks on d5bbdac: Globe acceptance, Globe terrain and discovery, Globe browser compatibility, Site check and the Queue tests all passed.
+
+## The film panel on a phone (1 Dec, 5:15 pm, beta, then Main)
+
+John, 4:43 pm: “All right fix phone; push beta to main after that.” 5:06 pm: “Push beta to main wen done. Confirm main = the .org”.
+
+Stylesheet only (`globe-experiment.css?v=121-phone`); the page’s script is unchanged (`globe.js?v=104-lines`). The rules apply at 760 px wide and under, to a panel with a strip of films and no theme chosen. A land with one film and a theme’s panel keep their layout.
+
+- **Top row.** ‹ › at the left step through the films; Hide, Expand and × at the right. All five are 34 px tall on one line.
+- **The film.** One card of one height (230 px): the image on a mat the width of the panel, then the title (21 px, two lines at most), the filmmaker and year, the affiliation, the facts, the film’s buttons. A 16:9 still is 195 × 110 px at 390 × 844. A film with no image has the mat with the title’s letters, so the card does not change height from film to film.
+- **Below.** The word Films with « », the strip, the sections. The word Films shows at the panel’s bottom edge, which says there is more under it.
+- **Height.** Up to 310 px on a tall phone, within 39% of the globe (the test’s limit is 42%). 307 px at 390 × 844.
+- **Hidden.** The strip has room for its names (218 px, or 30% of the globe).
+- **Narrow phones (350 px and under).** ‹ › are 26 px wide, Hide and Expand 11.5 px with less padding, × 30 px. Checked at 320 × 568 in French, the longest labels (Masquer, Agrandir): 3 px clear between › and Masquer.
+- **A theme’s panel** on a phone: Hide, Expand and × on one line and one height too; nothing else changed.
+- Local run at 390 × 844, 375 × 667 (Spanish) and 320 × 568 (English, Spanish, French): a 16:9 still, a tall poster under a two-line title (53 × 71 on its mat: the worst case), a film with no image, expanded, hidden, a theme chosen. Desktop unchanged.
+- Local tests on the final stylesheet: discovery, input and terrain pass on desktop and phone; the artwork check passes in full; core tests pass; page check 13 pages × 3 widths, 0 problems.

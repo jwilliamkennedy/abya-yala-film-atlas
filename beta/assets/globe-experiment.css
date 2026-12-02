@@ -1688,3 +1688,43 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe #globe-encounter[data-layout=wide]:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open]))>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:0 0 120px}
 #atlas-rotational-globe #globe-encounter[data-layout=wide][data-expanded=true]>.globe-featured{justify-content:flex-start}
 #atlas-rotational-globe #globe-encounter[data-layout=wide][data-expanded=true]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-row{margin-top:0}
+/* The film panel on a phone (1 Dec, John: "fix phone"). The same parts as the wide panel, one under another: the chosen film is a card that fills the panel (its image on a mat the panel's width, the text, its buttons), with the arrows that step through the films in the top row beside Hide, Expand and ×. The word Films, the strip and the sections follow below; the word shows at the bottom edge, so the panel reads as scrolling. */
+@media(max-width:760px){
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured{display:flex;flex-direction:column;gap:6px;min-height:0;margin:0;container-type:inline-size;grid-template-columns:none;overflow:hidden}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-copy{flex:0 0 auto;min-width:0;width:100%}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured .globe-film-title{font-size:21px!important;line-height:1.15!important;min-height:0!important;max-height:2.3em}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured .globe-encounter-actions{margin-left:0!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art:not([data-art-state=ready]){display:none!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,var(--art-natural-height,170px),calc(100cqw / var(--art-ratio,1.5)));flex:0 0 auto;height:min(96px,var(--art-room))!important;align-self:center;width:auto!important;max-width:100%;aspect-ratio:var(--art-ratio,1.5)!important;max-height:var(--art-room)!important;background:transparent!important;overflow:visible!important;border-radius:0!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100cqw;transform:translateX(-50%);background:var(--p-fill-2);border-radius:8px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-art-feature img{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;object-fit:contain;border-radius:6px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{content:attr(data-mark);flex:0 0 72px;align-self:stretch;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--p-fill-2);color:var(--p-select);border-radius:8px;font:400 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+ /* With no theme chosen: the card first, and the arrows in the top row. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]){grid-template-areas:"head" "film" "strip" "branches"}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on])>.globe-film-strip{position:static}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-film-strip>.globe-strip-heading{padding-right:0}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end{position:absolute;top:7px;right:auto;width:32px;min-width:32px;height:34px!important;min-height:34px!important;font-size:20px;border-radius:8px!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=previous]{left:7px;right:auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=next]{left:43px;right:auto}
+ /* As it opens: the card is one height for every film (230 px), so nothing below it moves as the films are stepped through; the image takes what the text leaves. On a tall phone that is the panel's height less the top row and the edge left for the word Films: the panel may be 310 px there (it was 280), still within 39% of the globe. On a short phone the card runs below the edge and is scrolled. */
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open])){--belt-standard-height:min(39%,310px,var(--globe-encounter-room,310px));grid-template-rows:34px 230px auto auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured{justify-content:space-between;align-self:stretch}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:1 1 0;height:auto!important;min-height:min(24px,var(--art-room))}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:1 1 0;min-height:24px;max-height:150px}
+}
+/* Hidden, on a phone tall enough, the strip keeps its names whole. */
+@media(max-width:760px){
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on])[data-collapsed=true]{--belt-ribbon-height:min(30%,218px,var(--globe-encounter-room,218px));max-height:var(--belt-ribbon-height)}
+}
+/* On a phone the panel's three buttons share one height and one line. */
+@media(max-width:760px){
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls>button{align-self:center!important;height:34px!important;min-height:34px!important}
+}
+/* The narrowest phones: the top row's five buttons draw in to fit. */
+@media(max-width:350px){
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end{width:26px;min-width:26px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=next]{left:35px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls{gap:2px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls :is(.globe-expand-encounter,.globe-collapse-belt){padding:4px!important;font-size:11.5px!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls>#globe-close-encounter{width:30px!important;min-width:30px!important}
+}
