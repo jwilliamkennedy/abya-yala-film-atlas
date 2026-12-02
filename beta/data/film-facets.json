@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3266,
- "film_entries": 3266,
+ "films_on_public_map": 3267,
+ "film_entries": 3267,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -61124,6 +61124,22 @@
    ],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261201-97-F1": {
+   "title": "My Indian Name",
+   "year": 2006,
+   "makers": [
+    {
+     "id": "Q20261122-58",
+     "name": "Darryl Nepinak"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "Q20261122-59-F1": {
    "title": "Released",
