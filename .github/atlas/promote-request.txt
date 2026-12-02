@@ -90,3 +90,6 @@ Requested by atlas owner (2 December: "Just push"): promote current beta/ to pub
 
 2026-12-02 (eleventh request)
 Requested by atlas owner (2 December: "Try again; then push beta to main after"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the Queue review of 2 December (8 credits added, 68 corrections; dead links rejected) and the visit counter switched to Google Analytics on the public hosts.
+
+2026-12-02 (twelfth request)
+Requested by atlas owner (2 December: "Yes", to removing the NunatuKavut and Natchitoches records from beta and main): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at c6f24e8 (two records removed) and their two filmmaker pages deleted.
