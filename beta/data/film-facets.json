@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3275,
- "film_entries": 3275,
+ "films_on_public_map": 3278,
+ "film_entries": 3278,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -236,7 +236,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 6
+    "films": 7
    },
    {
     "label": "Garifuna",
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 236
+    "films": 238
    },
    {
     "label": "Spanish",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 60
+    "films": 61
    },
    {
     "label": "Portuguese",
@@ -614,7 +614,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 5
+    "films": 6
    },
    {
     "label": "Chinuk Wawa",
@@ -5270,7 +5270,17 @@
      "name": "Amanda Strong"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.michiganlearning.org/learning-hub/educational-videos/there-is-pele-molly-of-denali/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "Youth"
@@ -8111,6 +8121,10 @@
     {
      "id": "DIR-0092",
      "name": "Gavin Baird"
+    },
+    {
+     "id": "Q20261126-95",
+     "name": "Jacob Farrell"
     }
    ],
    "languages": [],
@@ -8118,7 +8132,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Music Video",
-   "length": null
+   "length": "Feature"
   },
   "Q20261126-88261-F1": {
    "title": "Autumn's Breeze",
@@ -42422,7 +42436,26 @@
      "name": "Inti Jacanamijoy"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Wayuunaiki",
+     "as_credited": "Wayuunaiki",
+     "glottocode": "wayu1243",
+     "iso639_3": "guc",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.proimagenescolombia.com/secciones/cine_colombiano/perfiles/perfil_persona.php?id_perfil=4705"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.proimagenescolombia.com/secciones/cine_colombiano/perfiles/perfil_persona.php?id_perfil=4705"
+    }
+   ],
    "themes": [
     "Kinship",
     "Memory and Oral History",
@@ -50697,9 +50730,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Land Defense",
+    "More-than-Human Relations",
+    "Extractivism"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -64919,7 +64958,26 @@
      "name": "Daveishena Redhouse"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.rednationff.com/baah-the-perfect-bread/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/baah-the-perfect-bread/"
+    }
+   ],
    "themes": [
     "LGBTQIA2S",
     "Kinship"
@@ -70756,6 +70814,73 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "Q20261130-91-F1": {
+   "title": "Xixiá – Mestre dos Cânticos Fulni-ô",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance",
+    "Elders and Knowledge",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261130-91-F2": {
+   "title": "Yoonahle: A Palavra dos Fulni-ô",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261126-58273-F1": {
+   "title": "Leave It On the Water",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261126-58273",
+     "name": "Steve Sxwithul’txw"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth",
+    "Water"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
