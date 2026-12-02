@@ -1730,5 +1730,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 }
 
 /* Non-Indigenous collaborators credited with a named community: an amber band and a label. */
-#globe-encounter .globe-maker-card.is-collaborator{border-left:4px solid #d9a25a;background:#d9a25a12}
+#globe-encounter .globe-maker-card.is-collaborator,#atlas-rotational-globe #globe-encounter .globe-maker-card.is-collaborator{border-left:5px solid #d9a25a!important;border-left-color:#d9a25a!important;background-color:#d9a25a1f!important}
+#atlas-rotational-globe #globe-encounter .globe-collab-tag{color:#1b1a14!important}
 #globe-encounter .globe-collab-tag{display:inline-block;margin:0 0 3px;padding:1px 6px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 9px/1.5 "Atlas Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
