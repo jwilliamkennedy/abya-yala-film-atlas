@@ -87,3 +87,6 @@ Requested by atlas owner (1 December: "review queue and push stragglers" and "cl
 
 2026-12-02 (tenth request)
 Requested by atlas owner (2 December: "Just push"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the type and menu audit and image credits linked to their source pages.
+
+2026-12-02 (eleventh request)
+Requested by atlas owner (2 December: "Try again; then push beta to main after"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the Queue review of 2 December (8 credits added, 68 corrections; dead links rejected) and the visit counter switched to Google Analytics on the public hosts.
