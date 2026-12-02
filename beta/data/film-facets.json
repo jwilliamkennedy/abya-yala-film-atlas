@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3302,
- "film_entries": 3302,
+ "films_on_public_map": 3303,
+ "film_entries": 3303,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -61414,6 +61414,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261201-76-F1": {
+   "title": "Zwei Indianer Aus Winnipeg",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261122-58",
+     "name": "Darryl Nepinak"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "Q20261122-59-F1": {
    "title": "Released",
    "year": 2015,
@@ -70978,6 +70994,10 @@
     {
      "id": "Q20261130-91",
      "name": "Hugo Fulni-ô"
+    },
+    {
+     "id": "Q20261201-95",
+     "name": "Maria Rozzana Albuquerque Leite"
     }
    ],
    "languages": [],
