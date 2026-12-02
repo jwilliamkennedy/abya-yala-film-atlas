@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3285,
- "film_entries": 3285,
+ "films_on_public_map": 3287,
+ "film_entries": 3287,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 238
+    "films": 239
    },
    {
     "label": "Spanish",
@@ -516,7 +516,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 22
+    "films": 23
    },
    {
     "label": "Vietnamese",
@@ -2056,7 +2056,7 @@
   },
   "DIR-0028-W1031-7": {
    "title": "Yõg Ãtak: Meu Pai, Kaiowá",
-   "year": 2024,
+   "year": null,
    "makers": [
     {
      "id": "DIR-0028",
@@ -2068,17 +2068,11 @@
     }
    ],
    "languages": [],
-   "themes": [
-    "Kinship",
-    "State Violence and Genocide"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": "Feature"
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "Q20261121-71-F1": {
    "title": "Xokxop pet",
@@ -62024,19 +62018,29 @@
   },
   "Q20261122-90-F1": {
    "title": "Déboires",
-   "year": null,
+   "year": 2010,
    "makers": [
     {
      "id": "Q20261122-90",
      "name": "Délia Gunn"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://festivalcinema.ca/en/film/deboires/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Short"
   },
   "NEW-05ae6e0810d1-F1": {
    "title": "Baie James",
@@ -71052,6 +71056,56 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-93-F1": {
+   "title": "Yellow Dust",
+   "year": 2000,
+   "makers": [
+    {
+     "id": "Q20261201-93",
+     "name": "Shonie De La Rosa"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/artist?ai=1093"
+    }
+   ],
+   "themes": [
+    "Extractivism"
+   ],
+   "primary_theme": "Extractivism",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261201-94-F1": {
+   "title": "Xikão Xukuru",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261201-94",
+     "name": "Ororubá Filmes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Resistance Movements"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   }

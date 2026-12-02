@@ -174,10 +174,6 @@ FILM-0035,Yãmiyhex: As Mulheres‑Espírito,2019,length,Feature,,https://festiv
 FILM-GRIN-GUARDA-RURAL-IND-GENA-R-2016,GRIN - Guarda Rural Indígena (Rural Indigenous Guard),2016,theme,State Violence and Genocide,Sovereignty and Politics,https://museudasculturasindigenas.org.br/programacao/exibicao-do-documentario-grin-guarda-rural-indigena-primavera-dos-museus/,tagged from a published synopsis; primary theme
 FILM-GRIN-GUARDA-RURAL-IND-GENA-R-2016,GRIN - Guarda Rural Indígena (Rural Indigenous Guard),2016,theme,Memory and Oral History,Knowledge and Continuity,https://museudasculturasindigenas.org.br/programacao/exibicao-do-documentario-grin-guarda-rural-indigena-primavera-dos-museus/,tagged from a published synopsis
 FILM-GRIN-GUARDA-RURAL-IND-GENA-R-2016,GRIN - Guarda Rural Indígena (Rural Indigenous Guard),2016,form,Documentary,,https://museudasculturasindigenas.org.br/programacao/exibicao-do-documentario-grin-guarda-rural-indigena-primavera-dos-museus/,recorded in Published
-DIR-0028-W1031-7,"Yõg Ãtak: Meu Pai, Kaiowá",2024,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1397226,tagged from a published synopsis; primary theme
-DIR-0028-W1031-7,"Yõg Ãtak: Meu Pai, Kaiowá",2024,theme,State Violence and Genocide,Sovereignty and Politics,https://www.themoviedb.org/movie/1397226,tagged from a published synopsis
-DIR-0028-W1031-7,"Yõg Ãtak: Meu Pai, Kaiowá",2024,form,Documentary,,https://www.themoviedb.org/movie/1397226,recorded in Published
-DIR-0028-W1031-7,"Yõg Ãtak: Meu Pai, Kaiowá",2024,length,Feature,,https://www.themoviedb.org/movie/1397226,recorded in Published
 Q20261121-71-F1,Xokxop pet,2009,theme,More-than-Human Relations,Land and Environment,https://narrativasindigenas.ensp.fiocruz.br/filme/xokxop-pet/,tagged from a published synopsis; primary theme
 Q20261121-71-F1,Xokxop pet,2009,theme,Music and Performance,Expression and Representation,https://narrativasindigenas.ensp.fiocruz.br/filme/xokxop-pet/,tagged from a published synopsis
 Q20261121-71-F1,Xokxop pet,2009,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/xokxop-pet/,recorded in Published
@@ -8402,6 +8398,9 @@ DIR-0054-F1,A Origem do Povo Khisetje,,theme,Cosmology and Origin Stories,Knowle
 DIR-0054-F1,A Origem do Povo Khisetje,,theme,Memory and Oral History,Knowledge and Continuity,https://ifnotusthenwho.me/films/hona/,tagged from a published synopsis
 DIR-0054-F1,A Origem do Povo Khisetje,,form,Documentary,,https://ifnotusthenwho.me/films/hona/,"normalised from the recorded form ""Documentary"""
 DIR-0054-F1,A Origem do Povo Khisetje,,length,Short,,https://ifnotusthenwho.me/films/hona/,recorded in Published
+Q20261122-90-F1,Déboires,2010,language,French,stan1290,https://festivalcinema.ca/en/film/deboires/,recorded in Published
+Q20261122-90-F1,Déboires,2010,form,Animation,,https://festivalcinema.ca/en/film/deboires/,recorded in Published
+Q20261122-90-F1,Déboires,2010,length,Short,,https://festivalcinema.ca/en/film/deboires/,recorded in Published
 NEW-05ae6e0810d1-F1,Baie James,,theme,Extractivism,Land and Environment,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
 NEW-05ae6e0810d1-F1,Baie James,,theme,Resistance Movements,Sovereignty and Politics,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
 NEW-05ae6e0810d1-F1,Baie James,,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
@@ -9438,3 +9437,10 @@ LEAD-20261031-0056-F1,Moments of a Glacier,2024,form,Experimental,,https://flute
 LEAD-20261031-0056-F1,Moments of a Glacier,2024,length,Short,,https://flute-buffalo-l4wg.squarespace.com/sermit-joklar,recorded in Published
 QM-c7a812e2c1-F1,Aká,2020,form,Documentary,,https://moreliafilmfest.com/en/peliculas/aka,recorded in Published
 QM-c7a812e2c1-F1,Aká,2020,length,Short,,https://moreliafilmfest.com/en/peliculas/aka,recorded in Published
+Q20261201-93-F1,Yellow Dust,2000,language,English,stan1293,https://vtape.org/artist?ai=1093,recorded in Published
+Q20261201-93-F1,Yellow Dust,2000,theme,Extractivism,Land and Environment,https://uraniumfilmfestival.org/en/iuff-usa-2025-program,tagged from a published synopsis; primary theme
+Q20261201-93-F1,Yellow Dust,2000,form,Experimental,,https://uraniumfilmfestival.org/en/iuff-usa-2025-program,recorded in Published
+Q20261201-93-F1,Yellow Dust,2000,length,Short,,https://uraniumfilmfestival.org/en/iuff-usa-2025-program,recorded in Published
+Q20261201-94-F1,Xikão Xukuru,2008,theme,Resistance Movements,Sovereignty and Politics,https://narrativasindigenas.ensp.fiocruz.br/filme/xikao-xukuru/,tagged from a published synopsis; primary theme
+Q20261201-94-F1,Xikão Xukuru,2008,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/xikao-xukuru/,recorded in Published
+Q20261201-94-F1,Xikão Xukuru,2008,length,Short,,https://narrativasindigenas.ensp.fiocruz.br/filme/xikao-xukuru/,recorded in Published
