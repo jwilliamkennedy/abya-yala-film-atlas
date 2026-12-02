@@ -1637,8 +1637,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe .globe-theme-with:focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
 
 
-/* Counters (1 Dec, John: "You decide on counters"). The tallies that read as a catalogue are off the screen: a film's place in the strip and the card ("4 of 156") and the count on a still. They stay in the page for screen readers. Counts that explain something stay: the numbers on the panel's sections, and what the filters are hiding. */
-#atlas-rotational-globe .globe-strip-position,#atlas-rotational-globe .globe-stage-count,#atlas-rotational-globe .globe-map-thumb-count{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 /* How an affiliation is known, under the affiliation (1 Dec 2026) */
 #globe-player .globe-stage-basis{margin-top:1px;color:var(--p-muted);font-size:11.5px}
 #globe-encounter .globe-maker-basis{display:block;font-size:10.5px;margin:0 0 1px;opacity:.82;overflow-wrap:anywhere}
@@ -1666,9 +1664,11 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 /* The cards keep the headroom they grow into under the pointer; that headroom lies under the row of the word Films, whose buttons stay on top. */
 #atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-row{margin-top:auto;margin-bottom:0}
 #atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-film-strip>.globe-strip-heading{position:relative;z-index:2;margin-bottom:-18px}
-#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-actions{grid-row:3!important;grid-column:1/2!important;align-self:start;display:flex;flex-wrap:wrap;gap:6px;width:auto;max-width:none!important;margin:0 -12px 0 0;padding:8px 12px 0 0;border-top:1px solid var(--p-line)}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-actions{grid-row:3!important;grid-column:1/-1!important;align-self:start;justify-self:start;position:relative;z-index:1;display:flex;flex-wrap:nowrap;white-space:nowrap;gap:6px;width:max-content;max-width:100%!important;margin:0;padding:8px 0 0;border-top:0}
 #atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-actions>:is(a,button){min-height:30px!important;font-size:13px!important;padding:4px 10px!important}
-#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-disclosures{grid-area:branches;border-top:1px solid var(--p-line)!important;padding-top:8px!important;margin-top:0;align-items:center;gap:2px 18px}
+#atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-disclosures{grid-row:3;grid-column:1/-1;border-top:1px solid var(--p-line)!important;padding-top:8px!important;margin-top:0;align-items:center;gap:2px 18px}
+/* The bottom row is one line under one rule: the film's buttons, then the sections. The sections start on the strip's line (272px) unless the buttons' words are longer, as in Spanish, Portuguese and French. */
+#atlas-rotational-globe #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{padding-left:max(272px,calc(var(--acts-w,260px) + 14px))!important}
 #atlas-rotational-globe #globe-encounter[data-layout=wide]>.globe-encounter-disclosures>details>summary{font-size:13px!important;min-height:30px!important}
 #atlas-rotational-globe #globe-encounter[data-layout=wide][data-collapsed=true]>.globe-encounter-actions{display:none}
 /* Hidden, the strip keeps its names whole: it was 27 px short for them. */
@@ -1700,21 +1700,21 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
  #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-art-feature img{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;object-fit:contain;border-radius:6px}
  #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{content:attr(data-mark);flex:0 0 72px;align-self:stretch;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--p-fill-2);color:var(--p-select);border-radius:8px;font:400 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em}
  /* With no theme chosen: the card first, and the arrows in the top row. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]){grid-template-areas:"head" "film" "strip" "branches"}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on])>.globe-film-strip{position:static}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-film-strip>.globe-strip-heading{padding-right:0}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end{position:absolute;top:7px;right:auto;width:32px;min-width:32px;height:34px!important;min-height:34px!important;font-size:20px;border-radius:8px!important}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=previous]{left:7px;right:auto}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=next]{left:43px;right:auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]):not([data-collapsed=true]){grid-template-areas:"head" "film" "strip" "branches"}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only])>.globe-film-strip{position:static}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-film-strip>.globe-strip-heading{padding-right:0}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-strip-row>.globe-strip-end{position:absolute;top:7px;right:auto;width:32px;min-width:32px;height:34px!important;min-height:34px!important;font-size:20px;border-radius:8px!important}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-strip-row>.globe-strip-end[data-end=previous]{left:7px;right:auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-strip-row>.globe-strip-end[data-end=next]{left:43px;right:auto}
  /* As it opens: the card is one height for every film (230 px), so nothing below it moves as the films are stepped through; the image takes what the text leaves. On a tall phone that is the panel's height less the top row and the edge left for the word Films: the panel may be 310 px there (it was 280), still within 39% of the globe. On a short phone the card runs below the edge and is scrolled. */
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open])){--belt-standard-height:min(39%,310px,var(--globe-encounter-room,310px));grid-template-rows:34px 230px auto auto}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured{justify-content:space-between;align-self:stretch}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:1 1 0;height:auto!important;min-height:min(24px,var(--art-room))}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:1 1 0;min-height:24px;max-height:150px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open])){--belt-standard-height:min(39%,310px,var(--globe-encounter-room,310px));grid-template-rows:34px 230px auto auto}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured{justify-content:space-between;align-self:stretch}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured>.globe-feature-art[data-art-state=ready]{flex:1 1 0;height:auto!important;min-height:min(24px,var(--art-room))}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]):not([data-collapsed=true]):not([data-expanded=true]):not(:has(.globe-encounter-disclosures>details[open]))>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:1 1 0;min-height:24px;max-height:150px}
 }
 /* Hidden, on a phone tall enough, the strip keeps its names whole. */
 @media(max-width:760px){
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on])[data-collapsed=true]{--belt-ribbon-height:min(30%,218px,var(--globe-encounter-room,218px));max-height:var(--belt-ribbon-height)}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only])[data-collapsed=true]{--belt-ribbon-height:min(30%,218px,var(--globe-encounter-room,218px));max-height:var(--belt-ribbon-height)}
 }
 /* On a phone the panel's three buttons share one height and one line. */
 @media(max-width:760px){
@@ -1722,8 +1722,8 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 }
 /* The narrowest phones: the top row's five buttons draw in to fit. */
 @media(max-width:350px){
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end{width:26px;min-width:26px}
- #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]) .globe-strip-row>.globe-strip-end[data-end=next]{left:35px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-strip-row>.globe-strip-end{width:26px;min-width:26px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]:not([data-single=true]):not([data-reel=on]):not([data-reel=only]) .globe-strip-row>.globe-strip-end[data-end=next]{left:35px}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls{gap:2px}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls :is(.globe-expand-encounter,.globe-collapse-belt){padding:4px!important;font-size:11.5px!important}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls>#globe-close-encounter{width:30px!important;min-width:30px!important}

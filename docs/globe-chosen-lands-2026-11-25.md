@@ -661,3 +661,22 @@ John, 4:43 pm: “All right fix phone; push beta to main after that.” 5:06 pm:
 - **Main and the .org.** indigenouscinemaatlas.org is built by Cloudflare from this repository’s `main` branch (set up 29 November; the settings are in Cloudflare, nothing in the repository). Each push to `main` starts a Cloudflare build, shown on the commit as “Workers Builds: indigenous-cinema-atlas”.
 - Cloudflare’s build of 93435b8 succeeded at 5:32 pm. Checked from a browser a few minutes later, on indigenouscinemaatlas.org and on www: the Lookout 32 poster is at the root address (it was only under `beta/` before this promotion), and the stylesheet at the root carries tonight’s phone rule (the panel’s buttons at 34 px). The GitHub address gives the same two results.
 - Site check passed on 93435b8 (Main and beta).
+
+## Film counts restored (1 Dec, 8:15 pm, beta, then Main)
+
+John, 7:08 pm: “restore film counts across beta and main. review queue and push stragglers”. This reverses the counts part of 30 November (“counts are not necessary”) and the counters decision of 1 December. The scale bar stays off: it was ruled on separately (“No survey instrument needed (meters)”).
+
+- **Under the title.** The rail shows the totals again (3,245 films, 1,467 filmmakers), and the header shows them at the widths where it did before. The two rules that hid them are out of `rail-20261121.css`.
+- **On a first visit to the globe.** The rail took its totals from the flat map’s list and kept what it last read there, so a reader who had never opened the flat map saw none. The globe page now counts them the same way (one row per work, co-directed films once) and hands them to the rail (`titleCounts`). A first visit to another page (About, Languages) still shows none until the Atlas has been opened once, as before 30 November.
+- **A film’s place.** “4 of 156” is back on the Films line of the panel and on the film’s card, and the number on a still that stands for several films.
+- **A theme’s total.** Back on the Themes line beside Clear (“59 films”) and in the heading of the theme’s panel. It was also written a second time on the Films line before a film is chosen; that one is left out, so the total stands once.
+- **Under the pointer.** A place gives its count of films. Where the place’s name is already drawn on the Earth the label is the count alone (“42 films”); where it is not, the name and the count (“Quechan (Kwatsáan) · 1 film”).
+- Not brought back: the number beside each light. The lights themselves went with the names (30 November), and a number set beside every name on the Earth was not what was there before.
+
+Two faults in what went to Main at 5:35 pm, found while checking this and fixed in the same push:
+
+- **A theme’s panel on a phone, before a film is chosen, was empty.** The phone rules of 5:15 pm left out a theme’s panel with a film chosen (`data-reel=on`) but not one without (`data-reel=only`), so the card rules applied to a panel that has no card: the arrows lay over the theme’s name and the strip was pushed out of sight. Both are now left out. It stood on Main for about three hours.
+- **In Spanish, Portuguese and French the film’s buttons wrapped to a second row** in the wide desktop panel (their words are longer than the 260 px column), and the strip’s names ran under the sections. The bottom row is now one line under one rule: the buttons on one row, then the sections. In English the sections still start on the strip’s line; in the other three they start after the buttons (`--acts-w`, measured as the words change).
+
+- `globe.js?v=105-counts`, `globe-experiment.css?v=122-counts`, `rail-20261121.css?v=11` on the Atlas pages and by its own hash on the other 1,477 pages (`tools/pages/nav.py beta`).
+- Local run: desktop 1440 × 900 and 1280 × 760 in four languages, phone 390 × 844; a land’s panel, a theme’s panel with and without a film, the Themes line, the rail open, the label under the pointer; six starts without a failure. Discovery, input, terrain and the artwork check pass on desktop and phone; core tests pass; page check 13 pages × 3 widths, 0 problems.

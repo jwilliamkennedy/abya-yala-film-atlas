@@ -36,9 +36,6 @@ html[data-rail] #atlas-rail{display:flex;flex-direction:column;position:fixed;in
 #atlas-rail .rail-title b{font:400 15px/1.15 var(--ui-serif)}
 #atlas-rail .rail-count{display:grid;min-height:32px;font:12px/1.35 var(--ui-sans);color:var(--ui-muted);font-variant-numeric:tabular-nums}
 #atlas-rail .rail-count[hidden]{visibility:hidden}
-/* No counts under the title (John, 30 Nov: "counts are not necessary"). The numbers stay in the page for the tabs that read them. */
-#atlas-rail .rail-count{display:none!important}
-header .atlas-ledger{display:none!important}
 
 #atlas-rail .rail-item{position:relative;display:flex;align-items:center;gap:12px;flex:none;width:100%;min-height:37px;padding:0 6px;
  text-align:left;font:400 16px/1.2 var(--ui-serif);color:var(--ui-ink)}

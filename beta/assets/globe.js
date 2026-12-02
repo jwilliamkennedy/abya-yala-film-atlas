@@ -748,7 +748,7 @@ let hoverShown='';
     live.on('moveend',()=>{if(!liveReady)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
     installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameHidden=[];nameHideKey='';labelBase=labelBaseAtStart();const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
-     const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],named=gatherMode?null:nameLandAt(e.point),land=gatherMode?null:(landAt(xy)||named);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land||(named&&named.id===land.id)){tip.hidden=true;return;}{const n=namesOn?0:cinemaStats(matchingFilms(land.id)).films;tip.textContent=land.name+(n?' · '+n+(n===1?' film':' films'):'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
+     const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],named=gatherMode?null:nameLandAt(e.point),land=gatherMode?null:(landAt(xy)||named);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land){tip.hidden=true;return;}{const n=cinemaStats(matchingFilms(land.id)).films,films=n?n+(n===1?' film':' films'):'',onName=!!(named&&named.id===land.id);if(onName&&!films){tip.hidden=true;return;}tip.textContent=onName?films:land.name+(films?' · '+films:'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',()=>{tip.hidden=true;hoverLand('');});}
     live.on('click',e=>{
      const h=10,q=e.point;if(nowMs()<suppressStarClickUntil)return;
@@ -1893,7 +1893,13 @@ let panelShift=[0,0];
 function applyPanelShift(){const p=$('#globe-encounter');if(!p)return;if(panelShift[0]||panelShift[1]){p.style.translate=Math.round(panelShift[0])+'px '+Math.round(panelShift[1])+'px';p.dataset.moved='true';}else{p.style.removeProperty('translate');delete p.dataset.moved;}syncGrip();}
 // The wide film panel (a roomy desktop window, as the strip's own layout counts it, and a strip of films): image above the text on the left, the film's buttons on the bottom row with the sections.
 // The stylesheet reads the same name (data-layout=wide), so the page and its styles cannot disagree.
-const WIDE_PANEL=matchMedia('(min-width:761px) and (min-height:620px)');
+const WIDE_PANEL=matchMedia('(min-width:761px) and (min-height:620px)');let actsWatch=null;
+// The totals under the title (John, 1 Dec: "restore film counts"). The flat map counts them from its own list and the rail keeps what it last read there; a first visit to the globe had none.
+// They are counted here the same way (one row per work, co-directed films once) and handed to the rail.
+function titleCounts(){try{const R=A()?.allRecords?.(),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
+ try{localStorage.setItem('atlas-counts',JSON.stringify(c));}catch{}
+ const rail=document.querySelector('#atlas-rail');if(!rail)return;const put=(q,t)=>rail.querySelectorAll(q).forEach(e=>{if(e.textContent!==t)e.textContent=t;});put('[data-rail-n="films"]',c[0]);put('[data-rail-n="makers"]',c[1]);const row=rail.querySelector('.rail-count');if(row)row.hidden=false;}catch{}}
+titleCounts();addEventListener('load',()=>setTimeout(titleCounts,0));
 WIDE_PANEL.addEventListener?.('change',()=>{if(active&&$('#globe-encounter')){focusKey='';drawEncounter();}});
 function installPanelMove(){
  const p=$('#globe-encounter');if(!p||p.dataset.move)return;p.dataset.move='1';let drag=null;const free=e=>e.target.closest('.globe-encounter-heading,.globe-strip-heading')&&!e.target.closest('button,a,summary,input,select');
@@ -1964,7 +1970,7 @@ function themeStrip(reel,selected,oldStrip=null){
  const items=reel.items,n=items.length,panel=$('#globe-encounter'),at=selected?items.findIndex(v=>v.film.id===selected.id):-1,position=Math.max(0,at),layout=stripLayout(n,position,true),size=layout.size;
  if(at>=0||reelKey!==reel.key){reelAt=at;reelKey=reel.key;}
  panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
- const strip=el('div','globe-film-strip globe-theme-reel'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track'),count=el('small','globe-strip-position',at>=0?(at+1)+' of '+n:countLabel(n,'film'));
+ const strip=el('div','globe-film-strip globe-theme-reel'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track'),count=el('small','globe-strip-position',at>=0?(at+1)+' of '+n:'');
  const go=reelGo,row=el('div','globe-strip-row');
  const prev=button('‹',()=>reelStep(-1),'globe-cycle globe-strip-end'),next=button('›',()=>reelStep(1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
  head.append(el('strong',null,'Films'),count);
@@ -2110,7 +2116,7 @@ function drawEncounter(){
  // A theme with no land open: the reel alone, so the theme's films are in reach before anything is chosen. Nothing moves until a card is pressed.
  if(!primary&&reelOn&&!encounterClosed){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.classList.remove('is-empty');
   const head=el('div','globe-encounter-heading'),controls=el('div','globe-belt-controls'),x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close the film panel');x.title='Close (Esc)';controls.append(x);
-  head.append(el('strong',null,currentTheme().join(' · ')),el('small','globe-cinema-count'),controls);
+  head.append(el('strong',null,currentTheme().join(' · ')),el('small','globe-cinema-count',countLabel(reel.items.length,'film')),controls);
   panel.append(head,themeStrip(reel,null,oldStrip));applyPanelSize(panel);installPanelMove();status.textContent=currentTheme().join(' and ');restorePanel();placeEmergent();return;}
  if(!primary){clearTimeout(prewarmTimer);featured=null;themeRoutes=[];setEncounterExpanded(false);status.textContent='No land chosen';restorePanel();placeEmergent();return;}
  recordVisit(primary);
@@ -2118,7 +2124,7 @@ function drawEncounter(){
  const head=el('div','globe-encounter-heading'),landTitle=el('strong',null,reelOn?currentTheme().join(' · '):'');head.append(landTitle);
  if(films.length){const countsRow=el('small','globe-cinema-count');head.append(countsRow);const expand=button(encounterExpanded?'Reduce':'Expand',()=>setPanelSize(encounterExpanded?'standard':'expanded'),'globe-expand-encounter');expand.id='globe-expand-encounter';expand.setAttribute('aria-expanded',String(encounterExpanded));expand.setAttribute('aria-label',encounterExpanded?'Reduce film panel':'Expand film panel');expand.title=expand.getAttribute('aria-label');const controls=el('div','globe-belt-controls'),collapse=button(beltCollapsed?'Show':'Hide',()=>setBeltCollapsed(!beltCollapsed),'globe-collapse-belt');collapse.id='globe-collapse-belt';collapse.setAttribute('aria-expanded',String(!beltCollapsed));collapse.setAttribute('aria-controls','globe-belt-details');expand.setAttribute('aria-controls','globe-belt-details');if(films.length>1)controls.append(collapse);controls.append(expand);head.append(controls);}else setEncounterExpanded(false);
  {let c=head.querySelector('.globe-belt-controls');if(!c){c=el('div','globe-belt-controls');head.append(c);}const x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close '+primary.name);x.title='Close (Esc)';c.append(x);}
- panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren();}
+ panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren(document.createTextNode(countLabel(reel.items.length,'film')));}
  applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,reelOn?'Clear theme':activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
  const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association'):'');
  if(film){
@@ -2160,7 +2166,9 @@ function drawEncounter(){
   }
   if(journey.length){const back=button('‹ Previous encounter',journeyBack,'globe-related');back.id='globe-journey-back';panel.append(back);}
   sections.push(creditDetails(film,other?[source,other]:[source]));encounterDisclosures(panel,sections);
-  if(panel.dataset.layout==='wide'){const below=panel.querySelector(':scope>.globe-encounter-disclosures');if(below)panel.insertBefore(actionRow,below);}
+  if(panel.dataset.layout==='wide'){const below=panel.querySelector(':scope>.globe-encounter-disclosures');if(below)panel.insertBefore(actionRow,below);
+  // The film's buttons stay on one row in every language; where their words are longer than the left column, the sections start after them (--acts-w).
+  actsWatch?.disconnect();if(window.ResizeObserver){actsWatch=new ResizeObserver(()=>{const w=Math.ceil(actionRow.getBoundingClientRect().width);if(w)panel.style.setProperty('--acts-w',w+'px');});actsWatch.observe(actionRow);}}
  }else{
   clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.append(el('p','globe-empty',primary.count?'None of the '+primary.count+(primary.count===1?' film':' films')+' here match the filters that are on.':'No linked films in the Atlas yet.'));
   const other=otherLands(chosen,primary);
@@ -2307,7 +2315,7 @@ function renderThemeList(){
  const a=first.value,b=a?second?.value||'':'',cover=a?themeCoverage():null,key=JSON.stringify([a,b,cover,publicationStatus,yearBand,facetFilter]);if(box.dataset.key===key)return;box.dataset.key=key;
  // The head keeps one line whatever is chosen, so the drum never moves under the pointer; the slot names the theme.
  const head=$('#globe-theme-head'),clear=button('Clear',()=>{setThemeSelect(first,'');drum.root.focus({preventScroll:true});},'globe-theme-clear');clear.style.visibility=a?'visible':'hidden';
- head.replaceChildren(el('small',null,''),clear);head.hidden=!a;
+ head.replaceChildren(el('small',null,a?cover.credits+(cover.credits===1?' film':' films'):''),clear);head.hidden=!a;
  if(a)for(const g of genreChoices()){const b=button('',g.clear,'globe-theme-with');b.setAttribute('aria-label','Clear '+g.label);b.title='Clear '+g.label;b.append(el('span',null,g.label),el('em',null,'×'));clear.before(b);}
  // The grid is a look at the theme. Pressing a still brings that film into the strip below, in the middle of five, and turns the globe to its land.
  const grid=$('#globe-theme-strip');if(!grid)return;grid.replaceChildren();grid.hidden=!a;
