@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3300,
- "film_entries": 3300,
+ "films_on_public_map": 3302,
+ "film_entries": 3302,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -71203,6 +71203,10 @@
     {
      "id": "QM-c7a812e2c1",
      "name": "Adolfo Fierro"
+    },
+    {
+     "id": "Q20261202-01",
+     "name": "Juan Daniel González Trujillo"
     }
    ],
    "languages": [],
@@ -71403,6 +71407,38 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261202-02-F1": {
+   "title": "At’ Anii’",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261202-02",
+     "name": "Antonino Isordia Llamazares"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261202-03-F1": {
+   "title": "Bibiru: the panema dog",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261202-03",
+     "name": "André Lopes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   }
  }
 }
