@@ -1,7 +1,6 @@
-/* Visit counter: Google Analytics 4 (measurement ID G-P2WE00MSND).
-   Loads only on the public hosts, never on a local copy; Google signals and ad personalisation are off. */
-(()=>{const ID='G-P2WE00MSND',H=location.hostname;
- if(!/(^|\.)indigenouscinemaatlas\.org$/.test(H)&&H!=='jwilliamkennedy.github.io')return;
- const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
- window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
- gtag('js',new Date());gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});})();
+/* Private visit counter. GoatCounter: no cookies, no personal data, and the dashboard is seen only by the account owner.
+   Off until CODE holds the GoatCounter site code (the "xxx" in xxx.goatcounter.com); counts only on the public site. */
+(()=>{const CODE='';
+ if(!CODE||location.hostname!=='jwilliamkennedy.github.io')return;
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+ s.setAttribute('data-goatcounter','https://'+CODE+'.goatcounter.com/count');document.head.appendChild(s);})();
