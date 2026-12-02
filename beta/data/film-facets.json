@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3292,
- "film_entries": 3292,
+ "films_on_public_map": 3294,
+ "film_entries": 3294,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -6536,7 +6536,7 @@
    "families": [
     "Knowledge and Continuity"
    ],
-   "form": null,
+   "form": "Experimental",
    "length": "Short"
   },
   "Q20261115-770-F8": {
@@ -71192,6 +71192,48 @@
    "families": [],
    "form": "Experimental",
    "length": null
+  },
+  "Q20261201-98-F1": {
+   "title": "Yvy Mbyte – em busca do centro da Terra",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261201-98",
+     "name": "Gildo Gomes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-99-F1": {
+   "title": "Yvy Mbyte – em busca do centro da Terra",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261201-99",
+     "name": "Araci da Silva"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
