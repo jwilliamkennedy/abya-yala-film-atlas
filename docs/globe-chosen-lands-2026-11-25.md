@@ -650,3 +650,14 @@ Stylesheet only (`globe-experiment.css?v=121-phone`); the page’s script is unc
 - **A theme’s panel** on a phone: Hide, Expand and × on one line and one height too; nothing else changed.
 - Local run at 390 × 844, 375 × 667 (Spanish) and 320 × 568 (English, Spanish, French): a 16:9 still, a tall poster under a two-line title (53 × 71 on its mat: the worst case), a film with no image, expanded, hidden, a theme chosen. Desktop unchanged.
 - Local tests on the final stylesheet: discovery, input and terrain pass on desktop and phone; the artwork check passes in full; core tests pass; page check 13 pages × 3 widths, 0 problems.
+- Checks on 668ae8b: Site check, Globe acceptance, Globe browser compatibility, Globe terrain and discovery and the Queue tests passed. Two jobs needed a second run. Discovery failed once on the desktop (“grouped star fixtures blocked”: a film panel without a strip, 560 × 360, stood over a star 23 px below its top edge) and passed on the second run with nothing changed; the same step run here has the strip panel open, 25 px clear of that star. The step depends on which panel the thread reading leaves open and is close either way; nothing in this push touches a desktop panel (every new rule is inside a phone media query). The WebKit desktop job was cancelled at 12 minutes and passed on its second run.
+
+## Beta to Main, seventh request (1 Dec, 5:35 pm)
+
+John, 4:43 pm: “All right fix phone; push beta to main after that.” 5:06 pm: “Push beta to main wen done. Confirm main = the .org”.
+
+- Request 2e43a9a; promotion 93435b8 (“Promote approved beta to main site”). Main now serves `globe.js?v=104-lines`, `globe-experiment.css?v=121-phone`, `i18n-20261107.js?v=50-panel`.
+- Carried to Main: the film panel on a desktop and on a phone; the × in the panel’s upper right, Hide and Expand as words; Find first in the bar; no lines from a chosen land; Sherman Alexie off (his page is gone from the root); Tracy Rector in her current words; the Lookout 32 poster.
+- **Main and the .org.** indigenouscinemaatlas.org is built by Cloudflare from this repository’s `main` branch (set up 29 November; the settings are in Cloudflare, nothing in the repository). Each push to `main` starts a Cloudflare build, shown on the commit as “Workers Builds: indigenous-cinema-atlas”.
+- Cloudflare’s build of 93435b8 succeeded at 5:32 pm. Checked from a browser a few minutes later, on indigenouscinemaatlas.org and on www: the Lookout 32 poster is at the root address (it was only under `beta/` before this promotion), and the stylesheet at the root carries tonight’s phone rule (the panel’s buttons at 34 px). The GitHub address gives the same two results.
+- Site check passed on 93435b8 (Main and beta).
