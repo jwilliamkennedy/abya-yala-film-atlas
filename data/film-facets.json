@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3320,
- "film_entries": 3320,
+ "films_on_public_map": 3324,
+ "film_entries": 3324,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -26572,6 +26572,10 @@
     {
      "id": "NEW-28bcdcd1880f",
      "name": "Anpa’o Locke"
+    },
+    {
+     "id": "NEW-985d1807f653",
+     "name": "Lejend Yazzie"
     }
    ],
    "languages": [],
@@ -37506,6 +37510,10 @@
     {
      "id": "DIR-0349",
      "name": "Brit Hensel"
+    },
+    {
+     "id": "NEW-dac4b5cf7107",
+     "name": "Taylor Hensel"
     }
    ],
    "languages": [
@@ -71845,6 +71853,70 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "NEW-d9e2f69c6a40-F1": {
+   "title": "Ojichaag – Spirit Within",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "NEW-7cb1fcf6d3ba-F1": {
+   "title": "Juhwehnni",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-7cb1fcf6d3ba",
+     "name": "Whitney Horne"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "NEW-9927a15b6c97-F1": {
+   "title": "Crow Country: Our Right to Food Sovereignty",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "NEW-9927a15b6c97",
+     "name": "Tsanavi Spoonhunter"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "NEW-9927a15b6c97-F2": {
+   "title": "Holder of the Sky",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-9927a15b6c97",
+     "name": "Tsanavi Spoonhunter"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   }
  }
 }

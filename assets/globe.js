@@ -1485,15 +1485,17 @@ function renderWho(force=false){
   near=el('div','globe-who-near');all=el('div','globe-who-all');all.setAttribute('role','group');all.setAttribute('aria-label','All filmmakers, A to Z');panel.append(field,near,all);
   field.addEventListener('input',()=>{const q=plain(field.value.trim());near.hidden=!!q||!near.childElementCount;let shown=0;for(const sec of all.querySelectorAll('.globe-who-letter')){let any=false;for(const b of sec.querySelectorAll('button')){const ok=!q||b.dataset.plain.includes(q);b.hidden=!ok;if(ok){any=true;shown++;}}sec.hidden=!any;}
    let none=all.querySelector('.globe-who-none');if(!shown&&!none){none=el('p','globe-who-none','No filmmaker by that name.');all.append(none);}if(none)none.hidden=!!shown;});}
- const row=(name,m)=>{const b=button(name,()=>gotoLand(m.at,m.first),'globe-who-land');b.dataset.plain=plain(name);return b;};
+ // A labeled non-Indigenous collaborator keeps the label here too (John, 2 Dec 2026).
+ const row=(name,m)=>{const b=button(name,()=>gotoLand(m.at,m.first),'globe-who-land');b.dataset.plain=plain(name);if(m.collab){b.classList.add('is-collaborator');b.append(el('small','globe-collab-tag','Collaborator (Non-Indigenous)'));}return b;};
+ const whoEntry=(p,f)=>({at:p.id,first:f.id,collab:isCollaborator(A().recordById(f.record))});
  // Every filmmaker on the globe under the filters in force.
  const allKey=filterKey();
- if(force||all.dataset.key!==allKey||!all.childElementCount){all.dataset.key=allKey;const makers=new Map();for(const p of points)for(const f of matchingFilms(p.id))if(f.maker&&!makers.has(f.maker))makers.set(f.maker,{at:p.id,first:f.id});
+ if(force||all.dataset.key!==allKey||!all.childElementCount){all.dataset.key=allKey;const makers=new Map();for(const p of points)for(const f of matchingFilms(p.id))if(f.maker&&!makers.has(f.maker))makers.set(f.maker,whoEntry(p,f));
   const sort=new Intl.Collator(undefined,{sensitivity:'base'}),lead=n=>plain(n).replace(/^[^a-z0-9]+/,''),initial=n=>{const c=lead(n).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#';},names=[...makers.keys()].sort((x,y)=>(initial(x)==='#')-(initial(y)==='#')||sort.compare(lead(x),lead(y)));all.replaceChildren(el('small','globe-who-label','All filmmakers'));let sec=null,letter='';
   for(const name of names){const l=initial(name);if(l!==letter){letter=l;sec=el('div','globe-who-letter');sec.append(el('small',null,l));all.append(sec);}sec.append(row(name,makers.get(name)));}
   field.dispatchEvent(new Event('input'));}
  // The names at the centre of the map, nearest first.
- const centre=new Map();for(const v of landsInView()){for(const f of matchingFilms(v[0].id))if(f.maker&&!centre.has(f.maker))centre.set(f.maker,{at:v[0].id,first:f.id});if(centre.size>=5)break;}
+ const centre=new Map();for(const v of landsInView()){for(const f of matchingFilms(v[0].id))if(f.maker&&!centre.has(f.maker))centre.set(f.maker,whoEntry(v[0],f));if(centre.size>=5)break;}
  const rows=[...centre].slice(0,5),key=JSON.stringify([rows.map(r=>r[0]),allKey]);if(key===whoKey&&near.childElementCount)return;whoKey=key;
  near.replaceChildren();if(rows.length){near.append(el('small','globe-who-label','At the centre of the map'));for(const [name,m] of rows)near.append(row(name,m));}near.hidden=!rows.length||!!field.value.trim();
 }
