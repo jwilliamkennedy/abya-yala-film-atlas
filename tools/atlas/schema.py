@@ -163,7 +163,7 @@ ON_MAP = ['Map Ready', 'Discovery · credit supported', 'Discovery · directing 
 LEAD_STATUSES = ['Discovery · review pending', 'Candidate', 'Verification Needed']
 QUEUE_ACTIONS = ['add filmmaker', 'add film', 'correct', 'remove', 'lead']
 QUEUE_STATUSES = ['new', 'needs more', 'accepted', 'rejected', 'merged', 'removed']  # merged / removed are set by merge.py
-ENTITIES = ['Person', 'Collective']
+ENTITIES = ['Person', 'Collective', 'Collaborator (non-Indigenous)']
 
 def dumps(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':'))  # key order kept as recorded

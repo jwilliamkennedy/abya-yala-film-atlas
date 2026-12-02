@@ -1728,3 +1728,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls :is(.globe-expand-encounter,.globe-collapse-belt){padding:4px!important;font-size:11.5px!important}
  #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-belt-controls>#globe-close-encounter{width:30px!important;min-width:30px!important}
 }
+
+/* Non-Indigenous collaborators credited with a named community: an amber band and a label. */
+#globe-encounter .globe-maker-card.is-collaborator{border-left:4px solid #d9a25a;background:#d9a25a12}
+#globe-encounter .globe-collab-tag{display:inline-block;margin:0 0 3px;padding:1px 6px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 9px/1.5 "Atlas Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}

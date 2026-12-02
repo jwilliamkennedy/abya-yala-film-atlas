@@ -3482,3 +3482,7 @@ header .ui-lang select{font:inherit;font-size:13px;min-height:30px;padding:0 6px
 
 /* atlas mark: meridian lightens in the night theme */
 :root[data-reading-theme=night] .brand .brand-mark .meridian,:root[data-theme=dark] .brand .brand-mark .meridian{stroke:#8fb0c6}
+
+/* Non-Indigenous collaborators credited with a named community: an amber band and a label. */
+.maker-dossier.is-collaborator{border-left:4px solid #d9a25a;padding-left:12px}
+.maker-dossier.is-collaborator .dossier-eyebrow{background:#d9a25a;color:#1b1a14;padding:1px 6px;border-radius:2px;font-weight:600}

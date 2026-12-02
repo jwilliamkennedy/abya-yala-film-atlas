@@ -1896,7 +1896,7 @@ function applyPanelShift(){const p=$('#globe-encounter');if(!p)return;if(panelSh
 const WIDE_PANEL=matchMedia('(min-width:761px) and (min-height:620px)');let actsWatch=null;
 // The totals under the title (John, 1 Dec: "restore film counts"). The flat map counts them from its own list and the rail keeps what it last read there; a first visit to the globe had none.
 // They are counted here the same way (one row per work, co-directed films once) and handed to the rail.
-function titleCounts(){try{const R=A()?.allRecords?.(),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
+function titleCounts(){try{const R=A()?.allRecords?.()?.filter(r=>!isCollaborator(r)),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
  try{localStorage.setItem('atlas-counts',JSON.stringify(c));}catch{}
  const rail=document.querySelector('#atlas-rail');if(!rail)return;const put=(q,t)=>rail.querySelectorAll(q).forEach(e=>{if(e.textContent!==t)e.textContent=t;});put('[data-rail-n="films"]',c[0]);put('[data-rail-n="makers"]',c[1]);const row=rail.querySelector('.rail-count');if(row)row.hidden=false;}catch{}}
 titleCounts();addEventListener('load',()=>setTimeout(titleCounts,0));
@@ -2017,12 +2017,14 @@ function filmStrip(films,oldStrip=null){
  row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);reveal(track);return strip;
 }
 function makerProfile(id){return new URL('maker/'+encodeURIComponent(id)+'.html',document.baseURI).href;}
+// A non-Indigenous director credited with a named Indigenous community (John, 1 Dec 2026): shown on that community's land with a label and a band, never counted as an Indigenous filmmaker.
+function isCollaborator(r){return /^collaborator/i.test(String(r?.entity||''));}
 function recordedAffiliation(id){
  const row=C().globeMakerMetadata(id),r=A().recordById(id);
  const nation=row?row.nation:r?.nation||'',community=row?row.community:r?.community||'';
  const fields=[...new Set([nation,community].filter(x=>typeof x==='string'&&x.trim()))];
  if(fields.some(x=>/\b(?:confirm|unverified|needs verification|surname;|check identity)\b/i.test(x)))return 'Affiliation under review';
- return fields.join(' · ');
+ return isCollaborator(r||row)?'Works with '+fields.join(' · '):fields.join(' · ');
 }
 // How the affiliation is known, in the record's own word for it (affiliation_basis). The note after the dash stays in the record; nothing is said of a record under review.
 const BASIS_WORDS={'own words':'In their own words','membership or citizenship':'Membership or citizenship','biography or programme':'From a biography or programme','heritage or descent':'Heritage or descent','collective':'A collective'};
@@ -2035,7 +2037,7 @@ function creditRole(credit){
  const said=detail.split(/\s*[(;]/)[0].trim();return said&&!NOT_A_ROLE.test(said)?said.charAt(0).toUpperCase()+said.slice(1):'';
 }
 function affiliationBasis(id){
- const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||!said||said==='Affiliation under review')return '';
+ const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||isCollaborator(row)||isCollaborator(A().recordById(id))||!said||said==='Affiliation under review')return '';
  return BASIS_WORDS[String(row.affiliation_basis||'').split(/\s+[—–-]\s+/)[0].trim().toLowerCase()]||'';
 }
 function communityMakers(films,land){
@@ -2050,12 +2052,13 @@ function filmmakerPicker(films,land){
  let mounted=false;d.addEventListener('toggle',()=>{if(!d.open||mounted)return;mounted=true;
  for(const maker of groups){
   const row=C().globeMakerMetadata(maker.id),r=A().recordById(maker.id),ref=A().recordLandReferences(maker.id).find(v=>v.id===land),card=el('details','globe-maker-card'),head=el('summary'),copy=el('span','globe-list-copy');
+  const collab=isCollaborator(r||row);if(collab){card.classList.add('is-collaborator');copy.append(el('small','globe-collab-tag','Collaborator (non-Indigenous)'));}
   copy.append(el('strong',null,maker.name));
   const affiliation=recordedAffiliation(maker.id);if(affiliation)copy.append(el('small','globe-maker-affiliation',affiliation));{const how=affiliationBasis(maker.id);if(how)copy.append(el('small','globe-maker-basis',how));}
   copy.append(el('small',null,countLabel(maker.works,'matching film')+' · '+countLabel(new Set((r?.films||[]).map(v=>v.id)).size,'film')+' in Atlas'));
   head.append(copy);card.append(head);
   if(ref)card.append(el('small','globe-maker-evidence',ref.status==='sourced'?'Sourced land association':'Provisional land association'));
-  const actions=el('div','globe-maker-actions'),profile=externalLink(row?.entity==='Collective'?'Collective profile ↗':'Director profile ↗',makerProfile(maker.id)),source=externalLink('Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
+  const actions=el('div','globe-maker-actions'),profile=externalLink(row?.entity==='Collective'?'Collective profile ↗':'Director profile ↗',makerProfile(maker.id)),source=externalLink(collab?'Collaboration source ↗':'Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
   if(row?.source_1_quote)card.append(el('blockquote','globe-maker-quote',row.source_1_quote));
   const works=el('div','globe-maker-works');card.append(works);
   let rendered=false;card.addEventListener('toggle',()=>{if(!card.open||rendered)return;rendered=true;for(const work of maker.credits){const idx=films.findIndex(x=>x.id===work.id),b=button('',()=>{if(!settled)return;filmOffset=idx;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');b.dataset.makerFilm=work.id;const info=el('span','globe-list-copy');info.append(el('strong',null,work.title));if(work.year)info.append(el('small',null,String(work.year)));b.append(thumbnail(work),info);works.append(b);}

@@ -19,7 +19,7 @@ L = {
     'country code': ['USA', 'CAN'],
     'form': ['Documentary'],
     'length': ['Short'],
-    'entity': ['Person', 'Collective'],
+    'entity': ['Person', 'Collective', 'Collaborator (non-Indigenous)'],
     'credit role': ['Director', 'Co-director'],
     'affiliation basis': ['Own words', 'Biography or programme'],
     'country basis': ['Catalogue or programme country'],
