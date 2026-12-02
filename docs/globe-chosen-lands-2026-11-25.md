@@ -716,3 +716,11 @@ Research repo: commit 3ec0b95; merges 5ab4d43 (8 films added, 17 corrected, 1 cr
 - The Queue’s proposals and leads files now hold no open rows.
 - Not done: the scratch branch `ci-browser-check` (the reading list, private repo) could not be deleted from here; the proxy refused the deletion.
 - Site check, Globe acceptance, Globe terrain and discovery and the Queue tests passed on 338df69. Promoted to Main as the ninth request, on John’s word of 7:08 pm (“push stragglers”).
+
+## Two records off: NunatuKavut and Natchitoches (2 Dec, 2:05 am, beta, then Main)
+
+John, 2 Dec, asked whether any records rest on disputed groups; on the two named, 1:51 am: “Yes.” (remove from beta and main).
+
+- **Taken off** (research repo 75e2a5b, rows of 2 Dec in `proposals-a-l.csv`, each noting that it records John's decision and is not a finding about the filmmaker; beta rebuilt at c6f24e8, “removed: 2”): Jerry Thevenet, shown as “NunatuKavut Inuit” (one film, Sedna, Empress of the Sea), and Clément Lagouarde, shown as “Natchitoches” (four films). The records and their sources stay in the Queue history.
+- Their two filmmaker pages are deleted from the beta by hand, since the builder leaves a page behind.
+- Left for John, named but not removed: Littlebear Sanchez (“Lipan Apache”, no tribe named) and Susan Spain (“Lenape”, no nation named).
