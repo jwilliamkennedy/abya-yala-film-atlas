@@ -1,0 +1,65 @@
+/* Type scale for the globe interface (audit, Dec 1 2026).
+   Sans (Atlas Sans / Karla): 11 caps and meta · 12.5 secondary · 14.5 primary
+   Serif (Georgia): 16 lists and strip titles · 21 panel heading · 24 film title
+   Loaded last so it settles sizes that earlier layers left scattered. */
+
+/* Karla 500 was used across the interface but never declared, so it fell back to 400. */
+@font-face{font-family:'Atlas Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts72/karla-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atlas Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts72/karla-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--t-xs:11px;--t-sm:12.5px;--t-md:14.5px;--t-serif-s:16px;--t-serif-m:21px;--t-serif-l:24px}
+
+/* 1. One sans family: system-ui had leaked into the footer, status line, strip credits, counters and theme chips. */
+html body #atlas-rotational-globe:not(#_) :is(.globe-footer,.globe-footer *,#globe-status,.globe-strip-maker,.globe-strip-position,.globe-strip-heading .globe-cycle,#globe-close-encounter,.globe-film-themes button,#globe-csv-status,#globe-encounter .globe-source-group,#globe-encounter .globe-source-group *,#globe-encounter .globe-association,#globe-encounter .globe-encounter-evidence,#globe-encounter .globe-encounter-evidence *){font-family:var(--ui-sans)!important}
+
+/* 2. Small capitals labels: one size, weight and tracking everywhere. */
+html body #atlas-rotational-globe:not(#_) :is(#globe-who-panel .globe-who-label,#globe-find-panel>label,.globe-pill-label,.globe-more-native>label,.globe-collection-settings>label,.globe-catalog-filters>label,#globe-encounter .globe-source-label){font-size:var(--t-xs)!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase}
+html body #atlas-rotational-globe:not(#_) :is(.globe-years-ticks span,#globe-csv-status){font-size:var(--t-xs)!important}
+
+/* 3. Secondary controls at 12.5. */
+html body #atlas-rotational-globe:not(#_) :is(.globe-catalog-filters>summary,.globe-collection-settings>summary,#globe-new-thread,.globe-settings-actions button,#globe-constellate-draw){font-size:var(--t-sm)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-encounter-actions>a,.globe-encounter-actions>button,.globe-section-label){font-size:var(--t-sm)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-film-themes button{font-size:var(--t-sm)!important;font-weight:500}
+
+/* 4. Filmmakers list: one serif size for both the centre names and A–Z. */
+html body #atlas-rotational-globe:not(#_) #globe-who-panel button.globe-who-land{font-size:var(--t-serif-s)!important}
+
+/* 5. Film panel on desktop: byline at primary size, strip titles on the serif list size, credits at 12.5. */
+@media (min-width:901px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-film-byline,.globe-film-byline a){font-size:var(--t-md)!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-item .globe-strip-title{font-size:var(--t-serif-s)!important;line-height:1.25}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-item .globe-strip-maker{font-size:var(--t-sm)!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-director-affiliation,.globe-film-facts,.globe-strip-position){font-size:var(--t-sm)!important}
+}
+
+/* 6. Phone: nothing readable below 11, affiliation level with the facts line. */
+@media (max-width:900px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-director-affiliation{font-size:12px!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-position{font-size:var(--t-xs)!important}
+}
+
+/* 7. Top bar: equal space between the words rather than equal boxes, so Find–Filmmakers and Themes–Genres no longer read as different gaps. */
+html body #atlas-rotational-globe:not(#_):not([data-layout=compact]) .globe-guide .globe-primary{display:flex!important}
+html body #atlas-rotational-globe:not(#_):not([data-layout=compact]) .globe-guide .globe-primary button:not([data-tucked]){flex:1 1 auto!important;width:auto!important;padding:0 12px!important}
+
+/* ---- Layout pass (Dec 1 2026) ---- */
+
+/* 8. One way to move through films: the side arrows (and ←/→, PageUp/PageDown, swipe). The header « » duplicated them. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-heading .globe-cycle{display:none!important}
+
+/* 9. Theme view: the theme names the panel across the top and the films take the full width — no empty left column, no second "Films" heading. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only]:not([data-collapsed=true]){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "strip"!important;grid-template-rows:auto auto!important;height:auto!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-encounter-heading{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:baseline;gap:14px;width:auto!important;min-height:0!important;padding-right:48px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-encounter-heading>*{width:auto!important;margin:0!important;flex:none!important;white-space:nowrap}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel .globe-strip-track{padding-top:14px!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel .globe-strip-heading{display:none!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel{width:auto!important}
+
+/* 10. Desktop: the panel runs from the gutter to the map controls, so its right edge lines up with them at every width; the films stay centred inside. */
+@media (min-width:761px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]{--box-w:calc(100% - 3 * var(--globe-gutter) - 46px)!important;left:var(--globe-gutter)!important;width:var(--box-w)!important;max-width:none!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true] .globe-strip-track{justify-content:safe center!important}
+}
+
+/* 11. Bottom row: actions (boxed) and sections (text) are two kinds of thing; a hairline now separates them. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{background:linear-gradient(var(--p-line),var(--p-line)) no-repeat;background-size:1px 20px;background-position:calc(max(272px,calc(var(--acts-w,260px) + 14px)) - 9px) calc(50% + 4px)}

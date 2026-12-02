@@ -141,7 +141,7 @@ try{(function(){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
 
  // Ledger: distinct films (co-directed works counted once), filmmakers and collectives, countries.
- const R=A.allRecords(),works=new Set(),peoples=new Set();
+ const R=A.allRecords().filter(r=>!/^collaborator/i.test(r.entity||'')),works=new Set(),peoples=new Set(); // labeled non-Indigenous collaborators are not counted
  for(const r of R){if(window.ATLAS_ON_MAP.has(r.status))try{for(const e of A.recordLandReferences(r.id))if(e.mapped)peoples.add(e.id);}catch{}for(const f of r.films||[]){const t=norm(f.title).split(' = ')[0];if(t)works.add(t+'|'+(f.year||''));}}
  // 2026-11-09: the film total is the Films list's own count (one row per work, co-directed films once).
  let filmTotal=works.size;try{const W=window.AtlasArtwork;if(W&&W.groupCredits)filmTotal=W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length;}catch{}

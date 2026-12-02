@@ -978,7 +978,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
    if(warmedArtwork.size>=8)break;
    const source=C().sourceImage(f);if(!artSizes.canWarm(source)||warmedArtwork.has(source))continue;
    let url;try{url=new URL(source,location.href);if(!['http:','https:'].includes(url.protocol))continue;}catch{continue;}
-   const image=new Image();image.fetchPriority='low';image.decoding='async';image.referrerPolicy='strict-origin-when-cross-origin';
+   const image=new Image();image.fetchPriority='low';image.decoding='async';image.referrerPolicy='no-referrer';
    let timer,finished=false;const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);image.onload=image.onerror=null;warmedArtwork.delete(source);if(!active||closed)return;if(ok)artSizes.remember(source,image.naturalWidth,image.naturalHeight);else artSizes.fail(source);};
    image.onload=()=>finish(true);image.onerror=()=>finish(false);warmedArtwork.set(source,image);timer=setTimeout(()=>finish(false),12000);image.src=url.href;
   }
@@ -991,7 +991,7 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   container.replaceChildren();container.hidden=true;
   if(!source){container.dataset.artState='missing';return;}
   let url;try{url=new URL(source,location.href);if(!['http:','https:'].includes(url.protocol))throw Error('invalid image');}catch{container.dataset.artState='missing';return;}
-  const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.loading='eager';img.fetchPriority=kind==='feature'?'high':kind==='emergent'?'auto':'low';img.referrerPolicy='strict-origin-when-cross-origin';
+  const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.loading='eager';img.fetchPriority=kind==='feature'?'high':kind==='emergent'?'auto':'low';img.referrerPolicy='no-referrer';
   let timer=0,finished=false;
   const measure=()=>{
    if(finished||!img.naturalWidth||!img.naturalHeight)return;finished=true;clearTimeout(timer);
@@ -1116,7 +1116,7 @@ function stageEntries(land,film){
 }
 function closeGlobePlayer(){const d=globePlayer;if(!d)return;const trigger=playerReturn;playerReturn=null;globePlayer=null;stage=null;setTimeout(updateThumbs,0);d.querySelector('iframe')?.removeAttribute('src');if(d.open)d.close();d.remove();host?.classList.remove('has-stage');if(!active)return;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});else($('#globe-encounter .globe-theme-reel .globe-strip-item[aria-current=true]')||$('#globe-encounter .globe-film-title')||(liveReady?live.getCanvas():canvas))?.focus({preventScroll:true});}
 function stageInitials(title){return String(title||'').split(/[\s/]+/).filter(w=>/^[\p{L}\p{N}]/u.test(w)).slice(0,2).map(w=>[...w][0].toUpperCase()).join('')||'·';}
-function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
+function stageThumb(f){const frame=el('span','globe-stage-thumb'),source=C().sourceImage(f),blank=()=>frame.replaceChildren(el('i',null,stageInitials(f.title)));let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}if(!url){blank();return frame;}const img=el('img');img.alt='';img.decoding='async';img.loading='lazy';img.draggable=false;img.referrerPolicy='no-referrer';img.addEventListener('error',blank,{once:true});frame.append(img);img.src=url;return frame;}
 function stageStep(delta,play=false){
  if(!stage)return;const entries=stageEntries(stage.land,stage.film),i=entries.findIndex(v=>v.film.id===stage.film.id);
  if(i<0||entries.length<2)return;const next=entries[(i+delta+entries.length)%entries.length];
@@ -1143,7 +1143,7 @@ function renderStage(focus=''){
  else{
   const source=C().sourceImage(film),blank=()=>{media.replaceChildren(el('span','globe-stage-initials',stageInitials(film.title)));media.dataset.art='none';};
   let url='';try{const u=new URL(source,location.href);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}
-  if(!url)blank();else{const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('load',()=>{media.dataset.art=img.naturalWidth/img.naturalHeight<.86?'portrait':'landscape';},{once:true});img.addEventListener('error',blank,{once:true});
+  if(!url)blank();else{const img=el('img');img.alt='';img.decoding='async';img.draggable=false;img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{media.dataset.art=img.naturalWidth/img.naturalHeight<.86?'portrait':'landscape';},{once:true});img.addEventListener('error',blank,{once:true});
    // Artwork stays where it is published: shown small, and linked back to the page it comes from.
    const page=externalLink('',row.image_page||row.film_source||'','globe-stage-art');if(page){page.setAttribute('aria-label','Image source for '+film.title);page.append(img);media.append(page);}else media.append(img);media.dataset.art='loading';img.src=url;
    if(viewing?.kind==='play'){const go=button('',()=>showInStage(film,s.land,true),'globe-stage-playmark');go.setAttribute('aria-label','Play '+film.title);go.append(el('span',null,'▶'));media.append(go);}}
@@ -1164,7 +1164,7 @@ function renderStage(focus=''){
  copy.append(actions);
  const terms=C().terms(film);if(terms.length){const themes=el('div','globe-stage-themes');for(const t of terms.slice(0,6))themes.append(button(t,()=>{closeGlobePlayer();C().showThemeLens([t]);filmOffset=0;sync();}));copy.append(themes);}
  if(s.land){const ref=A().recordLandReferences(film.record).find(r=>r.id===s.land),note=el('p','globe-stage-note',ref?.status==='sourced'?'Documented land association':'Provisional land association'),why=externalLink(ref?.source?'Source ↗':'How this is recorded ↗',ref?.source||creditProfile(film));if(why){note.append(document.createTextNode(' · '),why);}copy.append(note);}
- if(!s.playing&&row.image_credit&&media.dataset.art!=='none')copy.append(el('p','globe-stage-note','Image: '+row.image_credit));
+ if(!s.playing&&(row.image_credit||row.image_page)&&media.dataset.art!=='none'){const note=el('p','globe-stage-note','Image: '),label=row.image_credit||new URL(row.image_page).hostname.replace(/^www\./,''),src=row.image_page&&externalLink(label+' ↗',row.image_page);note.append(src||document.createTextNode(label));copy.append(note);}
  body.append(media,copy);d.append(body);
  // More to watch from the same land, in the order of the land's films.
  const more=films.filter(f=>f.id!==film.id&&viewingOf(f)?.kind==='play');
@@ -1613,7 +1613,7 @@ function turnStill(){
  for(let i=0;i<farShown.length;i++){
   const id=farShown[(stillCursor+i)%farShown.length],list=farLists.get(id)||[];if(list.length<2)continue;
   stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
-  img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
+  img.referrerPolicy='no-referrer';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
   img.onerror=()=>{thumbTurn.set(id,turn);};
   try{img.src=new URL(C().sourceImage(next),location.href).href;}catch{}
   return;
@@ -1658,7 +1658,7 @@ function updateThumbs(){
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
   const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
-  const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
+  const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>b.classList.add('is-ready');img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
   // Far off the caption is the film and who made it; close in, where the still stands on its land, it also names the land.
   const cap=el('span','globe-map-thumb-title');cap.append(el('strong',null,film.title),el('small',null,far||citedLook?[film.maker,citedLook&&n>1?n+' cited':''].filter(Boolean).join(' · '):p.name+(n>1?' · '+n+(starsOnly?' collected':' films'):'')));b.append(cap);
@@ -1896,7 +1896,7 @@ function applyPanelShift(){const p=$('#globe-encounter');if(!p)return;if(panelSh
 const WIDE_PANEL=matchMedia('(min-width:761px) and (min-height:620px)');let actsWatch=null;
 // The totals under the title (John, 1 Dec: "restore film counts"). The flat map counts them from its own list and the rail keeps what it last read there; a first visit to the globe had none.
 // They are counted here the same way (one row per work, co-directed films once) and handed to the rail.
-function titleCounts(){try{const R=A()?.allRecords?.(),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
+function titleCounts(){try{const R=A()?.allRecords?.()?.filter(r=>!isCollaborator(r)),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
  try{localStorage.setItem('atlas-counts',JSON.stringify(c));}catch{}
  const rail=document.querySelector('#atlas-rail');if(!rail)return;const put=(q,t)=>rail.querySelectorAll(q).forEach(e=>{if(e.textContent!==t)e.textContent=t;});put('[data-rail-n="films"]',c[0]);put('[data-rail-n="makers"]',c[1]);const row=rail.querySelector('.rail-count');if(row)row.hidden=false;}catch{}}
 titleCounts();addEventListener('load',()=>setTimeout(titleCounts,0));
@@ -2017,12 +2017,14 @@ function filmStrip(films,oldStrip=null){
  row.append(prev,track,next);strip.append(head,row);decorateDock(track);installDock(track);reveal(track);return strip;
 }
 function makerProfile(id){return new URL('maker/'+encodeURIComponent(id)+'.html',document.baseURI).href;}
+// A non-Indigenous director credited with a named Indigenous community (John, 1 Dec 2026): shown on that community's land with a label and a band, never counted as an Indigenous filmmaker.
+function isCollaborator(r){return /^collaborator/i.test(String(r?.entity||''));}
 function recordedAffiliation(id){
  const row=C().globeMakerMetadata(id),r=A().recordById(id);
  const nation=row?row.nation:r?.nation||'',community=row?row.community:r?.community||'';
  const fields=[...new Set([nation,community].filter(x=>typeof x==='string'&&x.trim()))];
  if(fields.some(x=>/\b(?:confirm|unverified|needs verification|surname;|check identity)\b/i.test(x)))return 'Affiliation under review';
- return fields.join(' · ');
+ return isCollaborator(r||row)?'Works with '+fields.join(' · '):fields.join(' · ');
 }
 // How the affiliation is known, in the record's own word for it (affiliation_basis). The note after the dash stays in the record; nothing is said of a record under review.
 const BASIS_WORDS={'own words':'In their own words','membership or citizenship':'Membership or citizenship','biography or programme':'From a biography or programme','heritage or descent':'Heritage or descent','collective':'A collective'};
@@ -2035,7 +2037,7 @@ function creditRole(credit){
  const said=detail.split(/\s*[(;]/)[0].trim();return said&&!NOT_A_ROLE.test(said)?said.charAt(0).toUpperCase()+said.slice(1):'';
 }
 function affiliationBasis(id){
- const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||!said||said==='Affiliation under review')return '';
+ const row=C().globeMakerMetadata(id),said=recordedAffiliation(id);if(!row||isCollaborator(row)||isCollaborator(A().recordById(id))||!said||said==='Affiliation under review')return '';
  return BASIS_WORDS[String(row.affiliation_basis||'').split(/\s+[—–-]\s+/)[0].trim().toLowerCase()]||'';
 }
 function communityMakers(films,land){
@@ -2050,12 +2052,13 @@ function filmmakerPicker(films,land){
  let mounted=false;d.addEventListener('toggle',()=>{if(!d.open||mounted)return;mounted=true;
  for(const maker of groups){
   const row=C().globeMakerMetadata(maker.id),r=A().recordById(maker.id),ref=A().recordLandReferences(maker.id).find(v=>v.id===land),card=el('details','globe-maker-card'),head=el('summary'),copy=el('span','globe-list-copy');
+  const collab=isCollaborator(r||row);if(collab){card.classList.add('is-collaborator');copy.append(el('small','globe-collab-tag','Collaborator (Non-Indigenous)'));}
   copy.append(el('strong',null,maker.name));
   const affiliation=recordedAffiliation(maker.id);if(affiliation)copy.append(el('small','globe-maker-affiliation',affiliation));{const how=affiliationBasis(maker.id);if(how)copy.append(el('small','globe-maker-basis',how));}
   copy.append(el('small',null,countLabel(maker.works,'matching film')+' · '+countLabel(new Set((r?.films||[]).map(v=>v.id)).size,'film')+' in Atlas'));
   head.append(copy);card.append(head);
   if(ref)card.append(el('small','globe-maker-evidence',ref.status==='sourced'?'Sourced land association':'Provisional land association'));
-  const actions=el('div','globe-maker-actions'),profile=externalLink(row?.entity==='Collective'?'Collective profile ↗':'Director profile ↗',makerProfile(maker.id)),source=externalLink('Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
+  const actions=el('div','globe-maker-actions'),profile=externalLink(row?.entity==='Collective'?'Collective profile ↗':'Director profile ↗',makerProfile(maker.id)),source=externalLink(collab?'Collaboration source ↗':'Identity source ↗',row?.source_1_url||''),association=externalLink('Land association source ↗',ref?.source||'');if(profile)actions.append(profile);if(source)actions.append(source);if(association&&association.href!==source?.href)actions.append(association);actions.append(participationLink({maker:maker.id,land,name:maker.name}));card.append(actions);
   if(row?.source_1_quote)card.append(el('blockquote','globe-maker-quote',row.source_1_quote));
   const works=el('div','globe-maker-works');card.append(works);
   let rendered=false;card.addEventListener('toggle',()=>{if(!card.open||rendered)return;rendered=true;for(const work of maker.credits){const idx=films.findIndex(x=>x.id===work.id),b=button('',()=>{if(!settled)return;filmOffset=idx;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');b.dataset.makerFilm=work.id;const info=el('span','globe-list-copy');info.append(el('strong',null,work.title));if(work.year)info.append(el('small',null,String(work.year)));b.append(thumbnail(work),info);works.append(b);}
@@ -2133,7 +2136,7 @@ function drawEncounter(){
   const copy=el('div','globe-feature-copy'),title=button(film.title,()=>previewFromGlobe(film,primary.id,title),'globe-film-title');title.title=film.title;
   const work=C().globeMetadata(film)?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film),format=facet.f||work?.weaveForm||work?.medium;
   const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?work.runtimeMinutes+' min':'';
-  const byline=el('small','globe-film-byline'),director=externalLink(film.maker,makerProfile(film.record),'globe-director-link');if(director)byline.append(director);else byline.append(document.createTextNode(film.maker));if(film.year)byline.append(document.createTextNode(' · '+film.year));copy.append(title,byline);const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('small','globe-director-affiliation',affiliation));
+  const byline=el('small','globe-film-byline'),director=externalLink(film.maker,makerProfile(film.record),'globe-director-link');if(director)byline.append(director);else byline.append(document.createTextNode(film.maker));if(film.year)byline.append(document.createTextNode(' · '+film.year));if(isCollaborator(A().recordById(film.record))){copy.classList.add('is-collaborator');copy.append(title,el('small','globe-collab-tag','Collaborator (Non-Indigenous)'),byline);}else copy.append(title,byline);const affiliation=recordedAffiliation(film.record);if(affiliation)copy.append(el('small','globe-director-affiliation',affiliation));
   const spoken=(Array.isArray(facet.l)?facet.l:[]).join(', ');const facts=[format,length,runtime,spoken].filter(Boolean).join(' · '),role=creditRole(work?.credit);if(facts||role){const line=el('small','globe-film-facts');if(role)line.append(el('span','globe-stage-role',role));line.append(document.createTextNode((role&&facts?' · ':'')+facts));copy.append(line);}const evidence=el('div','globe-encounter-evidence');evidence.append(assoc);const associationLink=externalLink('Source ↗',ref?.source||'');if(associationLink)evidence.append(associationLink);
   const {actions,profile,external}=encounterLinks(film,work);const actionRow=el('div','globe-encounter-actions');for(const a of [...actions.children])if(a.classList.contains('globe-view-link'))actionRow.append(a);
   const inThread=store()?.activeThread().items.includes(film.id),collect=button(inThread?'Cited':'＋ Cite',()=>collectFilm(film,primary.id),'globe-collect-film');collect.id='globe-collect-film';collect.disabled=!!inThread;actionRow.append(collect);if(external&&!actionRow.querySelector('.globe-view-link'))actionRow.append(external.cloneNode(true));const link=button('Link',()=>{if(!settled||featured?.film.id!==film.id)return;pickLink(film.id);updateCollectButton();if(linkTo&&menuMode!=='collection')setMenu('collection');else if(linkFrom&&!linkTo){collectionNotice='Now find and cite a second film.';if(menuMode==='collection')setMenu('');renderCollection(true);}},'globe-connect-featured');link.id='globe-connect-featured';link.hidden=true;actionRow.append(link);
