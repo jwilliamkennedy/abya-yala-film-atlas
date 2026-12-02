@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3322,
- "film_entries": 3322,
+ "films_on_public_map": 3320,
+ "film_entries": 3320,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -18067,7 +18067,7 @@
   },
   "FILM-0136": {
    "title": "Raa: Plantas de sabiduría para armonizar el mundo",
-   "year": null,
+   "year": 2020,
    "makers": [
     {
      "id": "DIR-0190",
@@ -27776,22 +27776,6 @@
    ],
    "form": "Documentary",
    "length": "Short"
-  },
-  "NEW-3793ef943e83-QMf68a2a": {
-   "title": "Rufina mujer de barro",
-   "year": null,
-   "makers": [
-    {
-     "id": "NEW-3793ef943e83",
-     "name": "Concepción Vásquez"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
   },
   "NEW-14e5329ab65b-WORK-1": {
    "title": "Guia Toó (Powerful Mountain)",
@@ -63586,27 +63570,6 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": "Short"
-  },
-  "Q20261123-01-F1": {
-   "title": "RA",
-   "year": 2020,
-   "makers": [
-    {
-     "id": "Q20261123-01",
-     "name": "Nelly Kuiru Castro"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Elders and Knowledge",
-    "Cosmology and Origin Stories"
-   ],
-   "primary_theme": "Elders and Knowledge",
-   "families": [
-    "Knowledge and Continuity"
-   ],
    "form": null,
    "length": "Short"
   },
