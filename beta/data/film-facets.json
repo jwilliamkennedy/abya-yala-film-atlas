@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3267,
- "film_entries": 3267,
+ "films_on_public_map": 3274,
+ "film_entries": 3274,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 231
+    "films": 236
    },
    {
     "label": "Spanish",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 58
+    "films": 60
    },
    {
     "label": "Portuguese",
@@ -516,7 +516,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 21
+    "films": 22
    },
    {
     "label": "Vietnamese",
@@ -558,7 +558,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Ika (Arhuaco)",
@@ -600,7 +600,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 2
+    "films": 3
    },
    {
     "label": "Wayuunaiki",
@@ -726,7 +726,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 5
+    "films": 6
    },
    {
     "label": "German",
@@ -6598,7 +6598,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=5357"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -13472,7 +13482,17 @@
      "name": "Tasha Hubbard"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://canfilmday.ca/film/7-minutes/"
+    }
+   ],
    "themes": [
     "Women and Gender"
    ],
@@ -16272,7 +16292,44 @@
      "name": "Francisco Huichaqueo Pérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=10267"
+    },
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=10267"
+    },
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=10267"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=10267"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Linguistic Preservation",
@@ -16284,7 +16341,7 @@
     "Lives and Relations"
    ],
    "form": null,
-   "length": null
+   "length": "Feature"
   },
   "FILM-0105": {
    "title": "Ofrenda floral",
@@ -21394,11 +21451,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Youth",
+    "Urban Indigeneity",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Urban Indigeneity",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "FILM-0214": {
    "title": "Muu Palaa: La abuela mar",
@@ -27103,6 +27167,77 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261126-94302-F1": {
+   "title": "Donut",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-ed3c2611e1a6",
+     "name": "Charine Pilar Gonzales"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261126-94303-F1": {
+   "title": "Turn Around",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-ed3c2611e1a6",
+     "name": "Charine Pilar Gonzales"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261126-94304-F1": {
+   "title": "Bear News",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "NEW-ed3c2611e1a6",
+     "name": "Charine Pilar Gonzales"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261126-94305-F1": {
+   "title": "Clay & Earth (What Ignites You?)",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "NEW-ed3c2611e1a6",
+     "name": "Charine Pilar Gonzales"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Hybrid",
+   "length": "Short"
+  },
   "NEW-dc664128300b-WORK-1": {
    "title": "Confluence",
    "year": 2025,
@@ -29476,14 +29611,33 @@
   },
   "NEW-70c811ab5f63-WORK-1": {
    "title": "Moon Noonk Edouard",
-   "year": null,
+   "year": 2026,
    "makers": [
     {
      "id": "NEW-70c811ab5f63",
      "name": "Jessie Ray Short"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/"
+    }
+   ],
    "themes": [
     "Memory and Oral History",
     "Kinship"
@@ -29877,7 +30031,17 @@
      "name": "Kile M. George"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/"
+    }
+   ],
    "themes": [
     "Justice, Truth and Reconciliation",
     "Youth"
@@ -33318,22 +33482,6 @@
    "form": null,
    "length": null
   },
-  "LEAD-20261014-002-WORK-01": {
-   "title": "Fique Viva",
-   "year": null,
-   "makers": [
-    {
-     "id": "LEAD-20261014-002",
-     "name": "Brisa Flow"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Music Video",
-   "length": null
-  },
   "LEAD-20261014-003-WORK-01": {
    "title": "Mura em Marcha",
    "year": 2021,
@@ -35591,7 +35739,17 @@
      "name": "Gerardo Berrocal"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://miradanativa.org/en/pelicula/admongen-mapuche-life-in-wallmapu-ep-5-david-nahuelhual-werken/"
+    }
+   ],
    "themes": [
     "Elders and Knowledge"
    ],
@@ -36692,6 +36850,22 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
+   "length": "Short"
+  },
+  "RESEARCH-FILM-20261031-0012-01": {
+   "title": "La nuera tortolita",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0012",
+     "name": "APAK"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
    "length": "Short"
   },
   "RESEARCH-FILM-20261031-0054-01": {
@@ -46315,6 +46489,38 @@
    "primary_theme": null,
    "families": [],
    "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261126-9951-F2": {
+   "title": "Tune Up",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-eb8552ed354b",
+     "name": "Stefan Perez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261126-9951-F3": {
+   "title": "Poster Child",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "NEW-eb8552ed354b",
+     "name": "Stefan Perez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
    "length": "Short"
   },
   "NEW-9341d60332f6-WORK-1": {
@@ -62837,14 +63043,24 @@
   },
   "NEW-345633c1eab8-F1": {
    "title": "Tzinquaw Opera",
-   "year": null,
+   "year": 2026,
    "makers": [
     {
      "id": "NEW-345633c1eab8",
      "name": "Harold C. Joe"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.vs3.whistlerfilmfestival.com/festival-events/2026/tzinquaw-opera"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Resistance Movements"
@@ -62855,7 +63071,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261126-97-F1": {
    "title": "Tzouhalem",
@@ -67033,6 +67249,22 @@
    "families": [],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261126-38-F7": {
+   "title": "Aliortuaatiga – My Ghost",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261126-38",
+     "name": "Marc Fussing Rosbach"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "Q20261126-6203-F1": {
    "title": "L'histoire de la petite valise rouge",

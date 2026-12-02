@@ -800,6 +800,7 @@ Q20261115-770-F9,The Hill,2004,theme,Sovereignty and Self-Determination,Sovereig
 Q20261115-770-F9,The Hill,2004,theme,Women and Gender,Lives and Relations,https://vtape.org/video?vi=5552,tagged from a published synopsis
 Q20261115-770-F9,The Hill,2004,form,Experimental,,https://vtape.org/video?vi=5552,recorded in Published
 Q20261115-770-F9,The Hill,2004,length,Short,,https://vtape.org/video?vi=5552,recorded in Published
+Q20261115-770-F10,10,2003,language,English,stan1293,https://vtape.org/video?vi=5357,recorded in Published
 Q20261115-770-F10,10,2003,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://vtape.org/video?vi=5357,tagged from a published synopsis; primary theme
 Q20261115-770-F10,10,2003,form,Experimental,,https://vtape.org/video?vi=5357,recorded in Published
 Q20261115-770-F10,10,2003,length,Short,,https://vtape.org/video?vi=5357,recorded in Published
@@ -1777,6 +1778,7 @@ Q20261115-93-F2,Birth of a Family,2017,theme,Displacement and Migration,Sovereig
 Q20261115-93-F2,Birth of a Family,2017,theme,State Violence and Genocide,Sovereignty and Politics,https://blog.nfb.ca/blog/2018/10/16/nfb-creative-feature-documentary/,tagged from a published synopsis
 Q20261115-93-F2,Birth of a Family,2017,form,Documentary,,https://blog.nfb.ca/blog/2018/10/16/nfb-creative-feature-documentary/,recorded in Published
 Q20261115-93-F2,Birth of a Family,2017,length,Feature,,https://blog.nfb.ca/blog/2018/10/16/nfb-creative-feature-documentary/,recorded in Published
+Q20261115-93-F3,7 Minutes,2016,language,English,stan1293,https://canfilmday.ca/film/7-minutes/,recorded in Published
 Q20261115-93-F3,7 Minutes,2016,theme,Women and Gender,Lives and Relations,https://canfilmday.ca/film/7-minutes/,tagged from a published synopsis; primary theme
 Q20261115-93-F3,7 Minutes,2016,form,Documentary,,https://canfilmday.ca/film/7-minutes/,recorded in Published
 Q20261115-93-F3,7 Minutes,2016,length,Short,,https://canfilmday.ca/film/7-minutes/,recorded in Published
@@ -2170,9 +2172,14 @@ FILM-0103,Mencer: Ñi Pewma,,language,Spanish,stan1288,https://vtape.org/video?v
 FILM-0103,Mencer: Ñi Pewma,,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://cinechile.cl/pelicula/mencer-ni-pewma/,tagged from a published synopsis; primary theme
 FILM-0103,Mencer: Ñi Pewma,,form,Experimental,,https://cinechile.cl/pelicula/mencer-ni-pewma/,recorded in Published
 FILM-0103,Mencer: Ñi Pewma,,length,Short,,https://cinechile.cl/pelicula/mencer-ni-pewma/,recorded in Published
+FILM-0104,Mujeres Espiritu (Spirit Women),,language,Tsotsil (Tzotzil),tzot1259,https://vtape.org/video?vi=10267,recorded in Published
+FILM-0104,Mujeres Espiritu (Spirit Women),,language,Mapudungun,mapu1245,https://vtape.org/video?vi=10267,recorded in Published
+FILM-0104,Mujeres Espiritu (Spirit Women),,language,Quechua,quec1387,https://vtape.org/video?vi=10267,recorded in Published
+FILM-0104,Mujeres Espiritu (Spirit Women),,language,Spanish,stan1288,https://vtape.org/video?vi=10267,recorded in Published
 FILM-0104,Mujeres Espiritu (Spirit Women),,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/1241138?language=es-ES,tagged from a published synopsis; primary theme
 FILM-0104,Mujeres Espiritu (Spirit Women),,theme,Linguistic Preservation,Knowledge and Continuity,https://www.themoviedb.org/movie/1241138?language=es-ES,tagged from a published synopsis
 FILM-0104,Mujeres Espiritu (Spirit Women),,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/1241138?language=es-ES,tagged from a published synopsis
+FILM-0104,Mujeres Espiritu (Spirit Women),,length,Feature,,https://www.themoviedb.org/movie/1241138?language=es-ES,recorded in Published
 FILM-0106,Retorno (Return),2009,form,Experimental,,https://vtape.org/video?vi=7885,recorded in Published
 FILM-0106,Retorno (Return),2009,length,Short,,https://vtape.org/video?vi=7885,recorded in Published
 FILM-0107,Ilwen / The Earth Smells of Father,2013,language,Mapudungun,mapu1245,https://vtape.org/video?vi=7961,recorded in Published
@@ -2804,6 +2811,11 @@ DIR-0248-W1031-11,40+,2025,theme,Women and Gender,Lives and Relations,https://mo
 DIR-0248-W1031-11,40+,2025,theme,Health and Healing,Lives and Relations,https://moreliafilmfest.com/en/peliculas/40,tagged from a published synopsis
 DIR-0248-W1031-11,40+,2025,form,Fiction,,https://moreliafilmfest.com/en/peliculas/40,recorded in Published
 DIR-0248-W1031-11,40+,2025,length,Short,,https://moreliafilmfest.com/en/peliculas/40,recorded in Published
+FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Youth,Lives and Relations,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis
+FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Urban Indigeneity,Lives and Relations,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis; primary theme
+FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Displacement and Migration,Sovereignty and Politics,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis
+FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,form,Fiction,,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,recorded in Published
+FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,length,Feature,,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,recorded in Published
 FILM-0214,Muu Palaa: La abuela mar,,language,Wayuunaiki,wayu1243,https://www.retinalatina.org/peliculas/muu-palaa-la-abuela-mar-olowaili-green-luzbeidy-monterrosa/,recorded in Published
 FILM-0214,Muu Palaa: La abuela mar,,theme,Elders and Knowledge,Knowledge and Continuity,https://clacpifilm.org/2023/2023esp.html,tagged from a published synopsis; primary theme
 FILM-0214,Muu Palaa: La abuela mar,,theme,Youth,Lives and Relations,https://clacpifilm.org/2023/2023esp.html,tagged from a published synopsis
@@ -3609,6 +3621,16 @@ Q20261126-94301-F1,Sunbeam,2026,theme,Kinship,Lives and Relations,https://charin
 Q20261126-94301-F1,Sunbeam,2026,theme,Health and Healing,Lives and Relations,https://charinegonzales.com/sunbeam,tagged from a published synopsis
 Q20261126-94301-F1,Sunbeam,2026,form,Documentary,,https://charinegonzales.com/sunbeam,recorded in Published
 Q20261126-94301-F1,Sunbeam,2026,length,Short,,https://charinegonzales.com/sunbeam,recorded in Published
+Q20261126-94302-F1,Donut,2024,form,Animation,,https://filmfreeway.com/Charine,recorded in Published
+Q20261126-94302-F1,Donut,2024,length,Short,,https://filmfreeway.com/Charine,recorded in Published
+Q20261126-94303-F1,Turn Around,2024,length,Short,,https://filmfreeway.com/Charine,recorded in Published
+Q20261126-94304-F1,Bear News,2020,form,Animation,,https://filmfreeway.com/Charine,recorded in Published
+Q20261126-94304-F1,Bear News,2020,length,Short,,https://filmfreeway.com/Charine,recorded in Published
+Q20261126-94305-F1,Clay & Earth (What Ignites You?),2018,theme,"Art, Craft and Making",Expression and Representation,https://www.firstpeoplesfund.org/post/behind-the-camera,tagged from a published synopsis; primary theme
+Q20261126-94305-F1,Clay & Earth (What Ignites You?),2018,theme,Health and Healing,Lives and Relations,https://www.firstpeoplesfund.org/post/behind-the-camera,tagged from a published synopsis
+Q20261126-94305-F1,Clay & Earth (What Ignites You?),2018,theme,Kinship,Lives and Relations,https://www.firstpeoplesfund.org/post/behind-the-camera,tagged from a published synopsis
+Q20261126-94305-F1,Clay & Earth (What Ignites You?),2018,form,Hybrid,,https://www.firstpeoplesfund.org/post/behind-the-camera,recorded in Published
+Q20261126-94305-F1,Clay & Earth (What Ignites You?),2018,length,Short,,https://www.firstpeoplesfund.org/post/behind-the-camera,recorded in Published
 NEW-dc664128300b-WORK-1,Confluence,2025,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
 NEW-dc664128300b-WORK-1,Confluence,2025,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,tagged from a published synopsis; primary theme
 NEW-dc664128300b-WORK-1,Confluence,2025,form,Experimental,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
@@ -3937,10 +3959,12 @@ NEW-473fa4602c6b-WORK-1,Dream Touch Believe,2025,language,English,stan1293,https
 NEW-473fa4602c6b-WORK-1,Dream Touch Believe,2025,theme,"Art, Craft and Making",Expression and Representation,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis; primary theme
 NEW-473fa4602c6b-WORK-1,Dream Touch Believe,2025,form,Documentary,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-473fa4602c6b-WORK-1,Dream Touch Believe,2025,length,Feature,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
-NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,,theme,Memory and Oral History,Knowledge and Continuity,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis; primary theme
-NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,,theme,Kinship,Lives and Relations,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis
-NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,,form,Hybrid,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
-NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,language,French,stan1290,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,theme,Memory and Oral History,Knowledge and Continuity,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis; primary theme
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,theme,Kinship,Lives and Relations,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,form,Hybrid,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+NEW-70c811ab5f63-WORK-1,Moon Noonk Edouard,2026,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-39a09ddff30e-WORK-1,John’s First Tattoo,2024,form,Fiction,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-39a09ddff30e-WORK-1,John’s First Tattoo,2024,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-87ea9931fa0d-WORK-1,Erroll Kinistino: Inspiration and Activism in the Arts,2025,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
@@ -3991,6 +4015,7 @@ FILM-SRC-2023-00014,pî-kiwîk,,length,Short,,https://imaginenative.org/the-imag
 NEW-9be87ea2f6c9-WORK-1,Love Is Trash,2025,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-9be87ea2f6c9-WORK-1,Love Is Trash,2025,form,Fiction,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-9be87ea2f6c9-WORK-1,Love Is Trash,2025,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+NEW-2cadf6c546d8-WORK-1,Little Orange Bandages,2025,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-2cadf6c546d8-WORK-1,Little Orange Bandages,2025,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis; primary theme
 NEW-2cadf6c546d8-WORK-1,Little Orange Bandages,2025,theme,Youth,Lives and Relations,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis
 NEW-2cadf6c546d8-WORK-1,Little Orange Bandages,2025,form,Experimental,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
@@ -4494,7 +4519,6 @@ CHECKED-LEAD-20261008-010-sachamamakuna,Sacha Mamakuna,2019,language,Kichwa,colo
 CHECKED-LEAD-20261008-010-sachamamakuna,Sacha Mamakuna,2019,theme,Women and Gender,Lives and Relations,https://www.sachamamakuna.com/,tagged from a published synopsis; primary theme
 CHECKED-LEAD-20261008-010-sachamamakuna,Sacha Mamakuna,2019,theme,Health and Healing,Lives and Relations,https://www.sachamamakuna.com/,tagged from a published synopsis
 CHECKED-LEAD-20261008-010-sachamamakuna,Sacha Mamakuna,2019,theme,Elders and Knowledge,Knowledge and Continuity,https://www.sachamamakuna.com/,tagged from a published synopsis
-LEAD-20261014-002-WORK-01,Fique Viva,,form,Music Video,,https://katahirine.org.br/ela/brisa-flow/,"normalised from the recorded form ""Music video / video art"""
 LEAD-20261014-003-WORK-01,Mura em Marcha,2021,form,Documentary,,https://katahirine.org.br/ela/marcia-mura/,recorded in Published
 LEAD-20261014-003-WORK-01,Mura em Marcha,2021,length,Short,,https://katahirine.org.br/ela/marcia-mura/,recorded in Published
 LEAD-20261014-003-WORK-02,A Vida Antes e Depois das Hidrelétricas,2023,form,Documentary,,https://katahirine.org.br/ela/marcia-mura/,"normalised from the recorded form ""Mini-documentary"""
@@ -4834,6 +4858,7 @@ SAB2-20261014-2501b24c169e-F6,"Mawizache ñi Zugun, La Voz de la Gente de las Mo
 SAB2-20261014-2501b24c169e-F7,"Admongen, Vida Mapuche en Wallmapu. Ep. 3: Luis Tori, Werken",2017,theme,Elders and Knowledge,Knowledge and Continuity,https://miradanativa.org/pelicula/admongen-vida-mapuche-en-wallmapu-ep-3-luis-tori-werken/,tagged from a published synopsis; primary theme
 SAB2-20261014-2501b24c169e-F7,"Admongen, Vida Mapuche en Wallmapu. Ep. 3: Luis Tori, Werken",2017,form,Documentary,,https://miradanativa.org/pelicula/admongen-vida-mapuche-en-wallmapu-ep-3-luis-tori-werken/,recorded in Published
 SAB2-20261014-2501b24c169e-F7,"Admongen, Vida Mapuche en Wallmapu. Ep. 3: Luis Tori, Werken",2017,length,Short,,https://miradanativa.org/pelicula/admongen-vida-mapuche-en-wallmapu-ep-3-luis-tori-werken/,recorded in Published
+SAB2-20261014-2501b24c169e-F8,"Admongen: Mapuche Life in Wallmapu. Ep. 5: David Nahuelhual, Werken",2017,language,Spanish,stan1288,https://miradanativa.org/en/pelicula/admongen-mapuche-life-in-wallmapu-ep-5-david-nahuelhual-werken/,recorded in Published
 SAB2-20261014-2501b24c169e-F8,"Admongen: Mapuche Life in Wallmapu. Ep. 5: David Nahuelhual, Werken",2017,theme,Elders and Knowledge,Knowledge and Continuity,https://miradanativa.org/en/pelicula/admongen-mapuche-life-in-wallmapu-ep-5-david-nahuelhual-werken/,tagged from a published synopsis; primary theme
 SAB2-20261014-2501b24c169e-F8,"Admongen: Mapuche Life in Wallmapu. Ep. 5: David Nahuelhual, Werken",2017,form,Documentary,,https://miradanativa.org/en/pelicula/admongen-mapuche-life-in-wallmapu-ep-5-david-nahuelhual-werken/,recorded in Published
 SAB2-20261014-2501b24c169e-F8,"Admongen: Mapuche Life in Wallmapu. Ep. 5: David Nahuelhual, Werken",2017,length,Short,,https://miradanativa.org/en/pelicula/admongen-mapuche-life-in-wallmapu-ep-5-david-nahuelhual-werken/,recorded in Published
@@ -5001,6 +5026,8 @@ LEAD-20261031-0007-F6,"IXIM, el maíz y nosotros los tzeltales",2022,form,Docume
 LEAD-20261031-0007-F6,"IXIM, el maíz y nosotros los tzeltales",2022,length,Short,,https://miradanativa.org/ca/pelicula/ixim-el-maiz-y-nosotros-los-tzeltales-ca/,recorded in Published
 RESEARCH-FILM-20261031-0010-01,Defendiendo al Yasuní en Caravana,2024,form,Documentary,,https://miradanativa.org/pelicula/defendiendo-al-yasuni-en-caravana-2/,recorded in Published
 RESEARCH-FILM-20261031-0010-01,Defendiendo al Yasuní en Caravana,2024,length,Short,,https://miradanativa.org/pelicula/defendiendo-al-yasuni-en-caravana-2/,recorded in Published
+RESEARCH-FILM-20261031-0012-01,La nuera tortolita,2017,form,Animation,,https://miradanativa.org/pelicula/la-nuera-tortolita-2/,recorded in Published
+RESEARCH-FILM-20261031-0012-01,La nuera tortolita,2017,length,Short,,https://miradanativa.org/pelicula/la-nuera-tortolita-2/,recorded in Published
 RESEARCH-FILM-20261031-0054-01,The Best Days Are Ahead of Us,,theme,Resistance Movements,Sovereignty and Politics,https://ndncollective.org/documentary/,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-0054-01,The Best Days Are Ahead of Us,,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://ndncollective.org/documentary/,tagged from a published synopsis
 RESEARCH-FILM-20261031-0054-01,The Best Days Are Ahead of Us,,form,Documentary,,https://ndncollective.org/documentary/,recorded in Published
@@ -6281,6 +6308,8 @@ Q20261126-2204-F1,Native Sin,2026,length,Short,,https://facets.org/programs/fnfv
 Q20261126-9951-F1,Tough Case,2014,language,English,stan1293,https://filmfreeway.com/21869,recorded in Published
 Q20261126-9951-F1,Tough Case,2014,form,Fiction,,https://filmfreeway.com/21869,recorded in Published
 Q20261126-9951-F1,Tough Case,2014,length,Short,,https://filmfreeway.com/21869,recorded in Published
+Q20261126-9951-F2,Tune Up,2022,length,Short,,https://filmfreeway.com/stefanperez,recorded in Published
+Q20261126-9951-F3,Poster Child,2019,length,Short,,https://filmfreeway.com/stefanperez,recorded in Published
 NEW-9341d60332f6-WORK-1,A Navajo Weaver,1966,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/366850,tagged from a published synopsis; primary theme
 NEW-9341d60332f6-WORK-1,A Navajo Weaver,1966,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/366850,tagged from a published synopsis
 NEW-9341d60332f6-WORK-1,A Navajo Weaver,1966,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/366850,tagged from a published synopsis
@@ -7966,8 +7995,8 @@ Q20261115-952-F3,The Riding Renegade,1928,form,Fiction,,https://www.sassyflix.co
 Q20261115-952-F3,The Riding Renegade,1928,length,Feature,,https://www.sassyflix.com/person/89692-wallace-fox,recorded in Published
 Q20261115-951-F1,The Bishop of the Ozarks,1923,form,Fiction,,https://en.wikipedia.org/wiki/The_Bishop_of_the_Ozarks,recorded in Published
 Q20261115-951-F1,The Bishop of the Ozarks,1923,length,Feature,,https://en.wikipedia.org/wiki/The_Bishop_of_the_Ozarks,recorded in Published
-Q20261115-951-F2,The Man Between,1923,form,Fiction,,https://americanhistory.si.edu/collections/object/nmah_2011309,recorded in Published
-Q20261115-951-F2,The Man Between,1923,length,Feature,,https://americanhistory.si.edu/collections/object/nmah_2011309,recorded in Published
+Q20261115-951-F2,The Man Between,1923,form,Fiction,,https://catalog.afi.com/Film/10542-THE-MAN-BETWEEN,recorded in Published
+Q20261115-951-F2,The Man Between,1923,length,Feature,,https://catalog.afi.com/Film/10542-THE-MAN-BETWEEN,recorded in Published
 Q20261115-951-F3,Tipped Off,1923,form,Fiction,,https://en.wikipedia.org/wiki/Tipped_Off_(1923_film),recorded in Published
 Q20261115-951-F3,Tipped Off,1923,length,Feature,,https://en.wikipedia.org/wiki/Tipped_Off_(1923_film),recorded in Published
 Q20261115-951-F4,Bag and Baggage,1923,form,Fiction,,https://en.wikipedia.org/wiki/Bag_and_Baggage,recorded in Published
@@ -8480,9 +8509,11 @@ DIR-0297-F3,After The Storm,2010,form,Documentary,,https://en.wikipedia.org/wiki
 Q20261127-97-F1,Kakatshat,2018,theme,Kinship,Lives and Relations,https://2019.fcvq.ca/en/movies/kakatshat.html,tagged from a published synopsis; primary theme
 Q20261127-97-F1,Kakatshat,2018,form,Fiction,,https://2019.fcvq.ca/en/movies/kakatshat.html,recorded in Published
 Q20261127-97-F1,Kakatshat,2018,length,Short,,https://2019.fcvq.ca/en/movies/kakatshat.html,recorded in Published
-NEW-345633c1eab8-F1,Tzinquaw Opera,,theme,Music and Performance,Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
-NEW-345633c1eab8-F1,Tzinquaw Opera,,theme,Resistance Movements,Sovereignty and Politics,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
-NEW-345633c1eab8-F1,Tzinquaw Opera,,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
+NEW-345633c1eab8-F1,Tzinquaw Opera,2026,language,English,stan1293,https://www.vs3.whistlerfilmfestival.com/festival-events/2026/tzinquaw-opera,recorded in Published
+NEW-345633c1eab8-F1,Tzinquaw Opera,2026,theme,Music and Performance,Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
+NEW-345633c1eab8-F1,Tzinquaw Opera,2026,theme,Resistance Movements,Sovereignty and Politics,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
+NEW-345633c1eab8-F1,Tzinquaw Opera,2026,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
+NEW-345633c1eab8-F1,Tzinquaw Opera,2026,length,Feature,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
 Q20261126-97-F1,Tzouhalem,2021,form,Documentary,,https://riotheatre.ca/movie/tzouhalem/,recorded in Published
 Q20261126-97-F1,Tzouhalem,2021,length,Feature,,https://riotheatre.ca/movie/tzouhalem/,recorded in Published
 Q20261126-96-F1,A Cedar Is Life,2022,form,Documentary,,https://www.knowledge.ca/program/a-cedar-is-life,recorded in Published
