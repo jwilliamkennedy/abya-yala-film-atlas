@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3278,
- "film_entries": 3278,
+ "films_on_public_map": 3283,
+ "film_entries": 3283,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -292,7 +292,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 23
+    "films": 24
    },
    {
     "label": "Iñupiaq",
@@ -334,7 +334,7 @@
     "note": "Kichwa names the Ecuadorian Quechua varieties",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 11
+    "films": 12
    },
    {
     "label": "Lakota",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 61
+    "films": 63
    },
    {
     "label": "Portuguese",
@@ -726,7 +726,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 6
+    "films": 7
    },
    {
     "label": "German",
@@ -70879,6 +70879,147 @@
     "Land and Environment",
     "Lives and Relations"
    ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-91-F1": {
+   "title": "Yuyaymanta: Desde la memoria",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261201-92",
+     "name": "Mullu"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Kichwa",
+     "as_credited": "Kichwa",
+     "glottocode": "colo1257",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://ambulante.org/catalogo/yuyaimanta-desde-la-memoria?locale=es-MX"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ambulante.org/catalogo/yuyaimanta-desde-la-memoria?locale=es-MX"
+    }
+   ],
+   "themes": [
+    "Resistance Movements",
+    "State Violence and Genocide",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261201-92-F1": {
+   "title": "Yaku Raymi",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261201-92",
+     "name": "Mullu"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/yaku-raymi-colectivo-mullutv/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.retinalatina.org/peliculas/yaku-raymi-colectivo-mullutv/"
+    }
+   ],
+   "themes": [
+    "Environmental Change",
+    "Water",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "QM-96d05df39b-F1": {
+   "title": "Unakuluk, dear little one",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "QM-96d05df39b",
+     "name": "Arnait Video Productions"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": ""
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "QM-23d1cb1b81-F1": {
+   "title": "Una semilla de Ara Pyau",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "QM-23d1cb1b81",
+     "name": "Colectivo de Cine Ara Pyau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "QM-bf43bec742-F1": {
+   "title": "Being Prepared",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "QM-bf43bec742",
+     "name": "Carol Kunnuk"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": "Short"
   }
