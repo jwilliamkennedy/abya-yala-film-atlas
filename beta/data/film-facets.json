@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-02",
  "license": "See data.html",
- "films_on_public_map": 3294,
- "film_entries": 3294,
+ "films_on_public_map": 3300,
+ "film_entries": 3300,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -474,7 +474,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 239
+    "films": 240
    },
    {
     "label": "Spanish",
@@ -502,7 +502,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 3
+    "films": 4
    },
    {
     "label": "French",
@@ -8864,12 +8864,26 @@
      "name": "Jackie Traverse"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wfgcatalogue.com/films/butterfly"
+    }
+   ],
+   "themes": [
+    "MMIWG2S"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "DIR-0100-F1": {
    "title": "Katshinau (Les Mains sales)",
@@ -62265,7 +62279,7 @@
   },
   "NEW-04763136c133-F1": {
    "title": "Everlasting",
-   "year": null,
+   "year": 2025,
    "makers": [
     {
      "id": "NEW-04763136c133",
@@ -62285,7 +62299,7 @@
     "Lives and Relations"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "NEW-7a7adbdebf61-F1": {
    "title": "Unremembered",
@@ -70914,7 +70928,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261201-14-F1": {
    "title": "Guardiões de um Tesouro Linguístico",
@@ -70931,6 +70945,77 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261201-95-F1": {
+   "title": "Mulheres Fulni-ô na pandemia",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    },
+    {
+     "id": "Q20261201-95",
+     "name": "Maria Rozzana Albuquerque Leite"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-95-F2": {
+   "title": "Mulheres Fulni-ô: tecendo histórias",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Women and Gender",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-45-F1": {
+   "title": "Ouricuri: Ritual Sagrado dos Fulni-ô",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261130-91",
+     "name": "Hugo Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261126-58273-F1": {
    "title": "Leave It On the Water",
@@ -71231,6 +71316,90 @@
    "primary_theme": "Cosmology and Origin Stories",
    "families": [
     "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-81-F1": {
+   "title": "You're Here Now",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261201-81",
+     "name": "Karly Cywink"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Urban Indigeneity",
+    "Self-Representation and Countering Stereotypes",
+    "Kinship"
+   ],
+   "primary_theme": "Urban Indigeneity",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-96-F1": {
+   "title": "Mulheres Araucárias",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261201-96",
+     "name": "Camila Mīg Sá"
+    },
+    {
+     "id": "Q20261201-43",
+     "name": "Vanessa Fe Há"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender",
+    "Land Defense",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-44-F1": {
+   "title": "Memórias do Fogo de 1951",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261201-44",
+     "name": "Karkaju Pataxó"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Portuguese",
+     "as_credited": "Portuguese",
+     "glottocode": "port1283",
+     "iso639_3": "por",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/"
+    }
+   ],
+   "themes": [
+    "Memory and Oral History",
+    "State Violence and Genocide",
+    "Land Defense"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Sovereignty and Politics"
    ],
    "form": "Documentary",
    "length": "Short"

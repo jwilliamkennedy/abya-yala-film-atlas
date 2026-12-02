@@ -1107,6 +1107,10 @@ Q20261126-986-F1,I samme båd,2002,form,Documentary,,https://www.anorakfilm.gl/,
 Q20261126-987-F1,Tarrarsornerit / Spejlinger,2007,form,Documentary,,https://www.anorakfilm.gl/,"normalised from the recorded form ""Documentary"""
 Q20261126-1063-F1,Historien om Grønland og Danmark,2022,form,Documentary,,https://www.anorakfilm.gl/,"normalised from the recorded form ""Documentary series"""
 Q20261126-1063-F1,Historien om Grønland og Danmark,2022,length,Series,,https://www.anorakfilm.gl/,"normalised from the recorded form ""Documentary series"""
+DIR-0099-F1,Butterfly,2007,language,English,stan1293,https://www.wfgcatalogue.com/films/butterfly,recorded in Published
+DIR-0099-F1,Butterfly,2007,theme,MMIWG2S,Sovereignty and Politics,https://www.wfgcatalogue.com/films/butterfly,tagged from a published synopsis; primary theme
+DIR-0099-F1,Butterfly,2007,form,Experimental,,https://www.wfgcatalogue.com/films/butterfly,recorded in Published
+DIR-0099-F1,Butterfly,2007,length,Short,,https://www.wfgcatalogue.com/films/butterfly,recorded in Published
 FILM-0077,File Under Miscellaneous,,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://en.wikipedia.org/wiki/File_Under_Miscellaneous,tagged from a published synopsis; primary theme
 FILM-0077,File Under Miscellaneous,,form,Fiction,,https://en.wikipedia.org/wiki/File_Under_Miscellaneous,recorded in Published
 FILM-0077,File Under Miscellaneous,,length,Short,,https://en.wikipedia.org/wiki/File_Under_Miscellaneous,recorded in Published
@@ -8433,10 +8437,11 @@ Q20261122-101-F1,Turtle Island Tap,,theme,Music and Performance,Expression and R
 Q20261122-101-F1,Turtle Island Tap,,theme,Youth,Lives and Relations,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
 Q20261122-101-F1,Turtle Island Tap,,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
 Q20261122-101-F1,Turtle Island Tap,,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
-NEW-04763136c133-F1,Everlasting,,theme,Food Sovereignty,Land and Environment,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
-NEW-04763136c133-F1,Everlasting,,theme,"Art, Craft and Making",Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
-NEW-04763136c133-F1,Everlasting,,theme,Urban Indigeneity,Lives and Relations,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
-NEW-04763136c133-F1,Everlasting,,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
+NEW-04763136c133-F1,Everlasting,2025,theme,Food Sovereignty,Land and Environment,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
+NEW-04763136c133-F1,Everlasting,2025,theme,"Art, Craft and Making",Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
+NEW-04763136c133-F1,Everlasting,2025,theme,Urban Indigeneity,Lives and Relations,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
+NEW-04763136c133-F1,Everlasting,2025,form,Documentary,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
+NEW-04763136c133-F1,Everlasting,2025,length,Short,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
 NEW-7a7adbdebf61-F1,Unremembered,,theme,Youth,Lives and Relations,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
 NEW-7a7adbdebf61-F1,Unremembered,,form,Fiction,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
 Q20261122-104-F1,Born Warriors,,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
@@ -9413,8 +9418,22 @@ Q20261130-91-F1,Xixiá – Mestre dos Cânticos Fulni-ô,2022,length,Short,,http
 Q20261130-91-F2,Yoonahle: A Palavra dos Fulni-ô,2013,theme,Linguistic Preservation,Knowledge and Continuity,https://narrativasindigenas.ensp.fiocruz.br/filme/yoonahle-a-palavra-dos-fulni-o/,tagged from a published synopsis; primary theme
 Q20261130-91-F2,Yoonahle: A Palavra dos Fulni-ô,2013,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://narrativasindigenas.ensp.fiocruz.br/filme/yoonahle-a-palavra-dos-fulni-o/,tagged from a published synopsis
 Q20261130-91-F2,Yoonahle: A Palavra dos Fulni-ô,2013,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/yoonahle-a-palavra-dos-fulni-o/,recorded in Published
-Q20261201-10-F1,É tempo de parar,2020,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/e-tempo-de-parar/,"normalised from the recorded form ""Documentary"""
+Q20261201-10-F1,É tempo de parar,2020,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/e-tempo-de-parar/,recorded in Published
+Q20261201-10-F1,É tempo de parar,2020,length,Short,,https://narrativasindigenas.ensp.fiocruz.br/filme/e-tempo-de-parar/,recorded in Published
 Q20261201-14-F1,Guardiões de um Tesouro Linguístico,2019,form,Documentary,,https://www.conexaopindorama.com.br/static/material/EBOOK_Sequencias_Didaticas_com_Cinema_Indigena_V2.pdf#page=196,"normalised from the recorded form ""Documentary"""
+Q20261201-95-F1,Mulheres Fulni-ô na pandemia,2020,theme,Health and Healing,Lives and Relations,https://cicloguata.wixsite.com/cicloguata/programacao,tagged from a published synopsis; primary theme
+Q20261201-95-F1,Mulheres Fulni-ô na pandemia,2020,theme,Women and Gender,Lives and Relations,https://cicloguata.wixsite.com/cicloguata/programacao,tagged from a published synopsis
+Q20261201-95-F1,Mulheres Fulni-ô na pandemia,2020,form,Documentary,,https://cicloguata.wixsite.com/cicloguata/programacao,recorded in Published
+Q20261201-95-F1,Mulheres Fulni-ô na pandemia,2020,length,Short,,https://cicloguata.wixsite.com/cicloguata/programacao,recorded in Published
+Q20261201-95-F2,Mulheres Fulni-ô: tecendo histórias,2022,theme,"Art, Craft and Making",Expression and Representation,https://algomais.com/cinema-da-ufpe-realiza-o-abril-indigena/,tagged from a published synopsis; primary theme
+Q20261201-95-F2,Mulheres Fulni-ô: tecendo histórias,2022,theme,Women and Gender,Lives and Relations,https://algomais.com/cinema-da-ufpe-realiza-o-abril-indigena/,tagged from a published synopsis
+Q20261201-95-F2,Mulheres Fulni-ô: tecendo histórias,2022,theme,Memory and Oral History,Knowledge and Continuity,https://algomais.com/cinema-da-ufpe-realiza-o-abril-indigena/,tagged from a published synopsis
+Q20261201-95-F2,Mulheres Fulni-ô: tecendo histórias,2022,form,Documentary,,https://algomais.com/cinema-da-ufpe-realiza-o-abril-indigena/,recorded in Published
+Q20261201-95-F2,Mulheres Fulni-ô: tecendo histórias,2022,length,Short,,https://algomais.com/cinema-da-ufpe-realiza-o-abril-indigena/,recorded in Published
+Q20261201-45-F1,Ouricuri: Ritual Sagrado dos Fulni-ô,2019,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://narrativasindigenas.ensp.fiocruz.br/filme/ouricuri-ritual-sagrado-dos-fulni-o/,tagged from a published synopsis; primary theme
+Q20261201-45-F1,Ouricuri: Ritual Sagrado dos Fulni-ô,2019,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://narrativasindigenas.ensp.fiocruz.br/filme/ouricuri-ritual-sagrado-dos-fulni-o/,tagged from a published synopsis
+Q20261201-45-F1,Ouricuri: Ritual Sagrado dos Fulni-ô,2019,form,Documentary,,https://narrativasindigenas.ensp.fiocruz.br/filme/ouricuri-ritual-sagrado-dos-fulni-o/,recorded in Published
+Q20261201-45-F1,Ouricuri: Ritual Sagrado dos Fulni-ô,2019,length,Short,,https://narrativasindigenas.ensp.fiocruz.br/filme/ouricuri-ritual-sagrado-dos-fulni-o/,recorded in Published
 Q20261126-58273-F1,Leave It On the Water,2018,theme,Youth,Lives and Relations,https://nsi-canada.ca/media_release/nsi-indigidocs-films-premiere-on-aptn-september-6/,tagged from a published synopsis; primary theme
 Q20261126-58273-F1,Leave It On the Water,2018,theme,Water,Land and Environment,https://nsi-canada.ca/media_release/nsi-indigidocs-films-premiere-on-aptn-september-6/,tagged from a published synopsis
 Q20261126-58273-F1,Leave It On the Water,2018,form,Documentary,,https://nsi-canada.ca/media_release/nsi-indigidocs-films-premiere-on-aptn-september-6/,recorded in Published
@@ -9460,3 +9479,19 @@ Q20261201-99-F1,Yvy Mbyte – em busca do centro da Terra,2025,theme,Cosmology a
 Q20261201-99-F1,Yvy Mbyte – em busca do centro da Terra,2025,theme,Elders and Knowledge,Knowledge and Continuity,https://www.youtube.com/watch?v=ISImSWt-aWY,tagged from a published synopsis
 Q20261201-99-F1,Yvy Mbyte – em busca do centro da Terra,2025,form,Documentary,,https://www.youtube.com/watch?v=ISImSWt-aWY,recorded in Published
 Q20261201-99-F1,Yvy Mbyte – em busca do centro da Terra,2025,length,Short,,https://www.youtube.com/watch?v=ISImSWt-aWY,recorded in Published
+Q20261201-81-F1,You're Here Now,2020,theme,Urban Indigeneity,Lives and Relations,https://www.torontomu.ca/the-creative-school/news-events/news/2021/10/rta-media-grad-student-claims-space-as-an-Indigenous-creative/,tagged from a published synopsis; primary theme
+Q20261201-81-F1,You're Here Now,2020,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.torontomu.ca/the-creative-school/news-events/news/2021/10/rta-media-grad-student-claims-space-as-an-Indigenous-creative/,tagged from a published synopsis
+Q20261201-81-F1,You're Here Now,2020,theme,Kinship,Lives and Relations,https://www.torontomu.ca/the-creative-school/news-events/news/2021/10/rta-media-grad-student-claims-space-as-an-Indigenous-creative/,tagged from a published synopsis
+Q20261201-81-F1,You're Here Now,2020,form,Documentary,,https://www.torontomu.ca/the-creative-school/news-events/news/2021/10/rta-media-grad-student-claims-space-as-an-Indigenous-creative/,recorded in Published
+Q20261201-81-F1,You're Here Now,2020,length,Short,,https://www.torontomu.ca/the-creative-school/news-events/news/2021/10/rta-media-grad-student-claims-space-as-an-Indigenous-creative/,recorded in Published
+Q20261201-96-F1,Mulheres Araucárias,2024,theme,Women and Gender,Lives and Relations,https://coletivocatarse.com.br/2024/04/09/mulheres-araucarias-2/,tagged from a published synopsis; primary theme
+Q20261201-96-F1,Mulheres Araucárias,2024,theme,Land Defense,Land and Environment,https://coletivocatarse.com.br/2024/04/09/mulheres-araucarias-2/,tagged from a published synopsis
+Q20261201-96-F1,Mulheres Araucárias,2024,theme,More-than-Human Relations,Land and Environment,https://coletivocatarse.com.br/2024/04/09/mulheres-araucarias-2/,tagged from a published synopsis
+Q20261201-96-F1,Mulheres Araucárias,2024,form,Documentary,,https://coletivocatarse.com.br/2024/04/09/mulheres-araucarias-2/,recorded in Published
+Q20261201-96-F1,Mulheres Araucárias,2024,length,Short,,https://coletivocatarse.com.br/2024/04/09/mulheres-araucarias-2/,recorded in Published
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,language,Portuguese,port1283,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,recorded in Published
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,theme,Memory and Oral History,Knowledge and Continuity,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,tagged from a published synopsis; primary theme
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,theme,State Violence and Genocide,Sovereignty and Politics,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,tagged from a published synopsis
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,theme,Land Defense,Land and Environment,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,tagged from a published synopsis
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,form,Documentary,,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,recorded in Published
+Q20261201-44-F1,Memórias do Fogo de 1951,2022,length,Short,,https://memoriasulbahia.com.br/repositorio-digital-memorias-do-sul-da-bahia/memorias-do-fogo-de-1951/,recorded in Published
