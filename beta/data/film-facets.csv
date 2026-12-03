@@ -340,7 +340,7 @@ Q20261114-88-F7,Kugihe Kuêgü: A Hiper Doença,2020,theme,Health and Healing,Li
 Q20261114-88-F7,Kugihe Kuêgü: A Hiper Doença,2020,form,Documentary,,https://ims.com.br/por-dentro-acervo/olhares-sobre-o-xingu-por-guilherme-freitas/,recorded in Published
 Q20261114-88-F7,Kugihe Kuêgü: A Hiper Doença,2020,length,Short,,https://ims.com.br/por-dentro-acervo/olhares-sobre-o-xingu-por-guilherme-freitas/,recorded in Published
 Q20261114-88-F8,Jogos Mundiais Indígenas,2015,form,Documentary,,https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2023.1231794/full,"normalised from the recorded form ""Documentary short"""
-Q20261114-88-F8,Jogos Mundiais Indígenas,2015,length,Short,,https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2023.1231794/full,"normalised from the recorded form ""Documentary short"""
+Q20261114-88-F8,Jogos Mundiais Indígenas,2015,length,Short,,https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2023.1231794/full,recorded in Published
 Q20261114-88-F9,Pandemia e Fake News no Alto Xingu,2021,theme,Health and Healing,Lives and Relations,https://pulitzercenter.org/stories/documentary-pandemic-and-fake-news-upper-xingu-portuguese,tagged from a published synopsis; primary theme
 Q20261114-88-F9,Pandemia e Fake News no Alto Xingu,2021,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://pulitzercenter.org/stories/documentary-pandemic-and-fake-news-upper-xingu-portuguese,tagged from a published synopsis
 Q20261114-88-F9,Pandemia e Fake News no Alto Xingu,2021,form,Documentary,,https://pulitzercenter.org/stories/documentary-pandemic-and-fake-news-upper-xingu-portuguese,recorded in Published
@@ -383,6 +383,8 @@ Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,theme,Music and Performance,Ex
 Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,theme,Elders and Knowledge,Knowledge and Continuity,https://2023.kinoforum.org/filme/388802/kukuho-canto-vivo-wauja,tagged from a published synopsis
 Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,form,Documentary,,https://2023.kinoforum.org/filme/388802/kukuho-canto-vivo-wauja,recorded in Published
 Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,length,Short,,https://2023.kinoforum.org/filme/388802/kukuho-canto-vivo-wauja,recorded in Published
+Q20261203-9478-F1,Ologiko – artistic residency in an Indigenous village,2018,theme,"Art, Craft and Making",Expression and Representation,https://ppparchive.org.uk/en/projects/xingu-encounter/,tagged from a published synopsis; primary theme
+Q20261203-9478-F1,Ologiko – artistic residency in an Indigenous village,2018,form,Documentary,,https://ppparchive.org.uk/en/projects/xingu-encounter/,recorded in Published
 FILM-0032,Antônio e Piti,,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/640892,tagged from a published synopsis; primary theme
 FILM-0032,Antônio e Piti,,theme,Extractivism,Land and Environment,https://www.themoviedb.org/movie/640892,tagged from a published synopsis
 FILM-0032,Antônio e Piti,,theme,Borders,Sovereignty and Politics,https://www.themoviedb.org/movie/640892,tagged from a published synopsis
@@ -1712,8 +1714,9 @@ Q20261115-91-F11,Turin,2015,form,Experimental,,https://www.torinofilmfest.org/en
 Q20261115-91-F11,Turin,2015,length,Short,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
 Q20261115-91-F12,Extraits d’une famille,2015,form,Experimental,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
 Q20261115-91-F12,Extraits d’une famille,2015,length,Short,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
-Q20261115-91-F13,Black Rectangle,2013,form,Experimental,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
-Q20261115-91-F13,Black Rectangle,2013,length,Short,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
+Q20261115-91-F13,Black Rectangle,2013,theme,"Art, Craft and Making",Expression and Representation,https://mediacityfilmfestival.com/thousandsuns/rhayne-vermette/,tagged from a published synopsis; primary theme
+Q20261115-91-F13,Black Rectangle,2013,form,Experimental,,https://mediacityfilmfestival.com/thousandsuns/rhayne-vermette/,recorded in Published
+Q20261115-91-F13,Black Rectangle,2013,length,Short,,https://mediacityfilmfestival.com/thousandsuns/rhayne-vermette/,recorded in Published
 Q20261115-91-F14,Full of Fire,2013,form,Experimental,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
 Q20261115-91-F14,Full of Fire,2013,length,Short,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
 Q20261115-91-F15,J. Werier,2012,form,Experimental,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
@@ -5139,6 +5142,7 @@ BETA30B-20261107-F09,Los indomables,2024,form,Fiction,,https://cinepolis.com.pe/
 BETA30B-20261107-F09,Los indomables,2024,length,Feature,,https://cinepolis.com.pe/pelicula/los-indomables,recorded in Published
 BETA30B-20261107-F10,Ch’allaña Uru,2014,form,Fiction,,https://festivaldelima.com/2024/pelicula/los-indomables/,recorded in Published
 BETA30B-20261107-F10,Ch’allaña Uru,2014,length,Short,,https://festivaldelima.com/2024/pelicula/los-indomables/,recorded in Published
+SAB2-20261014-f6a74f246121-WORK-01,Pukllay,2021,language,Quechua,quec1387,https://www.youtube.com/watch?v=Z7HqzAnW4Nc,recorded in Published
 SAB2-20261014-f6a74f246121-WORK-01,Pukllay,2021,theme,Kinship,Lives and Relations,https://www.uarm.edu.pe/noticia/11360-2-boletin-alumnos-19-horacio-te-informa/,tagged from a published synopsis; primary theme
 SAB2-20261014-f6a74f246121-WORK-01,Pukllay,2021,theme,Displacement and Migration,Sovereignty and Politics,https://www.uarm.edu.pe/noticia/11360-2-boletin-alumnos-19-horacio-te-informa/,tagged from a published synopsis
 SAB2-20261014-f6a74f246121-WORK-01,Pukllay,2021,theme,Memory and Oral History,Knowledge and Continuity,https://www.uarm.edu.pe/noticia/11360-2-boletin-alumnos-19-horacio-te-informa/,tagged from a published synopsis
@@ -9469,6 +9473,8 @@ Q20261203-9333-F1,Empire State,2017,theme,State Violence and Genocide,Sovereignt
 Q20261203-9333-F1,Empire State,2017,form,Experimental,,https://www.cfmdc.org/film/4529-empire-state/,recorded in Published
 Q20261203-9333-F1,Empire State,2017,length,Short,,https://www.cfmdc.org/film/4529-empire-state/,recorded in Published
 Q20261203-9333-F2,[untitled & unlabeled],2016,language,English,stan1293,https://www.cfmdc.org/film/4530-untitled-unlabeled/,recorded in Published
+Q20261203-9333-F2,[untitled & unlabeled],2016,theme,LGBTQIA2S,Lives and Relations,https://www.cfmdc.org/film/4530-untitled-unlabeled/,tagged from a published synopsis; primary theme
+Q20261203-9333-F2,[untitled & unlabeled],2016,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.cfmdc.org/film/4530-untitled-unlabeled/,tagged from a published synopsis
 Q20261203-9333-F2,[untitled & unlabeled],2016,form,Experimental,,https://www.cfmdc.org/film/4530-untitled-unlabeled/,recorded in Published
 Q20261203-9333-F2,[untitled & unlabeled],2016,length,Short,,https://www.cfmdc.org/film/4530-untitled-unlabeled/,recorded in Published
 Q20261203-9333-F3,Ode to the Nine,2018,language,English,stan1293,https://www.cfmdc.org/film/4647-ode-to-the-nine/,recorded in Published
@@ -10432,8 +10438,10 @@ Q20261203-61406-F1,Lost Reflection,2015,form,Fiction,,https://dpictures.net/lost
 Q20261203-61406-F1,Lost Reflection,2015,length,Short,,https://dpictures.net/lost-reflection-2015.html,recorded in Published
 Q20261203-61406-F2,DEDMN,2017,form,Fiction,,https://dpictures.net/dedmn-2017.html,recorded in Published
 Q20261203-61406-F2,DEDMN,2017,length,Short,,https://dpictures.net/dedmn-2017.html,recorded in Published
+Q20261203-61408-F1,Sonny Side Up,2015,language,English,stan1293,https://www.presenceautochtone.ca/archives/2018/fr/2016/films/sonny-side-up.html,recorded in Published
 Q20261203-61408-F1,Sonny Side Up,2015,theme,Health and Healing,Lives and Relations,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,tagged from a published synopsis; primary theme
 Q20261203-61408-F1,Sonny Side Up,2015,theme,Music and Performance,Expression and Representation,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,tagged from a published synopsis
+Q20261203-61408-F1,Sonny Side Up,2015,form,Documentary,,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,recorded in Published
 Q20261203-61408-F1,Sonny Side Up,2015,length,Short,,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,recorded in Published
 Q20261203-61409-F1,Believe,2016,theme,Youth,Lives and Relations,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,tagged from a published synopsis; primary theme
 Q20261203-61409-F1,Believe,2016,length,Short,,https://media.newmexicoculture.org/press_releases.php?action=print&releaseID=575,recorded in Published
@@ -10443,6 +10451,20 @@ Q20261203-61410-F1,Three Young Ladies,2016,theme,Kinship,Lives and Relations,htt
 Q20261203-61410-F1,Three Young Ladies,2016,theme,Youth,Lives and Relations,https://cinelasamericas.org/panorama-short-films-claiff20/2017/three-young-ladies/,tagged from a published synopsis
 Q20261203-61410-F1,Three Young Ladies,2016,form,Documentary,,https://cinelasamericas.org/panorama-short-films-claiff20/2017/three-young-ladies/,recorded in Published
 Q20261203-61410-F1,Three Young Ladies,2016,length,Short,,https://cinelasamericas.org/panorama-short-films-claiff20/2017/three-young-ladies/,recorded in Published
+Q20261203-9471-F1,Smoke Break,2005,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://sallykewayosh.com/,tagged from a published synopsis; primary theme
+Q20261203-9471-F1,Smoke Break,2005,length,Short,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9472-F1,Cousins,2010,theme,Youth,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis; primary theme
+Q20261203-9472-F1,Cousins,2010,theme,Kinship,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis
+Q20261203-9472-F1,Cousins,2010,form,Fiction,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9472-F1,Cousins,2010,length,Short,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9473-F1,Spring Fever,2015,theme,Youth,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis; primary theme
+Q20261203-9473-F1,Spring Fever,2015,theme,Kinship,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis
+Q20261203-9473-F1,Spring Fever,2015,form,Fiction,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9473-F1,Spring Fever,2015,length,Short,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9474-F1,Cooper,2007,theme,Kinship,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis; primary theme
+Q20261203-9474-F1,Cooper,2007,theme,Health and Healing,Lives and Relations,https://sallykewayosh.com/,tagged from a published synopsis
+Q20261203-9474-F1,Cooper,2007,form,Fiction,,https://sallykewayosh.com/,recorded in Published
+Q20261203-9474-F1,Cooper,2007,length,Short,,https://sallykewayosh.com/,recorded in Published
 Q20261203-61411-F1,First Stories - Apples & Indians,2006,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.nfb.ca/film/first_stories_apples_indians/,tagged from a published synopsis; primary theme
 Q20261203-61411-F1,First Stories - Apples & Indians,2006,form,Documentary,,https://www.nfb.ca/film/first_stories_apples_indians/,recorded in Published
 Q20261203-61411-F1,First Stories - Apples & Indians,2006,length,Short,,https://www.nfb.ca/film/first_stories_apples_indians/,recorded in Published
@@ -10871,9 +10893,11 @@ Q20261203-63108-F1,Tio’tia:ke – Montreal,2013,length,Short,,https://evenemen
 Q20261203-64502-F1,Tartupaluk,2026,language,Inuktitut,east2534,https://hubblo.ca/en/tartupaluk-2/,recorded in Published
 Q20261203-64502-F1,Tartupaluk,2026,language,Kalaallisut,kala1399,https://hubblo.ca/en/tartupaluk-2/,recorded in Published
 Q20261203-64502-F1,Tartupaluk,2026,theme,Borders,Sovereignty and Politics,https://hubblo.ca/en/tartupaluk-2/,tagged from a published synopsis; primary theme
+Q20261203-64507-F1,My First Coin,2022,theme,Memory and Oral History,Knowledge and Continuity,https://jhg.art/events/silences-and-stories-film-programme/,tagged from a published synopsis; primary theme
 Q20261203-64507-F1,My First Coin,2022,length,Short,,https://jhg.art/events/silences-and-stories-film-programme/,recorded in Published
-Q20261203-64508-F1,Kinaasunga,1988,form,Experimental,,https://www.jessiekleemann.com/video,recorded in Published
-Q20261203-64508-F1,Kinaasunga,1988,length,Short,,https://www.jessiekleemann.com/video,recorded in Published
+Q20261203-64508-F1,Kinaasunga,1988,theme,Non-Conformity / Punk Film,Expression and Representation,https://mayflower-giraffe-mp5w.squarespace.com/video,tagged from a published synopsis; primary theme
+Q20261203-64508-F1,Kinaasunga,1988,form,Experimental,,https://mayflower-giraffe-mp5w.squarespace.com/video,recorded in Published
+Q20261203-64508-F1,Kinaasunga,1988,length,Short,,https://mayflower-giraffe-mp5w.squarespace.com/video,recorded in Published
 Q20261203-64508-F2,Arkhticós Dolorôs,2019,form,Hybrid,,https://www.jessiekleemann.com/video,"normalised from the recorded form ""Video performance"""
 Q20261203-64508-F3,At a no place,2021,form,Experimental,,https://www.inuitartfoundation.org/inuit-art-quarterly/iaq-online/behind-the-scenes-curating-atlantikumi-in-the-atlantic,recorded in Published
 Q20261203-64508-F4,Running Against Time,2023,form,Experimental,,https://www.jessiekleemann.com/video,recorded in Published
@@ -10896,6 +10920,20 @@ Q20261203-86709-F1,Greenwood,2019,length,Short,,https://vimeo.com/640924119,reco
 Q20261203-86711-F1,History of the Iñupiat: Project Chariot,2012,theme,Land Defense,Land and Environment,https://alaskapublic.org/programs/2012-10-09/project-chariot-documentary-premiere,tagged from a published synopsis; primary theme
 Q20261203-86711-F1,History of the Iñupiat: Project Chariot,2012,theme,Resistance Movements,Sovereignty and Politics,https://alaskapublic.org/programs/2012-10-09/project-chariot-documentary-premiere,tagged from a published synopsis
 Q20261203-86711-F1,History of the Iñupiat: Project Chariot,2012,form,Documentary,,https://alaskapublic.org/programs/2012-10-09/project-chariot-documentary-premiere,recorded in Published
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,language,Iñupiaq,inup1234,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,recorded in Published
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,language,English,stan1293,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,recorded in Published
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,theme,Food Sovereignty,Land and Environment,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,tagged from a published synopsis; primary theme
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,tagged from a published synopsis
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,theme,Resistance Movements,Sovereignty and Politics,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,tagged from a published synopsis
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,form,Documentary,,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,recorded in Published
+Q20261203-86711-F2,"History of the Iñupiat: 1961, The Duck-In",2005,length,Short,,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=11,recorded in Published
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,language,Iñupiaq,inup1234,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,recorded in Published
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,language,English,stan1293,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,recorded in Published
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,theme,Linguistic Preservation,Knowledge and Continuity,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,tagged from a published synopsis; primary theme
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,theme,Residential and Boarding Schools,Knowledge and Continuity,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,tagged from a published synopsis
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,theme,Memory and Oral History,Knowledge and Continuity,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,tagged from a published synopsis
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,form,Documentary,,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,recorded in Published
+Q20261203-86711-F3,"History of the Iñupiat: Nipaa Ilitqusipta, The Voice of Our Spirit",2008,length,Feature,,https://americanindian.si.edu/sites/1/files/pdf/festival/2009.pdf#page=13,recorded in Published
 Q20261203-86712-F1,The Duck-In,2006,theme,Resistance Movements,Sovereignty and Politics,https://shado-mag.com/articles/see/why-are-you-interviewing-my-aapa-filmmaking-and-empowerment/,tagged from a published synopsis; primary theme
 Q20261203-86712-F1,The Duck-In,2006,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://shado-mag.com/articles/see/why-are-you-interviewing-my-aapa-filmmaking-and-empowerment/,tagged from a published synopsis
 Q20261203-86712-F1,The Duck-In,2006,form,Documentary,,https://shado-mag.com/articles/see/why-are-you-interviewing-my-aapa-filmmaking-and-empowerment/,recorded in Published
@@ -10942,7 +10980,13 @@ Q20261203-64501-F2,The Forbidden Songs — Episode 2,2025,language,Kalaallisut,k
 Q20261203-64501-F2,The Forbidden Songs — Episode 2,2025,theme,"Art, Craft and Making",Expression and Representation,https://www.qilaat.org/portfolio/short-documentary,tagged from a published synopsis; primary theme
 Q20261203-64501-F2,The Forbidden Songs — Episode 2,2025,form,Documentary,,https://www.qilaat.org/portfolio/short-documentary,recorded in Published
 Q20261203-64501-F2,The Forbidden Songs — Episode 2,2025,length,Short,,https://www.qilaat.org/portfolio/short-documentary,recorded in Published
-Q20261203-64506-F1,Arctic Hysteria,1996,form,Experimental,,https://gallerif15.no/pia-arke/?lang=en,recorded in Published
+Q20261203-64501-F5,Nuanneq Niperput,2026,theme,Music and Performance,Expression and Representation,https://www.qilaat.org/portfolio/nuanneq-niperput,tagged from a published synopsis; primary theme
+Q20261203-64501-F5,Nuanneq Niperput,2026,form,Documentary,,https://www.qilaat.org/portfolio/nuanneq-niperput,recorded in Published
+Q20261203-64501-F5,Nuanneq Niperput,2026,length,Short,,https://www.qilaat.org/portfolio/nuanneq-niperput,recorded in Published
+Q20261203-64506-F1,Arctic Hysteria,1996,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,tagged from a published synopsis; primary theme
+Q20261203-64506-F1,Arctic Hysteria,1996,theme,Women and Gender,Lives and Relations,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,tagged from a published synopsis
+Q20261203-64506-F1,Arctic Hysteria,1996,form,Experimental,,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,recorded in Published
+Q20261203-64506-F1,Arctic Hysteria,1996,length,Short,,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,recorded in Published
 Q20261203-64506-F2,Tupilakosaurus: An Interesting Study about the Triassic Myth of Kap Stosch,1999,length,Short,,https://thewarehousedallas.org/artists/pia-arke/,recorded in Published
 Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,theme,Health and Healing,Lives and Relations,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,tagged from a published synopsis; primary theme
 Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,form,Documentary,,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,recorded in Published
@@ -10982,6 +11026,8 @@ Q20261203-62303-F1,Portal of the West Wind,2022,length,Short,,https://filmfreewa
 Q20261203-62303-F2,Sexy Highland Stream,2021,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F3,Gaawiin Gego,2020,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F3,Gaawiin Gego,2020,length,Short,,https://filmfreeway.com/NathanAdler,recorded in Published
+Q20261203-62303-F4,Noongom,2020,language,Anishinaabemowin (Ojibwe),ojib1241,https://vucavu.com/en/video-pool-media-arts-centre/2020/noongom,recorded in Published
+Q20261203-62303-F4,Noongom,2020,language,English,stan1293,https://vucavu.com/en/video-pool-media-arts-centre/2020/noongom,recorded in Published
 Q20261203-62303-F4,Noongom,2020,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F4,Noongom,2020,length,Short,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F5,Treaty X,2020,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
@@ -10989,6 +11035,9 @@ Q20261203-62303-F5,Treaty X,2020,length,Short,,https://filmfreeway.com/NathanAdl
 Q20261203-62303-F6,Keemooch,2019,form,Documentary,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F7,Miigwetch Nshoomis,2018,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
 Q20261203-62303-F8,CALVING,2017,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
+Q20261203-62303-F9,Miikana (The Road),2015,language,English,stan1293,https://vucavu.com/en/videopoolmediaartscenter/2015/miikana-(the-road),recorded in Published
+Q20261203-62303-F9,Miikana (The Road),2015,form,Experimental,,https://fabfilmfest.org/2026/05/12/heartbreak_in_sudbury_archive/,recorded in Published
+Q20261203-62303-F9,Miikana (The Road),2015,length,Short,,https://fabfilmfest.org/2026/05/12/heartbreak_in_sudbury_archive/,recorded in Published
 Q20261203-62304-F1,The Way We Was: The Story of the Kendall Wall Band,2016,form,Documentary,,https://filmfreeway.com/ChristopherDarton,recorded in Published
 Q20261203-62304-F1,The Way We Was: The Story of the Kendall Wall Band,2016,length,Feature,,https://filmfreeway.com/ChristopherDarton,recorded in Published
 Q20261203-62304-F2,Hard Working Man: The Music and Miracles of Danny Brooks,2017,form,Documentary,,https://filmfreeway.com/ChristopherDarton,recorded in Published
@@ -11003,8 +11052,12 @@ Q20261203-62305-F1,A Cree Approach,2026,theme,Memory and Oral History,Knowledge 
 Q20261203-62305-F1,A Cree Approach,2026,theme,Elders and Knowledge,Knowledge and Continuity,https://virginiafilmfestival.org/festival/2026/films/a-cree-approach,tagged from a published synopsis
 Q20261203-62305-F1,A Cree Approach,2026,form,Documentary,,https://virginiafilmfestival.org/festival/2026/films/a-cree-approach,recorded in Published
 Q20261203-62305-F1,A Cree Approach,2026,length,Feature,,https://virginiafilmfestival.org/festival/2026/films/a-cree-approach,recorded in Published
-Q20261203-62305-F2,Okihtcitawak / Warriors,2023,form,Documentary,,https://filmfreeway.com/TristinGreyeyes,recorded in Published
-Q20261203-62305-F2,Okihtcitawak / Warriors,2023,length,Short,,https://filmfreeway.com/TristinGreyeyes,recorded in Published
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,language,Cree,cree1272,https://riffa.ca/movie/okihtcitawak-warriors/,recorded in Published
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,language,English,stan1293,https://riffa.ca/movie/okihtcitawak-warriors/,recorded in Published
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,theme,Urban Indigeneity,Lives and Relations,https://riffa.ca/movie/okihtcitawak-warriors/,tagged from a published synopsis; primary theme
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,theme,Youth,Lives and Relations,https://riffa.ca/movie/okihtcitawak-warriors/,tagged from a published synopsis
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,form,Documentary,,https://riffa.ca/movie/okihtcitawak-warriors/,recorded in Published
+Q20261203-62305-F2,Okihtcitawak / Warriors,2023,length,Short,,https://riffa.ca/movie/okihtcitawak-warriors/,recorded in Published
 Q20261203-62305-F3,Tawaw?,2019,language,English,stan1293,https://filmfreeway.com/Tawaw,recorded in Published
 Q20261203-62305-F3,Tawaw?,2019,length,Short,,https://filmfreeway.com/Tawaw,recorded in Published
 Q20261203-62305-F4,I'm Not Next,2018,language,English,stan1293,https://filmfreeway.com/ImNotNext,recorded in Published
@@ -11020,8 +11073,15 @@ Q20261203-62305-F6,Spirit,2017,language,English,stan1293,https://filmfreeway.com
 Q20261203-62305-F6,Spirit,2017,form,Fiction,,https://filmfreeway.com/Spirit,recorded in Published
 Q20261203-62305-F6,Spirit,2017,length,Short,,https://filmfreeway.com/Spirit,recorded in Published
 Q20261203-62306-F1,When Shadows Dance at Night,2021,language,English,stan1293,https://filmfreeway.com/WhenShadowsDanceatNight,recorded in Published
+Q20261203-62306-F1,When Shadows Dance at Night,2021,theme,Kinship,Lives and Relations,https://filmfreeway.com/WhenShadowsDanceatNight,tagged from a published synopsis; primary theme
+Q20261203-62306-F1,When Shadows Dance at Night,2021,theme,Memory and Oral History,Knowledge and Continuity,https://filmfreeway.com/WhenShadowsDanceatNight,tagged from a published synopsis
 Q20261203-62306-F1,When Shadows Dance at Night,2021,form,Fiction,,https://filmfreeway.com/WhenShadowsDanceatNight,recorded in Published
 Q20261203-62306-F1,When Shadows Dance at Night,2021,length,Short,,https://filmfreeway.com/WhenShadowsDanceatNight,recorded in Published
+Q20261203-9475-F1,Giiwe: Returning Home,2023,theme,"Art, Craft and Making",Expression and Representation,https://www.tayealvis.com/port-full-1,tagged from a published synopsis; primary theme
+Q20261203-9475-F1,Giiwe: Returning Home,2023,form,Documentary,,https://www.tayealvis.com/port-full-1,recorded in Published
+Q20261203-9475-F1,Giiwe: Returning Home,2023,length,Short,,https://www.tayealvis.com/port-full-1,recorded in Published
+Q20261203-9476-F1,A Part of Me,2023,form,Fiction,,https://www.tayealvis.com/apom,recorded in Published
+Q20261203-9476-F1,A Part of Me,2023,length,Short,,https://www.tayealvis.com/apom,recorded in Published
 Q20261203-62308-F1,Wholistic Conversations on Liver Wellness: An Indigenous Perspective,2022,language,English,stan1293,https://filmfreeway.com/WholisticConversationsonLiverWellnessAnIndigenousPerspective,recorded in Published
 Q20261203-62308-F1,Wholistic Conversations on Liver Wellness: An Indigenous Perspective,2022,theme,Health and Healing,Lives and Relations,https://filmfreeway.com/WholisticConversationsonLiverWellnessAnIndigenousPerspective,tagged from a published synopsis; primary theme
 Q20261203-62308-F1,Wholistic Conversations on Liver Wellness: An Indigenous Perspective,2022,theme,Elders and Knowledge,Knowledge and Continuity,https://filmfreeway.com/WholisticConversationsonLiverWellnessAnIndigenousPerspective,tagged from a published synopsis
@@ -11045,7 +11105,11 @@ Q20261203-78601-F1,Red Woman,2024,length,Short,,https://filmfreeway.com/RedWoman
 Q20261203-98102-F1,Rematriation: Santee Smith,2021,language,English,stan1293,https://filmfreeway.com/Rematriation-SanteeSmith,recorded in Published
 Q20261203-98103-F1,Glen Reige 20 WP,2024,language,English,stan1293,https://www.rednationff.com/glen-reige-20-wp/,recorded in Published
 Q20261203-98104-F1,Seed Mother: Coming Home,2021,language,English,stan1293,https://filmfreeway.com/SeedMotherComingHome,recorded in Published
-Q20261203-98104-F1,Seed Mother: Coming Home,2021,form,Animation,,https://filmfreeway.com/SeedMotherComingHome,"normalised from the recorded form ""Animated documentary"""
+Q20261203-98104-F1,Seed Mother: Coming Home,2021,theme,Food Sovereignty,Land and Environment,https://filmfreeway.com/SeedMotherComingHome,tagged from a published synopsis; primary theme
+Q20261203-98104-F1,Seed Mother: Coming Home,2021,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://filmfreeway.com/SeedMotherComingHome,tagged from a published synopsis
+Q20261203-98104-F1,Seed Mother: Coming Home,2021,theme,Women and Gender,Lives and Relations,https://filmfreeway.com/SeedMotherComingHome,tagged from a published synopsis
+Q20261203-98104-F1,Seed Mother: Coming Home,2021,form,Hybrid,,https://filmfreeway.com/SeedMotherComingHome,recorded in Published
+Q20261203-98104-F1,Seed Mother: Coming Home,2021,length,Short,,https://filmfreeway.com/SeedMotherComingHome,recorded in Published
 Q20261203-58-F1,Plantas Medicinales,2015,length,Short,,https://www.si.edu/object/yt_g3A17YKwmUg,recorded in Published
 Q20261203-56-F1,Naturaleza,2013,theme,More-than-Human Relations,Land and Environment,https://vimeo.com/84079635,tagged from a published synopsis; primary theme
 Q20261203-56-F1,Naturaleza,2013,length,Short,,https://vimeo.com/84079635,recorded in Published
@@ -11075,3 +11139,109 @@ Q20261203-322-F1,Am I Hawaiian Enough?,,theme,Self-Representation and Countering
 Q20261203-322-F1,Am I Hawaiian Enough?,,theme,Kinship,Lives and Relations,https://www.washingtonfilmworks.org/team/jaina-galves-she-her,tagged from a published synopsis
 Q20261203-322-F1,Am I Hawaiian Enough?,,form,Documentary,,https://www.washingtonfilmworks.org/team/jaina-galves-she-her,recorded in Published
 Q20261203-322-F1,Am I Hawaiian Enough?,,length,Short,,https://www.washingtonfilmworks.org/team/jaina-galves-she-her,recorded in Published
+Q20261203-98421-F1,Wiñometun ñi Mapu meu (Regreso a la Tierra),1994,language,Spanish,stan1288,https://cinechile.cl/pelicula/winometun-ni-mapu-meu-regreso-a-la-tierra/,recorded in Published
+Q20261203-98421-F1,Wiñometun ñi Mapu meu (Regreso a la Tierra),1994,theme,Urban Indigeneity,Lives and Relations,https://cinechile.cl/pelicula/winometun-ni-mapu-meu-regreso-a-la-tierra/,tagged from a published synopsis; primary theme
+Q20261203-98421-F1,Wiñometun ñi Mapu meu (Regreso a la Tierra),1994,form,Documentary,,https://cinechile.cl/pelicula/winometun-ni-mapu-meu-regreso-a-la-tierra/,recorded in Published
+Q20261203-98421-F1,Wiñometun ñi Mapu meu (Regreso a la Tierra),1994,length,Short,,https://cinechile.cl/pelicula/winometun-ni-mapu-meu-regreso-a-la-tierra/,recorded in Published
+Q20261203-98423-F1,"Mutilados en el olvido, mi Pachamama está minada",2007,theme,Borders,Sovereignty and Politics,https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=79,tagged from a published synopsis; primary theme
+Q20261203-98423-F1,"Mutilados en el olvido, mi Pachamama está minada",2007,form,Documentary,,https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=79,recorded in Published
+Q20261203-98423-F1,"Mutilados en el olvido, mi Pachamama está minada",2007,length,Short,,https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=79,recorded in Published
+Q20261203-98402-F1,Qalla Pacha,2014,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://adkimvn.wordpress.com/2014/07/28/qalla-pacha-el-cortometraje-que-revive-a-los-gentiles-del-altiplano-de-arica-y-parinacota/,tagged from a published synopsis; primary theme
+Q20261203-98402-F1,Qalla Pacha,2014,theme,Memory and Oral History,Knowledge and Continuity,https://adkimvn.wordpress.com/2014/07/28/qalla-pacha-el-cortometraje-que-revive-a-los-gentiles-del-altiplano-de-arica-y-parinacota/,tagged from a published synopsis
+Q20261203-98402-F1,Qalla Pacha,2014,form,Fiction,,https://adkimvn.wordpress.com/2014/07/28/qalla-pacha-el-cortometraje-que-revive-a-los-gentiles-del-altiplano-de-arica-y-parinacota/,recorded in Published
+Q20261203-98402-F1,Qalla Pacha,2014,length,Short,,https://adkimvn.wordpress.com/2014/07/28/qalla-pacha-el-cortometraje-que-revive-a-los-gentiles-del-altiplano-de-arica-y-parinacota/,recorded in Published
+Q20261203-98403-F1,Newen Mapuche,2010,language,Spanish,stan1288,https://observatorio.cultura.gob.cl/index.php/2018/10/02/oc-16-articulo-8/,recorded in Published
+Q20261203-98403-F1,Newen Mapuche,2010,theme,Land Defense,Land and Environment,https://cinechile.cl/pelicula/newen-mapuche/,tagged from a published synopsis; primary theme
+Q20261203-98403-F1,Newen Mapuche,2010,theme,Resistance Movements,Sovereignty and Politics,https://cinechile.cl/pelicula/newen-mapuche/,tagged from a published synopsis
+Q20261203-98403-F1,Newen Mapuche,2010,form,Documentary,,https://cinechile.cl/pelicula/newen-mapuche/,recorded in Published
+Q20261203-98403-F1,Newen Mapuche,2010,length,Feature,,https://cinechile.cl/pelicula/newen-mapuche/,recorded in Published
+Q20261203-98403-F2,Linaje de la Tierra,,theme,Extractivism,Land and Environment,https://www.chiledoc.cl/linaje-de-la-tierra/,tagged from a published synopsis; primary theme
+Q20261203-98403-F2,Linaje de la Tierra,,theme,Memory and Oral History,Knowledge and Continuity,https://www.chiledoc.cl/linaje-de-la-tierra/,tagged from a published synopsis
+Q20261203-98403-F2,Linaje de la Tierra,,form,Documentary,,https://www.chiledoc.cl/linaje-de-la-tierra/,recorded in Published
+Q20261203-98403-F2,Linaje de la Tierra,,length,Feature,,https://www.chiledoc.cl/linaje-de-la-tierra/,recorded in Published
+Q20261203-98404-F1,María Tres Cocos,,theme,LGBTQIA2S,Lives and Relations,https://www.chiledoc.cl/maria-tres-cocos/,tagged from a published synopsis; primary theme
+Q20261203-98404-F1,María Tres Cocos,,theme,Music and Performance,Expression and Representation,https://www.chiledoc.cl/maria-tres-cocos/,tagged from a published synopsis
+Q20261203-98404-F1,María Tres Cocos,,theme,Women and Gender,Lives and Relations,https://www.chiledoc.cl/maria-tres-cocos/,tagged from a published synopsis
+Q20261203-98404-F1,María Tres Cocos,,form,Documentary,,https://www.chiledoc.cl/maria-tres-cocos/,recorded in Published
+Q20261203-98404-F1,María Tres Cocos,,length,Short,,https://www.chiledoc.cl/maria-tres-cocos/,recorded in Published
+Q20261203-98412-F1,Camuflada,2025,theme,LGBTQIA2S,Lives and Relations,https://17.bienaldeartesmediales.cl/obra/camuflada/,tagged from a published synopsis; primary theme
+Q20261203-98412-F1,Camuflada,2025,theme,More-than-Human Relations,Land and Environment,https://17.bienaldeartesmediales.cl/obra/camuflada/,tagged from a published synopsis
+Q20261203-98412-F1,Camuflada,2025,form,Experimental,,https://17.bienaldeartesmediales.cl/obra/camuflada/,recorded in Published
+Q20261203-98412-F1,Camuflada,2025,length,Short,,https://17.bienaldeartesmediales.cl/obra/camuflada/,recorded in Published
+Q20261203-98413-F1,Condenada de la memoria,2020,theme,Displacement and Migration,Sovereignty and Politics,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=63,tagged from a published synopsis; primary theme
+Q20261203-98413-F1,Condenada de la memoria,2020,theme,Memory and Oral History,Knowledge and Continuity,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=63,tagged from a published synopsis
+Q20261203-98413-F1,Condenada de la memoria,2020,form,Experimental,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=63,recorded in Published
+Q20261203-98413-F1,Condenada de la memoria,2020,length,Short,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=63,recorded in Published
+Q20261203-98414-F1,Itxofill mogen,2020,theme,More-than-Human Relations,Land and Environment,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=52,tagged from a published synopsis; primary theme
+Q20261203-98414-F1,Itxofill mogen,2020,theme,Water,Land and Environment,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=52,tagged from a published synopsis
+Q20261203-98414-F1,Itxofill mogen,2020,form,Experimental,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=52,recorded in Published
+Q20261203-98414-F1,Itxofill mogen,2020,length,Short,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=52,recorded in Published
+Q20261203-98417-F1,Llekümün,2020,form,Experimental,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=18,recorded in Published
+Q20261203-98417-F1,Llekümün,2020,length,Short,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=18,recorded in Published
+Q20261203-64511-F1,Tuullik,2021,language,Kalaallisut,kala1399,https://www.cca.qc.ca/en/events/86344/queer-film-night,recorded in Published
+Q20261203-64511-F1,Tuullik,2021,theme,LGBTQIA2S,Lives and Relations,https://www.cca.qc.ca/en/events/86344/queer-film-night,tagged from a published synopsis; primary theme
+Q20261203-64511-F1,Tuullik,2021,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.cca.qc.ca/en/events/86344/queer-film-night,tagged from a published synopsis
+Q20261203-64511-F1,Tuullik,2021,form,Fiction,,https://www.cca.qc.ca/en/events/86344/queer-film-night,recorded in Published
+Q20261203-64511-F1,Tuullik,2021,length,Short,,https://www.cca.qc.ca/en/events/86344/queer-film-night,recorded in Published
+Q20261203-64511-F2,Nukapissat,2021,form,Experimental,,https://niff.gl/wp-content/uploads/2023/09/NIFF-2023-Program-Web.pdf#page=24,recorded in Published
+Q20261203-64511-F2,Nukapissat,2021,length,Short,,https://niff.gl/wp-content/uploads/2023/09/NIFF-2023-Program-Web.pdf#page=24,recorded in Published
+Q20261203-64513-F2,The Way You Kill Is The Way You Live,2017,form,Experimental,,https://www.kurzfilmtage.de/fileadmin/user_upload/Hauptordner/Archiv/Kataloge/Katalog_64_2018.pdf#page=344,"normalised from the recorded form ""Video art"""
+Q20261203-64513-F2,The Way You Kill Is The Way You Live,2017,length,Short,,https://www.kurzfilmtage.de/fileadmin/user_upload/Hauptordner/Archiv/Kataloge/Katalog_64_2018.pdf#page=344,recorded in Published
+Q20261203-64101-F1,Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation),2018,language,English,stan1293,https://vucavu.com/en/winnipeg-film-group/2018/urban-eclipse-rising-tides-of-kekekoziibii-(shoal-lake-40-first-nation),recorded in Published
+Q20261203-64101-F1,Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation),2018,theme,Water,Land and Environment,https://www.strongfront.tv/urban-eclipse,tagged from a published synopsis; primary theme
+Q20261203-64101-F1,Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation),2018,theme,Displacement and Migration,Sovereignty and Politics,https://www.strongfront.tv/urban-eclipse,tagged from a published synopsis
+Q20261203-64101-F1,Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation),2018,form,Documentary,,https://www.strongfront.tv/urban-eclipse,recorded in Published
+Q20261203-64101-F1,Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation),2018,length,Feature,,https://www.strongfront.tv/urban-eclipse,recorded in Published
+Q20261203-64101-F2,Brown Town Muddy Water,2015,language,English,stan1293,https://vucavu.com/en/winnipeg-film-group/2015/brown-town-muddy-water,recorded in Published
+Q20261203-64101-F2,Brown Town Muddy Water,2015,theme,Music and Performance,Expression and Representation,https://www.strongfront.tv/brown-town-muddy-water,tagged from a published synopsis; primary theme
+Q20261203-64101-F2,Brown Town Muddy Water,2015,theme,Urban Indigeneity,Lives and Relations,https://www.strongfront.tv/brown-town-muddy-water,tagged from a published synopsis
+Q20261203-64101-F2,Brown Town Muddy Water,2015,form,Documentary,,https://www.strongfront.tv/brown-town-muddy-water,recorded in Published
+Q20261203-64101-F2,Brown Town Muddy Water,2015,length,Feature,,https://www.strongfront.tv/brown-town-muddy-water,recorded in Published
+Q20261203-64101-F3,Aski Achimowin: Stories From the Land,,theme,Linguistic Preservation,Knowledge and Continuity,https://www.strongfront.tv/ininew-language-and-land,tagged from a published synopsis; primary theme
+Q20261203-64101-F3,Aski Achimowin: Stories From the Land,,theme,Elders and Knowledge,Knowledge and Continuity,https://www.strongfront.tv/ininew-language-and-land,tagged from a published synopsis
+Q20261203-64101-F3,Aski Achimowin: Stories From the Land,,form,Documentary,,https://www.strongfront.tv/ininew-language-and-land,recorded in Published
+Q20261203-64101-F4,Peh-Kee-Weh-Mi-Kan (Coming Home),,theme,Health and Healing,Lives and Relations,https://www.strongfront.tv/peh-kee-weh-mi-kan,tagged from a published synopsis; primary theme
+Q20261203-64101-F4,Peh-Kee-Weh-Mi-Kan (Coming Home),,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.strongfront.tv/peh-kee-weh-mi-kan,tagged from a published synopsis
+Q20261203-64101-F4,Peh-Kee-Weh-Mi-Kan (Coming Home),,theme,Elders and Knowledge,Knowledge and Continuity,https://www.strongfront.tv/peh-kee-weh-mi-kan,tagged from a published synopsis
+Q20261203-64101-F4,Peh-Kee-Weh-Mi-Kan (Coming Home),,form,Documentary,,https://www.strongfront.tv/peh-kee-weh-mi-kan,recorded in Published
+Q20261203-64101-F4,Peh-Kee-Weh-Mi-Kan (Coming Home),,length,Feature,,https://www.strongfront.tv/peh-kee-weh-mi-kan,recorded in Published
+Q20261203-64101-F5,Speakers of Tomorrow,,form,Music Video,,https://www.strongfront.tv/music-videos,recorded in Published
+Q20261203-64102-F4,In Good Hands,2021,language,English,stan1293,https://www.wfgcatalogue.com/films/in-good-hands,recorded in Published
+Q20261203-64102-F4,In Good Hands,2021,language,Anishinaabemowin (Ojibwe),ojib1241,https://www.wfgcatalogue.com/films/in-good-hands,recorded in Published
+Q20261203-64102-F4,In Good Hands,2021,theme,Women and Gender,Lives and Relations,https://www.wfgcatalogue.com/films/in-good-hands,tagged from a published synopsis; primary theme
+Q20261203-64102-F4,In Good Hands,2021,theme,Kinship,Lives and Relations,https://www.wfgcatalogue.com/films/in-good-hands,tagged from a published synopsis
+Q20261203-64102-F4,In Good Hands,2021,theme,Health and Healing,Lives and Relations,https://www.wfgcatalogue.com/films/in-good-hands,tagged from a published synopsis
+Q20261203-64102-F4,In Good Hands,2021,form,Experimental,,https://www.wfgcatalogue.com/films/in-good-hands,recorded in Published
+Q20261203-64102-F4,In Good Hands,2021,length,Short,,https://www.wfgcatalogue.com/films/in-good-hands,recorded in Published
+Q20261203-64103-F1,Rose Exposed,2017,language,English,stan1293,https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=9,recorded in Published
+Q20261203-64103-F1,Rose Exposed,2017,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=9,tagged from a published synopsis; primary theme
+Q20261203-64103-F1,Rose Exposed,2017,form,Experimental,,https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=9,recorded in Published
+Q20261203-64103-F1,Rose Exposed,2017,length,Short,,https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=9,recorded in Published
+Q20261203-64104-F1,Healing Scars,2014,language,English,stan1293,https://www.presenceautochtone.ca/archives/2015/fr/2015/evenements/cinema-sous-les-etoiles.html,recorded in Published
+Q20261203-64104-F1,Healing Scars,2014,theme,Health and Healing,Lives and Relations,https://www.cinedanse.ca/cinedanse-edition-2023-caraquet/29-juin-2023-journee-guerir-les-blessures/,tagged from a published synopsis; primary theme
+Q20261203-64104-F1,Healing Scars,2014,theme,Music and Performance,Expression and Representation,https://www.cinedanse.ca/cinedanse-edition-2023-caraquet/29-juin-2023-journee-guerir-les-blessures/,tagged from a published synopsis
+Q20261203-64104-F1,Healing Scars,2014,form,Documentary,,https://www.cinedanse.ca/cinedanse-edition-2023-caraquet/29-juin-2023-journee-guerir-les-blessures/,recorded in Published
+Q20261203-64104-F1,Healing Scars,2014,length,Short,,https://www.cinedanse.ca/cinedanse-edition-2023-caraquet/29-juin-2023-journee-guerir-les-blessures/,recorded in Published
+Q20261203-64106-F1,The Girl Behind the Camera,2017,form,Documentary,,https://vimeo.com/219590190,recorded in Published
+Q20261203-64106-F1,The Girl Behind the Camera,2017,length,Short,,https://vimeo.com/219590190,recorded in Published
+Q20261203-98401-F1,"Uho te Uka, la leyenda",2012,theme,Memory and Oral History,Knowledge and Continuity,https://cinechile.cl/pelicula/uho-te-uka-la-leyenda/,tagged from a published synopsis; primary theme
+Q20261203-98401-F1,"Uho te Uka, la leyenda",2012,form,Fiction,,https://cinechile.cl/pelicula/uho-te-uka-la-leyenda/,recorded in Published
+Q20261203-98401-F1,"Uho te Uka, la leyenda",2012,length,Short,,https://cinechile.cl/pelicula/uho-te-uka-la-leyenda/,recorded in Published
+Q20261203-98401-F2,"Patu, la leyenda",2018,form,Fiction,,https://cinechile.cl/pelicula/patu-la-leyenda/,recorded in Published
+Q20261203-98401-F2,"Patu, la leyenda",2018,length,Short,,https://cinechile.cl/pelicula/patu-la-leyenda/,recorded in Published
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,language,Mapudungun,mapu1245,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,recorded in Published
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,theme,Women and Gender,Lives and Relations,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,tagged from a published synopsis; primary theme
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,theme,State Violence and Genocide,Sovereignty and Politics,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,tagged from a published synopsis
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,theme,Memory and Oral History,Knowledge and Continuity,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,tagged from a published synopsis
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,form,Experimental,,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,recorded in Published
+Q20261203-98411-F2,Canción para dormir a une niñe,2022,length,Short,,https://15.bienaldeartesmediales.cl/obras/cancion-para-dormir-a-une-nine/,recorded in Published
+Q20261203-98415-F1,Kutran,2020,theme,Health and Healing,Lives and Relations,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=78,tagged from a published synopsis; primary theme
+Q20261203-98415-F1,Kutran,2020,theme,Urban Indigeneity,Lives and Relations,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=78,tagged from a published synopsis
+Q20261203-98415-F1,Kutran,2020,form,Experimental,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=78,recorded in Published
+Q20261203-98415-F1,Kutran,2020,length,Short,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=78,recorded in Published
+Q20261203-98416-F1,Jakaña: un sueño en ella,2020,theme,More-than-Human Relations,Land and Environment,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=82,tagged from a published synopsis; primary theme
+Q20261203-98416-F1,Jakaña: un sueño en ella,2020,theme,Environmental Change,Land and Environment,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=82,tagged from a published synopsis
+Q20261203-98416-F1,Jakaña: un sueño en ella,2020,form,Experimental,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=82,recorded in Published
+Q20261203-98416-F1,Jakaña: un sueño en ella,2020,length,Short,,https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/ax_cat%C3%A1logo-2020.pdf#page=82,recorded in Published
+Q20261203-64512-F1,From Where We View the World,2021,form,Documentary,,https://vimeo.com/546443892,recorded in Published
+Q20261203-64512-F1,From Where We View the World,2021,length,Short,,https://vimeo.com/546443892,recorded in Published
