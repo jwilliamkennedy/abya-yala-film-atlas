@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-03",
  "license": "See data.html",
- "films_on_public_map": 3665,
- "film_entries": 3665,
+ "films_on_public_map": 3679,
+ "film_entries": 3679,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -80917,6 +80917,261 @@
    "families": [],
    "form": "Animation",
    "length": null
+  },
+  "Q20261203-58-F1": {
+   "title": "Plantas Medicinales",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261203-58",
+     "name": "Franklin Velarmino Tzoc"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-56-F1": {
+   "title": "Naturaleza",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261203-56",
+     "name": "Carmen Tzoc Portillo"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-67-F1": {
+   "title": "Lago de la Vida",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261203-67",
+     "name": "Nicolas Sol"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Water",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-66-F1": {
+   "title": "Alcoholismo",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261203-66",
+     "name": "Emilio Tzoc Portillo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-65-F1": {
+   "title": "Trabajo Infantil",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261203-65",
+     "name": "Alberto Cholotio Ixtamer"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-64-F1": {
+   "title": "Desprotegido",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261203-64",
+     "name": "Diego Antonio Petzey Quiejú"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-63-F1": {
+   "title": "Respeto",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "Q20261203-63",
+     "name": "Ana Maria Churunel"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-62-F1": {
+   "title": "Éxito",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261203-62",
+     "name": "Carlos Agustin Vásquez Mendoza"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-61-F1": {
+   "title": "Mujeres Luchadoras",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261203-61",
+     "name": "Jose Maria Perez Vasquez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-18-F1": {
+   "title": "Wifelike",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-18",
+     "name": "James Bird"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261203-21-F1": {
+   "title": "Xar – Sueño de obsidiana",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-21",
+     "name": "Edgar Calel"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-22-F1": {
+   "title": "Tejiendo el paisaje",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-22",
+     "name": "Antonio Pichillá"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-22-F2": {
+   "title": "Golpes y sanación",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-22",
+     "name": "Antonio Pichillá"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-322-F1": {
+   "title": "Am I Hawaiian Enough?",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-322",
+     "name": "Jaina Galves"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Kinship"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
