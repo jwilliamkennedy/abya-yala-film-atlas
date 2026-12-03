@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-03",
  "license": "See data.html",
- "films_on_public_map": 3624,
- "film_entries": 3624,
+ "films_on_public_map": 3665,
+ "film_entries": 3665,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -190,7 +190,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 16
+    "films": 17
    },
    {
     "label": "Plains Cree",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 348
+    "films": 363
    },
    {
     "label": "Spanish",
@@ -68871,6 +68871,32 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261203-9333-F7": {
+   "title": "Gathered Places: An Indian Documentary Film",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261124-19",
+     "name": "Terry J. Jones"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/1436309"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261124-20-F1": {
    "title": "Light",
    "year": 2017,
@@ -80037,6 +80063,860 @@
    "families": [],
    "form": null,
    "length": "Short"
+  },
+  "Q20261203-92134-F1": {
+   "title": "Ha Txan Tsi. An Ka Li (We Come Home After)",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-92134",
+     "name": "Dante Biss-Grayson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-61404-F1": {
+   "title": "Kokum, with love.",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-61404",
+     "name": "Kim Stadfeld"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/kokum-with-love/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-61405-F1": {
+   "title": "Bridges To The North",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-61405",
+     "name": "Tony McGuire"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/BridgesToTheNorth"
+    }
+   ],
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-61405-F2": {
+   "title": "A Man Without A Home",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-61405",
+     "name": "Tony McGuire"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-82-F1": {
+   "title": "Older Than the Crown",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-82",
+     "name": "Derrick LaMere"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Land Defense",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-86-F1": {
+   "title": "Nightcap",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-86",
+     "name": "Talia Kallappa"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-92131-F1": {
+   "title": "We Are Still Here",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-92131",
+     "name": "Otgadahe Whitman-Fox"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/WeAreStillHere654"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-92141-F1": {
+   "title": "Cheyenne Creation Story",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261203-92141",
+     "name": "Nellie Whiteman"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Memory and Oral History",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-08-F1": {
+   "title": "We Speak for the Forests",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-08",
+     "name": "Zephyr Elise"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/WeSpeakfortheForests"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-62303-F1": {
+   "title": "Portal of the West Wind",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-62303-F2": {
+   "title": "Sexy Highland Stream",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-62303-F3": {
+   "title": "Gaawiin Gego",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-62303-F4": {
+   "title": "Noongom",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-62303-F5": {
+   "title": "Treaty X",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-62303-F6": {
+   "title": "Keemooch",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-62303-F7": {
+   "title": "Miigwetch Nshoomis",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-62303-F8": {
+   "title": "CALVING",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261203-62303",
+     "name": "Nathan Adler"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-62304-F1": {
+   "title": "The Way We Was: The Story of the Kendall Wall Band",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261203-62304",
+     "name": "Christopher Darton"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-62304-F2": {
+   "title": "Hard Working Man: The Music and Miracles of Danny Brooks",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261203-62304",
+     "name": "Christopher Darton"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-62304-F3": {
+   "title": "Essence of Goodness: The Harold Axtell Story",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261203-62304",
+     "name": "Christopher Darton"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-62305-F1": {
+   "title": "A Cree Approach",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://virginiafilmfestival.org/festival/2026/films/a-cree-approach"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://virginiafilmfestival.org/festival/2026/films/a-cree-approach"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation",
+    "Kinship",
+    "Memory and Oral History",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-62305-F2": {
+   "title": "Okihtcitawak / Warriors",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-62305-F3": {
+   "title": "Tawaw?",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Tawaw"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-62305-F4": {
+   "title": "I'm Not Next",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/ImNotNext"
+    }
+   ],
+   "themes": [
+    "Women and Gender",
+    "Kinship"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-62305-F5": {
+   "title": "Statistics",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "MMIWG2S",
+    "Women and Gender"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-62305-F6": {
+   "title": "Spirit",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261203-62305",
+     "name": "Tristin Greyeyes"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Spirit"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-62306-F1": {
+   "title": "When Shadows Dance at Night",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-62306",
+     "name": "Taye Alvis"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/WhenShadowsDanceatNight"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-62308-F1": {
+   "title": "Wholistic Conversations on Liver Wellness: An Indigenous Perspective",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-62308",
+     "name": "Kate P.R. Dunn"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/WholisticConversationsonLiverWellnessAnIndigenousPerspective"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-62309-F1": {
+   "title": "My Mother My Rock",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-62309",
+     "name": "Kelly Roulette"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/MyMotherMyRock"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-62309-F2": {
+   "title": "Spiritt",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-62309",
+     "name": "Kelly Roulette"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-62309-F3": {
+   "title": "Sometimes She Smiles",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261203-62309",
+     "name": "Kelly Roulette"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-50224-F1": {
+   "title": "Regalito de Dios / Gift of God",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-50224",
+     "name": "Edgar Tuy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-50224-F2": {
+   "title": "Relato de un sueño arrebatado",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-50224",
+     "name": "Edgar Tuy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-50224-F3": {
+   "title": "Crush",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-50224",
+     "name": "Edgar Tuy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Music Video",
+   "length": null
+  },
+  "Q20261203-50224-F4": {
+   "title": "La Verdad / The Truth",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-50224",
+     "name": "Edgar Tuy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Music Video",
+   "length": null
+  },
+  "Q20261203-78601-F1": {
+   "title": "Red Woman",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-78601",
+     "name": "Joleece Pecore"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-78601-F2": {
+   "title": "Reel NDNS",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-78601",
+     "name": "Joleece Pecore"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261203-98102-F1": {
+   "title": "Rematriation: Santee Smith",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-98102",
+     "name": "Michelle Schenandoah"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Rematriation-SanteeSmith"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261203-98103-F1": {
+   "title": "Glen Reige 20 WP",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-98103",
+     "name": "Vickie Ramirez"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/glen-reige-20-wp/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261203-98104-F1": {
+   "title": "Seed Mother: Coming Home",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-98104",
+     "name": "Rowen White"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/SeedMotherComingHome"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": null
   }
  }
 }
