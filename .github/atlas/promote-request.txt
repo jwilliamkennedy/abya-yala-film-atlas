@@ -105,4 +105,5 @@ Requested by atlas owner (4 December: "When everything is on beta and streamline
 
 2026-12-04 (sixteenth request)
 Requested by atlas owner (4 December: "go to the queue and push remaining GPT. When everything is on beta and streamlined push it to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at 2472893: 18 filmmakers from ChatGPT's held rows, read in a browser and accepted (research 926b47e). Site check, Globe acceptance and Globe terrain and discovery passed on 2472893.
-2026-12-04 17:30 — promote beta: 32 film additions and 38 corrections from the queue review (beta site checks green)
+2026-12-04 (seventeenth request)
+Requested by atlas owner (4 December: "Work the queue"; standing instruction to push to main once beta is streamlined): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt from research 537c343: 32 film additions (research bf00635) and 38 corrections read in a browser (research d9e9bd3). Site check, Globe terrain and discovery and Queue validation passed on the corrected-38 rebuild.
