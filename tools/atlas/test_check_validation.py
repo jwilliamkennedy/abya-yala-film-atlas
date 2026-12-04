@@ -151,7 +151,7 @@ class AutoAcceptSerializationTest(unittest.TestCase):
             verify_path = os.path.join(temp, 'verify.json')
             original = (
                 'qid,queue_action,queue_status,proposed_by,review_note\n'
-                'Q000001,correct,accepted,Claude,"Keep, this protected ""quoted"" note\nand its next line"\n'
+                'Q000001,correct,accepted,Atlas research,"Keep, this protected ""quoted"" note\nand its next line"\n'
             )
             unreviewed = 'Q000002,correct,new,ChatGPT,Original note\n'
             with open(csv_path, 'w', encoding='utf-8', newline='') as file:

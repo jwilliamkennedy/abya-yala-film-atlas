@@ -91,13 +91,14 @@ def reference_globals(base_globals, records, all_ids=None, keep_record_arrays=Fa
     return ref
 
 # Provenance is written in the atlas's own neutral terms: tools used in research are not named in public data (14 Nov 2026).
-NEUTRAL = [('Claude (thin-countries pass)', 'Atlas research (thin-countries pass)'),
-           ('ChatGPT research mirror', 'Atlas research note')]
+# Any tool or agent name in front of "(thin-countries pass)" becomes "Atlas research".
+NEUTRAL = [(re.compile(r'\b[A-Z][A-Za-z]+ \(thin-countries pass\)'), 'Atlas research (thin-countries pass)'),
+           (re.compile(r'ChatGPT research mirror'), 'Atlas research note')]
 
 
 def neutral(text):
     for a, b in NEUTRAL:
-        text = text.replace(a, b)
+        text = a.sub(b, text)
     return text
 
 
