@@ -5,7 +5,8 @@ usage: python3 tools/atlas/merge.py <atlas folder (CSV files; see atlasio.py)>
     add filmmaker / add film / lead   the row is appended to Published (a lead becomes published)
     correct   queue_target = a film_id: that film's row takes the Queue row's cells;
               queue_target = a filmmaker_id: the filmmaker columns of all their rows take the Queue row's values
-    remove    the target rows leave Published and are copied back into the Queue (status "removed"): nothing is deleted
+    remove    the target rows leave Published and are copied back into the Queue (status "removed"): nothing is deleted;
+              queue_target = a film_id with filmmaker_id set removes only that filmmaker's credit on the film
 Machine columns of Published rows are kept, so unchanged values stay exact. Writes the Published fingerprint
 (atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step."""
 import sys, hashlib, json, datetime, copy
@@ -87,7 +88,13 @@ def main(path):
                 print(f'Queue row {r}: target {t} not found; left as accepted'); continue
             applied['corrected'] += 1
         elif a == 'remove':
-            rows = [pr for pr in range(3, wp.max_row + 1) if t in (wp.cell(pr, P['filmmaker_id']).value, wp.cell(pr, P['film_id']).value)]
+            # queue_target = a filmmaker_id: all their rows leave. queue_target = a film_id: only the credit of the
+            # filmmaker the row names leaves (a shared film_id also carries co-directors' credits); with no
+            # filmmaker_id on the row, every credit on that film_id leaves, as before.
+            qmid = str(qv(r, 'filmmaker_id') or '').strip()
+            rows = [pr for pr in range(3, wp.max_row + 1)
+                    if t == wp.cell(pr, P['filmmaker_id']).value
+                    or (t == wp.cell(pr, P['film_id']).value and (not qmid or qmid == wp.cell(pr, P['filmmaker_id']).value))]
             for pr in rows:
                 removed_rows.append(prow_values(pr))
             # a filmmaker's hidden record data sits on one of their rows: if that row leaves, hand it to a row that stays

@@ -140,8 +140,10 @@ def main(atlas, verify_path):
                 if norm(r.get('title')) in titles.get(r.get('queue_target') or r.get('filmmaker_id'), set()):
                     problems.append('this filmmaker already has a film with this title')
             elif act == 'correct':
-                if any(r.get(k) for k in ('name', 'nation', 'community', 'entity', 'affiliation_basis', 'lands', 'country_codes', 'source_1_quote', 'credit', 'co_directed_with')):
+                if any(r.get(k) for k in ('name', 'aliases', 'nation', 'community', 'entity', 'affiliation_basis', 'lands', 'country_codes', 'source_1_quote', 'credit', 'co_directed_with')):
                     problems.append('independent review required for identity, territorial or credit correction')
+                if (r.get('film_id') or '').strip() and (r.get('film_id') or '').strip() != (r.get('queue_target') or '').strip():
+                    problems.append('independent review required: the row moves a credit to another film_id')
                 e = c.get('evidence')
                 if not e or e.get('fetch') != 'ok':
                     problems.append(why(e, [], 'evidence'))

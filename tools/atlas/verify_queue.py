@@ -82,7 +82,7 @@ def local_credit(text, title, name):
     t, p, n = norm(text), norm(title), norm(name)
     if not p or not n:
         return False
-    role = r'\b(director(?:s|a|as|es)?|directed|direction|directing|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|filmmaker|codirector|corealisation)\b'
+    role = r'\b(director(?:s|a|as|es)?|directed|direction|directing|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|realizacion|regie|regisseur|regisseurin|filmmaker|codirector|corealisation)\b'
     for match in re.finditer(r'(?<!\w)' + re.escape(n) + r'(?!\w)', t):
         local = t[max(0, match.start()-130):match.end()+130]
         context = t[max(0, match.start()-300):match.end()+300]

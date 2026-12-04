@@ -135,11 +135,12 @@ def compatible_titles(a, b):
 
 
 def film_conflict(a, b):
+    out = []
     if not compatible_titles(a.get('title'), b.get('title')):
-        return 'different titles'
+        out.append('different titles')
     if v(a.get('year')) and v(b.get('year')) and v(a.get('year')) != v(b.get('year')):
-        return 'different years'
-    return ''
+        out.append('different years')
+    return ' and '.join(out)
 
 
 def relation_notes(rows):
@@ -212,6 +213,55 @@ def check_new_relations(rows, published, errors):
                     errors.append(f'{where}: Indigenous filmmaker needs a person-specific identity quotation')
                 if 'not an identity claim' in v(r.get('affiliation_basis')).lower():
                     errors.append(f'{where}: collaboration evidence is not an Indigenous identity claim; review entity classification')
+    check_corrected_relations(rows, published, errors)
+
+
+FILM_KEYS = ('film_id', 'title', 'year', 'co_directed_with', 'film_source')
+
+
+def check_corrected_relations(rows, published, errors):
+    """Corrections can move a credit to another film_id or retitle a shared work. Build the graph as it would be after
+    every pending film correction, and stop only the conflicts the corrections create (legacy discrepancies stay notes).
+    A co-director left behind on the old ID by a move is also an error: co-directors move together."""
+    before = {}
+    for p in published:
+        if v(p.get('film_id')):
+            before[(v(p.get('filmmaker_id')), v(p['film_id']))] = p
+    after = dict(before)
+    moved = []
+    for r in rows:
+        if v(r.get('queue_status')) not in ('new', 'accepted') or v(r.get('queue_action')) != 'correct':
+            continue
+        key = (v(r.get('filmmaker_id')), v(r.get('queue_target')))
+        if key not in before or not any(v(r.get(k)) for k in FILM_KEYS):
+            continue
+        res = dict(after.pop(key, before[key]))
+        for k in FILM_KEYS:
+            if v(r.get(k)):
+                res[k] = r.get(k)
+        new = (key[0], v(res.get('film_id')))
+        after[new] = res
+        moved.append((r, key, new))
+
+    def conflicts(state, key):
+        out = {}
+        for (om, of), o in state.items():
+            if of == key[1] and om != key[0]:
+                reason = film_conflict(state[key], o)
+                if reason:
+                    out[om] = (reason, o)
+        return out
+
+    for r, old, new in moved:
+        where = f"Queue row {r['_row']}"
+        was = conflicts(before, old) if old[1] == new[1] else {}
+        for om, (reason, o) in conflicts(after, new).items():
+            if was.get(om, ('',))[0] != reason:
+                errors.append(f'{where}: after this correction film_id {new[1]} has {reason}: compare {v(o.get("title"))!r} ({om})')
+        if old[1] != new[1]:
+            for co in split_list(before[old].get('co_directed_with')):
+                if (co, old[1]) in after and (co, new[1]) not in after:
+                    errors.append(f'{where}: moves {old[0]} from {old[1]} to {new[1]} but co-director {co} stays on {old[1]}; move co-directors together')
 
 
 def check_published(rows, wb):

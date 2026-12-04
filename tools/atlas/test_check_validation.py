@@ -154,6 +154,33 @@ class AtlasQueueValidationTest(unittest.TestCase):
         notes = check.relation_notes([a, b])
         self.assertTrue(any('different titles' in n for n in notes), notes)
 
+    def test_correction_cannot_move_credit_into_unrelated_work(self):
+        pub = [published(title='Kuuvvaluk', film_id='F-OLD', year=''),
+               published(filmmaker_id='M2', film_id='F-OTHER', title='Other Work', year='2020')]
+        row = correction(queue_target='F-OLD', film_id='F-OTHER')
+        errors, _ = self.validate([row], pub)
+        self.assertTrue(any('after this correction film_id F-OTHER has different titles' in e for e in errors), errors)
+
+    def test_codirectors_must_move_together(self):
+        pub = [published(film_id='F-1', title='A Place', year='2020', co_directed_with='M2'),
+               published(filmmaker_id='M2', film_id='F-1', title='A Place', year='2020', co_directed_with='M1')]
+        alone = correction(queue_target='F-1', film_id='F-NEW')
+        errors, _ = self.validate([alone], pub)
+        self.assertTrue(any('co-director M2 stays on F-1' in e for e in errors), errors)
+        both = [alone, correction(_row=5, filmmaker_id='M2', queue_target='F-1', film_id='F-NEW')]
+        errors, _ = self.validate(both, pub)
+        self.assertFalse(any('F-NEW' in e or 'stays on' in e for e in errors), errors)
+
+    def test_sparse_fix_on_legacy_collision_is_not_blocked(self):
+        pub = [published(film_id='F-1', title='One', year='2024'),
+               published(filmmaker_id='M2', film_id='F-1', title='Two', year='2024')]
+        errors, _ = self.validate([correction(queue_target='F-1', year='2024')], pub)
+        self.assertFalse(any('after this correction' in e for e in errors), errors)
+
+    def test_title_and_year_conflicts_are_both_reported(self):
+        self.assertEqual(check.film_conflict({'title': 'One', 'year': '2020'}, {'title': 'Two', 'year': '2021'}),
+                         'different titles and different years')
+
     def test_published_profile_conflict_is_never_exempt(self):
         # Call the common published checker directly to avoid a workbook.
         errors, notes = [], []
@@ -199,6 +226,34 @@ class AutoAcceptSerializationTest(unittest.TestCase):
             self.assertTrue(updated.startswith(original), updated)
             self.assertIn('Q000002,correct,accepted,ChatGPT,', updated)
             self.assertNotEqual(updated, original + unreviewed)
+
+
+class SourceAndAcceptRulesTest(unittest.TestCase):
+    def test_german_and_spanish_role_cues_count(self):
+        import verify_queue
+        self.assertTrue(verify_queue.local_credit(
+            'Facing the Storm: Quinault Relocation Dokumentarfilm, USA 2024, Regie Mikayla Gingrey, 17:52 Min',
+            'Facing the Storm: Quinault Relocation', 'Mikayla Gingrey'))
+        self.assertTrue(verify_queue.local_credit('Kiej. Realización: Ana Pérez, 2020', 'Kiej', 'Ana Pérez'))
+
+    def test_film_id_move_is_held_for_review(self):
+        with tempfile.TemporaryDirectory() as temp:
+            os.makedirs(os.path.join(temp, 'queue'))
+            os.makedirs(os.path.join(temp, 'master'))
+            csv_path = os.path.join(temp, 'queue', 'proposals.csv')
+            verify_path = os.path.join(temp, 'verify.json')
+            with open(csv_path, 'w', encoding='utf-8', newline='') as file:
+                file.write('qid,queue_action,queue_target,queue_status,proposed_by,film_id,review_note\n'
+                           'Q000002,correct,F-OLD,new,ChatGPT,F-NEW,\n'
+                           'Q000003,correct,F-OLD,new,ChatGPT,F-OLD,\n')
+            with open(verify_path, 'w', encoding='utf-8') as file:
+                json.dump([{'qid': q, 'checks': {'evidence': {'fetch': 'ok'}}} for q in ('Q000002', 'Q000003')], file)
+            auto_accept.main(temp, verify_path)
+            with open(csv_path, encoding='utf-8', newline='') as file:
+                updated = file.read()
+            self.assertIn('Q000002,correct,F-OLD,needs more,', updated)
+            self.assertIn('moves a credit to another film_id', updated)
+            self.assertIn('Q000003,correct,F-OLD,accepted,', updated)
 
 
 if __name__ == '__main__':
