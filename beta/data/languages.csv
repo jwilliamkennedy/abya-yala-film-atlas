@@ -1,10 +1,10 @@
 label,also_credited_as,glottocode,glottolog_name,glottolog_level,iso639_3,match,indigenous,note,region,region_basis,films
-Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,15
+Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,16
 Atikamekw,,atik1240,Atikamekw,language,atj,exact,yes,,North America,Glottolog countries,10
 Ayuujk (Mixe),Ayuujk / Mixe; Ayuujk; Mixe,mixe1286,Mixe,family,,group,yes,Credits name Ayuujk without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,1
 Blackfoot,,siks1238,Siksika,language,bla,exact,yes,,North America,Glottolog countries,3
 Cherokee,,cher1273,Cherokee,language,chr,exact,yes,,North America,Glottolog countries,3
-Cree,,cree1272,Cree,family,cre,group,yes,Credits name Cree without a variety,North America,Glottolog countries,19
+Cree,,cree1272,Cree,family,cre,group,yes,Credits name Cree without a variety,North America,Glottolog countries,20
 Plains Cree,Nehiyawewin,plai1258,Plains Cree,language,crk,exact,yes,,North America,Glottolog countries,4
 Denaakk’e (Koyukon),Denaakk’e; Koyukon,koyu1237,Koyukon,language,koy,exact,yes,,North America,Glottolog countries,1
 Dene,,,,,,unresolved,yes,Several Dene languages; the credit does not say which,North America,"region by hand: no Glottolog code (Dene languages, Canada)",1
@@ -25,10 +25,10 @@ Secwépemctsín,Secwepemctsín; Secwepemctsin; Shuswap,shus1248,Shuswap,language
 Taíno,Taíno dialect of Island Arawak Wahiyani,tain1254,Taino,language,tnq,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,0
 Tewa,,tewa1261,Tewa,family,,group,yes,,North America,Glottolog coordinates,1
 Tupí,,,,,,unresolved,yes,Tupí names several Tupian languages; the credit does not say which,South America,"region by hand: no Glottolog code (Tupí, Brazil)",1
-English,,stan1293,English,language,eng,exact,no,,,,397
+English,,stan1293,English,language,eng,exact,no,,,,407
 Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,79
 Portuguese,Português,port1283,Portuguese,language,por,exact,no,,,,4
-French,Français,stan1290,French,language,fra,exact,no,,,,35
+French,Français,stan1290,French,language,fra,exact,no,,,,36
 Vietnamese,,viet1252,Vietnamese,language,vie,exact,no,,,,2
 Aymara,Aimara; Aymara,nucl1667,Central-Southern Aymara,family,aym,group,yes,Credits name Aymara without a variety; aym is the ISO macrolanguage code,South America,Glottolog countries,10
 Mapudungun,Mapuche language; la lengua del pueblo mapuche,mapu1245,Mapudungun,language,arn,exact,yes,,South America,Glottolog countries,20
