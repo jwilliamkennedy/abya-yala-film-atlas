@@ -409,7 +409,10 @@ const T=[
  ["Got it", "Entendido", "Entendi", "Compris"],
  ["Close", "Cerrar", "Fechar", "Fermer"],
  ["Themes", "Temas", "Temas", "Thèmes"],
- ["Filmmakers", "Cineastas", "Cineastas", "Cinéastes"]
+ ["Filmmakers", "Cineastas", "Cineastas", "Cinéastes"],
+ ["Enter", "Entrar", "Entrar", "Entrer"],
+ ["films", "películas", "filmes", "films"],
+ ["filmmakers", "cineastas", "cineastas", "cinéastes"]
 ];
 const IDX={es:1,pt:2,fr:3};
 const DICT={};for(const row of T)DICT[row[0]]=row;
