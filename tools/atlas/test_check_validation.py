@@ -236,6 +236,23 @@ class SourceAndAcceptRulesTest(unittest.TestCase):
             'Facing the Storm: Quinault Relocation', 'Mikayla Gingrey'))
         self.assertTrue(verify_queue.local_credit('Kiej. Realización: Ana Pérez, 2020', 'Kiej', 'Ana Pérez'))
 
+    def test_non_ascii_letters_are_kept_for_matching(self):
+        import verify_queue
+        self.assertEqual(verify_queue.norm('Łingít'), 'lingit')
+        self.assertEqual(verify_queue.norm('Q’eqchi’'), verify_queue.norm("Q'eqchi'"))
+        self.assertEqual(auto_accept.norm('ᐃᓄᒃᑎᑐᑦ Inuktitut'), 'ᐃᓄᒃᑎᑐᑦ inuktitut')
+
+    def test_generic_filmmaker_cue_must_sit_before_the_name(self):
+        import verify_queue
+        self.assertTrue(verify_queue.local_credit('United By Water, 2017, 60 min. Filmmaker: Derrick LaMere', 'United By Water', 'Derrick LaMere'))
+        self.assertFalse(verify_queue.local_credit('Filmmaker Ana Ruiz introduces United By Water, featuring Derrick LaMere.',
+                                                   'United By Water', 'Derrick LaMere'))
+
+    def test_every_conflicting_pair_is_reported(self):
+        rows = [published(title='One'), published(filmmaker_id='M2', title='Two'), published(filmmaker_id='M3', title='Three')]
+        notes = [n for n in check.relation_notes(rows) if n.startswith('RELATION film ')]
+        self.assertEqual(len(notes), 3, notes)
+
     def test_film_id_move_is_held_for_review(self):
         with tempfile.TemporaryDirectory() as temp:
             os.makedirs(os.path.join(temp, 'queue'))

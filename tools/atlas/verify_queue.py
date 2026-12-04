@@ -18,9 +18,15 @@ import build
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 IndigenousCinemaAtlas/1.0 (research check)'}
 CACHE = {}
 
+_FOLD = str.maketrans({'ł': 'l', 'Ł': 'l', 'ŋ': 'n', 'Ŋ': 'n', 'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ß': 'ss',
+                       'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ʼ': '', '’': '', 'ʻ': '', "'": '', 'ꞌ': ''})
+
 def norm(t):
-    t = unicodedata.normalize('NFD', str(t or '')).encode('ascii', 'ignore').decode().lower()
-    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+    """Case- and accent-insensitive text for matching. Letters outside ASCII are folded (Ł to l, ŋ to n) or kept
+    (syllabics, other scripts), never dropped: dropping them turned "Łingít" into "ingit"."""
+    t = unicodedata.normalize('NFKD', str(t or '').translate(_FOLD))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r'[\W_]+', ' ', t).strip()
 
 def text_of(url):
     if url in CACHE:
@@ -82,11 +88,13 @@ def local_credit(text, title, name):
     t, p, n = norm(text), norm(title), norm(name)
     if not p or not n:
         return False
-    role = r'\b(director(?:s|a|as|es)?|directed|direction|directing|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|realizacion|regie|regisseur|regisseurin|filmmaker|codirector|corealisation)\b'
+    role = r'\b(director(?:s|a|as|es)?|directed|direction|directing|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|realizacion|regie|regisseur|regisseurin|codirector|corealisation)\b'
     for match in re.finditer(r'(?<!\w)' + re.escape(n) + r'(?!\w)', t):
         local = t[max(0, match.start()-130):match.end()+130]
         context = t[max(0, match.start()-300):match.end()+300]
-        if re.search(role, local) and re.search(r'(?<!\w)' + re.escape(p) + r'(?!\w)', context):
+        # "filmmaker" is generic (a page may call several people filmmakers): it counts only right before the name
+        cue = re.search(role, local) or re.search(r'\bfilmmakers?\b\W{0,3}$', t[max(0, match.start()-15):match.start()])
+        if cue and re.search(r'(?<!\w)' + re.escape(p) + r'(?!\w)', context):
             return True
     return False
 

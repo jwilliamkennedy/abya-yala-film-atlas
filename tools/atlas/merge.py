@@ -41,6 +41,19 @@ def main(path):
     applied = {'added': 0, 'corrected': 0, 'removed': 0}
     removed_rows = []
     wp.protection.sheet = False
+    # credits that land on the same film_id (co-directors added or moved together) merge together or not at all
+    groups = {}
+    for r in range(3, wq.max_row + 1):
+        if str(qv(r, 'queue_status') or '').strip() != 'accepted':
+            continue
+        act, fid = str(qv(r, 'queue_action') or '').strip(), str(qv(r, 'film_id') or '').strip()
+        if fid and (act in ('add filmmaker', 'add film', 'lead') or (act == 'correct' and fid != str(qv(r, 'queue_target') or '').strip())):
+            groups.setdefault(fid, set()).add(r)
+    for fid, rs in groups.items():
+        if len(rs) > 1 and rs & bad_rows:
+            for r in sorted(rs - bad_rows):
+                print(f'not merged: Queue row {r}: waits for the other credits on {fid} (rows {", ".join(map(str, sorted(rs & bad_rows)))} have errors)')
+            bad_rows |= rs
     for r in range(3, wq.max_row + 1):
         if str(qv(r, 'queue_status') or '').strip() != 'accepted' or r in bad_rows:
             continue

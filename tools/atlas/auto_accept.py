@@ -12,9 +12,15 @@ Each decision is written into review_note ("Auto-check <date>: ..."). Rows that 
 The identity rule is the atlas's: the quote must be the page's own words naming the person's people."""
 import csv, glob, io, json, os, re, sys, unicodedata, datetime
 
+_FOLD = str.maketrans({'ł': 'l', 'Ł': 'l', 'ŋ': 'n', 'Ŋ': 'n', 'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ß': 'ss',
+                       'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ʼ': '', '’': '', 'ʻ': '', "'": '', 'ꞌ': ''})
+
 def norm(t):
-    t = unicodedata.normalize('NFD', str(t or '')).encode('ascii', 'ignore').decode().lower()
-    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+    """Case- and accent-insensitive text for matching. Letters outside ASCII are folded (Ł to l, ŋ to n) or kept
+    (syllabics, other scripts), never dropped: dropping them turned "Łingít" into "ingit"."""
+    t = unicodedata.normalize('NFKD', str(t or '').translate(_FOLD))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r'[\W_]+', ' ', t).strip()
 
 def ok(c, keys):
     return bool(c) and c.get('fetch') == 'ok' and all(c.get(k) for k in keys)

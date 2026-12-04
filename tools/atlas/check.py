@@ -158,10 +158,6 @@ def relation_notes(rows):
                 reason = film_conflict(a, b)
                 if reason:
                     notes.append(f'RELATION film {fid}: {reason}: {v(a.get("title"))} [{v(a.get("filmmaker_id"))}] / {v(b.get("title"))} [{v(b.get("filmmaker_id"))}]')
-                    break
-            else:
-                continue
-            break
     for mid, r in makers.items():
         entity = v(r.get('entity'))
         if entity == 'Collaborator (Non-Indigenous)':
