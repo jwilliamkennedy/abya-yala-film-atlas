@@ -1,9 +1,9 @@
 {
  "title": "Indigenous Cinema Atlas · film facets",
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3718,
- "film_entries": 3718,
+ "films_on_public_map": 3717,
+ "film_entries": 3717,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -106,7 +106,7 @@
   ]
  },
  "language_authority": {
-  "source": "Glottolog (glottolog-cldf, fetched 2026-12-03)",
+  "source": "Glottolog (glottolog-cldf, fetched 2026-12-04)",
   "languages": [
    {
     "label": "Anishinaabemowin (Ojibwe)",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 374
+    "films": 380
    },
    {
     "label": "Spanish",
@@ -3389,9 +3389,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -13087,11 +13091,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance",
+    "Women and Gender"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": null,
-   "length": null
+   "length": "Feature"
   },
   "DIR-0144-F1": {
    "title": "Six Miles Deep",
@@ -13227,7 +13237,17 @@
      "name": "Shelley Niro"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=3839"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -13247,7 +13267,17 @@
      "name": "Shelley Niro"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/artist?ai=651"
+    }
+   ],
    "themes": [
     "LGBTQIA2S"
    ],
@@ -13307,7 +13337,17 @@
      "name": "Shelley Niro"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=5871"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes",
     "Music and Performance"
@@ -13341,7 +13381,7 @@
   },
   "Q20261115-760-F8": {
    "title": "Hunger",
-   "year": null,
+   "year": 2008,
    "makers": [
     {
      "id": "DIR-0146",
@@ -13388,12 +13428,22 @@
      "name": "Shelley Niro"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6639"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261115-760-F11": {
    "title": "Kissed by Lightning",
@@ -13492,14 +13542,24 @@
   },
   "Q20261115-760-F14": {
    "title": "Tekahionwake, Pauline",
-   "year": null,
+   "year": 2021,
    "makers": [
     {
      "id": "DIR-0146",
      "name": "Shelley Niro"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=9446"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Women and Gender"
@@ -13510,7 +13570,7 @@
     "Lives and Relations"
    ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "FILM-0088": {
    "title": "Backroads",
@@ -25198,11 +25258,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Water"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261122-17-F1": {
    "title": "SHE CRIED THAT DAY",
@@ -35309,7 +35373,7 @@
   },
   "LEAD-20261014-017-WORK-01": {
    "title": "Sawana – Rainha das Formigas",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "LEAD-20261014-017",
@@ -67012,7 +67076,7 @@
   },
   "Q20261124-06-F1": {
    "title": "MiLakóta Yeló",
-   "year": null,
+   "year": 2026,
    "makers": [
     {
      "id": "Q20261124-06",
@@ -67020,11 +67084,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Elders and Knowledge",
+    "Women and Gender",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261124-30-F1": {
    "title": "Incendios",
@@ -68946,11 +69017,21 @@
      "name": "Sarah Hennigan"
     }
    ],
-   "languages": [],
-   "themes": [
-    "Cosmology and Origin Stories"
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202019%20Proof%2005.pdf#page=17"
+    }
    ],
-   "primary_theme": "Cosmology and Origin Stories",
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
    "families": [
     "Knowledge and Continuity"
    ],
@@ -75523,65 +75604,6 @@
    "form": "Experimental",
    "length": "Short"
   },
-  "Q20261203-41-F1": {
-   "title": "Atempa: Sueños a orillas del río",
-   "year": 2013,
-   "makers": [
-    {
-     "id": "Q20261203-41",
-     "name": "Edson Jair Caballero Trujillo"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "LGBTQIA2S",
-    "Youth"
-   ],
-   "primary_theme": "LGBTQIA2S",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Documentary",
-   "length": "Feature"
-  },
-  "Q20261203-41-F2": {
-   "title": "Mixteco Now",
-   "year": 2013,
-   "makers": [
-    {
-     "id": "Q20261203-41",
-     "name": "Edson Jair Caballero Trujillo"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Displacement and Migration",
-    "Memory and Oral History"
-   ],
-   "primary_theme": "Displacement and Migration",
-   "families": [
-    "Knowledge and Continuity",
-    "Sovereignty and Politics"
-   ],
-   "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261203-41-F3": {
-   "title": "El juglar",
-   "year": 2012,
-   "makers": [
-    {
-     "id": "Q20261203-41",
-     "name": "Edson Jair Caballero Trujillo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261203-12-F1": {
    "title": "Janelle Niles: Inconvenient",
    "year": 2023,
@@ -75792,22 +75814,6 @@
     "Lives and Relations"
    ],
    "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261203-92138-F1": {
-   "title": "After Dark",
-   "year": 2026,
-   "makers": [
-    {
-     "id": "Q20261203-92138",
-     "name": "John Gibbs"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
    "length": "Short"
   },
   "Q20261203-92139-F1": {
@@ -76353,6 +76359,26 @@
     "Lives and Relations"
    ],
    "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-61410-F6": {
+   "title": "R is for Routine",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261203-61410",
+     "name": "Sally Kewayosh"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": null,
    "length": "Short"
   },
   "Q20261203-61411-F1": {
@@ -77124,11 +77150,11 @@
    ],
    "languages": [],
    "themes": [
-    "Land Defense",
     "Extractivism",
+    "Land Defense",
     "Resistance Movements"
    ],
-   "primary_theme": "Land Defense",
+   "primary_theme": "Extractivism",
    "families": [
     "Land and Environment",
     "Sovereignty and Politics"
@@ -77284,9 +77310,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "More-than-Human Relations",
+    "Land Defense"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": null
   },
@@ -78296,22 +78327,6 @@
    "form": null,
    "length": "Short"
   },
-  "Q20261203-307-F1": {
-   "title": "Adventures to Green Space",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "Q20261203-307",
-     "name": "Marion Jacobs"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
-   "length": "Short"
-  },
   "Q20261203-308-F1": {
    "title": "Reclaiming Our Children: a story of the Indian Child Welfare Act",
    "year": 2007,
@@ -78966,26 +78981,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "Q20261203-72311-F1": {
-   "title": "Yanka, el espíritu del volcán",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "Q20261203-72311",
-     "name": "Iván Abello"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Cosmology and Origin Stories"
-   ],
-   "primary_theme": "Cosmology and Origin Stories",
-   "families": [
-    "Knowledge and Continuity"
-   ],
-   "form": "Fiction",
-   "length": "Feature"
   },
   "Q20261203-72312-F1": {
    "title": "Inchiñ",
@@ -79850,27 +79845,6 @@
    ],
    "form": "Documentary",
    "length": "Feature"
-  },
-  "Q20261203-86712-F1": {
-   "title": "The Duck-In",
-   "year": 2006,
-   "makers": [
-    {
-     "id": "Q20261203-86712",
-     "name": "Cathy Tagnak Rexford"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Resistance Movements",
-    "Sovereignty and Self-Determination"
-   ],
-   "primary_theme": "Resistance Movements",
-   "families": [
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": null
   },
   "Q20261203-86714-F1": {
    "title": "Tiny",
@@ -82221,6 +82195,86 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261203-76811-F1": {
+   "title": "The Chiefs' Prophecy: Survival of the Northern Cheyenne Nation",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "Q20261203-76811",
+     "name": "Leo Killsback"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-76812-F2": {
+   "title": "The Love of Two",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-76812",
+     "name": "Tito Gomez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-76812-F3": {
+   "title": "Blackfoot Skies: Makoiyohsokoyi",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-76812",
+     "name": "Tito Gomez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-76813-F1": {
+   "title": "Looking Forward from Yesterday: Fighting for Our Culture",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-76813",
+     "name": "Alexis Bigby"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-76802-F1": {
+   "title": "Dodging Bullets: Stories from Survivors of Historical Trauma",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-76802",
+     "name": "Kathy Broere"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   }
  }
 }
