@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3881,
- "film_entries": 3881,
+ "films_on_public_map": 3885,
+ "film_entries": 3885,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 461
+    "films": 462
    },
    {
     "label": "Spanish",
@@ -6071,6 +6071,22 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "DIR-0072-W1204-1": {
+   "title": "Being Prepared",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "DIR-0072",
+     "name": "Carol Kunnuk"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0068": {
    "title": "Roberta",
@@ -40961,6 +40977,70 @@
     "Lives and Relations"
    ],
    "form": null,
+   "length": "Short"
+  },
+  "DIR-0350-W1204-1": {
+   "title": "Frank Gets the Job Done",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0350",
+     "name": "Dallas R Soonias"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "DIR-0350-W1204-2": {
+   "title": "The Predutchian",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "DIR-0350",
+     "name": "Dallas R Soonias"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ciffcalgary.ca/films/2026/predutchian"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "DIR-0350-W1204-3": {
+   "title": "One Click",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "DIR-0350",
+     "name": "Dallas R Soonias"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
    "length": "Short"
   },
   "RESEARCH-FILM-20261031-800-NEW-351": {
