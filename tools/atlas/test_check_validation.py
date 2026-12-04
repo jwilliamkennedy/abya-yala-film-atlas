@@ -120,6 +120,40 @@ class AtlasQueueValidationTest(unittest.TestCase):
         errors, _ = self.validate([row])
         self.assertTrue(any('has no source_1_url' in e for e in errors), errors)
 
+    def test_unrelated_works_cannot_share_film_id(self):
+        a = maker(_row=4, queue_action='add film', film_id='NEW-F1',
+                  title='First Work', year='2024', film_source='https://example.org/first')
+        b = maker(_row=5, queue_action='add film', filmmaker_id='M2',
+                  film_id='NEW-F1', title='Second Work', year='2024',
+                  film_source='https://example.org/second')
+        errors, _ = self.validate([a, b])
+        self.assertTrue(any('row 4' in e and 'conflicts' in e for e in errors), errors)
+        self.assertTrue(any('row 5' in e and 'different titles' in e for e in errors), errors)
+
+    def test_shared_work_can_have_two_credits(self):
+        a = maker(_row=4, queue_action='add film', film_id='NEW-F1',
+                  title='Same Work', year='2024', film_source='https://example.org/film')
+        b = maker(_row=5, queue_action='add film', filmmaker_id='M2',
+                  film_id='NEW-F1', title='Same Work', year='2024',
+                  film_source='https://example.org/film')
+        errors, _ = self.validate([a, b])
+        self.assertFalse(any('NEW-F1' in e for e in errors), errors)
+
+    def test_shared_title_alone_does_not_establish_coauthorship(self):
+        a = maker(_row=4, queue_action='add film', film_id='NEW-F1',
+                  title='Same Work', year='2024', film_source='https://example.org/first')
+        b = maker(_row=5, queue_action='add film', filmmaker_id='M2',
+                  film_id='NEW-F1', title='Same Work', year='2024',
+                  film_source='https://example.org/second')
+        errors, _ = self.validate([a, b])
+        self.assertTrue(any('common credit source' in e for e in errors), errors)
+
+    def test_existing_collision_is_reported_not_silently_repaired(self):
+        a = published(title='One', year='2024')
+        b = published(filmmaker_id='M2', title='Two', year='2025')
+        notes = check.relation_notes([a, b])
+        self.assertTrue(any('different titles' in n for n in notes), notes)
+
     def test_published_profile_conflict_is_never_exempt(self):
         # Call the common published checker directly to avoid a workbook.
         errors, notes = [], []

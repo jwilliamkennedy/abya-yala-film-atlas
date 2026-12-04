@@ -120,18 +120,28 @@ def main(atlas, verify_path):
                 continue
             c, act, problems = V[r['qid']], r.get('queue_action'), []
             if act == 'add filmmaker':
-                if not ok(c.get('identity'), ['quote_found', 'name_found']):
-                    problems.append(why(c.get('identity'), ['quote_found', 'name_found'], 'identity'))
-                if not ok(c.get('credit'), ['title_found', 'name_found']):
-                    problems.append(why(c.get('credit'), ['title_found', 'name_found'], 'credit'))
-                if norm(r.get('name')) in names:
+                if r.get('entity') == 'Collaborator (Non-Indigenous)':
+                    problems.append('collaborator: independently review participation and role, not Indigenous identity')
+                else:
+                    problems.append('independent review required to establish person-specific Indigenous affiliation; text matching is not identity verification')
+                if not ok(c.get('identity'), ['quote_found', 'name_found', 'name_near_quote']):
+                    problems.append(why(c.get('identity'), ['quote_found', 'name_found', 'name_near_quote'], 'identity'))
+                if not ok(c.get('credit'), ['title_found', 'name_found', 'local_credit']):
+                    problems.append(why(c.get('credit'), ['title_found', 'name_found', 'local_credit'], 'credit'))
+                if {norm(r.get('name')), *(norm(a) for a in re.split(r'[;|]', r.get('aliases') or '') if a.strip())} & names:
                     problems.append('a published filmmaker already has this name: use add film with their filmmaker_id')
             elif act == 'add film':
-                if not ok(c.get('credit'), ['title_found', 'name_found']):
-                    problems.append(why(c.get('credit'), ['title_found', 'name_found'], 'credit'))
+                role = (r.get('credit') or '').split(' — ')[0]
+                if role not in ('Director', 'Co-director', 'Collective direction', 'Director and writer',
+                                'Director and producer', 'Director, writer and producer', 'Segment director'):
+                    problems.append('independent review required: directing role is not explicit')
+                if not ok(c.get('credit'), ['title_found', 'name_found', 'local_credit']):
+                    problems.append(why(c.get('credit'), ['title_found', 'name_found', 'local_credit'], 'credit'))
                 if norm(r.get('title')) in titles.get(r.get('queue_target') or r.get('filmmaker_id'), set()):
                     problems.append('this filmmaker already has a film with this title')
             elif act == 'correct':
+                if any(r.get(k) for k in ('name', 'nation', 'community', 'entity', 'affiliation_basis', 'lands', 'country_codes', 'source_1_quote', 'credit', 'co_directed_with')):
+                    problems.append('independent review required for identity, territorial or credit correction')
                 e = c.get('evidence')
                 if not e or e.get('fetch') != 'ok':
                     problems.append(why(e, [], 'evidence'))

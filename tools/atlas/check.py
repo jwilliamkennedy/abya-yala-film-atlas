@@ -8,7 +8,7 @@ Errors stop the build; notes are printed for review. Rules:
   Queue      queue_action and queue_status from the lists; every add or correct row has an evidence link and a proposer;
              a correct or remove row names an existing ID in queue_target; nothing in Queue reuses a Published film_id
              unless it corrects or removes it."""
-import re, sys, collections
+import re, sys, collections, unicodedata
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
 
@@ -123,6 +123,97 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
                 notes.append(f'{sheet}: {mid} has no source listed')
     return by_maker
 
+def work_title(value):
+    """Conservative title comparison: punctuation, case and diacritics only."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', v(value)).casefold()
+                   if c.isalnum())
+
+
+def compatible_titles(a, b):
+    a, b = work_title(a), work_title(b)
+    return not a or not b or a == b
+
+
+def film_conflict(a, b):
+    if not compatible_titles(a.get('title'), b.get('title')):
+        return 'different titles'
+    if v(a.get('year')) and v(b.get('year')) and v(a.get('year')) != v(b.get('year')):
+        return 'different years'
+    return ''
+
+
+def relation_notes(rows):
+    """Existing discrepancies are a repair ledger, not a reason to stop every build."""
+    notes = []
+    works = collections.defaultdict(list)
+    makers = {}
+    for r in rows:
+        makers[v(r.get('filmmaker_id'))] = r
+        if v(r.get('film_id')):
+            works[v(r['film_id'])].append(r)
+    for fid, rs in works.items():
+        for i, a in enumerate(rs):
+            for b in rs[i+1:]:
+                reason = film_conflict(a, b)
+                if reason:
+                    notes.append(f'RELATION film {fid}: {reason}: {v(a.get("title"))} [{v(a.get("filmmaker_id"))}] / {v(b.get("title"))} [{v(b.get("filmmaker_id"))}]')
+                    break
+            else:
+                continue
+            break
+    for mid, r in makers.items():
+        entity = v(r.get('entity'))
+        if entity == 'Collaborator (Non-Indigenous)':
+            continue  # nation/lands may describe a collaboration, not personal identity
+        if 'not an identity claim' in v(r.get('affiliation_basis')).lower():
+            notes.append(f'RELATION filmmaker {mid}: collaboration evidence cannot establish personal affiliation')
+        if not v(r.get('source_1_quote')):
+            notes.append(f'RELATION filmmaker {mid}: missing identity quotation')
+    return notes
+
+
+def check_new_relations(rows, published, errors):
+    """Guard new transactions, including simultaneous proposals, before merge."""
+    works = collections.defaultdict(list)
+    for p in published:
+        if v(p.get('film_id')):
+            works[v(p['film_id'])].append(p)
+    for r in rows:
+        if v(r.get('queue_status')) not in ('new', 'accepted'):
+            continue
+        action = v(r.get('queue_action'))
+        if action not in ('add filmmaker', 'add film', 'lead'):
+            continue
+        if action == 'lead' and v(r.get('queue_status')) != 'accepted':
+            continue
+        fid, mid = v(r.get('film_id')), v(r.get('filmmaker_id'))
+        where = f"Queue row {r['_row']}"
+        if v(r.get('title')) and not fid:
+            errors.append(f'{where}: named work has no film_id')
+        if fid:
+            for other in works[fid]:
+                reason = film_conflict(r, other)
+                if reason:
+                    errors.append(f'{where}: film_id {fid} has {reason}; compare {v(other.get("title"))!r} ({v(other.get("filmmaker_id"))}) and assign separate IDs or reconcile the shared work')
+                    if v(other.get('queue_action')) in ('add filmmaker', 'add film', 'lead'):
+                        errors.append(f"Queue row {other['_row']}: film_id {fid} conflicts with row {r['_row']}")
+                elif mid == v(other.get('filmmaker_id')):
+                    errors.append(f'{where}: duplicate filmmaker/film credit {mid} / {fid}')
+                else:
+                    links = set(split_list(r.get('co_directed_with'))) | set(split_list(other.get('co_directed_with')))
+                    named = {mid, v(other.get('filmmaker_id')), v(r.get('name')), v(other.get('name'))} - {''}
+                    same_source = v(r.get('film_source')) and v(r.get('film_source')) == v(other.get('film_source'))
+                    if not same_source and not links.intersection(named):
+                        errors.append(f'{where}: shared film_id {fid} needs a common credit source or explicit co-director reference')
+            works[fid].append(r)
+        if action == 'add filmmaker':
+            if v(r.get('entity')) != 'Collaborator (Non-Indigenous)':
+                if not v(r.get('source_1_quote')):
+                    errors.append(f'{where}: Indigenous filmmaker needs a person-specific identity quotation')
+                if 'not an identity claim' in v(r.get('affiliation_basis')).lower():
+                    errors.append(f'{where}: collaboration evidence is not an Indigenous identity claim; review entity classification')
+
+
 def check_published(rows, wb):
     errors, notes = [], []
     L = lists_of(wb)
@@ -132,7 +223,7 @@ def check_published(rows, wb):
     for (mid, fid), n in ids.items():
         if n > 1:
             errors.append(f'Published: film_id {fid} appears {n} times for filmmaker {mid}')
-    return errors, notes
+    return errors, relation_notes(rows) + notes
 
 def check_queue(rows, wb, published_rows):
     errors, notes = [], []
@@ -179,6 +270,7 @@ def check_queue(rows, wb, published_rows):
             notes.append(f'{where}: add film for a filmmaker who is not published yet ({v(r.get("filmmaker_id"))})')
         if a in ('add filmmaker', 'add film') and v(r.get('film_id')) in pub_films and not v(r.get('co_directed_with')):
             errors.append(f'{where}: film_id {v(r.get("film_id"))} already exists in Published — use correct, or list the co-directors in co_directed_with')
+    check_new_relations(valid_rows, published_rows, errors)
     return errors, notes
 
 if __name__ == '__main__':
@@ -197,6 +289,7 @@ if __name__ == '__main__':
     for e in e1 + e2:
         print('ERROR', e)
     print(f'{len(pub)} Published rows, {len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')
-    for n in (n1 + n2)[:40]:
+    relation = [n for n in n1 + n2 if n.startswith('RELATION ')]
+    for n in relation + [n for n in n1 + n2 if not n.startswith('RELATION ')][:40]:
         print('note', n)
     sys.exit(1 if e1 or (e2 and '--published-only' not in sys.argv) else 0)

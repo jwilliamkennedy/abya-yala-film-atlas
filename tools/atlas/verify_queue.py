@@ -66,6 +66,31 @@ def has(text, phrase, min_words=None):
             return True, win[:300]
     return False, ''
 
+def exact_context(text, phrase):
+    """Exact normalized phrase, on token boundaries; no fuzzy quote matching."""
+    t, p = norm(text), norm(phrase)
+    if not p:
+        return False, ''
+    m = re.search(r'(?<!\w)' + re.escape(p) + r'(?!\w)', t)
+    if not m:
+        return False, ''
+    return True, t[max(0, m.start()-200):m.end()+200]
+
+
+def local_credit(text, title, name):
+    """A nearby role cue is a screening signal, never proof of authorship."""
+    t, p, n = norm(text), norm(title), norm(name)
+    if not p or not n:
+        return False
+    role = r'\b(director(?:s|a|as|es)?|directed|direction|directing|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|filmmaker|codirector|corealisation)\b'
+    for match in re.finditer(r'(?<!\w)' + re.escape(n) + r'(?!\w)', t):
+        local = t[max(0, match.start()-130):match.end()+130]
+        context = t[max(0, match.start()-300):match.end()+300]
+        if re.search(role, local) and re.search(r'(?<!\w)' + re.escape(p) + r'(?!\w)', context):
+            return True
+    return False
+
+
 def surname_hit(text, name):
     parts = [w for w in norm(name).split() if len(w) > 2]
     t = norm(text)
@@ -97,19 +122,19 @@ def main(path, out, leads=False):
         if a == 'add filmmaker':
             src, quote = v(r.get('source_1_url')), v(r.get('source_1_quote'))
             t = text_of(src) if src else ''
-            ok, ctx = has(t, quote) if quote else (False, '')
-            res['checks']['identity'] = {'url': src, 'quote_found': ok, 'name_found': surname_hit(t, name), 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
+            ok, ctx = exact_context(t, quote) if quote else (False, '')
+            res['checks']['identity'] = {'url': src, 'quote_found': ok, 'name_found': exact_context(t, name)[0], 'name_near_quote': exact_context(ctx, name)[0], 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
         if a in ('add filmmaker', 'add film') and title:
             main_title = re.split(r'\s[/=(]|\s[–-]\s|:\s', title)[0]
             urls = [u.strip() for u in re.split(r'\s\|\s|;\s', (v(r.get('film_source')) or '') + ' | ' + (v(r.get('evidence_url')) or '')) if u.strip().startswith('http')]
             best = {'url': '', 'title_found': False, 'name_found': False, 'context': '', 'fetch': 'no url'}
             for src in dict.fromkeys(urls):   # every page the row gives, until one names both the film and the filmmaker
                 t = text_of(src)
-                ok, ctx = has(t, main_title)
-                c = {'url': src, 'title_found': ok, 'name_found': surname_hit(t, name), 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
-                if (c['title_found'], c['name_found']) > (best['title_found'], best['name_found']) or not best['url']:
+                ok, ctx = exact_context(t, main_title)
+                c = {'url': src, 'title_found': ok, 'name_found': exact_context(t, name)[0], 'local_credit': local_credit(t, main_title, name), 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
+                if (c['local_credit'], c['title_found'], c['name_found']) > (best.get('local_credit', False), best['title_found'], best['name_found']) or not best['url']:
                     best = c
-                if ok and c['name_found']:
+                if ok and c['name_found'] and c['local_credit']:
                     break
             res['checks']['credit'] = best
         if a == 'correct':
