@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3858,
- "film_entries": 3858,
+ "films_on_public_map": 3860,
+ "film_entries": 3860,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -335,7 +335,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 12
+    "films": 13
    },
    {
     "label": "Kichwa",
@@ -82404,6 +82404,36 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261203-64508-F5": {
+   "title": "Sassuma Arnaa",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "Q20261203-64508",
+     "name": "Jessie Kleemann"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Kalaallisut",
+     "as_credited": "Kalaallisut",
+     "glottocode": "kala1399",
+     "iso639_3": "kal",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://jessiekleemann.wordpress.com/video-works-tekster-til-videovaerker/"
+    }
+   ],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "Q20261203-86701-F1": {
    "title": "The Children Were Taken from the Land, Now, the Land is Being Taken from the Children",
    "year": 2025,
@@ -86057,6 +86087,29 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261204-89-F1": {
+   "title": "O’odham Su:dag – The People’s Water",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-89",
+     "name": "Jasmine D. Lopez"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Water",
+    "Land Defense",
+    "Health and Healing"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
    "length": "Short"
   }
  }
