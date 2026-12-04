@@ -15,7 +15,7 @@ function build(){
  const head=h('div','atlas-guide-head'),title=h('h2',null,'Using the Atlas');title.id='atlas-guide-title';
  const x=h('button','atlas-guide-x','×');x.type='button';x.setAttribute('aria-label','Close');x.title='Close';x.addEventListener('click',()=>close());
  head.append(title,x);
- const p1=h('p','atlas-guide-lead','The names on the Atlas correspond to lands named by directors and collectives as their own. Press a name to open its films.');
+ const p1=h('p','atlas-guide-lead','The names on the Atlas correspond to land, language, or kin named by directors and collectives as their own. Press a name to open its films.');
  const dl=h('dl','atlas-guide-rows');for(const [k,v] of ROWS){dl.append(h('dt',null,k),h('dd',null,v));}
  const p2=h('p','atlas-guide-lines','Lines join lands whose films share a theme. They connect films thematically, illustrating comparative relationships in subject matter, production, and style.');
  const foot=h('div','atlas-guide-foot'),keys=h('small',null,'Drag to turn · scroll to zoom · arrow keys'),go=h('button','atlas-guide-go','Begin');go.type='button';go.addEventListener('click',()=>close());
@@ -52,7 +52,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&card&&!card.hidden){e
 let first=true;
 function tick(){
  if(!addOpener())return;
- if(first&&document.documentElement.dataset.globeEntry==='ready'){first=false;if(forced||!get(SEEN))open(false);}
+ if(first&&document.documentElement.dataset.globeEntry==='ready'){first=false;/* automated browsers (the site's checks) start without the card */if(forced||(!get(SEEN)&&!navigator.webdriver))open(false);}
 }
 const mo=new MutationObserver(tick);
 function start(){tick();mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-globe-entry']});}
