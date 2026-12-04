@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3885,
- "film_entries": 3885,
+ "films_on_public_map": 3886,
+ "film_entries": 3886,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -120,7 +120,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 18
+    "films": 19
    },
    {
     "label": "Atikamekw",
@@ -176,7 +176,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 3
+    "films": 4
    },
    {
     "label": "Cree",
@@ -330,7 +330,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 13
+    "films": 14
    },
    {
     "label": "Kichwa",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 487
+    "films": 492
    },
    {
     "label": "Spanish",
@@ -526,7 +526,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 39
+    "films": 40
    },
    {
     "label": "Vietnamese",
@@ -6751,6 +6751,28 @@
    "form": "Music Video",
    "length": "Short"
   },
+  "Q20261203-73409-F2": {
+   "title": "The Gift of Being Different",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0079",
+     "name": "Conor McNally"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship",
+    "Youth"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-SRC-2023-00005": {
    "title": "ISHI",
    "year": null,
@@ -8785,9 +8807,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -9667,12 +9694,22 @@
      "name": "Jessie Anthony"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.imdb.com/title/tt8016822/?ref_=nm_flmg_job_1_accord_1_cdt_img_6"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "DIR-0105-W1031-3": {
    "title": "Brother, I Cry",
@@ -18369,9 +18406,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "State Violence and Genocide"
+   ],
+   "primary_theme": "State Violence and Genocide",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Animation",
    "length": "Short"
   },
@@ -23087,7 +23128,7 @@
   },
   "FILM-0206": {
    "title": "La Baláhna",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "DIR-0245",
@@ -23325,7 +23366,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "DIR-0248-W1031-7": {
    "title": "Reencuentros: entre la memoria y la nostalgia",
@@ -24849,7 +24890,17 @@
      "name": "Joseph L. Erb"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cherokee",
+     "as_credited": "Cherokee",
+     "glottocode": "cher1273",
+     "iso639_3": "chr",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://dceff.org/filmmaker/erb-joseph/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "More-than-Human Relations"
@@ -29844,14 +29895,24 @@
   },
   "Q20261123-16-F2": {
    "title": "Our Quiyo: Maria Martinez",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "NEW-ed3c2611e1a6",
      "name": "Charine Pilar Gonzales"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/MariaMartinez"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Women and Gender",
@@ -29930,9 +29991,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Animation",
    "length": "Short"
   },
@@ -34242,7 +34307,7 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Animation",
    "length": "Short"
   },
   "MT-SPIRITTOSOAR-2021": {
@@ -45000,10 +45065,14 @@
      "source": "https://yukononscreen.ca/films/anash-and-the-legacy-of-the-sun-rock"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
    "length": "Series"
   },
   "Q20261126-6303-F3": {
@@ -53504,7 +53573,7 @@
     "Knowledge and Continuity",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "BETA6-20261107-F03": {
@@ -58568,10 +58637,26 @@
      "name": "Diane Obomsawin"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://realisatrices-equitables.com/dames-des-vues/films/la-foret/"
+    }
+   ],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
    "form": "Animation",
    "length": "Short"
   },
@@ -77777,11 +77862,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Resistance Movements",
+    "Collective and Community Media"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261203-84-F2": {
    "title": "Casa de farinha Tingui-Botó",
@@ -79286,9 +79378,14 @@
      "source": "https://www.commonword.ca/ResourceView/82/20402"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Sovereignty and Self-Determination",
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "Justice, Truth and Reconciliation",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -79771,7 +79868,17 @@
      "name": "Lorne Olson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://iportal.usask.ca/record/37828"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -83827,7 +83934,17 @@
      "name": "Nivi Pedersen"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Kalaallisut",
+     "as_credited": "Kalaallisut",
+     "glottocode": "kala1399",
+     "iso639_3": "kal",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.cca.qc.ca/en/events/86351/horror-night"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -84249,7 +84366,17 @@
      "name": "Nathan Adler"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.presenceautochtone.ca/archives/2023/programmation/short-films-program-1-including-a-boy-called-piano/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -84281,10 +84408,37 @@
      "name": "Nathan Adler"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://vucavu.com/en/video-pool-media-arts-centre/2020/gaawiin-gego"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vucavu.com/en/video-pool-media-arts-centre/2020/gaawiin-gego"
+    }
+   ],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Water",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -84453,9 +84607,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance",
+    "Health and Healing"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -85989,9 +86149,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Kinship"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -86230,9 +86396,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": null
   },
