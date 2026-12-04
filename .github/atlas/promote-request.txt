@@ -99,3 +99,6 @@ Requested by atlas owner (2 December: "promote the beta to main"): promote curre
 
 2026-12-03 (fourteenth request)
 Requested by atlas owner (3 December: "push valid entries to beta and then check beta + then push beta to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the beta rebuilt at 4b510ab (3 December: the Queue additions, corrections and removals published to the beta through a8d1a6b) and eleven filmmaker pages deleted for records no longer published (cdc1afc). Site check passed on cdc1afc; Globe acceptance and Globe terrain and discovery passed on 4b510ab.
+
+2026-12-04 (fifteenth request)
+Requested by atlas owner (4 December: "When everything is on beta and streamlined push it to main"): promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue. Carries the opening screen, the iris loader, the guide card (movable and resizable), the 44px upper-right bar with the theme families as one strip, running times in whole minutes, and the Queue publishes of 3 December evening (research a67f2b0: five new filmmakers, 76 films added to existing filmmakers, image, theme and form corrections; no cells emptied). Site check, Globe acceptance, Globe terrain and discovery and Globe browser compatibility passed on 6d8e767.
