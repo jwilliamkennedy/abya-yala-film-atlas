@@ -964,7 +964,12 @@ Q20261115-83-F3,Abandoned Houses on the Reservation,2000,length,Short,,https://f
 Q20261115-83-F5,Waiting for the Ice to Melt,2003,length,Short,,https://femfilm.ca/director_search.php?director=darlene-naponse&lang=e,recorded in Published
 Q20261115-83-F6,Storing,2004,length,Short,,https://femfilm.ca/director_search.php?director=darlene-naponse&lang=e,recorded in Published
 Q20261115-83-F7,hiberNATION,2005,length,Short,,https://femfilm.ca/director_search.php?director=darlene-naponse&lang=e,recorded in Published
-Q20261115-83-F8,The Post,2006,length,Short,,https://femfilm.ca/director_search.php?director=darlene-naponse&lang=e,recorded in Published
+Q20261115-83-F8,The Post,2006,language,Anishinaabemowin (Ojibwe),ojib1241,https://vtape.org/video?vi=6372,recorded in Published
+Q20261115-83-F8,The Post,2006,language,English,stan1293,https://vtape.org/video?vi=6372,recorded in Published
+Q20261115-83-F8,The Post,2006,theme,Land Defense,Land and Environment,https://vtape.org/video?vi=6372,tagged from a published synopsis; primary theme
+Q20261115-83-F8,The Post,2006,theme,Kinship,Lives and Relations,https://vtape.org/video?vi=6372,tagged from a published synopsis
+Q20261115-83-F8,The Post,2006,form,Fiction,,https://vtape.org/video?vi=6372,recorded in Published
+Q20261115-83-F8,The Post,2006,length,Short,,https://vtape.org/video?vi=6372,recorded in Published
 Q20261115-83-F9,Cyclic Roots,2007,theme,More-than-Human Relations,Land and Environment,https://vtape.org/video?vi=6483,tagged from a published synopsis; primary theme
 Q20261115-83-F9,Cyclic Roots,2007,theme,Youth,Lives and Relations,https://vtape.org/video?vi=6483,tagged from a published synopsis
 Q20261115-83-F9,Cyclic Roots,2007,form,Experimental,,https://vtape.org/video?vi=6483,recorded in Published
@@ -2899,6 +2904,7 @@ DIR-0222-W1031-5,Xanini / Corn Stalks,1999,length,Short,,https://s3.amazonaws.co
 DIR-0222-QMc779d2,Monumentos vivientes,,length,Feature,,https://moreliafilmfest.com/ii-laboratorio-de-desarrollo-de-proyectos-cinematograficos-para-cineastas-indigenas-y,recorded in Published
 Q20261113-56-F1,K’úrátsekwa Tsïtsïkiisti (La vergüenza es una flor),,form,Fiction,,https://moreliafilmfest.com/ii-laboratorio-de-desarrollo-de-proyectos-cinematograficos-para-cineastas-indigenas-y,recorded in Published
 Q20261113-56-F1,K’úrátsekwa Tsïtsïkiisti (La vergüenza es una flor),,length,Feature,,https://moreliafilmfest.com/ii-laboratorio-de-desarrollo-de-proyectos-cinematograficos-para-cineastas-indigenas-y,recorded in Published
+FILM-0182,"Ch'ul be, Senda sagrada",2023,language,Tsotsil (Tzotzil),tzot1259,https://www.retinalatina.org/peliculas/chul-be-senda-sagrada-humberto-gomez/,recorded in Published
 FILM-0182,"Ch'ul be, Senda sagrada",2023,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/1129934,tagged from a published synopsis; primary theme
 FILM-0182,"Ch'ul be, Senda sagrada",2023,form,Documentary,,https://www.themoviedb.org/movie/1129934,recorded in Published
 FILM-0182,"Ch'ul be, Senda sagrada",2023,length,Feature,,https://www.themoviedb.org/movie/1129934,recorded in Published
@@ -3028,6 +3034,10 @@ FILM-0192,Tio Yim,2019,theme,Music and Performance,Expression and Representation
 FILM-0192,Tio Yim,2019,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/584142,tagged from a published synopsis
 FILM-0192,Tio Yim,2019,form,Documentary,,https://www.themoviedb.org/movie/584142,recorded in Published
 FILM-0192,Tio Yim,2019,length,Feature,,https://www.themoviedb.org/movie/584142,recorded in Published
+RESEARCH-FILM-20261031-DIR-0233-01,Chicharras,2020,theme,Women and Gender,Lives and Relations,https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14294,tagged from a published synopsis; primary theme
+RESEARCH-FILM-20261031-DIR-0233-01,Chicharras,2020,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14294,tagged from a published synopsis
+RESEARCH-FILM-20261031-DIR-0233-01,Chicharras,2020,form,Fiction,,https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14294,recorded in Published
+RESEARCH-FILM-20261031-DIR-0233-01,Chicharras,2020,length,Feature,,https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14294,recorded in Published
 DIR-0233-W1031-5,Bucan Tu Rachhidu,2023,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/1337559,tagged from a published synopsis; primary theme
 DIR-0233-W1031-5,Bucan Tu Rachhidu,2023,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/1337559,tagged from a published synopsis
 DIR-0233-W1031-5,Bucan Tu Rachhidu,2023,theme,Resistance Movements,Sovereignty and Politics,https://www.themoviedb.org/movie/1337559,tagged from a published synopsis
@@ -3098,6 +3108,7 @@ DIR-0240-W1031-2,Snuu Viko / El lugar de las nubes,2008,length,Short,,https://mo
 DIR-0240-W1031-3,Música para después de dormir,2014,theme,Music and Performance,Expression and Representation,https://www.themoviedb.org/movie/259518,tagged from a published synopsis; primary theme
 DIR-0240-W1031-3,Música para después de dormir,2014,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/259518,tagged from a published synopsis
 DIR-0240-W1031-3,Música para después de dormir,2014,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/259518,tagged from a published synopsis
+DIR-0240-W1031-3,Música para después de dormir,2014,form,Fiction,,https://www.themoviedb.org/movie/259518,recorded in Published
 DIR-0240-W1031-3,Música para después de dormir,2014,length,Short,,https://www.themoviedb.org/movie/259518,recorded in Published
 DIR-0240-W1031-4,Ñuu Kanda (Pueblo en movimiento),2020,theme,Displacement and Migration,Sovereignty and Politics,https://moreliafilmfest.com/en/peliculas/nuu-kanda,tagged from a published synopsis; primary theme
 DIR-0240-W1031-4,Ñuu Kanda (Pueblo en movimiento),2020,theme,Memory and Oral History,Knowledge and Continuity,https://moreliafilmfest.com/en/peliculas/nuu-kanda,tagged from a published synopsis
@@ -3802,7 +3813,9 @@ Q20261115-530-F2,Kanenon:we - Original Seeds,2025,form,Documentary,,https://www.
 Q20261115-530-F2,Kanenon:we - Original Seeds,2025,length,Short,,https://www.wmm.com/film/kanenon-we-original-seeds/,recorded in Published
 Q20261115-530-F3,Indigenous Women's Voices Series,2020,form,Documentary,,https://www.rematriation.org/indigenous-womens-voices-series,recorded in Published
 Q20261115-530-F3,Indigenous Women's Voices Series,2020,length,Series,,https://www.rematriation.org/indigenous-womens-voices-series,"normalised from the recorded form ""Video series (9 shorts)"""
-Q20261115-530-F4,"The Clutes, Celebrating Family Stories",2021,form,Documentary,,https://www.tworowproductions.org/,recorded in Published
+Q20261115-530-F4,"The Clutes, Celebrating Family Stories",2021,theme,Kinship,Lives and Relations,https://www.youtube.com/watch?v=wUqLPkc401A,tagged from a published synopsis; primary theme
+Q20261115-530-F4,"The Clutes, Celebrating Family Stories",2021,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.youtube.com/watch?v=wUqLPkc401A,tagged from a published synopsis
+Q20261115-530-F4,"The Clutes, Celebrating Family Stories",2021,form,Documentary,,https://www.youtube.com/watch?v=wUqLPkc401A,recorded in Published
 FILM-0281,Mary Two-Axe Earley: I Am Indian Again,2021,theme,Women and Gender,Lives and Relations,https://www.nfb.ca/film/mary-two-axe-earley/,tagged from a published synopsis; primary theme
 FILM-0281,Mary Two-Axe Earley: I Am Indian Again,2021,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.nfb.ca/film/mary-two-axe-earley/,tagged from a published synopsis
 FILM-0281,Mary Two-Axe Earley: I Am Indian Again,2021,form,Documentary,,https://www.nfb.ca/film/mary-two-axe-earley/,recorded in Published
@@ -4436,8 +4449,9 @@ Q20261126-981-F1,Where Dreams Are Forgotten,2022,theme,Youth,Lives and Relations
 Q20261126-981-F1,Where Dreams Are Forgotten,2022,form,Documentary,,https://skabmagovat.fi/en/film/where-dreams-are-forgotten/,recorded in Published
 Q20261126-981-F1,Where Dreams Are Forgotten,2022,length,Short,,https://skabmagovat.fi/en/film/where-dreams-are-forgotten/,recorded in Published
 Q20261126-982-F1,Home,2018,language,English,stan1293,https://ecofilmfest.wordpress.com/blog/,recorded in Published
-Q20261126-982-F1,Home,2018,form,Documentary,,https://anchoragemuseum.festivee.com/home,recorded in Published
-Q20261126-982-F1,Home,2018,length,Short,,https://anchoragemuseum.festivee.com/home,recorded in Published
+Q20261126-982-F1,Home,2018,theme,Environmental Change,Land and Environment,https://filmfreeway.com/Home-Greenland,tagged from a published synopsis; primary theme
+Q20261126-982-F1,Home,2018,form,Documentary,,https://filmfreeway.com/Home-Greenland,recorded in Published
+Q20261126-982-F1,Home,2018,length,Short,,https://filmfreeway.com/Home-Greenland,recorded in Published
 NEW-f82421999862-QM97f908,Akababuru: Expresión de Asombro,2025,theme,Women and Gender,Lives and Relations,https://nodosur.org/akababuru,tagged from a published synopsis; primary theme
 NEW-f82421999862-QM97f908,Akababuru: Expresión de Asombro,2025,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://nodosur.org/akababuru,tagged from a published synopsis
 NEW-f82421999862-QM97f908,Akababuru: Expresión de Asombro,2025,theme,Youth,Lives and Relations,https://nodosur.org/akababuru,tagged from a published synopsis
@@ -5476,6 +5490,7 @@ SAB2-20261014-8a01174c17a2-WORK-01,Jabuayenam — Cuando la palabra comienza a s
 SAB2-20261014-8a01174c17a2-WORK-01,Jabuayenam — Cuando la palabra comienza a sanar,2019,theme,More-than-Human Relations,Land and Environment,https://elbuenvivir.co/index.php/es/series-tv/temporada-1/pensar-actuar/,tagged from a published synopsis
 SAB2-20261014-8a01174c17a2-WORK-01,Jabuayenam — Cuando la palabra comienza a sanar,2019,theme,Kinship,Lives and Relations,https://elbuenvivir.co/index.php/es/series-tv/temporada-1/pensar-actuar/,tagged from a published synopsis
 SAB2-20261014-8a01174c17a2-WORK-01,Jabuayenam — Cuando la palabra comienza a sanar,2019,form,Documentary,,https://elbuenvivir.co/index.php/es/series-tv/temporada-1/pensar-actuar/,recorded in Published
+BETA30-20261106-F28,Suzu Gawi – El origen del tejido,2020,language,Damana (Wiwa),mala1522,https://www.retinalatina.org/peliculas/suzu-gawi-rafael-mojica/,recorded in Published
 BETA30-20261106-F28,Suzu Gawi – El origen del tejido,2020,theme,"Art, Craft and Making",Expression and Representation,https://www.retinalatina.org/peliculas/suzu-gawi-rafael-mojica/,tagged from a published synopsis; primary theme
 BETA30-20261106-F28,Suzu Gawi – El origen del tejido,2020,theme,Women and Gender,Lives and Relations,https://www.retinalatina.org/peliculas/suzu-gawi-rafael-mojica/,tagged from a published synopsis
 BETA30-20261106-F28,Suzu Gawi – El origen del tejido,2020,theme,Memory and Oral History,Knowledge and Continuity,https://www.retinalatina.org/peliculas/suzu-gawi-rafael-mojica/,tagged from a published synopsis
@@ -6375,10 +6390,10 @@ NEW-cedc0e40389b-QMba9550,Mahiganiec,2017,theme,Cosmology and Origin Stories,Kno
 NEW-cedc0e40389b-QMba9550,Mahiganiec,2017,theme,More-than-Human Relations,Land and Environment,https://vimeo.com/229650521,tagged from a published synopsis
 NEW-cedc0e40389b-QMba9550,Mahiganiec,2017,theme,Youth,Lives and Relations,https://vimeo.com/229650521,tagged from a published synopsis
 NEW-cedc0e40389b-QMba9550,Mahiganiec,2017,length,Short,,https://evenementswapikoni.ca/collection-duvres/films-2017,"normalised from the recorded form ""Short film (Wapikoni Mobile film collection)"""
-NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis; primary theme
-NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,,theme,Urban Indigeneity,Lives and Relations,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis
-NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,,theme,Women and Gender,Lives and Relations,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis
-NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,,length,Short,,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,recorded in Published
+NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,2015,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis; primary theme
+NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,2015,theme,Urban Indigeneity,Lives and Relations,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis
+NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,2015,theme,Women and Gender,Lives and Relations,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,tagged from a published synopsis
+NEW-18a59ef8e134-WORK-1,Deux Pocahontas en ville,2015,length,Short,,https://wapikoni.ca/wp-content/uploads/2025/07/2025-PROGRAMMATION-ENRACINE.E-2.pdf,recorded in Published
 NEW-b36d1e13ff0b-WORK-1,More Than a Word,2017,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://films.mediaed.org/film/64878BA8-8F05-4671-A2CC-F675AEE051F7,tagged from a published synopsis; primary theme
 NEW-b36d1e13ff0b-WORK-1,More Than a Word,2017,form,Documentary,,https://films.mediaed.org/film/64878BA8-8F05-4671-A2CC-F675AEE051F7,recorded in Published
 NEW-b36d1e13ff0b-WORK-1,More Than a Word,2017,length,Feature,,https://films.mediaed.org/film/64878BA8-8F05-4671-A2CC-F675AEE051F7,recorded in Published
@@ -8384,8 +8399,9 @@ Q20261121-404-F1,Ikuma Siku,2005,theme,Memory and Oral History,Knowledge and Con
 Q20261121-404-F1,Ikuma Siku,2005,theme,Displacement and Migration,Sovereignty and Politics,https://vimeo.com/68052651,tagged from a published synopsis
 Q20261121-404-F1,Ikuma Siku,2005,form,Animation,,https://vimeo.com/68052651,recorded in Published
 Q20261121-404-F1,Ikuma Siku,2005,length,Short,,https://vimeo.com/68052651,recorded in Published
-Q20261121-96-F1,Cry of the Loup-garou,2014,form,Animation,,https://watch.eventive.org/inhorreur/play/5f7e54b4afe82b08d66835fb,recorded in Published
-Q20261121-96-F1,Cry of the Loup-garou,2014,length,Short,,https://watch.eventive.org/inhorreur/play/5f7e54b4afe82b08d66835fb,recorded in Published
+Q20261121-96-F1,Cry of the Loup-garou,2014,theme,More-than-Human Relations,Land and Environment,https://vimeo.com/110225566,tagged from a published synopsis; primary theme
+Q20261121-96-F1,Cry of the Loup-garou,2014,form,Animation,,https://vimeo.com/110225566,recorded in Published
+Q20261121-96-F1,Cry of the Loup-garou,2014,length,Short,,https://vimeo.com/110225566,recorded in Published
 Q20261126-2816-F1,Katinngak (Together),2020,theme,Music and Performance,Expression and Representation,https://festivalregard.com/programming/25e-festival-2021/youth/program/family-shorties-program-2/12405,tagged from a published synopsis; primary theme
 Q20261126-2816-F1,Katinngak (Together),2020,theme,More-than-Human Relations,Land and Environment,https://festivalregard.com/programming/25e-festival-2021/youth/program/family-shorties-program-2/12405,tagged from a published synopsis
 Q20261126-2816-F1,Katinngak (Together),2020,form,Animation,,https://festivalregard.com/programming/25e-festival-2021/youth/program/family-shorties-program-2/12405,recorded in Published
@@ -9916,6 +9932,9 @@ Q20261124-12-F1,Máhsi Negháehnda (I am Thankful to See You),,theme,"Art, Craft
 Q20261124-12-F1,Máhsi Negháehnda (I am Thankful to See You),,theme,Kinship,Lives and Relations,https://fnfvf.org/featured-films-fall-2024,tagged from a published synopsis
 Q20261124-12-F1,Máhsi Negháehnda (I am Thankful to See You),,length,Short,,https://fnfvf.org/featured-films-fall-2024,recorded in Published
 Q20261124-17-F1,Canoe Carry Me Home,,language,English,stan1293,https://www.rednationff.com/canoe-carry-me-home/,recorded in Published
+Q20261124-17-F1,Canoe Carry Me Home,,theme,Kinship,Lives and Relations,https://www.rednationff.com/canoe-carry-me-home/,tagged from a published synopsis; primary theme
+Q20261124-17-F1,Canoe Carry Me Home,,theme,"Archives, Museums and Repatriation",Knowledge and Continuity,https://www.rednationff.com/canoe-carry-me-home/,tagged from a published synopsis
+Q20261124-17-F1,Canoe Carry Me Home,,theme,"Art, Craft and Making",Expression and Representation,https://www.rednationff.com/canoe-carry-me-home/,tagged from a published synopsis
 Q20261124-17-F1,Canoe Carry Me Home,,form,Documentary,,https://www.rednationff.com/canoe-carry-me-home/,recorded in Published
 Q20261124-17-F1,Canoe Carry Me Home,,length,Short,,https://www.rednationff.com/canoe-carry-me-home/,recorded in Published
 Q20261203-91368-F3,Gaa ZhaaWiijig: Survivors,2024,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.lambtoncollege.ca/event-calendar/event/2024/10/15/default-calendar/join-us--an-exclusive-film-screening---discussion,tagged from a published synopsis; primary theme
@@ -11394,8 +11413,10 @@ Q20261203-86704-F3,Someplace Better,2001,form,Fiction,,https://indianz.com/News/
 Q20261203-86704-F3,Someplace Better,2001,length,Short,,https://indianz.com/News/show.asp?ID=ae%2F1262000-2,recorded in Published
 Q20261203-86704-F4,The Walk: A Path to Healing,,theme,Health and Healing,Lives and Relations,https://watch.movingimages.ca/packages/the-hunt-and-the-walk/videos/the-walk-a-path-to-healing-e2,tagged from a published synopsis; primary theme
 Q20261203-86704-F4,The Walk: A Path to Healing,,form,Documentary,,https://watch.movingimages.ca/packages/the-hunt-and-the-walk/videos/the-walk-a-path-to-healing-e2,recorded in Published
+Q20261203-86705-F1,Stories From Our Land 1.5: Nippaq,2011,theme,More-than-Human Relations,Land and Environment,https://www.nfb.ca/film/stories_from_our_land_nippaq/,tagged from a published synopsis; primary theme
 Q20261203-86705-F1,Stories From Our Land 1.5: Nippaq,2011,form,Documentary,,https://www.nfb.ca/film/stories_from_our_land_nippaq/,recorded in Published
 Q20261203-86705-F1,Stories From Our Land 1.5: Nippaq,2011,length,Short,,https://www.nfb.ca/film/stories_from_our_land_nippaq/,recorded in Published
+Q20261203-86706-F1,Qimmit: A Clash of Two Truths,2010,language,Inuktitut,east2534,https://www.nfb.ca/film/qimmit_a_clash_of_two_truths_iu/,recorded in Published
 Q20261203-86706-F1,Qimmit: A Clash of Two Truths,2010,theme,Memory and Oral History,Knowledge and Continuity,https://www.nfb.ca/directors/joelie-sanguya/,tagged from a published synopsis; primary theme
 Q20261203-86706-F1,Qimmit: A Clash of Two Truths,2010,form,Documentary,,https://www.nfb.ca/directors/joelie-sanguya/,recorded in Published
 Q20261203-86706-F1,Qimmit: A Clash of Two Truths,2010,length,Feature,,https://www.nfb.ca/directors/joelie-sanguya/,recorded in Published
@@ -11482,6 +11503,7 @@ Q20261203-64506-F1,Arctic Hysteria,1996,theme,Women and Gender,Lives and Relatio
 Q20261203-64506-F1,Arctic Hysteria,1996,form,Experimental,,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,recorded in Published
 Q20261203-64506-F1,Arctic Hysteria,1996,length,Short,,https://www.kw-berlin.de/en/exhibitions/pia-arke-arctic-hysteria,recorded in Published
 Q20261203-64506-F2,Tupilakosaurus: An Interesting Study about the Triassic Myth of Kap Stosch,1999,length,Short,,https://thewarehousedallas.org/artists/pia-arke/,recorded in Published
+Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,language,English,stan1293,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,recorded in Published
 Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,theme,Health and Healing,Lives and Relations,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,tagged from a published synopsis; primary theme
 Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,form,Documentary,,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,recorded in Published
 Q20261203-92134-F1,Ha Txan Tsi. An Ka Li (We Come Home After),2023,length,Short,,https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/,recorded in Published
@@ -11520,6 +11542,9 @@ Q20261203-92141-F1,Cheyenne Creation Story,2025,theme,Linguistic Preservation,Kn
 Q20261203-92141-F1,Cheyenne Creation Story,2025,form,Documentary,,https://www.rednationff.com/cheyenne-creation-story/,recorded in Published
 Q20261203-92141-F1,Cheyenne Creation Story,2025,length,Short,,https://www.rednationff.com/cheyenne-creation-story/,recorded in Published
 Q20261203-08-F1,We Speak for the Forests,2023,language,English,stan1293,https://filmfreeway.com/WeSpeakfortheForests,recorded in Published
+Q20261203-08-F1,We Speak for the Forests,2023,theme,Land Defense,Land and Environment,https://filmfreeway.com/WeSpeakfortheForests,tagged from a published synopsis; primary theme
+Q20261203-08-F1,We Speak for the Forests,2023,theme,Environmental Change,Land and Environment,https://filmfreeway.com/WeSpeakfortheForests,tagged from a published synopsis
+Q20261203-08-F1,We Speak for the Forests,2023,theme,Resistance Movements,Sovereignty and Politics,https://filmfreeway.com/WeSpeakfortheForests,tagged from a published synopsis
 Q20261203-08-F1,We Speak for the Forests,2023,form,Documentary,,https://filmfreeway.com/WeSpeakfortheForests,recorded in Published
 Q20261203-08-F1,We Speak for the Forests,2023,length,Feature,,https://filmfreeway.com/WeSpeakfortheForests,recorded in Published
 Q20261203-62303-F1,Portal of the West Wind,2022,form,Experimental,,https://filmfreeway.com/NathanAdler,recorded in Published
@@ -11618,8 +11643,15 @@ Q20261203-78601-F1,Red Woman,2024,theme,MMIWG2S,Sovereignty and Politics,https:/
 Q20261203-78601-F1,Red Woman,2024,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://filmfreeway.com/RedWoman864,tagged from a published synopsis
 Q20261203-78601-F1,Red Woman,2024,form,Experimental,,https://filmfreeway.com/RedWoman864,recorded in Published
 Q20261203-78601-F1,Red Woman,2024,length,Short,,https://filmfreeway.com/RedWoman864,recorded in Published
+Q20261203-78601-F2,Reel NDNS,2023,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.rednationff.com/film/reel-ndns/,tagged from a published synopsis; primary theme
+Q20261203-78601-F2,Reel NDNS,2023,form,Documentary,,https://www.rednationff.com/film/reel-ndns/,recorded in Published
+Q20261203-78601-F2,Reel NDNS,2023,length,Short,,https://www.rednationff.com/film/reel-ndns/,recorded in Published
 Q20261203-98102-F1,Rematriation: Santee Smith,2021,language,English,stan1293,https://filmfreeway.com/Rematriation-SanteeSmith,recorded in Published
 Q20261203-98103-F1,Glen Reige 20 WP,2024,language,English,stan1293,https://www.rednationff.com/glen-reige-20-wp/,recorded in Published
+Q20261203-98103-F1,Glen Reige 20 WP,2024,theme,MMIWG2S,Sovereignty and Politics,https://www.rednationff.com/glen-reige-20-wp/,tagged from a published synopsis; primary theme
+Q20261203-98103-F1,Glen Reige 20 WP,2024,theme,Urban Indigeneity,Lives and Relations,https://www.rednationff.com/glen-reige-20-wp/,tagged from a published synopsis
+Q20261203-98103-F1,Glen Reige 20 WP,2024,form,Fiction,,https://www.rednationff.com/glen-reige-20-wp/,recorded in Published
+Q20261203-98103-F1,Glen Reige 20 WP,2024,length,Short,,https://www.rednationff.com/glen-reige-20-wp/,recorded in Published
 Q20261203-98104-F1,Seed Mother: Coming Home,2021,language,English,stan1293,https://filmfreeway.com/SeedMotherComingHome,recorded in Published
 Q20261203-98104-F1,Seed Mother: Coming Home,2021,theme,Food Sovereignty,Land and Environment,https://filmfreeway.com/SeedMotherComingHome,tagged from a published synopsis; primary theme
 Q20261203-98104-F1,Seed Mother: Coming Home,2021,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://filmfreeway.com/SeedMotherComingHome,tagged from a published synopsis

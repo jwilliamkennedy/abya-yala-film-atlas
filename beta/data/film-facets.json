@@ -120,7 +120,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 16
+    "films": 17
    },
    {
     "label": "Atikamekw",
@@ -302,7 +302,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 35
+    "films": 36
    },
    {
     "label": "Iñupiaq",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 459
+    "films": 461
    },
    {
     "label": "Spanish",
@@ -610,7 +610,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 4
+    "films": 5
    },
    {
     "label": "Wayuunaiki",
@@ -694,7 +694,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 1
+    "films": 2
    },
    {
     "label": "Huave",
@@ -6038,7 +6038,7 @@
   },
   "FILM-SRC-2023-00006": {
    "title": "Tautuktavuk (What We See)",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "DIR-0072",
@@ -7539,11 +7539,36 @@
      "name": "Darlene Naponse"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=6372"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6372"
+    }
+   ],
+   "themes": [
+    "Land Defense",
+    "Kinship"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261115-83-F9": {
@@ -21015,7 +21040,17 @@
      "name": "Humberto Gómez Pérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/chul-be-senda-sagrada-humberto-gomez/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -22103,11 +22138,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Women and Gender",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0233-W1031-5": {
    "title": "Bucan Tu Rachhidu",
@@ -22618,7 +22659,7 @@
     "Knowledge and Continuity",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Fiction",
    "length": "Short"
   },
   "DIR-0240-W1031-4": {
@@ -27368,9 +27409,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": null
   },
@@ -31806,9 +31853,13 @@
      "source": "https://ecofilmfest.wordpress.com/blog/"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Environmental Change"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -38835,7 +38886,17 @@
      "name": "Rafael Mojica Gil"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Damana (Wiwa)",
+     "as_credited": "Damana (Wiwa)",
+     "glottocode": "mala1522",
+     "iso639_3": "mbp",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/suzu-gawi-rafael-mojica/"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Women and Gender",
@@ -44993,7 +45054,7 @@
   },
   "NEW-18a59ef8e134-WORK-1": {
    "title": "Deux Pocahontas en ville",
-   "year": null,
+   "year": 2015,
    "makers": [
     {
      "id": "NEW-18a59ef8e134",
@@ -59248,9 +59309,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Animation",
    "length": "Short"
   },
@@ -71569,9 +71634,17 @@
      "source": "https://www.rednationff.com/canoe-carry-me-home/"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship",
+    "Archives, Museums and Repatriation",
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -82564,9 +82637,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -82579,7 +82656,17 @@
      "name": "Joelie Sanguya"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://www.nfb.ca/film/qimmit_a_clash_of_two_truths_iu/"
+    }
+   ],
    "themes": [
     "Memory and Oral History"
    ],
@@ -83214,7 +83301,17 @@
      "name": "Dante Biss-Grayson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/ha-txan-tsi-an-ka-li-we-come-home-after/"
+    }
+   ],
    "themes": [
     "Health and Healing"
    ],
@@ -83448,9 +83545,16 @@
      "source": "https://filmfreeway.com/WeSpeakfortheForests"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Land Defense",
+    "Environmental Change",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -84224,11 +84328,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261203-98102-F1": {
    "title": "Rematriation: Santee Smith",
@@ -84276,11 +84384,17 @@
      "source": "https://www.rednationff.com/glen-reige-20-wp/"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "MMIWG2S",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261203-98104-F1": {
    "title": "Seed Mother: Coming Home",
