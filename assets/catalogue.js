@@ -37,6 +37,12 @@ const mayaMemberIds=new Set(['NAME-088','NAME-089','NAME-090','NAME-091','NAME-0
 const mayaMembers=lands.filter(l=>mayaMemberIds.has(l.id));
 const mayaGroup={id:'GROUP-MAYA',name:'Maya',aliases:['Maya communities',...mayaMembers.flatMap(l=>[l.name,...l.aliases])],supplied:null,browseGroup:true,members:mayaMembers.map(l=>l.id),groups:[...new Map(mayaMembers.flatMap(l=>l.groups).map(g=>[g.id,g])).values()]};
 lands.push(mayaGroup);
+// A shared index for filmmakers recorded only as "Maya" in Guatemala, with no specific people named
+// (John, 4 Dec 2026). It spans the Maya territories of Guatemala as one entry and claims none of them;
+// a filmmaker whose people is named keeps that people's own land.
+const mayaGuatemalaIds=['NAME-088','NAME-089','NAME-090','NAME-091','NAME-093','NAME-094','LAND-35926','LAND-35828','LAND-36270','LAND-36552','LAND-33739','LAND-32734','LAND-32562','LAND-36021','LAND-32707','LAND-33871','LAND-33611','LAND-33527','LAND-36544'];
+const mayaGuatemalaMembers=lands.filter(l=>mayaGuatemalaIds.includes(l.id));
+lands.push({id:'GROUP-MAYA-GT',name:'Maya (Guatemala)',aliases:['Maya Guatemala','Maya, Guatemala','Guatemalan Maya'],supplied:{context:'Shared index for filmmakers recorded as Maya in Guatemala without a specific people. It spans the Maya territories of Guatemala and claims none of them.',usage:'Shared index'},sharedIndex:true,members:mayaGuatemalaMembers.map(l=>l.id),groups:[...new Map(mayaGuatemalaMembers.flatMap(l=>l.groups).map(g=>[g.id,g])).values()]});
 lands.sort((a,b)=>a.name.localeCompare(b.name));
 const canonicalLandId=id=>hawaiiRelay?.aliases.includes(id)?hawaiiRelay.canonical:aliasLandIds.get(id)||(typeof id==='string'&&id.startsWith('LAND-')?(groupToLand.get(id.slice(5))?.id||id):id);
 // Beta 90: indexed lookup (was a scan of every land on every call, which froze theme-weaving).
