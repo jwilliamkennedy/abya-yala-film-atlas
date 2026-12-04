@@ -15,6 +15,17 @@ function build(){
  const head=h('div','atlas-guide-head'),title=h('h2',null,'Using the Atlas');title.id='atlas-guide-title';
  const x=h('button','atlas-guide-x','×');x.type='button';x.setAttribute('aria-label','Close');x.title='Close';x.addEventListener('click',()=>close());
  head.append(title,x);
+ /* The card moves by its heading and resizes from its lower-right corner (desktop); where it was left is remembered. */
+ head.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.target.closest('button')||matchMedia('(max-width:760px)').matches)return;
+  const host=c.offsetParent||c.parentElement,hb=host.getBoundingClientRect(),cb=c.getBoundingClientRect(),dx=e.clientX-cb.left,dy=e.clientY-cb.top;
+  head.setPointerCapture(e.pointerId);c.classList.add('is-moving');e.preventDefault();
+  const move=ev=>{const l=Math.max(0,Math.min(hb.width-cb.width,ev.clientX-hb.left-dx)),t=Math.max(0,Math.min(hb.height-48,ev.clientY-hb.top-dy));c.style.left=l+'px';c.style.top=t+'px';};
+  const up=()=>{head.removeEventListener('pointermove',move);c.classList.remove('is-moving');keep(c);};
+  head.addEventListener('pointermove',move);head.addEventListener('pointerup',up,{once:true});head.addEventListener('pointercancel',up,{once:true});
+ });
+ if(window.ResizeObserver){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(!c.hidden&&c.style.width)keep(c);},300);}).observe(c);}
+ c.addEventListener('pointerup',()=>{const r=c.getBoundingClientRect();if(!c.hidden&&!matchMedia('(max-width:760px)').matches&&(Math.abs(r.width-c.__w)>2||Math.abs(r.height-c.__h)>2)){c.style.width=r.width+'px';c.style.height=r.height+'px';keep(c);}});
  const p1=h('p','atlas-guide-lead','The names on the Atlas correspond to land, language, or kin named by directors and collectives as their own. Press a name to open its films.');
  const dl=h('dl','atlas-guide-rows');for(const [k,v] of ROWS){dl.append(h('dt',null,k),h('dd',null,v));}
  const p2=h('p','atlas-guide-lines','Lines join lands whose films share a theme. They connect films thematically, illustrating comparative relationships in subject matter, production, and style.');
@@ -22,10 +33,14 @@ function build(){
  foot.append(keys,go);c.append(head,p1,dl,p2,foot);
  return c;
 }
+const BOX='atlas-guide-box';
+function keep(c){const r=c.getBoundingClientRect();c.__w=r.width;c.__h=r.height;try{localStorage.setItem(BOX,JSON.stringify({l:c.style.left,t:c.style.top,w:c.style.width,h:c.style.height}))}catch(e){}}
+function restore(c){if(matchMedia('(max-width:760px)').matches)return;let b=null;try{b=JSON.parse(localStorage.getItem(BOX)||'null')}catch(e){}if(!b)return;
+ const host=c.parentElement.getBoundingClientRect();if(b.l&&parseFloat(b.l)<host.width-80)c.style.left=b.l;if(b.t&&parseFloat(b.t)<host.height-80)c.style.top=b.t;if(b.w)c.style.width=b.w;if(b.h)c.style.height=b.h;}
 function open(focus){
  const host=document.getElementById('atlas-rotational-globe');if(!host)return;
  if(!card||!host.contains(card)){card=build();host.append(card);}
- card.hidden=false;document.documentElement.dataset.guide='open';opener?.setAttribute('aria-expanded','true');
+ card.hidden=false;restore(card);{const r=card.getBoundingClientRect();card.__w=r.width;card.__h=r.height;}document.documentElement.dataset.guide='open';opener?.setAttribute('aria-expanded','true');
  if(focus)card.querySelector('.atlas-guide-go')?.focus({preventScroll:true});
 }
 function close(){

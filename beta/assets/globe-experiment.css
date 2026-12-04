@@ -1737,3 +1737,21 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #globe-encounter .globe-feature-copy .globe-collab-tag{align-self:flex-start;justify-self:start;width:fit-content;max-width:max-content;margin:4px 0}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land.is-collaborator{border-left:4px solid #d9a25a!important;border-radius:0 8px 8px 0!important}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land>small.globe-collab-tag{opacity:1;align-self:center;margin-left:8px;vertical-align:2px;white-space:nowrap;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 9px/1.6 "Atlas Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+/* Upper-right bar, 3 Dec 2026 (John: "Fine. Change."): the bar 44px tall, labels Karla 400 at 15px; the theme families one quiet strip under it with the same ochre thread; on a phone the bar runs full width in five equal cells. */
+html body #atlas-rotational-globe:not(#_):not(#__):not([data-layout=compact]) .globe-guide .globe-primary{min-height:44px!important;align-items:stretch!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not([data-layout=compact]) .globe-guide .globe-primary button:not([data-tucked]){min-height:44px!important;height:44px!important;font-size:15px!important;font-weight:400!important;letter-spacing:.01em!important}
+html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-primary button:not([data-tucked])::after{bottom:8px}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families{gap:0!important;padding:0 8px!important;border-radius:999px;background:var(--p-bg);box-shadow:0 1px 2px rgba(34,28,18,.10),0 6px 18px rgba(34,28,18,.08)}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill{position:relative;min-height:34px!important;height:34px;padding:0 6px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 13px/1 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;letter-spacing:.01em!important;color:var(--p-muted)}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill:hover,html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill[aria-pressed=true]{color:var(--p-ink)}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill::after{content:"";position:absolute;left:50%;bottom:5px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:#b3883f;transform:scaleX(0);transition:transform .16s ease-out}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill[aria-pressed=true]::after{transform:scaleX(1)}
+html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill:focus-visible{outline:2px solid #b3883f;outline-offset:-4px;border-radius:999px!important}
+html body #atlas-rotational-globe.globe-night:not(#_):not(#__) #globe-theme-families,html[data-reading-theme="night"] body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families{box-shadow:0 0 0 1px var(--p-line)}
+@media(prefers-reduced-motion:reduce){html body #atlas-rotational-globe:not(#_):not(#__) #globe-theme-families .globe-family-pill::after{transition:none}}
+@media(max-width:760px){
+ html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) .globe-guide .globe-primary{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:0 6px!important;box-sizing:border-box}
+ html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) .globe-guide .globe-primary>button:not([data-tucked]){grid-column:auto!important;width:100%!important;min-height:44px!important;padding:0 2px!important;font-size:13px!important;font-weight:400!important;letter-spacing:0!important}
+ html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) #globe-theme-families{width:calc(100vw - 16px);box-sizing:border-box;padding:0 4px!important}
+ html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) #globe-theme-families .globe-family-pill{flex:1 1 auto!important;font-size:11.5px!important;padding:0 3px!important;letter-spacing:0!important}
+}
