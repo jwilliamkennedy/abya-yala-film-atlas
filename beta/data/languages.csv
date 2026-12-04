@@ -1,5 +1,5 @@
 label,also_credited_as,glottocode,glottolog_name,glottolog_level,iso639_3,match,indigenous,note,region,region_basis,films
-Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,17
+Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,18
 Atikamekw,,atik1240,Atikamekw,language,atj,exact,yes,,North America,Glottolog countries,10
 Ayuujk (Mixe),Ayuujk / Mixe; Ayuujk; Mixe,mixe1286,Mixe,family,,group,yes,Credits name Ayuujk without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,1
 Blackfoot,,siks1238,Siksika,language,bla,exact,yes,,North America,Glottolog countries,3
@@ -8,16 +8,16 @@ Cree,,cree1272,Cree,family,cre,group,yes,Credits name Cree without a variety,Nor
 Plains Cree,Nehiyawewin,plai1258,Plains Cree,language,crk,exact,yes,,North America,Glottolog countries,4
 Denaakk’e (Koyukon),Denaakk’e; Koyukon,koyu1237,Koyukon,language,koy,exact,yes,,North America,Glottolog countries,1
 Dene,,,,,,unresolved,yes,Several Dene languages; the credit does not say which,North America,"region by hand: no Glottolog code (Dene languages, Canada)",1
-Diné (Navajo),Diné; Navajo; Diné Bizaad,nava1243,Navajo,language,nav,exact,yes,,North America,Glottolog countries,7
-Garifuna,,gari1256,Garifuna,language,cab,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,3
+Diné (Navajo),Diné; Navajo; Diné Bizaad,nava1243,Navajo,language,nav,exact,yes,,North America,Glottolog countries,8
+Garifuna,,gari1256,Garifuna,language,cab,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,4
 Haida,,haid1248,Haida,family,hai,group,yes,,North America,Glottolog countries,4
 Hän,,hann1241,Han,language,haa,exact,yes,,North America,Glottolog countries,2
 Inuktitut,,east2534,Eastern Canadian Inuktitut,language,ike,probable,yes,Inuktitut in Canadian credits usually names the eastern variety,North America,Glottolog countries,36
 Iñupiaq,Inupiaq,inup1234,Alaskan Inupiaq,family,ipk,group,yes,,North America,Glottolog countries,4
 Kalaallisut,Kalaallisut (Greenlandic); Greenlandic,kala1399,Kalaallisut,language,kal,exact,yes,,North America,Glottolog countries,13
-Kichwa,,colo1257,Colombia-Ecuador Quechua,family,,group,yes,Kichwa names the Ecuadorian Quechua varieties,South America,Glottolog coordinates,15
+Kichwa,,colo1257,Colombia-Ecuador Quechua,family,,group,yes,Kichwa names the Ecuadorian Quechua varieties,South America,Glottolog coordinates,16
 Lakota,,lako1247,Lakota,language,lkt,exact,yes,,North America,Glottolog countries,1
-Mohawk,Kanien’kéha,moha1258,Mohawk,language,moh,exact,yes,,North America,Glottolog countries,11
+Mohawk,Kanien’kéha,moha1258,Mohawk,language,moh,exact,yes,,North America,Glottolog countries,12
 Nlakapamuxcheen,,thom1243,Thompson,language,thp,exact,yes,,North America,Glottolog countries,1
 Payómkawichum Chaamteela,Luiseño,luis1253,Luiseno-Juaneño,language,lui,exact,yes,,North America,Glottolog countries,2
 Q’eqchi’,,kekc1242,Q'eqchi',language,kek,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,4
@@ -25,17 +25,17 @@ Secwépemctsín,Secwepemctsín; Secwepemctsin; Shuswap,shus1248,Shuswap,language
 Taíno,Taíno dialect of Island Arawak Wahiyani,tain1254,Taino,language,tnq,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,0
 Tewa,,tewa1261,Tewa,family,,group,yes,,North America,Glottolog coordinates,1
 Tupí,,,,,,unresolved,yes,Tupí names several Tupian languages; the credit does not say which,South America,"region by hand: no Glottolog code (Tupí, Brazil)",1
-English,,stan1293,English,language,eng,exact,no,,,,462
-Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,79
-Portuguese,Português,port1283,Portuguese,language,por,exact,no,,,,4
-French,Français,stan1290,French,language,fra,exact,no,,,,36
+English,,stan1293,English,language,eng,exact,no,,,,487
+Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,89
+Portuguese,Português,port1283,Portuguese,language,por,exact,no,,,,5
+French,Français,stan1290,French,language,fra,exact,no,,,,39
 Vietnamese,,viet1252,Vietnamese,language,vie,exact,no,,,,2
 Aymara,Aimara; Aymara,nucl1667,Central-Southern Aymara,family,aym,group,yes,Credits name Aymara without a variety; aym is the ISO macrolanguage code,South America,Glottolog countries,10
-Mapudungun,Mapuche language; la lengua del pueblo mapuche,mapu1245,Mapudungun,language,arn,exact,yes,,South America,Glottolog countries,20
+Mapudungun,Mapuche language; la lengua del pueblo mapuche,mapu1245,Mapudungun,language,arn,exact,yes,,South America,Glottolog countries,21
 Ika (Arhuaco),Arhuaco; Ika; Iku,arhu1242,Arhuaco,language,arh,exact,yes,,South America,Glottolog countries,4
 Me'phaa (Tlapanec),Me’phaa; Me' phaa (Tlapaneco); Tlapanec; Tlapaneco,meph1234,Mephaa,family,,group,yes,Credits name Me'phaa without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,1
-Tsotsil (Tzotzil),Tzotzil; Tsotsil,tzot1259,Tzotzil,language,tzo,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,5
-Wayuunaiki,Wayuu,wayu1243,Wayuu,language,guc,exact,yes,,South America,Glottolog countries,8
+Tsotsil (Tzotzil),Tzotzil; Tsotsil,tzot1259,Tzotzil,language,tzo,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,8
+Wayuunaiki,Wayuu,wayu1243,Wayuu,language,guc,exact,yes,,South America,Glottolog countries,9
 Chinuk Wawa,Chinook Jargon; chinuk wawa,chin1492,Chinook-based pidgin,family,chn,group,yes,Glottolog separates the pidgin and the creolized Grand Ronde variety (chin1272); credits do not say which,North America,region by hand: Glottolog gives no coordinates (Pacific Northwest),1
 Shuar,,shua1257,Shuar,language,jiv,exact,yes,,South America,Glottolog countries,0
 Siekopai,Secoya; Siekopai,seco1241,Secoya,language,sey,exact,yes,,South America,Glottolog countries,0

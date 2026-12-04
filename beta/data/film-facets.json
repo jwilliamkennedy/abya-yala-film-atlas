@@ -120,7 +120,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 17
+    "films": 18
    },
    {
     "label": "Atikamekw",
@@ -246,7 +246,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 7
+    "films": 8
    },
    {
     "label": "Garifuna",
@@ -260,7 +260,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 3
+    "films": 4
    },
    {
     "label": "Haida",
@@ -344,7 +344,7 @@
     "note": "Kichwa names the Ecuadorian Quechua varieties",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Lakota",
@@ -372,7 +372,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 11
+    "films": 12
    },
    {
     "label": "Nlakapamuxcheen",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 462
+    "films": 487
    },
    {
     "label": "Spanish",
@@ -498,7 +498,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 79
+    "films": 89
    },
    {
     "label": "Portuguese",
@@ -512,7 +512,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 4
+    "films": 5
    },
    {
     "label": "French",
@@ -526,7 +526,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 36
+    "films": 39
    },
    {
     "label": "Vietnamese",
@@ -568,7 +568,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 20
+    "films": 21
    },
    {
     "label": "Ika (Arhuaco)",
@@ -610,7 +610,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 5
+    "films": 8
    },
    {
     "label": "Wayuunaiki",
@@ -624,7 +624,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 8
+    "films": 9
    },
    {
     "label": "Chinuk Wawa",
@@ -1096,7 +1096,17 @@
      "name": "Viviana Mamani Cori"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cineaparte.com/p/2489/transito-liminal"
+    }
+   ],
    "themes": [
     "Displacement and Migration"
    ],
@@ -6171,11 +6181,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Feature"
   },
   "MIRROR-FILMOGRAPHY-20261107-097": {
    "title": "Emptying the Tank",
@@ -6518,7 +6532,7 @@
   },
   "FILM-0071": {
    "title": "Deep Inside Clint Star",
-   "year": null,
+   "year": 1999,
    "makers": [
     {
      "id": "DIR-0077",
@@ -6768,7 +6782,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=8001"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -6828,7 +6852,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6398"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Self-Representation and Countering Stereotypes"
@@ -6850,7 +6884,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6397"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes",
     "Youth"
@@ -6892,7 +6936,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6079"
+    }
+   ],
    "themes": [
     "Memory and Oral History"
    ],
@@ -6944,7 +6998,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=5552"
+    }
+   ],
    "themes": [
     "Sovereignty and Self-Determination",
     "Women and Gender"
@@ -6996,7 +7060,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=4659"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -7036,7 +7110,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=3809"
+    }
+   ],
    "themes": [
     "Memory and Oral History",
     "Environmental Change"
@@ -7058,7 +7142,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=4288"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -7078,7 +7172,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=3048"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -7098,7 +7202,17 @@
      "name": "Dana Claxton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=1010"
+    }
+   ],
    "themes": [
     "State Violence and Genocide",
     "Women and Gender",
@@ -7948,11 +8062,20 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Women and Gender",
+    "LGBTQIA2S",
+    "Music and Performance",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": "Music Video",
-   "length": null
+   "length": "Short"
   },
   "Q20261115-94-F1": {
    "title": "Naked Island - Detention",
@@ -10933,7 +11056,17 @@
      "name": "Lisa Jackson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://femfilm.ca/film_search.php?film=jackson-pushing&lang=e"
+    }
+   ],
    "themes": [
     "Art, Craft and Making"
    ],
@@ -15249,7 +15382,17 @@
      "name": "TJ Cuthand"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cinemapolitica.org/film/reclamation/"
+    }
+   ],
    "themes": [
     "Environmental Change",
     "Land Defense",
@@ -19035,8 +19178,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Feature"
   },
   "BETA30B-20261107-F01": {
    "title": "El Silencio de las Semillas",
@@ -19216,11 +19359,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "DIR-0184-QMb170d7": {
    "title": "Magnolia del mar",
@@ -19341,7 +19488,26 @@
      "name": "Marbel Ina Vanegas Jusayu"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Wayuunaiki",
+     "as_credited": "Wayuunaiki",
+     "glottocode": "wayu1243",
+     "iso639_3": "guc",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://ficcifestival.com/proyecciones/pawa"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ficcifestival.com/proyecciones/pawa"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Memory and Oral History"
@@ -20396,7 +20562,17 @@
      "name": "Elvis Rigoberto Caj Cojoc"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Garifuna",
+     "as_credited": "Garifuna",
+     "glottocode": "gari1256",
+     "iso639_3": "cab",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.presenceautochtone.ca/archives/2022/programmation/seance-musique-et-arts/"
+    }
+   ],
    "themes": [
     "Water"
    ],
@@ -20963,7 +21139,17 @@
      "name": "Dante Cerano Bautista"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cid-albertobeltran.cultura.gob.mx/videoteca/junkua-axu-regresa-aqui-realizacion-cerano-bautista-eduard-dante/"
+    }
+   ],
    "themes": [
     "Youth"
    ],
@@ -21124,12 +21310,26 @@
      "name": "Humberto Gómez Pérez"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=13759"
+    }
+   ],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "BETA30B-20261107-F06": {
    "title": "Ñichim Chab",
@@ -21402,9 +21602,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -21418,9 +21625,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -21434,9 +21648,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Women and Gender",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -21450,9 +21671,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Women and Gender",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -21466,9 +21695,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Elders and Knowledge",
+    "Women and Gender"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -21974,10 +22209,27 @@
      "name": "José Luis Matías Alonso"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://sic.gob.mx/ficha.php?table=produccion_cine&table_id=13911"
+    }
+   ],
+   "themes": [
+    "Water",
+    "Land Defense",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -22376,14 +22628,24 @@
   },
   "FILM-0195": {
    "title": "TOTE_Abuelo",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "DIR-0235",
      "name": "María Sojob"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/tote-abuelo/"
+    }
+   ],
    "themes": [
     "Kinship",
     "Elders and Knowledge",
@@ -27257,7 +27519,26 @@
      "name": "Kymon Greyhorse"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/CILY"
+    },
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://filmfreeway.com/CILY"
+    }
+   ],
    "themes": [
     "Kinship",
     "Youth"
@@ -30916,7 +31197,17 @@
      "name": "Eva Grant"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/"
+    }
+   ],
    "themes": [
     "Land Defense",
     "Health and Healing",
@@ -30928,7 +31219,7 @@
     "Land and Environment",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Fiction",
    "length": "Short"
   },
   "NEW-29965da2d9cb-WORK-1": {
@@ -32416,11 +32707,27 @@
      "name": "Jonathan Elliott"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.mcintyre.ca/titles/AS0726"
+    }
+   ],
+   "themes": [
+    "Music and Performance",
+    "Kinship"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "NEW-4870cf62f977-WORK-1": {
@@ -34868,7 +35175,7 @@
   },
   "NEW-d42947e0d942-WORK-1": {
    "title": "Isunngannguaq",
-   "year": null,
+   "year": 2025,
    "makers": [
     {
      "id": "NEW-d42947e0d942",
@@ -35092,7 +35399,7 @@
   },
   "FILM-SRC-2023-00032": {
    "title": "NANGULVI",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "NEW-df0d54c464f8",
@@ -35103,7 +35410,17 @@
      "name": "Wayra Ana Velásquez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.flacso.edu.ec/cine-etnografico/pelicula/nangulvi/"
+    }
+   ],
    "themes": [
     "Extractivism",
     "More-than-Human Relations"
@@ -35112,7 +35429,7 @@
    "families": [
     "Land and Environment"
    ],
-   "form": null,
+   "form": "Animation",
    "length": "Short"
   },
   "Q20261114-98-F10": {
@@ -35449,16 +35766,26 @@
      "name": "Shaelyn Johnston"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Anishinaabemowin"
+    }
+   ],
    "themes": [
     "Linguistic Preservation"
    ],
-   "primary_theme": null,
+   "primary_theme": "Linguistic Preservation",
    "families": [
     "Knowledge and Continuity"
    ],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261203-9332-F1": {
    "title": "The Healing Dance",
@@ -35644,7 +35971,17 @@
      "name": "Shane Belcourt"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www2.mcintyre.ca/titles/AS0110"
+    }
+   ],
    "themes": [
     "Urban Indigeneity",
     "Self-Representation and Countering Stereotypes",
@@ -36971,7 +37308,17 @@
      "name": "Sani Montahuano"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Kichwa",
+     "as_credited": "Kichwa",
+     "glottocode": "colo1257",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://miradanativa.org/en/pelicula/shun-2/"
+    }
+   ],
    "themes": [
     "More-than-Human Relations"
    ],
@@ -36979,7 +37326,7 @@
    "families": [
     "Land and Environment"
    ],
-   "form": null,
+   "form": "Fiction",
    "length": "Short"
   },
   "REVIEWFILM-20261008-008-01": {
@@ -37853,7 +38200,17 @@
      "name": "Nixon Danny Andy Narváez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.flacso.edu.ec/cine-etnografico/pelicula/frecuencia-sinangoe/"
+    }
+   ],
    "themes": [
     "Land Defense",
     "Extractivism",
@@ -40011,10 +40368,27 @@
      "name": "Escuela de Cine y Comunicación Mapuche del Aylla Rewe Budi"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://miradanativa.org/en/pelicula/feyentuafiyn-the-value-of-ancestral-knowledge/"
+    }
+   ],
+   "themes": [
+    "Elders and Knowledge",
+    "More-than-Human Relations",
+    "Land Defense"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -42813,11 +43187,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "MMIWG2S"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "WAP-FILM-00424": {
    "title": "Ruby, la petite fourmi",
@@ -49955,7 +50333,17 @@
      "name": "Khalil Hudson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://tv.apple.com/us/movie/wildland/umc.cmc.5zuis6rhq8iv3avxt8eiwgcd0"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -53314,8 +53702,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "QM-6c1fe38e88-M3": {
    "title": "Autorretrato",
@@ -53326,12 +53714,26 @@
      "name": "Evaristo Jarawi"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/autorretrato-3/"
+    }
+   ],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "QM-ff5a5485f3-M1": {
    "title": "Jurijri",
@@ -55055,7 +55457,17 @@
      "name": "Aty Senen Zapata Izquierdo"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ficcali.com/pelicula/exhibida/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -55414,10 +55826,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Food Sovereignty",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261126-94410-F1": {
@@ -55676,7 +56094,7 @@
    "families": [
     "Expression and Representation"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261108-35-F1": {
@@ -55959,7 +56377,7 @@
   },
   "Q20261108-63-F1": {
    "title": "Viva Verdi!",
-   "year": null,
+   "year": 2024,
    "makers": [
     {
      "id": "Q20261108-63",
@@ -55967,11 +56385,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261108-64-F1": {
    "title": "Talking Stones: The Cherokee Syllabary Cave",
@@ -56188,7 +56612,7 @@
   },
   "Q20261108-73-F1": {
    "title": "Epilogue",
-   "year": null,
+   "year": 2020,
    "makers": [
     {
      "id": "Q20261108-73",
@@ -56199,7 +56623,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Fiction",
    "length": "Short"
   },
   "QM-da9c531d9e-M1": {
@@ -58192,12 +58616,22 @@
      "name": "Diane Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.oboro.net/en/exhibition/obom/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
    "form": "Animation",
-   "length": null
+   "length": "Short"
   },
   "Q20261115-228-F1": {
    "title": "Une lettre de l’Australie",
@@ -61124,7 +61558,35 @@
      "name": "Skawennati"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Mohawk",
+     "as_credited": "Mohawk",
+     "glottocode": "moha1258",
+     "iso639_3": "moh",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://skawennati.com/projects/words-before-all-else/"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://skawennati.com/projects/words-before-all-else/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://skawennati.com/projects/words-before-all-else/"
+    }
+   ],
    "themes": [
     "More-than-Human Relations"
    ],
@@ -63835,12 +64297,31 @@
      "name": "Oqim Nicholas"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://presenceautochtonev1.nativelynx.qc.ca/en/2021/movies/programme-wapikoni-mobile"
+    }
+   ],
+   "themes": [
+    "Memory and Oral History",
+    "Youth",
+    "Environmental Change",
+    "Water"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "QW-WAPI-V234585079": {
    "title": "Beautiful",
@@ -68055,12 +68536,28 @@
      "name": "Melissa Mollen Dupuis"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.verzio.org/en/2018/program/Wapikoni-Friends"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "DIR-0128-F3": {
    "title": "Respecter la roue",
@@ -68793,7 +69290,17 @@
      "name": "Ange Cayuman"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ellugarquehabitamos.org/gregoria-tu-nombre/"
+    }
+   ],
    "themes": [
     "State Violence and Genocide",
     "Memory and Oral History"
@@ -69397,12 +69904,26 @@
      "name": "Dawn Wells"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/THESHORTCUT923"
+    }
+   ],
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261124-32-F5": {
    "title": "Creepy Cape Breton – Hatman Part 2",
@@ -70215,12 +70736,30 @@
      "name": "Theresa iskwêw"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://maxottawa.ca/list/ancestral-threads-shorts/"
+    }
+   ],
+   "themes": [
+    "Art, Craft and Making",
+    "Elders and Knowledge",
+    "Kinship"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261124-08-F1": {
    "title": "Dirt Road",
@@ -70398,11 +70937,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261124-67-F1": {
    "title": "Dragged to Nowhere",
@@ -70505,8 +71048,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261124-48-F1": {
    "title": "Between Salt and Sky",
@@ -77941,7 +78484,26 @@
      "name": "Xun Pérez Pérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://vaychiletik.com/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vaychiletik.com/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "Elders and Knowledge"
@@ -78112,7 +78674,17 @@
      "name": "Mawa Pey"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Portuguese",
+     "as_credited": "Portuguese",
+     "glottocode": "port1283",
+     "iso639_3": "por",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://tv.apple.com/br/movie/misterios-do-nixipae/umc.cmc.6sq6fi4oiuojueasghx0zaer6"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -79628,7 +80200,17 @@
      "name": "Dominique McFarlane"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/the-basket-lady/"
+    }
+   ],
    "themes": [
     "Youth"
    ],
@@ -80853,7 +81435,17 @@
      "name": "Rodrick Pocowatchit"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://tv.apple.com/us/movie/the-dead-can-t-dance/umc.cmc.2gypyq5lo5l158ont2vclplis"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -83473,7 +84065,17 @@
      "name": "Tony McGuire"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/AManWithoutAHome"
+    }
+   ],
    "themes": [
     "Memory and Oral History",
     "Self-Representation and Countering Stereotypes"
@@ -83762,12 +84364,26 @@
      "name": "Nathan Adler"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.presenceautochtonev1.nativelynx.qc.ca/en/2020/movies/miigwetch-nshoomis"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Experimental",
-   "length": null
+   "length": "Short"
   },
   "Q20261203-62303-F8": {
    "title": "CALVING",
