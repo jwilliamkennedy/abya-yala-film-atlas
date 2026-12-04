@@ -21,7 +21,9 @@ html[data-globe-entry][data-rail]{--globe-shell-top:0px;--globe-shell-left:var(-
 #globe-stage-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin:0;color:#5a646d;font:400 15px/1.4 Georgia,'Times New Roman',serif;letter-spacing:.02em;pointer-events:none}
 /* Opening the atlas (3 Dec 2026): a camera iris that flutters while the atlas loads and opens onto the globe.
    The blades are HTML, not SVG, so the opening runs on the graphics card while the globe draws its first frame. */
-#globe-stage-loading{z-index:60}
+#globe-stage-loading{z-index:60;box-sizing:border-box;padding-right:clamp(0px,calc(100vw - 1180px),300px)}
+/* The iris sits on the globe's own centre: the globe moves left by the same amount on wide screens, and the words hang below the iris without lifting it. */
+#globe-stage-loading>span{position:absolute;left:0;right:clamp(0px,calc(100vw - 1180px),300px);top:calc(50% + 72px);text-align:center}
 .globe-loader{position:relative;width:112px;height:112px;will-change:transform}
 .globe-loader svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gl-disc{position:absolute;left:14px;top:14px;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#c9d1d8;isolation:isolate}
