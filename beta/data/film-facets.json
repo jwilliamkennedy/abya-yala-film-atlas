@@ -195,7 +195,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 21
+    "films": 22
    },
    {
     "label": "Plains Cree",
@@ -489,7 +489,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 434
+    "films": 452
    },
    {
     "label": "Spanish",
@@ -9815,7 +9815,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Health and Healing"
@@ -9836,7 +9846,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -9852,7 +9872,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "Kinship",
     "Youth"
@@ -9873,7 +9903,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "Youth",
     "Kinship"
@@ -9894,7 +9934,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "LGBTQIA2S"
    ],
@@ -9914,7 +9964,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "Women and Gender"
    ],
@@ -9934,10 +9994,25 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
+   "themes": [
+    "Elders and Knowledge",
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": null,
    "length": null
   },
@@ -9950,7 +10025,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://northbayfilmfestival.ca/respect-for-responsibility-a-jules-koostachin-retrospective-filmmaker-qa"
+    }
+   ],
    "themes": [
     "Residential and Boarding Schools",
     "Health and Healing",
@@ -13835,12 +13920,35 @@
      "name": "Shirley Cheechoo"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.moma.org/interactives/exhibitions/2005/fnff/films_detail-9352.htm"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.moma.org/interactives/exhibitions/2005/fnff/films_detail-9352.htm"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "DIR-0147-W1031-3": {
    "title": "Tracks in the Snow",
@@ -29608,7 +29716,17 @@
      "name": "Chris Grant"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://reelcanada.ca/film/tussle/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -30845,11 +30963,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-105": {
    "title": "Emerge: Stone Braids",
@@ -34054,12 +34178,26 @@
      "name": "Nick Rodgers"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://reelcanada.ca/film/the-guest/"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Animation",
+   "length": "Short"
   },
   "NEW-7b37398372f9-WORK-1": {
    "title": "Walls – Akinni Inuk",
@@ -35372,10 +35510,28 @@
      "name": "Shane Belcourt"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://reelcanada.ca/film/tkaronto/"
+    }
+   ],
+   "themes": [
+    "Urban Indigeneity",
+    "Art, Craft and Making",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Urban Indigeneity",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -42292,8 +42448,8 @@
    "families": [
     "Sovereignty and Politics"
    ],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "WAP-FILM-00412": {
    "title": "Auen tshil, auen nil",
@@ -47541,11 +47697,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-de086db3e078-WORK-1": {
    "title": "Sh'aak kumiai tipei aalhuwei / Mujeres kumiai que platican",
@@ -49620,7 +49780,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "NEW-626026e55263-WORK-2": {
    "title": "Tumyaraq-qaa (TV pilot)",
@@ -65850,7 +66010,17 @@
      "name": "Andrew Genaille"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://reelcanada.ca/film/grandfather-on-the-prairies/"
+    }
+   ],
    "themes": [
     "Kinship",
     "Elders and Knowledge"
@@ -69649,12 +69819,26 @@
      "name": "Ethan Nopah"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/CARIN"
+    }
+   ],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "Q20261124-68-F1": {
    "title": "My Friend Andrew",
@@ -69828,7 +70012,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261124-74-F1": {
    "title": "Baah The Perfect Bread",
@@ -71069,9 +71253,13 @@
      "source": "https://filmfreeway.com/1436309"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -71426,7 +71614,17 @@
      "name": "Erica Pretty Eagle Cozad"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/my-first-dance/"
+    }
+   ],
    "themes": [
     "Youth",
     "Music and Performance"
@@ -71437,7 +71635,7 @@
     "Lives and Relations"
    ],
    "form": "Animation",
-   "length": null
+   "length": "Short"
   },
   "Q20261124-26-F1": {
    "title": "Mariposa",
@@ -76989,10 +77187,25 @@
      "name": "Rachel Beaulieu"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Ojichaag-SpiritWithin"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -78342,9 +78555,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Displacement and Migration",
+    "Kinship"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -83091,9 +83310,16 @@
      "source": "https://filmfreeway.com/WeAreStillHere654"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -83599,7 +83825,17 @@
      "name": "Taye Alvis"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://auteurgraph.com/movie/giiwe-returning-home"
+    }
+   ],
    "themes": [
     "Art, Craft and Making"
    ],
@@ -83809,10 +84045,25 @@
      "name": "Joleece Pecore"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/RedWoman864"
+    }
+   ],
+   "themes": [
+    "MMIWG2S",
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
