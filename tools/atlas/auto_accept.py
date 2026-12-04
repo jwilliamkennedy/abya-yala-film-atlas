@@ -141,8 +141,8 @@ def main(atlas, verify_path):
                 if role not in ('Director', 'Co-director', 'Collective direction', 'Director and writer',
                                 'Director and producer', 'Director, writer and producer', 'Segment director'):
                     problems.append('independent review required: directing role is not explicit')
-                if not ok(c.get('credit'), ['title_found', 'name_found', 'local_credit']):
-                    problems.append(why(c.get('credit'), ['title_found', 'name_found', 'local_credit'], 'credit'))
+                if not ok(c.get('credit'), ['title_found', 'name_found', 'explicit_directing_credit']):
+                    problems.append(why(c.get('credit'), ['title_found', 'name_found', 'explicit_directing_credit'], 'credit'))
                 if norm(r.get('title')) in titles.get(r.get('queue_target') or r.get('filmmaker_id'), set()):
                     problems.append('this filmmaker already has a film with this title')
             elif act == 'correct':
@@ -150,6 +150,9 @@ def main(atlas, verify_path):
                     problems.append('independent review required for identity, territorial or credit correction')
                 if (r.get('film_id') or '').strip() and (r.get('film_id') or '').strip() != (r.get('queue_target') or '').strip():
                     problems.append('independent review required: the row moves a credit to another film_id')
+                # A fetched page is not proof of film-specific metadata; do not auto-publish guesses.
+                if any(r.get(k) for k in ('image_url', 'image_original', 'image_page', 'image_credit', 'image_kind', 'image_basis', 'image_rights', 'image_checked', 'watch_1_url', 'watch_2_url', 'watch_1_label', 'watch_2_label', 'watch_1_note', 'watch_2_note', 'themes', 'primary_theme', 'theme_source', 'form', 'length', 'runtime_min', 'medium', 'film_source', 'film_notes', 'film_checked', 'language_source', 'language_note', 'languages', 'year', 'title')):
+                    problems.append('independent review required for film-specific metadata; page text alone is insufficient')
                 e = c.get('evidence')
                 if not e or e.get('fetch') != 'ok':
                     problems.append(why(e, [], 'evidence'))

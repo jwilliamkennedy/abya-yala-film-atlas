@@ -177,6 +177,16 @@ class AtlasQueueValidationTest(unittest.TestCase):
         errors, _ = self.validate([correction(queue_target='F-1', year='2024')], pub)
         self.assertFalse(any('after this correction' in e for e in errors), errors)
 
+    def test_correction_cannot_duplicate_credit(self):
+        pub = [published(film_id='F-OLD'), published(film_id='F-NEW')]
+        errors, _ = self.validate([correction(queue_target='F-OLD', film_id='F-NEW')], pub)
+        self.assertTrue(any('duplicate credit' in e for e in errors), errors)
+
+    def test_partial_legacy_repair_does_not_create_conflict(self):
+        pub = [published(title='One', year='2020'), published(filmmaker_id='M2', title='Two', year='2021')]
+        errors, _ = self.validate([correction(year='2021')], pub)
+        self.assertFalse(any('after this correction' in e for e in errors), errors)
+
     def test_title_and_year_conflicts_are_both_reported(self):
         self.assertEqual(check.film_conflict({'title': 'One', 'year': '2020'}, {'title': 'Two', 'year': '2021'}),
                          'different titles and different years')
@@ -229,6 +239,12 @@ class AutoAcceptSerializationTest(unittest.TestCase):
 
 
 class SourceAndAcceptRulesTest(unittest.TestCase):
+    def test_auto_directing_credit_requires_role_link_to_name(self):
+        import verify_queue
+        self.assertFalse(verify_queue.explicit_directing_credit('Film Title. Director Jane Doe. Producer Ana Pérez.', 'Film Title', 'Ana Pérez'))
+        self.assertFalse(verify_queue.explicit_directing_credit('Film Title. Filmmaker Ana Pérez.', 'Film Title', 'Ana Pérez'))
+        self.assertTrue(verify_queue.explicit_directing_credit('Film Title. Realización: Ana Pérez.', 'Film Title', 'Ana Pérez'))
+
     def test_german_and_spanish_role_cues_count(self):
         import verify_queue
         self.assertTrue(verify_queue.local_credit(

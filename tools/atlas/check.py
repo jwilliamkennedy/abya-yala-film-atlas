@@ -231,11 +231,18 @@ def check_corrected_relations(rows, published, errors):
         key = (v(r.get('filmmaker_id')), v(r.get('queue_target')))
         if key not in before or not any(v(r.get(k)) for k in FILM_KEYS):
             continue
-        res = dict(after.pop(key, before[key]))
+        if key not in after:
+            errors.append(f"Queue row {r['_row']}: correction target {key} was already moved by another correction")
+            continue
+        res = dict(after.pop(key))
         for k in FILM_KEYS:
             if v(r.get(k)):
                 res[k] = r.get(k)
         new = (key[0], v(res.get('film_id')))
+        if new in after:
+            errors.append(f"Queue row {r['_row']}: correction would duplicate credit {new}")
+            after[key] = before[key]
+            continue
         after[new] = res
         moved.append((r, key, new))
 
@@ -250,9 +257,11 @@ def check_corrected_relations(rows, published, errors):
 
     for r, old, new in moved:
         where = f"Queue row {r['_row']}"
+        if new not in after:
+            continue
         was = conflicts(before, old) if old[1] == new[1] else {}
         for om, (reason, o) in conflicts(after, new).items():
-            if was.get(om, ('',))[0] != reason:
+            if set(reason.split(' and ')) - set(was.get(om, ('',))[0].split(' and ')):
                 errors.append(f'{where}: after this correction film_id {new[1]} has {reason}: compare {v(o.get("title"))!r} ({om})')
         if old[1] != new[1]:
             for co in split_list(before[old].get('co_directed_with')):

@@ -99,6 +99,20 @@ def local_credit(text, title, name):
     return False
 
 
+def explicit_directing_credit(text, title, name):
+    """Conservative auto-accept signal: a directing label directly introduces this name.
+    Generic filmmaker labels and nearby roles belonging to someone else do not qualify."""
+    t, p, n = norm(text), norm(title), norm(name)
+    if not p or not n:
+        return False
+    role = r'\b(?:director(?:s|a|as|es)?|directed|direction|direccion|dirigido|dirigida|direcao|realisation|realisateur|realisatrice|realizador|realizadora|realizacao|realizacion|regie|regisseur|regisseurin|codirector|corealisation)(?:\s+(?:and writer|writer|and producer|producer|by|por|par|de|von))*\s+'
+    for m in re.finditer(role + re.escape(n) + r'(?!\w)', t):
+        context = t[max(0, m.start()-300):m.end()+300]
+        if re.search(r'(?<!\w)' + re.escape(p) + r'(?!\w)', context):
+            return True
+    return False
+
+
 def surname_hit(text, name):
     parts = [w for w in norm(name).split() if len(w) > 2]
     t = norm(text)
@@ -139,10 +153,10 @@ def main(path, out, leads=False):
             for src in dict.fromkeys(urls):   # every page the row gives, until one names both the film and the filmmaker
                 t = text_of(src)
                 ok, ctx = exact_context(t, main_title)
-                c = {'url': src, 'title_found': ok, 'name_found': exact_context(t, name)[0], 'local_credit': local_credit(t, main_title, name), 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
-                if (c['local_credit'], c['title_found'], c['name_found']) > (best.get('local_credit', False), best['title_found'], best['name_found']) or not best['url']:
+                c = {'url': src, 'title_found': ok, 'name_found': exact_context(t, name)[0], 'local_credit': local_credit(t, main_title, name), 'explicit_directing_credit': explicit_directing_credit(t, main_title, name), 'context': ctx, 'fetch': t[:20] if t.startswith('__') else 'ok'}
+                if (c['explicit_directing_credit'], c['local_credit'], c['title_found'], c['name_found']) > (best.get('explicit_directing_credit', False), best.get('local_credit', False), best['title_found'], best['name_found']) or not best['url']:
                     best = c
-                if ok and c['name_found'] and c['local_credit']:
+                if ok and c['name_found'] and c['explicit_directing_credit']:
                     break
             res['checks']['credit'] = best
         if a == 'correct':
