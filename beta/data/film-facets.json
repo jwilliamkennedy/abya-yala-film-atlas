@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3751,
- "film_entries": 3751,
+ "films_on_public_map": 3759,
+ "film_entries": 3759,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -489,7 +489,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 392
+    "films": 394
    },
    {
     "label": "Spanish",
@@ -32212,6 +32212,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-99-F56": {
+   "title": "a poem for my future",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-f63c5d67dd80",
+     "name": "Kira Doxtator"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "RESEARCH-FILM-20261031-800-NEW-363": {
    "title": "He Moʻolelo Wahi Pana (A Storied Landscape)",
    "year": 2025,
@@ -32277,6 +32293,73 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-99-F53": {
+   "title": "Lakota",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-99-F54": {
+   "title": "Spirits (Poyvfeckv)",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-99-F55": {
+   "title": "Good Voice Woman",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    }
+   ],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-315f602c7b8a-WORK-1": {
    "title": "My Braid is Beautiful – Gnaajwan Nkaadengan",
@@ -32679,6 +32762,39 @@
    "families": [
     "Expression and Representation",
     "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-99-F52": {
+   "title": "Restoring Néške'emāne",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-6481dcf12002",
+     "name": "Loren Waters"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://watch.eventive.org/nderff22/play/621c2117ceadc100e46e9afd"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Environmental Change",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
    ],
    "form": "Documentary",
    "length": "Short"
@@ -70095,6 +70211,27 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261203-91368-F3": {
+   "title": "Gaa ZhaaWiijig: Survivors",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261124-17",
+     "name": "Derek Sands"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": null,
+   "length": "Short"
+  },
   "Q20261124-18-F1": {
    "title": "My First Dance",
    "year": 2025,
@@ -74371,9 +74508,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Environmental Change",
+    "Extractivism"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -75656,6 +75798,44 @@
   "NEW-d9e2f69c6a40-F1": {
    "title": "Ojichaag – Spirit Within",
    "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98530-F5": {
+   "title": "Red River Roots",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Kinship"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-98530-F6": {
+   "title": "Hunger",
+   "year": 2018,
    "makers": [
     {
      "id": "NEW-d9e2f69c6a40",
@@ -78198,9 +78378,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Youth"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
