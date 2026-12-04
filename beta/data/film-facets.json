@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3879,
- "film_entries": 3879,
+ "films_on_public_map": 3881,
+ "film_entries": 3881,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -39,10 +39,6 @@
   ],
   "Q20261122-102-F1": [
    "themes"
-  ],
-  "Q20261203-47-F1": [
-   "themes",
-   "primary_theme"
   ]
  },
  "fields": {
@@ -418,7 +414,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 3
+    "films": 4
    },
    {
     "label": "Secwépemctsín",
@@ -488,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 458
+    "films": 459
    },
    {
     "label": "Spanish",
@@ -40881,7 +40877,7 @@
   },
   "NEW-250c0b93f297-WORK-1": {
    "title": "Take Care",
-   "year": null,
+   "year": 2026,
    "makers": [
     {
      "id": "DIR-0350",
@@ -42908,7 +42904,7 @@
    "form": "Documentary",
    "length": null
   },
-  "Q20261203-47-F1": {
+  "Q20261204-84002-F1": {
    "title": "A Place to Belong",
    "year": 2020,
    "makers": [
@@ -42919,10 +42915,6 @@
     {
      "id": "DIR-0141",
      "name": "Rosemary Georgeson"
-    },
-    {
-     "id": "Q20261203-47",
-     "name": "Akinasi Partridge"
     }
    ],
    "languages": [
@@ -42936,9 +42928,13 @@
      "source": "https://filmfreeway.com/APlacetoBelong229"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Urban Indigeneity",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -76888,24 +76884,7 @@
     {
      "id": "Q20261201-98",
      "name": "Gildo Gomes"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Cosmology and Origin Stories",
-    "Elders and Knowledge"
-   ],
-   "primary_theme": "Cosmology and Origin Stories",
-   "families": [
-    "Knowledge and Continuity"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261201-99-F1": {
-   "title": "Yvy Mbyte – em busca do centro da Terra",
-   "year": 2025,
-   "makers": [
+    },
     {
      "id": "Q20261201-99",
      "name": "Araci da Silva"
@@ -85447,6 +85426,29 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261203-47-F1": {
+   "title": "Kuuvvaluk (The Sound of Rushing Water)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-47",
+     "name": "Akinasi Partridge"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Environmental Change",
+    "Water",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261203-98601-F1": {
    "title": "Lost Moccasin",
    "year": 2018,
@@ -86339,6 +86341,38 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261203-90-F2": {
+   "title": "Lix Cua Rahro / Tus tortillas mi amor",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "Q20261203-90",
+     "name": "Sandra Monterroso"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Q’eqchi’",
+     "as_credited": "Q’eqchi’",
+     "glottocode": "kekc1242",
+     "iso639_3": "kek",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://search.escala.org.uk/object-2-2015"
+    }
+   ],
+   "themes": [
+    "Women and Gender",
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "Q20261203-62307-F1": {
    "title": "Living for Others",
    "year": 2023,
@@ -86542,6 +86576,38 @@
    "families": [
     "Land and Environment",
     "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-321-F3": {
+   "title": "Facing the Storm: Quinault Relocation",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-321",
+     "name": "Mikayla Gingrey"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vhs-stuttgart.de/programm/kurssuche/kurs/262-20631"
+    }
+   ],
+   "themes": [
+    "Displacement and Migration",
+    "Environmental Change"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Land and Environment",
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
