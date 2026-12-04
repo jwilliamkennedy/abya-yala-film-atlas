@@ -1,7 +1,10 @@
 /* The atlas guide (3 Dec 2026): first-visit card, "?" button, one-time note on the lines. */
-#atlas-rotational-globe .atlas-guide{position:absolute;left:28px;top:28px;z-index:30;box-sizing:border-box;width:min(360px,calc(100% - 56px));max-height:calc(100% - 120px);overflow:auto;padding:20px 22px 16px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 1px 2px rgba(20,24,28,.08),0 12px 32px rgba(20,24,28,.12);font-size:14px;line-height:1.5}
+#atlas-rotational-globe .atlas-guide{position:absolute;left:28px;top:28px;z-index:30;box-sizing:border-box;width:360px;max-height:calc(100% - 120px);overflow:auto;padding:20px 22px 16px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 1px 2px rgba(20,24,28,.08),0 12px 32px rgba(20,24,28,.12);font-size:14px;line-height:1.5}
 #atlas-rotational-globe .atlas-guide[hidden]{display:none}
-.atlas-guide-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+@media(min-width:761px){#atlas-rotational-globe .atlas-guide{resize:both;min-width:280px;min-height:200px;max-width:calc(100% - 56px)}}
+#atlas-rotational-globe .atlas-guide.is-moving{box-shadow:0 2px 4px rgba(20,24,28,.10),0 18px 40px rgba(20,24,28,.16)}
+#atlas-rotational-globe .atlas-guide.is-moving .atlas-guide-head{cursor:grabbing}
+.atlas-guide-head{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .atlas-guide h2{margin:0;font:400 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--p-ink)}
 .atlas-guide-x{flex:none;width:30px;height:30px;margin:-6px -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-muted);font:300 22px/1 system-ui,sans-serif;cursor:pointer}
 .atlas-guide-x:hover{background:rgba(20,24,28,.06);color:var(--p-ink)}

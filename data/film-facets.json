@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3717,
- "film_entries": 3717,
+ "films_on_public_map": 3797,
+ "film_entries": 3797,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -39,6 +39,11 @@
   ],
   "Q20261122-102-F1": [
    "themes"
+  ],
+  "Q20261203-47-F1": [
+   "themes",
+   "primary_theme",
+   "form"
   ]
  },
  "fields": {
@@ -120,7 +125,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Atikamekw",
@@ -190,7 +195,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 18
+    "films": 20
    },
    {
     "label": "Plains Cree",
@@ -302,7 +307,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 32
+    "films": 35
    },
    {
     "label": "Iñupiaq",
@@ -330,7 +335,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 11
+    "films": 12
    },
    {
     "label": "Kichwa",
@@ -484,7 +489,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 380
+    "films": 407
    },
    {
     "label": "Spanish",
@@ -498,7 +503,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 78
+    "films": 79
    },
    {
     "label": "Portuguese",
@@ -526,7 +531,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 31
+    "films": 36
    },
    {
     "label": "Vietnamese",
@@ -1062,7 +1067,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Documentary",
    "length": null
   },
   "Q20261203-104-F1": {
@@ -1126,6 +1131,22 @@
    ],
    "form": "Hybrid",
    "length": "Short"
+  },
+  "Q20261203-90787-F1": {
+   "title": "PACHA: Time and Space (Pacha [tiempo-espacio])",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "DIR-0011",
+     "name": "Viviana Mamani Cori"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
   },
   "FILM-0013": {
    "title": "Guardiões da Memória",
@@ -3526,7 +3547,7 @@
   },
   "FILM-0059": {
    "title": "Shomõtsi",
-   "year": null,
+   "year": 2001,
    "makers": [
     {
      "id": "DIR-0055",
@@ -6058,19 +6079,34 @@
   },
   "FILM-0068": {
    "title": "Roberta",
-   "year": null,
+   "year": 2014,
    "makers": [
     {
      "id": "DIR-0073",
      "name": "Caroline Monnet"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://microclimatfilms.com/en/films/roberta/"
+    }
+   ],
+   "themes": [
+    "Women and Gender",
+    "Health and Healing"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "RESEARCH-FILM-20261031-800-0005": {
    "title": "Pidikwe (Rumble)",
@@ -8072,7 +8108,17 @@
      "name": "Gail Maurice"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Booklet%202016-Proof%2007.pdf#page=7"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes",
     "Youth"
@@ -8429,9 +8475,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -8461,9 +8511,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -11184,6 +11239,36 @@
    "form": null,
    "length": "Short"
   },
+  "Q20261204-03-F1": {
+   "title": "Seven Drinks",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "DIR-0122",
+     "name": "Madison Thomas"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wfgcatalogue.com/films/seven-drinks"
+    }
+   ],
+   "themes": [
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "DIR-0124-F1": {
    "title": "The Road Forward",
    "year": 2017,
@@ -12016,12 +12101,26 @@
      "name": "Neegan Trudel"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://festivalcinema.ca/en/film/guanzillum/"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "DIR-0132-W1031-2": {
    "title": "Ashen Sleep",
@@ -12068,6 +12167,32 @@
     "Expression and Representation",
     "Lives and Relations"
    ],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261203-97381-F1": {
+   "title": "Montréal Dead End",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "DIR-0132",
+     "name": "Neegan Trudel"
+    }
+   ],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wlcmaboard.com/montrealdeadend"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -12949,7 +13074,17 @@
      "name": "Roxann Whitebean"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://nishmedia.tv/en/rose"
+    }
+   ],
    "themes": [
     "State Violence and Genocide",
     "Youth",
@@ -13683,7 +13818,17 @@
      "name": "Shirley Cheechoo"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.femfilm.ca/film_search.php?film=cheechoo-johnny&lang=e"
+    }
+   ],
    "themes": [
     "Health and Healing",
     "Kinship",
@@ -13694,8 +13839,8 @@
     "Lives and Relations",
     "Sovereignty and Politics"
    ],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0147-W1031-6": {
    "title": "Moose River Crossing",
@@ -13706,12 +13851,29 @@
      "name": "Shirley Cheechoo"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.femfilm.ca/film_search.php?film=cheechoo-moose&lang=e"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Health and Healing",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "Q20261115-95-F1": {
    "title": "Sweet Blood",
@@ -13763,9 +13925,13 @@
      "source": "https://femfilm.ca/film_search.php?film=cheechoo-in&lang=e"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -14305,7 +14471,35 @@
      "name": "Terril Calder"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    }
+   ],
    "themes": [
     "Kinship",
     "More-than-Human Relations"
@@ -18691,7 +18885,7 @@
   },
   "FILM-0127": {
    "title": "Asuntos indígenas",
-   "year": null,
+   "year": 2012,
    "makers": [
     {
      "id": "DIR-0184",
@@ -18878,6 +19072,22 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": null
+  },
+  "Q20261203-99-F43": {
+   "title": "Namuy NuPiro (Nuestra tierra)",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0186",
+     "name": "Luis Tróchez Tunubalá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
    "length": null
   },
   "FILM-0134": {
@@ -19068,6 +19278,63 @@
     "Land and Environment",
     "Lives and Relations"
    ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-75207-F1": {
+   "title": "Bania (Agua)",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0189",
+     "name": "Mileidy Orozco Domicó"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-75208-F1": {
+   "title": "Truambi",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "DIR-0189",
+     "name": "Mileidy Orozco Domicó"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Youth"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-75209-F1": {
+   "title": "Jendá (Volver)",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "DIR-0189",
+     "name": "Mileidy Orozco Domicó"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": "Short"
   },
@@ -19983,11 +20250,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0163": {
    "title": "Ati't",
@@ -21176,7 +21447,17 @@
      "name": "Itandehui Jansen"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.research.ed.ac.uk/en/publications/signs-and-gestures/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -21591,7 +21872,7 @@
   },
   "FILM-0192": {
    "title": "Tio Yim",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "DIR-0233",
@@ -22102,11 +22383,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Youth",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "DIR-0240-W1031-3": {
    "title": "Música para después de dormir",
@@ -22449,11 +22737,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Youth",
+    "Displacement and Migration",
+    "Kinship"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0248-W1031-4": {
    "title": "Entre sueños",
@@ -22632,6 +22927,90 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261203-90781-F1": {
+   "title": "Osito / Echo Bear",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-90782-F1": {
+   "title": "Ka Duu (Natural Color)",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-90783-F1": {
+   "title": "Pepe Carlos",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-90784-F1": {
+   "title": "Tlacolulokos",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Youth",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0213": {
    "title": "Burwa Dii Ebo (The Wind and the Water)",
@@ -23461,6 +23840,30 @@
    "form": "Music Video",
    "length": "Short"
   },
+  "Q20261203-98602-F1": {
+   "title": "Report",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0269",
+     "name": "Blackhorse Lowe"
+    },
+    {
+     "id": "Q20261203-98602",
+     "name": "Raven Chacon"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "FILM-0226": {
    "title": "Smoke Signals",
    "year": 1998,
@@ -24197,11 +24600,115 @@
     }
    ],
    "languages": [],
+   "themes": [
+    "Borders"
+   ],
+   "primary_theme": "Borders",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261203-73080-F1": {
+   "title": "The Mayors of Shiprock",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "DIR-0300",
+     "name": "Ramona Emerson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth",
+    "Kinship"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-73080-F2": {
+   "title": "Opal",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "DIR-0300",
+     "name": "Ramona Emerson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender",
+    "Youth"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73080-F3": {
+   "title": "A Return Home",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "DIR-0300",
+     "name": "Ramona Emerson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-73080-F4": {
+   "title": "The Last Trek",
+   "year": 2006,
+   "makers": [
+    {
+     "id": "DIR-0300",
+     "name": "Ramona Emerson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Elders and Knowledge",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-73080-F5": {
+   "title": "The Protector",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0300",
+     "name": "Ramona Emerson"
+    }
+   ],
+   "languages": [],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "DIR-0304-F1": {
    "title": "Lakota Nation vs. United States",
@@ -25222,9 +25729,15 @@
      "source": "https://www.presenceautochtone.ca/archives/2012/en/2012/movies/reviens-moi.html"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Memory and Oral History",
+    "Kinship"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -25500,8 +26013,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Short"
   },
   "CHECKED-DIR-0319-yoragenteverdadeirabrasiliamarchadasmulheres": {
    "title": "YORA – GENTE VERDADEIRA: Brasília – Marcha das mulheres",
@@ -26218,6 +26731,28 @@
    ],
    "form": "Documentary",
    "length": "Series"
+  },
+  "Q20261203-98603-F2": {
+   "title": "He Walks With Thunder",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "DIR-0334",
+     "name": "Razelle Benally"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0275": {
    "title": "Shash Jaa’: Bears Ears",
@@ -29661,7 +30196,7 @@
   },
   "NEW-e028b5136aba-WORK-1": {
    "title": "Wal-aks: Coming Out as 2-Spirit",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "NEW-e028b5136aba",
@@ -29676,7 +30211,7 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261203-89-F1": {
@@ -29719,6 +30254,28 @@
     "Lives and Relations"
    ],
    "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-89-F4": {
+   "title": "House After",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-e028b5136aba",
+     "name": "Dustin McGladrey"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Kinship"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "NEW-797d6554404b-W1031-1": {
@@ -30645,10 +31202,28 @@
      "name": "Heather Hatch"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://greenplanetfilms.org/collections/human-ecology/products/wochiigii-lo-end-of-the-peace"
+    }
+   ],
+   "themes": [
+    "Land Defense",
+    "Water",
+    "Resistance Movements",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -31740,6 +32315,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-99-F56": {
+   "title": "a poem for my future",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-f63c5d67dd80",
+     "name": "Kira Doxtator"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "RESEARCH-FILM-20261031-800-NEW-363": {
    "title": "He Moʻolelo Wahi Pana (A Storied Landscape)",
    "year": 2025,
@@ -31805,6 +32396,73 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-99-F53": {
+   "title": "Lakota",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-99-F54": {
+   "title": "Spirits (Poyvfeckv)",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-99-F55": {
+   "title": "Good Voice Woman",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-c65e17478a98",
+     "name": "Kyle Bell"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    }
+   ],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-315f602c7b8a-WORK-1": {
    "title": "My Braid is Beautiful – Gnaajwan Nkaadengan",
@@ -31942,7 +32600,17 @@
      "name": "Lindsay McIntyre"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cca.qc.ca/en/events/86337/experimental-night"
+    }
+   ],
    "themes": [
     "Kinship",
     "Memory and Oral History"
@@ -32018,6 +32686,221 @@
    "form": "Fiction",
    "length": null
   },
+  "Q20261203-75201-F1": {
+   "title": "Tuktuit: Caribou",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://wildlifefilms.org/whats-on/tuktuit-caribou/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://wildlifefilms.org/whats-on/tuktuit-caribou/"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations",
+    "Environmental Change"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75203-F1": {
+   "title": "her silent life.",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75204-F1": {
+   "title": "Seeing her",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Kinship"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261203-75205-F1": {
+   "title": "If These Walls",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75206-F1": {
+   "title": "all-around junior male",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75202-F1": {
+   "title": "bernard gaspé",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75211-F1": {
+   "title": "TICKET / TIMBER / TREE",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75212-F1": {
+   "title": "Where We Stand",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-75213-F1": {
+   "title": "leavings",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-75214-F1": {
+   "title": "what she would not leave behind",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c91587181e29",
+     "name": "Lindsay McIntyre"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": null,
+   "length": "Short"
+  },
   "NEW-6481dcf12002-WORK-1": {
    "title": "Windsong",
    "year": 2026,
@@ -32076,6 +32959,39 @@
    "families": [
     "Expression and Representation",
     "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-99-F52": {
+   "title": "Restoring Néške'emāne",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-6481dcf12002",
+     "name": "Loren Waters"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://watch.eventive.org/nderff22/play/621c2117ceadc100e46e9afd"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Environmental Change",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
    ],
    "form": "Documentary",
    "length": "Short"
@@ -32388,7 +33304,35 @@
      "name": "Taqralik Partridge"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    }
+   ],
    "themes": [
     "Linguistic Preservation",
     "Kinship"
@@ -32750,6 +33694,51 @@
     "Knowledge and Continuity"
    ],
    "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261204-11-F1": {
+   "title": "La Daans di Morr",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-665e8a4ab293",
+     "name": "Nadine Arpin"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "LGBTQIA2S",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261204-12-F1": {
+   "title": "Ni-mina Otêh",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "NEW-665e8a4ab293",
+     "name": "Nadine Arpin"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": null,
    "length": "Short"
   },
   "NEW-baceba5380b8-WORK-1": {
@@ -33281,6 +34270,77 @@
    ],
    "form": "Fiction",
    "length": null
+  },
+  "Q20261203-98604-F1": {
+   "title": "Chaac + Yum",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-075d560f1fc5",
+     "name": "Roberto Fatal"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.frameline.org/films/frameline46/chaac-yum"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.frameline.org/films/frameline46/chaac-yum"
+    }
+   ],
+   "themes": [
+    "LGBTQIA2S",
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98604-F2": {
+   "title": "Fluid Bound",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-075d560f1fc5",
+     "name": "Roberto Fatal"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cinema.ucla.edu/events/empty-metal-short-films-06-10-23/"
+    }
+   ],
+   "themes": [
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "NEW-86d0a18ee535-WORK-1": {
    "title": "Michif Land-Based Knowledge",
@@ -34099,6 +35159,188 @@
    ],
    "form": "Documentary",
    "length": "Series"
+  },
+  "Q20261203-73081-F1": {
+   "title": "Boxed In",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://canfilmday.ca/film/boxed-in/"
+    }
+   ],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73081-F2": {
+   "title": "Chanie Wenjack",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73081-F3": {
+   "title": "Naskumituwin (Treaty)",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73081-F4": {
+   "title": "Beautiful Scars",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Music and Performance"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-73081-F5": {
+   "title": "Warrior Strong",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.thefilmcatalogue.com/films/warrior-strong"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261203-73081-F6": {
+   "title": "A Common Experience",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://2wfg.thedev.ca/films/a-common-experience/"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Kinship"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Hybrid",
+   "length": "Short"
+  },
+  "Q20261203-73081-F7": {
+   "title": "Pookums",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73081-F8": {
+   "title": "Say Yes",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c46238144cea",
+     "name": "Shane Belcourt"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "NEW-ea9c6fdc5105-WORK-1": {
    "title": "Gâteau Girl (Pussy Pussy Pussy)",
@@ -35232,11 +36474,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "REVIEWFILM-20261008-008-01": {
    "title": "El Río de los Espíritus",
@@ -40113,6 +41359,27 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-99-F41": {
+   "title": "future ready: cusp",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0390",
+     "name": "KJ Edwards"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Environmental Change",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "FILM-SRC-0395": {
    "title": "Indigenous Plant Divas",
    "year": null,
@@ -41182,6 +42449,44 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261203-47-F1": {
+   "title": "A Place to Belong",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "DIR-0436",
+     "name": "Lyana Patrick"
+    },
+    {
+     "id": "DIR-0141",
+     "name": "Rosemary Georgeson"
+    },
+    {
+     "id": "Q20261203-9904",
+     "name": "Jodi Lynn Maracle"
+    },
+    {
+     "id": "Q20261203-47",
+     "name": "Akinasi Partridge"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/APlacetoBelong229"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "TOUR-FILM-00437": {
    "title": "Will Flowers?",
    "year": 2021,
@@ -42115,9 +43420,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Sovereignty and Self-Determination",
+    "Land Defense",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -43877,12 +45189,28 @@
      "name": "Nick Printup"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.presenceautochtone.ca/archives/2016/en/node/1946.html"
+    }
+   ],
+   "themes": [
+    "MMIWG2S",
+    "Kinship"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-68c28da55bd1-WORK-1": {
    "title": "Ayouwin: A Way of Life",
@@ -44063,6 +45391,26 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "Q20261203-98605-F1": {
+   "title": "In Your Heart (Dans ton coeur)",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-3cea8585a05f",
+     "name": "Raymond Caplin"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Animation",
+   "length": "Short"
   },
   "NEW-8b4953f2fb96-F1": {
    "title": "Homelands",
@@ -48659,6 +50007,22 @@
    "form": null,
    "length": "Short"
   },
+  "Q20261203-73080-F6": {
+   "title": "The Other Side of the Bridge",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-3fafa31c7aa1",
+     "name": "Randi LeClair"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "NEW-5298a2012a9d-WORK-1": {
    "title": "Indigenous Genders (working title)",
    "year": null,
@@ -48678,6 +50042,27 @@
    ],
    "form": null,
    "length": null
+  },
+  "Q20261203-98607-F1": {
+   "title": "Lacrosse: Our Own Way",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "NEW-5298a2012a9d",
+     "name": "Raven Two Feathers"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth",
+    "Health and Healing"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-b07ea294228b-WORK-1": {
    "title": "On the Boat",
@@ -49552,6 +50937,29 @@
     "More-than-Human Relations"
    ],
    "primary_theme": "Women and Gender",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-02-F1": {
+   "title": "Estela",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "NEW-4435b52fe3f4",
+     "name": "Martha Uc"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender",
+    "Kinship",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Kinship",
    "families": [
     "Land and Environment",
     "Lives and Relations"
@@ -52192,9 +53600,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": null
   },
@@ -53003,6 +54415,22 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261203-90786-F1": {
+   "title": "El Origen del Pueblo Kamentsa",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261108-07",
+     "name": "Yamid Alejandro Juagibioy Muchachasoy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261108-08-F1": {
    "title": "Voces Protectoras del Territorio, Mujer Guardia Indígena",
    "year": 2024,
@@ -53353,7 +54781,7 @@
   },
   "Q20261126-94412-F1": {
    "title": "Speaking Through Generations",
-   "year": null,
+   "year": 2018,
    "makers": [
     {
      "id": "QM-8ade5da1ed",
@@ -53361,10 +54789,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Linguistic Preservation",
+    "Elders and Knowledge",
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261126-94406-F1": {
@@ -53694,7 +55129,17 @@
      "name": "Tim Anaviapik Soucie"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2024-program.html"
+    }
+   ],
    "themes": [
     "Water"
    ],
@@ -57223,9 +58668,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Memory and Oral History",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
    "form": "Animation",
    "length": "Short"
   },
@@ -57466,6 +58917,45 @@
     "Knowledge and Continuity",
     "Land and Environment",
     "Sovereignty and Politics"
+   ],
+   "form": "Animation",
+   "length": null
+  },
+  "Q20261203-76391-F1": {
+   "title": "Qimusseq",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261114-65",
+     "name": "Glenn Gear"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Kalaallisut",
+     "as_credited": "Kalaallisut",
+     "glottocode": "kala1399",
+     "iso639_3": "kal",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://napa.gl/en/2025/12/21/qimusseq-by-glenn-gear-and-anemarie-ottosen/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://napa.gl/en/2025/12/21/qimusseq-by-glenn-gear-and-anemarie-ottosen/"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
    ],
    "form": "Animation",
    "length": null
@@ -59862,6 +61352,22 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261203-81947-F1": {
+   "title": "Beachsplit",
+   "year": 1988,
+   "makers": [
+    {
+     "id": "Q20261115-406",
+     "name": "Marnie Parrell"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
    "length": "Short"
   },
   "Q20261115-407-F1": {
@@ -67151,6 +68657,48 @@
    "form": null,
    "length": null
   },
+  "Q20261124-32-F5": {
+   "title": "Creepy Cape Breton – Hatman Part 2",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261124-32",
+     "name": "Dawn Wells"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261124-32-F6": {
+   "title": "Songs of Unama'ki",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261124-32",
+     "name": "Dawn Wells"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://watch.eventive.org/aiff2023/play/64dbb452476cbf0058e55775"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261124-33-F1": {
    "title": "Self Portrait",
    "year": 2018,
@@ -69327,6 +70875,27 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-91368-F3": {
+   "title": "Gaa ZhaaWiijig: Survivors",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261124-17",
+     "name": "Derek Sands"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": null,
    "length": "Short"
   },
   "Q20261124-18-F1": {
@@ -73605,9 +75174,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Environmental Change",
+    "Extractivism"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -74747,9 +76321,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "More-than-Human Relations",
+    "Youth",
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -74836,6 +76418,49 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261201-12-F3": {
+   "title": "Tingui Botó: Batalha, Resistência",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261201-12",
+     "name": "Tinguí Filmes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261201-12-F4": {
+   "title": "Iconografias dos Tinguí-Botó: Polifonias do toré",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261201-12",
+     "name": "Tinguí Filmes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Archives, Museums and Repatriation"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "NEW-d9e2f69c6a40-F1": {
    "title": "Ojichaag – Spirit Within",
    "year": 2024,
@@ -74849,6 +76474,74 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98530-F5": {
+   "title": "Red River Roots",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Kinship"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-98530-F6": {
+   "title": "Hunger",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98530-F1": {
+   "title": "Mémère",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-d9e2f69c6a40",
+     "name": "Rachel Beaulieu"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/Memere"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -75695,6 +77388,26 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-14-F3": {
+   "title": "Ghost Lake",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261203-14",
+     "name": "Ginew Benton"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "Q20261203-16-F1": {
    "title": "Speak Again",
    "year": 2022,
@@ -75968,6 +77681,64 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261203-09-F2": {
+   "title": "Stories of Decolonization: (De)Colonial Relations",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-09",
+     "name": "Gladys Rowe"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.youtube.com/watch?v=CHIo8LX-ebo"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.youtube.com/watch?v=CHIo8LX-ebo"
+    },
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.youtube.com/watch?v=CHIo8LX-ebo"
+    },
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.youtube.com/watch?v=CHIo8LX-ebo"
+    }
+   ],
+   "themes": [
+    "Sovereignty and Self-Determination",
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "Q20261203-93102-F1": {
    "title": "Refrigerator School Dropouts",
@@ -76563,9 +78334,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship",
+    "Water"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Experimental",
    "length": null
   },
@@ -76793,9 +78570,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -77258,10 +79039,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Food Sovereignty"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261203-48-F1": {
@@ -77331,9 +79116,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Youth"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -78603,9 +80394,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Water",
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -78896,6 +80695,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261203-792-F2": {
+   "title": "49 aniversario de la comunidad nativa Puerto Luz",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-792",
+     "name": "Daguer Irey Sihui"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "Q20261203-793-F1": {
    "title": "Contar para cuidar",
    "year": null,
@@ -79028,10 +80843,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "State Violence and Genocide",
+    "Memory and Oral History",
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "State Violence and Genocide",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Experimental",
    "length": "Short"
   },
   "Q20261203-50221-F1": {
@@ -79198,9 +81020,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Resistance Movements",
+    "Women and Gender"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -79214,9 +81042,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": null,
    "length": null
   },
@@ -79602,11 +81434,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Hybrid",
-   "length": null
+   "themes": [
+    "Environmental Change",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "Q20261203-64508-F3": {
    "title": "At a no place",
@@ -79639,6 +81476,22 @@
    "families": [],
    "form": "Experimental",
    "length": null
+  },
+  "Q20261203-96-F2": {
+   "title": "Mask",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-64508",
+     "name": "Jessie Kleemann"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
   },
   "Q20261203-86701-F1": {
    "title": "The Children Were Taken from the Land, Now, the Land is Being Taken from the Children",
@@ -79688,6 +81541,62 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261203-79642-F1": {
+   "title": "Crazywater",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261203-86704",
+     "name": "Dennis Allen"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-86704-F3": {
+   "title": "Someplace Better",
+   "year": 2001,
+   "makers": [
+    {
+     "id": "Q20261203-86704",
+     "name": "Dennis Allen"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-86704-F4": {
+   "title": "The Walk: A Path to Healing",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-86704",
+     "name": "Dennis Allen"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": null
   },
   "Q20261203-86705-F1": {
    "title": "Stories From Our Land 1.5: Nippaq",
@@ -79888,11 +81797,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Memory and Oral History",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261203-95101-F1": {
    "title": "Dakota 38",
@@ -80126,9 +82040,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -80145,8 +82063,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261203-64505-F2": {
    "title": "Pilluarneq Ersigiunnaarpara (Happiness Scares Me No More)",
@@ -80158,9 +82076,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Youth"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -80178,6 +82101,28 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261204-01-F1": {
+   "title": "My Students and Me",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261203-64505",
+     "name": "Nivi Pedersen"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261203-64501-F1": {
@@ -80621,7 +82566,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261203-62303-F7": {
    "title": "Miigwetch Nshoomis",
@@ -80832,10 +82777,14 @@
      "source": "https://filmfreeway.com/Tawaw"
     }
    ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261203-62305-F4": {
@@ -80972,6 +82921,22 @@
   "Q20261203-9476-F1": {
    "title": "A Part of Me",
    "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-62306",
+     "name": "Taye Alvis"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-9477-F1": {
+   "title": "Scratch",
+   "year": 2025,
    "makers": [
     {
      "id": "Q20261203-62306",
@@ -82104,6 +84069,26 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-90785-F1": {
+   "title": "Vi’e Moko & Vi’e Kena",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261203-98401",
+     "name": "Waitiare Kaltenegger Icka"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261203-98411-F2": {
    "title": "Canción para dormir a une niñe",
    "year": 2022,
@@ -82190,9 +84175,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Elders and Knowledge",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -82238,10 +84229,32 @@
     }
    ],
    "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-76812-F1": {
+   "title": "The Healing",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-76812",
+     "name": "Tito Gomez"
+    }
+   ],
+   "languages": [],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261203-76813-F1": {
@@ -82275,6 +84288,142 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-98601-F1": {
+   "title": "Lost Moccasin",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-98601",
+     "name": "Roger Boyer"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://nsifilms.ca/lost-moccasin/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-86707-F1": {
+   "title": "Okpik: Little Village in the Arctic",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261203-86707",
+     "name": "Tiffany Ayalik"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-73082-F1": {
+   "title": "Frank Gets the Job Done",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261203-73082",
+     "name": "Dallas Soonias"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261203-73082-F2": {
+   "title": "The Saint and the Bear",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-73082",
+     "name": "Dallas Soonias"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73082-F3": {
+   "title": "The Predutchian",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261203-73082",
+     "name": "Dallas Soonias"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ciffcalgary.ca/films/2026/predutchian"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-73082-F4": {
+   "title": "One Click",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-73082",
+     "name": "Dallas Soonias"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
   }
  }
 }
