@@ -120,7 +120,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 19
+    "films": 21
    },
    {
     "label": "Atikamekw",
@@ -190,7 +190,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 22
+    "films": 24
    },
    {
     "label": "Plains Cree",
@@ -344,7 +344,7 @@
     "note": "Kichwa names the Ecuadorian Quechua varieties",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 16
+    "films": 17
    },
    {
     "label": "Lakota",
@@ -372,7 +372,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 12
+    "films": 13
    },
    {
     "label": "Nlakapamuxcheen",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 492
+    "films": 497
    },
    {
     "label": "Spanish",
@@ -498,7 +498,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 89
+    "films": 100
    },
    {
     "label": "Portuguese",
@@ -554,7 +554,7 @@
     "note": "Credits name Aymara without a variety; aym is the ISO macrolanguage code",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 10
+    "films": 12
    },
    {
     "label": "Mapudungun",
@@ -568,7 +568,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 21
+    "films": 22
    },
    {
     "label": "Ika (Arhuaco)",
@@ -610,7 +610,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 8
+    "films": 9
    },
    {
     "label": "Wayuunaiki",
@@ -18389,7 +18389,17 @@
      "name": "Francisco Huichaqueo Pérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/pajaro-mudo/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -22655,7 +22665,26 @@
      "name": "María Sojob"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/bankilal/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.retinalatina.org/peliculas/bankilal/"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Cosmology and Origin Stories"
@@ -22664,7 +22693,7 @@
    "families": [
     "Knowledge and Continuity"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Feature"
   },
   "FILM-0195": {
@@ -22684,7 +22713,16 @@
      "iso639_3": "tzo",
      "match": "exact",
      "indigenous": true,
-     "source": "https://www.retinalatina.org/peliculas/tote-abuelo/"
+     "source": "https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=13314"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=13314"
     }
    ],
    "themes": [
@@ -29337,14 +29375,33 @@
   },
   "FILM-SRC-2023-00035": {
    "title": "Whistling Woods",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "NEW-41297500b675",
      "name": "Barry Bilinsky"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/02/2024-Tour-Brochure-V5.pdf#page=9"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/02/2024-Tour-Brochure-V5.pdf#page=9"
+    }
+   ],
    "themes": [
     "Youth"
    ],
@@ -29357,19 +29414,38 @@
   },
   "FILM-SRC-2023-00037": {
    "title": "Home",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "NEW-41297500b675",
      "name": "Barry Bilinsky"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/02/2024-Tour-Brochure-V5.pdf#page=9"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/02/2024-Tour-Brochure-V5.pdf#page=9"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "TOUR-0003": {
    "title": "Premonition: on the eve of signing Treaty 6",
@@ -34291,14 +34367,24 @@
   },
   "FILM-SRC-2023-00045": {
    "title": "A Boy and His Loss",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "NEW-2652d494da73",
      "name": "Michelle Derosier"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/02/2024-Tour-Brochure-V5.pdf#page=15"
+    }
+   ],
    "themes": [
     "Health and Healing",
     "Youth"
@@ -35506,7 +35592,26 @@
      "name": "Segundo Fuérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Kichwa",
+     "as_credited": "Kichwa",
+     "glottocode": "colo1257",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/puka-urpi-segundo-fuerez/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.retinalatina.org/peliculas/puka-urpi-segundo-fuerez/"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Kinship",
@@ -38365,7 +38470,17 @@
      "name": "Reynaldo Yujra"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/qati-qati-susurros-de-muerte/"
+    }
+   ],
    "themes": [
     "More-than-Human Relations"
    ],
@@ -38669,7 +38784,17 @@
      "name": "Erika Giraldo"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://daupara.com/obra/atizando-la-hoguera"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Resistance Movements",
@@ -39233,7 +39358,17 @@
      "name": "Awki Esteban Lema"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cultura.cervantes.es/chicago/en/miradas-j%C3%B3venes-sobre-lo-kichwa/127072"
+    }
+   ],
    "themes": [
     "Memory and Oral History",
     "Kinship"
@@ -39579,7 +39714,26 @@
      "name": "Gerardo Berrocal"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://adkimvn.wordpress.com/2012/08/24/kvkanwe-pewenche-adkvnugvn-sinopsis-2010/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://adkimvn.wordpress.com/2012/08/24/kvkanwe-pewenche-adkvnugvn-sinopsis-2010/"
+    }
+   ],
    "themes": [
     "Land Defense",
     "Sovereignty and Self-Determination",
@@ -46939,12 +47093,26 @@
      "name": "Inti Jacanamijoy"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.retinalatina.org/peliculas/el-caminante-inti-jacanamijoy/"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261126-1060-F1": {
    "title": "Sentir",
@@ -53751,12 +53919,36 @@
      "name": "Evaristo Jarawi"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://cinechile.cl/pelicula/corte-pelo/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/corte-pelo/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Youth"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "QM-6c1fe38e88-M2": {
    "title": "Miro",
@@ -57146,7 +57338,17 @@
      "name": "María Conchita Díaz López"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14298"
+    }
+   ],
    "themes": [
     "Kinship"
    ],
@@ -62019,7 +62221,26 @@
      "name": "Candace Maracle"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Mohawk",
+     "as_credited": "Mohawk",
+     "glottocode": "moha1258",
+     "iso639_3": "moh",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=8500"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=8500"
+    }
+   ],
    "themes": [
     "Sovereignty and Self-Determination",
     "Land Defense",
@@ -62202,7 +62423,26 @@
      "name": "Sharon Isaac"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=9359"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=9359"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Kinship",
@@ -73135,12 +73375,22 @@
      "name": "Román Nina Nina"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.retinalatina.org/peliculas/tinku-roman-nina/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Short"
   },
   "QM-eaec7451b0-M1": {
    "title": "TRANSpassado – corpos que retratam",
@@ -77951,18 +78201,26 @@
    ],
    "languages": [
     {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://nbes.ca/wp-content/uploads/2025/04/NIFF_Programme_2025_Apr24.pdf#page=6"
+    },
+    {
      "label": "English",
      "as_credited": "English",
      "glottocode": "stan1293",
      "iso639_3": "eng",
      "match": "exact",
      "indigenous": false,
-     "source": "https://filmfreeway.com/Ojichaag-SpiritWithin"
+     "source": "https://nbes.ca/wp-content/uploads/2025/04/NIFF_Programme_2025_Apr24.pdf#page=6"
     }
    ],
    "themes": [
-    "Health and Healing",
-    "Women and Gender"
+    "Health and Healing"
    ],
    "primary_theme": "Health and Healing",
    "families": [
