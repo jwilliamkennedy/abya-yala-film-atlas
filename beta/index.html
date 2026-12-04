@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/globe-experiment.css?v=129-bar">
 <link rel="stylesheet" href="assets/type-scale-20261201.css?v=3">
 <link rel="stylesheet" href="assets/guide.css?v=2">
-<link rel="stylesheet" href="assets/opening.css?v=2">
+<link rel="stylesheet" href="assets/opening.css?v=3">
 <style>
 #atlas-globe-stage{display:none}
 html[data-globe-entry] #atlas-globe-stage{display:block;position:fixed;inset:var(--globe-shell-top,94px) 0 0 var(--globe-shell-left,0px);overflow:hidden;isolation:isolate;background:#f4f5f6;z-index:20}
@@ -66,6 +66,7 @@ html[data-globe-entry=ready]:not([data-opening]) .globe-loader-film,html[data-gl
 @keyframes globe-loader-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html[data-globe-entry=ready]:not([data-opening]) #globe-stage-loading{display:none}}
 html[data-globe-entry=error] #globe-stage-loading{pointer-events:auto}
+html[data-globe-entry=error] #globe-stage-loading>span{position:static;animation:none}
 html[data-globe-entry=error] #globe-stage-loading button{margin-left:8px;cursor:pointer}
 html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 @media(min-width:761px) and (max-width:900px){html[data-globe-entry]:not(#_):not(#__):not(#___) body.atlas-page>header{height:94px!important;min-height:94px!important;max-height:94px!important}}
@@ -90,7 +91,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/globe-core.js?v=12-fullpage"></script>
 <script defer src="assets/globe.js?v=111-opening"></script>
 <script defer src="assets/guide.js?v=5"></script>
-<script defer src="assets/opening.js?v=2"></script>
+<script defer src="assets/opening.js?v=3"></script>
 </head>
 <body class="atlas-page">
 <div id="atlas-opening" role="dialog" aria-modal="true" aria-labelledby="atlas-opening-title"><div class="ao-field"></div><div class="ao-center"><h1 id="atlas-opening-title">Indigenous Cinema <em>Atlas</em></h1><p class="ao-counts" hidden><span><b data-ao-n="films"></b><span>films</span></span><span><b data-ao-n="makers"></b><span>filmmakers</span></span></p><button class="ao-enter" type="button">Enter</button></div></div>

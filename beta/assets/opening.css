@@ -1,8 +1,11 @@
 /* The opening screen (4 Dec 2026): stills drift and change around the title; Enter opens the globe. */
 #atlas-opening{display:none}
-html[data-opening=on] #atlas-opening{display:block;position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#f4f5f6;color:#1f262c;transition:opacity .7s ease}
+html[data-opening=on] #atlas-opening{display:block;position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#f4f5f6;color:#1f262c;transition:opacity .5s ease .2s}
 html[data-opening=on] body{overflow:hidden}
 #atlas-opening.ao-closing{opacity:0;pointer-events:none}
+/* On Enter the stills and words go first, then the ground, so the title never sits over the iris. */
+.ao-field,.ao-center{transition:opacity .25s ease}
+#atlas-opening.ao-closing .ao-field,#atlas-opening.ao-closing .ao-center{opacity:0}
 .ao-field{position:absolute;inset:0}
 .ao-slot{position:absolute;animation:ao-drift 9s ease-in-out infinite;will-change:transform}
 .ao-card{display:block;position:relative;width:100%;height:120px;border-radius:12px;overflow:hidden;background:#e3e6e9;box-shadow:0 6px 24px rgba(25,24,23,.10);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .6s ease,transform .6s ease;color:#f4f2ec;text-decoration:none;outline:none}
