@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-04",
  "license": "See data.html",
- "films_on_public_map": 3759,
- "film_entries": 3759,
+ "films_on_public_map": 3766,
+ "film_entries": 3766,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -489,7 +489,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 394
+    "films": 397
    },
    {
     "label": "Spanish",
@@ -503,7 +503,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 78
+    "films": 79
    },
    {
     "label": "Portuguese",
@@ -23789,6 +23789,30 @@
    "form": "Music Video",
    "length": "Short"
   },
+  "Q20261203-98602-F1": {
+   "title": "Report",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0269",
+     "name": "Blackhorse Lowe"
+    },
+    {
+     "id": "Q20261203-98602",
+     "name": "Raven Chacon"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "FILM-0226": {
    "title": "Smoke Signals",
    "year": 1998,
@@ -26650,6 +26674,28 @@
    ],
    "form": "Documentary",
    "length": "Series"
+  },
+  "Q20261203-98603-F2": {
+   "title": "He Walks With Thunder",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "DIR-0334",
+     "name": "Razelle Benally"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0275": {
    "title": "Shash Jaa’: Bears Ears",
@@ -34028,6 +34074,77 @@
    ],
    "form": "Fiction",
    "length": null
+  },
+  "Q20261203-98604-F1": {
+   "title": "Chaac + Yum",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-075d560f1fc5",
+     "name": "Roberto Fatal"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.frameline.org/films/frameline46/chaac-yum"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.frameline.org/films/frameline46/chaac-yum"
+    }
+   ],
+   "themes": [
+    "LGBTQIA2S",
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98604-F2": {
+   "title": "Fluid Bound",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-075d560f1fc5",
+     "name": "Roberto Fatal"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cinema.ucla.edu/events/empty-metal-short-films-06-10-23/"
+    }
+   ],
+   "themes": [
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
+   "length": "Short"
   },
   "NEW-86d0a18ee535-WORK-1": {
    "title": "Michif Land-Based Knowledge",
@@ -44848,6 +44965,26 @@
    "form": null,
    "length": null
   },
+  "Q20261203-98605-F1": {
+   "title": "In Your Heart (Dans ton coeur)",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-3cea8585a05f",
+     "name": "Raymond Caplin"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
   "NEW-8b4953f2fb96-F1": {
    "title": "Homelands",
    "year": null,
@@ -49478,6 +49615,27 @@
    ],
    "form": null,
    "length": null
+  },
+  "Q20261203-98607-F1": {
+   "title": "Lacrosse: Our Own Way",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "NEW-5298a2012a9d",
+     "name": "Raven Two Feathers"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth",
+    "Health and Healing"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-b07ea294228b-WORK-1": {
    "title": "On the Boat",
@@ -83447,6 +83605,40 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-98601-F1": {
+   "title": "Lost Moccasin",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-98601",
+     "name": "Roger Boyer"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://nsifilms.ca/lost-moccasin/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
