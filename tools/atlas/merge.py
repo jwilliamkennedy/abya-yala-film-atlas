@@ -25,10 +25,11 @@ def main(path):
     wbv = atlasio.load(path)
     pub_rows = build.read_sheet(wbv['Published'], PUBLISHED_COLS)
     q_rows = build.read_sheet(wbv['Queue'], QUEUE_COLS)
-    errs, _ = check.check_queue(q_rows, wbv, pub_rows)
-    bad_rows = {int(n) for e in errs for grp in __import__('re').findall(r'rows? ([\d, ]+)', e) for n in __import__('re').findall(r'\d+', grp)}
-    for e in errs:
-        print('not merged:', e)
+    # Validate only the actual accepted transaction. No partial publication.
+    accepted = [r for r in q_rows if check.v(r.get('queue_status')) == 'accepted']
+    errs, _ = check.check_queue(accepted, wbv, pub_rows)
+    if errs:
+        raise SystemExit('not merged (atomic batch):\n' + '\n'.join(errs))
     wb = atlasio.load(path)
     wp, wq = wb['Published'], wb['Queue']
     ph = [c.value for c in wp[2]]; qh = [c.value for c in wq[2]]
@@ -41,32 +42,15 @@ def main(path):
     applied = {'added': 0, 'corrected': 0, 'removed': 0}
     removed_rows = []
     wp.protection.sheet = False
-    # credits that land on the same film_id (co-directors added or moved together) merge together or not at all
-    groups = {}
     for r in range(3, wq.max_row + 1):
         if str(qv(r, 'queue_status') or '').strip() != 'accepted':
-            continue
-        act, fid = str(qv(r, 'queue_action') or '').strip(), str(qv(r, 'film_id') or '').strip()
-        if fid and (act in ('add filmmaker', 'add film', 'lead') or (act == 'correct' and fid != str(qv(r, 'queue_target') or '').strip())):
-            groups.setdefault(fid, set()).add(r)
-    for fid, rs in groups.items():
-        if len(rs) > 1 and rs & bad_rows:
-            for r in sorted(rs - bad_rows):
-                print(f'not merged: Queue row {r}: waits for the other credits on {fid} (rows {", ".join(map(str, sorted(rs & bad_rows)))} have errors)')
-            bad_rows |= rs
-    for r in range(3, wq.max_row + 1):
-        if str(qv(r, 'queue_status') or '').strip() != 'accepted' or r in bad_rows:
             continue
         a, t = str(qv(r, 'queue_action') or '').strip(), str(qv(r, 'queue_target') or '').strip()
         if a in ('add filmmaker', 'add film', 'lead'):
             mid = qv(r, 'filmmaker_id')
             if any(wp.cell(x, P['filmmaker_id']).value == mid and wp.cell(x, P['film_id']).value == qv(r, 'film_id')
                    for x in range(3, wp.max_row + 1)):
-                # this filmmaker already has this film: adding it again would make a duplicate. Use "correct" instead.
-                wq.cell(r, Q['queue_status']).value = 'needs more'
-                wq.cell(r, Q['review_note']).value = ((qv(r, 'review_note') or '') + f' Not merged: {mid} already has {qv(r, "film_id")} on the atlas; to change it, use a "correct" row ({today}).').strip()
-                print(f'Queue row {r}: {mid} already has {qv(r, "film_id")}; set to needs more')
-                continue
+                raise SystemExit(f'not merged (atomic batch): Queue row {r}: duplicate credit {mid} / {qv(r, "film_id")}')
             n = wp.max_row + 1
             existing = next((x for x in range(3, wp.max_row + 1) if wp.cell(x, P['filmmaker_id']).value == mid), None)
             for c, i in P.items():
@@ -86,19 +70,18 @@ def main(path):
             for pr in range(3, wp.max_row + 1):
                 fid, mid = wp.cell(pr, P['film_id']).value, wp.cell(pr, P['filmmaker_id']).value
                 if t == fid and str(mid) == str(qv(r, 'filmmaker_id') or mid):
-                    full = qv(r, 'title') not in (None, '')   # a full copy of the row may empty a cell; a sparse row only fills
+                    # A correction is always a patch; blank means leave unchanged.
                     for c in film_cols:
-                        if full or qv(r, c) not in (None, ''):
+                        if qv(r, c) not in (None, ''):
                             wp.cell(pr, P[c]).value = qv(r, c)
                     hit = True
                 if t == mid:
-                    full = qv(r, 'name') not in (None, '')
                     for c in maker_cols:
-                        if c != 'filmmaker_id' and (full or qv(r, c) not in (None, '')):
+                        if c != 'filmmaker_id' and qv(r, c) not in (None, ''):
                             wp.cell(pr, P[c]).value = qv(r, c)
                     hit = True
             if not hit:
-                print(f'Queue row {r}: target {t} not found; left as accepted'); continue
+                raise SystemExit(f'not merged (atomic batch): Queue row {r}: target {t} not found')
             applied['corrected'] += 1
         elif a == 'remove':
             # queue_target = a filmmaker_id: all their rows leave. queue_target = a film_id: only the credit of the
@@ -108,6 +91,8 @@ def main(path):
             rows = [pr for pr in range(3, wp.max_row + 1)
                     if t == wp.cell(pr, P['filmmaker_id']).value
                     or (t == wp.cell(pr, P['film_id']).value and (not qmid or qmid == wp.cell(pr, P['filmmaker_id']).value))]
+            if not rows:
+                raise SystemExit(f'not merged (atomic batch): Queue row {r}: removal target {t} not found')
             for pr in rows:
                 removed_rows.append(prow_values(pr))
             # a filmmaker's hidden record data sits on one of their rows: if that row leaves, hand it to a row that stays
@@ -134,6 +119,26 @@ def main(path):
         wq.cell(n, Q['queue_target']).value = vals.get('film_id') or vals.get('filmmaker_id')
         wq.cell(n, Q['proposed_on']).value = today; wq.cell(n, Q['review_note']).value = f'Removed from Published {today}; restore by setting queue_action "lead" or "add film" and status "accepted".'
     wp.protection.sheet = True
+    # Fail before writing any file if the resulting graph introduces a conflict.
+    def relation_pairs(records):
+        from collections import defaultdict
+        works = defaultdict(list)
+        for record in records:
+            if check.v(record.get('film_id')):
+                works[check.v(record['film_id'])].append(record)
+        conflicts = set()
+        for fid, rs in works.items():
+            for i, a in enumerate(rs):
+                for b in rs[i+1:]:
+                    mids = sorted((check.v(a.get('filmmaker_id')), check.v(b.get('filmmaker_id'))))
+                    for reason in filter(None, check.film_conflict(a, b).split(' and ')):
+                        conflicts.add((fid, *mids, reason))
+        return conflicts
+    result_rows = build.read_sheet(wp, PUBLISHED_COLS)
+    errors, _ = check.check_published(result_rows, wb)
+    introduced = relation_pairs(result_rows) - relation_pairs(pub_rows)
+    if errors or introduced:
+        raise SystemExit('not merged (atomic batch): ' + repr((errors, sorted(introduced))))
     atlasio.save(wb, path)
     fp = fingerprint(atlasio.load(path)['Published'])
     open(atlasio.fp_path(path), 'w').write(fp + '\n')
