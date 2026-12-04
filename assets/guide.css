@@ -1,0 +1,29 @@
+/* The atlas guide (3 Dec 2026): first-visit card, "?" button, one-time note on the lines. */
+#atlas-rotational-globe .atlas-guide{position:absolute;left:28px;top:28px;z-index:30;box-sizing:border-box;width:min(360px,calc(100% - 56px));max-height:calc(100% - 120px);overflow:auto;padding:20px 22px 16px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 1px 2px rgba(20,24,28,.08),0 12px 32px rgba(20,24,28,.12);font-size:14px;line-height:1.5}
+#atlas-rotational-globe .atlas-guide[hidden]{display:none}
+.atlas-guide-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.atlas-guide h2{margin:0;font:400 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--p-ink)}
+.atlas-guide-x{flex:none;width:30px;height:30px;margin:-6px -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-muted);font:300 22px/1 system-ui,sans-serif;cursor:pointer}
+.atlas-guide-x:hover{background:rgba(20,24,28,.06);color:var(--p-ink)}
+.atlas-guide-lead{margin:10px 0 14px;color:var(--p-soft)}
+.atlas-guide-rows{display:grid;grid-template-columns:92px 1fr;gap:7px 10px;margin:0;padding:12px 0 0;border-top:1px solid var(--p-line);font-size:13.5px;line-height:1.4}
+.atlas-guide-rows dt{margin:0;color:#7a5a2a}
+.atlas-guide-rows dd{margin:0;color:var(--p-soft)}
+.atlas-guide-lines{margin:14px 0 0;padding:10px 12px;border-radius:7px;background:rgba(20,24,28,.045);color:var(--p-soft);font-size:13px;line-height:1.5}
+.atlas-guide-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.atlas-guide-foot small{color:var(--p-muted);font-size:12px}
+.atlas-guide-go{flex:none;padding:7px 18px;border:0;border-radius:999px;background:var(--p-ink);color:var(--p-bg);font:inherit;font-size:13.5px;cursor:pointer}
+.atlas-guide-go:hover{opacity:.88}
+.atlas-guide button:focus-visible,.globe-guide-open:focus-visible,.atlas-guide-note button:focus-visible{outline:2px solid #ad884e;outline-offset:2px}
+#atlas-rotational-globe .globe-view-tools .globe-guide-open{font:400 18px/1 Georgia,"Times New Roman",serif;color:#7a5a2a}
+#atlas-rotational-globe .globe-view-tools .globe-guide-open[aria-expanded=true]{background:rgba(173,136,78,.16)}
+#atlas-guide-note{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:var(--globe-menu-width,520px);max-width:100%;margin-top:8px;padding:9px 12px 9px 14px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);color:var(--p-soft);font-size:13px;line-height:1.45;box-shadow:0 1px 2px rgba(20,24,28,.08);pointer-events:auto}
+#atlas-guide-note button{flex:none;padding:4px 10px;border:1px solid var(--p-line);border-radius:999px;background:transparent;color:var(--p-ink);font:inherit;font-size:12.5px;cursor:pointer}
+#globe-theme-panel[hidden]+#atlas-guide-note{display:none}
+html[data-reading-theme=night] .atlas-guide-rows dt,html[data-reading-theme=night] #atlas-rotational-globe .globe-view-tools .globe-guide-open{color:var(--p-accent,#e0c58a)}
+html[data-reading-theme=night] .atlas-guide-lines{background:rgba(255,255,255,.06)}
+@media(max-width:760px){
+ #atlas-rotational-globe .atlas-guide{left:0;right:0;top:auto;bottom:0;width:100%;max-height:72%;border-radius:14px 14px 0 0;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+ .atlas-guide-rows{grid-template-columns:84px 1fr}
+ #atlas-guide-note{width:auto}
+}

@@ -394,7 +394,22 @@ const T=[
  ["brings together the films of the lands crossed by a line you draw on the map. Large themes open with six films; you can add the rest.","trae las películas de los territorios que cruza una línea que dibujas en el mapa. Los temas grandes se abren con seis películas; puedes añadir el resto.","traz os filmes dos territórios cruzados por uma linha que você desenha no mapa. Os temas grandes abrem com seis filmes; você pode adicionar o resto.","apporte les films des territoires traversés par une ligne que vous dessinez sur la carte. Les grands thèmes s’ouvrent avec six films ; vous pouvez ajouter les autres."],
  ["Time dial","Control temporal","Seletor temporal","Curseur temporel"],
  ["See when each land’s first film appears","Ver cuándo aparece la primera película vinculada a cada territorio","Veja quando aparece o primeiro filme vinculado a cada território","Voir quand apparaît le premier film lié à chaque territoire"],
- ["Close the time dial","Cerrar el control temporal","Fechar o seletor temporal","Fermer le curseur temporel"]
+ ["Close the time dial","Cerrar el control temporal","Fechar o seletor temporal","Fermer le curseur temporel"],
+ ["Using the Atlas", "Cómo usar el Atlas", "Como usar o Atlas", "Utiliser l’Atlas"],
+ ["The names on the Atlas correspond to lands named by directors and collectives as their own. Press a name to open its films.", "Los nombres del Atlas corresponden a tierras que directores y colectivos nombran como propias. Pulsa un nombre para abrir sus películas.", "Os nomes do Atlas correspondem a terras que diretores e coletivos nomeiam como suas. Toque em um nome para abrir seus filmes.", "Les noms de l’Atlas correspondent aux terres que des cinéastes et des collectifs désignent comme les leurs. Appuyez sur un nom pour ouvrir ses films."],
+ ["Lines join lands whose films share a theme. They connect films thematically, illustrating comparative relationships in subject matter, production, and style.", "Las líneas unen tierras cuyas películas comparten un tema. Conectan las películas temáticamente e ilustran relaciones comparativas de temática, producción y estilo.", "As linhas unem terras cujos filmes compartilham um tema. Conectam os filmes tematicamente e ilustram relações comparativas de temática, produção e estilo.", "Les lignes relient des terres dont les films partagent un thème. Elles relient les films par thème et illustrent des rapports comparatifs de sujet, de production et de style."],
+ ["Lines join lands whose films share a theme.", "Las líneas unen tierras cuyas películas comparten un tema.", "As linhas unem terras cujos filmes compartilham um tema.", "Les lignes relient des terres dont les films partagent un thème."],
+ ["Films, filmmakers, languages", "Películas, cineastas, lenguas", "Filmes, cineastas, línguas", "Films, cinéastes, langues"],
+ ["A to Z, or those at the centre", "De la A a la Z, o los del centro", "De A a Z, ou os do centro", "De A à Z, ou ceux du centre"],
+ ["Light every land whose films carry a theme", "Ilumina cada tierra cuyas películas llevan un tema", "Acenda cada terra cujos filmes trazem um tema", "Éclairer chaque terre dont les films portent un thème"],
+ ["Form, length, years", "Forma, duración, años", "Forma, duração, anos", "Forme, durée, années"],
+ ["Set two films side by side and cite why", "Pon dos películas lado a lado y cita por qué", "Coloque dois filmes lado a lado e cite por quê", "Placer deux films côte à côte et dire pourquoi"],
+ ["Drag to turn · scroll to zoom · arrow keys", "Arrastra para girar · desplaza para acercar · flechas del teclado", "Arraste para girar · role para aproximar · setas do teclado", "Faites glisser pour tourner · défilez pour zoomer · flèches du clavier"],
+ ["Begin", "Empezar", "Começar", "Commencer"],
+ ["Got it", "Entendido", "Entendi", "Compris"],
+ ["Close", "Cerrar", "Fechar", "Fermer"],
+ ["Themes", "Temas", "Temas", "Thèmes"],
+ ["Filmmakers", "Cineastas", "Cineastas", "Cinéastes"]
 ];
 const IDX={es:1,pt:2,fr:3};
 const DICT={};for(const row of T)DICT[row[0]]=row;
