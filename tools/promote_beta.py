@@ -7,11 +7,11 @@ Without --apply it prints the plan. With --apply:
   2. root files the new main site does not use (the old layered main site, passes/, old review pages) are copied
      to <archive>/site-repo-main/<path> and then removed from the public repository (git rm). Nothing is deleted
      beyond git: the archive and git history keep them;
-  3. kept at the root regardless: README.md, CITATION.cff, .zenodo.json, .nojekyll, .gitignore, go.html, .github/, tools/, beta/.
+  3. kept at the root regardless: README.md, CITATION.cff, .zenodo.json, .nojekyll, .gitignore, go.html, LICENSE, robots.txt, .github/, tools/, beta/.
 The beta stays where it is, as the preview for the next round."""
 import os, sys, shutil, subprocess, pathlib, re
 
-KEEP = {'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html'}
+KEEP = {'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html', 'LICENSE', 'robots.txt'}
 KEEP_DIRS = ('.github/', 'tools/', 'beta/', 'docs/')
 TEXT = re.compile(r'\.(html|xml|js|css|json|txt|md|csv)$')
 
