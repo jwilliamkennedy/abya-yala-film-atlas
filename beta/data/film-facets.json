@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4104,
- "film_entries": 4104,
+ "films_on_public_map": 4168,
+ "film_entries": 4168,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 27
+    "films": 28
    },
    {
     "label": "Atikamekw",
@@ -345,7 +345,7 @@
     "note": "Kichwa names the Ecuadorian Quechua varieties",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 18
+    "films": 19
    },
    {
     "label": "Lakota",
@@ -359,7 +359,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 1
+    "films": 2
    },
    {
     "label": "Mohawk",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 541
+    "films": 546
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 135
+    "films": 136
    },
    {
     "label": "Portuguese",
@@ -19712,6 +19712,30 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-99-F76": {
+   "title": "Pishik / Agüita",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "DIR-0186",
+     "name": "Luis Tróchez Tunubalá"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Water",
+    "Youth",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-0134": {
    "title": "Pawa",
    "year": 2026,
@@ -20374,15 +20398,25 @@
    "length": null
   },
   "FILM-0149": {
-   "title": "Soy Defensor de la Selva (I Am Defender of the Rainforest)",
-   "year": null,
+   "title": "Sachata Kishipichik Mani / Soy Defensor de la Selva (I Am the Defender of the Jungle)",
+   "year": 2003,
    "makers": [
     {
      "id": "DIR-0199",
      "name": "Eriberto Gualinga"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Kichwa",
+     "as_credited": "Kichwa",
+     "glottocode": "colo1257",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/2006_espanol.pdf#page=12"
+    }
+   ],
    "themes": [
     "Land Defense",
     "Extractivism",
@@ -20395,7 +20429,7 @@
     "Lives and Relations",
     "Sovereignty and Politics"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "FILM-0150": {
@@ -42393,6 +42427,107 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261204-99-F9": {
+   "title": "Celebrating Our Beauty",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0057",
+     "name": "Alex Sallee"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    }
+   ],
+   "themes": [
+    "Women and Gender",
+    "Art, Craft and Making",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-99-F10": {
+   "title": "Niqipiaq: To Eat Real Food",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0057",
+     "name": "Alex Sallee"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Food Sovereignty",
+    "Environmental Change",
+    "Health and Healing"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261108-45-F1": {
+   "title": "Definition of Resilience, Episode 2: “Identity”",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0057",
+     "name": "Alex Sallee"
+    },
+    {
+     "id": "Q20261108-45",
+     "name": "Tomás Karamelo Amaya"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2023-program.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2023-program.html"
+    }
+   ],
+   "themes": [
+    "Music and Performance",
+    "Health and Healing"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "RESEARCH-FILM-20261031-0059-01": {
    "title": "Yarang Mamin — Movimento das Mulheres Yarang",
    "year": 2019,
@@ -45663,6 +45798,10 @@
     {
      "id": "NEW-796258423fc1",
      "name": "Edilene Payayá"
+    },
+    {
+     "id": "NEW-e034e5304f10",
+     "name": "Sarah Payayá"
     }
    ],
    "languages": [],
@@ -45679,7 +45818,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "NEW-796258423fc1-WORK-2": {
    "title": "Oré Payayá",
@@ -45688,6 +45827,10 @@
     {
      "id": "NEW-796258423fc1",
      "name": "Edilene Payayá"
+    },
+    {
+     "id": "NEW-e034e5304f10",
+     "name": "Sarah Payayá"
     }
    ],
    "languages": [],
@@ -48517,6 +48660,10 @@
     {
      "id": "NEW-545ffc911e01",
      "name": "Leidy Guancha"
+    },
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
     }
    ],
    "languages": [],
@@ -50109,6 +50256,66 @@
    "families": [
     "Lives and Relations",
     "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-99-F13": {
+   "title": "Xankuchka ia (Fue todo)",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "NEW-fd82a54aaea6",
+     "name": "Roberto Pavel Rodríguez Guillén"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-99-F14": {
+   "title": "Tzintzuntzan Semana Santa",
+   "year": 2006,
+   "makers": [
+    {
+     "id": "NEW-fd82a54aaea6",
+     "name": "Roberto Pavel Rodríguez Guillén"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-99-F15": {
+   "title": "Kurita Kaheri (Mensajero de los dioses)",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "NEW-fd82a54aaea6",
+     "name": "Roberto Pavel Rodríguez Guillén"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
    ],
    "form": "Fiction",
    "length": "Short"
@@ -52008,6 +52215,36 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261204-99-F4": {
+   "title": "Istinma",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-d5797dcfcb56",
+     "name": "Jesse Short Bull"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Lakota",
+     "as_credited": "Lakota",
+     "glottocode": "lako1247",
+     "iso639_3": "lkt",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://sffilm.org/event/lakota-nation-vs-united-states/"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "NEW-63f4b40ff91d-WORK-1": {
    "title": "The Shallow Well Project",
@@ -58196,28 +58433,6 @@
     "Lives and Relations"
    ],
    "form": "Animation",
-   "length": "Short"
-  },
-  "Q20261108-45-F1": {
-   "title": "Definition of Resilience, Episode 2: “Identity”",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "Q20261108-45",
-     "name": "Tomás Karamelo Amaya"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Music and Performance",
-    "Health and Healing"
-   ],
-   "primary_theme": "Music and Performance",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Documentary",
    "length": "Short"
   },
   "Q20261108-46-F1": {
@@ -75137,6 +75352,58 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261204-56-F2": {
+   "title": "Comercialização da Produção Xukuru do Ororubá",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261124-77",
+     "name": "Kléber Xukuru"
+    },
+    {
+     "id": "Q20261204-56",
+     "name": "Diego Xukuru"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Food Sovereignty"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-56-F3": {
+   "title": "Limonago Toype. Terra dos Ancestrais",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261124-77",
+     "name": "Kléber Xukuru"
+    },
+    {
+     "id": "Q20261204-56",
+     "name": "Diego Xukuru"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Food Sovereignty",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261124-81-F1": {
    "title": "El canto del maguaré. Palabra de consejo de Dújdulli",
    "year": 2022,
@@ -82363,27 +82630,6 @@
     "Lives and Relations"
    ],
    "form": null,
-   "length": "Short"
-  },
-  "Q20261203-61410-F5": {
-   "title": "Spring Fever",
-   "year": 2015,
-   "makers": [
-    {
-     "id": "Q20261203-61410",
-     "name": "Sally Kewayosh"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship",
-    "Youth"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
    "length": "Short"
   },
   "Q20261203-61411-F1": {
@@ -93502,6 +93748,1004 @@
     "Knowledge and Continuity",
     "Lives and Relations"
    ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261204-54-F1": {
+   "title": "Uni/Versus",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "Q20261204-54",
+     "name": "Cristino Wapichana"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261204-56-F1": {
+   "title": "COJIPE (Comissão de Juventude Indígena de Pernambuco)",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261204-56",
+     "name": "Diego Xukuru"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-59-F1": {
+   "title": "Following Enchantment’s Line",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261204-59",
+     "name": "Steven J. Yazzie"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261204-65-F1": {
+   "title": "Sunrise, Ha’ii’ah",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-65",
+     "name": "Edsel Pete"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261204-83-F1": {
+   "title": "First Descent: Kayaking the Klamath",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-83",
+     "name": "Jessie Sears"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Water",
+    "Youth"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-84-F1": {
+   "title": "One Word Sawalmem",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261204-84",
+     "name": "Michael “Pom” Preston"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.doclands.com/one-word-sawalmem"
+    }
+   ],
+   "themes": [
+    "Water",
+    "Land Defense",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-04-F1": {
+   "title": "Escuela de todos (Kalnemachtiloyan)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-04",
+     "name": "Iván Zamora Méndez"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Youth",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-04-F2": {
+   "title": "Xatastujut Tekit: Tiempo de trabajo",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261205-04",
+     "name": "Iván Zamora Méndez"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "More-than-Human Relations",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-51-F1": {
+   "title": "Jetu’ueterei / Too much sacrifice",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-51",
+     "name": "Demecio Flores"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Water"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-58-F1": {
+   "title": "Merci Monsieur Haudricourt",
+   "year": 1985,
+   "makers": [
+    {
+     "id": "Q20261205-58",
+     "name": "Arysteides Turpana"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-67-F1": {
+   "title": "Nawe’ Epac – Árbol Negro",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-67",
+     "name": "Adriana Rojas"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Cosmology and Origin Stories",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-71-F1": {
+   "title": "Dues",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261205-71",
+     "name": "Michael R. L. Begay"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-90-F1": {
+   "title": "La raíz de mis días",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261205-90",
+     "name": "Katherine Antivilo"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Elders and Knowledge",
+    "Women and Gender"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-92-F1": {
+   "title": "¡Jarhimajtitsini!. ¡Nos embistieron!",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-92",
+     "name": "Pedro Victoriano Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-94-F1": {
+   "title": "When Girls Go Missing",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-94",
+     "name": "Jeanette DeDios"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/when-girls-go-missing/"
+    }
+   ],
+   "themes": [
+    "MMIWG2S",
+    "Women and Gender"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-97-F1": {
+   "title": "They Wait",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261205-97",
+     "name": "David J. Aberle"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/they-wait/"
+    }
+   ],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-100-F1": {
+   "title": "Kaguateka: Aquelas que Resistem",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261205-100",
+     "name": "Gleycielli Nonato Guató"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-101-F1": {
+   "title": "Opy’i regua",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261205-101",
+     "name": "Júlia Gimenes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-102-F1": {
+   "title": "Ka’a guy jára",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-102",
+     "name": "Gilearde Barbosa Pedro"
+    },
+    {
+     "id": "Q20261205-103",
+     "name": "Ademilson Concianza Verga"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-103-F1": {
+   "title": "Jerosy puku – O grande canto",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261205-103",
+     "name": "Ademilson Concianza Verga"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-104-F1": {
+   "title": "Rubro, Cecília da Silva Brito",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-104",
+     "name": "Arlane Jorge João"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-105-F1": {
+   "title": "O homem que enfrentou o Curupira",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-105",
+     "name": "Moara Tupinambá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-106-F1": {
+   "title": "Yaathe: Nossa Boca, Nossa Fala",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261205-106",
+     "name": "Tayho Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-107-F1": {
+   "title": "Mujeres, arte y resiliencia",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-107",
+     "name": "Lisbeth Adriana Pizo Manquillo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-108-F1": {
+   "title": "El retorno de mi voz",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261205-108",
+     "name": "Adriana Rocío Jacanamejoy Muchavisoy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-108-F2": {
+   "title": "A la orilla del sonido",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-108",
+     "name": "Adriana Rocío Jacanamejoy Muchavisoy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-109-F1": {
+   "title": "Hijos del tabaco, la coca y la yuca dulce",
+   "year": 2010,
+   "makers": [
+    {
+     "id": "Q20261205-109",
+     "name": "José Benhur Teteye Botyay"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-110-F1": {
+   "title": "Rutas ancestrales",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-110",
+     "name": "Fernanda Barbosa"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261205-111-F1": {
+   "title": "Shinyac",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261205-111",
+     "name": "Luis Eduardo Pujimuy Burbano"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-112-F1": {
+   "title": "Basetëng Kanÿa (Los Niños Huérfanos)",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261205-112",
+     "name": "Nairo Javier Jacanamijoy Chindoy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-113-F1": {
+   "title": "Guardianas del Barro",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-113",
+     "name": "Zully Yeniffer Yaguara Ortiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261205-114-F1": {
+   "title": "Süchikua Woumain – Ruta de la memoria oral e intangible del pueblo Wayuu",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261205-114",
+     "name": "Ramiro Epiayú Morales"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-115-F1": {
+   "title": "Another Way",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261205-115",
+     "name": "Arra Hué"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-115-F2": {
+   "title": "Uvi isipò",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261205-115",
+     "name": "Arra Hué"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-116-F1": {
+   "title": "Memoria indígena",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261205-116",
+     "name": "Gloria Jusayú"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-117-F1": {
+   "title": "Jayeechi II: Transcendental",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261205-117",
+     "name": "María Gabriela Villalba Jaya’aliyú"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-117-F2": {
+   "title": "Meu Nome é Mulher",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261205-117",
+     "name": "María Gabriela Villalba Jaya’aliyú"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261205-118-F1": {
+   "title": "Piraí: os cantos da encantaria Akroá Gamella",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261205-118",
+     "name": "Djuena Tikuna"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "LEAD-20261014-004-WORK-01": {
+   "title": "Vozes Ancestrais",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "LEAD-20261014-004",
+     "name": "Yakecan Potyguara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "LEAD-20261014-004-WORK-02": {
+   "title": "Perder não é matar",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "LEAD-20261014-004",
+     "name": "Yakecan Potyguara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "LEAD-20261014-004-WORK-03": {
+   "title": "O Filho da Jurema",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "LEAD-20261014-004",
+     "name": "Yakecan Potyguara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-119-F1": {
+   "title": "Nora Malcriada – Kupixá Yanékitiwara",
+   "year": 2010,
+   "makers": [
+    {
+     "id": "Q20261205-119",
+     "name": "Elisangela Fontes Olímpio"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-120-F1": {
+   "title": "A Mulher Sem Chão",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-120",
+     "name": "Auritha Tabajara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-121-F1": {
+   "title": "Tukàn — A Semente Plantada",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-121",
+     "name": "Silvio Guajajara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "BETA25-20261105-10-FILM1": {
+   "title": "Quem Quer?",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "BETA25-20261105-10",
+     "name": "Célia Maracajá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261205-122-F1": {
+   "title": "Aikewara, a ressurreição de um povo",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "BETA25-20261105-10",
+     "name": "Célia Maracajá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "QM-ee51d60945-M1": {
+   "title": "YBY Katu (Terra Fértil)",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "QM-ef5a681714",
+     "name": "Geyson Fernandes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-123-F1": {
+   "title": "Mopái Pjuta Ãkakje’y – A Roça e os Alimentos Myky",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "LEAD-20261008-014",
+     "name": "Kojayru Myky"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "SA50-20261014-e9f1117d9852-WORK-01": {
+   "title": "Margures Managrande",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "SA50-20261014-e9f1117d9852",
+     "name": "Angélica Alape Roa"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.daupara.com/obra/margures-managrande-"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "SA50-20261014-b13c85277547-WORK-01": {
+   "title": "Sawsi",
+   "year": null,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "SA50-20261014-b13c85277547-QM7f4ded": {
+   "title": "Anku Tupue: ofrenda a los muertos",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261112-10-F2": {
+   "title": "Hampi Mama, Mujeres Medicina",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261112-10-F4": {
+   "title": "Hampi Mama Kamëntšá, Sanar el cuerpo desde la sagralidad de las plantas",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261112-10-F5": {
+   "title": "Hampi Mama Nasa, Sanar desde la espiritualidad",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261112-10-F6": {
+   "title": "Hampi Mama Misak, sanar desde el vientre",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261127-11-F1": {
+   "title": "Mujeres de Tierra",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "SA50-20261014-b13c85277547",
+     "name": "Maryoli Ceballos Vivas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": null,
    "length": "Short"
   }
