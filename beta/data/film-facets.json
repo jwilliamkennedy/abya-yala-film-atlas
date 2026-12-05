@@ -29,7 +29,8 @@
    "primary_theme"
   ],
   "BETA30B-20261107-F18": [
-   "themes"
+   "themes",
+   "form"
   ],
   "DIR-0219-QMd5727c": [
    "themes"
@@ -134,7 +135,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 10
+    "films": 11
    },
    {
     "label": "Ayuujk (Mixe)",
@@ -484,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 502
+    "films": 503
    },
    {
     "label": "Spanish",
@@ -498,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 101
+    "films": 102
    },
    {
     "label": "Portuguese",
@@ -512,7 +513,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 5
+    "films": 6
    },
    {
     "label": "French",
@@ -610,7 +611,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 9
+    "films": 11
    },
    {
     "label": "Wayuunaiki",
@@ -1757,10 +1758,26 @@
      "name": "Divino Tserewahú"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Portuguese",
+     "as_credited": "Portuguese",
+     "glottocode": "port1283",
+     "iso639_3": "por",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://laboep.uff.br/wp-content/uploads/sites/133/2020/01/Filmografia_VNA_por_povo-131111.pdf#page=10"
+    }
+   ],
+   "themes": [
+    "Land Defense",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -2887,9 +2904,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
    "form": "Hybrid",
    "length": "Short"
   },
@@ -12965,7 +12988,17 @@
      "name": "Randy Redroad"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.nordamerika-filmfestival.com/wp-content/uploads/2011/03/filmfestival_2007.pdf#page=8"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -34129,11 +34162,21 @@
      "name": "Nicolás Ipamo Parapaino"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.cedib.org/wp-content/uploads/2014/02/VIDEOTECA-10.132.pdf#page=66"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": "Hybrid",
+   "form": null,
    "length": "Short"
   },
   "NEW-ec20b11d6f81-QM83967f": {
@@ -46808,14 +46851,24 @@
   },
   "NEW-56ddab7566cd-WORK-1": {
    "title": "Le vieil homme et la rivière",
-   "year": null,
+   "year": 2006,
    "makers": [
     {
      "id": "NEW-56ddab7566cd",
      "name": "Steven Chilton"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Atikamekw",
+     "as_credited": "Atikamekw",
+     "glottocode": "atik1240",
+     "iso639_3": "atj",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://rendez-vous.quebeccinema.ca/uploads/document/rvcq_2007_catalogue.pdf#page=161"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Water",
@@ -46827,7 +46880,7 @@
     "Land and Environment",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Animation",
    "length": "Short"
   },
   "QW-WAPI-V1105489358": {
@@ -51911,12 +51964,27 @@
      "name": "Dolores Sántiz Gómez"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://cinema22.canal22.org.mx/sinopsis.php?barra=Iberoamericano&id=1092"
+    }
+   ],
+   "themes": [
+    "Elders and Knowledge",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-4b43cfbe178e-QMbadf25": {
    "title": "Nichimal Tseb / Mujer florida",
@@ -73531,11 +73599,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261124-43-F2": {
    "title": "Khlêitxa",
@@ -79085,12 +79157,29 @@
      "name": "Pedro Agripino Icó Bautista"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://audiovisual.ciesas.edu.mx/wp-content/uploads/2023/08/4_6-PVIFS-Folleto-en-espanol.pdf#page=35"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261202-22-F1": {
    "title": "Apoloniatzi y la revolución",
