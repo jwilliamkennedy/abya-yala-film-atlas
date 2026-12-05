@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4487,
- "film_entries": 4487,
+ "films_on_public_map": 4446,
+ "film_entries": 4446,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 150
+    "films": 148
    },
    {
     "label": "Portuguese",
@@ -513,7 +513,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 9
+    "films": 8
    },
    {
     "label": "French",
@@ -52983,10 +52983,6 @@
     {
      "id": "NEW-82a07d6bbfc4",
      "name": "George Burdeau"
-    },
-    {
-     "id": "DIR-0287",
-     "name": "Larry Littlebird"
     }
    ],
    "languages": [],
@@ -53003,10 +52999,6 @@
     {
      "id": "NEW-82a07d6bbfc4",
      "name": "George Burdeau"
-    },
-    {
-     "id": "DIR-0287",
-     "name": "Larry Littlebird"
     }
    ],
    "languages": [],
@@ -60979,10 +60971,6 @@
     {
      "id": "Q20261111-01",
      "name": "María Isaías Jerónimo Reyes"
-    },
-    {
-     "id": "Q20261205-06",
-     "name": "Lenin Alberto Mosso González"
     }
    ],
    "languages": [
@@ -84300,10 +84288,6 @@
     {
      "id": "Q20261203-93105",
      "name": "Amber Midthunder"
-    },
-    {
-     "id": "Q20261203-93106",
-     "name": "Shay Eyre"
     }
    ],
    "languages": [],
@@ -86038,10 +86022,6 @@
     {
      "id": "Q20261203-10",
      "name": "Patricia Yallico"
-    },
-    {
-     "id": "Q20261204-08",
-     "name": "Eliana Champutiz"
     }
    ],
    "languages": [],
@@ -93926,10 +93906,6 @@
      "name": "Nyg Kuita"
     },
     {
-     "id": "Q20261204-28",
-     "name": "Gilda Wankyly Kuita"
-    },
-    {
      "id": "Q20261204-38",
      "name": "Iracema Gãh Té Nascimento"
     }
@@ -94409,7 +94385,7 @@
   },
   "Q20261204-76-F1": {
    "title": "A Wilderness Act",
-   "year": 2025,
+   "year": 2024,
    "makers": [
     {
      "id": "Q20261204-76",
@@ -94535,7 +94511,7 @@
    "length": "Feature"
   },
   "Q20261205-69-F1": {
-   "title": "Two Bears",
+   "title": "TwoBears",
    "year": 2021,
    "makers": [
     {
@@ -96100,7 +96076,7 @@
   },
   "Q20261204-84-F1": {
    "title": "One Word Sawalmem",
-   "year": 2020,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261204-84",
@@ -96196,22 +96172,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-58-F1": {
-   "title": "Merci Monsieur Haudricourt",
-   "year": 1985,
-   "makers": [
-    {
-     "id": "Q20261205-58",
-     "name": "Arysteides Turpana"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261205-67-F1": {
    "title": "Nawe’ Epac – Árbol Negro",
    "year": null,
@@ -96231,26 +96191,6 @@
    "families": [
     "Knowledge and Continuity",
     "Lives and Relations"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-71-F1": {
-   "title": "Dues",
-   "year": 2022,
-   "makers": [
-    {
-     "id": "Q20261205-71",
-     "name": "Michael R. L. Begay"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Art, Craft and Making"
-   ],
-   "primary_theme": "Art, Craft and Making",
-   "families": [
-    "Expression and Representation"
    ],
    "form": "Documentary",
    "length": "Short"
@@ -96473,8 +96413,8 @@
    "length": "Short"
   },
   "Q20261205-107-F1": {
-   "title": "Mujeres, arte y resiliencia",
-   "year": null,
+   "title": "Ley de Origen y Espiritualidad",
+   "year": 2024,
    "makers": [
     {
      "id": "Q20261205-107",
@@ -96502,22 +96442,6 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-108-F2": {
-   "title": "A la orilla del sonido",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-108",
-     "name": "Adriana Rocío Jacanamejoy Muchavisoy"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
    "length": null
   },
   "Q20261205-109-F1": {
@@ -96855,48 +96779,6 @@
    "families": [],
    "form": null,
    "length": null
-  },
-  "Q20261205-123-F1": {
-   "title": "Mopái Pjuta Ãkakje’y – A Roça e os Alimentos Myky",
-   "year": 2024,
-   "makers": [
-    {
-     "id": "LEAD-20261008-014",
-     "name": "Kojayru Myky"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
-  "SA50-20261014-e9f1117d9852-WORK-01": {
-   "title": "Margures Managrande",
-   "year": 2022,
-   "makers": [
-    {
-     "id": "SA50-20261014-e9f1117d9852",
-     "name": "Angélica Alape Roa"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://www.daupara.com/obra/margures-managrande-"
-    }
-   ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
   },
   "SA50-20261014-b13c85277547-WORK-01": {
    "title": "Sawsi",
@@ -97512,22 +97394,6 @@
    "form": "Documentary",
    "length": null
   },
-  "Q20261205-184-F3": {
-   "title": "Awakening",
-   "year": 1976,
-   "makers": [
-    {
-     "id": "DIR-0287",
-     "name": "Larry Littlebird"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Series"
-  },
   "Q20261205-166-F1": {
    "title": "Return of the Country",
    "year": 1982,
@@ -97719,32 +97585,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "Q20261205-177-F1": {
-   "title": "O Museu do Índio visto através de Arquimedes Xavante e Kukrã Kaingang",
-   "year": 1988,
-   "makers": [
-    {
-     "id": "Q20261205-177",
-     "name": "Arquímedes Xavante"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Portuguese",
-     "as_credited": "Portuguese",
-     "glottocode": "port1283",
-     "iso639_3": "por",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://pesquisa.museudoindio.gov.br/index.php/o-museu-do-indio-visto-atraves-de-arquimedes-xavante-e-kukra-kaingang"
-    }
-   ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Feature"
   },
   "Q20261205-180-F1": {
    "title": "Juggling",
@@ -97970,86 +97810,6 @@
    "form": "Animation",
    "length": "Short"
   },
-  "Q20261205-185-F1": {
-   "title": "The Strength of Life",
-   "year": 1984,
-   "makers": [
-    {
-     "id": "Q20261205-185",
-     "name": "Gary Robinson"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-217-F1": {
-   "title": "The Green Corn Festival",
-   "year": 1982,
-   "makers": [
-    {
-     "id": "Q20261205-185",
-     "name": "Gary Robinson"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-187-F1": {
-   "title": "Os Kayapós Descobrem as Barragens",
-   "year": 1988,
-   "makers": [
-    {
-     "id": "Q20261205-187",
-     "name": "Kayapó of Gorotire"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
-  "Q20261205-191-F1": {
-   "title": "Floreo en Guallatire",
-   "year": 1982,
-   "makers": [
-    {
-     "id": "Q20261205-191",
-     "name": "Manuel Mamani Mamani"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
-  "Q20261205-191-F2": {
-   "title": "Pachallampe en Pachama",
-   "year": 1982,
-   "makers": [
-    {
-     "id": "Q20261205-191",
-     "name": "Manuel Mamani Mamani"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
   "Q20261205-192-F1": {
    "title": "A Man Walking & Running on the Ground",
    "year": 1975,
@@ -98080,214 +97840,6 @@
    "primary_theme": null,
    "families": [],
    "form": "Animation",
-   "length": "Short"
-  },
-  "Q20261205-195-F1": {
-   "title": "Pira",
-   "year": 1972,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
-  "Q20261205-195-F2": {
-   "title": "Explendor do Martírio",
-   "year": 1974,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261205-195-F3": {
-   "title": "Maré",
-   "year": 1974,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F4": {
-   "title": "Rocinha Brasil 77",
-   "year": 1977,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F5": {
-   "title": "Cinemação Curtametralha",
-   "year": 1978,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F6": {
-   "title": "Associação dos Moradores do Guararapes",
-   "year": 1979,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F7": {
-   "title": "Concentração",
-   "year": 1979,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F8": {
-   "title": "Cinemas Fechados",
-   "year": 1980,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F9": {
-   "title": "ABC, Brasil",
-   "year": 1981,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F10": {
-   "title": "Contradições Urbanas",
-   "year": 1981,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-195-F11": {
-   "title": "O Muro",
-   "year": 1986,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261205-212-F1": {
-   "title": "Póstuma",
-   "year": 1975,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Short"
-  },
-  "Q20261205-212-F2": {
-   "title": "Ame",
-   "year": 1976,
-   "makers": [
-    {
-     "id": "Q20261205-195",
-     "name": "Sérgio Péo"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
    "length": "Short"
   },
   "Q20261205-197-F1": {
@@ -98505,22 +98057,6 @@
    "form": "Documentary",
    "length": null
   },
-  "Q20261203-38-F1": {
-   "title": "Markasan Jucha Thakahuipa (Justicia de nuestros Pueblos)",
-   "year": 2005,
-   "makers": [
-    {
-     "id": "Q20261203-38",
-     "name": "Sonia Chiri Coronado"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Short"
-  },
   "Q20261203-29-F1": {
    "title": "Allpa manta",
    "year": 2002,
@@ -98686,22 +98222,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261203-64509-F1": {
-   "title": "Sapanngat",
-   "year": 2023,
-   "makers": [
-    {
-     "id": "Q20261203-64509",
-     "name": "Arnajaraq Støvlbæk"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Short"
-  },
   "Q20261203-58305-F1": {
    "title": "El venado y la niebla",
    "year": 2009,
@@ -98830,38 +98350,6 @@
    "form": "Documentary",
    "length": "Feature"
   },
-  "Q20261203-64510-F1": {
-   "title": "A Moment With Hunters",
-   "year": 2019,
-   "makers": [
-    {
-     "id": "Q20261203-64510",
-     "name": "Ulannaq Ingemann"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Short"
-  },
-  "Q20261203-98422-F1": {
-   "title": "Notas de campo",
-   "year": 2002,
-   "makers": [
-    {
-     "id": "Q20261203-98422",
-     "name": "César Millahueique Bastías"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261203-98424-F1": {
    "title": "Medicina tradicional aymara",
    "year": 2008,
@@ -98879,22 +98367,6 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261203-76814-F1": {
-   "title": "Blood Quantum",
-   "year": 2023,
-   "makers": [
-    {
-     "id": "Q20261203-76814",
-     "name": "Amilia Blackcrow"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
    "form": "Documentary",
    "length": "Short"
   },
@@ -98929,22 +98401,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "Q20261204-08-F2": {
-   "title": "Sumak Kawsay, una mirada desde los pueblos",
-   "year": 2012,
-   "makers": [
-    {
-     "id": "Q20261204-08",
-     "name": "Eliana Champutiz"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Hybrid",
-   "length": null
   },
   "Q20261204-14-F1": {
    "title": "Tutsiy'lalwu",
@@ -99089,22 +98545,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "Q20261204-57-F2": {
-   "title": "Presente dos Antigos",
-   "year": 2009,
-   "makers": [
-    {
-     "id": "Q20261204-57",
-     "name": "Ranison Xakriabá"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
   },
   "Q20261204-69-F1": {
    "title": "Pachaka",
@@ -99259,31 +98699,6 @@
    "form": "Fiction",
    "length": "Short"
   },
-  "Q20261205-09-F1": {
-   "title": "La lluvia",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-09",
-     "name": "Jesús Antonio Prohaño Gómez"
-    },
-    {
-     "id": "Q20261205-10",
-     "name": "Christian Vitorino Parente"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Water",
-    "Extractivism"
-   ],
-   "primary_theme": "Water",
-   "families": [
-    "Land and Environment"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261205-13-F1": {
    "title": "Yurumein: el viaje de la memoria y la herencia garífuna",
    "year": 2025,
@@ -99308,7 +98723,7 @@
   },
   "Q20261205-14-F1": {
    "title": "Cadenas",
-   "year": 2020,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261205-14",
@@ -99335,53 +98750,6 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261205-17-F1": {
-   "title": "Una oración para acompañar la muerte (Prayer for Tending Death)",
-   "year": 2024,
-   "makers": [
-    {
-     "id": "Q20261205-17",
-     "name": "Elyla"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "LGBTQIA2S",
-    "Health and Healing",
-    "Music and Performance"
-   ],
-   "primary_theme": "LGBTQIA2S",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261205-17-F2": {
-   "title": "Torita-encuetada",
-   "year": 2023,
-   "makers": [
-    {
-     "id": "Q20261205-17",
-     "name": "Elyla"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "LGBTQIA2S",
-    "Music and Performance",
-    "Resistance Movements"
-   ],
-   "primary_theme": "LGBTQIA2S",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -99460,84 +98828,6 @@
    "form": "Fiction",
    "length": "Short"
   },
-  "Q20261205-26-F1": {
-   "title": "Mapuches: hombres de la tierra",
-   "year": 1982,
-   "makers": [
-    {
-     "id": "Q20261205-26",
-     "name": "Mario Agreda"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://clacpi.org/wp-content/uploads/2024/08/Catalogo-de-Cine-Video-CLACPI_1995.pdf#page=86"
-    }
-   ],
-   "themes": [
-    "Water",
-    "More-than-Human Relations",
-    "Music and Performance"
-   ],
-   "primary_theme": "Water",
-   "families": [
-    "Expression and Representation",
-    "Land and Environment"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-26-F2": {
-   "title": "Ecuador, tierra que camina",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-26",
-     "name": "Mario Agreda"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Resistance Movements",
-    "Extractivism",
-    "Women and Gender"
-   ],
-   "primary_theme": "Resistance Movements",
-   "families": [
-    "Land and Environment",
-    "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-29-F1": {
-   "title": "Toponimia Qom. Rescate cultural",
-   "year": 2020,
-   "makers": [
-    {
-     "id": "Q20261205-29",
-     "name": "Lqataxac nam Qompi (Consejo Qompi)"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Linguistic Preservation",
-    "Memory and Oral History"
-   ],
-   "primary_theme": "Linguistic Preservation",
-   "families": [
-    "Knowledge and Continuity"
-   ],
-   "form": null,
-   "length": "Short"
-  },
   "Q20261205-33-F1": {
    "title": "El Retorno del Cubai",
    "year": 2012,
@@ -99576,26 +98866,6 @@
    "primary_theme": "LGBTQIA2S",
    "families": [
     "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-35-F1": {
-   "title": "Minga Nacional en La Palma",
-   "year": 2016,
-   "makers": [
-    {
-     "id": "Q20261205-35",
-     "name": "Silvio Ángel Certiga Tascón"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Resistance Movements"
-   ],
-   "primary_theme": "Resistance Movements",
-   "families": [
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
@@ -99886,22 +99156,6 @@
    "form": null,
    "length": "Short"
   },
-  "Q20261205-74-F1": {
-   "title": "Tejidos",
-   "year": 2022,
-   "makers": [
-    {
-     "id": "Q20261205-74",
-     "name": "Mádeli Melissa Chá Sontay"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261205-75-F1": {
    "title": "Working Towards Adaptation",
    "year": 2010,
@@ -100072,22 +99326,6 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-139-F1": {
-   "title": "Reino da Encantaria",
-   "year": 2023,
-   "makers": [
-    {
-     "id": "Q20261205-139",
-     "name": "Mariano Anacé"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
    "length": "Short"
   },
   "Q20261203-92136-F1": {
