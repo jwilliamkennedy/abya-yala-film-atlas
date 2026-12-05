@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4450,
- "film_entries": 4450,
+ "films_on_public_map": 4452,
+ "film_entries": 4452,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -98808,6 +98808,38 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-79001-F1": {
+   "title": "Listen to the Forest",
+   "year": 1991,
+   "makers": [
+    {
+     "id": "Q20261205-152",
+     "name": "Eddie Kamae"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-79005-F1": {
+   "title": "Hawaiian Voices: Bridging Past to Present",
+   "year": 1998,
+   "makers": [
+    {
+     "id": "Q20261205-152",
+     "name": "Eddie Kamae"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
    "length": null
   },
   "Q20261205-154-F1": {
