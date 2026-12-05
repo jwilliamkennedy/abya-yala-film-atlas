@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4480,
- "film_entries": 4480,
+ "films_on_public_map": 4476,
+ "film_entries": 4476,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -1216,7 +1216,7 @@
   },
   "FILM-0014": {
    "title": "Arandu Nhembo’e – Em busca do saber",
-   "year": null,
+   "year": 2015,
    "makers": [
     {
      "id": "DIR-0012",
@@ -2870,22 +2870,6 @@
    ],
    "form": "Documentary",
    "length": "Short"
-  },
-  "FILM-0042": {
-   "title": "Prepori Porongyta: La historia de Prepori Kaiabi",
-   "year": null,
-   "makers": [
-    {
-     "id": "DIR-0037",
-     "name": "Kujãesage Kaiabi"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Feature"
   },
   "DIR-0037-QM2df3f7": {
    "title": "Meriup",
@@ -21143,22 +21127,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "FILM-0151": {
-   "title": "Akcha Sapi",
-   "year": null,
-   "makers": [
-    {
-     "id": "DIR-0201",
-     "name": "Joshi Espinosa Anguaya"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
-   "length": "Feature"
   },
   "FILM-0152": {
    "title": "Ayllu",
@@ -58360,26 +58328,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-99-F45": {
-   "title": "Regresando a Lawana",
-   "year": null,
-   "makers": [
-    {
-     "id": "DIR-0212",
-     "name": "Gabriela Solano"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Documentary",
-   "length": null
-  },
   "QM-2ceb368977-M1": {
    "title": "Nondjewaregi / Costumbres antiguas",
    "year": 2012,
@@ -62387,22 +62335,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Feature"
-  },
-  "LEAD-20261011-014-QM8979ef": {
-   "title": "Autonomías Territoriales (select episodes)",
-   "year": null,
-   "makers": [
-    {
-     "id": "LEAD-20261011-014",
-     "name": "Yuli Guanga Ortiz"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
   },
   "Q20261205-99-F68": {
    "title": "Pasos que no siguen huellas II",
