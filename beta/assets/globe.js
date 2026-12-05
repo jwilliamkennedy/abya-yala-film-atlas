@@ -914,9 +914,9 @@ function creditDetails(film,summaryContent=[]){
  const d=el('details','globe-credit-details');d.append(encounterSummary('Details & sources'),...summaryContent);const body=el('div','globe-credit-data');d.append(body);
  let loading=false,done=false;d.addEventListener('toggle',async()=>{if(!d.open||done||loading)return;loading=true;body.replaceChildren(el('p',null,'Loading public record…'));
  try{const rows=(await publicRows()).get(film.record+'|'+film.film)||[];if(!d.isConnected)return;body.replaceChildren();
- if(!rows.length){body.append(el('p',null,'No exact row in the current public CSV. The Atlas record remains available.'));}else{if(rows.length>1)body.append(el('p',null,'Multiple public rows share this credit key; all are shown.'));for(const row of rows)renderPublicFields(body,row);}
- const link=externalLink('Download public CSV',new URL('data/atlas-published.csv',document.baseURI).href);if(link)body.append(link);done=true;
- }catch(e){if(d.isConnected)body.replaceChildren(el('p',null,'Public CSV could not load. Close and reopen to retry.'));}finally{loading=false;placeEmergent();}
+ if(!rows.length){body.append(el('p',null,'No exact row in the current published catalogue. The Atlas record remains available.'));}else{if(rows.length>1)body.append(el('p',null,'Multiple public rows share this credit key; all are shown.'));for(const row of rows)renderPublicFields(body,row);}
+ done=true;
+ }catch(e){if(d.isConnected)body.replaceChildren(el('p',null,'Published record could not load. Close and reopen to retry.'));}finally{loading=false;placeEmergent();}
  });return d;
 }
 function exactFacet(film){return C().globeMetadata(film)||window.ATLAS_FACETS?.films?.[film.film]||{};}
@@ -925,7 +925,7 @@ function facetRows(){
  return facetRowsPromise;
 }
 function showPublicationStatus(){
- const e=$('#globe-csv-status');if(e)e.textContent=publicationStatus==='ready'?'Published catalogue synchronized':publicationStatus==='error'?'Published CSV unavailable · showing baked catalogue':'Checking published catalogue…';
+ const e=$('#globe-csv-status');if(e)e.textContent=publicationStatus==='ready'?'Published catalogue synchronized':publicationStatus==='error'?'Published catalogue unavailable · showing baked catalogue':'Checking published catalogue…';
  const b=$('#globe-csv-retry');if(b)b.hidden=publicationStatus!=='error';
 }
 async function synchronizePublication(){

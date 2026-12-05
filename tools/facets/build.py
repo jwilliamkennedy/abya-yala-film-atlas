@@ -239,7 +239,7 @@ page('languages.html', 'Languages', f'Films on the Indigenous Cinema Atlas by th
      # the lists, in the index's order: each region of Indigenous languages, then the other languages
      + ''.join(f'<section class="fam"><h2>{esc(g)}</h2><ul class="facet-list">{"".join(h for l, h in items if l in ind and lang_region(l) == g)}</ul></section>'
                for g in REGIONS + ['Region not recorded'] if any(lang_region(l) == g for l in ind))
-     + f'<section class="fam"><h2>Other languages</h2><ul class="facet-list">{"".join(h for l, h in items if l not in ind)}</ul></section><p class="who"><a href="data/languages.csv">Language authority (CSV)</a> · <a href="data/film-facets.csv">All film facets (CSV)</a> · <a href="data.html">About the data</a></p>' + FACET_JS,
+     + f'<section class="fam"><h2>Other languages</h2><ul class="facet-list">{"".join(h for l, h in items if l not in ind)}</ul></section><p class="who"><a href="data/languages.csv">Language authority (CSV)</a> · <a href="data.html">About the data</a></p>' + FACET_JS,
      head_extra=FACET_HEAD)
 by_theme = collections.defaultdict(list)
 for fid, e in films.items():
@@ -261,7 +261,7 @@ page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 30
      + '<div class="facet-index" data-choose="Choose a theme" data-all="All themes" data-prev="Previous theme" data-next="Next theme">' + strip_key(THEME_LO) + ''.join(
          f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(key(t).replace(" ", "-")), t, by_theme[t], THEME_LO) for t in tags if by_theme.get(t)) + '</ul></section>'
          for fam, tags in T['families'].items()) + '</div>'
-     + ''.join(secs) + '<p class="who"><a href="data/film-facets.csv">All film facets (CSV)</a> · <a href="data.html">About the data</a></p>'
+     + ''.join(secs) + '<p class="who"><a href="data.html">About the data</a></p>'
      + FACET_JS,
      head_extra=FACET_HEAD)
 print(f'films {WORKS} (facet entries {len(films)}) | with language {n_lang_films} | Indigenous languages {len(ind)} | with themes {n_th} | facet rows {len(rows)} | languages not in authority: {[l for l in lang_count if l not in A]}')
