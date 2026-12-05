@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3888,
- "film_entries": 3888,
+ "films_on_public_map": 3890,
+ "film_entries": 3890,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -83241,6 +83241,22 @@
    "form": null,
    "length": null
   },
+  "Q20261203-78612-F1": {
+   "title": "Dream",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261203-78612",
+     "name": "Adam Conte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Music Video",
+   "length": null
+  },
   "Q20261203-78614-F1": {
    "title": "Red Warriors: The Women of A.I.M.",
    "year": 2006,
@@ -84281,6 +84297,28 @@
    "families": [],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261203-87007-F2": {
+   "title": "Bakuëbom Bompisën Tëkikbo – Meninos Soprando Cana Fina",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-87007",
+     "name": "Damë Bëtxun Matis"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Youth",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261203-87016-F1": {
    "title": "Matses Muxan Akadakit (Festa da tatuagem Matis)",
