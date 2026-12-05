@@ -1,4 +1,7 @@
 film_id,title,year,field,value,code,source_url,basis
+FILM-0007,Compañía,2019,language,Aymara,nucl1667,https://www.visionsdureel.ch/en/film/2019/compania/,recorded in Published
+FILM-0007,Compañía,2019,language,Quechua,quec1387,https://www.visionsdureel.ch/en/film/2019/compania/,recorded in Published
+FILM-0007,Compañía,2019,language,Spanish,stan1288,https://www.visionsdureel.ch/en/film/2019/compania/,recorded in Published
 FILM-0007,Compañía,2019,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/594019,tagged from a published synopsis; primary theme
 FILM-0007,Compañía,2019,theme,More-than-Human Relations,Land and Environment,https://www.themoviedb.org/movie/594019,tagged from a published synopsis
 FILM-0007,Compañía,2019,form,Documentary,,https://www.themoviedb.org/movie/594019,recorded in Published
@@ -471,11 +474,12 @@ Q20261114-87-F4,"Bimi, mestra dos kenes",2009,theme,"Art, Craft and Making",Expr
 Q20261114-87-F4,"Bimi, mestra dos kenes",2009,theme,Elders and Knowledge,Knowledge and Continuity,https://cpiacre.org.br/publicacao-acervo/bimi-mestra-dos-kenes/,tagged from a published synopsis
 Q20261114-87-F4,"Bimi, mestra dos kenes",2009,form,Documentary,,https://cpiacre.org.br/publicacao-acervo/bimi-mestra-dos-kenes/,"normalised from the recorded form ""Documentary short"""
 Q20261114-87-F4,"Bimi, mestra dos kenes",2009,length,Short,,https://cpiacre.org.br/publicacao-acervo/bimi-mestra-dos-kenes/,recorded in Published
-FILM-0061,Fire Song,,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis; primary theme
-FILM-0061,Fire Song,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis
-FILM-0061,Fire Song,,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis
-FILM-0061,Fire Song,,form,Fiction,,https://www.themoviedb.org/movie/353730,recorded in Published
-FILM-0061,Fire Song,,length,Feature,,https://www.themoviedb.org/movie/353730,recorded in Published
+FILM-0061,Fire Song,2015,language,English,stan1293,https://www.frameline.org/films/frameline40/fire-song,recorded in Published
+FILM-0061,Fire Song,2015,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis; primary theme
+FILM-0061,Fire Song,2015,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis
+FILM-0061,Fire Song,2015,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/353730,tagged from a published synopsis
+FILM-0061,Fire Song,2015,form,Fiction,,https://www.themoviedb.org/movie/353730,recorded in Published
+FILM-0061,Fire Song,2015,length,Feature,,https://www.themoviedb.org/movie/353730,recorded in Published
 Q20261126-58276-F1,Liar,2012,theme,Youth,Lives and Relations,https://www.adamgarnetjones.com/liar,tagged from a published synopsis; primary theme
 Q20261126-58276-F1,Liar,2012,form,Fiction,,https://www.adamgarnetjones.com/liar,recorded in Published
 Q20261126-58276-F1,Liar,2012,length,Short,,https://www.adamgarnetjones.com/liar,recorded in Published
@@ -489,6 +493,7 @@ FILM-0247,Kanehsatake: 270 Years of Resistance,1993,theme,Resistance Movements,S
 FILM-0247,Kanehsatake: 270 Years of Resistance,1993,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/181887,tagged from a published synopsis
 FILM-0247,Kanehsatake: 270 Years of Resistance,1993,form,Documentary,,https://www.themoviedb.org/movie/181887,recorded in Published
 FILM-0247,Kanehsatake: 270 Years of Resistance,1993,length,Feature,,https://www.themoviedb.org/movie/181887,recorded in Published
+TOUR-0005,Honour to Senator Murray Sinclair,2021,language,English,stan1293,https://canfilmday.ca/film/honour-to-senator-murray-sinclair/,recorded in Published
 TOUR-0005,Honour to Senator Murray Sinclair,2021,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://www.themoviedb.org/movie/865374,tagged from a published synopsis; primary theme
 TOUR-0005,Honour to Senator Murray Sinclair,2021,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.themoviedb.org/movie/865374,tagged from a published synopsis
 TOUR-0005,Honour to Senator Murray Sinclair,2021,form,Documentary,,https://www.themoviedb.org/movie/865374,recorded in Published
@@ -500,19 +505,30 @@ DIR-0059-W1031-5,Christmas at Moose Factory,1971,theme,Residential and Boarding 
 DIR-0059-W1031-5,Christmas at Moose Factory,1971,theme,Youth,Lives and Relations,https://collection.nfb.ca/film/christmas_at_moose_factory,tagged from a published synopsis
 DIR-0059-W1031-5,Christmas at Moose Factory,1971,form,Documentary,,https://collection.nfb.ca/film/christmas_at_moose_factory,recorded in Published
 DIR-0059-W1031-5,Christmas at Moose Factory,1971,length,Short,,https://collection.nfb.ca/film/christmas_at_moose_factory,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,language,Cree,cree1272,https://www.presenceautochtone.ca/archives/2020/en/node/3753.html,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,language,English,stan1293,https://www.presenceautochtone.ca/archives/2020/en/node/3753.html,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://www.nfb.ca/film/jordan-river-anderson-the-messenger/,tagged from a published synopsis; primary theme
 MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,theme,Health and Healing,Lives and Relations,https://www.nfb.ca/film/jordan-river-anderson-the-messenger/,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,theme,Youth,Lives and Relations,https://www.nfb.ca/film/jordan-river-anderson-the-messenger/,tagged from a published synopsis
+MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,form,Documentary,,https://www.nfb.ca/film/jordan-river-anderson-the-messenger/,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-052,"Jordan River Anderson, the Messenger",2019,length,Feature,,https://www.nfb.ca/film/jordan-river-anderson-the-messenger/,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-053,Our People Will Be Healed,2017,language,Cree,cree1272,https://downloads.ctfassets.net/22n7d68fswlw/3Bk5TqTMmsSoOcmc2MKEK8/c5e8d1d53e3be7f44b6280f177f44862/2017_Festival_Programme_Book.pdf#page=53,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-053,Our People Will Be Healed,2017,language,English,stan1293,https://downloads.ctfassets.net/22n7d68fswlw/3Bk5TqTMmsSoOcmc2MKEK8/c5e8d1d53e3be7f44b6280f177f44862/2017_Festival_Programme_Book.pdf#page=53,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-053,Our People Will Be Healed,2017,theme,Youth,Lives and Relations,https://www.nfb.ca/film/our-people-will-be-healed/,tagged from a published synopsis; primary theme
+MIRROR-FILMOGRAPHY-20261107-053,Our People Will Be Healed,2017,form,Documentary,,https://www.nfb.ca/film/our-people-will-be-healed/,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-053,Our People Will Be Healed,2017,length,Feature,,https://www.nfb.ca/film/our-people-will-be-healed/,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-054,We Can't Make the Same Mistake Twice,2016,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://www.nfb.ca/distribution/film/we_can_t_make_the_same_mistake_twice,tagged from a published synopsis; primary theme
 MIRROR-FILMOGRAPHY-20261107-054,We Can't Make the Same Mistake Twice,2016,theme,Youth,Lives and Relations,https://www.nfb.ca/distribution/film/we_can_t_make_the_same_mistake_twice,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-054,We Can't Make the Same Mistake Twice,2016,theme,Kinship,Lives and Relations,https://www.nfb.ca/distribution/film/we_can_t_make_the_same_mistake_twice,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-054,We Can't Make the Same Mistake Twice,2016,form,Documentary,,https://www.nfb.ca/distribution/film/we_can_t_make_the_same_mistake_twice,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-054,We Can't Make the Same Mistake Twice,2016,length,Feature,,https://www.nfb.ca/distribution/film/we_can_t_make_the_same_mistake_twice,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,language,Cree,cree1272,https://tv.apple.com/us/movie/trick-or-treaty/umc.cmc.63vwzsm8f13nkhwxfxdx58v3d,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,language,English,stan1293,https://tv.apple.com/us/movie/trick-or-treaty/umc.cmc.63vwzsm8f13nkhwxfxdx58v3d,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.nfb.ca/film/trick_or_treaty/,tagged from a published synopsis; primary theme
 MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,theme,Land Defense,Land and Environment,https://www.nfb.ca/film/trick_or_treaty/,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,theme,Resistance Movements,Sovereignty and Politics,https://www.nfb.ca/film/trick_or_treaty/,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,form,Documentary,,https://www.nfb.ca/film/trick_or_treaty/,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-055,Trick or Treaty?,2014,length,Feature,,https://www.nfb.ca/film/trick_or_treaty/,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-056,Hi-Ho Mistahey!,2013,theme,Youth,Lives and Relations,https://www.nfb.ca/distribution/film/hi-ho_mistahey_en,tagged from a published synopsis; primary theme
 MIRROR-FILMOGRAPHY-20261107-056,Hi-Ho Mistahey!,2013,theme,Resistance Movements,Sovereignty and Politics,https://www.nfb.ca/distribution/film/hi-ho_mistahey_en,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-056,Hi-Ho Mistahey!,2013,form,Documentary,,https://www.nfb.ca/distribution/film/hi-ho_mistahey_en,recorded in Published
@@ -825,6 +841,9 @@ RESEARCH-FILM-20261031-800-0005,Pidikwe (Rumble),2024,theme,Music and Performanc
 RESEARCH-FILM-20261031-800-0005,Pidikwe (Rumble),2024,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/1414895,tagged from a published synopsis
 RESEARCH-FILM-20261031-800-0005,Pidikwe (Rumble),2024,form,Experimental,,https://www.themoviedb.org/movie/1414895,recorded in Published
 RESEARCH-FILM-20261031-800-0005,Pidikwe (Rumble),2024,length,Short,,https://www.themoviedb.org/movie/1414895,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,language,Anishinaabemowin (Ojibwe),ojib1241,https://mothertongue.si.edu/2022-program.html,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,language,English,stan1293,https://mothertongue.si.edu/2022-program.html,recorded in Published
+MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,language,French,stan1290,https://mothertongue.si.edu/2022-program.html,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://bootleggerlefilm.com/en/,tagged from a published synopsis; primary theme
 MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,form,Fiction,,https://bootleggerlefilm.com/en/,recorded in Published
 MIRROR-FILMOGRAPHY-20261107-095,Bootlegger,2021,length,Feature,,https://bootleggerlefilm.com/en/,recorded in Published
@@ -856,6 +875,7 @@ MIRROR-FILMOGRAPHY-20261107-103,Ikwé,2009,theme,Elders and Knowledge,Knowledge 
 MIRROR-FILMOGRAPHY-20261107-103,Ikwé,2009,theme,Women and Gender,Lives and Relations,https://www.wfgcatalogue.com/films/ikwe,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-103,Ikwé,2009,theme,More-than-Human Relations,Land and Environment,https://www.wfgcatalogue.com/films/ikwe,tagged from a published synopsis
 MIRROR-FILMOGRAPHY-20261107-103,Ikwé,2009,form,Experimental,,https://www.wfgcatalogue.com/films/ikwe,recorded in Published
+FILM-0069,Finding Dawn,2006,language,English,stan1293,https://vpl.bibliocommons.com/v2/record/S38C1970776,recorded in Published
 FILM-0069,Finding Dawn,2006,theme,MMIWG2S,Sovereignty and Politics,https://www.themoviedb.org/movie/204101,tagged from a published synopsis; primary theme
 FILM-0069,Finding Dawn,2006,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/204101,tagged from a published synopsis
 FILM-0069,Finding Dawn,2006,form,Documentary,,https://www.themoviedb.org/movie/204101,recorded in Published
@@ -876,6 +896,8 @@ Q20261115-92-F3,Kuper Island: Return to the Healing Circle,1998,form,Documentary
 Q20261115-92-F3,Kuper Island: Return to the Healing Circle,1998,length,Feature,,https://movingimages.ca/products/kuper-island-return,recorded in Published
 Q20261115-92-F4,The Thinking Garden,2017,form,Documentary,,https://www.femfilm.ca/director_search.php?director=christine-welsh&lang=e,recorded in Published
 Q20261115-92-F4,The Thinking Garden,2017,length,Short,,https://www.femfilm.ca/director_search.php?director=christine-welsh&lang=e,recorded in Published
+FILM-0070,Now Is the Time,2019,language,Haida,haid1248,https://docs.afi.com/2020/short-films-2020/now-is-the-time/,recorded in Published
+FILM-0070,Now Is the Time,2019,language,English,stan1293,https://docs.afi.com/2020/short-films-2020/now-is-the-time/,recorded in Published
 FILM-0070,Now Is the Time,2019,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/619676,tagged from a published synopsis; primary theme
 FILM-0070,Now Is the Time,2019,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/619676,tagged from a published synopsis
 FILM-0070,Now Is the Time,2019,form,Documentary,,https://www.themoviedb.org/movie/619676,recorded in Published
@@ -997,6 +1019,8 @@ Q20261203-95-F1,Yuxweluptun: Man of Masks,1998,theme,Resistance Movements,Sovere
 Q20261203-95-F1,Yuxweluptun: Man of Masks,1998,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.nfb.ca/film/yuxweluptun-man-of-masks/,tagged from a published synopsis
 Q20261203-95-F1,Yuxweluptun: Man of Masks,1998,form,Documentary,,https://www.nfb.ca/film/yuxweluptun-man-of-masks/,recorded in Published
 Q20261203-95-F1,Yuxweluptun: Man of Masks,1998,length,Short,,https://www.nfb.ca/film/yuxweluptun-man-of-masks/,recorded in Published
+FILM-0073,Night Raiders,2021,language,Cree,cree1272,https://www.berlinale.de/en/2021/programme/202103899.html,recorded in Published
+FILM-0073,Night Raiders,2021,language,English,stan1293,https://www.berlinale.de/en/2021/programme/202103899.html,recorded in Published
 FILM-0073,Night Raiders,2021,theme,State Violence and Genocide,Sovereignty and Politics,https://www.themoviedb.org/movie/795778,tagged from a published synopsis; primary theme
 FILM-0073,Night Raiders,2021,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/795778,tagged from a published synopsis
 FILM-0073,Night Raiders,2021,form,Fiction,,https://www.themoviedb.org/movie/795778,recorded in Published
@@ -1136,8 +1160,12 @@ FILM-SRC-2023-00041,Redlights,2023,language,English,stan1293,https://rdvcanada.c
 FILM-SRC-2023-00041,Redlights,2023,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/1164148,tagged from a published synopsis; primary theme
 FILM-SRC-2023-00041,Redlights,2023,form,Fiction,,https://www.themoviedb.org/movie/1164148,recorded in Published
 FILM-SRC-2023-00041,Redlights,2023,length,Short,,https://www.themoviedb.org/movie/1164148,recorded in Published
-FILM-0075,Rosie,2022,form,Fiction,,https://canfilmday.ca/film/rosie/,recorded in Published
-FILM-0075,Rosie,2022,length,Feature,,https://canfilmday.ca/film/rosie/,recorded in Published
+FILM-0075,Rosie,2022,language,Cree,cree1272,https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14,recorded in Published
+FILM-0075,Rosie,2022,language,English,stan1293,https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14,recorded in Published
+FILM-0075,Rosie,2022,language,French,stan1290,https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14,recorded in Published
+FILM-0075,Rosie,2022,theme,Kinship,Lives and Relations,https://canfilmday.ca/film/Rosie/,tagged from a published synopsis; primary theme
+FILM-0075,Rosie,2022,form,Fiction,,https://canfilmday.ca/film/Rosie/,recorded in Published
+FILM-0075,Rosie,2022,length,Feature,,https://canfilmday.ca/film/Rosie/,recorded in Published
 RESEARCH-FILM-20261031-800-0031,Blood Lines,2025,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/1453479,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0031,Blood Lines,2025,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1453479,tagged from a published synopsis
 RESEARCH-FILM-20261031-800-0031,Blood Lines,2025,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/1453479,tagged from a published synopsis
@@ -1337,6 +1365,8 @@ Q20261205-93016-F1,Blood Quantum,2019,form,Fiction,,https://www.moma.org/calenda
 Q20261205-93016-F1,Blood Quantum,2019,length,Feature,,https://www.moma.org/calendar/events/7992,recorded in Published
 Q20261205-93017-F1,Red Right Hand,2004,length,Short,,https://imaginenative.org/artists/jeff-barnaby/,recorded in Published
 Q20261205-93018-F1,Black Out,2003,length,Short,,https://imaginenative.org/artists/jeff-barnaby/,recorded in Published
+FILM-0078,Nalujuk Night,2021,language,Inuktitut,east2534,https://events.nfb.ca/events/ottawa-public-library-indigenous-film-festival/,recorded in Published
+FILM-0078,Nalujuk Night,2021,language,English,stan1293,https://events.nfb.ca/events/ottawa-public-library-indigenous-film-festival/,recorded in Published
 FILM-0078,Nalujuk Night,2021,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/881902,tagged from a published synopsis; primary theme
 FILM-0078,Nalujuk Night,2021,form,Documentary,,https://www.themoviedb.org/movie/881902,recorded in Published
 FILM-0078,Nalujuk Night,2021,length,Short,,https://www.themoviedb.org/movie/881902,recorded in Published
@@ -1378,11 +1408,13 @@ RESEARCH-FILM-20261031-800-0004,NiiMisSak: Sisters in Film,2024,language,English
 RESEARCH-FILM-20261031-800-0004,NiiMisSak: Sisters in Film,2024,theme,Women and Gender,Lives and Relations,https://www.mcintyre.ca/titles/DJAK00,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0004,NiiMisSak: Sisters in Film,2024,form,Documentary,,https://www.mcintyre.ca/titles/DJAK00,recorded in Published
 RESEARCH-FILM-20261031-800-0004,NiiMisSak: Sisters in Film,2024,length,Feature,,https://www.mcintyre.ca/titles/DJAK00,recorded in Published
-FILM-SRC-2023-00008,WaaPaKe,,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis; primary theme
-FILM-SRC-2023-00008,WaaPaKe,,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis
-FILM-SRC-2023-00008,WaaPaKe,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis
-FILM-SRC-2023-00008,WaaPaKe,,form,Documentary,,https://www.themoviedb.org/movie/1175421,recorded in Published
-FILM-SRC-2023-00008,WaaPaKe,,length,Feature,,https://www.themoviedb.org/movie/1175421,recorded in Published
+FILM-SRC-2023-00008,WaaPaKe,2023,language,Cree,cree1272,https://yukonfilmsociety.com/schedule/WaaPaKe-2nd-Screening,recorded in Published
+FILM-SRC-2023-00008,WaaPaKe,2023,language,English,stan1293,https://yukonfilmsociety.com/schedule/WaaPaKe-2nd-Screening,recorded in Published
+FILM-SRC-2023-00008,WaaPaKe,2023,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis; primary theme
+FILM-SRC-2023-00008,WaaPaKe,2023,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis
+FILM-SRC-2023-00008,WaaPaKe,2023,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1175421,tagged from a published synopsis
+FILM-SRC-2023-00008,WaaPaKe,2023,form,Documentary,,https://www.themoviedb.org/movie/1175421,recorded in Published
+FILM-SRC-2023-00008,WaaPaKe,2023,length,Feature,,https://www.themoviedb.org/movie/1175421,recorded in Published
 ALIAS-2026-10-31,Remembering Inninimowin,,theme,Linguistic Preservation,Knowledge and Continuity,https://www.themoviedb.org/movie/737321,tagged from a published synopsis; primary theme
 ALIAS-2026-10-31,Remembering Inninimowin,,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/737321,tagged from a published synopsis
 ALIAS-2026-10-31,Remembering Inninimowin,,form,Documentary,,https://www.themoviedb.org/movie/737321,recorded in Published
@@ -1539,6 +1571,7 @@ FILM-0082,Wilfred Buck,,theme,Cosmology and Origin Stories,Knowledge and Continu
 FILM-0082,Wilfred Buck,,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/1245188,tagged from a published synopsis
 FILM-0082,Wilfred Buck,,form,Hybrid,,https://www.themoviedb.org/movie/1245188,recorded in Published
 FILM-0082,Wilfred Buck,,length,Feature,,https://www.themoviedb.org/movie/1245188,recorded in Published
+RESEARCH-FILM-20261031-800-0010,Savage,2009,language,Cree,cree1272,https://violatorfilms.com/savage,recorded in Published
 RESEARCH-FILM-20261031-800-0010,Savage,2009,theme,Residential and Boarding Schools,Knowledge and Continuity,https://canfilmday.ca/film/savage/,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0010,Savage,2009,theme,Kinship,Lives and Relations,https://canfilmday.ca/film/savage/,tagged from a published synopsis
 RESEARCH-FILM-20261031-800-0010,Savage,2009,form,Fiction,,https://canfilmday.ca/film/savage/,recorded in Published
@@ -1593,11 +1626,13 @@ Q20261126-8990-F1,Songbringer,2010,length,Short,,https://www.knowledge.ca/progra
 Q20261126-8991-F1,City Speaks,2010,theme,Linguistic Preservation,Knowledge and Continuity,https://www.knowledge.ca/program/our-first-voices,tagged from a published synopsis; primary theme
 Q20261126-8991-F1,City Speaks,2010,form,Documentary,,https://www.knowledge.ca/program/our-first-voices,recorded in Published
 Q20261126-8991-F1,City Speaks,2010,length,Short,,https://www.knowledge.ca/program/our-first-voices,recorded in Published
-FILM-SRC-NFB-00062,The Learning Path,,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/464436,tagged from a published synopsis; primary theme
-FILM-SRC-NFB-00062,The Learning Path,,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/464436,tagged from a published synopsis
-FILM-SRC-NFB-00062,The Learning Path,,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.themoviedb.org/movie/464436,tagged from a published synopsis
-FILM-SRC-NFB-00062,The Learning Path,,form,Documentary,,https://www.themoviedb.org/movie/464436,recorded in Published
-FILM-SRC-NFB-00062,The Learning Path,,length,Feature,,https://www.themoviedb.org/movie/464436,recorded in Published
+FILM-SRC-NFB-00062,The Learning Path,1991,language,Cree,cree1272,https://docuseek2.com/if-path,recorded in Published
+FILM-SRC-NFB-00062,The Learning Path,1991,language,English,stan1293,https://docuseek2.com/if-path,recorded in Published
+FILM-SRC-NFB-00062,The Learning Path,1991,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/464436,tagged from a published synopsis; primary theme
+FILM-SRC-NFB-00062,The Learning Path,1991,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/464436,tagged from a published synopsis
+FILM-SRC-NFB-00062,The Learning Path,1991,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.themoviedb.org/movie/464436,tagged from a published synopsis
+FILM-SRC-NFB-00062,The Learning Path,1991,form,Documentary,,https://www.themoviedb.org/movie/464436,recorded in Published
+FILM-SRC-NFB-00062,The Learning Path,1991,length,Feature,,https://www.themoviedb.org/movie/464436,recorded in Published
 FILM-SRC-NFB-00063,Hands of History,,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/507497,tagged from a published synopsis; primary theme
 FILM-SRC-NFB-00063,Hands of History,,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/507497,tagged from a published synopsis
 FILM-SRC-NFB-00063,Hands of History,,form,Documentary,,https://www.themoviedb.org/movie/507497,recorded in Published
@@ -1684,6 +1719,7 @@ Q20261115-98-F6,Looking at Edward Curtis in the Pacific Northwest,2018,form,Docu
 Q20261115-98-F6,Looking at Edward Curtis in the Pacific Northwest,2018,length,Short,,https://www.femfilm.ca/film_search.php?film=clements-looking&lang=e,recorded in Published
 Q20261115-98-F7,Red Snow,2019,form,Fiction,,https://bonesofcrows.com/the-movie/the-movie/production-team/marie-clements,recorded in Published
 Q20261115-98-F7,Red Snow,2019,length,Feature,,https://bonesofcrows.com/the-movie/the-movie/production-team/marie-clements,recorded in Published
+Q20261115-98-F8,Lay Down Your Heart,2022,language,English,stan1293,https://events.nfb.ca/wp-content/uploads/2024/06/NFB-Library-annual-program-2024.pdf#page=7,recorded in Published
 Q20261115-98-F8,Lay Down Your Heart,2022,theme,Kinship,Lives and Relations,https://www.nfb.ca/film/lay-down-your-heart/,tagged from a published synopsis; primary theme
 Q20261115-98-F8,Lay Down Your Heart,2022,theme,"Art, Craft and Making",Expression and Representation,https://www.nfb.ca/film/lay-down-your-heart/,tagged from a published synopsis
 Q20261115-98-F8,Lay Down Your Heart,2022,theme,Music and Performance,Expression and Representation,https://www.nfb.ca/film/lay-down-your-heart/,tagged from a published synopsis
@@ -1774,6 +1810,7 @@ RESEARCH-FILM-20261031-800-0021,Embers of Queer Joy,2025,language,English,stan12
 RESEARCH-FILM-20261031-800-0021,Embers of Queer Joy,2025,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/1498713,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0021,Embers of Queer Joy,2025,form,Experimental,,https://www.themoviedb.org/movie/1498713,recorded in Published
 RESEARCH-FILM-20261031-800-0021,Embers of Queer Joy,2025,length,Short,,https://www.themoviedb.org/movie/1498713,recorded in Published
+RESEARCH-FILM-20261031-800-0017,The Light Before the Sun,2024,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
 RESEARCH-FILM-20261031-800-0017,The Light Before the Sun,2024,theme,Health and Healing,Lives and Relations,https://blackbirdproductions.ca/the-light-before-the-sun,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0017,The Light Before the Sun,2024,form,Fiction,,https://blackbirdproductions.ca/the-light-before-the-sun,recorded in Published
 RESEARCH-FILM-20261031-800-0017,The Light Before the Sun,2024,length,Short,,https://blackbirdproductions.ca/the-light-before-the-sun,recorded in Published
@@ -1830,6 +1867,8 @@ DIR-0134-W1031-2,Finding Home,2013,theme,Kinship,Lives and Relations,https://www
 DIR-0134-W1031-2,Finding Home,2013,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/658029,tagged from a published synopsis
 DIR-0134-W1031-2,Finding Home,2013,form,Documentary,,https://www.themoviedb.org/movie/658029,recorded in Published
 DIR-0134-W1031-2,Finding Home,2013,length,Short,,https://www.themoviedb.org/movie/658029,recorded in Published
+DIR-0134-W1031-3,Slash/Back,2022,language,Inuktitut,east2534,https://www.tiff.no/en/film/4214bb6c-8fd5-4349-92b3-ff6714b71faf,recorded in Published
+DIR-0134-W1031-3,Slash/Back,2022,language,English,stan1293,https://www.tiff.no/en/film/4214bb6c-8fd5-4349-92b3-ff6714b71faf,recorded in Published
 DIR-0134-W1031-3,Slash/Back,2022,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/934194,tagged from a published synopsis; primary theme
 DIR-0134-W1031-3,Slash/Back,2022,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/934194,tagged from a published synopsis
 DIR-0134-W1031-3,Slash/Back,2022,form,Fiction,,https://www.themoviedb.org/movie/934194,recorded in Published
@@ -2096,6 +2135,7 @@ DIR-0149-F1,Touch Me,2013,theme,Residential and Boarding Schools,Knowledge and C
 DIR-0149-F1,Touch Me,2013,theme,Health and Healing,Lives and Relations,https://en.wikipedia.org/wiki/Skeena_Reece,tagged from a published synopsis
 DIR-0149-F1,Touch Me,2013,form,Experimental,,https://en.wikipedia.org/wiki/Skeena_Reece,recorded in Published
 DIR-0149-F1,Touch Me,2013,length,Short,,https://en.wikipedia.org/wiki/Skeena_Reece,recorded in Published
+FILM-0090,Le Dep,,language,French,stan1290,https://quebeccinema.ca/films/dep-le,recorded in Published
 FILM-0090,Le Dep,,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/361688,tagged from a published synopsis; primary theme
 FILM-0090,Le Dep,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/361688,tagged from a published synopsis
 FILM-0090,Le Dep,,form,Fiction,,https://www.themoviedb.org/movie/361688,recorded in Published
@@ -2130,9 +2170,11 @@ DIR-0152-F1,Sol,2014,length,Feature,,https://www.cinemapolitica.org/film/sol/,re
 DIR-0153-F1,MONSTR,2023,theme,"Art, Craft and Making",Expression and Representation,https://animatedobjects.ca/monstr/,tagged from a published synopsis; primary theme
 DIR-0153-F1,MONSTR,2023,form,Animation,,https://animatedobjects.ca/monstr/,recorded in Published
 DIR-0153-F1,MONSTR,2023,length,Short,,https://animatedobjects.ca/monstr/,recorded in Published
-FILM-0091,Nîpawistamâsowin: We Will Stand Up,,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://www.themoviedb.org/movie/597939,tagged from a published synopsis; primary theme
-FILM-0091,Nîpawistamâsowin: We Will Stand Up,,form,Documentary,,https://www.themoviedb.org/movie/597939,recorded in Published
-FILM-0091,Nîpawistamâsowin: We Will Stand Up,,length,Feature,,https://www.themoviedb.org/movie/597939,recorded in Published
+FILM-0091,Nîpawistamâsowin: We Will Stand Up,2019,language,Cree,cree1272,https://moviesthatmatter.nl/en/film/nipawistamasowin-we-will-stand-up/,recorded in Published
+FILM-0091,Nîpawistamâsowin: We Will Stand Up,2019,language,English,stan1293,https://moviesthatmatter.nl/en/film/nipawistamasowin-we-will-stand-up/,recorded in Published
+FILM-0091,Nîpawistamâsowin: We Will Stand Up,2019,theme,"Justice, Truth and Reconciliation",Sovereignty and Politics,https://www.themoviedb.org/movie/597939,tagged from a published synopsis; primary theme
+FILM-0091,Nîpawistamâsowin: We Will Stand Up,2019,form,Documentary,,https://www.themoviedb.org/movie/597939,recorded in Published
+FILM-0091,Nîpawistamâsowin: We Will Stand Up,2019,length,Feature,,https://www.themoviedb.org/movie/597939,recorded in Published
 RESEARCH-FILM-20261031-800-0001,Singing Back the Buffalo,2024,language,English,stan1293,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
 RESEARCH-FILM-20261031-800-0001,Singing Back the Buffalo,2024,theme,More-than-Human Relations,Land and Environment,https://www.themoviedb.org/movie/1265490,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-0001,Singing Back the Buffalo,2024,theme,Food Sovereignty,Land and Environment,https://www.themoviedb.org/movie/1265490,tagged from a published synopsis
@@ -2392,10 +2434,11 @@ Q20261115-953-F1,These Are My People...,1969,form,Documentary,,https://www.nfb.c
 Q20261115-953-F1,These Are My People...,1969,length,Short,,https://www.nfb.ca/film/these_are_my_people/,recorded in Published
 Q20261205-155-F1,The Other Side of the Ledger: An Indian View of the Hudson's Bay Company,1972,form,Documentary,,https://www.nfb.ca/film/other_side_of_the_ledger/,recorded in Published
 Q20261205-155-F1,The Other Side of the Ledger: An Indian View of the Hudson's Bay Company,1972,length,Short,,https://www.nfb.ca/film/other_side_of_the_ledger/,recorded in Published
-FILM-0096,Atanarjuat: The Fast Runner,,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/13245,tagged from a published synopsis; primary theme
-FILM-0096,Atanarjuat: The Fast Runner,,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/13245,tagged from a published synopsis
-FILM-0096,Atanarjuat: The Fast Runner,,form,Fiction,,https://www.themoviedb.org/movie/13245,recorded in Published
-FILM-0096,Atanarjuat: The Fast Runner,,length,Feature,,https://www.themoviedb.org/movie/13245,recorded in Published
+FILM-0096,Atanarjuat: The Fast Runner,2001,language,Inuktitut,east2534,https://www.nziff.co.nz/2001/archive/atanarjuat-the-fast-runner/,recorded in Published
+FILM-0096,Atanarjuat: The Fast Runner,2001,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/13245,tagged from a published synopsis; primary theme
+FILM-0096,Atanarjuat: The Fast Runner,2001,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/13245,tagged from a published synopsis
+FILM-0096,Atanarjuat: The Fast Runner,2001,form,Fiction,,https://www.themoviedb.org/movie/13245,recorded in Published
+FILM-0096,Atanarjuat: The Fast Runner,2001,length,Feature,,https://www.themoviedb.org/movie/13245,recorded in Published
 FILM-ADD-20261031-16,Uiksaringitara (Wrong Husband),2026,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/1267844,tagged from a published synopsis; primary theme
 FILM-ADD-20261031-16,Uiksaringitara (Wrong Husband),2026,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1267844,tagged from a published synopsis
 FILM-ADD-20261031-16,Uiksaringitara (Wrong Husband),2026,form,Fiction,,https://www.themoviedb.org/movie/1267844,recorded in Published
@@ -2411,6 +2454,8 @@ DIR-0165-W1031-4,Angiraq / Home,1994,length,Short,,https://s3.amazonaws.com/isum
 DIR-0165-W1031-5,Kivitoo: What They Thought of Us,2018,theme,Displacement and Migration,Sovereignty and Politics,https://en.wikipedia.org/wiki/Kivitoo:_What_They_Thought_of_Us,tagged from a published synopsis; primary theme
 DIR-0165-W1031-5,Kivitoo: What They Thought of Us,2018,theme,Memory and Oral History,Knowledge and Continuity,https://en.wikipedia.org/wiki/Kivitoo:_What_They_Thought_of_Us,tagged from a published synopsis
 DIR-0165-W1031-5,Kivitoo: What They Thought of Us,2018,form,Documentary,,https://en.wikipedia.org/wiki/Kivitoo:_What_They_Thought_of_Us,recorded in Published
+DIR-0165-W1031-6,One Day in the Life of Noah Piugattuk,2019,language,Inuktitut,east2534,https://www.tiff.no/en/film/6d095f53-f006-40c8-b5b4-04ccdcbd9db6,recorded in Published
+DIR-0165-W1031-6,One Day in the Life of Noah Piugattuk,2019,language,English,stan1293,https://www.tiff.no/en/film/6d095f53-f006-40c8-b5b4-04ccdcbd9db6,recorded in Published
 DIR-0165-W1031-6,One Day in the Life of Noah Piugattuk,2019,theme,Displacement and Migration,Sovereignty and Politics,https://www.themoviedb.org/movie/601199,tagged from a published synopsis; primary theme
 DIR-0165-W1031-6,One Day in the Life of Noah Piugattuk,2019,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.themoviedb.org/movie/601199,tagged from a published synopsis
 DIR-0165-W1031-6,One Day in the Life of Noah Piugattuk,2019,form,Fiction,,https://www.themoviedb.org/movie/601199,recorded in Published
@@ -2622,8 +2667,9 @@ FILM-0104,Mujeres Espiritu (Spirit Women),,length,Feature,,https://www.themovied
 FILM-0105,Ofrenda floral,2009,language,Spanish,stan1288,https://cinechile.cl/pelicula/ofrenda-floral/,recorded in Published
 FILM-0105,Ofrenda floral,2009,form,Documentary,,https://cinechile.cl/pelicula/ofrenda-floral/,recorded in Published
 FILM-0105,Ofrenda floral,2009,length,Short,,https://cinechile.cl/pelicula/ofrenda-floral/,recorded in Published
-FILM-0106,Retorno (Return),2009,form,Experimental,,https://vtape.org/video?vi=7885,recorded in Published
-FILM-0106,Retorno (Return),2009,length,Short,,https://vtape.org/video?vi=7885,recorded in Published
+FILM-0106,Retorno (Return),2009,theme,Music and Performance,Expression and Representation,https://www.cclm.cl/cineteca-nacional/programa-1-animaciones-y-experimentaciones/,tagged from a published synopsis; primary theme
+FILM-0106,Retorno (Return),2009,form,Experimental,,https://www.cclm.cl/cineteca-nacional/programa-1-animaciones-y-experimentaciones/,recorded in Published
+FILM-0106,Retorno (Return),2009,length,Short,,https://www.cclm.cl/cineteca-nacional/programa-1-animaciones-y-experimentaciones/,recorded in Published
 FILM-0107,Ilwen / The Earth Smells of Father,2013,language,Mapudungun,mapu1245,https://vtape.org/video?vi=7961,recorded in Published
 FILM-0107,Ilwen / The Earth Smells of Father,2013,language,Spanish,stan1288,https://vtape.org/video?vi=7961,recorded in Published
 FILM-0107,Ilwen / The Earth Smells of Father,2013,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/1241101?language=es-ES,tagged from a published synopsis; primary theme
@@ -2634,6 +2680,7 @@ FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,languag
 FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,language,Spanish,stan1288,https://vtape.org/video?vi=7888,recorded in Published
 FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/1241117?language=es-ES,tagged from a published synopsis; primary theme
 FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/1241117?language=es-ES,tagged from a published synopsis
+FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,form,Experimental,,https://www.themoviedb.org/movie/1241117?language=es-ES,recorded in Published
 FILM-0108,Kalül Trawün (Reunion del Cuerpo / Reunion of the Body),2012,length,Short,,https://www.themoviedb.org/movie/1241117?language=es-ES,recorded in Published
 FILM-0109,Kuifi ül / Sonido antiguo / Ancient Sound,2020,language,Mapudungun,mapu1245,https://vtape.org/video?vi=10268,recorded in Published
 FILM-0109,Kuifi ül / Sonido antiguo / Ancient Sound,2020,language,Spanish,stan1288,https://vtape.org/video?vi=10268,recorded in Published
@@ -2657,10 +2704,12 @@ Q20261114-96-F4,Lo clandestino del paisaje,2008,length,Short,,https://cinechile.
 Q20261114-96-F5,Mapocho Videopintura,2007,theme,Water,Land and Environment,https://cinechile.cl/pelicula/mapocho-videopintura/,tagged from a published synopsis; primary theme
 Q20261114-96-F5,Mapocho Videopintura,2007,form,Experimental,,https://cinechile.cl/pelicula/mapocho-videopintura/,recorded in Published
 Q20261114-96-F5,Mapocho Videopintura,2007,length,Short,,https://cinechile.cl/pelicula/mapocho-videopintura/,recorded in Published
+Q20261114-96-F6,Gente Pájaro,2007,language,Spanish,stan1288,https://cinechile.cl/pelicula/gente-pajaro/,recorded in Published
 Q20261114-96-F6,Gente Pájaro,2007,theme,Displacement and Migration,Sovereignty and Politics,https://cinechile.cl/pelicula/gente-pajaro/,tagged from a published synopsis; primary theme
 Q20261114-96-F6,Gente Pájaro,2007,theme,Urban Indigeneity,Lives and Relations,https://cinechile.cl/pelicula/gente-pajaro/,tagged from a published synopsis
 Q20261114-96-F6,Gente Pájaro,2007,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://cinechile.cl/pelicula/gente-pajaro/,tagged from a published synopsis
 Q20261114-96-F6,Gente Pájaro,2007,form,Experimental,,https://cinechile.cl/pelicula/gente-pajaro/,recorded in Published
+Q20261114-96-F6,Gente Pájaro,2007,length,Short,,https://cinechile.cl/pelicula/gente-pajaro/,recorded in Published
 Q20261114-96-F7,Vogos-Neoprén,2006,theme,Health and Healing,Lives and Relations,https://cinechile.cl/pelicula/vogos-neopren/,tagged from a published synopsis; primary theme
 Q20261114-96-F7,Vogos-Neoprén,2006,form,Animation,,https://cinechile.cl/pelicula/vogos-neopren/,recorded in Published
 Q20261114-96-F7,Vogos-Neoprén,2006,length,Short,,https://cinechile.cl/pelicula/vogos-neopren/,recorded in Published
@@ -2678,6 +2727,8 @@ Q20261114-96-F12,Palmer Cortez,2005,form,Animation,,https://cinechile.cl/persona
 Q20261114-96-F12,Palmer Cortez,2005,length,Short,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Animated short"""
 Q20261114-96-F13,Altrove semilla,2005,form,Experimental,,https://cinechile.cl/persona/francisco-huichaqueo/,recorded in Published
 Q20261114-96-F13,Altrove semilla,2005,length,Short,,https://cinechile.cl/persona/francisco-huichaqueo/,"normalised from the recorded form ""Experimental short"""
+Q20261114-96-F14,Cadenza,2005,language,Spanish,stan1288,https://cinechile.cl/pelicula/cadenza/,recorded in Published
+Q20261114-96-F14,Cadenza,2005,theme,"Art, Craft and Making",Expression and Representation,https://cinechile.cl/pelicula/cadenza/,tagged from a published synopsis; primary theme
 Q20261114-96-F14,Cadenza,2005,form,Experimental,,https://cinechile.cl/pelicula/cadenza/,recorded in Published
 Q20261114-96-F14,Cadenza,2005,length,Short,,https://cinechile.cl/pelicula/cadenza/,recorded in Published
 Q20261114-96-F15,Pájaro mudo,2004,language,Spanish,stan1288,https://cinechile.cl/pelicula/pajaro-mudo/,recorded in Published
@@ -3493,6 +3544,7 @@ DIR-0328-F1,Dulemas,2019,theme,Kinship,Lives and Relations,https://viaargentinac
 DIR-0328-F1,Dulemas,2019,theme,Memory and Oral History,Knowledge and Continuity,https://viaargentinaculturosa.com/?p=468,tagged from a published synopsis
 DIR-0328-F1,Dulemas,2019,form,Documentary,,https://viaargentinaculturosa.com/?p=468,recorded in Published
 DIR-0328-F1,Dulemas,2019,length,Short,,https://viaargentinaculturosa.com/?p=468,recorded in Published
+FILM-0221,Wiñaypacha (Eternity),2017,language,Aymara,nucl1667,https://clacs.berkeley.edu/wi%C3%B1aypacha-eternity,recorded in Published
 FILM-0221,Wiñaypacha (Eternity),2017,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/511425,tagged from a published synopsis; primary theme
 FILM-0221,Wiñaypacha (Eternity),2017,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/511425,tagged from a published synopsis
 FILM-0221,Wiñaypacha (Eternity),2017,form,Fiction,,https://www.themoviedb.org/movie/511425,recorded in Published
@@ -3588,6 +3640,7 @@ FILM-ADD-20261031-15,All My Love Thanks,2026,length,Short,,https://imaginenative
 Q20261203-98602-F1,Report,2015,theme,Music and Performance,Expression and Representation,https://americanart.si.edu/artwork/report-117713,tagged from a published synopsis; primary theme
 Q20261203-98602-F1,Report,2015,form,Experimental,,https://americanart.si.edu/artwork/report-117713,recorded in Published
 Q20261203-98602-F1,Report,2015,length,Short,,https://americanart.si.edu/artwork/report-117713,recorded in Published
+FILM-0226,Smoke Signals,1998,language,English,stan1293,https://www.filmfestival.be/en/film/smoke-signals,recorded in Published
 FILM-0226,Smoke Signals,1998,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/20862,tagged from a published synopsis; primary theme
 FILM-0226,Smoke Signals,1998,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/20862,tagged from a published synopsis
 FILM-0226,Smoke Signals,1998,form,Fiction,,https://www.themoviedb.org/movie/20862,recorded in Published
@@ -3757,15 +3810,20 @@ Q20261203-73080-F5,The Protector,,form,Documentary,,https://www.pbs.org/wned/war
 Q20261203-73080-F5,The Protector,,length,Short,,https://www.pbs.org/wned/warrior-tradition/bento-api/filer-file-download/88620/#page=2,recorded in Published
 DIR-0304-F1,Lakota Nation vs. United States,2022,form,Documentary,,https://tribecafilm.com/festival/archive/lakota-nation-vs-united-states-2022,recorded in Published
 DIR-0304-F1,Lakota Nation vs. United States,2022,length,Feature,,https://tribecafilm.com/festival/archive/lakota-nation-vs-united-states-2022,recorded in Published
+FILM-0231,Mud,2018,language,Diné (Navajo),nava1243,https://mothertongue.si.edu/2020-program.html,recorded in Published
+FILM-0231,Mud,2018,language,English,stan1293,https://mothertongue.si.edu/2020-program.html,recorded in Published
 FILM-0231,Mud,2018,theme,Health and Healing,Lives and Relations,https://vimeo.com/235483806,tagged from a published synopsis; primary theme
 FILM-0231,Mud,2018,theme,Kinship,Lives and Relations,https://vimeo.com/235483806,tagged from a published synopsis
 FILM-0231,Mud,2018,form,Fiction,,https://vimeo.com/235483806,recorded in Published
-FILM-0231,Mud,2018,length,Short,,https://www.shaandiin.com/about,"normalised from the recorded form ""Short"""
+FILM-0231,Mud,2018,length,Short,,https://vimeo.com/235483806,recorded in Published
+FILM-SRC-2023-00050,Long Line of Ladies,,language,English,stan1293,https://www.docnyc.net/film/shortlist-shorts-our-family-portrait/long-line-of-ladies/,recorded in Published
 FILM-SRC-2023-00050,Long Line of Ladies,,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/914265,tagged from a published synopsis; primary theme
 FILM-SRC-2023-00050,Long Line of Ladies,,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/914265,tagged from a published synopsis
 FILM-SRC-2023-00050,Long Line of Ladies,,theme,Memory and Oral History,Knowledge and Continuity,https://www.themoviedb.org/movie/914265,tagged from a published synopsis
 FILM-SRC-2023-00050,Long Line of Ladies,,form,Documentary,,https://www.themoviedb.org/movie/914265,recorded in Published
 FILM-SRC-2023-00050,Long Line of Ladies,,length,Short,,https://www.themoviedb.org/movie/914265,recorded in Published
+FILM-0263,"maɬni – towards the ocean, towards the shore",2020,language,Chinuk Wawa,chin1492,https://www.sfmoma.org/event/sky-hopinka-film-screening/,recorded in Published
+FILM-0263,"maɬni – towards the ocean, towards the shore",2020,language,English,stan1293,https://www.sfmoma.org/event/sky-hopinka-film-screening/,recorded in Published
 FILM-0263,"maɬni – towards the ocean, towards the shore",2020,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/655520,tagged from a published synopsis; primary theme
 FILM-0263,"maɬni – towards the ocean, towards the shore",2020,form,Experimental,,https://www.themoviedb.org/movie/655520,recorded in Published
 FILM-0263,"maɬni – towards the ocean, towards the shore",2020,length,Feature,,https://www.themoviedb.org/movie/655520,recorded in Published
@@ -3938,8 +3996,10 @@ Q20261204-75-F14,SISKYAVI - The place of Chasms,1991,theme,"Archives, Museums an
 Q20261204-75-F14,SISKYAVI - The place of Chasms,1991,theme,"Art, Craft and Making",Expression and Representation,https://www.eai.org/titles/siskyavi-the-place-of-chasms,tagged from a published synopsis
 Q20261204-75-F14,SISKYAVI - The place of Chasms,1991,form,Hybrid,,https://www.eai.org/titles/siskyavi-the-place-of-chasms,recorded in Published
 Q20261204-75-F14,SISKYAVI - The place of Chasms,1991,length,Short,,https://www.eai.org/titles/siskyavi-the-place-of-chasms,recorded in Published
-FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,form,Documentary,,,"normalised from the recorded form ""Short documentary"""
-FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,length,Short,,,"normalised from the recorded form ""Short documentary"""
+FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,theme,Collective and Community Media,Expression and Representation,https://ifnotusthenwho.me/films/los-ninos-yekwana-filman-su-mundo/,tagged from a published synopsis; primary theme
+FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,theme,Youth,Lives and Relations,https://ifnotusthenwho.me/films/los-ninos-yekwana-filman-su-mundo/,tagged from a published synopsis
+FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,form,Documentary,,https://ifnotusthenwho.me/films/los-ninos-yekwana-filman-su-mundo/,recorded in Published
+FILM-0248,Los Niños Yekwana Filman Su Mundo,2021,length,Short,,https://ifnotusthenwho.me/films/los-ninos-yekwana-filman-su-mundo/,recorded in Published
 FILM-0249,Dijaawa Wotunnöi – La Historia Ancestral de Dijaawa,2017,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://realizadorestzikin.org/muesta/muestra-2019,tagged from a published synopsis; primary theme
 FILM-0249,Dijaawa Wotunnöi – La Historia Ancestral de Dijaawa,2017,theme,More-than-Human Relations,Land and Environment,https://realizadorestzikin.org/muesta/muestra-2019,tagged from a published synopsis
 FILM-0249,Dijaawa Wotunnöi – La Historia Ancestral de Dijaawa,2017,form,Animation,,https://realizadorestzikin.org/muesta/muestra-2019,recorded in Published
@@ -4014,6 +4074,8 @@ Q20261113-88-F1,Bannaba (Beyond),,theme,Music and Performance,Expression and Rep
 Q20261113-88-F1,Bannaba (Beyond),,form,Documentary,,https://www.firelightmedia.tv/articles/firelight-media-announces-2026-recipients-for-the-william-greaves-research-development-fund,recorded in Published
 FILM-0251,Territory,2023,form,Documentary,,https://www.torontomu.ca/alumni/news-and-stories/2023/12/2023-a-year-of-remarkable-alumni-achievements/,"normalised from the recorded form ""Short documentary"""
 FILM-0251,Territory,2023,length,Short,,https://www.torontomu.ca/alumni/news-and-stories/2023/12/2023-a-year-of-remarkable-alumni-achievements/,"normalised from the recorded form ""Short documentary"""
+FILM-0271,Drunktown’s Finest,2014,language,Diné (Navajo),nava1243,https://www.presenceautochtone.ca/archives/2014/en/2014/movies/drunktown-s-finest.html,recorded in Published
+FILM-0271,Drunktown’s Finest,2014,language,English,stan1293,https://www.presenceautochtone.ca/archives/2014/en/2014/movies/drunktown-s-finest.html,recorded in Published
 FILM-0271,Drunktown’s Finest,2014,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/248384,tagged from a published synopsis; primary theme
 FILM-0271,Drunktown’s Finest,2014,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/248384,tagged from a published synopsis
 FILM-0271,Drunktown’s Finest,2014,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/248384,tagged from a published synopsis
@@ -5560,6 +5622,7 @@ NEW-a0c5fd50f188-WORK-1,The Prince and the Pauper,2025,language,English,stan1293
 NEW-a0c5fd50f188-WORK-1,The Prince and the Pauper,2025,theme,Kinship,Lives and Relations,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,tagged from a published synopsis; primary theme
 NEW-a0c5fd50f188-WORK-1,The Prince and the Pauper,2025,form,Fiction,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
 NEW-a0c5fd50f188-WORK-1,The Prince and the Pauper,2025,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-unveils-its-2026-programming/,recorded in Published
+FILM-SRC-2023-00012,Headdress,,language,English,stan1293,https://filmpittsburgh.org/films/headdress,recorded in Published
 FILM-SRC-2023-00012,Headdress,,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.themoviedb.org/movie/1061325,tagged from a published synopsis; primary theme
 FILM-SRC-2023-00012,Headdress,,theme,LGBTQIA2S,Lives and Relations,https://www.themoviedb.org/movie/1061325,tagged from a published synopsis
 FILM-SRC-2023-00012,Headdress,,form,Fiction,,https://www.themoviedb.org/movie/1061325,recorded in Published
@@ -5962,6 +6025,7 @@ Q20261205-99-F52,The Fight,2017,form,Documentary,,https://engelsizfestival.com/e
 Q20261205-99-F52,The Fight,2017,length,Short,,https://engelsizfestival.com/en/movie/the-fight,recorded in Published
 Q20261205-99-F54,Prison X – Chapter 1: The Devil & The Sun,2021,form,Animation,,https://www.marchedufilm.com/projects/prison-x-chapter-1-the-devil-and-the-sun/,recorded in Published
 Q20261205-99-F54,Prison X – Chapter 1: The Devil & The Sun,2021,length,Short,,https://www.marchedufilm.com/projects/prison-x-chapter-1-the-devil-and-the-sun/,recorded in Published
+SAB2-20261014-a167facb5a9c-WORK-01,Pakucha,2021,language,Aymara,nucl1667,https://www.westlakeidf.com/en/movie/899,recorded in Published
 SAB2-20261014-a167facb5a9c-WORK-01,Pakucha,2021,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/956506,tagged from a published synopsis; primary theme
 SAB2-20261014-a167facb5a9c-WORK-01,Pakucha,2021,theme,More-than-Human Relations,Land and Environment,https://www.themoviedb.org/movie/956506,tagged from a published synopsis
 SAB2-20261014-a167facb5a9c-WORK-01,Pakucha,2021,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/956506,tagged from a published synopsis
@@ -6051,6 +6115,7 @@ BETA30-20261106-F29,"Matuna, la sombra del guerrero",2020,theme,Cosmology and Or
 BETA30-20261106-F29,"Matuna, la sombra del guerrero",2020,theme,Youth,Lives and Relations,https://www.retinalatina.org/peliculas/matuna-la-sombra-del-guerrero-rafael-mojica/,tagged from a published synopsis
 BETA30-20261106-F29,"Matuna, la sombra del guerrero",2020,form,Fiction,,https://www.retinalatina.org/peliculas/matuna-la-sombra-del-guerrero-rafael-mojica/,recorded in Published
 BETA30-20261106-F29,"Matuna, la sombra del guerrero",2020,length,Short,,https://www.retinalatina.org/peliculas/matuna-la-sombra-del-guerrero-rafael-mojica/,recorded in Published
+BETA30-20261106-F30,"Ushui, la luna y el trueno",2019,language,Damana (Wiwa),mala1522,https://www.retinalatina.org/peliculas/ushui/,recorded in Published
 BETA30-20261106-F30,"Ushui, la luna y el trueno",2019,theme,Women and Gender,Lives and Relations,https://www.retinalatina.org/peliculas/ushui/,tagged from a published synopsis; primary theme
 BETA30-20261106-F30,"Ushui, la luna y el trueno",2019,theme,Elders and Knowledge,Knowledge and Continuity,https://www.retinalatina.org/peliculas/ushui/,tagged from a published synopsis
 BETA30-20261106-F30,"Ushui, la luna y el trueno",2019,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://www.retinalatina.org/peliculas/ushui/,tagged from a published synopsis
@@ -6398,7 +6463,9 @@ RESEARCH-FILM-20261031-800-NEW-348,An Ode For Leviticus,2024,language,English,st
 RESEARCH-FILM-20261031-800-NEW-348,An Ode For Leviticus,2024,theme,Health and Healing,Lives and Relations,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-800-NEW-348,An Ode For Leviticus,2024,form,Fiction,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
 RESEARCH-FILM-20261031-800-NEW-348,An Ode For Leviticus,2024,length,Short,,https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/,recorded in Published
-Q20261114-23-F1,Becoming Buffalo,2025,length,Short,,https://hyperallergic.com/celebrate-indigenous-cinema-and-storytelling-with-free-short-films/,recorded in Published
+Q20261114-23-F1,Becoming Buffalo,2025,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.lashortsfest.com/august-11-program-63,tagged from a published synopsis; primary theme
+Q20261114-23-F1,Becoming Buffalo,2025,form,Fiction,,https://www.lashortsfest.com/august-11-program-63,recorded in Published
+Q20261114-23-F1,Becoming Buffalo,2025,length,Short,,https://www.lashortsfest.com/august-11-program-63,recorded in Published
 Q20261204-99-F1,Lumbeeland,2023,language,English,stan1293,https://www.rednationff.com/lumbeeland/,recorded in Published
 Q20261204-99-F1,Lumbeeland,2023,theme,Kinship,Lives and Relations,https://www.honeyheadfilms.com/all-the-things/lumbeeland,tagged from a published synopsis; primary theme
 Q20261204-99-F1,Lumbeeland,2023,theme,Health and Healing,Lives and Relations,https://www.honeyheadfilms.com/all-the-things/lumbeeland,tagged from a published synopsis
@@ -6600,6 +6667,8 @@ BETA30B-20261107-F27,Blocus 138,2012,theme,Resistance Movements,Sovereignty and 
 BETA30B-20261107-F27,Blocus 138,2012,theme,Land Defense,Land and Environment,https://quebeccinema.ca/films/blocus-138-la-resistance-innue,tagged from a published synopsis
 BETA30B-20261107-F27,Blocus 138,2012,form,Documentary,,https://quebeccinema.ca/films/blocus-138-la-resistance-innue,recorded in Published
 BETA30B-20261107-F27,Blocus 138,2012,length,Short,,https://quebeccinema.ca/films/blocus-138-la-resistance-innue,recorded in Published
+BETA30B-20261107-F28,Manitushiss,2022,language,Innu-aimun,mont1268,https://2022.ridm.ca/en/films/manitushiss,recorded in Published
+BETA30B-20261107-F28,Manitushiss,2022,language,French,stan1290,https://2022.ridm.ca/en/films/manitushiss,recorded in Published
 BETA30B-20261107-F28,Manitushiss,2022,theme,More-than-Human Relations,Land and Environment,https://2022.ridm.ca/en/films/manitushiss,tagged from a published synopsis; primary theme
 BETA30B-20261107-F28,Manitushiss,2022,theme,Music and Performance,Expression and Representation,https://2022.ridm.ca/en/films/manitushiss,tagged from a published synopsis
 BETA30B-20261107-F28,Manitushiss,2022,length,Short,,https://2022.ridm.ca/en/films/manitushiss,recorded in Published
@@ -7370,6 +7439,8 @@ NEW-af9802b816c1-WORK-1,Inuk Woman City Blues,2002,theme,Women and Gender,Lives 
 NEW-af9802b816c1-WORK-1,Inuk Woman City Blues,2002,theme,Health and Healing,Lives and Relations,https://www.themoviedb.org/movie/437524,tagged from a published synopsis
 NEW-af9802b816c1-WORK-1,Inuk Woman City Blues,2002,form,Documentary,,https://www.themoviedb.org/movie/437524,recorded in Published
 NEW-af9802b816c1-WORK-1,Inuk Woman City Blues,2002,length,Short,,https://www.themoviedb.org/movie/437524,recorded in Published
+NEW-562efc43b2dc-WORK-1,Anori,2018,language,Kalaallisut,kala1399,https://nordische-filmtage.de/en/programm/movie/view/2019/9056.html,recorded in Published
+NEW-562efc43b2dc-WORK-1,Anori,2018,language,English,stan1293,https://nordische-filmtage.de/en/programm/movie/view/2019/9056.html,recorded in Published
 NEW-562efc43b2dc-WORK-1,Anori,2018,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://www.themoviedb.org/movie/574156,tagged from a published synopsis; primary theme
 NEW-562efc43b2dc-WORK-1,Anori,2018,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/574156,tagged from a published synopsis
 NEW-562efc43b2dc-WORK-1,Anori,2018,form,Fiction,,https://www.themoviedb.org/movie/574156,recorded in Published
@@ -8187,9 +8258,12 @@ NEW-39933aa2c662-QM69c560,Los niños del Mezquite,,theme,Environmental Change,La
 NEW-39933aa2c662-QM69c560,Los niños del Mezquite,,theme,More-than-Human Relations,Land and Environment,https://moreliafilmfest.com/iv-laboratorio-de-desarrollo-de-proyectos-para-cineastas-indigenas-y-afrodescendientes,tagged from a published synopsis
 NEW-39933aa2c662-QM69c560,Los niños del Mezquite,,form,Animation,,https://moreliafilmfest.com/iv-laboratorio-de-desarrollo-de-proyectos-para-cineastas-indigenas-y-afrodescendientes,recorded in Published
 NEW-39933aa2c662-QM69c560,Los niños del Mezquite,,length,Feature,,https://moreliafilmfest.com/iv-laboratorio-de-desarrollo-de-proyectos-para-cineastas-indigenas-y-afrodescendientes,recorded in Published
+BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,language,Quechua,quec1387,https://peru.alestfestival.com/peliculas-2024-1/%C3%A9rase-una-vez-en-los-andes,recorded in Published
+BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,language,Spanish,stan1288,https://peru.alestfestival.com/peliculas-2024-1/%C3%A9rase-una-vez-en-los-andes,recorded in Published
 BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,theme,Women and Gender,Lives and Relations,https://dafo.cultura.pe/cinerobles/erase-una-vez-en-los-andes-en-la-sala-armando-robles-godoy,tagged from a published synopsis; primary theme
 BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,theme,State Violence and Genocide,Sovereignty and Politics,https://dafo.cultura.pe/cinerobles/erase-una-vez-en-los-andes-en-la-sala-armando-robles-godoy,tagged from a published synopsis
-BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,length,Feature,,https://dafo.cultura.pe/cinerobles/erase-una-vez-en-los-andes-en-la-sala-armando-robles-godoy,"normalised from the recorded form ""Feature"""
+BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,form,Fiction,,https://dafo.cultura.pe/cinerobles/erase-una-vez-en-los-andes-en-la-sala-armando-robles-godoy,recorded in Published
+BETA-T1101-PER-01-F1,Érase una vez en los Andes,2023,length,Feature,,https://dafo.cultura.pe/cinerobles/erase-una-vez-en-los-andes-en-la-sala-armando-robles-godoy,recorded in Published
 BETA30-20261106-F04,Teloneras,2019,theme,Women and Gender,Lives and Relations,https://cineaparte.com/p/1874/teloneras,tagged from a published synopsis; primary theme
 BETA30-20261106-F04,Teloneras,2019,theme,Music and Performance,Expression and Representation,https://cineaparte.com/p/1874/teloneras,tagged from a published synopsis
 BETA30-20261106-F04,Teloneras,2019,form,Documentary,,https://cineaparte.com/p/1874/teloneras,recorded in Published

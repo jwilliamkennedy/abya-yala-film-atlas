@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 30
+    "films": 31
    },
    {
     "label": "Atikamekw",
@@ -191,7 +191,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 27
+    "films": 36
    },
    {
     "label": "Plains Cree",
@@ -247,7 +247,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 14
+    "films": 16
    },
    {
     "label": "Garifuna",
@@ -275,7 +275,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 4
+    "films": 5
    },
    {
     "label": "Hän",
@@ -303,7 +303,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 39
+    "films": 43
    },
    {
     "label": "Iñupiaq",
@@ -331,7 +331,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Kichwa",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 588
+    "films": 613
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 158
+    "films": 162
    },
    {
     "label": "Portuguese",
@@ -527,7 +527,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 50
+    "films": 54
    },
    {
     "label": "Vietnamese",
@@ -555,7 +555,7 @@
     "note": "Credits name Aymara without a variety; aym is the ISO macrolanguage code",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 14
+    "films": 17
    },
    {
     "label": "Mapudungun",
@@ -639,7 +639,7 @@
     "note": "Glottolog separates the pidgin and the creolized Grand Ronde variety (chin1272); credits do not say which",
     "region": "North America",
     "region_basis": "region by hand: Glottolog gives no coordinates (Pacific Northwest)",
-    "films": 1
+    "films": 2
    },
    {
     "label": "Shuar",
@@ -695,7 +695,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 3
+    "films": 4
    },
    {
     "label": "Huave",
@@ -723,7 +723,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 14
+    "films": 15
    },
    {
     "label": "Quechua",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 18
+    "films": 20
    },
    {
     "label": "German",
@@ -765,7 +765,35 @@
      "name": "Miguel Hilari"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.visionsdureel.ch/en/film/2019/compania/"
+    },
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.visionsdureel.ch/en/film/2019/compania/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.visionsdureel.ch/en/film/2019/compania/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "More-than-Human Relations"
@@ -3828,14 +3856,24 @@
   },
   "FILM-0061": {
    "title": "Fire Song",
-   "year": null,
+   "year": 2015,
    "makers": [
     {
      "id": "DIR-0058",
      "name": "Adam Garnet Jones"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.frameline.org/films/frameline40/fire-song"
+    }
+   ],
    "themes": [
     "LGBTQIA2S",
     "Kinship",
@@ -3923,7 +3961,17 @@
      "name": "Alanis Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://canfilmday.ca/film/honour-to-senator-murray-sinclair/"
+    }
+   ],
    "themes": [
     "Justice, Truth and Reconciliation",
     "Residential and Boarding Schools"
@@ -3989,7 +4037,26 @@
      "name": "Alanis Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.presenceautochtone.ca/archives/2020/en/node/3753.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.presenceautochtone.ca/archives/2020/en/node/3753.html"
+    }
+   ],
    "themes": [
     "Justice, Truth and Reconciliation",
     "Health and Healing",
@@ -4000,8 +4067,8 @@
     "Lives and Relations",
     "Sovereignty and Politics"
    ],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Feature"
   },
   "MIRROR-FILMOGRAPHY-20261107-053": {
    "title": "Our People Will Be Healed",
@@ -4012,7 +4079,26 @@
      "name": "Alanis Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://downloads.ctfassets.net/22n7d68fswlw/3Bk5TqTMmsSoOcmc2MKEK8/c5e8d1d53e3be7f44b6280f177f44862/2017_Festival_Programme_Book.pdf#page=53"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://downloads.ctfassets.net/22n7d68fswlw/3Bk5TqTMmsSoOcmc2MKEK8/c5e8d1d53e3be7f44b6280f177f44862/2017_Festival_Programme_Book.pdf#page=53"
+    }
+   ],
    "themes": [
     "Youth"
    ],
@@ -4020,8 +4106,8 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Feature"
   },
   "MIRROR-FILMOGRAPHY-20261107-054": {
    "title": "We Can't Make the Same Mistake Twice",
@@ -4055,7 +4141,26 @@
      "name": "Alanis Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://tv.apple.com/us/movie/trick-or-treaty/umc.cmc.63vwzsm8f13nkhwxfxdx58v3d"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://tv.apple.com/us/movie/trick-or-treaty/umc.cmc.63vwzsm8f13nkhwxfxdx58v3d"
+    }
+   ],
    "themes": [
     "Sovereignty and Self-Determination",
     "Land Defense",
@@ -4067,7 +4172,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "MIRROR-FILMOGRAPHY-20261107-056": {
    "title": "Hi-Ho Mistahey!",
@@ -6273,7 +6378,35 @@
      "name": "Caroline Monnet"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2022-program.html"
+    }
+   ],
    "themes": [
     "Sovereignty and Self-Determination"
    ],
@@ -6476,7 +6609,17 @@
      "name": "Christine Welsh"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vpl.bibliocommons.com/v2/record/S38C1970776"
+    }
+   ],
    "themes": [
     "MMIWG2S",
     "Women and Gender"
@@ -6585,7 +6728,26 @@
      "name": "Christopher Auchter"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Haida",
+     "as_credited": "Haida",
+     "glottocode": "haid1248",
+     "iso639_3": "hai",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://docs.afi.com/2020/short-films-2020/now-is-the-time/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://docs.afi.com/2020/short-films-2020/now-is-the-time/"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Memory and Oral History"
@@ -7417,7 +7579,26 @@
      "name": "Danis Goulet"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.berlinale.de/en/2021/programme/202103899.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.berlinale.de/en/2021/programme/202103899.html"
+    }
+   ],
    "themes": [
     "State Violence and Genocide",
     "Kinship"
@@ -8380,10 +8561,42 @@
      "name": "Gail Maurice"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ontariocreates.ca/uploads/about-us/eng/annual-report/oc_annualeportr22english-final.pdf#page=14"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -9906,7 +10119,26 @@
      "name": "Jennie Williams"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://events.nfb.ca/events/ottawa-public-library-indigenous-film-festival/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://events.nfb.ca/events/ottawa-public-library-indigenous-film-festival/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -10172,14 +10404,33 @@
   },
   "FILM-SRC-2023-00008": {
    "title": "WaaPaKe",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "DIR-0107",
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://yukonfilmsociety.com/schedule/WaaPaKe-2nd-Screening"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://yukonfilmsociety.com/schedule/WaaPaKe-2nd-Screening"
+    }
+   ],
    "themes": [
     "Residential and Boarding Schools",
     "Health and Healing",
@@ -11286,7 +11537,17 @@
      "name": "Lisa Jackson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://violatorfilms.com/savage"
+    }
+   ],
    "themes": [
     "Residential and Boarding Schools",
     "Kinship"
@@ -11666,14 +11927,33 @@
   },
   "FILM-SRC-NFB-00062": {
    "title": "The Learning Path",
-   "year": null,
+   "year": 1991,
    "makers": [
     {
      "id": "DIR-0119",
      "name": "Loretta Todd"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://docuseek2.com/if-path"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://docuseek2.com/if-path"
+    }
+   ],
    "themes": [
     "Sovereignty and Self-Determination",
     "Elders and Knowledge",
@@ -12298,7 +12578,17 @@
      "name": "Marie Clements"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://events.nfb.ca/wp-content/uploads/2024/06/NFB-Library-annual-program-2024.pdf#page=7"
+    }
+   ],
    "themes": [
     "Kinship",
     "Art, Craft and Making",
@@ -12817,7 +13107,17 @@
      "name": "Michael Greyeyes"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/"
+    }
+   ],
    "themes": [
     "Health and Healing"
    ],
@@ -13206,7 +13506,26 @@
      "name": "Nyla Innuksuk"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://www.tiff.no/en/film/4214bb6c-8fd5-4349-92b3-ff6714b71faf"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.tiff.no/en/film/4214bb6c-8fd5-4349-92b3-ff6714b71faf"
+    }
+   ],
    "themes": [
     "Youth",
     "Women and Gender"
@@ -14976,7 +15295,17 @@
      "name": "Sonia Bonspille Boileau"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://quebeccinema.ca/films/dep-le"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Kinship"
@@ -15177,14 +15506,33 @@
   },
   "FILM-0091": {
    "title": "Nîpawistamâsowin: We Will Stand Up",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "DIR-0154",
      "name": "Tasha Hubbard"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://moviesthatmatter.nl/en/film/nipawistamasowin-we-will-stand-up/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://moviesthatmatter.nl/en/film/nipawistamasowin-we-will-stand-up/"
+    }
+   ],
    "themes": [
     "Justice, Truth and Reconciliation"
    ],
@@ -17052,14 +17400,24 @@
   },
   "FILM-0096": {
    "title": "Atanarjuat: The Fast Runner",
-   "year": null,
+   "year": 2001,
    "makers": [
     {
      "id": "DIR-0165",
      "name": "Zacharias Kunuk"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://www.nziff.co.nz/2001/archive/atanarjuat-the-fast-runner/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "Kinship"
@@ -17168,7 +17526,26 @@
      "name": "Zacharias Kunuk"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://www.tiff.no/en/film/6d095f53-f006-40c8-b5b4-04ccdcbd9db6"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.tiff.no/en/film/6d095f53-f006-40c8-b5b4-04ccdcbd9db6"
+    }
+   ],
    "themes": [
     "Displacement and Migration",
     "Sovereignty and Self-Determination"
@@ -18578,9 +18955,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -18664,7 +19045,7 @@
     "Expression and Representation",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Experimental",
    "length": "Short"
   },
   "FILM-0109": {
@@ -18851,7 +19232,17 @@
      "name": "Francisco Huichaqueo Pérez"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/gente-pajaro/"
+    }
+   ],
    "themes": [
     "Displacement and Migration",
     "Urban Indigeneity",
@@ -18864,7 +19255,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Experimental",
-   "length": null
+   "length": "Short"
   },
   "Q20261114-96-F7": {
    "title": "Vogos-Neoprén",
@@ -19005,10 +19396,24 @@
      "name": "Francisco Huichaqueo Pérez"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/cadenza/"
+    }
+   ],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -24639,7 +25044,17 @@
      "name": "Óscar Catacora"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://clacs.berkeley.edu/wi%C3%B1aypacha-eternity"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Kinship"
@@ -25281,7 +25696,17 @@
      "name": "Chris Eyre"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.filmfestival.be/en/film/smoke-signals"
+    }
+   ],
    "themes": [
     "Kinship",
     "Memory and Oral History"
@@ -26468,7 +26893,26 @@
      "name": "Shaandiin Tome"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://mothertongue.si.edu/2020-program.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mothertongue.si.edu/2020-program.html"
+    }
+   ],
    "themes": [
     "Health and Healing",
     "Kinship"
@@ -26489,7 +26933,17 @@
      "name": "Shaandiin Tome"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.docnyc.net/film/shortlist-shorts-our-family-portrait/long-line-of-ladies/"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Youth",
@@ -26512,7 +26966,26 @@
      "name": "Sky Hopinka"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Chinuk Wawa",
+     "as_credited": "Chinuk Wawa",
+     "glottocode": "chin1492",
+     "iso639_3": "chn",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.sfmoma.org/event/sky-hopinka-film-screening/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.sfmoma.org/event/sky-hopinka-film-screening/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -27662,9 +28135,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Collective and Community Media",
+    "Youth"
+   ],
+   "primary_theme": "Collective and Community Media",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -28214,7 +28693,26 @@
      "name": "Sydney Freeland"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.presenceautochtone.ca/archives/2014/en/2014/movies/drunktown-s-finest.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.presenceautochtone.ca/archives/2014/en/2014/movies/drunktown-s-finest.html"
+    }
+   ],
    "themes": [
     "Youth",
     "LGBTQIA2S",
@@ -38770,7 +39268,17 @@
      "name": "Tai Leclaire"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmpittsburgh.org/films/headdress"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes",
     "LGBTQIA2S"
@@ -41449,7 +41957,17 @@
      "name": "Tito Catacora"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.westlakeidf.com/en/movie/899"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "More-than-Human Relations",
@@ -42016,7 +42534,17 @@
      "name": "Rafael Mojica Gil"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Damana (Wiwa)",
+     "as_credited": "Damana (Wiwa)",
+     "glottocode": "mala1522",
+     "iso639_3": "mbp",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/ushui/"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "Elders and Knowledge",
@@ -44199,10 +44727,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261204-99-F1": {
@@ -45598,7 +46130,26 @@
      "name": "Réal Junior Leblanc"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://2022.ridm.ca/en/films/manitushiss"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://2022.ridm.ca/en/films/manitushiss"
+    }
+   ],
    "themes": [
     "More-than-Human Relations",
     "Music and Performance"
@@ -51089,7 +51640,26 @@
      "name": "Pipaluk Kreutzmann Jørgensen"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Kalaallisut",
+     "as_credited": "Kalaallisut",
+     "glottocode": "kala1399",
+     "iso639_3": "kal",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://nordische-filmtage.de/en/programm/movie/view/2019/9056.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://nordische-filmtage.de/en/programm/movie/view/2019/9056.html"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories",
     "Women and Gender"
@@ -56703,7 +57273,26 @@
      "name": "Rómulo Sulca Ricra"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://peru.alestfestival.com/peliculas-2024-1/%C3%A9rase-una-vez-en-los-andes"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://peru.alestfestival.com/peliculas-2024-1/%C3%A9rase-una-vez-en-los-andes"
+    }
+   ],
    "themes": [
     "Women and Gender",
     "State Violence and Genocide"
@@ -56713,7 +57302,7 @@
     "Lives and Relations",
     "Sovereignty and Politics"
    ],
-   "form": null,
+   "form": "Fiction",
    "length": "Feature"
   },
   "BETA30-20261106-F04": {
