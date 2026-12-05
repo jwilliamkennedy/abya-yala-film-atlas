@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3917,
- "film_entries": 3917,
+ "films_on_public_map": 3940,
+ "film_entries": 3940,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 506
+    "films": 510
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 104
+    "films": 105
    },
    {
     "label": "Portuguese",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 9
+    "films": 10
    },
    {
     "label": "German",
@@ -84965,6 +84965,26 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261204-23-F2": {
+   "title": "Red Girl Rising",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261203-61404",
+     "name": "Kim Stadfeld"
+    },
+    {
+     "id": "Q20261204-23",
+     "name": "Faith Leone Howe"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261203-61405-F1": {
    "title": "Bridges To The North",
    "year": 2023,
@@ -88875,6 +88895,416 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261204-17-F1": {
+   "title": "Kaashkitamaashoo",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-17",
+     "name": "Chantelle Marie Anderson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261204-17-F2": {
+   "title": "Chasing Tears",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261204-17",
+     "name": "Chantelle Marie Anderson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261204-17-F3": {
+   "title": "Just Ask",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261204-17",
+     "name": "Chantelle Marie Anderson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261204-18-F1": {
+   "title": "Sister, Daughter",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261204-18",
+     "name": "Nathaniel Arcand"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.nordamerika-filmfestival.com/portfolio-items/sister-daughter"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": null
+  },
+  "Q20261204-18-F2": {
+   "title": "As the Bannock Burns",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261204-18",
+     "name": "Nathaniel Arcand"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/AstheBannockBurns"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261204-19-F1": {
+   "title": "KAPU: Sacred Hawaiian Burials",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-19",
+     "name": "Keoni Kealoha Alvarez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-04-F1": {
+   "title": "Magic on the Water",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261204-04",
+     "name": "Tracey Kim Bonneau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-05-F1": {
+   "title": "Red Running into Love",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-05",
+     "name": "Natalie Benally"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261204-20-F1": {
+   "title": "Green Fees: the Evolution of the Kanawaki Lease",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261204-20",
+     "name": "Gage Karahkwí:io Diabo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-22-F1": {
+   "title": "Wachikua (Nuestra historia)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261204-22",
+     "name": "Aranaga Epieyu"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-15-F1": {
+   "title": "A Warm Darkness",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-15",
+     "name": "Jeffrey Gibson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261204-23-F1": {
+   "title": "The Nature of Healing",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-23",
+     "name": "Faith Leone Howe"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/the-nature-of-healing/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261204-24-F1": {
+   "title": "Out of Exile",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261204-24",
+     "name": "Kyle Kauwika Harris"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261204-31-F1": {
+   "title": "The Four Quarters",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "Q20261204-31",
+     "name": "James Lujan"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
+  },
+  "Q20261204-42-F1": {
+   "title": "THE HDDEN PEOPLE",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261204-42",
+     "name": "Jay Reed"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-44-F1": {
+   "title": "Not Forgotten",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-44",
+     "name": "Jeremiah Sampson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-48-F1": {
+   "title": "A HISTÓRIA SE REPETE: Povos Indígenas e Covid 19",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261204-48",
+     "name": "Jéssica Tupinambá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-53-F1": {
+   "title": "Stickball: The Little Brother of War",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261204-53",
+     "name": "Mark D. Williams"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-53-F2": {
+   "title": "The Journey of Tiak Hikiya Ohoyo (Standing Pine Women)",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-53",
+     "name": "Mark D. Williams"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261204-53-F3": {
+   "title": "Lady Red Warriors",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261204-53",
+     "name": "Mark D. Williams"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-53-F4": {
+   "title": "Carly Buckets",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-53",
+     "name": "Mark D. Williams"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-58-F1": {
+   "title": "Komer Ñawi - a message from Adela",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261204-58",
+     "name": "Adela Yucra Torres"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/KomerNawi-amessagefromAdela"
+    },
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://filmfreeway.com/KomerNawi-amessagefromAdela"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/KomerNawi-amessagefromAdela"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
