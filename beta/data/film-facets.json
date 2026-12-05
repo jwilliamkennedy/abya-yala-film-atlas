@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4265,
- "film_entries": 4265,
+ "films_on_public_map": 4301,
+ "film_entries": 4301,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 137
+    "films": 138
    },
    {
     "label": "Portuguese",
@@ -527,7 +527,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 43
+    "films": 44
    },
    {
     "label": "Vietnamese",
@@ -723,7 +723,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 12
+    "films": 13
    },
    {
     "label": "Quechua",
@@ -9112,6 +9112,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-203-F1": {
+   "title": "Keyanaw Tatuskhatamak",
+   "year": 1987,
+   "makers": [
+    {
+     "id": "DIR-0095",
+     "name": "Gil Cardinal"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "FILM-0076": {
    "title": "Edge of the Knife",
    "year": null,
@@ -13740,6 +13756,22 @@
   "Q20261205-172-F2": {
    "title": "A Bentwood Box",
    "year": 1985,
+   "makers": [
+    {
+     "id": "DIR-0143",
+     "name": "Sandra Sunrising Osawa"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-207-F1": {
+   "title": "In the Heart of Big Mountain",
+   "year": 1988,
    "makers": [
     {
      "id": "DIR-0143",
@@ -23392,7 +23424,17 @@
      "name": "Teófila Palafox Herranz"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/1995.pdf#page=3"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Women and Gender",
@@ -23404,7 +23446,7 @@
     "Knowledge and Continuity",
     "Lives and Relations"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261126-142-F1": {
@@ -53452,6 +53494,38 @@
    "form": "Fiction",
    "length": "Feature"
   },
+  "Q20261205-196-F1": {
+   "title": "Awakening",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "NEW-320ac617fe30",
+     "name": "Norman Patrick Brown"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-196-F2": {
+   "title": "The Beauty Way of Life",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "NEW-320ac617fe30",
+     "name": "Norman Patrick Brown"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "NEW-1df461cd9fc4-WORK-1": {
    "title": "Legacy of Exiled NDNz",
    "year": null,
@@ -53670,6 +53744,70 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-205-F1": {
+   "title": "Hoʻāla Hou—A Look to the Future",
+   "year": 1987,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-205-F2": {
+   "title": "Contemporary Hawaiian Artists",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-205-F5": {
+   "title": "Kapu Kaʻū",
+   "year": 1988,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-205-F6": {
+   "title": "The West Beach Story",
+   "year": 1987,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "NEW-4988d5a14960-WORK-1": {
    "title": "Field Recording",
@@ -80994,22 +81132,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "QM-bf43bec742-F1": {
-   "title": "Being Prepared",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "QM-bf43bec742",
-     "name": "Carol Kunnuk"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "LEAD-20261031-0056-F1": {
    "title": "Moments of a Glacier",
    "year": 2024,
@@ -84003,6 +84125,22 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261205-206-F1": {
+   "title": "Art History: A Century of Modern Art",
+   "year": 1988,
+   "makers": [
+    {
+     "id": "Q20261203-94",
+     "name": "Carol Patton Cornsilk"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
   },
   "Q20261203-31-F1": {
    "title": "Venciendo el miedo",
@@ -95877,6 +96015,22 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261205-194-F5": {
+   "title": "Inuktitut Christmas Games",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-162",
+     "name": "Pitaloosie Saila"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261205-163-F1": {
    "title": "New Photos",
    "year": 1973,
@@ -96319,6 +96473,54 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261205-194-F1": {
+   "title": "Attempted Adultery and Rejected Love",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-181",
+     "name": "Timmun Alariaq"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-194-F2": {
+   "title": "Dancers",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-181",
+     "name": "Timmun Alariaq"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-194-F3": {
+   "title": "Pictures",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-181",
+     "name": "Timmun Alariaq"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261205-182-F1": {
    "title": "The legend of the Sapputjuat River",
    "year": 1973,
@@ -96383,6 +96585,22 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261205-194-F4": {
+   "title": "That's Funny",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-182",
+     "name": "Mathew Joanasie"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261205-185-F1": {
    "title": "The Strength of Life",
    "year": 1984,
@@ -96413,6 +96631,393 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": null
+  },
+  "Q20261205-191-F1": {
+   "title": "Floreo en Guallatire",
+   "year": 1982,
+   "makers": [
+    {
+     "id": "Q20261205-191",
+     "name": "Manuel Mamani Mamani"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-191-F2": {
+   "title": "Pachallampe en Pachama",
+   "year": 1982,
+   "makers": [
+    {
+     "id": "Q20261205-191",
+     "name": "Manuel Mamani Mamani"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-192-F1": {
+   "title": "A Man Walking & Running on the Ground",
+   "year": 1975,
+   "makers": [
+    {
+     "id": "Q20261205-192",
+     "name": "Aoudla Pudlat"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-193-F1": {
+   "title": "The Seal Crawling on the Ice",
+   "year": 1973,
+   "makers": [
+    {
+     "id": "Q20261205-193",
+     "name": "Etulu Etidloie"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-195-F1": {
+   "title": "Pira",
+   "year": 1972,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-195-F2": {
+   "title": "Explendor do Martírio",
+   "year": 1974,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261205-195-F3": {
+   "title": "Maré",
+   "year": 1974,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F4": {
+   "title": "Rocinha Brasil 77",
+   "year": 1977,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F5": {
+   "title": "Cinemação Curtametralha",
+   "year": 1978,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F6": {
+   "title": "Associação dos Moradores do Guararapes",
+   "year": 1979,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F7": {
+   "title": "Concentração",
+   "year": 1979,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F8": {
+   "title": "Cinemas Fechados",
+   "year": 1980,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F9": {
+   "title": "ABC, Brasil",
+   "year": 1981,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F10": {
+   "title": "Contradições Urbanas",
+   "year": 1981,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-195-F11": {
+   "title": "O Muro",
+   "year": 1986,
+   "makers": [
+    {
+     "id": "Q20261205-195",
+     "name": "Sérgio Péo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-197-F1": {
+   "title": "Techqua Ikachi, Land – Mein Leben",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "Q20261205-197",
+     "name": "James Danaqyumptewa"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-198-F1": {
+   "title": "...And Woman Wove It in a Basket",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "Q20261205-198",
+     "name": "Nettie Jackson Kuneki"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-199-F1": {
+   "title": "Hopi Prayer for Peace",
+   "year": 1987,
+   "makers": [
+    {
+     "id": "Q20261205-199",
+     "name": "Maggi Banner"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-200-F1": {
+   "title": "Colliding Worlds",
+   "year": 1980,
+   "makers": [
+    {
+     "id": "Q20261205-200",
+     "name": "Orie Medicinebull"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-201-F1": {
+   "title": "Abijévis",
+   "year": 1988,
+   "makers": [
+    {
+     "id": "Q20261205-201",
+     "name": "André Dudemaine"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-202-F1": {
+   "title": "Pakatakan (La route des portages)",
+   "year": 1990,
+   "makers": [
+    {
+     "id": "Q20261205-202",
+     "name": "Eddy Malenfant"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.lisa.fflch.usp.br/node/1518"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.lisa.fflch.usp.br/node/1518"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-202-F2": {
+   "title": "E Uassiuian (Quand j’étais jeune)",
+   "year": 1987,
+   "makers": [
+    {
+     "id": "Q20261205-202",
+     "name": "Eddy Malenfant"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Music Video",
+   "length": "Short"
+  },
+  "Q20261205-204-F1": {
+   "title": "Submetropolitanos",
+   "year": 1990,
+   "makers": [
+    {
+     "id": "Q20261205-204",
+     "name": "Pablo Gaytán Santiago"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
    "length": null
   }
  }

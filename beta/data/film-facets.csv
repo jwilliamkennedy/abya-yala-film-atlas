@@ -1885,6 +1885,8 @@ DIR-0143-W1031-5,Maria Tallchief,2007,length,Feature,,https://upstreamvideos.com
 Q20261205-172-F1,The Native American Series,1974,length,Series,,https://nwfilmforum.org/films/indigenous-showcase-sandy-osawa-retrospective/,"normalised from the recorded form ""Television series"""
 Q20261205-172-F2,A Bentwood Box,1985,form,Documentary,,https://www.cinema.ucla.edu/events/this-may-be-the-last-time-2014-a-bentwood-box-1985-2014-12-13/,recorded in Published
 Q20261205-172-F2,A Bentwood Box,1985,length,Short,,https://www.cinema.ucla.edu/events/this-may-be-the-last-time-2014-a-bentwood-box-1985-2014-12-13/,recorded in Published
+Q20261205-207-F1,In the Heart of Big Mountain,1988,form,Documentary,,https://historyisaweapon.com/dinn/words/rhetdimna.html,recorded in Published
+Q20261205-207-F1,In the Heart of Big Mountain,1988,length,Short,,https://historyisaweapon.com/dinn/words/rhetdimna.html,recorded in Published
 FILM-0086,Inendi,,language,English,stan1293,https://en.wikipedia.org/wiki/Inendi,recorded in Published
 FILM-0086,Inendi,,theme,Residential and Boarding Schools,Knowledge and Continuity,https://en.wikipedia.org/wiki/Inendi,tagged from a published synopsis; primary theme
 FILM-0086,Inendi,,theme,Elders and Knowledge,Knowledge and Continuity,https://en.wikipedia.org/wiki/Inendi,tagged from a published synopsis
@@ -3256,9 +3258,11 @@ FILM-0203,La vida de una familia ikoods = Leaw amangoch tinden nop ikoods,1987,t
 FILM-0203,La vida de una familia ikoods = Leaw amangoch tinden nop ikoods,1987,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/721384,tagged from a published synopsis
 FILM-0203,La vida de una familia ikoods = Leaw amangoch tinden nop ikoods,1987,form,Hybrid,,https://www.themoviedb.org/movie/721384,recorded in Published
 FILM-0203,La vida de una familia ikoods = Leaw amangoch tinden nop ikoods,1987,length,Short,,https://www.themoviedb.org/movie/721384,recorded in Published
+FILM-B25B-08,Ollas de San Marcos,1992,language,Spanish,stan1288,https://americanindian.si.edu/sites/1/files/pdf/festival/1995.pdf#page=3,recorded in Published
 FILM-B25B-08,Ollas de San Marcos,1992,theme,"Art, Craft and Making",Expression and Representation,https://www.themoviedb.org/movie/776409,tagged from a published synopsis; primary theme
 FILM-B25B-08,Ollas de San Marcos,1992,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/776409,tagged from a published synopsis
 FILM-B25B-08,Ollas de San Marcos,1992,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/776409,tagged from a published synopsis
+FILM-B25B-08,Ollas de San Marcos,1992,form,Documentary,,https://www.themoviedb.org/movie/776409,recorded in Published
 FILM-B25B-08,Ollas de San Marcos,1992,length,Short,,https://www.themoviedb.org/movie/776409,recorded in Published
 FILM-0206,La Baláhna,2022,theme,Women and Gender,Lives and Relations,https://www.themoviedb.org/movie/914266,tagged from a published synopsis; primary theme
 FILM-0206,La Baláhna,2022,form,Fiction,,https://www.themoviedb.org/movie/914266,recorded in Published
@@ -7637,6 +7641,10 @@ Q20261205-153-F5,Waimānalo Eviction,1985,length,Short,,https://factcheck.afp.co
 Q20261205-153-F6,Pacific Sound Waves,1986,length,Feature,,https://www.moma.org/d/pdfs/W1siZiIsIjIwMjMvMDMvMDcvNXAzcXVnaW05ZF9rd19wM180X3Rha2Vhd2F5X2ZpbmFsXzIzXzIucGRmIl1d/kw_p3%204_takeaway_final_23-2.pdf?sha=88e9d839606a9225#page=14,recorded in Published
 Q20261205-205-F4,Puhipau,1982,form,Documentary,,https://oiwi.tv/puhipau/,recorded in Published
 Q20261205-205-F4,Puhipau,1982,length,Short,,https://oiwi.tv/puhipau/,recorded in Published
+Q20261205-205-F5,Kapu Kaʻū,1988,form,Documentary,,https://oiwi.tv/kapu-ka%CA%BBu/,recorded in Published
+Q20261205-205-F5,Kapu Kaʻū,1988,length,Feature,,https://oiwi.tv/kapu-ka%CA%BBu/,recorded in Published
+Q20261205-205-F6,The West Beach Story,1987,form,Documentary,,https://pacificislandsmonthly.com/articles/1988-01-01-nla.obj-338212220/014-island-film-comes-of-age.html,recorded in Published
+Q20261205-205-F6,The West Beach Story,1987,length,Feature,,https://pacificislandsmonthly.com/articles/1988-01-01-nla.obj-338212220/014-island-film-comes-of-age.html,recorded in Published
 Q20261203-98001-F1,I'm the Main Character,2026,theme,Music and Performance,Expression and Representation,https://www.youtube.com/watch?v=Lf0dLvRjvXk,tagged from a published synopsis; primary theme
 Q20261203-98001-F1,I'm the Main Character,2026,form,Animation,,https://www.youtube.com/watch?v=Lf0dLvRjvXk,recorded in Published
 Q20261203-98001-F1,I'm the Main Character,2026,length,Short,,https://www.youtube.com/watch?v=Lf0dLvRjvXk,recorded in Published
@@ -11282,8 +11290,6 @@ QM-96d05df39b-F1,"Unakuluk, dear little one",2005,form,Documentary,,https://vtap
 QM-96d05df39b-F1,"Unakuluk, dear little one",2005,length,Feature,,https://vtape.org/artist?ai=663,recorded in Published
 QM-23d1cb1b81-F1,Una semilla de Ara Pyau,2017,form,Documentary,,https://economis.com.ar/finaliza-el-ciclo-de-cine-mbya-guarani-contado-por-sus-protagonistas/,recorded in Published
 QM-23d1cb1b81-F1,Una semilla de Ara Pyau,2017,length,Short,,https://economis.com.ar/finaliza-el-ciclo-de-cine-mbya-guarani-contado-por-sus-protagonistas/,recorded in Published
-QM-bf43bec742-F1,Being Prepared,2021,form,Documentary,,https://www.cbc.ca/news/canada/north/inuk-filmmaker-carol-kunnuk-nunavut-documentary-1.6249793,recorded in Published
-QM-bf43bec742-F1,Being Prepared,2021,length,Short,,https://www.cbc.ca/news/canada/north/inuk-filmmaker-carol-kunnuk-nunavut-documentary-1.6249793,recorded in Published
 LEAD-20261031-0056-F1,Moments of a Glacier,2024,form,Experimental,,https://flute-buffalo-l4wg.squarespace.com/sermit-joklar,recorded in Published
 LEAD-20261031-0056-F1,Moments of a Glacier,2024,length,Short,,https://flute-buffalo-l4wg.squarespace.com/sermit-joklar,recorded in Published
 Q20261203-64503-F1,Always Moving,2026,form,Animation,,https://www.scandinaviahouse.org/event/the-ground-beneath-our-feet-halt-um-meg-always-moving-west-nordic-film-days/,recorded in Published
@@ -11715,6 +11721,7 @@ Q20261203-53-F2,Indian Country Diaries: A Seat at the Drum,2006,theme,Urban Indi
 Q20261203-53-F2,Indian Country Diaries: A Seat at the Drum,2006,theme,Displacement and Migration,Sovereignty and Politics,https://visionmakermedia.org/film-library/indian-country-diaries-a-seat-at-the-drum/,tagged from a published synopsis
 Q20261203-53-F2,Indian Country Diaries: A Seat at the Drum,2006,form,Documentary,,https://visionmakermedia.org/film-library/indian-country-diaries-a-seat-at-the-drum/,recorded in Published
 Q20261203-53-F2,Indian Country Diaries: A Seat at the Drum,2006,length,Feature,,https://visionmakermedia.org/film-library/indian-country-diaries-a-seat-at-the-drum/,recorded in Published
+Q20261205-206-F1,Art History: A Century of Modern Art,1988,length,Series,,https://ket-uploads-education-ga.s3.amazonaws.com/wp-content/uploads/arthistory1.pdf#page=1,"normalised from the recorded form ""Educational television series"""
 Q20261203-31-F1,Venciendo el miedo,2004,language,Aymara,nucl1667,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=7,recorded in Published
 Q20261203-31-F1,Venciendo el miedo,2004,language,Spanish,stan1288,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=7,recorded in Published
 Q20261203-31-F1,Venciendo el miedo,2004,theme,Women and Gender,Lives and Relations,https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=7,tagged from a published synopsis; primary theme
@@ -13297,6 +13304,8 @@ Q20261205-161-F3,Rat Art,1990,form,Experimental,,https://www.vtape.org/wp-conten
 Q20261205-161-F3,Rat Art,1990,length,Short,,https://www.vtape.org/wp-content/uploads/2011/10/Of-the-MomentIn-the-Moment.pdf#page=16,recorded in Published
 Q20261205-162-F1,Good Day for Hunting,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-162-F1,Good Day for Hunting,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F5,Inuktitut Christmas Games,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F5,Inuktitut Christmas Games,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-163-F1,New Photos,1973,form,Experimental,,https://feheleyfinearts.com/itee-pootoogook-itees-kinngait/,recorded in Published
 Q20261205-163-F1,New Photos,1973,length,Short,,https://feheleyfinearts.com/itee-pootoogook-itees-kinngait/,recorded in Published
 Q20261205-164-F1,Do Indians Shave?,1972,form,Documentary,,https://www.moma.org/calendar/events/11501,recorded in Published
@@ -13346,6 +13355,12 @@ Q20261205-181-F2,The Birth of Kayak,1973,form,Animation,,https://blog.nfb.ca/blo
 Q20261205-181-F2,The Birth of Kayak,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-181-F3,Wolf and Caribou,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-181-F3,Wolf and Caribou,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F1,Attempted Adultery and Rejected Love,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F1,Attempted Adultery and Rejected Love,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F2,Dancers,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F2,Dancers,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F3,Pictures,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F3,Pictures,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-182-F1,The legend of the Sapputjuat River,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-182-F1,The legend of the Sapputjuat River,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-182-F2,We can’t stay in one piece,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
@@ -13354,5 +13369,47 @@ Q20261205-182-F3,Something Else,1973,form,Animation,,https://blog.nfb.ca/blog/20
 Q20261205-182-F3,Something Else,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-182-F4,Shaman,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-182-F4,Shaman,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F4,That's Funny,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-194-F4,That's Funny,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
 Q20261205-185-F1,The Strength of Life,1984,form,Documentary,,https://www.law.berkeley.edu/library/resources/isbn9780873400626.pdf#page=513,recorded in Published
 Q20261205-185-F1,The Strength of Life,1984,length,Short,,https://www.law.berkeley.edu/library/resources/isbn9780873400626.pdf#page=513,recorded in Published
+Q20261205-192-F1,A Man Walking & Running on the Ground,1975,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-192-F1,A Man Walking & Running on the Ground,1975,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-193-F1,The Seal Crawling on the Ice,1973,form,Animation,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-193-F1,The Seal Crawling on the Ice,1973,length,Short,,https://blog.nfb.ca/blog/2025/09/09/the-forgotten-reels-of-nunavuts-animation-workshop-the-legacy/,recorded in Published
+Q20261205-195-F2,Explendor do Martírio,1974,form,Experimental,,https://periodicos.uff.br/abarca/article/download/72013/41756#page=12,recorded in Published
+Q20261205-195-F2,Explendor do Martírio,1974,length,Short,,https://periodicos.uff.br/abarca/article/download/72013/41756#page=12,recorded in Published
+Q20261205-195-F3,Maré,1974,form,Documentary,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-195-F3,Maré,1974,length,Short,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-195-F4,Rocinha Brasil 77,1977,form,Documentary,,https://curtadoc.com.br/curta/cotidiano/rocinha-brasil-77/,recorded in Published
+Q20261205-195-F4,Rocinha Brasil 77,1977,length,Short,,https://curtadoc.com.br/curta/cotidiano/rocinha-brasil-77/,recorded in Published
+Q20261205-195-F5,Cinemação Curtametralha,1978,form,Documentary,,https://static.ccbb.com.br/site-prod/2021/06/MFL201110.pdf#page=96,recorded in Published
+Q20261205-195-F5,Cinemação Curtametralha,1978,length,Short,,https://static.ccbb.com.br/site-prod/2021/06/MFL201110.pdf#page=96,recorded in Published
+Q20261205-195-F6,Associação dos Moradores do Guararapes,1979,form,Documentary,,https://curtadoc.com.br/curta/povosidentidade/associacao-dos-moradores-do-guararapes/,recorded in Published
+Q20261205-195-F6,Associação dos Moradores do Guararapes,1979,length,Short,,https://curtadoc.com.br/curta/povosidentidade/associacao-dos-moradores-do-guararapes/,recorded in Published
+Q20261205-195-F7,Concentração,1979,form,Documentary,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-195-F7,Concentração,1979,length,Short,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-195-F8,Cinemas Fechados,1980,form,Documentary,,https://www.gov.br/ctav/pt-br/preservacao-e-difusao/passarela-4-programa-de-filmes,recorded in Published
+Q20261205-195-F8,Cinemas Fechados,1980,length,Short,,https://www.gov.br/ctav/pt-br/preservacao-e-difusao/passarela-4-programa-de-filmes,recorded in Published
+Q20261205-195-F9,"ABC, Brasil",1981,form,Documentary,,https://bases.cinemateca.org.br/cgi-bin/wxis.exe/iah/?IsisScript=iah%2Fiah.xis&base=FILMOGRAFIA&exprSearch=ID%3D029912&format=detailed.pft&lang=p&nextAction=lnk,recorded in Published
+Q20261205-195-F9,"ABC, Brasil",1981,length,Short,,https://bases.cinemateca.org.br/cgi-bin/wxis.exe/iah/?IsisScript=iah%2Fiah.xis&base=FILMOGRAFIA&exprSearch=ID%3D029912&format=detailed.pft&lang=p&nextAction=lnk,recorded in Published
+Q20261205-195-F10,Contradições Urbanas,1981,form,Documentary,,https://imaginariodigital.org.br/visoes-perifericas/2016/programacao/mostras,recorded in Published
+Q20261205-195-F10,Contradições Urbanas,1981,length,Short,,https://imaginariodigital.org.br/visoes-perifericas/2016/programacao/mostras,recorded in Published
+Q20261205-195-F11,O Muro,1986,form,Fiction,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-195-F11,O Muro,1986,length,Short,,https://cinemaalternativorj.uff.br/sergio-peo/,recorded in Published
+Q20261205-197-F1,"Techqua Ikachi, Land – Mein Leben",1989,form,Documentary,,https://www.arsenal-berlin.de/en/cinema/film-screening/5531/,recorded in Published
+Q20261205-197-F1,"Techqua Ikachi, Land – Mein Leben",1989,length,Feature,,https://www.arsenal-berlin.de/en/cinema/film-screening/5531/,recorded in Published
+Q20261205-198-F1,...And Woman Wove It in a Basket,1989,form,Documentary,,https://www.vasulka.org/archive/ExhFest6/WomenDirctChair/calendar91.pdf#page=6,recorded in Published
+Q20261205-198-F1,...And Woman Wove It in a Basket,1989,length,Feature,,https://www.vasulka.org/archive/ExhFest6/WomenDirctChair/calendar91.pdf#page=6,recorded in Published
+Q20261205-199-F1,Hopi Prayer for Peace,1987,form,Documentary,,https://bioneers.org/wp-content/uploads/2017/11/Bioneers-Conference-Brochure-1997.pdf#page=15,recorded in Published
+Q20261205-200-F1,Colliding Worlds,1980,form,Documentary,,https://seis.ucla.edu/event/colliding-worlds-restoring-orie-medicinebulls-1980-ucla-student-film/,recorded in Published
+Q20261205-200-F1,Colliding Worlds,1980,length,Short,,https://seis.ucla.edu/event/colliding-worlds-restoring-orie-medicinebulls-1980-ucla-student-film/,recorded in Published
+Q20261205-201-F1,Abijévis,1988,form,Fiction,,https://festivalcinema.ca/en/film/abijevis/,recorded in Published
+Q20261205-201-F1,Abijévis,1988,length,Short,,https://festivalcinema.ca/en/film/abijevis/,recorded in Published
+Q20261205-202-F1,Pakatakan (La route des portages),1990,language,Innu-aimun,mont1268,https://www.lisa.fflch.usp.br/node/1518,recorded in Published
+Q20261205-202-F1,Pakatakan (La route des portages),1990,language,French,stan1290,https://www.lisa.fflch.usp.br/node/1518,recorded in Published
+Q20261205-202-F1,Pakatakan (La route des portages),1990,form,Documentary,,https://www.bed.bzh/sites/default/files/2022-07/c.v_eddylonget_filmo.pdf#page=3,recorded in Published
+Q20261205-202-F1,Pakatakan (La route des portages),1990,length,Short,,https://www.bed.bzh/sites/default/files/2022-07/c.v_eddylonget_filmo.pdf#page=3,recorded in Published
+Q20261205-202-F2,E Uassiuian (Quand j’étais jeune),1987,form,Music Video,,https://www.bed.bzh/sites/default/files/2022-07/c.v_eddylonget_filmo.pdf#page=3,recorded in Published
+Q20261205-202-F2,E Uassiuian (Quand j’étais jeune),1987,length,Short,,https://www.bed.bzh/sites/default/files/2022-07/c.v_eddylonget_filmo.pdf#page=3,recorded in Published
+Q20261205-204-F1,Submetropolitanos,1990,form,Documentary,,https://www.yaconic.com/en/mexican-punk-cinema-1980s-mexico-city/,recorded in Published
