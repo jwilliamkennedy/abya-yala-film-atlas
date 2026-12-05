@@ -748,7 +748,7 @@ let hoverShown='';
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
     live.on('zoomend',()=>updateClusters());live.on('moveend',e=>{if(!e?.atlasDrift)updateThumbs();});
     live.on('moveend',e=>{if(!liveReady||e?.atlasDrift)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
-    installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameHidden=[];nameHideKey='';labelBase=labelBaseAtStart();const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
+    installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameChosenId=null;nameFar=null;if(chosenMarker){chosenMarker.remove();chosenMarker=null;}nameHidden=[];nameHideKey='';labelBase=labelBaseAtStart();const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
      const show=()=>{frame=0;const e=pend;if(!e)return;if(e.originalEvent?.target?.closest?.('.globe-map-thumb-anchor')){tip.hidden=true;return;}const xy=[wrap(e.lngLat.lng),e.lngLat.lat],named=gatherMode?null:nameLandAt(e.point),land=gatherMode?null:(landAt(xy)||named);live.getCanvas().style.cursor=land?'pointer':'';hoverLand(land&&land.id!==targetPrimary?land.id:'');if(!land){tip.hidden=true;return;}{const n=cinemaStats(matchingFilms(land.id)).films,films=n?n+(n===1?' film':' films'):'',onName=!!(named&&named.id===land.id);if(onName&&!films){tip.hidden=true;return;}tip.textContent=onName?films:land.name+(films?' · '+films:'');}tip.style.transform=`translate(${Math.round(e.point.x+14)}px,${Math.round(e.point.y+12)}px)`;tip.hidden=false;};
      live.on('mousemove',e=>{pend=e;if(!frame)frame=requestAnimationFrame(show);});live.on('mouseout',()=>{pend=null;tip.hidden=true;hoverLand('');live.getCanvas().style.cursor='';});live.on('movestart',e=>{if(e?.atlasDrift)return;tip.hidden=true;hoverLand('');});}
@@ -1494,12 +1494,23 @@ function namesUnderStills(){
  clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,500);
 }
 // The chosen place's name alone takes the ochre and is placed first, so it is never the one a neighbour's name pushes out. (The 'focus' flag marks every place near the centre, not the one chosen.)
-let namePrimaryId=null;
-function namePrimary(force=false){if(!namesOn||!liveReady||!live||nightOn)return;const id=(!encounterClosed&&targetPrimary)||'';if(!force&&id===namePrimaryId)return;namePrimaryId=id;
- const is=['==',['get','land'],id];try{
-  for(const l of ['cinema-names','indigenous-names'])if(live.getLayer(l)){live.setPaintProperty(l,'text-color',id?['case',is,'#ffd074','#fbf8ee']:'#fbf8ee');live.setPaintProperty(l,'text-halo-width',id?['case',is,2.2,1.5]:1.5);}
-  if(live.getLayer('cinema-names'))live.setLayoutProperty('cinema-names','symbol-sort-key',id?['case',is,-1,NAME_ORDER]:NAME_ORDER);
-  if(live.getLayer('indigenous-names'))live.setLayoutProperty('indigenous-names','symbol-sort-key',id?['case',is,0,1]:1);}catch{}}
+let namePrimaryId=null,nameChosenId=null,nameFar=null,chosenMarker=null;
+// The chosen place's name stands above the map as lettering of the page's own (5 Dec): larger, in the lighter ochre, in the site's serif.
+// Up to zoom 6.5 the map's own name for that place is drawn clear beneath it; closer in, where the names change layer, the lettering goes and the map's name takes the ochre itself.
+// Only colours change on the map: nothing here asks it to lay its names out again beyond the order it already kept.
+const NAME_CLEAR='rgba(0,0,0,0)',NAME_HALO='rgba(10,16,22,.86)',NAME_INK='#fbf8ee',NAME_LIT='#ffd074';
+function namePrimary(force=false){if(!namesOn||!liveReady||!live)return;const far=live.getZoom()<6.5;
+ {const want=(!nightOn&&!encounterClosed&&targetPrimary)||'';
+  if(want!==nameChosenId){nameChosenId=want;if(chosenMarker){chosenMarker.remove();chosenMarker=null;}const p=want&&pointById.get(want);
+   if(p&&mlLib?.Marker){const e=el('div','globe-name-chosen'),name=String(p.name||''),cut=name.indexOf(' (');e.setAttribute('aria-hidden','true');e.append(el('span',null,cut>0?name.slice(0,cut):name));if(cut>0)e.append(el('i',null,name.slice(cut)));chosenMarker=new mlLib.Marker({element:e,anchor:'center'}).setLngLat(p.coord).addTo(live);chosenMarker.atlasFar=null;}}
+  if(chosenMarker&&chosenMarker.atlasFar!==far){chosenMarker.atlasFar=far;chosenMarker.getElement().style.visibility=far?'':'hidden';}}
+ if(nightOn)return;const id=(!encounterClosed&&targetPrimary)||'';if(!force&&id===namePrimaryId&&far===nameFar)return;const moved=force||id!==namePrimaryId;namePrimaryId=id;nameFar=far;
+ const is=['==',['get','land'],id],lettered=!!(id&&far&&chosenMarker);try{
+  for(const l of ['cinema-names','indigenous-names','indigenous-regional-names'])if(live.getLayer(l)){
+   live.setPaintProperty(l,'text-color',!id?NAME_INK:lettered?['case',is,NAME_CLEAR,NAME_INK]:l==='indigenous-regional-names'?NAME_INK:['case',is,NAME_LIT,NAME_INK]);
+   live.setPaintProperty(l,'text-halo-color',lettered?['case',is,NAME_CLEAR,NAME_HALO]:NAME_HALO);}
+  if(moved){if(live.getLayer('cinema-names'))live.setLayoutProperty('cinema-names','symbol-sort-key',id?['case',is,-1,NAME_ORDER]:NAME_ORDER);
+   if(live.getLayer('indigenous-names'))live.setLayoutProperty('indigenous-names','symbol-sort-key',id?['case',is,0,1]:1);}}catch{}}
 function nameLandAt(pt,reach=3){if(!namesOn||!liveReady||!live)return null;try{const f=live.queryRenderedFeatures([[pt.x-reach,pt.y-reach],[pt.x+reach,pt.y+reach]],{layers:NAME_LAYERS.filter(id=>live.getLayer(id))}).find(f=>byId.has(f.properties.land)&&matchingFilms(f.properties.land).length);return f?byId.get(f.properties.land):null;}catch{return null;}}
 function nodeStyle(name){if(!liveReady||!live)return false;const make=NODE_STYLES[name];
  for(const id of ['cinema-light','cinema-glow','cinema-count','cinema-names','indigenous-names','indigenous-regional-names','theme-weave-nodes','theme-weave-halo'])if(!nodeDefaults[id]){nodeDefaults[id]={};}

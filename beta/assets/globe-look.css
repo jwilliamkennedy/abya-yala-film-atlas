@@ -59,3 +59,9 @@ html body #atlas-rotational-globe.globe-seating .globe-map-thumb{opacity:0!impor
  html body #atlas-rotational-globe:not(#_) .globe-view-tools button,html body #atlas-rotational-globe:not(#_) .globe-zoom button{background:var(--p-bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
  html body #atlas-rotational-globe:not(#_) .globe-footer #globe-attribution,html body #atlas-rotational-globe:not(#_) .globe-footer .globe-map-sources{background:var(--p-ground);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* The chosen place's name: lettering above the map, larger, in the lighter ochre. */
+.globe-name-chosen{pointer-events:none;max-width:11em;text-align:center;white-space:normal;font:400 17.5px/1.15 var(--ui-serif,'Noto Serif',Georgia,serif);letter-spacing:.01em;color:#ffd074;text-shadow:0 0 2px rgba(10,16,22,.95),0 0 5px rgba(10,16,22,.85),0 1px 1px rgba(10,16,22,.9)}
+.globe-name-chosen i{font-size:.82em}
+html.motion-ok .globe-name-chosen span,html.motion-ok .globe-name-chosen i{animation:globe-name-in .3s ease both}
+@keyframes globe-name-in{from{opacity:0}to{opacity:1}}
