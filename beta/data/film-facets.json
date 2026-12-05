@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4484,
- "film_entries": 4484,
+ "films_on_public_map": 4480,
+ "film_entries": 4480,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 159
+    "films": 158
    },
    {
     "label": "Portuguese",
@@ -100873,32 +100873,6 @@
    "form": "Hybrid",
    "length": "Short"
   },
-  "Q20261204-70-F1": {
-   "title": "Sentir Kapanawa",
-   "year": 2019,
-   "makers": [
-    {
-     "id": "Q20261204-70",
-     "name": "Adán Vargas Pacaya"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://dafo.cultura.pe/cinerobles/cine-en-lenguas-originarias-en-la-sala-de-cine-armando-robles-godoy"
-    }
-   ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261204-71-F1": {
    "title": "Rao Jonibo / Hombres medicina",
    "year": 2011,
@@ -101087,22 +101061,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-65-F1": {
-   "title": "La voz de mi generación",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-65",
-     "name": "Raquel Kenia Unkuch Saant"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
   "Q20261205-65-F2": {
    "title": "El llanto del Tsunki",
    "year": null,
@@ -101179,26 +101137,6 @@
    "primary_theme": "Women and Gender",
    "families": [
     "Lives and Relations"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-93-F2": {
-   "title": "El venado yaqui",
-   "year": 2003,
-   "makers": [
-    {
-     "id": "Q20261205-93",
-     "name": "María Esperanza Molina Rojas"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Music and Performance"
-   ],
-   "primary_theme": "Music and Performance",
-   "families": [
-    "Expression and Representation"
    ],
    "form": "Documentary",
    "length": "Short"
@@ -101480,27 +101418,6 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-9903-F1": {
-   "title": "Dreams Interrupted",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261203-9903",
-     "name": "Ruchatneet Printup"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship",
-    "Youth"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
    "form": "Fiction",
    "length": "Short"
   },
