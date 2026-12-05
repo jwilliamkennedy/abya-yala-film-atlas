@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3890,
- "film_entries": 3890,
+ "films_on_public_map": 3916,
+ "film_entries": 3916,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 22
+    "films": 24
    },
    {
     "label": "Atikamekw",
@@ -135,7 +135,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 11
+    "films": 12
    },
    {
     "label": "Ayuujk (Mixe)",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 503
+    "films": 506
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 102
+    "films": 104
    },
    {
     "label": "Portuguese",
@@ -555,7 +555,7 @@
     "note": "Credits name Aymara without a variety; aym is the ISO macrolanguage code",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 12
+    "films": 13
    },
    {
     "label": "Mapudungun",
@@ -569,7 +569,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 22
+    "films": 23
    },
    {
     "label": "Ika (Arhuaco)",
@@ -11799,10 +11799,26 @@
      "name": "Marie Clements"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.femfilm.ca/film_search.php?film=clements-language&lang=e"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Health and Healing"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -14995,7 +15011,26 @@
      "name": "Terril Calder"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://mediaspace.nfb.ca/epk/meneath/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mediaspace.nfb.ca/epk/meneath/"
+    }
+   ],
    "themes": [
     "Cosmology and Origin Stories"
    ],
@@ -29288,6 +29323,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-9707-F1": {
+   "title": "Suck",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "NEW-733d4188c088",
+     "name": "Anthony Sneed"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "NEW-7d388cd4363a-WORK-1": {
    "title": "Tamatta Ataqatigiippugut – We are all connected",
    "year": 2026,
@@ -38904,6 +38955,10 @@
     {
      "id": "SA50-20261014-bdba8a2b66ca",
      "name": "Gustavo Ulcué Campo"
+    },
+    {
+     "id": "Q20261203-15",
+     "name": "Adel Bashodida Sayo Díaz"
     }
    ],
    "languages": [],
@@ -42729,6 +42784,22 @@
     "Land and Environment"
    ],
    "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-99-F42": {
+   "title": "Tsí Tkaròn:to",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "DIR-0390",
+     "name": "KJ Edwards"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
    "length": "Short"
   },
   "FILM-SRC-0395": {
@@ -54038,7 +54109,17 @@
      "name": "Rous Condori Arango"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vp.eventival.com/guanajuato/giff-2025/film/1126388"
+    }
+   ],
    "themes": [
     "Water",
     "More-than-Human Relations",
@@ -72855,6 +72936,38 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261203-91368-F1": {
+   "title": "Ziidbaatogeng: Maple Syrup Making; Sugarbush Traditions and Teachings on Aamjiwnaang",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261124-17",
+     "name": "Derek Sands"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://anishinabeknews.ca/2020/05/aamjiwnaang-first-nation-helps-at-home-learners-take-in-anishinaabe-teachings/"
+    }
+   ],
+   "themes": [
+    "Elders and Knowledge",
+    "Linguistic Preservation",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261124-18-F1": {
    "title": "My First Dance",
    "year": 2025,
@@ -74599,7 +74712,17 @@
      "name": "Lorraine Echaquan"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Atikamekw",
+     "as_credited": "Atikamekw",
+     "glottocode": "atik1240",
+     "iso639_3": "atj",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://cinemapublic.ca/films/fifeq-autochtonie/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -75102,6 +75225,27 @@
     "Land and Environment"
    ],
    "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-98606-F1": {
+   "title": "Osage Speaker Herman Mongrain Lookout",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261126-6501",
+     "name": "Ryan RedCorn"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261126-197-F1": {
@@ -80401,6 +80545,27 @@
    "form": null,
    "length": "Short"
   },
+  "Q20261203-61410-F5": {
+   "title": "Spring Fever",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261203-61410",
+     "name": "Sally Kewayosh"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Youth"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "Q20261203-61411-F1": {
    "title": "First Stories - Apples & Indians",
    "year": 2006,
@@ -83640,6 +83805,10 @@
     {
      "id": "Q20261203-63106",
      "name": "Aanjeni Twenish"
+    },
+    {
+     "id": "Q20261203-63107",
+     "name": "Migwuhn Twenish"
     }
    ],
    "languages": [
@@ -84960,6 +85129,30 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261203-90788-F1": {
+   "title": "Solidarity Not Charity: Elevate Mason County’s Experiment in Mutual Aid",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-08",
+     "name": "Zephyr Elise"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Collective and Community Media",
+    "Displacement and Migration",
+    "Health and Healing"
+   ],
+   "primary_theme": "Collective and Community Media",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261203-62303-F1": {
    "title": "Portal of the West Wind",
    "year": 2022,
@@ -86084,6 +86277,26 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261203-21-F2": {
+   "title": "Alooo, Alooo, Ix K ́o chiri? Ki ni boyiejna b ́a! Kamin Ya xin chupyan B ́enan",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-21",
+     "name": "Edgar Calel"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
   "Q20261203-22-F1": {
    "title": "Tejiendo el paisaje",
    "year": 2020,
@@ -86463,6 +86676,102 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261203-64513-F1": {
+   "title": "Either Way, Thats Where We End",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-64513-F3": {
+   "title": "As We Forget, We Chase The Beginning",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-64513-F4": {
+   "title": "We Grow Up To Forget Who We Were",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-64513-F5": {
+   "title": "The Ice We Walk Through",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-64513-F6": {
+   "title": "The Finger and The Message",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261203-64513-F7": {
+   "title": "The Collection That Divided Us",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-64513",
+     "name": "Inuuteq Storch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
   "Q20261203-64101-F1": {
    "title": "Urban Eclipse: Rising Tides of Kekekoziibii (Shoal Lake 40 First Nation)",
    "year": 2018,
@@ -86835,6 +87144,38 @@
    "primary_theme": "Water",
    "families": [
     "Land and Environment"
+   ],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261203-98411-F3": {
+   "title": "Mongeley taiñ dungun",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-98411",
+     "name": "Neyen Pailamilla"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-10/catalogo-encuentro-de-las-culturas-2017-2018.pdf#page=29"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation",
+    "Women and Gender"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
    ],
    "form": "Experimental",
    "length": "Short"
@@ -88197,6 +88538,277 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261203-77-F1": {
+   "title": "Origem da noite",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261203-77",
+     "name": "Maickson Pavu Serrão"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261203-92144-F1": {
+   "title": "My Native America",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-92144",
+     "name": "Jim Warne"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-20-F3": {
+   "title": "Waajil kool",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-20",
+     "name": "Antonia Caamal Mena"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-309-F1": {
+   "title": "Half of Anything",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261203-309",
+     "name": "Jonathan S. Tomhave"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-61402-F1": {
+   "title": "Ish Meets a Mermaid",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261203-61402",
+     "name": "Jonathan Thunder"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/IshMeetsaMermaid"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-94104-F1": {
+   "title": "Remember Me",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-94104",
+     "name": "Kenda Erickson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "MMIWG2S"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261203-32-F1": {
+   "title": "Ma Qilqa Allchijataki (A Letter for My Grandson)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-32",
+     "name": "Lourdes Limachi Rivas"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Aymara",
+     "as_credited": "Aymara",
+     "glottocode": "nucl1667",
+     "iso639_3": "aym",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://lasaweb.org/uploads/final-filmfestival-program-lasa2022.pdf#page=19"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://lasaweb.org/uploads/final-filmfestival-program-lasa2022.pdf#page=19"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Linguistic Preservation",
+    "Women and Gender",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-34-F1": {
+   "title": "Renacer: Historia de un movima",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261203-34",
+     "name": "Miguel Ángel Yalauma"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Land Defense",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Hybrid",
+   "length": "Short"
+  },
+  "Q20261203-780-F1": {
+   "title": "Inkarri: 500 años de resistencia del espíritu inca en el Perú",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-780",
+     "name": "José Huamán Turpo"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Resistance Movements",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-780-F2": {
+   "title": "Voces que sanan",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261203-780",
+     "name": "José Huamán Turpo"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261203-64107-F1": {
+   "title": "Nodin (Vent)",
+   "year": 2010,
+   "makers": [
+    {
+     "id": "Q20261203-64107",
+     "name": "Nodin Wawatie"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261203-15-F2": {
+   "title": "Kaliawiri, El Árbol de la Vida – Lucha por el Legado Ancestral",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261203-15",
+     "name": "Adel Bashodida Sayo Díaz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Land Defense",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": null
   }
  }
 }
