@@ -14,6 +14,9 @@
   "FILM-0027": [
    "themes"
   ],
+  "NEW-796258423fc1-WORK-1": [
+   "themes"
+  ],
   "RESEARCH-FILM-20261031-800-0006": [
    "themes",
    "primary_theme"
@@ -121,7 +124,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 31
+    "films": 32
    },
    {
     "label": "Atikamekw",
@@ -485,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 613
+    "films": 614
    },
    {
     "label": "Spanish",
@@ -499,7 +502,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 162
+    "films": 165
    },
    {
     "label": "Portuguese",
@@ -10475,9 +10478,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -11569,7 +11576,26 @@
      "name": "Lisa Jackson"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/the-imaginenative-film-media-arts-festival-announces-25th-anniversary-programming/"
+    }
+   ],
    "themes": [
     "Memory and Oral History"
    ],
@@ -47825,18 +47851,9 @@
     }
    ],
    "languages": [],
-   "themes": [
-    "Land Defense",
-    "Memory and Oral History",
-    "Sovereignty and Self-Determination",
-    "Displacement and Migration"
-   ],
-   "primary_theme": "Land Defense",
-   "families": [
-    "Knowledge and Continuity",
-    "Land and Environment",
-    "Sovereignty and Politics"
-   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": "Short"
   },
@@ -76113,11 +76130,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261126-121-F1": {
    "title": "Baduwa’t",
@@ -98210,11 +98231,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Urban Indigeneity",
+    "Youth"
+   ],
+   "primary_theme": "Urban Indigeneity",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Experimental",
-   "length": null
+   "length": "Short"
   },
   "Q20261205-122-F1": {
    "title": "Aikewara, a ressurreição de um povo",
@@ -98274,10 +98300,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Kinship"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261112-10-F2": {
@@ -98289,12 +98321,31 @@
      "name": "Maryoli Ceballos Vivas"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://daupara.com/obra/hampi-mama-mujeres-medicina-"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": "Series"
+   "length": "Short"
   },
   "Q20261112-10-F4": {
    "title": "Hampi Mama Kamëntšá, Sanar el cuerpo desde la sagralidad de las plantas",
@@ -98305,12 +98356,31 @@
      "name": "Maryoli Ceballos Vivas"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://daupara.com/obra/hampi-mama-kamnta-sanar-el-cuerpo-desde-la-sagralidad-de-las-plantas-"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": "Series"
+   "length": "Short"
   },
   "Q20261112-10-F5": {
    "title": "Hampi Mama Nasa, Sanar desde la espiritualidad",
@@ -98337,12 +98407,31 @@
      "name": "Maryoli Ceballos Vivas"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://daupara.com/obra/hampi-mama-misak-sanar-desde-el-vientre-"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender",
+    "Elders and Knowledge",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
-   "length": "Series"
+   "length": "Short"
   },
   "Q20261127-11-F1": {
    "title": "Mujeres de Tierra",
@@ -98663,9 +98752,19 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Women and Gender",
+    "Art, Craft and Making",
+    "Elders and Knowledge",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
