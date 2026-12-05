@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3981,
- "film_entries": 3981,
+ "films_on_public_map": 3984,
+ "film_entries": 3984,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 520
+    "films": 521
    },
    {
     "label": "Spanish",
@@ -22529,6 +22529,29 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261204-10-F1": {
+   "title": "El mineral o la vida",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0230",
+     "name": "José Luis Matías Alonso"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Land Defense",
+    "Extractivism",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-B25B-12": {
    "title": "Vientre de luna",
@@ -50113,6 +50136,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-99-F82": {
+   "title": "Marcus Amerma",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-d0f7656266d0",
+     "name": "Anna Hoover"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "NEW-bb70abba1394-WORK-1": {
    "title": "Navajo Talking Picture",
    "year": 1986,
@@ -54365,6 +54404,37 @@
    "primary_theme": "Health and Healing",
    "families": [
     "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-99-F70": {
+   "title": "The Long Game",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "BETA25-20261105-21",
+     "name": "Justin Deegan"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rottentomatoes.com/m/the_long_game_2021"
+    }
+   ],
+   "themes": [
+    "Archives, Museums and Repatriation",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Archives, Museums and Repatriation",
+   "families": [
+    "Knowledge and Continuity"
    ],
    "form": "Documentary",
    "length": "Feature"
