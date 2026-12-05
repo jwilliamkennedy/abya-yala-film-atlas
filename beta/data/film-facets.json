@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3972,
- "film_entries": 3972,
+ "films_on_public_map": 3980,
+ "film_entries": 3980,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 24
+    "films": 25
    },
    {
     "label": "Atikamekw",
@@ -303,7 +303,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 36
+    "films": 37
    },
    {
     "label": "Iñupiaq",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 516
+    "films": 520
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 111
+    "films": 112
    },
    {
     "label": "Portuguese",
@@ -527,7 +527,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 42
+    "films": 43
    },
    {
     "label": "Vietnamese",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 13
+    "films": 14
    },
    {
     "label": "German",
@@ -19685,6 +19685,29 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-99-F75": {
+   "title": "Nu Isuik",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0186",
+     "name": "Luis Tróchez Tunubalá"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-0134": {
    "title": "Pawa",
    "year": 2026,
@@ -35395,6 +35418,95 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261204-99-F12": {
+   "title": "Gath & K'iyh: Listen to Heal",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-922a5b7b41f9",
+     "name": "Princess Daazhraii Johnson"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.reciprocity.org/press-kits/gath-kiyh-listen-to-heal"
+    }
+   ],
+   "themes": [
+    "Environmental Change",
+    "More-than-Human Relations",
+    "Music and Performance",
+    "Health and Healing"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Expression and Representation",
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-99-F79": {
+   "title": "Diiyeghan naii Taii Tr’eedaa (We Will Walk the Trail of our Ancestors)",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-922a5b7b41f9",
+     "name": "Princess Daazhraii Johnson"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "More-than-Human Relations",
+    "Elders and Knowledge",
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-99-F80": {
+   "title": "This Is a Story About Salmon",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "NEW-922a5b7b41f9",
+     "name": "Princess Daazhraii Johnson"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.siff.net/festival/this-is-a-story-about-salmon"
+    }
+   ],
+   "themes": [
+    "Food Sovereignty",
+    "Environmental Change"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-SRC-2023-00039": {
    "title": "Do Digital Curanderas Use Eggs In Their Limpias?",
    "year": 2023,
@@ -39893,6 +40005,47 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261205-99-F31": {
+   "title": "Kay Pacha",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.fiff.ch/sites/default/files/inline-files/FIFF_2014_catalogue-web.pdf#page=40"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.fiff.ch/sites/default/files/inline-files/FIFF_2014_catalogue-web.pdf#page=40"
+    }
+   ],
+   "themes": [
+    "Youth",
+    "Kinship",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "SAB2-20261014-e03894ef67c1-WORK-01": {
    "title": "Katary / Stand Up",
@@ -59164,6 +59317,50 @@
    "form": "Documentary",
    "length": "Series"
   },
+  "Q20261205-99-F73": {
+   "title": "L’Inhumain",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261114-02",
+     "name": "Jason Brennan"
+    }
+   ],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://indiecanent.com/movies/linhumain/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://indiecanent.com/movies/linhumain/"
+    },
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://indiecanent.com/movies/linhumain/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
   "Q20261114-03-F1": {
    "title": "Unsettled",
    "year": 2021,
@@ -69707,6 +69904,38 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261205-99-F78": {
+   "title": "The Other Ones",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261122-126",
+     "name": "Jamesie Fournier"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://vp.eventival.com/oiaf/2026/film/1245614"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261122-127-F1": {
    "title": "Acting Good Season 4",
    "year": null,
@@ -71861,6 +72090,36 @@
     "Expression and Representation"
    ],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261204-99-F5": {
+   "title": "Pehin (Hair)",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261124-65",
+     "name": "Juliana Brown Eyes"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/pehin-mov-hair/"
+    }
+   ],
+   "themes": [
+    "MMIWG2S"
+   ],
+   "primary_theme": "MMIWG2S",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261124-66-F1": {
