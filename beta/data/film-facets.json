@@ -120,7 +120,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 21
+    "films": 22
    },
    {
     "label": "Atikamekw",
@@ -372,7 +372,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 13
+    "films": 14
    },
    {
     "label": "Nlakapamuxcheen",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 498
+    "films": 502
    },
    {
     "label": "Spanish",
@@ -498,7 +498,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 100
+    "films": 101
    },
    {
     "label": "Portuguese",
@@ -526,7 +526,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 40
+    "films": 42
    },
    {
     "label": "Vietnamese",
@@ -666,7 +666,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 0
+    "films": 1
    },
    {
     "label": "Waorani",
@@ -722,7 +722,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 10
+    "films": 12
    },
    {
     "label": "Quechua",
@@ -9946,7 +9946,17 @@
      "name": "Jules Koostachin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.filmoptioninternational.com/en/chubby-cree"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Youth"
@@ -9957,7 +9967,7 @@
     "Lives and Relations"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "DIR-0107-Q20261115-850-F4": {
    "title": "Broken Angel",
@@ -10730,7 +10740,26 @@
      "name": "Kevin Bacon-Hervieux"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://mediafilm.ca/sn_uploads/fck/Innu_Nikamu__Dossier_de_presse_.pdf#page=2"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mediafilm.ca/sn_uploads/fck/Innu_Nikamu__Dossier_de_presse_.pdf#page=2"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Residential and Boarding Schools"
@@ -16166,10 +16195,46 @@
      "name": "Tracey Deer"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Mohawk",
+     "as_credited": "Mohawk",
+     "glottocode": "moha1258",
+     "iso639_3": "moh",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.berlinale.de/en/2021/programme/202102458.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.berlinale.de/en/2021/programme/202102458.html"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.berlinale.de/en/2021/programme/202102458.html"
+    }
+   ],
+   "themes": [
+    "Resistance Movements",
+    "Youth",
+    "Land Defense"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": null,
    "length": null
   },
@@ -30696,12 +30761,28 @@
      "name": "Dana Solomon"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://imaginenative.org/wp-content/uploads/2022/08/2022TourBrochure-Website.pdf#page=10"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-c353ac25a797-F1": {
    "title": "For Angela",
@@ -33878,7 +33959,7 @@
   },
   "NEW-e108b1f468ae-F1": {
    "title": "Cache-Cache",
-   "year": null,
+   "year": 2015,
    "makers": [
     {
      "id": "NEW-e108b1f468ae",
@@ -33886,10 +33967,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Experimental",
    "length": "Short"
   },
   "NEW-6f7957e0e500-WORK-1": {
@@ -36678,12 +36763,30 @@
      "name": "Steve Van Denzen"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www3.nfb.ca/sg/100434.pdf#page=16"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation",
+    "More-than-Human Relations",
+    "Elders and Knowledge",
+    "Water"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "NEW-78d238c60c79-WORK-1": {
    "title": "Hatarimuy: Rise Up",
@@ -39312,7 +39415,17 @@
      "name": "Milena Piaguaje"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Siekopai",
+     "as_credited": "Siekopai",
+     "glottocode": "seco1241",
+     "iso639_3": "sey",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://indifest.org/wp-content/uploads/2024/09/Programa-IndiFest-2024.pdf#page=17"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Kinship",
@@ -45479,7 +45592,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Animation",
-   "length": null
+   "length": "Short"
   },
   "Q20261115-96-F6": {
    "title": "Bringing Annie Mae Home",
@@ -47920,7 +48033,17 @@
      "name": "Carlos Efraín Pérez Rojas"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/2011_espanol.pdf#page=2"
+    }
+   ],
    "themes": [
     "Extractivism",
     "Land Defense",
@@ -61596,11 +61719,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Land Defense",
+    "Justice, Truth and Reconciliation",
+    "State Violence and Genocide"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261114-119-F1": {
    "title": "Cortos Taraspanglish / Taraspanglish Shorts",
@@ -72856,12 +72986,37 @@
      "name": "William Mazzoleni Valin"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://rendez-vous.quebeccinema.ca/films/capitaine"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://rendez-vous.quebeccinema.ca/films/capitaine"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Fiction",
-   "length": null
+   "length": "Feature"
   },
   "QW-WAPI-V252402584": {
    "title": "Hunter (Ya’ma’yetha)",
