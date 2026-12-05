@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3955,
- "film_entries": 3955,
+ "films_on_public_map": 3960,
+ "film_entries": 3960,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 106
+    "films": 107
    },
    {
     "label": "Portuguese",
@@ -611,7 +611,7 @@
     "note": "",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog countries",
-    "films": 11
+    "films": 12
    },
    {
     "label": "Wayuunaiki",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 10
+    "films": 11
    },
    {
     "label": "German",
@@ -39608,6 +39608,45 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261205-99-F32": {
+   "title": "Rancas, desde hace tiempo",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.hdperu.com/rancas"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.hdperu.com/rancas"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "SAB2-20261014-e03894ef67c1-WORK-01": {
    "title": "Katary / Stand Up",
    "year": 2015,
@@ -48887,6 +48926,27 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-99-F3": {
+   "title": "Quitando la hojarasca",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-466606e593c5",
+     "name": "Juan José García Ortiz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Youth"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "NEW-d6110987edeb-WORK-1": {
    "title": "Kiwikgolo (El dueño del monte)",
    "year": 2017,
@@ -58134,6 +58194,37 @@
    "families": [],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261205-99-F8": {
+   "title": "Espejo humano",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "LEAD-20261011-025",
+     "name": "Bernardino de Jesús López de la Cruz"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Tsotsil (Tzotzil)",
+     "as_credited": "Tsotsil (Tzotzil)",
+     "glottocode": "tzot1259",
+     "iso639_3": "tzo",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://sic.cultura.gob.mx/ficha.php?table=produccion_cine&table_id=14475"
+    }
+   ],
+   "themes": [
+    "Environmental Change",
+    "Water"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "NEW-4a3766c88a25-QM0e3d6e": {
    "title": "Antes había… entre la agonía del vuelo y el canto",
@@ -69916,6 +70007,27 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-99-F30": {
+   "title": "Bufeo",
+   "year": null,
+   "makers": [
+    {
+     "id": "QM-13d22d62eb",
+     "name": "Livia Silvano Pacaya"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender",
+    "Youth"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
+  },
   "Q20261126-2811-F1": {
    "title": "Lago Bolívia – A luta pela preservação",
    "year": 2022,
@@ -79589,6 +79701,26 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-99-F5": {
+   "title": "Creación de sueños",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-656112f6f1c6",
+     "name": "Pedro Daniel López López"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "FILM-0207": {
    "title": "Sueños que migran",
