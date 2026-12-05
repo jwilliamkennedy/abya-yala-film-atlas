@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4180,
- "film_entries": 4180,
+ "films_on_public_map": 4185,
+ "film_entries": 4185,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -51848,6 +51848,38 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261205-171-F1": {
+   "title": "Living with Tradition",
+   "year": 1975,
+   "makers": [
+    {
+     "id": "NEW-82a07d6bbfc4",
+     "name": "George Burdeau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "DIR-0287-F2": {
+   "title": "The Real People",
+   "year": 1976,
+   "makers": [
+    {
+     "id": "NEW-82a07d6bbfc4",
+     "name": "George Burdeau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "NEW-87e55f59773d-WORK-1": {
    "title": "The Right to Be",
    "year": 1994,
@@ -53064,6 +53096,22 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-153-F2": {
+   "title": "Mākua Homecoming",
+   "year": 1983,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-4988d5a14960-WORK-1": {
    "title": "Field Recording",
@@ -71064,6 +71112,38 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "Q20261205-167-F1": {
+   "title": "Her Giveaway: A Spiritual Journey with AIDS",
+   "year": 1988,
+   "makers": [
+    {
+     "id": "DIR-0293",
+     "name": "Mona Smith"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-167-F2": {
+   "title": "That Which Is Between",
+   "year": 1989,
+   "makers": [
+    {
+     "id": "DIR-0293",
+     "name": "Mona Smith"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "DIR-0128-F1": {
    "title": "Nanapush et la tortue",
