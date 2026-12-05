@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3887,
- "film_entries": 3887,
+ "films_on_public_map": 3888,
+ "film_entries": 3888,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -83703,6 +83703,29 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-86704-F5": {
+   "title": "My Father, My Teacher",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261203-86704",
+     "name": "Dennis Allen"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "Residential and Boarding Schools",
+    "Health and Healing"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "Q20261203-86705-F1": {
    "title": "Stories From Our Land 1.5: Nippaq",
