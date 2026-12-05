@@ -33,3 +33,16 @@ html[data-reading-theme=night] .ao-card{background:#1b2436}
 html[data-reading-theme=night] .ao-enter{background:#e7ebf3;color:#101826}
 @media(max-width:760px){.ao-counts{gap:24px;margin:18px 0 22px}.ao-veil{display:none}}
 @media(prefers-reduced-motion:reduce){.ao-slot{animation:none}.ao-card{transition:opacity .3s ease;transform:none}#atlas-opening{transition:none}}
+/* 5 Dec 2026. The Earth stands faintly behind the title: the ground lets a little of the globe through, softened. The iris waits out of sight while this screen is up. */
+html[data-opening=on] #atlas-opening{background:rgba(244,245,246,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-reading-theme=night][data-opening=on] #atlas-opening{background:rgba(16,24,38,.84)}
+html[data-opening=on] #globe-stage-loading{visibility:hidden}
+/* On Enter the stills travel to the globe: the words go, the ground clears, and the travelling stills fade once the globe's own stand beneath them. After that the iris is not shown. */
+html[data-opening=on] #atlas-opening.ao-flying{background:rgba(244,245,246,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);pointer-events:none;transition:background-color .9s ease,-webkit-backdrop-filter .9s ease,backdrop-filter .9s ease}
+html[data-reading-theme=night][data-opening=on] #atlas-opening.ao-flying{background:rgba(16,24,38,0)}
+#atlas-opening.ao-flying .ao-center{opacity:0;transition:opacity .35s ease}
+#atlas-opening.ao-flying .ao-veil{display:none}
+#atlas-opening.ao-flying .ao-card{will-change:left,top,width,height}
+#atlas-opening.ao-landed .ao-card{opacity:0!important;transition:opacity .55s ease!important}
+html[data-entry-flight] #globe-stage-loading{display:none!important}
+@media(prefers-reduced-transparency:reduce){html[data-opening=on] #atlas-opening{background:#f4f5f6;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-reading-theme=night][data-opening=on] #atlas-opening{background:#101826}}

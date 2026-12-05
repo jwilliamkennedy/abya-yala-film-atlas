@@ -1,14 +1,18 @@
 /* The opening screen (4 Dec 2026). On a first visit, stills from the atlas drift and change around the title
    until the reader presses Enter; each still names its film and opens it on the globe.
    The films come from the globe's own published index, so a still never points at a film that is not on the atlas.
-   ?opening=1 shows it on any visit. A link that already names a film, land or view never shows it. */
+   ?opening=1 shows it on any visit. A link that already names a film, land or view never shows it.
+   On Enter (5 Dec 2026) the stills travel to their own lands on the globe and become its stills at rest, where the globe is ready and has room for them;
+   the rest fade where they are. With reduced motion, or before the globe is ready, the screen fades as it did. ?motion=1 asks for the full motion on one visit. */
 (()=>{'use strict';
 const root=document.documentElement,box=document.getElementById('atlas-opening');
 if(!box||root.dataset.opening!=='on')return;
 const field=box.querySelector('.ao-field'),enter=box.querySelector('.ao-enter');
 const SEEN='atlas-opening-seen';
 const seen=()=>{try{localStorage.setItem(SEEN,'1')}catch(e){}};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&new URLSearchParams(location.search).get('motion')!=='1';
+/* The globe's own stills wait unseen while this screen is up. */
+root.classList.add('ao-hold-stills');
 /* Places around the title, by screen width. Each is [left, top, width, shape]: left and top in % of the screen
    (negative counts from the right or bottom edge), width in vw, shape as width / height.
    Tall places take posters and wide places take stills, so no image is cropped against its grain;
@@ -33,7 +37,7 @@ function buildPool(){
   try{const h=new URL(src,document.baseURI);if(BAD_HOST.test(h.hostname))continue;src=h.href}catch(e){continue}
   const ref=(idx.refs.get(f.id)||[]).find(r=>r&&r.mapped!==false&&r.id);
   if(!ref)continue;
-  byFilm.set(f.film,{id:f.id,film:f.film,title:f.title||'',maker:f.maker||'',year:f.year||'',src,href:linkFor(f,ref.id)});
+  byFilm.set(f.film,{id:f.id,film:f.film,land:ref.id,title:f.title||'',maker:f.maker||'',year:f.year||'',src,href:linkFor(f,ref.id)});
  }
  pool=[...byFilm.values()];
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
@@ -115,11 +119,34 @@ for(const el of document.body.children){if(el!==box&&!el.inert&&el.tagName!=='SC
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(closed||!slots.length)return;
  for(const s of slots){if(s.film){shown.delete(s.film.film);ready.unshift(s.film);}s.wrap.remove();}
  slots=layout().map(makeSlot);fillEmpty();},300);});
+function finish(){root.classList.remove('ao-hold-stills');delete root.dataset.opening;box.remove();try{window.AtlasGlobe&&window.AtlasGlobe.drift&&window.AtlasGlobe.drift()}catch(e){}}
+/* The stills travel to the globe. Each one the globe has seated moves to its place and takes its shape; the globe's own still then shows beneath it and the travelling one fades. */
+function fly(up,seats){
+ const G=window.AtlasGlobe,to=new Map(seats.map(r=>[r.i,r])),T=1000,EASE='cubic-bezier(.55,0,.15,1)';let order=0,last=0;
+ root.dataset.entryFlight='1';
+ const moves=up.map((slot,i)=>{const a=slot.a,r=a.getBoundingClientRect();return {slot,a,r,seat:to.get(i)};});
+ for(const s of slots)if(!up.includes(s))s.wrap.remove();
+ for(const m of moves){const a=m.a,r=m.r;
+  a.style.cssText='position:fixed;margin:0;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;transform:none;transition:none;opacity:1';
+  box.append(a);m.slot.wrap.remove();}
+ box.classList.add('ao-flying');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  for(const m of moves){const a=m.a,seat=m.seat;
+   if(!seat){a.style.transition='opacity .5s ease,transform .5s ease';a.style.opacity='0';a.style.transform='scale(.95)';continue;}
+   const d=45*order++;last=d;
+   a.style.transition=['left','top','width','height','border-radius','box-shadow'].map(k=>k+' '+T+'ms '+EASE+' '+d+'ms').join(',');
+   a.style.left=seat.x+'px';a.style.top=seat.y+'px';a.style.width=seat.w+'px';a.style.height=seat.h+'px';a.style.borderRadius='9px';a.style.boxShadow='0 10px 26px rgba(6,10,16,.36),0 1px 3px rgba(6,10,16,.3)';}
+  setTimeout(()=>{try{G.seatDone()}catch(e){}root.classList.remove('ao-hold-stills');box.classList.add('ao-landed');setTimeout(finish,620);},T+last+80);
+ }));
+}
 function close(){
  if(closed)return;closed=true;clearInterval(timer);seen();
  for(const el of benched)el.inert=false;
+ const G=window.AtlasGlobe,up=slots.filter(s=>s.film&&!s.busy&&s.a.classList.contains('show'));let seats=[];
+ if(!reduce&&up.length&&G&&G.seat&&root.dataset.globeEntry==='ready'){try{seats=G.seat(up.map(s=>({land:s.film.land,film:s.film.id,w:s.film.w,h:s.film.h})))||[]}catch(e){seats=[]}}
+ if(seats.length){fly(up,seats);return;}
  box.classList.add('ao-closing');
- setTimeout(()=>{delete root.dataset.opening;box.remove();},reduce?0:700);
+ setTimeout(finish,reduce?0:700);
 }
 enter.addEventListener('click',close);
 window.addEventListener('keydown',e=>{if(!closed&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}},true);
