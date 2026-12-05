@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4451,
- "film_entries": 4451,
+ "films_on_public_map": 4479,
+ "film_entries": 4479,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -135,7 +135,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 13
+    "films": 14
    },
    {
     "label": "Ayuujk (Mixe)",
@@ -149,7 +149,7 @@
     "note": "Credits name Ayuujk without a variety",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog coordinates",
-    "films": 1
+    "films": 2
    },
    {
     "label": "Blackfoot",
@@ -191,7 +191,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 26
+    "films": 27
    },
    {
     "label": "Plains Cree",
@@ -247,7 +247,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 12
+    "films": 13
    },
    {
     "label": "Garifuna",
@@ -303,7 +303,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 38
+    "films": 39
    },
    {
     "label": "Iñupiaq",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 576
+    "films": 577
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 154
+    "films": 155
    },
    {
     "label": "Portuguese",
@@ -527,7 +527,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 45
+    "films": 47
    },
    {
     "label": "Vietnamese",
@@ -569,7 +569,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 26
+    "films": 27
    },
    {
     "label": "Ika (Arhuaco)",
@@ -942,11 +942,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Displacement and Migration",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "DIR-0008-W1031-4": {
    "title": "Ángeles de la Tierra / Angels of the Earth",
@@ -4605,11 +4611,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Art, Craft and Making",
+    "Youth"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-081": {
    "title": "Upstairs with David Amram",
@@ -9776,6 +9788,90 @@
    ],
    "form": "Fiction",
    "length": "Feature"
+  },
+  "Q20261205-93014-F1": {
+   "title": "From Cherry English",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "DIR-0101",
+     "name": "Jeff Barnaby"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-93015-F1": {
+   "title": "Etlinisigu'niet (Bleed Down)",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0101",
+     "name": "Jeff Barnaby"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-93016-F1": {
+   "title": "Blood Quantum",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "DIR-0101",
+     "name": "Jeff Barnaby"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261205-93017-F1": {
+   "title": "Red Right Hand",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "DIR-0101",
+     "name": "Jeff Barnaby"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-93018-F1": {
+   "title": "Black Out",
+   "year": 2003,
+   "makers": [
+    {
+     "id": "DIR-0101",
+     "name": "Jeff Barnaby"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "FILM-0078": {
    "title": "Nalujuk Night",
@@ -17065,8 +17161,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-650-F3": {
    "title": "Qaggiq (Gathering Place)",
@@ -17173,8 +17269,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-650-F8": {
    "title": "Arviq! (Bowhead!)",
@@ -19142,19 +19238,33 @@
   },
   "FILM-0115": {
    "title": "Wirarün",
-   "year": null,
+   "year": 1998,
    "makers": [
     {
      "id": "DIR-0173",
      "name": "Jeannette Paillán"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=51"
+    }
+   ],
+   "themes": [
+    "Land Defense"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261121-249-F1": {
    "title": "Perimontun (Premonición)",
@@ -19916,6 +20026,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-92012-F1": {
+   "title": "Jepirra, paraíso de los Wayuu",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0184",
+     "name": "Leiqui Uriana Henríquez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "FILM-0132": {
    "title": "Na Misak = Yo, un Misak=I, a Misak",
    "year": 2017,
@@ -20052,6 +20178,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-93010-F1": {
+   "title": "Recuperar la tierra, recuperarlo todo",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0186",
+     "name": "Luis Tróchez Tunubalá"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "FILM-0134": {
    "title": "Pawa",
@@ -25937,9 +26079,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": null,
    "length": "Series"
   },
@@ -28079,6 +28225,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261205-93021-F1": {
+   "title": "Rez Ball",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "DIR-0331",
+     "name": "Sydney Freeland"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
   "FILM-0272": {
    "title": "This Is the Way We Rise",
    "year": 2021,
@@ -30156,7 +30318,26 @@
      "name": "Annie Fraziér Henry"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://carleton.ca/trickstershift/wp-content/uploads/Visual-Voices-Video-Guide-English.pdf#page=10"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://carleton.ca/trickstershift/wp-content/uploads/Visual-Voices-Video-Guide-English.pdf#page=10"
+    }
+   ],
    "themes": [
     "Music and Performance",
     "Women and Gender",
@@ -30852,7 +31033,17 @@
      "name": "Bobby Kenuajuak"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://carleton.ca/trickstershift/wp-content/uploads/Visual-Voices-Video-Guide-English.pdf#page=20"
+    }
+   ],
    "themes": [
     "Memory and Oral History"
    ],
@@ -32398,6 +32589,42 @@
    ],
    "form": "Experimental",
    "length": "Short"
+  },
+  "Q20261205-93024-F1": {
+   "title": "Cerro de Pasco: Profunda sepultura / Cerro de Pasco. Deep Grave",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "NEW-dfdd07a8d99a",
+     "name": "Diego Sarmiento"
+    },
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://audiovisual.pe/en/title/127/cerro-de-pasco-profunda-sepultura"
+    }
+   ],
+   "themes": [
+    "Extractivism",
+    "Displacement and Migration"
+   ],
+   "primary_theme": "Extractivism",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": null
   },
   "NEW-4df03f9ddcb0-WORK-1": {
    "title": "Datrin (The Raven)",
@@ -35548,6 +35775,22 @@
    "families": [],
    "form": "Fiction",
    "length": "Feature"
+  },
+  "Q20261205-93007-F1": {
+   "title": "Ati Kanchikinurwa – Madre de los Manglares",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-0f17e286a91a",
+     "name": "Luzbeidy Monterrosa Atencio"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "NEW-4b48761bbc57-WORK-1": {
    "title": "Yiyíistsʼą́ą́ʼ (Listen)",
@@ -39460,11 +39703,21 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Women and Gender",
+    "Land Defense",
+    "Resistance Movements",
+    "Water",
+    "Environmental Change"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "SA50-20261014-8588a3641e4a-WORK-01": {
    "title": "Yvoty Mbarete, resistência e ancestralidade para um feminismo indígena",
@@ -39633,7 +39886,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "SA50-20261014-70978a9507b4-F3": {
@@ -41447,38 +41700,6 @@
    ],
    "form": "Fiction",
    "length": "Short"
-  },
-  "Q20261205-93024-F1": {
-   "title": "Cerro de Pasco: Profunda sepultura / Cerro de Pasco. Deep Grave",
-   "year": 2011,
-   "makers": [
-    {
-     "id": "SAB2-20261014-8b424f7a4364",
-     "name": "Álvaro Sarmiento"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://audiovisual.pe/en/title/127/cerro-de-pasco-profunda-sepultura"
-    }
-   ],
-   "themes": [
-    "Extractivism",
-    "Displacement and Migration"
-   ],
-   "primary_theme": "Extractivism",
-   "families": [
-    "Land and Environment",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": null
   },
   "Q20261205-93025-F1": {
    "title": "Cusco 4 suyos",
@@ -45730,7 +45951,17 @@
      "name": "Catherine Boivin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Atikamekw",
+     "as_credited": "Atikamekw",
+     "glottocode": "atik1240",
+     "iso639_3": "atj",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://2023.ridm.ca/en/films/6-minutes-km"
+    }
+   ],
    "themes": [
     "Kinship",
     "Elders and Knowledge"
@@ -45741,7 +45972,7 @@
     "Lives and Relations"
    ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261203-73408-F1": {
    "title": "Kiapatc",
@@ -45846,7 +46077,7 @@
     "Land and Environment"
    ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "WAP-FILM-00416": {
    "title": "Résilience",
@@ -51292,12 +51523,37 @@
      "name": "Juan José García Ortiz"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Ayuujk (Mixe)",
+     "as_credited": "Ayuujk (Mixe)",
+     "glottocode": "mixe1286",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/1997.PDF#page=11"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/1997.PDF#page=11"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Collective and Community Media"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261204-75-F22": {
    "title": "Prodes: En voz de los campesinos",
@@ -52874,7 +53130,7 @@
   },
   "NEW-22661a766fba-WORK-1": {
    "title": "#stillhere",
-   "year": null,
+   "year": 2016,
    "makers": [
     {
      "id": "NEW-22661a766fba",
@@ -52882,9 +53138,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Experimental",
    "length": "Short"
   },
@@ -53309,6 +53569,22 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-92014-F1": {
+   "title": "The Pueblo Peoples: First Contact",
+   "year": 1990,
+   "makers": [
+    {
+     "id": "NEW-82a07d6bbfc4",
+     "name": "George Burdeau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
    "length": null
   },
   "NEW-87e55f59773d-WORK-1": {
@@ -54446,7 +54722,17 @@
      "name": "Norman Patrick Brown"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://about.azpm.org/p/about-pressroom/2012/3/21/60-seeking-water-from-the-sun/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -54705,10 +54991,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
    "length": null
   },
   "Q20261205-205-F2": {
@@ -54721,11 +55011,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261205-205-F5": {
    "title": "Kapu Kaʻū",
@@ -57992,7 +58286,7 @@
    "families": [
     "Land and Environment"
    ],
-   "form": null,
+   "form": "Documentary",
    "length": "Short"
   },
   "QM-0b7245ca98-M1": {
@@ -58444,7 +58738,17 @@
      "name": "Aly Labbé-Hervieux"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://image-nation.org/festival-2024/en/films/fureality-recwWNwTEFrxVNrTO-recWaRds/"
+    }
+   ],
    "themes": [
     "Self-Representation and Countering Stereotypes"
    ],
@@ -58864,7 +59168,17 @@
      "name": "Charlotte Gauthier-Nolett"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://2024.fcvq.ca/programmation/competition-4-2024-09-12-20h00"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Elders and Knowledge"
@@ -71871,6 +72185,26 @@
    "form": "Experimental",
    "length": null
   },
+  "Q20261205-93001-F1": {
+   "title": "Castilleros, tierra y semilla",
+   "year": null,
+   "makers": [
+    {
+     "id": "QM-bd85298ce6",
+     "name": "Jorge Mauricio Telpiz Quitiaquez"
+    },
+    {
+     "id": "Q20261205-93001",
+     "name": "David Pupiales"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261122-70-F1": {
    "title": "Spirit Of The Bluebird",
    "year": 2011,
@@ -78582,7 +78916,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261126-6203-F1": {
    "title": "L'histoire de la petite valise rouge",
@@ -86002,9 +86336,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Cosmology and Origin Stories"
+   ],
+   "primary_theme": "Cosmology and Origin Stories",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": null,
    "length": null
   },
@@ -92373,9 +92711,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -92620,7 +92962,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261203-91367-F1": {
    "title": "My Fathers Footsteps",
@@ -93603,6 +93945,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-93009-F1": {
+   "title": "Retomando el Camino de Nuestros Ancestros",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-15",
+     "name": "Adel Bashodida Sayo Díaz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261203-19-F2": {
    "title": "In kuxtal yóok’ol kaab. Mi vida en la tierra",
    "year": 2010,
@@ -93851,11 +94209,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261204-23-F1": {
    "title": "The Nature of Healing",
@@ -96647,6 +97009,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-91303-F1": {
+   "title": "O Som dos Pés",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261205-106",
+     "name": "Tayho Fulni-ô"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261205-107-F1": {
    "title": "Ley de Origen y Espiritualidad",
    "year": 2024,
@@ -96726,6 +97104,22 @@
    "families": [],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261205-93008-F1": {
+   "title": "Wëtçxa Ew Fxi’zenxi – El Sentir de la Palabra",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-111",
+     "name": "Luis Eduardo Pujimuy Burbano"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "Q20261205-112-F1": {
    "title": "Basetëng Kanÿa (Los Niños Huérfanos)",
@@ -97374,6 +97768,70 @@
    "form": null,
    "length": "Feature"
   },
+  "Q20261205-92005-F1": {
+   "title": "Niño pez",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-92006-F1": {
+   "title": "La condena",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-92007-F1": {
+   "title": "Bolívar, el libertador de almas",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-92010-F1": {
+   "title": "Cabañas",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
   "Q20261205-132-F1": {
    "title": "Hei escuela ipor yahi k'ea (La escuela es mi casa)",
    "year": 1991,
@@ -97461,6 +97919,22 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-93011-F1": {
+   "title": "Ekirraja suluje wakuaipa (La educación desde la cultura Wayuu)",
+   "year": null,
+   "makers": [
+    {
+     "id": "SA50-20261014-a29b5a20c63b",
+     "name": "William Ceballos"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "Q20261205-152-F1": {
    "title": "Liʻa: The Legacy of a Hawaiian Man",
@@ -97738,11 +98212,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261205-166-F1": {
    "title": "Return of the Country",
@@ -100571,6 +101049,150 @@
    ],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261205-91301-F1": {
+   "title": "Desculpe Interromper o Silêncio de Sua Viagem",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261205-91301",
+     "name": "Maiara Astarte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-91301-F2": {
+   "title": "Quem é Luzia Sousa",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-91301",
+     "name": "Maiara Astarte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-91302-F1": {
+   "title": "Conhecedor de jejum para cacuri",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-91302",
+     "name": "João Arimar Noronha Lana"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-92013-F1": {
+   "title": "Cultura Viva Mbya Guaraní",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261205-92013",
+     "name": "Federación por la Autodeterminación de los Pueblos Indígenas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-93002-F1": {
+   "title": "Semillas Cacique",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-93002",
+     "name": "Mabel Quinto Salas"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-93003-F1": {
+   "title": "Kapak Ñan (Retorno al Origen)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-93003",
+     "name": "Over Hernán Majín Melenje"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-93004-F1": {
+   "title": "Namuy Namuy – Misak Educación",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-93004",
+     "name": "Edwar Zúñiga Hoyos"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-93005-F1": {
+   "title": "Ndá kum’us xi’ui njeiñ kimbia kubú: pú se nana’juan ne le’t Xi’uit en pú L’ue Rimiañ queretana – Un pueblo xi’ui resurge de la tierra: migración de la Pamería en la Sierra Gorda queretana",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261205-93005",
+     "name": "Brenda Karina Sánchez Torres"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-93006-F1": {
+   "title": "Ñaa kiku isaa, kiku sama / Mujeres tejiendo nuestra cultura",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261205-93006",
+     "name": "Laura Margarita Quiroz Ruiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   }
  }
 }
