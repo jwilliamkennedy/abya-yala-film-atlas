@@ -2073,7 +2073,9 @@ function filmmakerPicker(films,land){
 function landFilmPicker(films){
  const details=el('details','globe-land-films'),summary=encounterSummary('All film credits',films.length),list=el('div','globe-land-film-list');details.append(summary,list);
  let limit=0;const append=()=>{const end=Math.min(limit+12,films.length);list.querySelector('.globe-land-film-more')?.remove();for(let i=limit;i<end;i++){const f=films[i],b=button('',()=>{if(!settled)return;filmOffset=i;focusKey='';drawEncounter();focusEncounter();},'globe-land-film');const copy=el('span','globe-list-copy');copy.append(el('strong',null,f.title),el('small',null,[f.maker,f.year].filter(Boolean).join(' · ')));b.append(thumbnail(f),copy);b.dataset.filmId=f.id;if(i===filmOffset)b.setAttribute('aria-current','true');list.append(b);}limit=end;if(limit<films.length)list.append(button('Show more films',append,'globe-land-film-more'));};
- details.addEventListener('toggle',()=>{if(details.open&&!limit)append();});return details;
+ const fill=()=>{if(details.open&&!limit)append();};details.addEventListener('toggle',fill);
+ // Re-rendering can reopen the picker by setting open directly; fill the list then too.
+ new MutationObserver(fill).observe(details,{attributes:true,attributeFilter:['open']});return details;
 }
 function drawUnmappedReading(item,panel,status){panel.dataset.belt='false';panel.dataset.single='false';
  const key=JSON.stringify(['unmapped-reading',readingJourney,store()?.activeThread()?.notes,collectionState()?.links,item]);
