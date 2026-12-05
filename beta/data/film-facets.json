@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4429,
- "film_entries": 4429,
+ "films_on_public_map": 4426,
+ "film_entries": 4426,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 558
+    "films": 556
    },
    {
     "label": "Spanish",
@@ -98108,69 +98108,6 @@
    "form": "Documentary",
    "length": null
   },
-  "Q20261203-313-F1": {
-   "title": "Waypoints",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "Q20261203-313",
-     "name": "Cas Taylor"
-    }
-   ],
-   "languages": [
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://filmfreeway.com/Waypoints"
-    }
-   ],
-   "themes": [
-    "LGBTQIA2S",
-    "Health and Healing"
-   ],
-   "primary_theme": "LGBTQIA2S",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Experimental",
-   "length": "Short"
-  },
-  "Q20261203-313-F2": {
-   "title": "The Longing (aka Hiraeth)",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "Q20261203-313",
-     "name": "Cas Taylor"
-    }
-   ],
-   "languages": [
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://filmfreeway.com/TheLongingHiraeth"
-    }
-   ],
-   "themes": [
-    "Memory and Oral History",
-    "Health and Healing"
-   ],
-   "primary_theme": "Memory and Oral History",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations"
-   ],
-   "form": "Experimental",
-   "length": "Short"
-  },
   "Q20261203-38-F1": {
    "title": "Markasan Jucha Thakahuipa (Justicia de nuestros Pueblos)",
    "year": 2005,
@@ -98642,22 +98579,6 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261204-30-F1": {
-   "title": "Our Father",
-   "year": 2024,
-   "makers": [
-    {
-     "id": "Q20261204-30",
-     "name": "Clément Lagouarde"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
    "length": "Short"
   },
   "Q20261204-34-F1": {
