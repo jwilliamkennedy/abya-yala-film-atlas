@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3940,
- "film_entries": 3940,
+ "films_on_public_map": 3945,
+ "film_entries": 3945,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 510
+    "films": 512
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 105
+    "films": 106
    },
    {
     "label": "Portuguese",
@@ -709,7 +709,7 @@
     "note": "Credits say huave without a variety",
     "region": "Mexico, Central America and the Caribbean",
     "region_basis": "Glottolog coordinates",
-    "films": 2
+    "films": 3
    },
    {
     "label": "Innu-aimun",
@@ -27655,6 +27655,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261204-75-F7": {
+   "title": "Bdote: A Birthing Island",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "DIR-0336",
+     "name": "Leya Hale"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-0277": {
    "title": "Your Name Isn’t English",
    "year": 2018,
@@ -41356,6 +41372,58 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261204-75-F1": {
+   "title": "The Boom",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0055",
+     "name": "Ajuawak Kapashesit"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://mspfilm.org/show/the-boom/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261204-75-F3": {
+   "title": "Language Keepers",
+   "year": null,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0055",
+     "name": "Ajuawak Kapashesit"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.jimthorpeindiefilmfest.com/2023-films/language-keepers"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-SRC-0367": {
    "title": "Dear Kin",
    "year": null,
@@ -48654,6 +48722,22 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": null
+  },
+  "Q20261204-75-F22": {
+   "title": "Prodes: En voz de los campesinos",
+   "year": 2000,
+   "makers": [
+    {
+     "id": "NEW-466606e593c5",
+     "name": "Juan José García Ortiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
    "length": null
   },
   "NEW-d6110987edeb-WORK-1": {
@@ -58261,6 +58345,41 @@
    ],
    "form": null,
    "length": "Feature"
+  },
+  "Q20261204-75-F15": {
+   "title": "Nendok entre lagunas",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "QM-1188c14584",
+     "name": "Juan Ernesto Regalado Morales"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ambulante.org/catalogo/nendok-entre-lagunas; https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=28"
+    },
+    {
+     "label": "Huave",
+     "as_credited": "Huave",
+     "glottocode": "huav1256",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://ambulante.org/catalogo/nendok-entre-lagunas; https://img1.wsimg.com/blobby/go/c5fdeedf-d4e8-46ec-9b26-c057eaa3652c/Asinabka%20Festival%20Guide%202018%20Proof%2005.pdf#page=28"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261113-01-F1": {
    "title": "A través de Tola",
