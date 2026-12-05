@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4168,
- "film_entries": 4168,
+ "films_on_public_map": 4180,
+ "film_entries": 4180,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 136
+    "films": 137
    },
    {
     "label": "Portuguese",
@@ -695,7 +695,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 2
+    "films": 3
    },
    {
     "label": "Huave",
@@ -94747,6 +94747,226 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261205-124-F1": {
+   "title": "O Descanso das Almas",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261205-124",
+     "name": "Joedson Kariri"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-125-F1": {
+   "title": "Ethxô Nandudya",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261205-125",
+     "name": "Fernando Matos"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Hybrid",
+   "length": "Short"
+  },
+  "Q20261205-126-F1": {
+   "title": "Identidade Indígena e Cultura alimentar Tremembé",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261205-126",
+     "name": "Luan de Castro Tremembé"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-127-F1": {
+   "title": "Variz",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261205-127",
+     "name": "Bismark Karuá Tapuia-Tarairiú"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-128-F1": {
+   "title": "Corraveara",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-128",
+     "name": "Julhin de Tia Lica"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261205-129-F1": {
+   "title": "História de Criação do Povo Pataxó",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261205-129",
+     "name": "Oderiê Cha-yúa"
+    },
+    {
+     "id": "Q20261205-130",
+     "name": "Alice Pataxó"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": null
+  },
+  "Q20261205-131-F1": {
+   "title": "I Suoni del Tempo",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-131-F2": {
+   "title": "Joko & Putra",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261205-131",
+     "name": "Jeissy Trompiz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-132-F1": {
+   "title": "Hei escuela ipor yahi k'ea (La escuela es mi casa)",
+   "year": 1991,
+   "makers": [
+    {
+     "id": "Q20261205-132",
+     "name": "José Seripino"
+    },
+    {
+     "id": "Q20261205-133",
+     "name": "Joselito"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "QM-5e40208f1a-M1": {
+   "title": "Protegiendo la semilla",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "QM-5e40208f1a",
+     "name": "Samuel Mojica Sauna"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Damana (Wiwa)",
+     "as_credited": "Damana (Wiwa)",
+     "glottocode": "mala1522",
+     "iso639_3": "mbp",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.retinalatina.org/peliculas/protegiendo-la-semilla-samuel-mojica/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "SA50-20261014-a29b5a20c63b-WORK-01": {
+   "title": "Warmis, cultoras del territorio",
+   "year": null,
+   "makers": [
+    {
+     "id": "SA50-20261014-a29b5a20c63b",
+     "name": "William Ceballos"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261127-13-F1": {
+   "title": "Chaupi, nacer Pasto",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "SA50-20261014-a29b5a20c63b",
+     "name": "William Ceballos"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinecorto.co/chaupinacer-pasto/"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
    "length": "Short"
   }
  }
