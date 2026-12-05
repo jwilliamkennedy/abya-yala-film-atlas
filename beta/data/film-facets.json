@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3984,
- "film_entries": 3984,
+ "films_on_public_map": 3985,
+ "film_entries": 3985,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 25
+    "films": 26
    },
    {
     "label": "Atikamekw",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 521
+    "films": 522
    },
    {
     "label": "Spanish",
@@ -28503,6 +28503,47 @@
    ],
    "form": "Experimental",
    "length": "Short"
+  },
+  "Q20261204-99-F13": {
+   "title": "INAATE/SE/ [it shines a certain way. to a certain place/it flies. falls./]",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "NEW-902ec5c62298",
+     "name": "Adam Khalil"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.vdb.org/titles/inaatese-it-shines-certain-way-certain-placeit-flies-falls"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.vdb.org/titles/inaatese-it-shines-certain-way-certain-placeit-flies-falls"
+    }
+   ],
+   "themes": [
+    "Cosmology and Origin Stories",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Hybrid",
+   "length": "Feature"
   },
   "NEW-3b7e9c5a5cc1-WORK-1": {
    "title": "Itseetamapi",
