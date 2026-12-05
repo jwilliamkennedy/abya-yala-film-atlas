@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 4452,
- "film_entries": 4452,
+ "films_on_public_map": 4447,
+ "film_entries": 4447,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -2937,6 +2937,22 @@
    ],
    "form": null,
    "length": "Short"
+  },
+  "FILM-0042": {
+   "title": "Prepori Porongyta: La historia de Prepori Kaiabi",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0037",
+     "name": "Kujãesage Kaiabi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "FILM-0046": {
    "title": "Nguné Elü - The Day When the Moon Menstruated",
@@ -21562,6 +21578,22 @@
     "Lives and Relations"
    ],
    "form": "Documentary",
+   "length": "Feature"
+  },
+  "FILM-0151": {
+   "title": "Akcha Sapi",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0201",
+     "name": "Joshi Espinosa Anguaya"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
    "length": "Feature"
   },
   "FILM-0154": {
@@ -41130,26 +41162,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261204-75-F33": {
-   "title": "Ani Xeati: el reencuentro con mi identidad",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "SA50-20261014-21ad260edcc3",
-     "name": "Ronald Suárez Maynas"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Sovereignty and Self-Determination"
-   ],
-   "primary_theme": "Sovereignty and Self-Determination",
-   "families": [
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "SA50-20261014-a883de5d97f1-WORK-01": {
    "title": "Defendiendo nuestros territorios: comunicación y justicia para el Pueblo Amahuaca en Contacto Inicial",
    "year": null,
@@ -58865,6 +58877,26 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-99-F45": {
+   "title": "Regresando a Lawana",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0212",
+     "name": "Gabriela Solano"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": null
   },
   "QM-2ceb368977-M1": {
    "title": "Nondjewaregi / Costumbres antiguas",
@@ -97933,6 +97965,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-108-F2": {
+   "title": "A la orilla del sonido",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-108",
+     "name": "Adriana Rocío Jacanamejoy Muchavisoy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "Q20261205-109-F1": {
    "title": "Hijos del tabaco, la coca y la yuca dulce",
    "year": 2010,
@@ -98463,22 +98511,6 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": "Short"
-  },
-  "Q20261205-125-F1": {
-   "title": "Ethxô Nandudya",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "Q20261205-125",
-     "name": "Fernando Matos"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Hybrid",
    "length": "Short"
   },
   "Q20261205-126-F1": {
@@ -99940,134 +99972,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261203-58305-F1": {
-   "title": "El venado y la niebla",
-   "year": 2009,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Cosmology and Origin Stories"
-   ],
-   "primary_theme": "Cosmology and Origin Stories",
-   "families": [
-    "Knowledge and Continuity"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-58305-F2": {
-   "title": "Huevito con chaya",
-   "year": 2016,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Displacement and Migration",
-    "Kinship"
-   ],
-   "primary_theme": "Displacement and Migration",
-   "families": [
-    "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-58305-F3": {
-   "title": "El Pib",
-   "year": 2017,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-58305-F4": {
-   "title": "El Tikin xiik’asado",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship",
-    "Memory and Oral History"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-58305-F5": {
-   "title": "El relleno negro",
-   "year": 2019,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Kinship"
-   ],
-   "primary_theme": "Kinship",
-   "families": [
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261203-58305-F6": {
-   "title": "Encontrando a Felipa Poot",
-   "year": 2026,
-   "makers": [
-    {
-     "id": "Q20261203-58305",
-     "name": "Miguel Ángel Ventura Herrera"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Memory and Oral History",
-    "Resistance Movements",
-    "Women and Gender"
-   ],
-   "primary_theme": "Memory and Oral History",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": "Feature"
-  },
   "Q20261203-98424-F1": {
    "title": "Medicina tradicional aymara",
    "year": 2008,
@@ -100215,22 +100119,6 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
-  },
-  "Q20261204-51-F1": {
-   "title": "Last Dance",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261204-51",
-     "name": "Carl “Pony” Vigil"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Feature"
   },
   "Q20261204-52-F1": {
    "title": "Xquipi (Ombligo)",
