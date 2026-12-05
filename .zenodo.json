@@ -1,7 +1,20 @@
 {
   "title": "Indigenous Cinema Atlas: Abya Yala and Turtle Island",
   "upload_type": "dataset",
-  "creators": [{"name": "Godoy, John Kennedy", "affiliation": "University of Colorado Boulder"}],
+  "creators": [
+    {
+      "name": "Godoy, John Kennedy",
+      "affiliation": "University of Colorado Boulder"
+    }
+  ],
   "description": "A digital atlas of films by Indigenous filmmakers across Abya Yala and Turtle Island. Each filmmaker's affiliation is recorded only from their own words or an explicit biographical source and linked to Native Land Digital / MapMaker territory references, with film credits, sources and viewing links. Public data: data/atlas-names.csv (film title, year, filmmaker).",
-  "keywords": ["Indigenous cinema", "Abya Yala", "Turtle Island", "digital humanities", "film studies", "Critical Indigenous Studies"]
+  "keywords": [
+    "Indigenous cinema",
+    "Abya Yala",
+    "Turtle Island",
+    "digital humanities",
+    "film studies",
+    "Critical Indigenous Studies"
+  ],
+  "license": "cc-by-nc-4.0"
 }

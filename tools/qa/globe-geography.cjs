@@ -22,8 +22,8 @@ const sourceEdges=[];for(const f of q.territories)for(const ring of rings(f.geom
 const records=w.ATLAS_FLAT.records,ids=new Set(records.map(r=>r.id)),live=crossEdges.filter(e=>ids.has(e.record)),mapped=live.filter(e=>q.landById(e.land)?.groups.length);
 const landIds=[...new Set(mapped.map(e=>e.land))],badAnchors=[],methods={};
 for(const id of landIds){const l=q.landById(id),fs=l.groups.flatMap(g=>g.features),a=G.anchor(fs);if(!a||!fs.some(f=>String(f.id)===a.sourceId&&d3.geoContains(f,a.coordinates)))badAnchors.push(id);else methods[a.method]=(methods[a.method]||0)+1;}
-const makers=d3.csvParse(read('data/atlas-filmmakers.csv')),films=d3.csvParse(read('data/atlas-films.csv'));
-const mcsv=new Set(makers.map(x=>x.record_id)),fcsv=new Set(films.map(x=>x.record_id+'|'+x.film_id)),runtime=new Set(records.flatMap(r=>r.films.map(f=>r.id+'|'+f.id)));
+const published=d3.csvParse(read('data/atlas-published.csv'));
+const mcsv=new Set(published.map(x=>x.filmmaker_id)),fcsv=new Set(published.filter(x=>x.film_id).map(x=>x.filmmaker_id+'|'+x.film_id)),runtime=new Set(records.flatMap(r=>r.films.map(f=>r.id+'|'+f.id)));
 const diff=(a,b)=>[...a].filter(v=>!b.has(v));const discrepancies={makerCSV:diff(mcsv,ids),makerRuntime:diff(ids,mcsv),filmCSV:diff(fcsv,runtime),filmRuntime:diff(runtime,fcsv)};
 const result={longOriginalEdgeCount:sourceEdges.length,longestOriginalEdges:sourceEdges.slice(0,30),sourceFeatures:original.length,correctedFeatures:q.territories.length,failures,projection,landIds:landIds.length,badAnchors,methods,filmmakers:ids.size,credits:runtime.size,discrepancies,staleEdges:crossEdges.length-live.length,mappedEdges:mapped.length,unmappedEdges:live.length-mapped.length,mappedMakers:new Set(mapped.map(e=>e.record)).size};
 console.log(JSON.stringify(result,null,2));

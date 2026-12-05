@@ -7,8 +7,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPORTS = ('atlas-published.csv', 'atlas-filmmakers.csv', 'atlas-films.csv',
-           'atlas-names.csv', 'film-facets.csv', 'languages.csv')
+EXPORTS = ('atlas-published.csv', 'atlas-names.csv', 'film-facets.csv', 'languages.csv')
 
 
 def read(path):
@@ -32,18 +31,12 @@ def joins(tables):
     credits = Counter((r['filmmaker_id'], r['film_id']) for r in pub if r['film_id'])
     makers = {r['filmmaker_id'] for r in pub}
     works = {fid for _, fid in credits}
-    directory = Counter(r['record_id'] for r in tables['atlas-filmmakers.csv'])
-    exported = Counter((r['record_id'], r['film_id']) for r in tables['atlas-films.csv'])
     names = Counter((r['title'], r['year'], r['name']) for r in pub if r['film_id'])
     public_names = Counter((r['film_title'], r['year'], r['filmmaker']) for r in tables['atlas-names.csv'])
     facet_ids = {r['film_id'] for r in tables['film-facets.csv']}
     authority = {r['label'] for r in tables['languages.csv']}
     return dict(makers=len(makers), credits=sum(credits.values()), works=len(works),
                 duplicate_credit_keys=sum(v-1 for v in credits.values() if v>1),
-                missing_directory_makers=len(makers-set(directory)),
-                extra_directory_makers=len(set(directory)-makers),
-                missing_export_credits=sum((credits-exported).values()),
-                extra_export_credits=sum((exported-credits).values()),
                 names_missing=sum((names-public_names).values()),
                 names_extra=sum((public_names-names).values()),
                 orphan_facet_ids=len(facet_ids-works),

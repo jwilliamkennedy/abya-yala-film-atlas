@@ -1,4 +1,4 @@
-"""Compare all six public CSV exports with actual browser catalogue and globe indexes."""
+"""Compare the four public CSV exports with actual browser catalogue and globe indexes."""
 import asyncio,csv,json,os,collections,re
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -7,7 +7,7 @@ def read(name):
     with open(Path("beta/data")/name,encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
 def parts(v):return {x.strip() for x in (v or "").split(";") if x.strip()}
 async def main():
-    pub=read("atlas-published.csv"); makers=read("atlas-filmmakers.csv"); films=read("atlas-films.csv"); names=read("atlas-names.csv"); facets=read("film-facets.csv"); langs=read("languages.csv")
+    pub=read("atlas-published.csv"); names=read("atlas-names.csv"); facets=read("film-facets.csv"); langs=read("languages.csv")
     async with async_playwright() as p:
         browser=await p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
         page=await browser.new_page(viewport={"width":1440,"height":900})
@@ -22,7 +22,6 @@ async def main():
         await browser.close()
     index={(x["maker"],x["film"]):x for x in live["films"]}; mid={x["id"]:x for x in live["makers"]}
     published={(r["filmmaker_id"],r["film_id"]):r for r in pub if r["film_id"]}
-    exported={(r["record_id"],r["film_id"]):r for r in films if r["film_id"]}
     discrepancy=collections.defaultdict(list)
     upstream=collections.defaultdict(list)
     def upstream_note(kind,key,expected,actual):upstream[kind].append({'key':key,'expected':expected,'actual':actual})
@@ -52,12 +51,7 @@ async def main():
             url=r.get(f"watch_{n}_url")
             if url and url not in x["watch"]:note("published_watch",k,url,x["watch"])
         if r.get("image_url") and not x["image"]:note("published_image_missing",k,r["image_url"])
-    for k in exported.keys()-index.keys():note("film_export_credit_missing",k)
-    for k in index.keys()-exported.keys():note('runtime_credit_missing_from_film_export',k)
-    for k in published.keys()-exported.keys():note('published_credit_missing_from_film_export',k)
-    for k in exported.keys()-published.keys():note('film_export_credit_missing_from_published',k)
-    for r in makers:
-        if r["record_id"] not in mid:note("maker_export_missing",r["record_id"])
+    for k in index.keys()-published.keys():note('runtime_credit_missing_from_published',k)
     for r in pub:
         if r["filmmaker_id"] not in mid:note("published_maker_missing",r["filmmaker_id"])
     facet_index={}
@@ -88,8 +82,8 @@ async def main():
     duplicate_keys=[k for k,n in collections.Counter((r['filmmaker_id'],r['film_id']) for r in pub if r['film_id']).items() if n>1]
     for k in duplicate_keys:note('duplicate_published_credit',k)
     named=collections.Counter((str(r["film_title"]),str(r["year"]),str(r["filmmaker"])) for r in names)
-    export_names=collections.Counter((str(r["title"]),str(r["year"]),str(r["filmmaker"])) for r in films)
-    report={"counts":{"published_rows":len(pub),"published_credits":len(published),"film_export_credits":len(exported),"maker_export":len(makers),"names_rows":len(names),"facet_rows":len(facets),"language_authority_rows":len(langs),"globe_credits":len(index),"globe_makers":len(mid),"mapped_credits":sum(bool(x["refs"]) for x in index.values()),"unmapped_credits":sum(not x["refs"] for x in index.values())},"names_export_differences":sum((named-export_names).values())+sum((export_names-named).values()),"runtime_only_credits":sorted(index.keys()-published.keys()),"discrepancies":dict(discrepancy),"upstream_source_disagreements":dict(upstream)}
+    export_names=collections.Counter((str(r["title"]),str(r["year"]),str(r["name"])) for r in pub if r["film_id"])
+    report={"counts":{"published_rows":len(pub),"published_credits":len(published),"names_rows":len(names),"facet_rows":len(facets),"language_authority_rows":len(langs),"globe_credits":len(index),"globe_makers":len(mid),"mapped_credits":sum(bool(x["refs"]) for x in index.values()),"unmapped_credits":sum(not x["refs"] for x in index.values())},"names_export_differences":sum((named-export_names).values())+sum((export_names-named).values()),"runtime_only_credits":sorted(index.keys()-published.keys()),"discrepancies":dict(discrepancy),"upstream_source_disagreements":dict(upstream)}
     os.makedirs("shots/globe-independent",exist_ok=True)
     with open("shots/globe-independent/csv-concordance.json","w",encoding="utf-8") as f:json.dump(report,f,ensure_ascii=False,indent=2)
     print("CSV_CONCORDANCE",json.dumps({"counts":report["counts"],"names_export_differences":report["names_export_differences"],"runtime_only_credits":len(report["runtime_only_credits"]),"discrepancies":{k:len(v) for k,v in discrepancy.items()},"upstream_source_disagreements":{k:len(v) for k,v in upstream.items()}},ensure_ascii=False),flush=True)
