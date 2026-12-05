@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3916,
- "film_entries": 3916,
+ "films_on_public_map": 3917,
+ "film_entries": 3917,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -345,7 +345,7 @@
     "note": "Kichwa names the Ecuadorian Quechua varieties",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 17
+    "films": 18
    },
    {
     "label": "Lakota",
@@ -653,7 +653,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 0
+    "films": 1
    },
    {
     "label": "Siekopai",
@@ -47696,11 +47696,19 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Justice, Truth and Reconciliation",
+    "Women and Gender",
+    "Land Defense"
+   ],
+   "primary_theme": "Justice, Truth and Reconciliation",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "NEW-35815ec235b0-QM8ff233": {
    "title": "Mónica Chub: Tengo el derecho de estar; tengo el derecho de estar con mi familia",
@@ -48197,8 +48205,8 @@
    "families": [
     "Land and Environment"
    ],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-2c2adffc0972-WORK-1": {
    "title": "Juchari juata (Nuestro bosque)",
@@ -67702,9 +67710,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Elders and Knowledge",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -81915,7 +81930,26 @@
      "name": "Patricia Yallico"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Shuar",
+     "as_credited": "Shuar",
+     "glottocode": "shua1257",
+     "iso639_3": "jiv",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://repositorio.uasb.edu.ec/server/api/core/bitstreams/d036bf47-0a9d-4b77-940a-b73c06a8d651/content#page=84"
+    },
+    {
+     "label": "Kichwa",
+     "as_credited": "Kichwa",
+     "glottocode": "colo1257",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://repositorio.uasb.edu.ec/server/api/core/bitstreams/d036bf47-0a9d-4b77-940a-b73c06a8d651/content#page=84"
+    }
+   ],
    "themes": [
     "Women and Gender"
    ],
@@ -88823,6 +88857,22 @@
     "Knowledge and Continuity",
     "Land and Environment"
    ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-19-F2": {
+   "title": "In kuxtal yóok’ol kaab. Mi vida en la tierra",
+   "year": 2010,
+   "makers": [
+    {
+     "id": "Q20261203-19",
+     "name": "Leonarda Mex Peralta"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": null
   }
