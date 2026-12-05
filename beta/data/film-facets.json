@@ -1,9 +1,9 @@
 {
  "title": "Indigenous Cinema Atlas · film facets",
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3886,
- "film_entries": 3886,
+ "films_on_public_map": 3887,
+ "film_entries": 3887,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -106,7 +106,7 @@
   ]
  },
  "language_authority": {
-  "source": "Glottolog (glottolog-cldf, fetched 2026-12-04)",
+  "source": "Glottolog (glottolog-cldf, fetched 2026-12-05)",
   "languages": [
    {
     "label": "Anishinaabemowin (Ojibwe)",
@@ -484,7 +484,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 497
+    "films": 498
    },
    {
     "label": "Spanish",
@@ -72625,6 +72625,36 @@
     "Knowledge and Continuity"
    ],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261203-91368-F2": {
+   "title": "All Sacred Things",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261124-17",
+     "name": "Derek Sands"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationcele.org/wp-content/uploads/2023/09/Press-Release-28th-RNIFF-2023.pdf#page=25"
+    }
+   ],
+   "themes": [
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "More-than-Human Relations",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261124-18-F1": {
