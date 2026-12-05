@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3965,
- "film_entries": 3965,
+ "films_on_public_map": 3972,
+ "film_entries": 3972,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 107
+    "films": 111
    },
    {
     "label": "Portuguese",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 11
+    "films": 13
    },
    {
     "label": "German",
@@ -1033,6 +1033,28 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-99-F49": {
+   "title": "Wiñay qaman pacha (Cosmovisión de los pueblos indígenas originarios)",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "DIR-0008",
+     "name": "Patricio Luna"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Sovereignty and Self-Determination",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0006": {
    "title": "Nuestra casa grande",
@@ -31096,6 +31118,41 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261204-75-F27": {
+   "title": "Hijos de la tierra / Earth's Children",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "NEW-dfdd07a8d99a",
+     "name": "Diego Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.hdperu.com/earths-children"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.hdperu.com/earths-children"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "NEW-4df03f9ddcb0-WORK-1": {
    "title": "Datrin (The Raven)",
    "year": 2024,
@@ -39464,6 +39521,72 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261205-99-F50": {
+   "title": "Cocaine Prison",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "SAB2-20261014-47c6606cc6ca",
+     "name": "Violeta Ayala"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "Justice, Truth and Reconciliation",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-99-F52": {
+   "title": "The Fight",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "SAB2-20261014-47c6606cc6ca",
+     "name": "Violeta Ayala"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://engelsizfestival.com/en/movie/the-fight"
+    }
+   ],
+   "themes": [
+    "Resistance Movements"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-99-F54": {
+   "title": "Prison X – Chapter 1: The Devil & The Sun",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "SAB2-20261014-47c6606cc6ca",
+     "name": "Violeta Ayala"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "SAB2-20261014-a167facb5a9c-WORK-01": {
    "title": "Pakucha",
    "year": 2021,
@@ -39705,6 +39828,71 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261204-75-F25": {
+   "title": "Río Verde. El tiempo de los Yakurunas / Green River. The Time of the Yakurunas",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.berlinale.de/en/2017/programme/201712594.html"
+    },
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.berlinale.de/en/2017/programme/201712594.html"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-99-F33": {
+   "title": "Odisea amazónica / Veins of the Amazon",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://americas.dafilms.com/film/15654-veins-of-the-amazon"
+    }
+   ],
+   "themes": [
+    "Water"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "SAB2-20261014-e03894ef67c1-WORK-01": {
    "title": "Katary / Stand Up",
