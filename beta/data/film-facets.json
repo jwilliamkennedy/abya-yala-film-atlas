@@ -303,7 +303,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 37
+    "films": 38
    },
    {
     "label": "Iñupiaq",
@@ -373,7 +373,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Nlakapamuxcheen",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 574
+    "films": 576
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 153
+    "films": 154
    },
    {
     "label": "Portuguese",
@@ -513,7 +513,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 8
+    "films": 9
    },
    {
     "label": "French",
@@ -3501,7 +3501,7 @@
   },
   "Q20261126-76-F1": {
    "title": "Itsuni Ugunu: a febre da mata",
-   "year": null,
+   "year": 2022,
    "makers": [
     {
      "id": "DIR-0052",
@@ -3509,10 +3509,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Environmental Change",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Fiction",
    "length": "Short"
   },
   "Q20261127-87-F1": {
@@ -5616,9 +5621,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Youth",
+    "Elders and Knowledge",
+    "Kinship"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": "Animation",
    "length": "Series"
   },
@@ -5656,19 +5668,29 @@
   },
   "FILM-SRC-2023-00003": {
    "title": "I’m Just Here for the Riot",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "DIR-0063",
      "name": "Asia Youngman"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.siff.net/festival/archives/festival-2024/im-just-here-for-the-riot"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Feature"
   },
   "FILM-SRC-2023-00040": {
    "title": "N’xaxaitkw",
@@ -6133,12 +6155,27 @@
      "name": "Lucy Tulugarjuk"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://rdvcanada.ca/en/product/tautuktavuk-what-we-see/"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Hybrid",
+   "length": "Feature"
   },
   "DIR-0072-W1031-2": {
    "title": "Queen of the Quest",
@@ -10527,19 +10564,44 @@
   },
   "FILM-0080": {
    "title": "Seeds",
-   "year": null,
+   "year": 2024,
    "makers": [
     {
      "id": "DIR-0109",
      "name": "Kaniehtiio Horn"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Mohawk",
+     "as_credited": "Mohawk",
+     "glottocode": "moha1258",
+     "iso639_3": "moh",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.sff.org.au/program/event/seeds/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.sff.org.au/program/event/seeds/"
+    }
+   ],
+   "themes": [
+    "Food Sovereignty",
+    "Kinship"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0110-F1": {
    "title": "this river",
@@ -20910,7 +20972,7 @@
   },
   "FILM-0155": {
    "title": "El visitante",
-   "year": null,
+   "year": 2014,
    "makers": [
     {
      "id": "DIR-0206",
@@ -20921,8 +20983,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "FILM-0156": {
    "title": "Sawirauw y otros cuentos Sapara (Animation)",
@@ -25225,7 +25287,7 @@
   },
   "DIR-0273-F1": {
    "title": "Native America (season 2)",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "DIR-0273",
@@ -25233,11 +25295,20 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Linguistic Preservation",
+    "Women and Gender",
+    "Music and Performance"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Series"
   },
   "DIR-0275-F1": {
    "title": "I Belong to This",
@@ -48937,9 +49008,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -54418,7 +54493,7 @@
   },
   "NEW-c19ea52bb394-WORK-1": {
    "title": "In My Shoes",
-   "year": null,
+   "year": 2021,
    "makers": [
     {
      "id": "NEW-c19ea52bb394",
@@ -54426,10 +54501,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Youth",
+    "Health and Healing",
+    "MMIWG2S"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
    "length": null
   },
   "NEW-c2f1143331bb-WORK-1": {
@@ -62546,7 +62628,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Documentary",
    "length": "Series"
   },
   "Q20261114-12-F1": {
@@ -67647,10 +67729,35 @@
      "name": "Natali Condori Mamani"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ica.art/images-of-enchantment-qanda"
+    },
+    {
+     "label": "Portuguese",
+     "as_credited": "Portuguese",
+     "glottocode": "port1283",
+     "iso639_3": "por",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.ica.art/images-of-enchantment-qanda"
+    }
+   ],
+   "themes": [
+    "Displacement and Migration",
+    "Music and Performance"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Expression and Representation",
+    "Sovereignty and Politics"
+   ],
    "form": null,
    "length": "Short"
   },
