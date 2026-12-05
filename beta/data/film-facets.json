@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3980,
- "film_entries": 3980,
+ "films_on_public_map": 3981,
+ "film_entries": 3981,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -89925,6 +89925,27 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-19-F1": {
+   "title": "Kmootsi’ loobil in kaajal. Las antiguas raíces de mi pueblo",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261203-19",
+     "name": "Leonarda Mex Peralta"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261204-17-F1": {
    "title": "Kaashkitamaashoo",
