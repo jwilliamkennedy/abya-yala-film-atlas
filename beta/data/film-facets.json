@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-05",
  "license": "See data.html",
- "films_on_public_map": 3945,
- "film_entries": 3945,
+ "films_on_public_map": 3955,
+ "film_entries": 3955,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -247,7 +247,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 8
+    "films": 10
    },
    {
     "label": "Garifuna",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 512
+    "films": 516
    },
    {
     "label": "Spanish",
@@ -25180,6 +25180,22 @@
    "form": null,
    "length": null
   },
+  "Q20261204-75-F4": {
+   "title": "Seeds",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0294",
+     "name": "MorningStar Angeline"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "DIR-0295-F1": {
    "title": "Awake: A Dream From Standing Rock",
    "year": 2017,
@@ -26590,6 +26606,22 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261204-75-F13": {
+   "title": "Hopiit",
+   "year": 1982,
+   "makers": [
+    {
+     "id": "DIR-0312",
+     "name": "Victor Masayesva Jr."
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0248": {
    "title": "Los Niños Yekwana Filman Su Mundo",
@@ -41424,6 +41456,32 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261204-75-F2": {
+   "title": "The Comedian",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0055",
+     "name": "Ajuawak Kapashesit"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationcele.org/wp-content/uploads/2023/09/Press-Release-28th-RNIFF-2023.pdf#page=30"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "FILM-SRC-0367": {
    "title": "Dear Kin",
    "year": null,
@@ -41623,6 +41681,48 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261204-75-F11": {
+   "title": "The 6th World",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "DIR-0345",
+     "name": "Nanobah Becker"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261204-75-F12": {
+   "title": "Conversion",
+   "year": 2006,
+   "makers": [
+    {
+     "id": "DIR-0345",
+     "name": "Nanobah Becker"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://americanindian.si.edu/sites/1/files/pdf/festival/2006.pdf#page=7"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
   "RESEARCH-FILM-20261031-800-NEW-348": {
    "title": "An Ode For Leviticus",
    "year": 2024,
@@ -41667,6 +41767,53 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261204-99-F1": {
+   "title": "Lumbeeland",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0348",
+     "name": "Montana Cypress"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/lumbeeland/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Health and Healing"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261204-99-F2": {
+   "title": "The Red Orchid",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0348",
+     "name": "Montana Cypress"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
    "length": "Short"
   },
   "RESEARCH-FILM-20261031-800-NEW-349": {
@@ -61913,6 +62060,67 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261204-75-F9": {
+   "title": "Weaving Worlds",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261114-114",
+     "name": "Bennie Klain"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Diné (Navajo)",
+     "as_credited": "Diné (Navajo)",
+     "glottocode": "nava1243",
+     "iso639_3": "nav",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://raifilmfest.org.uk/film/festival/2011/home/programme-58.html"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://raifilmfest.org.uk/film/festival/2011/home/programme-58.html"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261204-75-F10": {
+   "title": "Columbus Day Legacy",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "Q20261114-114",
+     "name": "Bennie Klain"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=7776"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261114-115-F1": {
    "title": "Athlii Gwaii: The Line at Lyell",
    "year": 2003,
@@ -71230,6 +71438,26 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "Q20261204-99-F6": {
+   "title": "Tȟáčȟa Škaŋ: Deer Movement",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261124-65",
+     "name": "Juliana Brown Eyes"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": null,
+   "length": "Short"
   },
   "Q20261124-66-F1": {
    "title": "Carin",
