@@ -881,3 +881,14 @@ Each size is now about midway between what it was before today and the first set
 | Buttons, Clear, the filter key, the guide note | 13 to 13.5 | 15 | 14 |
 
 The phone's sizes are as set this morning (bar 14, years 11.5).
+
+## The menus in Karla (6 Dec, 1:40 pm; beta only)
+
+John, 12:49 pm, of the menus in the map's serif: "Is that the same font as everywhere else"; told it was the map's face and not the rail's: "I prefer Karla." and "The Atlas can keep the font it has".
+
+- The bar, its five panels, the theme families, the key of filters in force and the guide note are in Karla, the site's interface face, names included (`--menu-sans`; `globe-look.css?v=12-karla`). The map's own labels are untouched. The serif introduced this morning (`Atlas Menu`, `--menu-serif`) is out of the stylesheet.
+- Karla lacks a letter in 10 of the 1,714 filmmakers' names (the ʻokina in three, ĩ in three, and Ɨ, ỹ, a combining circumflex and Cherokee in one each); the browser draws those letters from the system's sans.
+- Sizes, desktop: bar 15, names 15.5, Genres' options 14.5, fields 14, theme families, buttons, Clear and the filter key 13.5, small headings and counts 12.5, years 11.5.
+- Kept from the morning: no capitals and no bold; an option is a word, and the chosen one takes the ink and the ochre line; the bar is the one capsule; the ochre marks only what is chosen; a panel has its shadow and no edge; A to Z in Filmmakers; the theme families each their own width.
+
+This supersedes the face and the sizes in "The menus in one hand" and "The menus' type, midway back" above.
