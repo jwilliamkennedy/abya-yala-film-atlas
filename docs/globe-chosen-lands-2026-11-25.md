@@ -907,3 +907,17 @@ John, 1:15 pm: "The land name/language name to thumbnail zoom in sequence needs 
 - A film linked to two neighbouring lands, or to two of its makers, stood at each (353 credits with a picture are linked to more than one land). Now a picture already standing in the view is passed over: the second land shows its next film, or none (`inView` in `updateThumbs`; the turn at rest passes over it too).
 
 Which of the two John saw is not known; the place could not be identified from "Hopkina" (near Hopitutskwa the same view showed no doubled still on either version).
+
+## The theme drum as a strip of film (6 Dec, 2:40 pm; beta only)
+
+John, 1:15 pm: "i need the aesthetics there on the film canister design greatly improved".
+
+Before: a grey box with a hairline between themes, a dotted edge, and two ochre rules across the middle. Now (`globe.js?v=123-strip`, `globe-look.css?v=14-strip`; the block "Themes: the drum is a strip of film" at the end of `globe-look.css`):
+- **Film base.** The strip is dark against the panel, by day and by night (`--film`), so it reads with the stills beneath it and not with the form fields.
+- **Frames.** Each theme is a frame on the strip with a frame line between frames; the frames narrow as they turn away, which is the drum's own perspective and was hidden before by the grey.
+- **Perforations.** Punched through to the panel's colour, two to a frame, on both edges; they turn with the strip. (Before: 37 small marks a side at 42% ink. `buildDrum` now sets 19 a side at full strength; the size and colour are in the stylesheet.)
+- **The roller's curve** is one fall of light, dark above and below, in place of three stepped grey bands (`.globe-drum-shade` is no longer shown).
+- **The gate.** A thin outline marks the place a theme rolls into. The theme that is chosen is the one lit frame: paper with dark lettering and the ochre edge. A theme that has rolled into the gate but is not yet chosen stays unlit. The ochre is on nothing else, save the drum's edge while the arrow keys are its own.
+- Height 164 px (150). Type stays Karla, 15 px.
+
+Checked on a local copy at 1440 and 390 wide, day and night; `tools/qa/globe-artwork.py` passed.
