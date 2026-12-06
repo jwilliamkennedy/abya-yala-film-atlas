@@ -861,3 +861,23 @@ John, 12:33 pm: "when the website loaded the left rail has a layer flash green. 
 - **The guide's line**, in John's words: "Lines connect films that share a theme." in the note under the families and as the first sentence of the guide card's paragraph on lines (`guide.js?v=6`), with the Spanish, Portuguese and French to match (`i18n-20261107.js?v=54-lines`).
 
 `globe-look.css?v=9-load`.
+
+## The menus' type, midway back (6 Dec, 1:20 pm; beta only)
+
+John, 12:44 pm: "I think the font is a bit too big now on the upper right menu. Can we get a happy medium please?"
+
+Each size is now about midway between what it was before today and the first setting (`globe-look.css?v=10-medium`), desktop:
+
+| | Before today | First setting | Now |
+|---|---|---|---|
+| The bar | 15 | 16.5 | 15.5 |
+| Filmmakers' names | 16 and 17 | 17 | 16 |
+| Genres' options | 13.5 | 17 | 15.5 |
+| Fields | 14 | 15.5 | 15 |
+| Small headings | 10.5, capitals | 15, italic | 14, italic |
+| Counts | 12.5 | 14.5 | 13.5 |
+| Theme families | 13 | 14 | 13.5 |
+| Years | 11 | 13 | 12 |
+| Buttons, Clear, the filter key, the guide note | 13 to 13.5 | 15 | 14 |
+
+The phone's sizes are as set this morning (bar 14, years 11.5).
