@@ -770,3 +770,7 @@ John, 6:07 pm, with a picture of the film panel's lead image at 56 px in a wide 
 - Changed: `globe.js?v=116-fit`, `globe-look.css?v=3-fit`, `index.html`, `tools/qa/globe-independent.py`.
 - **A break, and its repair (7:43 pm to about 8 pm).** The first form of the one-film rule laid the image and text out as a grid whose first column was as wide as the image; the browser measured that by the image's file (2,560 px for one), so the text was pushed out of the panel. John saw it on the Hoopa Valley Reservation's film; the hosted artwork check caught it too ("film title not visible"). The two now stand in a row (`globe-look.css?v=4-fit`).
 - The row applies only where the film has an image (`globe-look.css?v=5-fit`): the artwork check reads a film without one as one column, and failed on LAND-33206 until this was narrowed.
+
+## The sway held the globe back (5 Dec, 8:35 pm; beta, then Main)
+
+Found in the test John asked for before Main ("test the Beta. See its all good. Push to main"). On a first visit, Enter pressed before the detailed globe was ready closed the opening screen and started the sway at once; the globe is shown only once its view holds still, so it was never shown, and the plain drawing of the Earth stayed until the reader first touched the page. In place since the afternoon's push, and on Main since the twentieth promotion. The sway now waits until the globe is shown (`startDrift`, `globe.js?v=117-sway`).
