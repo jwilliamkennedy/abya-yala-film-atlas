@@ -2314,27 +2314,11 @@ function settle(){
  if(inboundStage&&!inboundEncounter&&publicationStatus==='ready'&&featured&&[featured.film.id,featured.film.film].includes(params.get('film'))){if(globePlayer||openStage(featured.film,featured.land,null,false))inboundStage=false;}
 }
 function scheduleSettle(ms=180){clearTimeout(settleTimer);settleTimer=setTimeout(settle,ms);}
-// At rest the globe sways slowly about the view it opened on, so the Americas stay in sight, until the reader first touches the page. It does not start again.
-// Not under reduced motion, not under the automated checks, and not when a link opened a film, a land or a menu.
-let driftOn=false,driftSpent=false,driftFrame=0,driftT0=0,driftTick=0,driftBase=null;
-function driftStep(now){driftFrame=0;if(!driftOn)return;
- if(!active||!liveReady||!live){driftOn=false;return;}
- if(document.hidden||pointers.size||live.isMoving()){driftT0+=16;driftFrame=requestAnimationFrame(driftStep);return;}
- const t=(now-driftT0)/1000;if(t>300||live.getZoom()>=5||menuMode||nightOn||(focusIds.length&&!encounterClosed)){stopDrift();return;}
- const ease=Math.min(1,t/6),k=ease*ease*(3-2*ease),ph=2*Math.PI*t/84;
- live.jumpTo({center:[wrap(driftBase[0]+6.5*k*Math.sin(ph)),clamp(driftBase[1]+1.4*k*Math.sin(ph*2),-LAT_WALL,LAT_WALL)]},{atlasDrift:true});
- if(now-driftTick>1500){driftTick=now;updateThumbs();}
- driftFrame=requestAnimationFrame(driftStep);}
-function startDrift(){
- // Not before the globe is shown: the showing waits for the view to hold still, and a sway begun first (Enter pressed before the globe was ready) kept it from ever being shown.
- if(driftOn||driftSpent||reduced.matches||!fullScene||!active||!liveReady||!live||!settled||!host?.classList.contains('globe-revealed')||document.documentElement.dataset.opening==='on')return false;
- if(live.getZoom()>=5||menuMode||nightOn||gatherMode||targetPrimary||['land','film','maker','menu','open','themes'].some(k=>params.get(k)))return false;
- const c=live.getCenter();driftBase=[c.lng,c.lat];driftT0=performance.now();driftTick=driftT0;driftOn=true;driftFrame=requestAnimationFrame(driftStep);return true;}
-function stopDrift(){driftSpent=true;if(!driftOn)return;driftOn=false;cancelAnimationFrame(driftFrame);if(liveReady&&live){readLiveCamera();scheduleSettle(60);}}
-for(const type of ['pointerdown','wheel','keydown','touchstart'])addEventListener(type,e=>{if(!document.getElementById('atlas-opening')||document.documentElement.dataset.opening!=='on')stopDrift();},{capture:true,passive:true});
+// The Earth does not turn on its own. A slow sway about the opening view was tried on 5 Dec and taken out the same night (John: "The text flashes"; "eliminate it"): the names were laid out again with every step of the turn. The Earth holds still until the reader moves it.
+const driftOn=false;function startDrift(){return false;}
 
 function movement(){
- seated=null;if(driftOn){driftOn=false;driftSpent=true;cancelAnimationFrame(driftFrame);}
+ seated=null;
  if(inviteMarker)endInvite();clearTimeout(prewarmTimer);clearStarDrag();settled=false;renderFilmComparison();fadeFocus(true);placeEmergent();host.classList.add('is-moving');$('#globe-encounter').setAttribute('aria-busy','true');renderSoon();scheduleSettle();
 }
 function finishMove(){if(!host)return;/* Keep the prior encounter inactive until focal geography settles. */scheduleSettle(140);}
