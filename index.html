@@ -15,8 +15,15 @@
 <link rel="stylesheet" href="assets/type-scale-20261201.css?v=3">
 <link rel="stylesheet" href="assets/guide.css?v=2">
 <link rel="stylesheet" href="assets/opening.css?v=4-flight">
-<link rel="stylesheet" href="assets/globe-look.css?v=6-once">
+<link rel="stylesheet" href="assets/globe-look.css?v=15-strip">
 <style>
+/* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
+html[data-globe-entry]{background:#f4f5f6}
+html[data-globe-entry][data-reading-theme=night]{background:#0f1830}
+html[data-globe-entry][data-reading-theme=night] #atlas-globe-stage{background:#0f1830}
+/* The rail is built once the page's scripts have run; it comes in over a third of a second, not all at once. */
+@media(prefers-reduced-motion:no-preference){html[data-globe-entry] #atlas-rail{animation:atlas-rail-arrive .35s ease-out both}}
+@keyframes atlas-rail-arrive{from{opacity:0}to{opacity:1}}
 #atlas-globe-stage{display:none}
 html[data-globe-entry] #atlas-globe-stage{display:block;position:fixed;inset:var(--globe-shell-top,94px) 0 0 var(--globe-shell-left,0px);overflow:hidden;isolation:isolate;background:#f4f5f6;z-index:20}
 html[data-globe-entry][data-rail]{--globe-shell-top:0px;--globe-shell-left:var(--rail-w,76px)}
@@ -82,7 +89,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/geo-integrity.js?v=1"></script>
 <script defer src="assets/collection-store.js"></script>
 <script defer src="assets/collection-editor.js?v=8-minutes"></script>
-<script defer src="i18n-20261107.js?v=53-opening"></script>
+<script defer src="i18n-20261107.js?v=54-lines"></script>
 <script defer src="assets/ui-20261109.js?v=14-k"></script>
 <script defer src="assets/site-menu.js?v=4"></script>
 <script defer src="assets/rail-20261121.js?v=globe-routing-7"></script>
@@ -90,8 +97,8 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/counter.js"></script>
 <script defer src="watch-data.js"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage"></script>
-<script defer src="assets/globe.js?v=118-still"></script>
-<script defer src="assets/guide.js?v=5"></script>
+<script defer src="assets/globe.js?v=123-strip"></script>
+<script defer src="assets/guide.js?v=6"></script>
 <script defer src="assets/opening.js?v=4-flight"></script>
 </head>
 <body class="atlas-page">

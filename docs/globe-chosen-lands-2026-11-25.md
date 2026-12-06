@@ -938,3 +938,17 @@ John, 2:21 pm, with a list of expanded project goals: "Check this out. Use what'
 - Left out of the list he sent: the knowledge-governance group (the page's CARE statement already says it in his words), the reuse of metadata (against his decision of 4 Dec on downloads), and expansion beyond the Americas (the page defines the Atlas by Abya Yala and Turtle Island).
 - Small corrections to the existing text: "the boundaries it imported from Native Land Digital" now reads "the land names it draws from" (the globe draws no boundaries since 26 Nov); "films from each land"; "M.F.A." and "Ph.D. candidate" in one bio and three missing articles in another; the date of last update.
 - The whole page's text went to John as a Markdown file to polish; what he sends back replaces this wording.
+
+## Twenty-sixth promotion (6 Dec, 3:35 pm)
+
+John, 3:17 pm: "Do one last check on the beta; check nothing is broken, all branches healthy, etc. Then push to main". Audited beta 70cdab1; Main had stood at cb26525 since the evening of 5 Dec.
+
+**Carried to Main (six files, no data):** the stills holding through a zoom and leaving while the view moves; names stepping aside before a still arrives; the menus in Karla with options as words and A to Z in Filmmakers; the page's ground from the first frame; the theme drum as a strip of film; the guide's line "Lines connect films that share a theme"; the About page's Long-Term Goals and small corrections.
+
+**Checked first.**
+- Every hosted check passed on dbdc671 (all globe checks, site check) and on 70cdab1 (site check, globe acceptance, Queue tests); the nightly health run of 6 Dec passed; no failed run among the last hundred.
+- Beta against Main, file by file: six files differed, none of them data; counts the same on both (4,628 films, 2,040 filmmakers).
+- Every local link on the beta's thirteen pages resolves; the changed scripts parse.
+- In Chrome on the beta: opening screen and Enter; stills and names; Themes, Land Defense (125 lines, the strip of five); a film's card, with the panel as the strip, and its return on closing; Find to the Hoopa Valley Reservation; Filmmakers; Genres; Connect's grey Earth; dark mode; About (the goals), Watch, Themes, Timeline and Languages pages. Fifteen pages and files answered 200. No fault reported and no console error anywhere.
+- Phone width, on a local copy: the globe shown, nothing wider than the screen.
+- Branches: `main` is the only working branch. The eight `ci-*` branches hold workflow output (health of 6 Dec the newest); `parked/abya-yala-land` holds the Abya Yala land drawing set aside on 22 Nov.
