@@ -101,9 +101,10 @@ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .gl
 html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .globe-art-feature img{width:100%!important;height:auto!important}
 /* (The first form of this rule, a grid with a column as wide as the image, measured the image by its file and pushed the text out of the panel. The two now stand in a row.) */
 @media(min-width:761px){
- html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:24px!important}
- html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured>.globe-feature-art{flex:0 0 auto!important}
- html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured>.globe-feature-copy{flex:1 1 0!important;min-width:0!important}
+ /* Only where there is an image: a film without one keeps its one column. */
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:24px!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-art{flex:0 0 auto!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-copy{flex:1 1 0!important;min-width:0!important}
 }
 
 /* The film's own card: the image in one frame (340 by 255), whatever its shape, with the text beginning at the same place for every film. */
