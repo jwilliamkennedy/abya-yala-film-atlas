@@ -790,3 +790,5 @@ John chose the first of two options shown in chat ("Okay. Build to beta"). Under
 Not changed: a place's films, where the card opens over a dimmed page and covers the panel; phones.
 
 How: `globe-look.css?v=6-once`, rules keyed on `#atlas-rotational-globe:has(>#globe-player[data-loose=true])`. No script change. Tried locally at 1512 by 792 and 1180 by 760, opening and closing the card.
+
+"An open film is shown once" went to Main at 9:32 pm on John's word ("Push to main"): twenty-fifth promotion, audited beta cb26525.
