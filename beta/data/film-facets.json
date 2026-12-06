@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-06",
  "license": "See data.html",
- "films_on_public_map": 4452,
- "film_entries": 4452,
+ "films_on_public_map": 4500,
+ "film_entries": 4500,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -1302,6 +1302,70 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-51148-F1": {
+   "title": "Futuro da Terra",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0012",
+     "name": "Alberto Álvares"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261205-51158-F1": {
+   "title": "Kunhangue Arandu – A Sabedoria das Mulheres",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "DIR-0012",
+     "name": "Alberto Álvares"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-51168-F1": {
+   "title": "A Última Cena",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "DIR-0012",
+     "name": "Alberto Álvares"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-51169-F1": {
+   "title": "Nhe‘En-Mongarai / Batismo da Alma",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0012",
+     "name": "Alberto Álvares"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "BETA25-20261105-24-FILM1": {
    "title": "Mundurukuyü: A Floresta das Mulheres Peixe",
@@ -3631,6 +3695,22 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-51157-F1": {
+   "title": "Antropólogo Aprendiz",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0052",
+     "name": "Takumã Kuikuro"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "FILM-0032": {
    "title": "Antônio e Piti",
@@ -7820,6 +7900,38 @@
    "families": [],
    "form": "Fiction",
    "length": "Series"
+  },
+  "Q20261205-51073-F1": {
+   "title": "Reservation Dogs: Bussin'",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0082",
+     "name": "Danis Goulet"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51075-F1": {
+   "title": "Reservation Dogs: Deer Lady",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0082",
+     "name": "Danis Goulet"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "FILM-0074": {
    "title": "Aki",
@@ -14199,6 +14311,22 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261205-51013-F1": {
+   "title": "An Ecstatic Professional",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "DIR-0138",
+     "name": "Rhayne Vermette"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "DIR-0142-W1031-1": {
    "title": "Legend of the Storm",
    "year": 2015,
@@ -18848,6 +18976,54 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261205-51139-F1": {
+   "title": "42 días en la oscuridad",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0168",
+     "name": "Claudia Huaiquimilla"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261205-51140-F1": {
+   "title": "Mistral",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0168",
+     "name": "Claudia Huaiquimilla"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261205-51141-F1": {
+   "title": "Mapurbe",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0168",
+     "name": "Claudia Huaiquimilla"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Feature"
+  },
   "FILM-0101": {
    "title": "Künü (Un espacio para el diálogo)",
    "year": null,
@@ -19979,6 +20155,22 @@
    "families": [
     "Land and Environment"
    ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-51144-F1": {
+   "title": "Profe",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "DIR-0178",
+     "name": "Sergio Mata’u Rapu"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -21586,6 +21778,22 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-51119-F1": {
+   "title": "Sisa Ñampi – Frontera de vida",
+   "year": null,
+   "makers": [
+    {
+     "id": "DIR-0199",
+     "name": "Eriberto Gualinga"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "FILM-0152": {
    "title": "Ayllu",
@@ -24927,6 +25135,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51090-F1": {
+   "title": "Migrant Heroes",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
   "FILM-0213": {
    "title": "Burwa Dii Ebo (The Wind and the Water)",
    "year": 2008,
@@ -25134,6 +25358,22 @@
     "Knowledge and Continuity",
     "Lives and Relations"
    ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-51112-F1": {
+   "title": "Aguatero",
+   "year": 2010,
+   "makers": [
+    {
+     "id": "DIR-0254",
+     "name": "Orgún Wagua"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Documentary",
    "length": "Short"
   },
@@ -25624,6 +25864,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51041-F1": {
+   "title": "alter-NATIVE: Kitchen",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "DIR-0268",
+     "name": "Billy Luther"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "FILM-0225": {
    "title": "Fukry",
    "year": 2019,
@@ -25788,6 +26044,22 @@
    ],
    "form": "Experimental",
    "length": "Short"
+  },
+  "Q20261205-51077-F1": {
+   "title": "Reservation Dogs: House Made of Bongs",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0269",
+     "name": "Blackhorse Lowe"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "FILM-0226": {
    "title": "Smoke Signals",
@@ -25997,6 +26269,38 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261205-51085-F1": {
+   "title": "Dark Winds: Ye’iitsoh (Big Monster)",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "DIR-0271",
+     "name": "Chris Eyre"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51089-F1": {
+   "title": "Jim Thorpe: Lit by Lightning",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "DIR-0271",
+     "name": "Chris Eyre"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "DIR-0273-F1": {
    "title": "Native America (season 2)",
    "year": 2023,
@@ -26021,6 +26325,38 @@
    ],
    "form": "Documentary",
    "length": "Series"
+  },
+  "Q20261205-51003-F1": {
+   "title": "Native America: Warrior Spirit",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0273",
+     "name": "Daniel Golding"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-51044-F1": {
+   "title": "Native America: Language Is Life",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0273",
+     "name": "Daniel Golding"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "DIR-0275-F1": {
    "title": "I Belong to This",
@@ -27943,6 +28279,38 @@
    "form": "Music Video",
    "length": "Short"
   },
+  "Q20261205-51079-F1": {
+   "title": "Reservation Dogs: Elora's Dad",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0308",
+     "name": "Sterlin Harjo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51080-F1": {
+   "title": "Reservation Dogs: Dig",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0308",
+     "name": "Sterlin Harjo"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "DIR-0309-F1": {
    "title": "Doing the Sheep Good",
    "year": 2013,
@@ -28863,6 +29231,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-51111-F1": {
+   "title": "La mitología de Dad Ibe",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "DIR-0328",
+     "name": "Duiren Wagua"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "FILM-0251": {
    "title": "Territory",
    "year": 2023,
@@ -29293,6 +29677,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-51078-F1": {
+   "title": "Reservation Dogs: Send It",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0333",
+     "name": "Erica Tremblay"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "FILM-0274": {
    "title": "Inyanka Sni",
    "year": 2018,
@@ -29574,6 +29974,38 @@
    "form": "Experimental",
    "length": "Short"
   },
+  "Q20261205-51074-F1": {
+   "title": "Reservation Dogs: Maximus",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0337",
+     "name": "Tazbah Rose Chavez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51076-F1": {
+   "title": "Reservation Dogs: Friday",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0337",
+     "name": "Tazbah Rose Chavez"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "FILM-0278": {
    "title": "I Am Home",
    "year": 2022,
@@ -29678,6 +30110,22 @@
    "families": [],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261205-51086-F1": {
+   "title": "Dark Winds: T’áá Áłts’íísígo (Just a Small Piece)",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "DIR-0339",
+     "name": "Steven Paul Judd"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "FILM-0280": {
    "title": "Ohero:kon - Under the Husk",
@@ -44356,6 +44804,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51093-F1": {
+   "title": "La cumbre sagrada",
+   "year": 2003,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0007",
+     "name": "Mariano Estrada"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "RESEARCH-FILM-20261031-0010-01": {
    "title": "Defendiendo al Yasuní en Caravana",
    "year": 2024,
@@ -47919,6 +48383,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51164-F1": {
+   "title": "A Mulher Tartaruga: meõ nire o kaprãn",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "NEW-12f91e3b6118",
+     "name": "Coletivo Beture"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "NEW-6875ae2b8b4c-WORK-1": {
    "title": "Ava Yvy Pyte Ygua – Povo do Coração da Terra",
    "year": 2023,
@@ -48557,6 +49037,22 @@
    ],
    "form": null,
    "length": "Short"
+  },
+  "Q20261205-51166-F1": {
+   "title": "Paola",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-f5822b7c2065",
+     "name": "Ziel Karapotó"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "NEW-5ced7451a354-WORK-1": {
    "title": "Frozen Unicycle (Unicycle sur glace)",
@@ -50261,6 +50757,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51008-F1": {
+   "title": "First Across the Line",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "NEW-68c28da55bd1",
+     "name": "Paul Rickard"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
   "NEW-138ff8267c5d-WORK-1": {
    "title": "Endless Cookie",
    "year": 2025,
@@ -51211,6 +51723,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-51109-F1": {
+   "title": "Ulew, corazón de la tierra",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-a1673e2c116c",
+     "name": "Cecilia Us"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "NEW-83ca2931274d-WORK-1": {
    "title": "Iyonel",
@@ -56005,6 +56533,54 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261205-51054-F1": {
+   "title": "Aloha Quest",
+   "year": 1999,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51063-F1": {
+   "title": "Nā Hulu Kupuna – Alina Kanahele",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-51070-F1": {
+   "title": "Act of War: The Overthrow of the Hawaiian Nation",
+   "year": 1993,
+   "makers": [
+    {
+     "id": "NEW-c2f1143331bb",
+     "name": "Puhipau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "NEW-4988d5a14960-WORK-1": {
    "title": "Field Recording",
    "year": 2025,
@@ -56915,6 +57491,22 @@
    ],
    "form": "Experimental",
    "length": "Short"
+  },
+  "Q20261205-51154-F1": {
+   "title": "Herdeiras da Terra",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-084a145f8fa7",
+     "name": "Graciela Guarani"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": null
   },
   "NEW-f51c22579e1e-WORK-1": {
    "title": "Ayllu: Memorias y Visiones",
@@ -63908,6 +64500,38 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261205-51011-F1": {
+   "title": "Guardians Evolution (season 3)",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261114-10",
+     "name": "Trevor Cameron"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Series"
+  },
+  "Q20261205-51012-F1": {
+   "title": "Shadow of Dumont",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261114-10",
+     "name": "Trevor Cameron"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261114-11-F1": {
    "title": "The Other Side",
    "year": null,
@@ -68827,6 +69451,38 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51015-F1": {
+   "title": "Spirit of Birth",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "Q20261115-766",
+     "name": "Rebeka Tabobondung"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-51016-F1": {
+   "title": "Spirit of Birth (television series)",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261115-766",
+     "name": "Rebeka Tabobondung"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
   "Q20261126-9347-F1": {
    "title": "Everything is Right Here",
    "year": 2021,
@@ -73608,6 +74264,22 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-51007-F1": {
+   "title": "Between Two Worlds",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "NEW-05ae6e0810d1",
+     "name": "Ernest Webb"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
   },
   "NEW-a8dd13433f82-F1": {
    "title": "ETTHÉN / along the caribou fence",
@@ -89748,6 +90420,22 @@
    "form": null,
    "length": "Short"
   },
+  "Q20261205-51014-F1": {
+   "title": "Indian in the Child",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261203-63105",
+     "name": "Amanda Kindzierski"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261203-63106-F1": {
    "title": "Softly spoken",
    "year": 2013,
@@ -97323,6 +98011,38 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51098-F1": {
+   "title": "Las voces de Uarhi Iurhixe",
+   "year": 1997,
+   "makers": [
+    {
+     "id": "Q20261205-05",
+     "name": "Raúl Máximo Cortés"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": "Short"
+  },
+  "Q20261205-51099-F1": {
+   "title": "La Marcha por la dignidad rebelde",
+   "year": 2000,
+   "makers": [
+    {
+     "id": "Q20261205-05",
+     "name": "Raúl Máximo Cortés"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261205-11-F1": {
    "title": "Fragmentos. Cartografías de un país en resistencia",
    "year": 2025,
@@ -99479,6 +100199,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51189-F1": {
+   "title": "The Adventures of Buckskin Rogers - The Hunt",
+   "year": 1976,
+   "makers": [
+    {
+     "id": "Q20261205-168",
+     "name": "Larry Cesspooch"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Short"
+  },
   "Q20261205-173-F1": {
    "title": "Va guk tuiz / Primer aniversario",
    "year": 1982,
@@ -100904,6 +101640,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261205-51181-F1": {
+   "title": "Wapono Pakoro",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-50",
+     "name": "Nina Jurna"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261205-52-F1": {
    "title": "Yiquijmapiedie – Our Ways",
    "year": 2017,
@@ -101188,6 +101940,22 @@
    "families": [],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-51165-F1": {
+   "title": "Jêguá: nossa resistência",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "SAB2-20261014-07dae959122c",
+     "name": "Gerson Gomes Karaí"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "Q20261205-137-F1": {
    "title": "Kri wai apkrê: Desenhando moradas com território",

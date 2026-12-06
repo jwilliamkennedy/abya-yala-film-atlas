@@ -81,6 +81,12 @@ DIR-0012-W1031-3,O Último Sonho,2019,theme,Elders and Knowledge,Knowledge and C
 DIR-0012-W1031-3,O Último Sonho,2019,length,Feature,,https://www.themoviedb.org/movie/721122,recorded in Published
 DIR-0012-W1031-4,Ayvu Ypy – Origem da Língua,2020,form,Documentary,,https://cirandadefilmes.com.br/alberto-alvares/,recorded in Published
 DIR-0012-W1031-4,Ayvu Ypy – Origem da Língua,2020,length,Short,,https://cirandadefilmes.com.br/alberto-alvares/,recorded in Published
+Q20261205-51148-F1,Futuro da Terra,2023,form,Documentary,,https://www.itaucultural.org.br/secoes/noticias/serie-original-futuro-da-terra-do-itau-cultural-ic-chega-a-plataforma-sommos-amazonia,"normalised from the recorded form ""Documentary series"""
+Q20261205-51148-F1,Futuro da Terra,2023,length,Series,,https://www.itaucultural.org.br/secoes/noticias/serie-original-futuro-da-terra-do-itau-cultural-ic-chega-a-plataforma-sommos-amazonia,"normalised from the recorded form ""Documentary series"""
+Q20261205-51158-F1,Kunhangue Arandu – A Sabedoria das Mulheres,2021,form,Documentary,,https://lisa.fflch.usp.br/node/12811,"normalised from the recorded form ""Documentary feature"""
+Q20261205-51158-F1,Kunhangue Arandu – A Sabedoria das Mulheres,2021,length,Feature,,https://lisa.fflch.usp.br/node/12811,"normalised from the recorded form ""Documentary feature"""
+Q20261205-51168-F1,A Última Cena,2024,form,Documentary,,https://festivalkaapora.wordpress.com/catalogo2024/,recorded in Published
+Q20261205-51169-F1,Nhe‘En-Mongarai / Batismo da Alma,2022,form,Documentary,,https://www.forumdoc.org.br/filmes/nheen-mongarai-batismo-da-alma,recorded in Published
 BETA25-20261105-24-FILM1,Mundurukuyü: A Floresta das Mulheres Peixe,2025,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://ecofalante.org.br/filme/mundurukuyu-a-floresta-das-mulheres-peixe,tagged from a published synopsis; primary theme
 BETA25-20261105-24-FILM1,Mundurukuyü: A Floresta das Mulheres Peixe,2025,theme,More-than-Human Relations,Land and Environment,https://ecofalante.org.br/filme/mundurukuyu-a-floresta-das-mulheres-peixe,tagged from a published synopsis
 BETA25-20261105-24-FILM1,Mundurukuyü: A Floresta das Mulheres Peixe,2025,form,Documentary,,https://ecofalante.org.br/filme/mundurukuyu-a-floresta-das-mulheres-peixe,recorded in Published
@@ -434,6 +440,8 @@ Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,form,Documentary,,https://2023
 Q20261127-95-F1,Kukuho – Canto Vivo Waujá,2021,length,Short,,https://2023.kinoforum.org/filme/388802/kukuho-canto-vivo-wauja,recorded in Published
 Q20261203-9478-F1,Ologiko – artistic residency in an Indigenous village,2018,theme,"Art, Craft and Making",Expression and Representation,https://ppparchive.org.uk/en/projects/xingu-encounter/,tagged from a published synopsis; primary theme
 Q20261203-9478-F1,Ologiko – artistic residency in an Indigenous village,2018,form,Documentary,,https://ppparchive.org.uk/en/projects/xingu-encounter/,recorded in Published
+Q20261205-51157-F1,Antropólogo Aprendiz,,form,Documentary,,https://danielmassa.com/about/,"normalised from the recorded form ""Documentary feature (in progress)"""
+Q20261205-51157-F1,Antropólogo Aprendiz,,length,Feature,,https://danielmassa.com/about/,"normalised from the recorded form ""Documentary feature (in progress)"""
 FILM-0032,Antônio e Piti,,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/640892,tagged from a published synopsis; primary theme
 FILM-0032,Antônio e Piti,,theme,Extractivism,Land and Environment,https://www.themoviedb.org/movie/640892,tagged from a published synopsis
 FILM-0032,Antônio e Piti,,theme,Borders,Sovereignty and Politics,https://www.themoviedb.org/movie/640892,tagged from a published synopsis
@@ -1966,6 +1974,8 @@ Q20261115-91-F19,R Seymore Goes North,2011,form,Experimental,,https://www.torino
 Q20261115-91-F19,R Seymore Goes North,2011,length,Short,,https://www.torinofilmfest.org/en/43-torino-film-festival/film/levers/59781/,recorded in Published
 Q20261115-91-F4,Smoke,2019,form,Experimental,,https://auteurgraph.com/person/rhayne-vermette,recorded in Published
 Q20261115-91-F4,Smoke,2019,length,Short,,https://auteurgraph.com/person/rhayne-vermette,recorded in Published
+Q20261205-51013-F1,An Ecstatic Professional,2014,form,Documentary,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
+Q20261205-51013-F1,An Ecstatic Professional,2014,length,Short,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
 DIR-0142-W1031-1,Legend of the Storm,2015,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/456012,tagged from a published synopsis; primary theme
 DIR-0142-W1031-1,Legend of the Storm,2015,theme,Resistance Movements,Sovereignty and Politics,https://www.themoviedb.org/movie/456012,tagged from a published synopsis
 DIR-0142-W1031-1,Legend of the Storm,2015,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/456012,tagged from a published synopsis
@@ -2655,6 +2665,10 @@ FILM-0099,"San Juan, la noche más larga",2012,theme,Kinship,Lives and Relations
 FILM-0099,"San Juan, la noche más larga",2012,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/659643,tagged from a published synopsis
 FILM-0099,"San Juan, la noche más larga",2012,form,Fiction,,https://www.themoviedb.org/movie/659643,recorded in Published
 FILM-0099,"San Juan, la noche más larga",2012,length,Short,,https://www.themoviedb.org/movie/659643,recorded in Published
+Q20261205-51139-F1,42 días en la oscuridad,2022,length,Series,,https://about.netflix.com/es/news/42diasenlaoscuridad,"normalised from the recorded form ""Television miniseries"""
+Q20261205-51140-F1,Mistral,,length,Series,,https://cntv.cl/consejo-nacional-de-television-da-a-conocer-los-16-proyectos-adjudicados-por-el-fondo-cntv-2026/,"normalised from the recorded form ""Television miniseries (in development)"""
+Q20261205-51141-F1,Mapurbe,,form,Fiction,,https://www.cinelatino.fr/es/filmcd/mapurbe-es/,"normalised from the recorded form ""Fiction feature (in development)"""
+Q20261205-51141-F1,Mapurbe,,length,Feature,,https://www.cinelatino.fr/es/filmcd/mapurbe-es/,"normalised from the recorded form ""Fiction feature (in development)"""
 FILM-0101,Künü (Un espacio para el diálogo),,language,Mapudungun,mapu1245,https://vtape.org/video?vi=10266,recorded in Published
 FILM-0101,Künü (Un espacio para el diálogo),,language,Spanish,stan1288,https://vtape.org/video?vi=10266,recorded in Published
 FILM-0101,Künü (Un espacio para el diálogo),,theme,Land Defense,Land and Environment,https://vtape.org/video?vi=10266,tagged from a published synopsis; primary theme
@@ -2823,6 +2837,8 @@ FILM-0119,Eating Up Easter,,theme,Environmental Change,Land and Environment,http
 FILM-0119,Eating Up Easter,,theme,Land Defense,Land and Environment,https://www.themoviedb.org/movie/590357,tagged from a published synopsis
 FILM-0119,Eating Up Easter,,form,Documentary,,https://www.themoviedb.org/movie/590357,recorded in Published
 FILM-0119,Eating Up Easter,,length,Feature,,https://www.themoviedb.org/movie/590357,recorded in Published
+Q20261205-51144-F1,Profe,2024,form,Documentary,,https://mspfilm.org/show/profe/,"normalised from the recorded form ""Documentary feature"""
+Q20261205-51144-F1,Profe,2024,length,Feature,,https://mspfilm.org/show/profe/,"normalised from the recorded form ""Documentary feature"""
 FILM-0120,Nabusímake: Memorias de una independencia,,language,Ika (Arhuaco),arhu1242,https://www.retinalatina.org/peliculas/nabusimake-amado-villafana/,recorded in Published
 FILM-0120,Nabusímake: Memorias de una independencia,,theme,Residential and Boarding Schools,Knowledge and Continuity,https://www.retinalatina.org/peliculas/nabusimake-amado-villafana/,tagged from a published synopsis; primary theme
 FILM-0120,Nabusímake: Memorias de una independencia,,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://www.retinalatina.org/peliculas/nabusimake-amado-villafana/,tagged from a published synopsis
@@ -3049,6 +3065,7 @@ Q20261121-230-F1,"Selva Viva, Kawsak Sacha",2013,form,Documentary,,https://saray
 Q20261121-230-F1,"Selva Viva, Kawsak Sacha",2013,length,Short,,https://sarayaku101.wordpress.com/author/sarayaku101/,recorded in Published
 Q20261121-245-F1,Sacha Runa Yachay,2006,form,Documentary,,https://www.cineaparte.com/p/4934/sacha-runa-yachay,recorded in Published
 Q20261121-245-F1,Sacha Runa Yachay,2006,length,Short,,https://www.cineaparte.com/p/4934/sacha-runa-yachay,recorded in Published
+Q20261205-51119-F1,Sisa Ñampi – Frontera de vida,,form,Documentary,,https://casamerica.es/cine/muestra-de-cine-indigena,"normalised from the recorded form ""Documentary"""
 FILM-0152,Ayllu,2010,length,Short,,https://moreliafilmfest.com/en/development-film-lab-indigenous-filmmakers-latin-america-2023,recorded in Published
 FILM-0153,Huahua,2018,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/664693,tagged from a published synopsis; primary theme
 FILM-0153,Huahua,2018,theme,Youth,Lives and Relations,https://www.themoviedb.org/movie/664693,tagged from a published synopsis
@@ -3524,6 +3541,8 @@ Q20261203-90784-F1,Tlacolulokos,2017,theme,Youth,Lives and Relations,https://ich
 Q20261203-90784-F1,Tlacolulokos,2017,theme,Displacement and Migration,Sovereignty and Politics,https://ichan.ciesas.edu.mx/rostros-familiares-en-una-pantalla-grande-la-propuesta-cinematografica-de-yolanda-cruz/,tagged from a published synopsis
 Q20261203-90784-F1,Tlacolulokos,2017,form,Documentary,,https://ichan.ciesas.edu.mx/rostros-familiares-en-una-pantalla-grande-la-propuesta-cinematografica-de-yolanda-cruz/,recorded in Published
 Q20261203-90784-F1,Tlacolulokos,2017,length,Short,,https://ichan.ciesas.edu.mx/rostros-familiares-en-una-pantalla-grande-la-propuesta-cinematografica-de-yolanda-cruz/,recorded in Published
+Q20261205-51090-F1,Migrant Heroes,2015,form,Documentary,,https://lpbp.org/press-release/latino-public-broadcasting-announces-the-recipients-of-the-2013-public-media-content-fund-2/,"normalised from the recorded form ""Web documentary series"""
+Q20261205-51090-F1,Migrant Heroes,2015,length,Series,,https://lpbp.org/press-release/latino-public-broadcasting-announces-the-recipients-of-the-2013-public-media-content-fund-2/,"normalised from the recorded form ""Web documentary series"""
 FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Youth,Lives and Relations,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis
 FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Urban Indigeneity,Lives and Relations,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis; primary theme
 FILM-0213,Burwa Dii Ebo (The Wind and the Water),2008,theme,Displacement and Migration,Sovereignty and Politics,https://static.mfah.com/documents/latin-wave-2009.12866504757251781047.pdf,tagged from a published synopsis
@@ -3557,6 +3576,8 @@ DIR-0328-F1,Dulemas,2019,theme,Kinship,Lives and Relations,https://viaargentinac
 DIR-0328-F1,Dulemas,2019,theme,Memory and Oral History,Knowledge and Continuity,https://viaargentinaculturosa.com/?p=468,tagged from a published synopsis
 DIR-0328-F1,Dulemas,2019,form,Documentary,,https://viaargentinaculturosa.com/?p=468,recorded in Published
 DIR-0328-F1,Dulemas,2019,length,Short,,https://viaargentinaculturosa.com/?p=468,recorded in Published
+Q20261205-51112-F1,Aguatero,2010,form,Documentary,,https://cineclubuned.es/wp-content/uploads/2025/09/11-12.pdf#page=152,recorded in Published
+Q20261205-51112-F1,Aguatero,2010,length,Short,,https://cineclubuned.es/wp-content/uploads/2025/09/11-12.pdf#page=152,"normalised from the recorded form ""Documentary short"""
 FILM-0221,Wiñaypacha (Eternity),2017,language,Aymara,nucl1667,https://clacs.berkeley.edu/wi%C3%B1aypacha-eternity,recorded in Published
 FILM-0221,Wiñaypacha (Eternity),2017,theme,Elders and Knowledge,Knowledge and Continuity,https://www.themoviedb.org/movie/511425,tagged from a published synopsis; primary theme
 FILM-0221,Wiñaypacha (Eternity),2017,theme,Kinship,Lives and Relations,https://www.themoviedb.org/movie/511425,tagged from a published synopsis
@@ -3628,6 +3649,7 @@ FILM-0255,Red Lake,2016,length,Short,,https://www.filmindependent.org/talent/bil
 Q20261114-27-F1,Kenji,2024,theme,Memory and Oral History,Knowledge and Continuity,https://www.si.edu/newsdesk/releases/smithsonians-online-native-cinema-showcase-offers-slate-free-short-films,tagged from a published synopsis; primary theme
 Q20261114-27-F1,Kenji,2024,form,Documentary,,https://www.si.edu/newsdesk/releases/smithsonians-online-native-cinema-showcase-offers-slate-free-short-films,recorded in Published
 Q20261114-27-F1,Kenji,2024,length,Short,,https://www.si.edu/newsdesk/releases/smithsonians-online-native-cinema-showcase-offers-slate-free-short-films,recorded in Published
+Q20261205-51041-F1,alter-NATIVE: Kitchen,2019,form,Documentary,,https://www.pbs.org/independentlens/documentaries/alter-native-kitchen/,"normalised from the recorded form ""Television documentary episode"""
 FILM-0225,Fukry,2019,theme,Urban Indigeneity,Lives and Relations,https://www.blackhorselowe.com/feature-films,tagged from a published synopsis; primary theme
 FILM-0225,Fukry,2019,form,Fiction,,https://www.blackhorselowe.com/feature-films,recorded in Published
 FILM-0225,Fukry,2019,length,Feature,,https://www.blackhorselowe.com/feature-films,recorded in Published
@@ -3686,12 +3708,15 @@ Q20261202-99-F3,We Shall Remain: Trail of Tears,2009,theme,Sovereignty and Self-
 Q20261202-99-F3,We Shall Remain: Trail of Tears,2009,theme,State Violence and Genocide,Sovereignty and Politics,https://www.pbs.org/wgbh/americanexperience/films/weshallremain/,tagged from a published synopsis
 Q20261202-99-F3,We Shall Remain: Trail of Tears,2009,form,Documentary,,https://www.pbs.org/wgbh/americanexperience/films/weshallremain/,recorded in Published
 Q20261202-99-F3,We Shall Remain: Trail of Tears,2009,length,Feature,,https://www.pbs.org/wgbh/americanexperience/films/weshallremain/,recorded in Published
+Q20261205-51089-F1,Jim Thorpe: Lit by Lightning,2025,form,Documentary,,https://fiveallinthefifth.com/documentary/jim-thorpe-lit-by-lightning-documentary-history-channel,"normalised from the recorded form ""Television documentary"""
 DIR-0273-F1,Native America (season 2),2023,theme,Self-Representation and Countering Stereotypes,Expression and Representation,https://providencepictures.com/our-work/show/native-america-season-2,tagged from a published synopsis; primary theme
 DIR-0273-F1,Native America (season 2),2023,theme,Linguistic Preservation,Knowledge and Continuity,https://providencepictures.com/our-work/show/native-america-season-2,tagged from a published synopsis
 DIR-0273-F1,Native America (season 2),2023,theme,Women and Gender,Lives and Relations,https://providencepictures.com/our-work/show/native-america-season-2,tagged from a published synopsis
 DIR-0273-F1,Native America (season 2),2023,theme,Music and Performance,Expression and Representation,https://providencepictures.com/our-work/show/native-america-season-2,tagged from a published synopsis
 DIR-0273-F1,Native America (season 2),2023,form,Documentary,,https://providencepictures.com/our-work/show/native-america-season-2,recorded in Published
 DIR-0273-F1,Native America (season 2),2023,length,Series,,https://www.pbs.org/native-america/about-the-filmmakers,"normalised from the recorded form ""Documentary television series"""
+Q20261205-51003-F1,Native America: Warrior Spirit,2023,form,Documentary,,https://providencepictures.com/our-work/show/native-america-season-2,"normalised from the recorded form ""Television documentary episode"""
+Q20261205-51044-F1,Native America: Language Is Life,2023,form,Documentary,,https://providencepictures.com/our-work/show/native-america-season-2,"normalised from the recorded form ""Television documentary episode"""
 DIR-0275-F1,I Belong to This,2003,theme,Kinship,Lives and Relations,https://www.pbs.org/mattersofrace/prog4-3.shtml,tagged from a published synopsis; primary theme
 DIR-0275-F1,I Belong to This,2003,form,Documentary,,https://www.pbs.org/mattersofrace/prog4-3.shtml,recorded in Published
 DIR-0275-F1,I Belong to This,2003,length,Short,,https://www.pbs.org/mattersofrace/prog4-3.shtml,recorded in Published
@@ -4101,6 +4126,8 @@ DIR-0328-QM7439ca,Djaba Wera,2019,form,Documentary,,https://sertv.gob.pa/naciona
 DIR-0328-QM7439ca,Djaba Wera,2019,length,Short,,https://sertv.gob.pa/nacionalfm/ocho-peliculas-panamenas-fueron-seleccionadas-para-competir-en-guatemala/,recorded in Published
 Q20261113-88-F1,Bannaba (Beyond),,theme,Music and Performance,Expression and Representation,https://www.firelightmedia.tv/articles/firelight-media-announces-2026-recipients-for-the-william-greaves-research-development-fund,tagged from a published synopsis; primary theme
 Q20261113-88-F1,Bannaba (Beyond),,form,Documentary,,https://www.firelightmedia.tv/articles/firelight-media-announces-2026-recipients-for-the-william-greaves-research-development-fund,recorded in Published
+Q20261205-51111-F1,La mitología de Dad Ibe,2025,form,Documentary,,https://festivalicaropanama.com/programacion/,recorded in Published
+Q20261205-51111-F1,La mitología de Dad Ibe,2025,length,Short,,https://festivalicaropanama.com/programacion/,"normalised from the recorded form ""Documentary short"""
 FILM-0251,Territory,2023,form,Documentary,,https://www.torontomu.ca/alumni/news-and-stories/2023/12/2023-a-year-of-remarkable-alumni-achievements/,"normalised from the recorded form ""Short documentary"""
 FILM-0251,Territory,2023,length,Short,,https://www.torontomu.ca/alumni/news-and-stories/2023/12/2023-a-year-of-remarkable-alumni-achievements/,"normalised from the recorded form ""Short documentary"""
 FILM-0271,Drunktown’s Finest,2014,language,Diné (Navajo),nava1243,https://www.presenceautochtone.ca/archives/2014/en/2014/movies/drunktown-s-finest.html,recorded in Published
@@ -6415,6 +6442,7 @@ Q20261205-99-F9,Viejo Velasco: la huella de la injusticia agraria,2007,theme,Sta
 Q20261205-99-F9,Viejo Velasco: la huella de la injusticia agraria,2007,theme,Land Defense,Land and Environment,https://www.scielo.org.mx/scielo.php?pid=S1665-80272018000100056&script=sci_arttext,tagged from a published synopsis; primary theme
 Q20261205-99-F9,Viejo Velasco: la huella de la injusticia agraria,2007,form,Documentary,,https://www.scielo.org.mx/scielo.php?pid=S1665-80272018000100056&script=sci_arttext,recorded in Published
 Q20261205-99-F9,Viejo Velasco: la huella de la injusticia agraria,2007,length,Short,,https://www.scielo.org.mx/scielo.php?pid=S1665-80272018000100056&script=sci_arttext,recorded in Published
+Q20261205-51093-F1,La cumbre sagrada,2003,form,Documentary,,https://archivoaudiovisual.precolombino.cl/media/records/cvi-doc-1/Memoria_cultural_y_politica_de_la_Muestra_Cine__Video_Indigena_en_Chil_ruJJMBi.pdf#page=21,"normalised from the recorded form ""Documentary"""
 RESEARCH-FILM-20261031-0010-01,Defendiendo al Yasuní en Caravana,2024,theme,Land Defense,Land and Environment,https://fundacionipes.org/derechoshumanos/wp-content/uploads/sites/17/2025/10/DDHH-25-FOLLETO-CAST-WEB.pdf#page=6,tagged from a published synopsis; primary theme
 RESEARCH-FILM-20261031-0010-01,Defendiendo al Yasuní en Caravana,2024,theme,Extractivism,Land and Environment,https://fundacionipes.org/derechoshumanos/wp-content/uploads/sites/17/2025/10/DDHH-25-FOLLETO-CAST-WEB.pdf#page=6,tagged from a published synopsis
 RESEARCH-FILM-20261031-0010-01,Defendiendo al Yasuní en Caravana,2024,form,Documentary,,https://fundacionipes.org/derechoshumanos/wp-content/uploads/sites/17/2025/10/DDHH-25-FOLLETO-CAST-WEB.pdf#page=6,recorded in Published
@@ -7250,6 +7278,8 @@ Q20261114-109-F1,A Remarkable Legacy: Saanich,,theme,Linguistic Preservation,Kno
 Q20261114-109-F1,A Remarkable Legacy: Saanich,,theme,Elders and Knowledge,Knowledge and Continuity,https://www.mcintyre.ca/titles/MUME53,tagged from a published synopsis
 Q20261114-109-F1,A Remarkable Legacy: Saanich,,form,Documentary,,https://www.mcintyre.ca/titles/MUME53,recorded in Published
 Q20261114-109-F1,A Remarkable Legacy: Saanich,,length,Short,,https://www.mcintyre.ca/titles/MUME53,recorded in Published
+Q20261205-51008-F1,First Across the Line,2019,form,Documentary,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Television documentary series"""
+Q20261205-51008-F1,First Across the Line,2019,length,Series,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Television documentary series"""
 NEW-138ff8267c5d-WORK-1,Endless Cookie,2025,theme,Kinship,Lives and Relations,https://www.sundance.org/blogs/your-guide-to-the-indigenous-works-at-the-2025-sundance-film-festival/,tagged from a published synopsis; primary theme
 NEW-138ff8267c5d-WORK-1,Endless Cookie,2025,theme,Urban Indigeneity,Lives and Relations,https://www.sundance.org/blogs/your-guide-to-the-indigenous-works-at-the-2025-sundance-film-festival/,tagged from a published synopsis
 NEW-138ff8267c5d-WORK-1,Endless Cookie,2025,form,Documentary,,https://www.sundance.org/blogs/your-guide-to-the-indigenous-works-at-the-2025-sundance-film-festival/,recorded in Published
@@ -7377,6 +7407,7 @@ Q20261121-03-F1,Olvidados,2018,theme,Women and Gender,Lives and Relations,https:
 Q20261121-03-F1,Olvidados,2018,theme,Land Defense,Land and Environment,https://agendaculturalguatemala.wordpress.com/2021/03/01/cine-guatemala-directoras/,tagged from a published synopsis
 Q20261121-03-F1,Olvidados,2018,form,Documentary,,https://agendaculturalguatemala.wordpress.com/2021/03/01/cine-guatemala-directoras/,recorded in Published
 Q20261121-03-F1,Olvidados,2018,length,Short,,https://agendaculturalguatemala.wordpress.com/2021/03/01/cine-guatemala-directoras/,recorded in Published
+Q20261205-51109-F1,"Ulew, corazón de la tierra",,form,Documentary,,https://www.costaricacinefest.go.cr/sites/default/files/crfic7_industria-formacion-oficial.pdf#page=30,recorded in Published
 NEW-83ca2931274d-WORK-1,Iyonel,2018,theme,Health and Healing,Lives and Relations,https://casabukowski.com/festivales/documental-extramuros-2021/iyonel-mujer-sabia/,tagged from a published synopsis; primary theme
 NEW-83ca2931274d-WORK-1,Iyonel,2018,theme,Women and Gender,Lives and Relations,https://casabukowski.com/festivales/documental-extramuros-2021/iyonel-mujer-sabia/,tagged from a published synopsis
 NEW-83ca2931274d-WORK-1,Iyonel,2018,theme,Elders and Knowledge,Knowledge and Continuity,https://casabukowski.com/festivales/documental-extramuros-2021/iyonel-mujer-sabia/,tagged from a published synopsis
@@ -8072,6 +8103,7 @@ Q20261205-205-F5,Kapu Kaʻū,1988,form,Documentary,,https://oiwi.tv/kapu-ka%CA%B
 Q20261205-205-F5,Kapu Kaʻū,1988,length,Feature,,https://oiwi.tv/kapu-ka%CA%BBu/,recorded in Published
 Q20261205-205-F6,The West Beach Story,1987,form,Documentary,,https://pacificislandsmonthly.com/articles/1988-01-01-nla.obj-338212220/014-island-film-comes-of-age.html,recorded in Published
 Q20261205-205-F6,The West Beach Story,1987,length,Feature,,https://pacificislandsmonthly.com/articles/1988-01-01-nla.obj-338212220/014-island-film-comes-of-age.html,recorded in Published
+Q20261205-51070-F1,Act of War: The Overthrow of the Hawaiian Nation,1993,form,Documentary,,https://www.lib.uchicago.edu/e/collections/anthro/antfilm.html,"normalised from the recorded form ""Documentary"""
 Q20261203-98001-F1,I'm the Main Character,2026,theme,Music and Performance,Expression and Representation,https://www.youtube.com/watch?v=Lf0dLvRjvXk,tagged from a published synopsis; primary theme
 Q20261203-98001-F1,I'm the Main Character,2026,form,Animation,,https://www.youtube.com/watch?v=Lf0dLvRjvXk,recorded in Published
 Q20261203-98001-F1,I'm the Main Character,2026,length,Short,,https://www.youtube.com/watch?v=Lf0dLvRjvXk,recorded in Published
@@ -8209,6 +8241,7 @@ Q20261126-94573-F1,Sekhdese,2023,length,Feature,,https://ecofalante.org.br/filme
 Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,theme,Cosmology and Origin Stories,Knowledge and Continuity,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,tagged from a published synopsis; primary theme
 Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,form,Experimental,,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,recorded in Published
 Q20261201-42-F1,Xe ñe’e (My Being / Meu Ser),2022,length,Short,,https://peoplespalaceprojects.org.uk/wp-content/uploads/2023/04/echos-festivaldecinemaindigena-programa-ok.pdf#page=15,recorded in Published
+Q20261205-51154-F1,Herdeiras da Terra,,form,Fiction,,https://www.noronha2b.com/en/wip-lab,"normalised from the recorded form ""Fiction project (in progress)"""
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,theme,Water,Land and Environment,https://ayllulandes.wordpress.com/,tagged from a published synopsis; primary theme
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,theme,Sovereignty and Self-Determination,Sovereignty and Politics,https://ayllulandes.wordpress.com/,tagged from a published synopsis
 NEW-f51c22579e1e-WORK-1,Ayllu: Memorias y Visiones,2024,form,Documentary,,https://ayllulandes.wordpress.com/,recorded in Published
@@ -9211,6 +9244,9 @@ Q20261114-10-F1,"Wapos Bay: Dance Monkey, Dance",,theme,Music and Performance,Ex
 Q20261114-10-F1,"Wapos Bay: Dance Monkey, Dance",,theme,Elders and Knowledge,Knowledge and Continuity,https://www.nfb.ca/film/wapos_bay_dance_monkey_dance/,tagged from a published synopsis
 Q20261114-10-F1,"Wapos Bay: Dance Monkey, Dance",,form,Fiction,,https://www.nfb.ca/film/wapos_bay_dance_monkey_dance/,recorded in Published
 Q20261114-10-F1,"Wapos Bay: Dance Monkey, Dance",,length,Short,,https://www.nfb.ca/film/wapos_bay_dance_monkey_dance/,recorded in Published
+Q20261205-51011-F1,Guardians Evolution (season 3),2017,form,Animation,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Animated television series"""
+Q20261205-51011-F1,Guardians Evolution (season 3),2017,length,Series,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Animated television series"""
+Q20261205-51012-F1,Shadow of Dumont,2020,form,Documentary,,https://nsi-canada.ca/imaginenative-film-media-festival/,"normalised from the recorded form ""Documentary"""
 Q20261114-11-F1,The Other Side,,form,Documentary,,https://3storypictures.com/saxon-de-cocq,recorded in Published
 Q20261114-11-F1,The Other Side,,length,Series,,https://3storypictures.com/saxon-de-cocq,"normalised from the recorded form ""Television series"""
 Q20261114-12-F1,Waseteg,2010,theme,Kinship,Lives and Relations,https://www.nfb.ca/film/waseteg/,tagged from a published synopsis; primary theme
@@ -9944,6 +9980,10 @@ Q20261115-766-F1,The Original Summit: Journey to the Sacred Uprising,2002,theme,
 Q20261115-766-F1,The Original Summit: Journey to the Sacred Uprising,2002,theme,Collective and Community Media,Expression and Representation,https://vtape.org/video?vi=5123,tagged from a published synopsis
 Q20261115-766-F1,The Original Summit: Journey to the Sacred Uprising,2002,form,Documentary,,https://vtape.org/video?vi=5123,recorded in Published
 Q20261115-766-F1,The Original Summit: Journey to the Sacred Uprising,2002,length,Short,,https://vtape.org/video?vi=5123,recorded in Published
+Q20261205-51015-F1,Spirit of Birth,2015,form,Documentary,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
+Q20261205-51015-F1,Spirit of Birth,2015,length,Short,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
+Q20261205-51016-F1,Spirit of Birth (television series),2025,form,Documentary,,https://www.rezolutionpictures.com/projects/spiritofbirth,"normalised from the recorded form ""Television documentary series"""
+Q20261205-51016-F1,Spirit of Birth (television series),2025,length,Series,,https://www.rezolutionpictures.com/projects/spiritofbirth,"normalised from the recorded form ""Television documentary series"""
 Q20261126-9347-F1,Everything is Right Here,2021,theme,More-than-Human Relations,Land and Environment,https://www.lafilmforum.org/archive/fall-2025/made-by-hand-thirty-one-years-of-film-farmmaking/,tagged from a published synopsis; primary theme
 Q20261126-9347-F1,Everything is Right Here,2021,theme,"Art, Craft and Making",Expression and Representation,https://www.lafilmforum.org/archive/fall-2025/made-by-hand-thirty-one-years-of-film-farmmaking/,tagged from a published synopsis
 Q20261126-9347-F1,Everything is Right Here,2021,theme,Elders and Knowledge,Knowledge and Continuity,https://www.lafilmforum.org/archive/fall-2025/made-by-hand-thirty-one-years-of-film-farmmaking/,tagged from a published synopsis
@@ -10550,6 +10590,8 @@ NEW-05ae6e0810d1-F3,In the Name of Science,,theme,State Violence and Genocide,So
 NEW-05ae6e0810d1-F3,In the Name of Science,,theme,Health and Healing,Lives and Relations,https://iso-bea.ca/news-events/2026/05/21/iso-63mil-indigenous-productions-in-2025/,tagged from a published synopsis
 NEW-05ae6e0810d1-F3,In the Name of Science,,theme,Youth,Lives and Relations,https://iso-bea.ca/news-events/2026/05/21/iso-63mil-indigenous-productions-in-2025/,tagged from a published synopsis
 NEW-05ae6e0810d1-F3,In the Name of Science,,form,Documentary,,https://iso-bea.ca/news-events/2026/05/21/iso-63mil-indigenous-productions-in-2025/,recorded in Published
+Q20261205-51007-F1,Between Two Worlds,2019,form,Documentary,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Television documentary miniseries"""
+Q20261205-51007-F1,Between Two Worlds,2019,length,Series,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Television documentary miniseries"""
 NEW-a8dd13433f82-F1,ETTHÉN / along the caribou fence,,theme,More-than-Human Relations,Land and Environment,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis; primary theme
 NEW-a8dd13433f82-F1,ETTHÉN / along the caribou fence,,theme,Food Sovereignty,Land and Environment,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,tagged from a published synopsis
 NEW-a8dd13433f82-F1,ETTHÉN / along the caribou fence,,form,Experimental,,https://iso-bea.ca/news-events/2025/04/10/iso-2024-25-production-recipients/,recorded in Published
@@ -12699,6 +12741,8 @@ Q20261203-63104-F1,Red Road,2020,form,Documentary,,https://vimeo.com/361895141,r
 Q20261203-63104-F1,Red Road,2020,length,Short,,https://vimeo.com/361895141,recorded in Published
 Q20261203-63105-F1,What Kind of Help?,2021,theme,Health and Healing,Lives and Relations,https://torontoqueerfilmfest.com/wp-content/uploads/2021/03/TQFF_Guide_2021_Web.pdf#page=23,tagged from a published synopsis; primary theme
 Q20261203-63105-F1,What Kind of Help?,2021,length,Short,,https://torontoqueerfilmfest.com/wp-content/uploads/2021/03/TQFF_Guide_2021_Web.pdf#page=23,recorded in Published
+Q20261205-51014-F1,Indian in the Child,2017,form,Documentary,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
+Q20261205-51014-F1,Indian in the Child,2017,length,Short,,https://nsi-canada.ca/watch-tv-shows-shorts-features-more-from-nsi-alumni-on-aptn-lumi/,"normalised from the recorded form ""Documentary short"""
 Q20261203-63106-F1,Softly spoken,2013,language,English,stan1293,https://quebeccinema.ca/films/softly-spoken,recorded in Published
 Q20261203-63106-F1,Softly spoken,2013,theme,Health and Healing,Lives and Relations,https://quebeccinema.ca/films/softly-spoken,tagged from a published synopsis; primary theme
 Q20261203-63106-F1,Softly spoken,2013,form,Experimental,,https://quebeccinema.ca/films/softly-spoken,recorded in Published
@@ -13732,6 +13776,10 @@ Q20261205-05-F2,Tata Jenaru Uajpa,2019,theme,Elders and Knowledge,Knowledge and 
 Q20261205-05-F2,Tata Jenaru Uajpa,2019,theme,Memory and Oral History,Knowledge and Continuity,https://mothertongue.si.edu/2020-program.html,tagged from a published synopsis
 Q20261205-05-F2,Tata Jenaru Uajpa,2019,form,Documentary,,https://mothertongue.si.edu/2020-program.html,recorded in Published
 Q20261205-05-F2,Tata Jenaru Uajpa,2019,length,Short,,https://mothertongue.si.edu/2020-program.html,recorded in Published
+Q20261205-51098-F1,Las voces de Uarhi Iurhixe,1997,form,Experimental,,https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=165,"normalised from the recorded form ""Experimental short"""
+Q20261205-51098-F1,Las voces de Uarhi Iurhixe,1997,length,Short,,https://precolombino.cl/wp/wp-content/uploads/2018/05/catalogo-video-2018.pdf#page=165,"normalised from the recorded form ""Experimental short"""
+Q20261205-51099-F1,La Marcha por la dignidad rebelde,2000,form,Documentary,,https://sic.gob.mx/ficha.php?table=produccion_cine&table_id=4722,"normalised from the recorded form ""Documentary short"""
+Q20261205-51099-F1,La Marcha por la dignidad rebelde,2000,length,Short,,https://sic.gob.mx/ficha.php?table=produccion_cine&table_id=4722,"normalised from the recorded form ""Documentary short"""
 Q20261205-11-F1,Fragmentos. Cartografías de un país en resistencia,2025,theme,Memory and Oral History,Knowledge and Continuity,https://aflima.org.pe/evento/estreno-fragmentos-cartografias-de-un-pais-en-resistencia/,tagged from a published synopsis; primary theme
 Q20261205-11-F1,Fragmentos. Cartografías de un país en resistencia,2025,theme,Resistance Movements,Sovereignty and Politics,https://aflima.org.pe/evento/estreno-fragmentos-cartografias-de-un-pais-en-resistencia/,tagged from a published synopsis
 Q20261205-11-F1,Fragmentos. Cartografías de un país en resistencia,2025,length,Short,,https://aflima.org.pe/evento/estreno-fragmentos-cartografias-de-un-pais-en-resistencia/,recorded in Published
@@ -13986,6 +14034,8 @@ Q20261205-168-F1,Ute Bear Dance Story,1986,form,Documentary,,https://archiveaspe
 Q20261205-168-F1,Ute Bear Dance Story,1986,length,Short,,https://archiveaspen.org/collection/produced-bear-dance-story-as-told-by-henry-cesspooch-bear-dance-chief/,recorded in Published
 Q20261205-168-F2,Ute Indian Land,1986,form,Documentary,,https://www.law.berkeley.edu/library/resources/isbn9780873400626.pdf#page=516,recorded in Published
 Q20261205-168-F2,Ute Indian Land,1986,length,Short,,https://www.law.berkeley.edu/library/resources/isbn9780873400626.pdf#page=516,recorded in Published
+Q20261205-51189-F1,The Adventures of Buckskin Rogers - The Hunt,1976,form,Animation,,https://mubi.com/en/us/films/the-adventures-of-buckskin-rogers-the-hunt,"normalised from the recorded form ""Animated short film"""
+Q20261205-51189-F1,The Adventures of Buckskin Rogers - The Hunt,1976,length,Short,,https://mubi.com/en/us/films/the-adventures-of-buckskin-rogers-the-hunt,"normalised from the recorded form ""Animated short film"""
 Q20261205-173-F1,Va guk tuiz / Primer aniversario,1982,form,Documentary,,https://revistas.inah.gob.mx/index.php/diariodecampo/article/download/23396/24895#page=26,recorded in Published
 Q20261205-173-F1,Va guk tuiz / Primer aniversario,1982,length,Feature,,https://revistas.inah.gob.mx/index.php/diariodecampo/article/download/23396/24895#page=26,recorded in Published
 Q20261205-173-F2,Nuestro tequio,1984,form,Documentary,,https://revistas.inah.gob.mx/index.php/diariodecampo/article/download/23396/24895#page=26,recorded in Published
@@ -14164,6 +14214,7 @@ Q20261205-50-F1,"Villa Paramaribo: na wata, na faya; geen water, geen licht",200
 Q20261205-50-F1,"Villa Paramaribo: na wata, na faya; geen water, geen licht",2004,theme,Youth,Lives and Relations,https://www.idfa.nl/en/film/16eaa3b2-d285-49da-ba62-260afaa91b06/villa-paramaribo:-na-wata-na-faya-geen-water-geen-licht/,tagged from a published synopsis
 Q20261205-50-F1,"Villa Paramaribo: na wata, na faya; geen water, geen licht",2004,form,Documentary,,https://www.idfa.nl/en/film/16eaa3b2-d285-49da-ba62-260afaa91b06/villa-paramaribo:-na-wata-na-faya-geen-water-geen-licht/,recorded in Published
 Q20261205-50-F1,"Villa Paramaribo: na wata, na faya; geen water, geen licht",2004,length,Short,,https://www.idfa.nl/en/film/16eaa3b2-d285-49da-ba62-260afaa91b06/villa-paramaribo:-na-wata-na-faya-geen-water-geen-licht/,recorded in Published
+Q20261205-51181-F1,Wapono Pakoro,,form,Documentary,,https://www.act-suriname.org/wp-content/uploads/2014/05/final2010.pdf#page=15,"normalised from the recorded form ""Documentary film"""
 Q20261205-52-F1,Yiquijmapiedie – Our Ways,2017,theme,"Art, Craft and Making",Expression and Representation,https://wennergren.org/article/fejos_bessire/,tagged from a published synopsis; primary theme
 Q20261205-52-F1,Yiquijmapiedie – Our Ways,2017,theme,Elders and Knowledge,Knowledge and Continuity,https://wennergren.org/article/fejos_bessire/,tagged from a published synopsis
 Q20261205-52-F1,Yiquijmapiedie – Our Ways,2017,theme,Memory and Oral History,Knowledge and Continuity,https://wennergren.org/article/fejos_bessire/,tagged from a published synopsis
