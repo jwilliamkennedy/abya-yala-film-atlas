@@ -1,9 +1,9 @@
 {
  "title": "Indigenous Cinema Atlas · film facets",
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "license": "See data.html",
- "films_on_public_map": 4447,
- "film_entries": 4447,
+ "films_on_public_map": 4452,
+ "film_entries": 4452,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -110,7 +110,7 @@
   ]
  },
  "language_authority": {
-  "source": "Glottolog (glottolog-cldf, fetched 2026-12-05)",
+  "source": "Glottolog (glottolog-cldf, fetched 2026-12-06)",
   "languages": [
    {
     "label": "Anishinaabemowin (Ojibwe)",
@@ -124,7 +124,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 32
+    "films": 33
    },
    {
     "label": "Atikamekw",
@@ -488,7 +488,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 614
+    "films": 618
    },
    {
     "label": "Spanish",
@@ -502,7 +502,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 165
+    "films": 171
    },
    {
     "label": "Portuguese",
@@ -572,7 +572,7 @@
     "note": "",
     "region": "South America",
     "region_basis": "Glottolog countries",
-    "films": 28
+    "films": 29
    },
    {
     "label": "Ika (Arhuaco)",
@@ -642,7 +642,7 @@
     "note": "Glottolog separates the pidgin and the creolized Grand Ronde variety (chin1272); credits do not say which",
     "region": "North America",
     "region_basis": "region by hand: Glottolog gives no coordinates (Pacific Northwest)",
-    "films": 2
+    "films": 3
    },
    {
     "label": "Shuar",
@@ -1541,9 +1541,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -3109,9 +3113,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Extractivism",
+    "Borders"
+   ],
+   "primary_theme": "Extractivism",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -8301,10 +8311,24 @@
      "name": "Elle-Máijá Tailfeathers"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://fest.afi.com/2019/new-auteurs-2019/the-body-remembers-when-the-world-broke-open/"
+    }
+   ],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -12605,9 +12629,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Feature"
   },
@@ -21345,6 +21373,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261205-80001-F1": {
+   "title": "Allpamanda, causaimanda, jatarishun (Por la tierra, por la vida levantémonos)",
+   "year": 1992,
+   "makers": [
+    {
+     "id": "DIR-0196",
+     "name": "Alberto Muenala"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "FILM-0146": {
    "title": "Helena from Sarayaku (Helena Sarayaku Manta)",
    "year": null,
@@ -27621,10 +27665,24 @@
      "name": "Sky Hopinka"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Chinuk Wawa",
+     "as_credited": "Chinuk Wawa",
+     "glottocode": "chin1492",
+     "iso639_3": "chn",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://cinelasamericas.org/narrative-shorts-competition-claiff17/2014/huyhuy/"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -28513,10 +28571,25 @@
      "name": "Samuel López"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=10187"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -28529,10 +28602,33 @@
      "name": "Samuel López"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=10188"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=10188"
+    }
+   ],
+   "themes": [
+    "Health and Healing"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -28545,10 +28641,36 @@
      "name": "Samuel López"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=8038"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=8038"
+    }
+   ],
+   "themes": [
+    "Displacement and Migration",
+    "Borders",
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -28561,10 +28683,25 @@
      "name": "Samuel López"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vtape.org/video?vi=6747"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -43561,12 +43698,37 @@
      "name": "Escuela de Cine y Comunicación Mapuche del Aylla Rewe Budi"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Mapudungun",
+     "as_credited": "Mapudungun",
+     "glottocode": "mapu1245",
+     "iso639_3": "arn",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://cinechile.cl/pelicula/kvpalme-el-origen/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/kvpalme-el-origen/"
+    }
+   ],
+   "themes": [
+    "Elders and Knowledge",
+    "Youth"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "LEAD-20261031-0001-F1": {
    "title": "Ñvmineyiñ Kimvn – Recogiendo el Conocimiento",
@@ -44204,9 +44366,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Land Defense",
+    "Extractivism"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -45936,12 +46103,22 @@
      "name": "Brent Owen Beauchamp"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://imaginenative.org/wp-content/uploads/2024/05/Text-Version-imagineNATIVE-Tour-Document_May-8-2024.pdf"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Short"
   },
   "DIR-0387-F1": {
    "title": "Nisihkason Lex",
@@ -48690,7 +48867,7 @@
   },
   "NEW-efb16e33eb64-WORK-1": {
    "title": "Freddy",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "NEW-efb16e33eb64",
@@ -48701,8 +48878,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Animation",
+   "length": "Short"
   },
   "NEW-607ce0eaac4a-WORK-1": {
    "title": "Fight or Flight",
@@ -49828,9 +50005,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Kinship",
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
    "form": null,
    "length": null
   },
@@ -49847,7 +50030,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Animation",
    "length": null
   },
   "NEW-d5184c6b9cfd-WORK-1": {
@@ -65724,9 +65907,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Land Defense",
+    "Music and Performance",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Expression and Representation",
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -65849,7 +66040,17 @@
      "name": "Alika Tengan"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://festival.vcmedia.org/2022/movies/every-day-in-kaimuki/"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -66297,11 +66498,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": "Documentary",
-   "length": null
+   "length": "Feature"
   },
   "Q20261114-58-F1": {
    "title": "Eagle Song",
@@ -74923,9 +75128,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Fiction",
    "length": "Short"
   },
@@ -75814,10 +76023,24 @@
      "name": "Geraldine Zambrana Velez"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://dafilms.com/film/14686-incendios"
+    }
+   ],
+   "themes": [
+    "Environmental Change"
+   ],
+   "primary_theme": "Environmental Change",
+   "families": [
+    "Land and Environment"
+   ],
    "form": "Documentary",
    "length": null
   },
@@ -79418,6 +79641,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261205-80002-F1": {
+   "title": "Ñan Ri´í´ (Donde hacemos del baño)",
+   "year": 1994,
+   "makers": [
+    {
+     "id": "QM-614fcc993c",
+     "name": "Héctor García Sandoval"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "QM-01e4ba4656-M1": {
    "title": "Una experiencia viva",
@@ -98861,6 +99100,54 @@
   "Q20261205-79005-F1": {
    "title": "Hawaiian Voices: Bridging Past to Present",
    "year": 1998,
+   "makers": [
+    {
+     "id": "Q20261205-152",
+     "name": "Eddie Kamae"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-79002-F1": {
+   "title": "Kī Hōʻalu: Slack Key The Hawaiian Way",
+   "year": 1993,
+   "makers": [
+    {
+     "id": "Q20261205-152",
+     "name": "Eddie Kamae"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-79003-F1": {
+   "title": "Words, Earth & Aloha: The Source of Hawaiian Music",
+   "year": 1995,
+   "makers": [
+    {
+     "id": "Q20261205-152",
+     "name": "Eddie Kamae"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-79004-F1": {
+   "title": "Luther Kahekili Makekau: A One Kine Hawaiian Man",
+   "year": 1997,
    "makers": [
     {
      "id": "Q20261205-152",
