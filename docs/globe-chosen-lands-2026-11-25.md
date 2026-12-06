@@ -921,3 +921,11 @@ Before: a grey box with a hairline between themes, a dotted edge, and two ochre 
 - Height 164 px (150). Type stays Karla, 15 px.
 
 Checked on a local copy at 1440 and 390 wide, day and night; `tools/qa/globe-artwork.py` passed.
+
+## The strip a step lighter by day; the perforations brighter at night (6 Dec, 3:25 pm; beta only)
+
+Put to John at 3:05 pm: by day the strip is the heaviest thing on the panel and competes with the stills beneath it; at night the perforations are too faint. John: "Fine".
+
+- Day: the film base is `#26363f` (`#18242c`).
+- Night: the perforations are `#3a4c78`, no longer the panel's own navy, which was nearly the strip's.
+- `globe-look.css?v=15-strip`. Nothing else changed.
