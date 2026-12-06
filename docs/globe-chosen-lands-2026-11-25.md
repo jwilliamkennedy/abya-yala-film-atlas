@@ -768,3 +768,4 @@ John, 6:07 pm, with a picture of the film panel's lead image at 56 px in a wide 
 **Menus.** One inset (16 px), one field (40 px, hairline edge, ochre when in use; the black ring is gone), one small heading, rows in Filmmakers that answer the pointer, Genres' choices as edged pills filled when chosen, the theme drum's edge a hairline, the stills under it with the globe's corners, and one button. Desktop only.
 
 - Changed: `globe.js?v=116-fit`, `globe-look.css?v=3-fit`, `index.html`, `tools/qa/globe-independent.py`.
+- **A break, and its repair (7:43 pm to about 8 pm).** The first form of the one-film rule laid the image and text out as a grid whose first column was as wide as the image; the browser measured that by the image's file (2,560 px for one), so the text was pushed out of the panel. John saw it on the Hoopa Valley Reservation's film; the hosted artwork check caught it too ("film title not visible"). The two now stand in a row (`globe-look.css?v=4-fit`).
