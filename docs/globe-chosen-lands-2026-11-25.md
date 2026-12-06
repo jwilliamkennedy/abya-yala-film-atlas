@@ -805,3 +805,30 @@ John, 9:30 pm: "work on the the thumbnails on the atlas itself flashing a bit wh
 - The same zoom, measured locally: 13 came and 20 went, each once, as lands entered and left the view.
 
 Not changed: the sizes of stills far off and close in, their fades, the 80/20 rule for new stills, the turn of films at rest.
+
+## The stills leave while the view moves and arrive once it rests (6 Dec, 11:30 am; beta only)
+
+John, 10:29 am: "When you Zoom into the globe, the thumbnails appear/disappear in a variance that is a bit too erratic for the view."
+
+**Cause.** Last night's change still dealt the stills again in the middle of a zoom: every 700 ms through a long one, and 170 ms after any pause in it (the gap between two turns of a mouse wheel is longer than that). Each deal could bring stills in, take stills out for want of room, and move a land to another film. Passing between the far view and the close one, a still that stayed jumped from one size to the other, and the close view allowed sixteen at once where the far view allowed seven.
+
+**Now** (`globe.js?v=120-rest`, `globe-look.css?v=7-rest`).
+- **While the view moves, stills only leave** (`updateThumbs(true)`, at most every 110 ms, on every move and not only at its end). A still goes when its land goes out of view, passes the Earth's edge, slides under a menu or button, or comes to lie on another still (the land with fewer films gives way). Nothing arrives, and nothing changes size.
+- **Once the view rests, the stills are settled once** (`thumbsRest`: 320 ms after the last step, and never while a zoom is still running or a finger or button holds the globe). Those standing stay; new ones take the room that is left.
+- **New stills come in one after another** (120 ms apart far off, 70 ms close in; `thumbNext`), each as its picture is ready. With reduced motion, and for the stills the opening screen hands over, there is no pause.
+- **A standing still is asked less than a new one** (`stillRoom(…, standing)`): it may pass through the middle of the view, it leaves the Earth's edge only when its own middle is over it, and two standing stills need only not touch. A new still keeps the full distance, as before.
+- **A still that stays keeps its film** between the close view and the far one (`fromNear`, `farGuest`); before, the land could change to another film as the view drew back.
+- **A still that stays grows or shrinks to its new size** over half a second (116 by 82 close in, 92 by 66 far off); before, it jumped.
+- **The close view fills by degrees**: seven stills at the point where it begins, rising to sixteen a zoom level and a half further in; before, sixteen from the first step.
+
+**Measured locally** (headless Chrome, 1440 by 860, stand-in pictures; stills that came and went):
+
+| Gesture | Main (`118-still`) | Beta last night (`119-steady`) | Now |
+|---|---|---|---|
+| Eight wheel steps in, whole Earth to close in | 27 came, 34 went, 5 of them twice | 8 came, 15 went | 0 came, 7 went, each as its land left the view |
+| Three wheel steps in | | 10 came, 11 went | 5 came, 6 went (the five after the view rested) |
+| Six wheel steps out, from Guatemala close in | | 17 came, 15 went | 6 came, 4 went (the six after the view rested) |
+
+`tools/qa/globe-artwork.py` passes on the beta.
+
+Not changed: the sizes themselves, the fades, the 80/20 rule for new stills, the turn of films at rest, Connect's stills (settled at rest, as they were), phones.
