@@ -1310,11 +1310,11 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   // One place per film (John, 5 Dec 2026): a film sits only at its filmmaker's first land (sourced before
   // provisional), and a co-directed film only once, at the first of its credits to be placed. A filmmaker's
   // other lands still list them by name; they carry no thumbnail.
-  const placed=new Map();
+  const placed=new Set();
   for(const x of films){
-   const fk=key(x);if(placed.has(fk)){refs.set(x.id,placed.get(fk));continue;}
+   const fk=key(x);if(placed.has(fk)){refs.set(x.id,[]);continue;}placed.add(fk);
    const first=A.recordLandReferences(x.record).find(r=>r.mapped&&r.id),links=first?[first]:[];
-   placed.set(fk,links);refs.set(x.id,links);
+   refs.set(x.id,links);
    const ts=terms(x);
    for(const t of ts){if(!byTheme.has(t))byTheme.set(t,[]);byTheme.get(t).push(x);}
    for(const r of links){if(!byLand.has(r.id))byLand.set(r.id,{id:r.id,name:r.name,films:[],themes:new Map()});const l=byLand.get(r.id);l.films.push(x);for(const t of ts){if(!l.themes.has(t))l.themes.set(t,new Set());l.themes.get(t).add(x.id);}}
