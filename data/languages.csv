@@ -1,5 +1,5 @@
 label,also_credited_as,glottocode,glottolog_name,glottolog_level,iso639_3,match,indigenous,note,region,region_basis,films
-Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,31
+Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,32
 Atikamekw,,atik1240,Atikamekw,language,atj,exact,yes,,North America,Glottolog countries,15
 Ayuujk (Mixe),Ayuujk / Mixe; Ayuujk; Mixe,mixe1286,Mixe,family,,group,yes,Credits name Ayuujk without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,2
 Blackfoot,,siks1238,Siksika,language,bla,exact,yes,,North America,Glottolog countries,3
@@ -25,8 +25,8 @@ Secwépemctsín,Secwepemctsín; Secwepemctsin; Shuswap,shus1248,Shuswap,language
 Taíno,Taíno dialect of Island Arawak Wahiyani,tain1254,Taino,language,tnq,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,0
 Tewa,,tewa1261,Tewa,family,,group,yes,,North America,Glottolog coordinates,1
 Tupí,,,,,,unresolved,yes,Tupí names several Tupian languages; the credit does not say which,South America,"region by hand: no Glottolog code (Tupí, Brazil)",1
-English,,stan1293,English,language,eng,exact,no,,,,613
-Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,162
+English,,stan1293,English,language,eng,exact,no,,,,614
+Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,165
 Portuguese,Português,port1283,Portuguese,language,por,exact,no,,,,9
 French,Français,stan1290,French,language,fra,exact,no,,,,54
 Vietnamese,,viet1252,Vietnamese,language,vie,exact,no,,,,2
