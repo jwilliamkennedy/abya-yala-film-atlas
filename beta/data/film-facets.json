@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-06",
  "license": "See data.html",
- "films_on_public_map": 4705,
- "film_entries": 4705,
+ "films_on_public_map": 4693,
+ "film_entries": 4693,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -1398,7 +1398,7 @@
   },
   "Q20261205-51171-F1": {
    "title": "Tekowe Nhenpyrun – A Origem da Alma",
-   "year": null,
+   "year": 2015,
    "makers": [
     {
      "id": "DIR-0012",
@@ -1414,7 +1414,7 @@
   },
   "Q20261205-51172-F1": {
    "title": "Karai ha’egui Kunhã Karai ‘ete – Os verdadeiros líderes espirituais",
-   "year": null,
+   "year": 2013,
    "makers": [
     {
      "id": "DIR-0012",
@@ -6678,22 +6678,6 @@
    "form": "Documentary",
    "length": "Series"
   },
-  "Q20261205-51024-F1": {
-   "title": "Welcome to Our Qammaq",
-   "year": 2021,
-   "makers": [
-    {
-     "id": "DIR-0072",
-     "name": "Carol Kunnuk"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": "Series"
-  },
   "Q20261205-51025-F1": {
    "title": "Ataguttaluk - A Life to Live For",
    "year": 2019,
@@ -7459,7 +7443,7 @@
    "length": "Short"
   },
   "Q20261205-51031-F1": {
-   "title": "Farm Crime: The Cedar Culprit",
+   "title": "Farm Crime: Timber Poaching",
    "year": 2023,
    "makers": [
     {
@@ -22211,7 +22195,7 @@
    "length": "Series"
   },
   "Q20261205-51120-F1": {
-   "title": "Yapaylla",
+   "title": "Yapayllak",
    "year": null,
    "makers": [
     {
@@ -22239,7 +22223,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Documentary",
    "length": null
   },
   "FILM-0146": {
@@ -22442,7 +22426,7 @@
   },
   "Q20261205-51119-F1": {
    "title": "Sisa Ñampi – Frontera de vida",
-   "year": null,
+   "year": 2009,
    "makers": [
     {
      "id": "DIR-0199",
@@ -23448,7 +23432,7 @@
   },
   "Q20261205-51092-F1": {
    "title": "Cheranástico Town",
-   "year": 2005,
+   "year": 2010,
    "makers": [
     {
      "id": "DIR-0222",
@@ -27495,26 +27479,6 @@
    "form": "Documentary",
    "length": null
   },
-  "Q20261205-51005-F1": {
-   "title": "American Indian Dance Theatre: Dances for the New Generations",
-   "year": 1993,
-   "makers": [
-    {
-     "id": "DIR-0279",
-     "name": "Hanay Geiogamah"
-    },
-    {
-     "id": "DIR-0299",
-     "name": "Phil Lucas"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
   "Q20261126-9293-F1": {
    "title": "NTV (Native Television)",
    "year": 1994,
@@ -28176,38 +28140,6 @@
    "families": [
     "Lives and Relations"
    ],
-   "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-51183-F1": {
-   "title": "The Native Americans: The Far West—Glorious Spirit",
-   "year": 1994,
-   "makers": [
-    {
-     "id": "DIR-0299",
-     "name": "Phil Lucas"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-51184-F1": {
-   "title": "The Native Americans: The Southwest—White Myth, Native Mythology",
-   "year": 1994,
-   "makers": [
-    {
-     "id": "DIR-0299",
-     "name": "Phil Lucas"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
    "form": "Documentary",
    "length": null
   },
@@ -40229,7 +40161,7 @@
   },
   "Q20261205-51132-F1": {
    "title": "Sisari",
-   "year": null,
+   "year": 2010,
    "makers": [
     {
      "id": "NEW-df0d54c464f8",
@@ -46113,22 +46045,6 @@
    "families": [],
    "form": "Documentary",
    "length": null
-  },
-  "Q20261205-51103-F1": {
-   "title": "Marcha Xi'nich",
-   "year": 1992,
-   "makers": [
-    {
-     "id": "LEAD-20261031-0007",
-     "name": "Mariano Estrada"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
   },
   "RESEARCH-FILM-20261031-0010-01": {
    "title": "Defendiendo al Yasuní en Caravana",
@@ -54857,22 +54773,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-51102-F1": {
-   "title": "Tarhiata Tsakapancha (El viento en la región de las piedras)",
-   "year": 1998,
-   "makers": [
-    {
-     "id": "NEW-fd82a54aaea6",
-     "name": "Roberto Pavel Rodríguez Guillén"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Fiction",
-   "length": "Short"
-  },
   "NEW-b066165d7a41-WORK-1": {
    "title": "Toyol kajal / Noosfera",
    "year": 2016,
@@ -63145,7 +63045,7 @@
   },
   "Q20261205-51106-F1": {
    "title": "Piedra",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261108-10",
@@ -63181,7 +63081,7 @@
   },
   "Q20261205-51104-F1": {
    "title": "Alfarería",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261108-11",
@@ -63197,7 +63097,7 @@
   },
   "Q20261205-51105-F1": {
    "title": "Juguetes",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261108-11",
@@ -74151,7 +74051,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261205-51039-F1": {
    "title": "The Land Returns",
@@ -76688,22 +76588,6 @@
    ],
    "form": "Hybrid",
    "length": null
-  },
-  "Q20261205-51027-F1": {
-   "title": "Tuktu",
-   "year": 2025,
-   "makers": [
-    {
-     "id": "Q20261122-113",
-     "name": "Nadia Sammurtok"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Animation",
-   "length": "Series"
   },
   "NEW-76e65370c0d7-F2": {
    "title": "Stevie and the Sacred Animals",
@@ -100872,7 +100756,7 @@
   },
   "Q20261205-04-F1": {
    "title": "Escuela de todos (Kalnemachtiloyan)",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "Q20261205-04",
@@ -102490,38 +102374,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-51187-F1": {
-   "title": "Celebration",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-164",
-     "name": "Chris Spotted Eagle"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-51188-F1": {
-   "title": "The Pipe Is the Altar",
-   "year": 1980,
-   "makers": [
-    {
-     "id": "Q20261205-164",
-     "name": "Chris Spotted Eagle"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
   "Q20261205-165-F1": {
    "title": "A Dancing People (Yupiit Yuraryarait)",
    "year": 1983,
@@ -103303,7 +103155,7 @@
   },
   "Q20261205-51125-F1": {
    "title": "Milonga de luna",
-   "year": null,
+   "year": 2008,
    "makers": [
     {
      "id": "Q20261203-78",
@@ -103314,8 +103166,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261205-51126-F1": {
    "title": "El arpa y la Guitarra",
@@ -103330,12 +103182,12 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261205-51127-F1": {
    "title": "Yachak",
-   "year": null,
+   "year": 2011,
    "makers": [
     {
      "id": "Q20261203-78",
@@ -105687,22 +105539,6 @@
    "form": null,
    "length": null
   },
-  "Q20261205-228-F1": {
-   "title": "Moojk (Maíz)",
-   "year": 1996,
-   "makers": [
-    {
-     "id": "Q20261205-228",
-     "name": "Tito Antúnez Núñez"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": null
-  },
   "Q20261205-229-F1": {
    "title": "Dulce convivencia",
    "year": 2005,
@@ -105726,22 +105562,6 @@
     {
      "id": "Q20261205-230",
      "name": "Israel"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261205-231-F1": {
-   "title": "Parhikutini. El volcán purépecha",
-   "year": 1994,
-   "makers": [
-    {
-     "id": "Q20261205-231",
-     "name": "Valente Soto Bravo"
     }
    ],
    "languages": [],
@@ -105896,23 +105716,7 @@
    "length": null
   },
   "Q20261205-241-F1": {
-   "title": "Huellas Mapuche",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-241",
-     "name": "Guido Huaiquil"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Series"
-  },
-  "Q20261205-241-F2": {
-   "title": "La voz de toda la tierra",
+   "title": "Huella Mapuche",
    "year": null,
    "makers": [
     {
