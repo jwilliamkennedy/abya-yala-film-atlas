@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-06",
  "license": "See data.html",
- "films_on_public_map": 4693,
- "film_entries": 4693,
+ "films_on_public_map": 4710,
+ "film_entries": 4710,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -121,7 +121,7 @@
     "note": "Credits name the language without a regional variety",
     "region": "North America",
     "region_basis": "Glottolog coordinates",
-    "films": 33
+    "films": 34
    },
    {
     "label": "Atikamekw",
@@ -303,7 +303,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 47
+    "films": 48
    },
    {
     "label": "Iñupiaq",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 621
+    "films": 631
    },
    {
     "label": "Spanish",
@@ -499,7 +499,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 171
+    "films": 184
    },
    {
     "label": "Portuguese",
@@ -527,7 +527,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 54
+    "films": 55
    },
    {
     "label": "Vietnamese",
@@ -723,7 +723,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 15
+    "films": 16
    },
    {
     "label": "Quechua",
@@ -737,7 +737,7 @@
     "note": "Credits name Quechua without a variety",
     "region": "South America",
     "region_basis": "Glottolog coordinates",
-    "films": 20
+    "films": 21
    },
    {
     "label": "German",
@@ -5228,8 +5228,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-090": {
    "title": "The Federal Court Hearing",
@@ -5241,11 +5241,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Sovereignty and Self-Determination",
+    "Justice, Truth and Reconciliation"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-091": {
    "title": "Don Burnstick in Kattawapiskak",
@@ -5352,11 +5357,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Music and Performance",
+    "Kinship"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-202-F1": {
    "title": "A Way of Learning",
@@ -5384,11 +5395,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Kinship",
+    "Memory and Oral History",
+    "Youth"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-204-F1": {
    "title": "Puberty – Part 2",
@@ -5400,11 +5418,18 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Women and Gender",
+    "Elders and Knowledge",
+    "Youth"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-205-F1": {
    "title": "Basket",
@@ -5498,11 +5523,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Food Sovereignty"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-210-F1": {
    "title": "History of Manawan – Part 1",
@@ -5530,11 +5559,19 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Elders and Knowledge",
+    "Art, Craft and Making",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-212-F1": {
    "title": "Snowshoes",
@@ -6639,12 +6676,26 @@
      "name": "Carol Kunnuk"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://vtape.org/video?vi=7423"
+    }
+   ],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "DIR-0072-W1204-1": {
    "title": "Being Prepared",
@@ -9572,12 +9623,28 @@
      "name": "Georgina Lightning"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://femfilm.ca/film_search.php?film=lightning-older&lang=e"
+    }
+   ],
+   "themes": [
+    "Residential and Boarding Schools",
+    "State Violence and Genocide"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0094-F1": {
    "title": "Honour Thy Father",
@@ -9588,12 +9655,27 @@
      "name": "Gerald Auger"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ecoleouverte.ca/en/resources/58273"
+    }
+   ],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261126-1534-F1": {
    "title": "Spirit of the Medicine",
@@ -10377,12 +10459,35 @@
      "name": "Jani Bellefleur-Kaltush"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.wlcmaboard.com/en/lesmainssales"
+    },
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wlcmaboard.com/en/lesmainssales"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "QW-WAPI-V269206604": {
    "title": "FEMMES NOURRICIÈRES",
@@ -12648,10 +12753,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Women and Gender",
+    "Youth",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Hybrid",
    "length": "Series"
   },
   "Q20261205-211-F4": {
@@ -12699,6 +12811,22 @@
   "Q20261205-211-F3": {
    "title": "Eagle Run",
    "year": 1990,
+   "makers": [
+    {
+     "id": "DIR-0119",
+     "name": "Loretta Todd"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261205-211-F2": {
+   "title": "Robes of Power",
+   "year": 1989,
    "makers": [
     {
      "id": "DIR-0119",
@@ -15064,11 +15192,19 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Land Defense",
+    "Women and Gender",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0086": {
    "title": "Inendi",
@@ -21375,11 +21511,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0133": {
    "title": "Nu Usri - Big Mama",
@@ -22273,22 +22413,6 @@
    "form": null,
    "length": "Short"
   },
-  "FILM-0148": {
-   "title": "Sachata Kishipichik Mani (I Am the Defender of the Jungle)",
-   "year": null,
-   "makers": [
-    {
-     "id": "DIR-0199",
-     "name": "Eriberto Gualinga"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
   "FILM-0149": {
    "title": "Sachata Kishipichik Mani / Soy Defensor de la Selva (I Am the Defender of the Jungle)",
    "year": 2003,
@@ -22986,12 +23110,28 @@
      "name": "Ángeles Cruz"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://sic.cultura.gob.mx/ficha.php?estado_id=0&table=produccion_cine&table_id=4485"
+    }
+   ],
+   "themes": [
+    "Women and Gender",
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "FILM-NUDO-MIXTECO-2021": {
    "title": "Nudo mixteco",
@@ -25040,8 +25180,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Feature"
   },
   "FILM-0197": {
    "title": "Mudubina",
@@ -25632,11 +25772,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Displacement and Migration",
+    "Kinship"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "DIR-0248-W1031-6": {
    "title": "Sueños binacionales",
@@ -26058,11 +26204,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Memory and Oral History",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "DIR-0328-F1": {
    "title": "Dulemas",
@@ -26234,12 +26386,44 @@
      "name": "Sisa Quispe"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Quechua",
+     "as_credited": "Quechua",
+     "glottocode": "quec1387",
+     "iso639_3": "que",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.rednationff.com/urpi-her-last-wish/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/urpi-her-last-wish/"
+    },
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/urpi-her-last-wish/"
+    }
+   ],
+   "themes": [
+    "Kinship"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "DIR-0264-W1031-2": {
    "title": "Kusi Smiles",
@@ -28508,7 +28692,7 @@
   },
   "FILM-ADD-20261031-13": {
    "title": "Powwow People",
-   "year": 2026,
+   "year": 2025,
    "makers": [
     {
      "id": "DIR-0307",
@@ -28625,12 +28809,22 @@
      "name": "Sky Hopinka"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.labocine.com/films/when-youre-lost-in-the-rain"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Experimental",
+   "length": "Short"
   },
   "MIRROR-FILMOGRAPHY-20261107-039": {
    "title": "Dislocation Blues",
@@ -29701,9 +29895,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Water",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -30230,9 +30430,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -34544,7 +34750,7 @@
   },
   "FILM-SRC-2023-00029": {
    "title": "Starlight Sojourn",
-   "year": null,
+   "year": 2023,
    "makers": [
     {
      "id": "NEW-7314e3db4581",
@@ -34900,6 +35106,36 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-93026-F1": {
+   "title": "Cerro de Pasco: la ciudad perdida",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "NEW-dfdd07a8d99a",
+     "name": "Diego Sarmiento"
+    },
+    {
+     "id": "SAB2-20261014-8b424f7a4364",
+     "name": "Álvaro Sarmiento"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://audiovisual.pe/en/title/2800/cerro-de-pasco-la-ciudad-perdida"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "NEW-4df03f9ddcb0-WORK-1": {
    "title": "Datrin (The Raven)",
@@ -35566,8 +35802,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261126-146-F1": {
    "title": "Unless You Have Been There",
@@ -42275,7 +42511,7 @@
   },
   "SA50-20261014-70978a9507b4-F3": {
    "title": "Mulheres que Benzem",
-   "year": null,
+   "year": 2025,
    "makers": [
     {
      "id": "SA50-20261014-70978a9507b4",
@@ -42283,9 +42519,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Health and Healing",
+    "Women and Gender"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
    "form": "Music Video",
    "length": null
   },
@@ -44117,35 +44358,9 @@
    "form": "Fiction",
    "length": "Feature"
   },
-  "Q20261205-93026-F1": {
-   "title": "Cerro de Pasco: la ciudad perdida",
-   "year": 2009,
-   "makers": [
-    {
-     "id": "SAB2-20261014-8b424f7a4364",
-     "name": "Álvaro Sarmiento"
-    }
-   ],
-   "languages": [
-    {
-     "label": "Spanish",
-     "as_credited": "Spanish",
-     "glottocode": "stan1288",
-     "iso639_3": "spa",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://audiovisual.pe/en/title/2800/cerro-de-pasco-la-ciudad-perdida"
-    }
-   ],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Feature"
-  },
   "Q20261205-93027-F1": {
    "title": "La Oroya. Full Metal Air",
-   "year": 2008,
+   "year": 2007,
    "makers": [
     {
      "id": "SAB2-20261014-8b424f7a4364",
@@ -44765,7 +44980,17 @@
      "name": "ADKIMVN – Cine y Comunicación Mapuche"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cinechile.cl/pelicula/mawizache-ni-zugun-la-voz-de-la-gente-de-las-montanas/"
+    }
+   ],
    "themes": [
     "Land Defense",
     "Borders",
@@ -46742,11 +46967,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Linguistic Preservation",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "DIR-0349-QMf4888f": {
    "title": "ᎤᏕᏲᏅ (What They’ve Been Taught)",
@@ -49852,9 +50083,13 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Water"
+   ],
+   "primary_theme": "Water",
+   "families": [
+    "Land and Environment"
+   ],
    "form": null,
    "length": null
   },
@@ -52303,7 +52538,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "NEW-f44caa48e338-WORK-1": {
    "title": "The Hunt",
@@ -53269,7 +53504,7 @@
   },
   "NEW-1976cd104bb2-F1": {
    "title": "Ixoq",
-   "year": null,
+   "year": 2021,
    "makers": [
     {
      "id": "NEW-1976cd104bb2",
@@ -53277,10 +53512,16 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Women and Gender",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Animation",
    "length": "Short"
   },
   "Q20261126-7602-F1": {
@@ -53385,11 +53626,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
   },
   "Q20261205-99-F39": {
    "title": "Hilar las venas",
@@ -54238,11 +54483,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Elders and Knowledge"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-466606e593c5-WORK-2": {
    "title": "Lhallchho (Nuestro pueblo)",
@@ -59688,12 +59937,22 @@
      "name": "Rómulo Sulca Ricra"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cineaparte.com/p/2413/ruedas-para-mi-camino"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "BETA30-20261106-F07": {
    "title": "Nostalgia",
@@ -59704,12 +59963,22 @@
      "name": "Rómulo Sulca Ricra"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://cineaparte.com/p/2414/nostalgia"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "BETA-T1101-PER-01-QMbe8ec2": {
    "title": "Sarah",
@@ -60106,11 +60375,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Health and Healing",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "BETA25-20261105-14-QM1b9660": {
    "title": "Cabeça Seca",
@@ -60690,6 +60965,10 @@
     {
      "id": "QM-b1ab03ad5a",
      "name": "Rubén Darío Cayaduro"
+    },
+    {
+     "id": "Q20261203-35",
+     "name": "Nicolás Ipamo Parapaino"
     }
    ],
    "languages": [],
@@ -63359,7 +63638,7 @@
   },
   "Q20261126-94410-F1": {
    "title": "Chasing 14,000",
-   "year": null,
+   "year": 2019,
    "makers": [
     {
      "id": "QM-8ade5da1ed",
@@ -63367,10 +63646,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
+   "themes": [
+    "Youth",
+    "Health and Healing"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261126-94411-F1": {
@@ -68496,7 +68780,7 @@
   },
   "Q20261114-50-F1": {
    "title": "Dear Aloha",
-   "year": null,
+   "year": 2025,
    "makers": [
     {
      "id": "Q20261114-50",
@@ -69741,7 +70025,7 @@
   },
   "Q20261130-91-F7": {
    "title": "TimeTraveller™ Episode 07",
-   "year": null,
+   "year": 2013,
    "makers": [
     {
      "id": "Q20261115-301",
@@ -69752,7 +70036,7 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
+   "form": "Animation",
    "length": null
   },
   "Q20261130-91-F8": {
@@ -69768,8 +70052,8 @@
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Music Video",
+   "length": "Short"
   },
   "Q20261130-91-F9": {
    "title": "TimeTraveller™ Episode 09",
@@ -69785,7 +70069,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "Q20261115-401-F1": {
    "title": "HOMe",
@@ -76328,7 +76612,7 @@
   },
   "Q20261122-106-F2": {
    "title": "Taken Season Five",
-   "year": null,
+   "year": 2026,
    "makers": [
     {
      "id": "Q20261122-106",
@@ -76351,7 +76635,26 @@
      "name": "Lisa Meeches"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Anishinaabemowin (Ojibwe)",
+     "as_credited": "Anishinaabemowin (Ojibwe)",
+     "glottocode": "ojib1241",
+     "iso639_3": "",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.aptn.org/aptn-honours-the-true-stories-of-missing-and-murdered-indigenous-people-with-season-5-of-taken/"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.aptn.org/aptn-honours-the-true-stories-of-missing-and-murdered-indigenous-people-with-season-5-of-taken/"
+    }
+   ],
    "themes": [
     "MMIWG2S",
     "Justice, Truth and Reconciliation"
@@ -76361,7 +76664,7 @@
     "Sovereignty and Politics"
    ],
    "form": "Documentary",
-   "length": null
+   "length": "Series"
   },
   "Q20261122-107-F1": {
    "title": "Coldspotters: Westcoast Most Haunted",
@@ -76714,7 +77017,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Fiction",
-   "length": null
+   "length": "Feature"
   },
   "Q20261122-122-F1": {
    "title": "Ancestral Beasts",
@@ -77041,7 +77344,7 @@
   },
   "Q20261205-167-F1": {
    "title": "Her Giveaway: A Spiritual Journey with AIDS",
-   "year": 1987,
+   "year": 1988,
    "makers": [
     {
      "id": "DIR-0293",
@@ -89868,6 +90171,54 @@
    ],
    "form": null,
    "length": "Feature"
+  },
+  "Q20261205-99-F55": {
+   "title": "Chasmeo",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "Q20261203-35",
+     "name": "Nicolás Ipamo Parapaino"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://miradanativa.org/en/pelicula/chasmeo-2/"
+    }
+   ],
+   "themes": [
+    "Food Sovereignty",
+    "Women and Gender"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-51137-F1": {
+   "title": "Guaye. Ayorea Village",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "Q20261203-35",
+     "name": "Nicolás Ipamo Parapaino"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "Q20261203-36-F2": {
    "title": "Al límite",
@@ -105986,6 +106337,437 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261204-77-F2": {
+   "title": "Sounds of Faith",
+   "year": 1997,
+   "makers": [
+    {
+     "id": "Q20261204-77",
+     "name": "Malinda Maynor Lowery"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Music and Performance",
+    "Kinship"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261204-78-F1": {
+   "title": "Courage",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261204-78",
+     "name": "Eric Michael Hernandez"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.rednationff.com/courage/"
+    }
+   ],
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Music and Performance",
+    "Youth"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261205-41-F1": {
+   "title": "Taino Daka (I Am)",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261205-41",
+     "name": "Alex Zacarias"
+    }
+   ],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://filmfreeway.com/TAINODAKAIAM"
+    }
+   ],
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Resistance Movements"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261205-42-F1": {
+   "title": "Dak’Toká Taíno (I am Taíno)",
+   "year": 2018,
+   "makers": [
+    {
+     "id": "Q20261205-42",
+     "name": "Alba Enid García Rivas"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Memory and Oral History",
+    "Kinship"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261205-43-F1": {
+   "title": "We Are Still Here, The Taino Lives!",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261205-43",
+     "name": "Ermelinda Cortés"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-45-F1": {
+   "title": "Decolonizing Dinner",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-45",
+     "name": "Alejandro Miranda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Food Sovereignty",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Food Sovereignty",
+   "families": [
+    "Expression and Representation",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261205-134-F1": {
+   "title": "Benach: Senderos de Reconciliación Ancestral",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-134",
+     "name": "Luis Pedro Jamioy Juagibioy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261206-81-F1": {
+   "title": "3 Américas",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/3-americas"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/3-americas"
+    }
+   ],
+   "themes": [
+    "Displacement and Migration",
+    "Youth",
+    "Kinship"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261206-81-F2": {
+   "title": "the root is more important than the flower / la raíz es más importante que la flor",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/therootismoreimportantthantheflower"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/therootismoreimportantthantheflower"
+    }
+   ],
+   "themes": [
+    "Memory and Oral History",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261206-81-F3": {
+   "title": "Woman Who Lives at the End of Time / Mujer Que Vive en el Fin de los Tiempos",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/womanwholivesattheendoftime"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/womanwholivesattheendoftime"
+    }
+   ],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261206-81-F4": {
+   "title": "Buena Fe (Good Faith)",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/buena-fe"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Health and Healing"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261206-81-F5": {
+   "title": "Hermanas (Sisters)",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/hermanas"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "Women and Gender"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261206-81-F6": {
+   "title": "Despertar (Awaken)",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/despertar"
+    }
+   ],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261206-81-F7": {
+   "title": "La Guerra Que No Fue (The War That Never Was)",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Spanish",
+     "as_credited": "Spanish",
+     "glottocode": "stan1288",
+     "iso639_3": "spa",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.wildwimminfilms.com/la-guerra-que-no-fue"
+    }
+   ],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261206-81-F8": {
+   "title": "Jewel and The Catch",
+   "year": 1993,
+   "makers": [
+    {
+     "id": "Q20261206-81",
+     "name": "Cristina Kotz Cornejo"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "LGBTQIA2S",
+    "Resistance Movements"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
