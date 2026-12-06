@@ -851,3 +851,13 @@ John, 11:34 am: "my point lingers on the font, the cell-pill vibe look, etc. How
 Seen locally at 1440 by 860 (all five menus, day; Genres at night) and at 390 by 844 (Filmmakers, Genres). `tools/qa/globe-artwork.py` passes.
 
 Not changed: what each menu holds and does; the Connect panel beyond its type (Connect is the next piece of work); the lower-right tools; the left rail; the film panel and the film's own card, which still use Georgia and Karla.
+
+## The load without the teal column; the theme families; the guide's line (6 Dec, 1:05 pm; beta only)
+
+John, 12:33 pm: "when the website loaded the left rail has a layer flash green. YOu need to make the loading smoother". 12:34 pm, with a picture of the theme families: "Look at expressiveness. Its jumbled"; and of the note under them: "Lines connect films that share a theme*".
+
+- **The flash.** `atlas.css` still gives the page the old ground, a dark teal (`:root{background:#173746}`). The globe's stage covers it everywhere but the rail's column, and the rail is built by script after the atlas's data has loaded, so until then that column showed the teal: 1.2 s in the local measure, from the first frame. The page now has the rail's own paper as its ground from the first frame (`html[data-globe-entry]{background:#f4f5f6}` in `beta/index.html`, with the night ground for the night theme), and the rail comes in over a third of a second. Measured locally frame by frame (returning visit, first visit with the opening screen, the rail wide, a phone): the rail's column is paper from the first painted frame in each; the one abrupt frame left in a load is the first paint itself.
+- **The theme families.** They stood in five equal columns, so the long words ran into one another and "Expressiveness" off the edge once the type changed. Each now takes the width of its own word, with the room shared between them (14 px).
+- **The guide's line**, in John's words: "Lines connect films that share a theme." in the note under the families and as the first sentence of the guide card's paragraph on lines (`guide.js?v=6`), with the Spanish, Portuguese and French to match (`i18n-20261107.js?v=54-lines`).
+
+`globe-look.css?v=9-load`.

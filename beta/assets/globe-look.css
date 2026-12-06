@@ -188,6 +188,9 @@ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe
 html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span.is-on{color:var(--p-ink)!important}
 /* The theme families and the key of filters in force: the panel's corners, not a capsule */
 html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families{border-radius:10px!important}
+/* Each family takes the width of its own word, with the room shared between them: in five equal columns the long words ran into one another and off the edge (John, 6 Dec: "Look at expressiveness. Its jumbled") */
+html body #atlas-rotational-globe[data-menu=theme]:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families{display:flex!important;justify-content:space-between!important;align-items:stretch;gap:0!important;padding:0 16px!important}
+html body #atlas-rotational-globe:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 4px!important;white-space:nowrap}
 html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill:focus-visible{border-radius:4px!important}
 html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key .globe-theme-key-item{border-radius:8px!important}
 html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note button{border-radius:8px!important}
