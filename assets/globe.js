@@ -985,6 +985,21 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
    image.onload=()=>finish(true);image.onerror=()=>finish(false);warmedArtwork.set(source,image);timer=setTimeout(()=>finish(false),12000);image.src=url.href;
   }
  }
+ // YouTube's 4:3 frame of a 16:9 film carries black bars above and below it. Where the picture itself shows the bars (read from the image, which YouTube lets a page do),
+ // the same film's 16:9 frame is shown in its place, so a still is the film's picture and not a third black. A film shot in 4:3 has no bars and keeps its frame.
+ const BARRED=/^https:\/\/i\.ytimg\.com\/vi\/[^/]+\/(hqdefault|sddefault|0)\.jpg(\?.*)?$/,barMemo=new Map(),unbarred=href=>href.replace(/\/(hqdefault|sddefault|0)\.jpg/,'/mqdefault.jpg');
+ function barsOf(href){
+  if(!BARRED.test(href))return Promise.resolve(false);let known=barMemo.get(href);if(known)return known;
+  known=new Promise(done=>{const im=new Image();let over=false;const end=v=>{if(over)return;over=true;clearTimeout(timer);done(v);},timer=setTimeout(()=>end(false),2500);
+   im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onerror=()=>end(false);
+   im.onload=()=>{try{const c=document.createElement('canvas');c.width=32;c.height=24;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,32,24);
+     const d=g.getImageData(0,0,32,24).data,row=y=>{let sum=0;for(let x=0;x<32;x++){const i=(y*32+x)*4;sum+=d[i]+d[i+1]+d[i+2];}return sum/96;};
+     end(Math.max(row(0),row(1),row(22),row(23))<14&&Math.max(row(8),row(12),row(16))>22);}catch{end(false);}};
+   im.src=href;});
+  barMemo.set(href,known);return known;}
+ // The other pictures on the page (the globe's stills, the stills under the theme drum, the film's own card) are checked as they load.
+ document.addEventListener('load',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||im.dataset.bars||!BARRED.test(im.src)||im.closest('.globe-artwork')||!im.closest('#atlas-rotational-globe,#globe-player'))return;
+  im.dataset.bars='asked';const href=im.src;barsOf(href).then(bars=>{if(bars&&im.isConnected&&im.src===href)im.src=unbarred(href);});},true);
  function artwork(container,film,kind){
   const source=C().sourceImage(film);
   container.classList.add('globe-artwork','globe-art-'+kind);
@@ -1011,7 +1026,9 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
   img.addEventListener('load',measure,{once:true});
   const failed=reason=>{if(finished)return;finished=true;clearTimeout(timer);container.dataset.artState='broken';container.dataset.artFailure=reason;artSizes.fail(source);container.hidden=true;img.remove();img.removeAttribute('src');if(kind==='emergent'&&active&&container.isConnected)placeEmergent();};
   img.addEventListener('error',()=>failed('error'),{once:true});timer=setTimeout(()=>failed('timeout'),12000);
-  container.dataset.artState='loading';container.append(img);img.src=url.href;if(img.complete&&img.naturalWidth)measure();
+  container.dataset.artState='loading';container.append(img);
+  if(BARRED.test(url.href))barsOf(url.href).then(bars=>{if(finished)return;img.src=bars?unbarred(url.href):url.href;if(img.complete&&img.naturalWidth)measure();});
+  else{img.src=url.href;if(img.complete&&img.naturalWidth)measure();}
  }
  function placePrimaryEmergent(){
   const b=$('#globe-emergent');if(!b)return;

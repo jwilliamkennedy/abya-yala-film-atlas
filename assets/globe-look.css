@@ -65,3 +65,96 @@ html body #atlas-rotational-globe.globe-seating .globe-map-thumb{opacity:0!impor
 .globe-name-chosen i{font-size:.82em}
 html.motion-ok .globe-name-chosen span,html.motion-ok .globe-name-chosen i{animation:globe-name-in .3s ease both}
 @keyframes globe-name-in{from{opacity:0}to{opacity:1}}
+
+/* ---- Thumbnails: one measure (5 Dec, evening). John: "Some thumb nails blow up huge, some dont blow up in proportion… Ensure thumbnail proportions always scale appropriately across all menus."
+   Until now an image was never drawn larger than its file and the film panel's lead image took whatever height the text left it, so a small file stayed small and a long title or a theme's heading squeezed the image to 56 px.
+   Now each place has one set measure. An image is whole, in its own shape, as large as the measure allows, and at most twice the size of its file. */
+
+/* The film panel's lead image: a mat the width of the column and one height (112 px; 92 px under a theme's heading; 150 px with the panel expanded). The image stands in its middle. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured{--lead-h:112px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-featured{--lead-h:92px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-expanded=true]>.globe-featured{--lead-h:150px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--lead-box:min(var(--lead-h),calc(100cqw / var(--art-ratio,1.5)),calc(2 * var(--art-natural-height,999px)));--lead-pad:calc((var(--lead-h) - var(--lead-box)) / 2);flex:0 0 auto!important;align-self:center!important;width:auto!important;max-width:100%!important;height:var(--lead-box)!important;min-height:0!important;max-height:none!important;aspect-ratio:var(--art-ratio,1.5)!important;margin-block:var(--lead-pad)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]::before{top:calc(-1 * var(--lead-pad))!important;bottom:calc(-1 * var(--lead-pad))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:0 0 var(--lead-h)!important;min-height:0!important;max-height:none!important}
+/* The text under it keeps to a set room, so the image never gives way: the title to two lines, the affiliation and the facts to one each. All are whole in the film's own card. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured .globe-film-title{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:none!important;font-size:22px!important;line-height:1.14!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured :is(.globe-director-affiliation,.globe-film-facts){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* With a theme on and a film open, the theme's name, its count and Clear theme are one line across the top of the panel, where the word Films stood; they no longer take three lines out of the film's column. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading{grid-column:1/-1!important;grid-row:1!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:6px 12px;min-height:30px;height:30px;box-sizing:border-box;z-index:2;pointer-events:none}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>*{pointer-events:auto}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>strong{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>.globe-cinema-count{flex:none;white-space:nowrap}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>.globe-active-theme{flex:none;margin:0!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-film-strip>.globe-strip-heading>strong{visibility:hidden}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-featured{grid-row:2!important}
+
+/* The strip: each still fits one box for its card size, small files included. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="164"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(120px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="176"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(126px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="188"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(132px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="164"][data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(80px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter:is([data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(90px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+
+/* A place with one film: the image to 180 px high, and the text beside it, not half a panel away. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .globe-feature-art[data-art-state=ready]{width:min(100%,calc(180px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .globe-art-feature img{width:100%!important;height:auto!important}
+/* (The first form of this rule, a grid with a column as wide as the image, measured the image by its file and pushed the text out of the panel. The two now stand in a row.) */
+@media(min-width:761px){
+ /* Only where there is an image: a film without one keeps its one column. */
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:24px!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-art{flex:0 0 auto!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-copy{flex:1 1 0!important;min-width:0!important}
+}
+
+/* The film's own card: the image in one frame (340 by 255), whatever its shape, with the text beginning at the same place for every film. */
+@media(min-width:761px){
+ html body #globe-player[data-state=card] .globe-stage-body{grid-template-columns:340px minmax(0,1fr)!important}
+ html body #globe-player[data-state=card] .globe-stage-media{width:340px!important;max-width:340px!important;height:255px!important;display:flex!important;align-items:center;justify-content:center;justify-self:start!important;background:var(--p-fill-2)!important;border-radius:10px;overflow:hidden}
+ html body #globe-player[data-state=card] .globe-stage-media .globe-stage-art{display:flex!important;width:100%;height:100%;align-items:center;justify-content:center}
+ html body #globe-player[data-state=card] .globe-stage-media img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;border-radius:0!important}
+}
+
+/* A still on the globe under the pointer comes to the size of the still in focus and no further: the two enlargements no longer add up. */
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){transform:none!important;scale:1.14}
+
+/* ---- Menus: one grammar (5 Dec, evening). John: "Work on menus, all of them, their interfacing, layout, and aesthetics."
+   The five panels under the bar (Find, Filmmakers, Themes, Genres, Connect) take one inset, one kind of field, one kind of small heading, one kind of row and one kind of button. */
+@media(min-width:761px){
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel{padding:16px 16px 14px!important}
+ /* Small headings */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-more-native>label{font:600 10.5px/1.3 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:var(--p-muted,#5a646d)!important}
+ /* Fields: one height, one border, and the ochre for the field in use (the black ring is gone) */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field){box-sizing:border-box!important;width:100%;height:40px!important;min-height:40px!important;margin:0!important;padding:0 12px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;background-color:var(--p-bg)!important;color:var(--p-ink)!important;font:400 14px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;outline:0!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):hover{border-color:rgba(40,34,24,.3)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):focus{border-color:#b3883f!important;box-shadow:0 0 0 3px rgba(179,136,63,.2)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label:not(:first-child){margin-top:6px!important}
+ /* Filmmakers: each name is a row that answers the pointer across the panel's width */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land{display:block!important;box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;padding:6px 8px!important;border:0!important;border-radius:6px!important;background:transparent!important;text-align:left!important;line-height:1.3!important;transition:background-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land:is(:hover,:focus-visible){background:var(--p-fill-2)!important;outline:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{color:#9a742f!important;font-weight:600!important}
+ /* Genres: each choice is a pill with an edge, filled when chosen */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill{box-sizing:border-box;min-height:30px!important;padding:4px 12px!important;border:1px solid var(--p-line)!important;border-radius:999px!important;background:transparent!important;color:var(--p-ink)!important;font:400 13.5px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:is(:hover,:focus-visible){background:var(--p-fill-2)!important;border-color:rgba(40,34,24,.3)!important;outline:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]{background:var(--p-ink)!important;border-color:var(--p-ink)!important;color:var(--p-bg)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-row{gap:6px 6px!important;align-items:center!important}
+ /* Themes: the drum's edge is a hairline of the same ochre, and the stills beneath it take the globe's corners */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-drum{border-width:1px!important;border-color:rgba(179,136,63,.7)!important;box-shadow:none!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film :is(.globe-stage-thumb,img){border-radius:7px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film{transition:scale .15s ease,box-shadow .15s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film:is(:hover,:focus-visible){scale:1.05;box-shadow:0 6px 16px rgba(20,24,28,.22);z-index:1}
+ /* Buttons in the panels: one height and edge */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open){min-height:34px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;font:500 13px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;transition:background-color .12s ease,border-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open):is(:hover,:focus-visible){background:var(--p-fill-2)!important;border-color:rgba(40,34,24,.3)!important}
+ /* The bar: the open menu's word carries a longer ochre line */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-primary>button[aria-expanded=true]{color:var(--p-ink)!important}
+}
+@media(min-width:761px){
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{padding-left:0!important;margin-left:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]::after{display:none!important}
+}
+/* On a phone the lead image keeps its 96 px, small files included. */
+@media(max-width:760px){html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,calc(2 * var(--art-natural-height,170px)),calc(100cqw / var(--art-ratio,1.5)))}}
