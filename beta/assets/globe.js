@@ -746,7 +746,7 @@ let hoverShown='';
     live.on('movestart',e=>{if(!liveReady||wheelActive||e?.atlasDrift)return;movement();});
     live.on('move',()=>{if(!liveReady)return;readLiveCamera();renderSoon();stillFocusSoon();if(!settled)scheduleSettle(180);});
     live.on('idle',()=>{if(!settled&&!wheelActive)scheduleSettle(100);revealFocus();updateDetailStatus(true);});
-    live.on('zoomend',()=>updateClusters());live.on('moveend',e=>{if(!e?.atlasDrift)updateThumbs();});
+    live.on('zoomend',()=>updateClusters());live.on('moveend',()=>thumbsSoon());
     live.on('moveend',e=>{if(!liveReady||e?.atlasDrift)return;readLiveCamera();if(wheelActive)return;syncTerrain();finishMove();updateDetailStatus(true);});
     installStarDrawing();installGather();{namesFar=false;namePrimaryId=null;nameChosenId=null;nameFar=null;if(chosenMarker){chosenMarker.remove();chosenMarker=null;}nameHidden=[];nameHideKey='';labelBase=labelBaseAtStart();const n=new URLSearchParams(location.search).get('nodes')||'names';if(n!=='default')nodeStyle(n);}
     {const tip=el('div');tip.id='globe-hover-name';tip.setAttribute('aria-hidden','true');tip.hidden=true;host.append(tip);let pend=null,frame=0;
@@ -1695,6 +1695,10 @@ function turnStill(){
 }
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
 function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
+// The stills are chosen again once the view rests. A wheel zoom ends a move at every step, and choosing at each one brought stills in and took them out several times in a second (John, 5 Dec: the thumbnails "flashing a bit when you zoom in").
+// Through a long zoom or turn they are still chosen now and then (every 700 ms at most), and what stands keeps its place (see `shown` below).
+let thumbsTimer=0,thumbsSince=0;
+function thumbsSoon(){const t=nowMs();if(!thumbsSince)thumbsSince=t;clearTimeout(thumbsTimer);if(t-thumbsSince>=700){thumbsSince=0;updateThumbs();return;}thumbsTimer=setTimeout(()=>{thumbsSince=0;updateThumbs();},170);}
 function updateThumbs(){
  if(!liveReady||!live||!mlLib?.Marker)return;
  clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,600);
@@ -1710,20 +1714,23 @@ function updateThumbs(){
  const edge=z<5?limbRadius(z,live.getCenter().lat,ch):Infinity,cap=citedLook?(phone?5:12):far?(phone?3:edge<300?3:edge<430?5:7):phone?6:16;
  // On the globe a point past the Earth's edge still has a place on screen; only those well inside the edge carry a still.
  const mid=live.getCenter(),midXY=[wrap(mid.lng),mid.lat],midQ=live.project(mid),reach=z<5?.8*Math.acos(clamp((()=>{const R=512*Math.pow(2,z)/(2*Math.PI*Math.max(.05,Math.cos(mid.lat*Math.PI/180)));return R/(R+1.5*ch);})(),0,1)):Infinity;
+ // A still already standing keeps its place and its film while its land is in view and there is room, so a zoom adds and removes at the edges and does not deal the stills again.
+ const shown=new Map();for(const k of thumbMarkers.keys()){const m=/^d:([^:]+):(.+)$/.exec(k);if(m)shown.set(m[1],m[2]);}
  // Day: the land's most-seen film. Connect: the films you cited, one card per land.
  let cands;
  if(starsOnly){const idx=C().globeCreditIndex().films;cands=[...groupedStars()].map(([land,group])=>{const p=pointById.get(land),film=group.map(x=>idx.find(f=>f.id===x.id)).find(f=>f&&C().sourceImage(f));return p&&film&&(!globeFar||d3.geoDistance(midXY,p.coord)<reach*1.15)?{p,film,n:group.length,key:'c:'+land+':'+film.id}:null;}).filter(Boolean);}
- else if(!far)cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const film=rankedFilms(p.id).find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
+ else if(!far)cands=points.filter(p=>matchingFilms(p.id).length).map(p=>{const list=rankedFilms(p.id),film=list.find(f=>f.id===shown.get(p.id)&&C().sourceImage(f))||list.find(f=>C().sourceImage(f));return film?{p,film,n:matchingFilms(p.id).length,key:'d:'+p.id+':'+film.id}:null;}).filter(Boolean);
  else cands=points.filter(p=>matchingFilms(p.id).length&&d3.geoDistance(midXY,p.coord)<reach).map(p=>{const v=stillsOf(p.id);return v.all.length?{p,n:matchingFilms(p.id).length,play:v.play,all:v.all}:null;}).filter(Boolean);
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
  const gx=far?tw*1.7:tw+6,gy=far?th*1.9:th+6;
- const placed=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge))).sort((a,b)=>b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy);
+ const placed=cands.map(c=>({...c,q:live.project(c.p.coord)})).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge))).sort((a,b)=>(shown.has(b.p.id)-shown.has(a.p.id))||b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<gx&&Math.abs(k.y-q.y)<gy);
  let visible;
  if(!far)visible=placed.filter(({q})=>{if(kept.length>=cap||!fits(q))return false;kept.push(q);return true;});
  else{
   // At rest about four stills in five are films that play here in the window (John, 29 Nov: "samples of films that can play in window or like 80/20"); the rest are films that do not, so the globe does not show only what is online.
   const chosen=[],take=(list,limit,pick)=>{for(const c of list){if(chosen.length>=limit)return;if(chosen.some(v=>v.p===c.p)||!fits(c.q))continue;kept.push(c.q);chosen.push({...c,list:pick(c)});}};
   if(seated)for(const [id,film] of seated){const c=placed.find(v=>v.p.id===id);if(c&&chosen.length<cap&&fits(c.q)){kept.push(c.q);chosen.push({...c,list:[film,...c.all.filter(f=>f.id!==film.id)]});}}
+  take(placed.filter(c=>shown.has(c.p.id)),cap,c=>c.play.length?c.play:c.all);
   take(placed.filter(c=>c.play.length),Math.round(cap*.8),c=>c.play);take(placed.filter(c=>!c.play.length),cap,c=>c.all);take(placed.filter(c=>c.play.length),cap,c=>c.play);
   farLists.clear();
   visible=chosen.map(c=>{farLists.set(c.p.id,c.list);const film=c.list[(thumbTurn.get(c.p.id)||0)%c.list.length];return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};});

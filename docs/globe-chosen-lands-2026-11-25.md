@@ -792,3 +792,16 @@ Not changed: a place's films, where the card opens over a dimmed page and covers
 How: `globe-look.css?v=6-once`, rules keyed on `#atlas-rotational-globe:has(>#globe-player[data-loose=true])`. No script change. Tried locally at 1512 by 792 and 1180 by 760, opening and closing the card.
 
 "An open film is shown once" went to Main at 9:32 pm on John's word ("Push to main"): twenty-fifth promotion, audited beta cb26525.
+
+## The stills hold through a zoom (5 Dec, 9:50 pm; beta only)
+
+John, 9:30 pm: "work on the the thumbnails on the atlas itself flashing a bit when you zoom in".
+
+**Cause.** The stills were chosen again at the end of every move, and a wheel zoom ends a move at every step. Each choosing started from nothing (most films first, a new cap, a new reach), so in one zoom from the whole Earth to close in, 33 stills came and 40 went, several of them in and out twice within a second, each with its fade.
+
+**Now** (`globe.js?v=119-steady`).
+- The stills are chosen once the view rests (170 ms after the last step), and through a long zoom or turn at most every 700 ms (`thumbsSoon`).
+- A still already standing keeps its place and its film while its land is in view and there is room (`shown` in `updateThumbs`); new ones only fill what is left. Close in, a land keeps the film it was showing.
+- The same zoom, measured locally: 13 came and 20 went, each once, as lands entered and left the view.
+
+Not changed: the sizes of stills far off and close in, their fades, the 80/20 rule for new stills, the turn of films at rest.
