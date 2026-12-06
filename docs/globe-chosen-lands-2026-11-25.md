@@ -929,3 +929,12 @@ Put to John at 3:05 pm: by day the strip is the heaviest thing on the panel and 
 - Day: the film base is `#26363f` (`#18242c`).
 - Night: the perforations are `#3a4c78`, no longer the panel's own navy, which was nearly the strip's.
 - `globe-look.css?v=15-strip`. Nothing else changed.
+
+## About page: long-term goals (6 Dec, 2:40 pm; beta only)
+
+John, 2:21 pm, with a list of expanded project goals: "Check this out. Use what's helpful for the about", and "Feel free to edit 10% of my text".
+
+- New section "Long-Term Goals" before Works Cited, and "Goals" in the page's contents bar: seven goals as a list (libraries and archives, filmmakers, access and distribution, preservation, research, teaching and public programs, stewardship), stated as goals, with what exists today marked "Available now" (corrections and removal, the Watch page, the four interface languages). It names no partnership.
+- Left out of the list he sent: the knowledge-governance group (the page's CARE statement already says it in his words), the reuse of metadata (against his decision of 4 Dec on downloads), and expansion beyond the Americas (the page defines the Atlas by Abya Yala and Turtle Island).
+- Small corrections to the existing text: "the boundaries it imported from Native Land Digital" now reads "the land names it draws from" (the globe draws no boundaries since 26 Nov); "films from each land"; "M.F.A." and "Ph.D. candidate" in one bio and three missing articles in another; the date of last update.
+- The whole page's text went to John as a Markdown file to polish; what he sends back replaces this wording.
