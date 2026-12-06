@@ -158,3 +158,22 @@ html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) 
 }
 /* On a phone the lead image keeps its 96 px, small files included. */
 @media(max-width:760px){html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,calc(2 * var(--art-natural-height,170px)),calc(100cqw / var(--art-ratio,1.5)))}}
+
+/* ── An open film is shown once (5 Dec, night) ──────────────────────────────────────────────────────────────────
+   With a film's own card open beside the panel (under a theme), the card carries the film: its picture, title,
+   maker, Watch, Cite and the film's page. The panel below had carried the same again in its left column. While
+   the card is open that column and the buttons the card already has step aside, and the panel is the strip and
+   the ways onward; they return when the card closes. Not where the card opens over a dimmed page (a place's
+   films), and not on a phone: there the card covers the panel. */
+@media(min-width:761px){
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-featured{display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-encounter-actions>:not(.globe-connect-mode){display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]{grid-template-columns:0 minmax(0,1fr)!important;column-gap:0!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-film-strip{width:calc(100% - 272px)!important;justify-self:center!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter>.globe-film-strip .globe-strip-position{visibility:hidden!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{padding-left:calc(var(--acts-w,88px) + 14px)!important;background-position:calc(var(--acts-w,88px) + 5px) calc(50% + 4px)!important}
+ /* The narrower panel keeps its left column for the theme's name; only the film's own lines leave it. */
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-art,html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-copy>:not(.globe-encounter-actions),html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured .globe-encounter-actions>:not(.globe-connect-mode){display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured,html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-copy{display:block!important;align-self:start!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured .globe-encounter-actions{margin:0!important;transform:none!important;position:static!important}
+}

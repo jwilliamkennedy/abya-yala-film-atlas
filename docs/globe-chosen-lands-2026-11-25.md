@@ -780,3 +780,13 @@ Promoted to Main the same evening (twenty-third promotion, audited beta 63d105f)
 ## The sway is gone (5 Dec, 8:55 pm; beta, then Main)
 
 John, 8:52 pm: "The automatic turning globe thing makes it glitch out", "The text flashes", and "I dont recall agreeing to that but in any case eleiminate it". As the Earth turned on its own, the names were laid out again with every step and flashed. The sway's code is taken out of `globe.js` (`?v=118-still`): `startDrift` only answers false, so the opening screen's call after Enter does nothing. The Earth holds still until the reader moves it. The sway had been one line of the afternoon's sixth change ("edge and motion") and was never put to John on its own.
+
+The sway's removal went to Main at 9:02 pm on John's word ("Push to main"): twenty-fourth promotion, 2cf6e8b, audited beta 36b931b.
+
+## An open film is shown once (5 Dec, 9:15 pm; beta only)
+
+John chose the first of two options shown in chat ("Okay. Build to beta"). Under a theme, a film's own card opens beside the panel, and both had shown the film: picture, title, maker, Cite and the film's page twice. While that card is open the panel's left column and the buttons the card already has step aside; the panel is the theme's line, the strip (centred, still five films, by the ruling of 28 Nov), Theme web and the ways onward. The strip's "1 of 306" is hidden, since the card says it. All of it returns when the card closes. In the narrower panel (window under 1,200 px wide or 700 px high) the left column stays for the theme's name and only the film's own lines leave it.
+
+Not changed: a place's films, where the card opens over a dimmed page and covers the panel; phones.
+
+How: `globe-look.css?v=6-once`, rules keyed on `#atlas-rotational-globe:has(>#globe-player[data-loose=true])`. No script change. Tried locally at 1512 by 792 and 1180 by 760, opening and closing the card.
