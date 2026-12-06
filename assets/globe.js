@@ -2326,7 +2326,8 @@ function driftStep(now){driftFrame=0;if(!driftOn)return;
  if(now-driftTick>1500){driftTick=now;updateThumbs();}
  driftFrame=requestAnimationFrame(driftStep);}
 function startDrift(){
- if(driftOn||driftSpent||reduced.matches||!fullScene||!active||!liveReady||!live||!settled||document.documentElement.dataset.opening==='on')return false;
+ // Not before the globe is shown: the showing waits for the view to hold still, and a sway begun first (Enter pressed before the globe was ready) kept it from ever being shown.
+ if(driftOn||driftSpent||reduced.matches||!fullScene||!active||!liveReady||!live||!settled||!host?.classList.contains('globe-revealed')||document.documentElement.dataset.opening==='on')return false;
  if(live.getZoom()>=5||menuMode||nightOn||gatherMode||targetPrimary||['land','film','maker','menu','open','themes'].some(k=>params.get(k)))return false;
  const c=live.getCenter();driftBase=[c.lng,c.lat];driftT0=performance.now();driftTick=driftT0;driftOn=true;driftFrame=requestAnimationFrame(driftStep);return true;}
 function stopDrift(){driftSpent=true;if(!driftOn)return;driftOn=false;cancelAnimationFrame(driftFrame);if(liveReady&&live){readLiveCamera();scheduleSettle(60);}}

@@ -774,3 +774,5 @@ John, 6:07 pm, with a picture of the film panel's lead image at 56 px in a wide 
 ## The sway held the globe back (5 Dec, 8:35 pm; beta, then Main)
 
 Found in the test John asked for before Main ("test the Beta. See its all good. Push to main"). On a first visit, Enter pressed before the detailed globe was ready closed the opening screen and started the sway at once; the globe is shown only once its view holds still, so it was never shown, and the plain drawing of the Earth stayed until the reader first touched the page. In place since the afternoon's push, and on Main since the twentieth promotion. The sway now waits until the globe is shown (`startDrift`, `globe.js?v=117-sway`).
+
+Promoted to Main the same evening (twenty-third promotion, audited beta 63d105f) after the beta was walked through in Chrome: opening screen and Enter, stills at rest, a theme's lines and its strip, a film's card, a place with one film, the five menus, Connect's grey Earth and dark mode, with no fault reported, and every hosted check passed on 63d105f. Main differed from the beta only in this repair; the data was already the same.
