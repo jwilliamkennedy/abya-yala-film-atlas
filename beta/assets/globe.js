@@ -668,7 +668,7 @@ let hoverShown='';
     {id:'indigenous-local-name',type:'symbol',source:'native-local-label',minzoom:7,layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':15,'text-anchor':'top','text-offset':[0,1.5],'text-max-width':18,'text-padding':7,'text-allow-overlap':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1}},
     {id:'indigenous-names',type:'symbol',source:'native-labels',minzoom:3,filter:['in',['get','land'],['literal',[]]],layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':['interpolate',['linear'],['zoom'],3,12,7,14,11,15],'text-anchor':'top','text-offset':[0,.65],'text-padding':7,'text-max-width':12,'text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1,'text-opacity':['interpolate',['linear'],['zoom'],3,0,4.3,1]}}
    ]};
-   live=new ml.Map({container:liveHost,style,center:initialCamera?[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)]:center,zoom:initialCamera?initialCamera[2]:liveBaseZoom,minZoom:Math.max(-2,liveBaseZoom-0.35),maxZoom:14,maxPitch:55,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,renderWorldCopies:false,cooperativeGestures:false,fadeDuration:120,trackResize:false,transformRequest:(url,type)=>type==='Glyphs'&&url.includes('/fonts/Atlas')?{url:url.replace(/\/fonts\/Atlas[^/]*\//,'/fonts/Noto%20Sans%20Regular/')}:undefined,maxTileCacheSize:W<760?96:240,scrollZoom:{around:'center'}});
+   live=new ml.Map({container:liveHost,style,center:initialCamera?[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)]:center,zoom:initialCamera?initialCamera[2]:liveBaseZoom,minZoom:Math.max(-2,liveBaseZoom-0.35),maxZoom:14,maxPitch:55,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,renderWorldCopies:false,cooperativeGestures:false,fadeDuration:reduced.matches?120:320,trackResize:false,transformRequest:(url,type)=>type==='Glyphs'&&url.includes('/fonts/Atlas')?{url:url.replace(/\/fonts\/Atlas[^/]*\//,'/fonts/Noto%20Sans%20Regular/')}:undefined,maxTileCacheSize:W<760?96:240,scrollZoom:{around:'center'}});
    live.keyboard?.disableRotation?.();applyLivePadding();
    live.on('moveend',e=>{if(e?.atlasFlight)atlasFlight=false;});
    if(typeof live.setTransformConstrain==='function')live.setTransformConstrain((c,z)=>{
@@ -1677,7 +1677,7 @@ function updateClusters(){
 let mlLib=null;const thumbMarkers=new Map();
 // At rest the stills turn over: each land steps through its films with a still, one land at a time, until the reader chooses something.
 const thumbTurn=new Map(),stillCache=new Map(),farLists=new Map(),farGuest=new Map(),stillsAtRest=fullScene||new URLSearchParams(location.search).get('stills')==='1';let farShown=[],stillCursor=0,stillTimer=0,thumbHover=0,stillBeat=false;
-function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>1500)stillCache.clear();const withStill=rankedFilms(id).filter(f=>C().sourceImage(f));v={all:withStill.slice(0,6),play:withStill.filter(f=>viewingOf(f)?.kind==='play').slice(0,6)};stillCache.set(key,v);}return v;}
+function stillsOf(id){const key=id+'|'+filterKey();let v=stillCache.get(key);if(!v){if(stillCache.size>1500)stillCache.clear();const pics=new Set(),withStill=rankedFilms(id).filter(f=>{const u=C().sourceImage(f);if(!u||pics.has(u))return false;pics.add(u);return true;});v={all:withStill.slice(0,6),play:withStill.filter(f=>viewingOf(f)?.kind==='play').slice(0,6)};stillCache.set(key,v);}return v;}
 // A still keeps clear of the middle of the view, where the opening light and the reader's eye are, and of the menus and buttons that float on the map.
 // A still already standing (`standing`) is asked less: it may pass through the middle, and it leaves the Earth's edge only when its own middle is over it. It still gives way to the menus and buttons.
 function stillRoom(q,tw,th,midQ,edge,standing=false){
@@ -1696,7 +1696,9 @@ function turnStill(){
  // One land per turn, in order; a land with a single still is passed over. The next still is fetched before the old one leaves.
  for(let i=0;i<farShown.length;i++){
   const id=farShown[(stillCursor+i)%farShown.length],list=farLists.get(id)||[];if(list.length<2)continue;
-  stillCursor=(stillCursor+i+1)%farShown.length;const turn=(thumbTurn.get(id)||0)+1,next=list[turn%list.length],img=new Image();
+  stillCursor=(stillCursor+i+1)%farShown.length;const standing=new Set([...thumbMarkers].filter(([k])=>!k.startsWith('d:'+id+':')).map(([,m])=>m.getElement().querySelector('img')?.src)),abs=f=>{try{return new URL(C().sourceImage(f),location.href).href;}catch{return '';}};
+  let turn=(thumbTurn.get(id)||0)+1;for(let j=0;j<list.length-1&&standing.has(abs(list[turn%list.length]));j++)turn++;
+  const next=list[turn%list.length],img=new Image();if(standing.has(abs(next)))continue;
   img.referrerPolicy='no-referrer';img.onload=()=>{if(!farShown.includes(id)||thumbHover)return;thumbTurn.set(id,turn);updateThumbs();};
   img.onerror=()=>{thumbTurn.set(id,turn);};
   try{img.src=new URL(C().sourceImage(next),location.href).href;}catch{}
@@ -1704,7 +1706,7 @@ function turnStill(){
  }
 }
 function openFilmAt(p,film){preferredLand=p.id;pendingFilm=film.id;filmOffset=0;setCamera(p.coord,zoom);}
-function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:230);}else m.remove();}}
+function dropThumb(k){const m=thumbMarkers.get(k);if(!m)return;thumbMarkers.delete(k);if(m.getElement()?.matches(':hover'))thumbHover=Math.max(0,thumbHover-1);const card=m.getElement()?.firstElementChild;{const isFar=m.getElement().classList.contains('is-far');if(card&&(isFar||!reduced.matches)){card.classList.remove('is-ready');setTimeout(()=>m.remove(),isFar?620:380);}else m.remove();}}
 // While the view moves, stills only leave: one goes when its land goes out of view, passes the Earth's edge, slides under a menu, or comes to lie on another still. Nothing arrives and nothing changes size until the view rests.
 // Once it has rested (320 ms after the last step of a zoom or turn) the stills are settled once: those standing stay, and new ones take the room that is left, one after another.
 // Before (John, 5 Dec: the thumbnails "flashing a bit when you zoom in"; 6 Dec: they "appear/disappear in a variance that is a bit too erratic") they were dealt again every 700 ms through a zoom and 170 ms after each pause in it, so stills came and went in the middle of the gesture.
@@ -1751,7 +1753,9 @@ function updateThumbs(moving){
  // Two stills that both stand need only not touch; a new one keeps the full distance from every other.
  const placed=cands.map(c=>{const q=live.project(c.p.coord);q.std=!starsOnly&&shown.has(c.p.id);return {...c,q};}).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge,q.std))).sort((a,b)=>(shown.has(b.p.id)-shown.has(a.p.id))||b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<(q.std&&k.std?tw+4:gx)&&Math.abs(k.y-q.y)<(q.std&&k.std?th+4:gy));
  let visible;
- if(!far){farGuest.clear();visible=placed.filter(({q})=>{if(kept.length>=cap||!fits(q))return false;kept.push(q);return true;});}
+ // A picture stands once in the view. A film linked to two lands, or to two of its makers, would otherwise stand twice side by side (John, 6 Dec: "two thumbnails of the same appear in the same place"); the second land shows its next film, or none.
+ const inView=new Set(),pic=f=>C().sourceImage(f);
+ if(!far){farGuest.clear();visible=placed.map(c=>{if(kept.length>=cap||!fits(c.q))return null;let film=c.film;if(!starsOnly&&inView.has(pic(film))){film=rankedFilms(c.p.id).find(f=>pic(f)&&!inView.has(pic(f)));if(!film)return null;}inView.add(pic(film));kept.push(c.q);return starsOnly?c:{...c,film,key:'d:'+c.p.id+':'+film.id};}).filter(Boolean);}
  else{
   // At rest about four stills in five are films that play here in the window (John, 29 Nov: "samples of films that can play in window or like 80/20"); the rest are films that do not, so the globe does not show only what is online.
   const chosen=[],take=(list,limit,pick)=>{for(const c of list){if(chosen.length>=limit)return;if(chosen.some(v=>v.p===c.p)||!fits(c.q))continue;kept.push(c.q);chosen.push({...c,list:pick(c)});}};
@@ -1763,13 +1767,16 @@ function updateThumbs(moving){
    const g=farGuest.get(id);return g?[g,...list.filter(f=>f.id!==g.id)]:list;});
   take(placed.filter(c=>c.play.length),Math.round(cap*.8),c=>c.play);take(placed.filter(c=>!c.play.length),cap,c=>c.all);take(placed.filter(c=>c.play.length),cap,c=>c.play);
   farLists.clear();for(const id of [...farGuest.keys()])if(!chosen.some(c=>c.p.id===id))farGuest.delete(id);
-  visible=chosen.map(c=>{farLists.set(c.p.id,c.list);const film=c.list[(thumbTurn.get(c.p.id)||0)%c.list.length];return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};});
+  visible=chosen.map(c=>{const n=c.list.length,t=thumbTurn.get(c.p.id)||0;let j=0;while(j<n&&inView.has(pic(c.list[(t+j)%n])))j++;if(j>=n)return null;if(j)thumbTurn.set(c.p.id,t+j);
+   farLists.set(c.p.id,c.list);const film=c.list[(t+j)%n];inView.add(pic(film));return {p:c.p,film,n:c.n,q:c.q,key:'d:'+c.p.id+':'+film.id};}).filter(Boolean);
  }
  farShown=far?visible.map(c=>c.p.id):[];
  for(const m of thumbMarkers.values()){m.getElement().classList.toggle('is-far',far);m.getElement().classList.toggle('is-cited',citedLook);}
  const want=new Set(visible.map(c=>c.key));for(const k of [...thumbMarkers.keys()])if(!want.has(k))dropThumb(k);
  // New stills come in one after another (each a beat after the last, whenever its picture is ready), not all at once; those the opening screen hands over are in place at once.
- const pace=reduced.matches||host.classList.contains('globe-seating')?0:far?120:70;
+ const pace=reduced.matches||host.classList.contains('globe-seating')?0:far?120:90;
+ // The names a new still will cover step aside first, and the still comes a beat after, so a name is not seen cut off under a picture and then taken away.
+ if(pace&&visible.some(c=>!thumbMarkers.has(c.key))){thumbNext=Math.max(thumbNext,nowMs()+240);clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,40);}
  for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
   const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{if(img.naturalHeight>img.naturalWidth*1.15)b.classList.add('is-poster');{const t=nowMs(),at=pace?Math.max(t,thumbNext):t;thumbNext=at+pace;setTimeout(()=>b.classList.add('is-ready'),at-t);}};img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);

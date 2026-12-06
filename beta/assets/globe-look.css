@@ -25,9 +25,9 @@ html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus:not(.i
 html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){filter:none}
 html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus:not(.is-cited) .globe-map-thumb{scale:1.14;box-shadow:0 14px 34px rgba(6,10,16,.42),0 1px 3px rgba(6,10,16,.3)}
 html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus{z-index:3}
-/* Passing between the far view and the close one, a still that stays grows or shrinks to its new size; it does not jump. */
+/* Passing between the far view and the close one, a still that stays grows or shrinks to its new size; it does not jump. Close in, a still comes and goes over 0.45 s (0.25 s before 6 Dec, 1 pm). */
 html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb{transition:opacity .6s ease,transform .6s ease,scale .5s cubic-bezier(.3,.1,.2,1),filter .5s ease,box-shadow .5s ease,width .5s cubic-bezier(.3,.1,.2,1),height .5s cubic-bezier(.3,.1,.2,1)}
-html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor:not(.is-far):not(.is-cited) .globe-map-thumb:not(:hover):not(:focus-visible){transition:opacity .25s ease,transform .18s ease,border-color .15s ease,filter .5s ease,box-shadow .5s ease,width .5s cubic-bezier(.3,.1,.2,1),height .5s cubic-bezier(.3,.1,.2,1)}
+html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor:not(.is-far):not(.is-cited) .globe-map-thumb:not(:hover):not(:focus-visible){transition:opacity .45s ease,transform .45s ease,border-color .15s ease,filter .5s ease,box-shadow .5s ease,width .5s cubic-bezier(.3,.1,.2,1),height .5s cubic-bezier(.3,.1,.2,1)}
 html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){transition:opacity .25s ease,transform .18s ease,scale .5s cubic-bezier(.3,.1,.2,1),filter .2s ease}
 @media(max-width:760px){html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb.is-poster{width:44px;height:62px}}
 /* While the opening screen is up, and while its pictures travel to the globe, the globe's own stills wait unseen. */

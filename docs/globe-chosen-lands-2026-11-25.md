@@ -892,3 +892,18 @@ John, 12:49 pm, of the menus in the map's serif: "Is that the same font as every
 - Kept from the morning: no capitals and no bold; an option is a word, and the chosen one takes the ink and the ochre line; the bar is the one capsule; the ochre marks only what is chosen; a panel has its shadow and no edge; A to Z in Filmmakers; the theme families each their own width.
 
 This supersedes the face and the sizes in "The menus in one hand" and "The menus' type, midway back" above.
+
+## Names step aside before a still arrives; a picture stands once in the view (6 Dec, 2:00 pm; beta only)
+
+John, 1:15 pm: "The land name/language name to thumbnail zoom in sequence needs smoothing out so things are a little gentler as we came in"; "Hopkina had two thumbnails of the same appear in the same place".
+
+**Gentler coming in** (`globe.js?v=122-gentle`, `globe-look.css?v=13-gentle`).
+- The map's names come and go over 320 ms (120 ms before; `fadeDuration`), so a name that gives way does not blink out.
+- The names a new still will cover step aside first, and the still begins a quarter of a second after; before, the still landed on the name and the name was taken away 600 ms later.
+- Close in, a still comes and goes over 0.45 s (0.25 s) and the stills follow one another 90 ms apart (70 ms).
+
+**A picture stands once.** Two things could show the same picture twice in one place, and both are closed:
+- A land's own turn of films at rest could hold the same picture more than once (220 pictures are on more than one credit: co-directed films, and a series with its episodes), so the turn faded a picture into itself. A land's turn now holds each picture once (`stillsOf`).
+- A film linked to two neighbouring lands, or to two of its makers, stood at each (353 credits with a picture are linked to more than one land). Now a picture already standing in the view is passed over: the second land shows its next film, or none (`inView` in `updateThumbs`; the turn at rest passes over it too).
+
+Which of the two John saw is not known; the place could not be identified from "Hopkina" (near Hopitutskwa the same view showed no doubled still on either version).
