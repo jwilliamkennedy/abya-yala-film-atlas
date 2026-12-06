@@ -832,3 +832,22 @@ John, 10:29 am: "When you Zoom into the globe, the thumbnails appear/disappear i
 `tools/qa/globe-artwork.py` passes on the beta.
 
 Not changed: the sizes themselves, the fades, the 80/20 rule for new stills, the turn of films at rest, Connect's stills (settled at rest, as they were), phones.
+
+## The menus in one hand (6 Dec, 12:40 pm; beta only)
+
+John, 11:34 am: "my point lingers on the font, the cell-pill vibe look, etc. How can we make this look next level?" Of two renders he had been shown he kept the present warm paper, with the bar and the panel as separate pieces, and asked for "an A-Z in film makers besides the centered 5". Shown the recommendation below with a render, 11:59 am: "Fine. Get to work on these items."
+
+**The typeface was settled by the names.** Every name in `land-points-data.js` and `atlas-data.js` was collected (11,105; 2,054 of them lands). They use 149 Latin-script characters beyond plain ASCII (kʷikʷəƛ̓əm, Gitx̱san Lax̱yip, W̱SĺḴEM), besides Canadian syllabics, Cherokee and Osage. Twenty-one faces were tested in their web builds for those 149: the map's own (`fonts-noto-serif/atlas-names-400*.woff2`, until now used only for the map's labels) lacks 3; the standard Noto Serif build 8; Source Sans 3, EB Garamond and Inter 12 to 13; Cormorant Garamond 35; Alegreya, Source Serif 4 and Literata 36 to 40; Fraunces, Newsreader and IBM Plex 42 to 46; Bodoni Moda 51; Karla 56. The panels had set names in Georgia, a system face that differs from one machine to the next.
+
+**Now** (`globe-look.css?v=8-hand`, `globe.js?v=121-hand`).
+- **One face** (`--menu-serif`, declared as `Atlas Menu` from the map's own two files) for the bar, its five panels, the theme families, the key of filters in force and the guide note. Roman for names and for anything that can be chosen; italic for the menu's own words (small headings, counts, the words waiting in an empty field), as the map sets a name and its gloss. No capitals, no bold, no letter-spacing. The left rail keeps Karla: it is the site's navigation.
+- **An option is a word.** In Genres the choices are words; the one chosen takes the ink and an ochre line its own width. Clear is a word with a line under it. The theme families and the key of filters take the panel's corners. The bar is the one capsule left.
+- **The ochre marks what is chosen**: the open menu, the chosen option, the year in force, the letter in view. The Filmmakers letters and the drum's edge are no longer ochre.
+- **A panel has its shadow and no edge** by day (at night and in Connect the edge stays, since it is what shows the panel).
+- **Filmmakers: A to Z down the panel's edge** (`.globe-who-index`, built in `renderWho`). A letter brings its names to the top of the list; the letter of the names in view is marked; the strip steps aside while a name is typed. Names in both lists are one size (17 px) and one row height.
+- Sizes on a desktop: bar 16.5, names and options 17, fields 15.5, small headings 15, counts 14.5, years 13. On a phone the bar is 14 and the years 11.5; the rest of the phone's layout is as it was.
+- The 5 Dec block "Menus: one grammar" was edited in place where the two disagree (small headings, fields, names, the Genres pills, the drum's edge, buttons); the new rules follow it under "Menus: one hand".
+
+Seen locally at 1440 by 860 (all five menus, day; Genres at night) and at 390 by 844 (Filmmakers, Genres). `tools/qa/globe-artwork.py` passes.
+
+Not changed: what each menu holds and does; the Connect panel beyond its type (Connect is the next piece of work); the lower-right tools; the left rail; the film panel and the film's own card, which still use Georgia and Karla.

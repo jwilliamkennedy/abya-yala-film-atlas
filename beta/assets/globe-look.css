@@ -128,36 +128,97 @@ html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) 
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label,
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-label,
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-more-native>label{font:600 10.5px/1.3 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:var(--p-muted,#5a646d)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-more-native>label{font:italic 400 15px/1.3 var(--menu-serif)!important;letter-spacing:0!important;text-transform:none!important;color:var(--p-muted,#5a646d)!important}
  /* Fields: one height, one border, and the ochre for the field in use (the black ring is gone) */
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field){box-sizing:border-box!important;width:100%;height:40px!important;min-height:40px!important;margin:0!important;padding:0 12px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;background-color:var(--p-bg)!important;color:var(--p-ink)!important;font:400 14px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;outline:0!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field){box-sizing:border-box!important;width:100%;height:40px!important;min-height:40px!important;margin:0!important;padding:0 12px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;background-color:var(--p-bg)!important;color:var(--p-ink)!important;font:400 15.5px/1.2 var(--menu-serif)!important;outline:0!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):hover{border-color:rgba(40,34,24,.3)!important}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):focus{border-color:#b3883f!important;box-shadow:0 0 0 3px rgba(179,136,63,.2)!important}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label:not(:first-child){margin-top:6px!important}
  /* Filmmakers: each name is a row that answers the pointer across the panel's width */
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land{display:block!important;box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;padding:6px 8px!important;border:0!important;border-radius:6px!important;background:transparent!important;text-align:left!important;line-height:1.3!important;transition:background-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land{display:block!important;box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;min-height:38px!important;padding:7px 8px!important;border:0!important;border-radius:6px!important;background:transparent!important;text-align:left!important;font:400 17px/1.3 var(--menu-serif)!important;transition:background-color .12s ease}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land:is(:hover,:focus-visible){background:var(--p-fill-2)!important;outline:0!important}
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{color:#9a742f!important;font-weight:600!important}
- /* Genres: each choice is a pill with an edge, filled when chosen */
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill{box-sizing:border-box;min-height:30px!important;padding:4px 12px!important;border:1px solid var(--p-line)!important;border-radius:999px!important;background:transparent!important;color:var(--p-ink)!important;font:400 13.5px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:is(:hover,:focus-visible){background:var(--p-fill-2)!important;border-color:rgba(40,34,24,.3)!important;outline:0!important}
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]{background:var(--p-ink)!important;border-color:var(--p-ink)!important;color:var(--p-bg)!important}
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-row{gap:6px 6px!important;align-items:center!important}
- /* Themes: the drum's edge is a hairline of the same ochre, and the stills beneath it take the globe's corners */
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-drum{border-width:1px!important;border-color:rgba(179,136,63,.7)!important;box-shadow:none!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{color:var(--p-muted,#5a646d)!important;font:italic 400 14px/1.2 var(--menu-serif)!important}
+ /* Genres: each choice is a word; the one chosen takes the ink and the ochre line (6 Dec; a pill with an edge on 5 Dec) */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill{box-sizing:border-box;min-height:34px!important;padding:5px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:color-mix(in srgb,var(--p-ink) 76%,var(--p-bg))!important;font:400 17px/1.2 var(--menu-serif)!important;transition:color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:is(:hover,:focus-visible),
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]{background:transparent!important;color:var(--p-ink)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:focus-visible{outline:2px solid #b3883f!important;outline-offset:3px}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill::after{left:0!important;bottom:2px!important;width:100%!important;height:1.5px!important;margin-left:0!important;border-radius:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-row{gap:0 22px!important;align-items:center!important}
+ /* Themes: the drum's edge is a plain hairline (6 Dec: the ochre is kept for what is chosen), and the stills beneath it take the globe's corners */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-drum{border-width:1px!important;border-color:rgba(40,34,24,.22)!important;box-shadow:none!important}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film :is(.globe-stage-thumb,img){border-radius:7px!important}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film{transition:scale .15s ease,box-shadow .15s ease}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film:is(:hover,:focus-visible){scale:1.05;box-shadow:0 6px 16px rgba(20,24,28,.22);z-index:1}
  /* Buttons in the panels: one height and edge */
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open){min-height:34px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;font:500 13px/1.2 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;transition:background-color .12s ease,border-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open){min-height:34px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;font:400 15px/1.2 var(--menu-serif)!important;transition:background-color .12s ease,border-color .12s ease}
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open):is(:hover,:focus-visible){background:var(--p-fill-2)!important;border-color:rgba(40,34,24,.3)!important}
  /* The bar: the open menu's word carries a longer ochre line */
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-primary>button[aria-expanded=true]{color:var(--p-ink)!important}
 }
 @media(min-width:761px){
  html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{padding-left:0!important;margin-left:0!important}
- html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]::after{display:none!important}
 }
+/* ---- Menus: one hand (6 Dec). John: "my point lingers on the font, the cell-pill vibe look"; then, shown it: "Fine. Get to work on these items."
+   The bar and its panels are set in the map's own serif, the one face that holds every name on the atlas (tested against all 11,105 of them, 6 Dec):
+   roman for names and for anything that can be chosen, italic for the menu's own words (labels, counts), as the map sets a name and its gloss.
+   No capitals and no bold. The left rail keeps Karla: it is the site's navigation. The bar stays the one capsule; an option is a word.
+   The ochre marks what is chosen and nothing else. A panel has its soft shadow and no edge, as the stills do. */
+@font-face{font-family:'Atlas Menu';font-style:normal;font-weight:400;font-display:swap;src:url(fonts-noto-serif/atlas-names-400.woff2) format('woff2')}
+@font-face{font-family:'Atlas Menu';font-style:italic;font-weight:400;font-display:swap;src:url(fonts-noto-serif/atlas-names-400-italic.woff2) format('woff2')}
+#atlas-rotational-globe{--menu-serif:'Atlas Menu',var(--ui-serif,'Noto Serif',Georgia,serif)}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel *,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families button,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key *,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note *{font-family:var(--menu-serif)!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none!important}
+/* The menu's own words, in italic: small headings, counts, the words waiting in an empty field */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(.globe-who-label,.globe-pill-label,.globe-more-native>label,#globe-find-panel>label,.globe-find-lands>label,.globe-catalog-filters>label,.globe-collection-settings>label){font-style:italic!important;font-size:15px!important;line-height:1.3!important;color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(.globe-collection-settings>label,.globe-catalog-filters>label) :is(select,input){font-style:normal!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(#globe-genre-count,.globe-theme-head>small,#globe-theme-coverage,.globe-who-none,.globe-who-letter>small){font-style:italic!important;color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(#globe-genre-count,.globe-theme-head>small){font-size:14.5px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel input::placeholder{font-style:italic;color:var(--p-muted,#5a646d);opacity:1}
+/* A labeled collaborator keeps the band; the label is in the same italic */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-who-land>small.globe-collab-tag{font-style:italic!important;font-size:12.5px!important;line-height:1.5!important;padding:0 6px!important}
+/* Clear is a word with a line under it, not a box */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-theme-clear{min-height:34px!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--p-ink)!important;font-size:15px!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-theme-clear:is(:hover,:focus-visible){background:transparent!important;text-decoration-color:currentColor!important}
+/* The years: plain figures; the one in force in ink */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span{font-size:13px!important;color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span.is-on{color:var(--p-ink)!important}
+/* The theme families and the key of filters in force: the panel's corners, not a capsule */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families{border-radius:10px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill:focus-visible{border-radius:4px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key .globe-theme-key-item{border-radius:8px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note button{border-radius:8px!important}
+/* A panel: the soft shadow and no edge (by day; at night and in Connect the edge is what shows it) */
+html:not([data-reading-theme=night]) body #atlas-rotational-globe:not(.globe-night):not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel{border-color:transparent!important}
+@media(min-width:761px){
+ /* The bar: a size up, and the words at rest a shade darker than before */
+ html body #atlas-rotational-globe:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button{font-size:16.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button:not([aria-expanded=true]):not([aria-pressed=true]):not(:hover){color:color-mix(in srgb,var(--p-ink) 76%,var(--p-bg))!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill{font-size:14px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key .globe-theme-key-item span{font-size:15px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel :is(summary,.globe-floating-setting){font-size:15px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-connect-start li{font-size:16px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel button:not(.globe-who-land):not(.globe-genre-pill):not(.globe-theme-film):not(.globe-who-index-letter){font-size:15px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note span{font-size:14.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-pill-row{padding-left:84px!important}
+}
+/* On a phone the bar's five words and the years keep to the room there is */
+@media(max-width:760px){
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button{font-size:14px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span{font-size:11.5px!important}
+}
+/* Filmmakers: A to Z down the panel's edge (John, 6 Dec: "an A-Z in film makers besides the centered 5 would be helpful"). A letter brings its names to the top of the list. */
+
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel:has(>.globe-who-index:not([hidden])) :is(.globe-who-near,.globe-who-all){margin-right:30px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index{position:absolute;right:8px;top:64px;bottom:12px;width:24px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;margin:0;padding:0}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index[hidden]{display:none!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter{flex:1 1 0;min-height:0!important;height:auto!important;max-height:22px;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;color:var(--p-muted,#5a646d)!important;font-size:11.5px!important;line-height:1!important;text-align:center;cursor:pointer}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter:is(:hover,:focus-visible){color:var(--p-ink)!important;background:var(--p-fill-2)!important;outline:0!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter[aria-current=true]{color:var(--p-ink)!important;box-shadow:inset 0 -1.5px 0 #b3883f!important}
+
 /* On a phone the lead image keeps its 96 px, small files included. */
 @media(max-width:760px){html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,calc(2 * var(--art-natural-height,170px)),calc(100cqw / var(--art-ratio,1.5)))}}
 

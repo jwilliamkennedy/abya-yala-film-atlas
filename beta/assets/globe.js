@@ -1556,7 +1556,12 @@ function renderWho(force=false){
  if(!field){panel.replaceChildren();whoKey='';field=el('input','globe-who-field');field.type='search';field.placeholder='Type a name…';field.autocomplete='off';field.setAttribute('aria-label','Filmmakers by name');
   near=el('div','globe-who-near');all=el('div','globe-who-all');all.setAttribute('role','group');all.setAttribute('aria-label','All filmmakers, A to Z');panel.append(field,near,all);
   field.addEventListener('input',()=>{const q=plain(field.value.trim());near.hidden=!!q||!near.childElementCount;let shown=0;for(const sec of all.querySelectorAll('.globe-who-letter')){let any=false;for(const b of sec.querySelectorAll('button')){const ok=!q||b.dataset.plain.includes(q);b.hidden=!ok;if(ok){any=true;shown++;}}sec.hidden=!any;}
-   let none=all.querySelector('.globe-who-none');if(!shown&&!none){none=el('p','globe-who-none','No filmmaker by that name.');all.append(none);}if(none)none.hidden=!!shown;});}
+   let none=all.querySelector('.globe-who-none');if(!shown&&!none){none=el('p','globe-who-none','No filmmaker by that name.');all.append(none);}if(none)none.hidden=!!shown;
+   // The letters down the edge are for the whole list; while a name is being typed the list is already short.
+   const ix=panel.querySelector('.globe-who-index');if(ix)ix.hidden=!!q;});
+  // A to Z down the panel's edge (John, 6 Dec: "an A-Z in film makers besides the centered 5 would be helpful"). The letter of the names now at the top of the list is marked.
+  let whoMark=0;all.addEventListener('scroll',()=>{if(whoMark)return;whoMark=requestAnimationFrame(()=>{whoMark=0;const top=all.getBoundingClientRect().top+6;let cur='';for(const sec of all.querySelectorAll('.globe-who-letter:not([hidden])')){if(!cur||sec.getBoundingClientRect().top<=top)cur=sec.firstElementChild.textContent;else break;}
+   for(const b of panel.querySelectorAll('.globe-who-index-letter'))b.toggleAttribute('aria-current',false),b.textContent===cur&&b.setAttribute('aria-current','true');});},{passive:true});}
  // A labeled non-Indigenous collaborator keeps the label here too (John, 2 Dec 2026).
  const row=(name,m)=>{const b=button(name,()=>gotoLand(m.at,m.first),'globe-who-land');b.dataset.plain=plain(name);if(m.collab){b.classList.add('is-collaborator');b.append(el('small','globe-collab-tag','Collaborator (Non-Indigenous)'));}return b;};
  const whoEntry=(p,f)=>({at:p.id,first:f.id,collab:isCollaborator(A().recordById(f.record))});
@@ -1565,6 +1570,10 @@ function renderWho(force=false){
  if(force||all.dataset.key!==allKey||!all.childElementCount){all.dataset.key=allKey;const makers=new Map();for(const p of points)for(const f of matchingFilms(p.id))if(f.maker&&!makers.has(f.maker))makers.set(f.maker,whoEntry(p,f));
   const sort=new Intl.Collator(undefined,{sensitivity:'base'}),lead=n=>plain(n).replace(/^[^a-z0-9]+/,''),initial=n=>{const c=lead(n).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#';},names=[...makers.keys()].sort((x,y)=>(initial(x)==='#')-(initial(y)==='#')||sort.compare(lead(x),lead(y)));all.replaceChildren(el('small','globe-who-label','All filmmakers'));let sec=null,letter='';
   for(const name of names){const l=initial(name);if(l!==letter){letter=l;sec=el('div','globe-who-letter');sec.append(el('small',null,l));all.append(sec);}sec.append(row(name,makers.get(name)));}
+  // One letter for each that has names; pressing it brings those names to the top of the list.
+  let index=panel.querySelector('.globe-who-index');if(!index){index=el('nav','globe-who-index');index.setAttribute('aria-label','Filmmakers by first letter');panel.append(index);}
+  index.replaceChildren(...[...all.querySelectorAll('.globe-who-letter')].map(sec=>{const l=sec.firstElementChild.textContent,b=button(l,()=>all.scrollTo({top:all.scrollTop+sec.getBoundingClientRect().top-all.getBoundingClientRect().top,behavior:reduced.matches?'auto':'smooth'}),'globe-who-index-letter');b.setAttribute('aria-label','Filmmakers under '+l);return b;}));
+  all.dispatchEvent(new Event('scroll'));
   field.dispatchEvent(new Event('input'));}
  // The names at the centre of the map, nearest first.
  const centre=new Map();for(const v of landsInView()){for(const f of matchingFilms(v[0].id))if(f.maker&&!centre.has(f.maker))centre.set(f.maker,whoEntry(v[0],f));if(centre.size>=5)break;}
