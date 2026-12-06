@@ -743,3 +743,28 @@ Reduced motion is honoured: no sway, no flight, no drawing-in, and the focus cha
 - Under the automated checks the lighter scene is kept as before: lines on the ground, no stills, no sway (`fullScene`).
 - Checks on a7c5fe8 (the first push, 3:09 pm): Globe acceptance, Globe terrain and discovery and Globe browser compatibility passed; Site check was cancelled by the next data rebuild. On 0b00a6b (a data rebuild on top of it) the discovery job failed once on "grouped star fixtures blocked", the intermittent one noted on 29 Nov.
 - **Open, before any promotion.** In the local test browser here (Google Chrome with software graphics) the graphics process crashed on most loads of a link that names a film, once the names were drawn from the serif files (0 of 15 loads with the old names, about 2 in 3 with the serif); the page then falls back to the simple globe. The hosted checks load the same links and passed, and Chrome on John's Mac showed no fault. If a reader ever reports "Detailed globe unavailable", this is the first place to look; the remedy would be to ship the serif as ready-made glyph files, so the browser draws no letters itself.
+
+## Thumbnails to one measure, and the menus' grammar (5 Dec, evening, beta only)
+
+John, 6:07 pm, with a picture of the film panel's lead image at 56 px in a wide mat: “Some thumb nails blow up huge, some dont blow up in proportion… Ensure thumbnail proportions always scale appropriately across all menus”; 7:15 pm: “Work on menus, all of them, their interfacing, layout, and aesthetics.”
+
+**What was wrong.** Two rules from 1 Dec: an image was never drawn larger than its file, and the film panel's lead image took whatever height the text left it (56 to 170 px). A small file stayed small; a theme's three-line heading or a two-line title squeezed the image to 56 px; a poster in the film's own card stood 340 px tall beside a 199 px landscape.
+
+**The rule now.** Each place has one set measure. An image is whole, in its own shape, as large as the measure allows, and at most twice the size of its file.
+
+| Place | Measure |
+|---|---|
+| Film panel, lead image | a mat the width of the column, 112 px high (92 px under a theme's heading, 150 px expanded); the image in its middle |
+| Film panel, strip | one box per card size (120, 126, 132 px high; 80 and 90 hidden), small files included |
+| A place with one film | 180 px high; the text now stands beside the image |
+| The film's own card | one frame, 340 by 255, for every shape; the text begins at the same place for every film |
+| Stills on the globe | under the pointer a still comes to the size of the still in focus (14%) and no further |
+
+- With a theme on and a film open, the theme's name, its count and Clear theme are one line across the top of the panel, where the word Films stood.
+- The lead text keeps a set room: title to two lines (22 px), affiliation and facts to one each.
+- **YouTube's black bars.** 455 of the atlas's images are YouTube's 4:3 frame, which carries black bars above and below a 16:9 film. The page reads the picture (`barsOf`, a 32 by 24 sample) and, where the bars are there, shows the same film's 16:9 frame (`mqdefault`). A film shot in 4:3 keeps its frame.
+- **Check changed:** `tools/qa/globe-independent.py` allowed no image larger than its file; it now allows up to twice. The other two rules there (not stretched; the frame is the image) hold.
+
+**Menus.** One inset (16 px), one field (40 px, hairline edge, ochre when in use; the black ring is gone), one small heading, rows in Filmmakers that answer the pointer, Genres' choices as edged pills filled when chosen, the theme drum's edge a hairline, the stills under it with the globe's corners, and one button. Desktop only.
+
+- Changed: `globe.js?v=116-fit`, `globe-look.css?v=3-fit`, `index.html`, `tools/qa/globe-independent.py`.

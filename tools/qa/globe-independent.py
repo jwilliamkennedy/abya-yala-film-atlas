@@ -382,7 +382,8 @@ async def run(browser,name,viewport):
             for a in art:
                 n=a["natural"]; d=a["display"]
                 assert abs(d[0]/d[1]-n[0]/n[1])<0.04*max(1,n[0]/n[1]),(name,"stretched artwork",a)
-                assert d[0]<=n[0]+1 and d[1]<=n[1]+1,(name,"upscaled artwork",a)
+                # 5 Dec 2026: an image may be drawn up to twice the size of its file, so a small file still fills its place (John: "some dont blow up in proportion").
+                assert d[0]<=2*n[0]+1 and d[1]<=2*n[1]+1,(name,"artwork drawn at more than twice its file",a)
                 assert all(abs(v-u)<1.1 for v,u in zip(a["frame"],d)),(name,"oversized exterior artwork frame",a)
             # Audit outer floating card width against image plus actual padding/border.
             assert await page.evaluate("""() => {
