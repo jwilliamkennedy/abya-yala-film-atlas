@@ -1081,3 +1081,16 @@ Checked: page check locally (13 pages, 3 widths, 0 problems); the menus, a goal 
 **7 Dec, 1:08 am (beta only).** John, on the contents bar: "That should be a bit larger." Its words are 16px (15px on phones) from 14px, with wider gaps; the lists it opens are 15.5px.
 
 **7 Dec, 1:12 am (beta only).** John, asked whether to hold the contents bar in place on phones too: "Fine show me". The bar now stays at the top at every width (it did only beside the left rail), and a one-pixel gold thread along its foot grows with the reader's place on the page; it moves only as the reader scrolls. Checked locally at desktop and phone widths: page check 0 problems, no script error, the Ethics menu opens under the held bar.
+
+## About, Data and Resources: one centred column (7 Dec, 1:25 am; beta only)
+
+John, 1:13 am: "the margins are off. it's a bit condensed still on the right marign"; on four proposals, 1:14 am: "Do all 4 with photo of lake etended. out"; 1:15 am, of About, Data and CARE and Resources: "These all the same margins".
+
+- **Centred.** The three pages sat left beside the rail (at a 1710px window, 133px to the left of the text and about 650px to its right). They are now centred in the space beside the rail (`assets/site-menu.css`).
+- **Type scales with the window.** Body text runs to 20px (from a cap of 18px), the page title to 52px (from 46px); on About, the lede to 24px, section headings to 40px, sub-headings to 27px.
+- **One column.** Tabs, title, text, the contents bar, Team cards and footer share one column, 40 times the body size wide (800px at the widest, about 73 characters a line), on all three pages. Measured at 1710, 1440, 1000, 820 and 390px: every element of the three pages has the same left and right edge.
+- **The lake** alone runs wider than the column, by the same amount on each side (64px at 1710px, 78px at 1440px).
+- The Data page's downloads section carried its own side margins in the page generator's fragment (`tools/pages/data-care-body.htmlfrag`); they are now top and bottom only, so it sits on the column.
+- The stylesheet's version restamped on every page (`tools/pages/nav.py beta`), version stamp only.
+
+Checked locally: page check (13 pages, 3 widths, 0 problems); no script error and nothing wider than the screen on the three pages at five widths.

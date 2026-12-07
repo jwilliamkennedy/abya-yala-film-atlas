@@ -95,8 +95,10 @@ h3{margin:28px 0 8px}
 h2,h3{scroll-margin-top:72px}
 :root main nav.contents a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
 /* 7 Dec: a reading measure for the text; type no smaller than 12px; room around the photograph; phone targets */
-main>p,main>h2,main>h3,main>ul.practice,main>ul.cited,main>nav.subcontents{max-width:45rem}
-.person .bio{max-width:40rem}
+/* the text column and its centring are in assets/site-menu.css, shared with Data and Resources; the photograph alone runs wider */
+.lede{font-size:clamp(18px,15px + .5vw,24px)}
+h2{font-size:clamp(26px,18px + 1.6vw,40px)}
+h3{font-size:clamp(20px,16px + .9vw,27px)}
 /* menus that open: two in the contents bar; the goals and Works Cited fold */
 .contents-wrap{position:relative;margin:0 0 clamp(36px,5vw,52px)}
 .contents-wrap .contents{margin:0}
@@ -111,7 +113,6 @@ main>p,main>h2,main>h3,main>ul.practice,main>ul.cited,main>nav.subcontents{max-w
 .drop[hidden]{display:none}
 :root main .drop a{display:flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:8px;color:var(--ink);font:400 15.5px/1.2 var(--ui-sans,system-ui,sans-serif)}
 :root main .drop a:hover,:root main .drop a:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-main>details{max-width:45rem}
 .goal{border-top:1px solid var(--line)}
 .goal:last-of-type{border-bottom:1px solid var(--line)}
 .goal>summary,.fold>summary{list-style:none;cursor:pointer}
@@ -170,7 +171,7 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=0d167163"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=efff1f3c"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=eb897932"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=f3f7487b"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
 </head>
