@@ -952,3 +952,11 @@ John, 3:17 pm: "Do one last check on the beta; check nothing is broken, all bran
 - In Chrome on the beta: opening screen and Enter; stills and names; Themes, Land Defense (125 lines, the strip of five); a film's card, with the panel as the strip, and its return on closing; Find to the Hoopa Valley Reservation; Filmmakers; Genres; Connect's grey Earth; dark mode; About (the goals), Watch, Themes, Timeline and Languages pages. Fifteen pages and files answered 200. No fault reported and no console error anywhere.
 - Phone width, on a local copy: the globe shown, nothing wider than the screen.
 - Branches: `main` is the only working branch. The eight `ci-*` branches hold workflow output (health of 6 Dec the newest); `parked/abya-yala-land` holds the Abya Yala land drawing set aside on 22 Nov.
+
+## Twenty-seventh promotion (6 Dec, evening)
+
+John, 6:30 pm: "assign agents to look for other fraught claims and tribal formations; then summarize; then push beta to main".
+
+Carried to Main: the data only (no code changed since the twenty-sixth promotion). The Queue review of 6 Dec (research dbce65c, fcd8f34: 21 credits added, 314 corrected, 1 removed); John's removals that evening (the four Taíno and two Lumbee records the review had re-added, 42c6645; Gary Medina Cook, Rochelle Smallwood and the two Tapuia records, with Mike MacDonald recorded as Mi'kmaw, 7fa4b2d); the filmmaker pages those removals left behind. Net since the twenty-sixth: 15 credits added, 317 corrected, 11 removed.
+
+Checked before: Site check passed on 39fd932 (beta); Globe acceptance, Globe terrain and discovery and Queue validation passed on c7b1c5f; no root page names the beta's address. The audit's findings (133, none acted on) are in the project doc `claude/fraught-claims-audit-2026-12-06.md`.
