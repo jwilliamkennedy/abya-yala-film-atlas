@@ -1094,3 +1094,5 @@ John, 1:13 am: "the margins are off. it's a bit condensed still on the right mar
 - The stylesheet's version restamped on every page (`tools/pages/nav.py beta`), version stamp only.
 
 Checked locally: page check (13 pages, 3 widths, 0 problems); no script error and nothing wider than the screen on the three pages at five widths.
+
+**7 Dec, 1:32 am (beta only): the centring undone; the text run out.** John, 1:24 am: "Its a bit odd centered. I just meant extend the text out? Try again"; 1:27 am: "Make sure all the pages match - about to resources". The three pages sit beside the rail again, as before 1:25 am. The narrower text column of 12:40 am and 1:25 am is gone: text, tabs, title, contents bar, Team cards and About's photograph share one left and one right edge (928px wide beside the rail). Body type runs to 21px on wide windows (about 80 characters a line at 1710px). Measured locally at 1710, 1440, 1000, 820 and 390px: About, Data and CARE and Resources have the same edges at every width; page check 0 problems. The stylesheet's version restamped on every page.
