@@ -1096,3 +1096,14 @@ John, 1:13 am: "the margins are off. it's a bit condensed still on the right mar
 Checked locally: page check (13 pages, 3 widths, 0 problems); no script error and nothing wider than the screen on the three pages at five widths.
 
 **7 Dec, 1:32 am (beta only): the centring undone; the text run out.** John, 1:24 am: "Its a bit odd centered. I just meant extend the text out? Try again"; 1:27 am: "Make sure all the pages match - about to resources". The three pages sit beside the rail again, as before 1:25 am. The narrower text column of 12:40 am and 1:25 am is gone: text, tabs, title, contents bar, Team cards and About's photograph share one left and one right edge (928px wide beside the rail). Body type runs to 21px on wide windows (about 80 characters a line at 1710px). Measured locally at 1710, 1440, 1000, 820 and 390px: About, Data and CARE and Resources have the same edges at every width; page check 0 problems. The stylesheet's version restamped on every page.
+
+## Text pages: one set of type sizes (7 Dec, 1:42 am)
+
+John, 1:31 am: "align font size between all text pages. I prefer the sizing on the themes page. So aling with that and push to main".
+
+- **Sizes taken from Themes, Timeline, Languages and Saved:** page title 42px (30px on phones), text 17px on a 1.6 line.
+- **Applied to About, Data and CARE, Resources** (`assets/site-menu.css`) **and Corrections** (its own styles): title, text, and one size each for ledes (20px), section headings (28px) and sub-headings (21px). Before: About 21px text and a 52px title; Corrections 19px text and a 66px title; Data's section headings 22px against 36 to 40px on the other two.
+- Position and width unchanged: beside the rail, text to the photograph's edge. At 17px that is about 100 to 110 characters a line on a wide window; said to John once.
+- The stylesheet's version restamped on every page.
+
+Checked locally: page check (13 pages, 3 widths, 0 problems); the four pages measured at 1710, 1000 and 390px.

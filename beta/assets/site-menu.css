@@ -157,12 +157,16 @@ main .about-tabs a[aria-current=page]{color:var(--ui-ink,#14181c);box-shadow:ins
 }
 
 /* About, Data and CARE, and Resources share one column in one place, so the tabs and titles do not move between them (23 Nov 2026) */
-main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){box-sizing:border-box;max-width:60rem;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 88px;font-size:clamp(16.5px,15px + .35vw,21px);line-height:1.7}
-main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h1{font:400 clamp(32px,22px + 2.2vw,52px)/1.1 var(--ui-serif,Georgia,serif);margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){box-sizing:border-box;max-width:60rem;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 88px;font-size:17px;line-height:1.6}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h1{font:400 clamp(30px,22px + 2.1vw,42px)/1.12 var(--ui-serif,Georgia,serif);margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
 main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > nav.eyebrow.pair{min-height:38px;margin:0 0 26px}
 /* beside the rail, less empty space on the left: the column widens a little and its left gap is capped (23 Nov 2026) */
 html[data-rail] main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){max-width:64rem;margin:0 auto 0 max(0px,min(calc((100% - 64rem) / 2),5vw))}
-/* 7 Dec: on the three pages the text runs the full width of the column, to the same right edge as the photograph on About; the type grows with the window */
+/* 7 Dec: on the three pages the text runs the full width of the column, to the same right edge as the photograph on About */
+/* 7 Dec: type at the sizes of the Themes, Timeline and Languages pages: title 42px (30px on phones), text 17px; one size each for ledes and section headings */
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) .lede{font-size:clamp(18px,16.5px + .3vw,20px)}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) h2{font-size:clamp(23px,19px + .8vw,28px)}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h3{font-size:clamp(19px,17px + .4vw,21px)}
 
 /* The globe is the public beta Map. Keep the old Constellate navigation only in explicitly opened legacy workspaces. */
 html:not(#_):not(#__):not(#___):not([data-legacy-workspace]) body>header nav.primary>a[href$='?constellate=1']{display:none!important}
