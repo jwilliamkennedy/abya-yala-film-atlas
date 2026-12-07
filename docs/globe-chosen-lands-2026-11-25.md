@@ -1009,3 +1009,7 @@ John, 11:29 pm, on twenty proposed rewrites: "All but 17. ... The rest are good;
 John, 11:32 pm: "push it and the othera to beta and main". Carried to Main: the About page alone (beta 8eb73fe7), with the evening's review of its text (77ae177, bd13e62, 8eb73fe7). No other file on the beta differs from Main; no data.
 
 **Same night, 11:46 pm.** John, 11:44 pm, on fifteen more plain rewrites shown beside their originals: "Accepted. Push to beta and main". Among them: "The Atlas's methodology" (the paragraph's new opening had left "Its" without a referent); a challenged claim comes in through the anonymous form and the team moves the entry to the queue; "a sourced credit" in place of "a sourced directing credit", since producers and collaborators are listed; the rest shorten sentences in the lede, Background, Work in Progress, The Map, Cartographic Ethics, Evidence and Care, Use of AI and the CARE Statement.
+
+## Thirty-first promotion (6 Dec, 11:47 pm)
+
+Carried to Main on the same word: the About page alone (beta 63e5bdad). No other file on the beta differs from Main; no data.
