@@ -978,3 +978,18 @@ Carried to Main (beta 941918d, no data): the About page's text revised throughou
 Checked before: Site check, Globe acceptance, Globe terrain and discovery, Globe browser compatibility and Queue validation passed on 941918d; the page check passed locally (13 pages, 3 widths, 0 problems); no root page names the beta's address.
 
 **Same night, 9:49 pm.** John, 9:46 pm: "This link remains broken: https://landback.org/manifesto"; asked whether to carry the repair to Main: "Very well. Push it." The page had moved; the About page now links to https://landback.org/landback-action-network-manifesto/ under its present title (beta ca49289).
+
+## About page: John's review of the text (6 Dec, 10:35 pm)
+
+John, 10:28 and 10:32 pm, on a list of proposed edits to the About page: "The others I accept"; "apply all changes ... push to beta; fix grammar and report back on changes". Beta only; not on Main.
+
+- Evidence and Care: the clause "While there is little the Atlas can do about that" is out; the paragraph ends "The Atlas reviews disputed claims." Entries now need a source that names the kinship of the filmmaker or collective; the requirement that the filmmaker identify it themselves is out (John: "people sometimes just submit info to others").
+- CARE, Ethics: the clause on gatekeeping and being an arbiter is out.
+- Work in Progress: "simply" out; IMDb named for film credits only; "genocide in the Americas"; the dashes out of the sentence on disparate origins.
+- Cartographic Ethics: John's sentence added after "borders on violence": the Atlas seeks to interrupt the minimization of Indigenous creators seen in other atlas projects and invert the atlas as a colonial epistemological lens.
+- Connect: the paragraph "As you draw on the map" now opens the section; "reified as other to a normative colonial determination" (John's words).
+- Background: "statements of kinship"; "Indigenous Cinema is the work of"; "for decades" out.
+- Use of AI: "the benefits outweigh the costs".
+- Long-Term Goals: "would" throughout Libraries and Access; Stewardship made a sentence.
+- Grammar: four commas before "and" joining two clauses; "labeled"; "in your own collections"; "and is not part of its claims"; semicolons in the Teaching goal.
+- Still open with John: the sentence on what maps occlude beside Andersen, and the Map section's sentence beginning "Not always".
