@@ -1111,3 +1111,5 @@ Checked locally: page check (13 pages, 3 widths, 0 problems); the four pages mea
 ## Thirty-fourth promotion (7 Dec, 1:44 am)
 
 Carried to Main on the same word (beta e34fcf6b): everything on the beta since the thirty-third. On About: the two menus in the contents bar, Long-Term Goals and Works Cited folded, the bar larger and held at every width with its reading thread. On About, Data and CARE and Resources: text to the full column width, one set of edges, type at the Themes page's sizes. Corrections at the same sizes. The Data page's downloads section on the column. No data.
+
+**7 Dec, 1:47 am (beta only): the column at a middle width.** Told that 17px text across the full column ran to 100 characters and more a line, John: "Yeah find a middle ground". The three pages' column is 864px beside the rail (60rem with its padding), between the Themes page's 796px and the 928px it had; text, photograph, bar and cards still share one right edge. Measured locally at 1710, 1440, 1000 and 390px: the three pages have the same edges; page check 0 problems. Version restamped on every page.
