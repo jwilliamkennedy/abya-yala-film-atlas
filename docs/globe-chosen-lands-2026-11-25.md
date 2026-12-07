@@ -976,3 +976,5 @@ John, 9:24 pm, after revising the About page's text through the evening: "Please
 Carried to Main (beta 941918d, no data): the About page's text revised throughout, in the order Background, Work in Progress, The Map, Connect, Ethics, Project Status, Goals, Team, Works Cited, with a new section, Use of AI, under Ethics; the Data page's line pointing to that statement; the Corrections page's line giving priority to Indigenous filmmakers and peoples; the guide card's sentence on lines, said once, in four languages. Every page's header carries the new version of the wording file.
 
 Checked before: Site check, Globe acceptance, Globe terrain and discovery, Globe browser compatibility and Queue validation passed on 941918d; the page check passed locally (13 pages, 3 widths, 0 problems); no root page names the beta's address.
+
+**Same night, 9:49 pm.** John, 9:46 pm: "This link remains broken: https://landback.org/manifesto"; asked whether to carry the repair to Main: "Very well. Push it." The page had moved; the About page now links to https://landback.org/landback-action-network-manifesto/ under its present title (beta ca49289).
