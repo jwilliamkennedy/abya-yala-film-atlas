@@ -968,3 +968,11 @@ John, 6:57 pm, on the audit of fraught claims: "No BC Metis. None of those 6. Co
 Carried to Main: data only (research a69a0f9, beta e6ec609 and e9d533c). 94 filmmakers off the atlas: the six the audit suggested, Kaayla Whachell (BC Métis Federation), and 87 unverified records moved to the Queue until a source names the person's own people; 19 records corrected (Jaime Magaña Caamal now "Maya"); their filmmaker pages removed. The audit and the decisions are in the project doc `claude/fraught-claims-audit-2026-12-06.md`.
 
 Checked before: Site check, Globe acceptance, Globe terrain and discovery and Queue validation passed on e6ec609; no root page names the beta's address.
+
+## Twenty-ninth promotion (6 Dec, night)
+
+John, 9:24 pm, after revising the About page's text through the evening: "Please see AI-statement here. Fix the other three things. Then push to beta and then push beta to main".
+
+Carried to Main (beta 941918d, no data): the About page's text revised throughout, in the order Background, Work in Progress, The Map, Connect, Ethics, Project Status, Goals, Team, Works Cited, with a new section, Use of AI, under Ethics; the Data page's line pointing to that statement; the Corrections page's line giving priority to Indigenous filmmakers and peoples; the guide card's sentence on lines, said once, in four languages. Every page's header carries the new version of the wording file.
+
+Checked before: Site check, Globe acceptance, Globe terrain and discovery, Globe browser compatibility and Queue validation passed on 941918d; the page check passed locally (13 pages, 3 widths, 0 problems); no root page names the beta's address.

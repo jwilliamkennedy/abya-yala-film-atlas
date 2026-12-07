@@ -28,7 +28,7 @@ function build(){
  c.addEventListener('pointerup',()=>{const r=c.getBoundingClientRect();if(!c.hidden&&!matchMedia('(max-width:760px)').matches&&(Math.abs(r.width-c.__w)>2||Math.abs(r.height-c.__h)>2)){c.style.width=r.width+'px';c.style.height=r.height+'px';keep(c);}});
  const p1=h('p','atlas-guide-lead','The names on the Atlas correspond to land, language, or kin named by directors and collectives as their own. Press a name to open its films.');
  const dl=h('dl','atlas-guide-rows');for(const [k,v] of ROWS){dl.append(h('dt',null,k),h('dd',null,v));}
- const p2=h('p','atlas-guide-lines','Lines connect films that share a theme. They connect films thematically, illustrating comparative relationships in subject matter, production, and style.');
+ const p2=h('p','atlas-guide-lines','Lines connect films that share a theme, illustrating comparative relationships in subject matter, production, and style.');
  const foot=h('div','atlas-guide-foot'),keys=h('small',null,'Drag to turn · scroll to zoom · arrow keys'),go=h('button','atlas-guide-go','Begin');go.type='button';go.addEventListener('click',()=>close());
  foot.append(keys,go);c.append(head,p1,dl,p2,foot);
  return c;
