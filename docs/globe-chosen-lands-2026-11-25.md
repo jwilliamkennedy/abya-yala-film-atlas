@@ -1107,3 +1107,7 @@ John, 1:31 am: "align font size between all text pages. I prefer the sizing on t
 - The stylesheet's version restamped on every page.
 
 Checked locally: page check (13 pages, 3 widths, 0 problems); the four pages measured at 1710, 1000 and 390px.
+
+## Thirty-fourth promotion (7 Dec, 1:44 am)
+
+Carried to Main on the same word (beta e34fcf6b): everything on the beta since the thirty-third. On About: the two menus in the contents bar, Long-Term Goals and Works Cited folded, the bar larger and held at every width with its reading thread. On About, Data and CARE and Resources: text to the full column width, one set of edges, type at the Themes page's sizes. Corrections at the same sizes. The Data page's downloads section on the column. No data.

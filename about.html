@@ -35,7 +35,7 @@ h3{scroll-margin-top:24px}
 h2+h3{margin-top:18px}
 .lede{font:400 clamp(19px,15px + 1vw,25px)/1.5 var(--ui-serif,Georgia,serif);margin:0 0 18px;text-wrap:pretty}
 .contents{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 clamp(40px,6vw,64px);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-:root main nav.contents a{font:400 14px/1 var(--ui-sans,system-ui,sans-serif);padding:12px 0;border:0;color:var(--muted)}
+:root main nav.contents a{font:400 16px/1 var(--ui-sans,system-ui,sans-serif);padding:14px 0;border:0;color:var(--muted)}
 :root main nav.contents a:hover,:root main nav.contents a:focus-visible{color:var(--ink)}
 @media(max-width:560px){.contents{gap:0 18px}}
 .subcontents{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 -8px}
@@ -71,9 +71,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .lede{font-size:clamp(18px,15px + .5vw,21px)}
 h2{margin:clamp(48px,6vw,64px) 0 12px;padding-top:0;border-top:0}
 h3{margin:28px 0 8px}
-.contents{margin:0 0 clamp(36px,5vw,52px);padding:6px 0;border:0;gap:0 22px}
+.contents{margin:0 0 clamp(36px,5vw,52px);padding:6px 0;border:0;gap:0 28px}
 .credit{margin-top:48px}
-@media(max-width:600px){.land-band{aspect-ratio:2/1;margin:4px 0 24px;border-radius:12px}.land-band figcaption{right:8px;bottom:6px;left:8px;width:fit-content;margin-left:auto;font-size:10.5px}.contents{gap:0 18px}}
+@media(max-width:600px){.land-band{aspect-ratio:2/1;margin:4px 0 24px;border-radius:12px}.land-band figcaption{right:8px;bottom:6px;left:8px;width:fit-content;margin-left:auto;font-size:10.5px}.contents{gap:0 22px}}
 /* team: three cards side by side where they fit, one per row on phones */
 .team{list-style:none;margin:18px 0 8px;padding:0;display:grid;gap:12px}
 .person{display:grid;grid-template-columns:96px 1fr;column-gap:22px;align-items:start;padding:18px 20px;background:var(--ui-surface,var(--bg2));border:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,24,28,.05)}
@@ -91,12 +91,40 @@ h3{margin:28px 0 8px}
 .person .more:hover{border-color:var(--ink)}
 @media(max-width:560px){.person{grid-template-columns:72px 1fr;column-gap:16px;padding:16px}.portrait{width:72px}.person .bio,.person .more{grid-column:1/-1}.person .portrait{grid-row:auto}}
 /* the page's sections stay one click away: the contents bar holds at the top while reading */
-:root[data-rail] .contents{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line)}
+:root[data-rail] .contents-wrap{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line)}
 h2,h3{scroll-margin-top:72px}
 :root main nav.contents a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
 /* 7 Dec: a reading measure for the text; type no smaller than 12px; room around the photograph; phone targets */
-main>p,main>h2,main>h3,main>ul.practice,main>ul.cited,main>nav.subcontents{max-width:45rem}
-.person .bio{max-width:40rem}
+/* the column and its place are in assets/site-menu.css, shared with Data and Resources; text and photograph share one right edge */
+.person h3{font-size:clamp(19px,17px + .4vw,21px)}
+/* menus that open: two in the contents bar; the goals and Works Cited fold */
+.contents-wrap{position:relative;margin:0 0 clamp(36px,5vw,52px)}
+.contents-wrap .contents{margin:0}
+/* the bar stays with the reader at every width; a gold thread along its foot shows how far down the page they are */
+@media(max-width:900px){.contents-wrap{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line);margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px)}}
+.contents-wrap::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--read,0)*100%);background:var(--atlas-select,#ad884e);pointer-events:none}
+:root main nav.contents a.has-drop::after,.goal>summary::before,.fold>summary h2::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
+:root main nav.contents a.has-drop::after{margin:0 0 .22em .5em;opacity:.7}
+:root main nav.contents a.has-drop[aria-expanded="true"]{color:var(--ink)}
+:root main nav.contents a.has-drop[aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:-.05em}
+.drop{position:absolute;top:100%;left:0;z-index:6;display:grid;min-width:13.5rem;padding:6px;background:var(--ui-surface,var(--bg2,#fff));border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,24,28,.10)}
+.drop[hidden]{display:none}
+:root main .drop a{display:flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:8px;color:var(--ink);font:400 15.5px/1.2 var(--ui-sans,system-ui,sans-serif)}
+:root main .drop a:hover,:root main .drop a:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.goal{border-top:1px solid var(--line)}
+.goal:last-of-type{border-bottom:1px solid var(--line)}
+.goal>summary,.fold>summary{list-style:none;cursor:pointer}
+.goal>summary::-webkit-details-marker,.fold>summary::-webkit-details-marker{display:none}
+.goal>summary{display:flex;align-items:center;gap:.8em;min-height:52px;font-weight:600}
+.goal>summary::before{flex:none;transform:rotate(-45deg);opacity:.7}
+.goal[open]>summary::before{transform:rotate(45deg)}
+.goal>p{margin:0 0 18px;padding-left:1.25em}
+.goal>summary:hover,.fold>summary:hover h2{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.fold>summary h2{display:flex;align-items:baseline;gap:.35em}
+.fold>summary h2 .count{font:400 .5em/1 var(--ui-sans,system-ui,sans-serif);color:var(--muted)}
+.fold>summary h2::after{align-self:center;margin-left:.3em;font-size:.6em;opacity:.7}
+.fold[open]>summary h2::after{transform:rotate(225deg)}
+@media(max-width:600px){.drop{left:16px!important;right:16px;min-width:0}:root main .drop a{min-height:44px}}
 .lede-2+.lede-2{font-size:.86em;margin-top:-14px}
 .person .role,.land-band figcaption{font-size:12px}
 main strong{font-weight:600}
@@ -105,10 +133,11 @@ main strong{font-weight:600}
 :root main .cited a{color:inherit;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);overflow-wrap:anywhere}
 :root main .cited a:hover{border-bottom-color:var(--ink)}
 @media(max-width:600px){
+ .contents-wrap{margin-bottom:36px}
  .contents{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
  .contents::-webkit-scrollbar{display:none}
  .contents a{flex:none}
- :root main nav.contents a,:root main nav.subcontents a{padding:15px 0}
+ :root main nav.contents a{font-size:15px;padding:15px 0}
  .person .more{min-height:44px}
  .land-band{aspect-ratio:auto;overflow:visible;background:none;margin:8px 0 22px;border-radius:0}
  .land-band img{height:auto;aspect-ratio:2/1;border-radius:12px}
@@ -140,7 +169,7 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=0d167163"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=e28f585a"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=eb897932"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=f3f7487b"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
 </head>
@@ -153,7 +182,9 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <p class="lede">The Indigenous Cinema Atlas helps people to enjoy and connect Indigenous film, television, and visual media in Abya Yala and Turtle Island. It does so through the relationship between land, peoples, and cinema. The Atlas approaches Indigeneity as a political and relational analytic rather than an ethnic signifier, while respecting the authority of Indigenous communities and creators to define their own identities (Storfjell 2021; Picq 2026).</p>
 <p class="lede-2">The Atlas lets you explore films and media by Indigenous creators and communities, and learn how anthropology has often sought to “speak for” Indigenous and Native communities through film.</p>
 <p class="lede-2">This project supports Landback. <a href="https://landback.org/landback-action-network-manifesto/">LandBack Action Network Manifesto, NDN Collective ↗</a> · <a href="https://redpaper.yellowheadinstitute.org/">Land Back: A Yellowhead Institute Red Paper ↗</a></p>
-<nav class="contents" aria-label="On this page"><a href="#background">Background</a><a href="#the-map">The Map</a><a href="#constellate">Connect</a><a href="#ethics">Ethics</a><a href="#participation">Status and Goals</a><a href="#team">Team</a></nav>
+<div class="contents-wrap"><nav class="contents" aria-label="On this page"><a href="#background">Background</a><a href="#the-map">The Map</a><a href="#constellate">Connect</a><a href="#ethics" class="has-drop" aria-controls="drop-ethics" aria-expanded="false">Ethics</a><a href="#participation" class="has-drop" aria-controls="drop-status" aria-expanded="false">Status and Goals</a><a href="#team">Team</a></nav>
+<div class="drop" id="drop-ethics" hidden><a href="#cartographic-ethics">Cartographic Ethics</a><a href="#filmographic-ethics">Filmographic Ethics</a><a href="#evidence">Evidence and Care</a><a href="#ai">Use of AI</a><a href="#care">CARE Statement</a></div>
+<div class="drop" id="drop-status" hidden><a href="#participation">Project Status</a><a href="#goals">Long-Term Goals</a><a href="#works-cited">Works Cited</a></div></div>
 
 <h2 id="background">Background</h2>
 <p>This project, launched <time datetime="2026-11-01">November 1, 2026</time>, began from the observation that films from Abya Yala and Turtle Island are too often studied apart and not in relation to one another. In addition, Indigenous creators and non-Indigenous creators are often conflated in the definition of “Indigenous Cinema.” In other words, a search for “Indigenous Cinema” returns many films and media that were not made by Indigenous peoples or their communities.</p>
@@ -173,7 +204,6 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <div class="cta"><a href="./">Open map →</a></div>
 
 <h2 id="ethics">Ethics</h2>
-<nav class="subcontents" aria-label="In Ethics"><a href="#cartographic-ethics">Cartographic</a><a href="#filmographic-ethics">Filmographic</a><a href="#evidence">Evidence</a><a href="#ai">AI</a><a href="#care">CARE</a></nav>
 <h3 id="cartographic-ethics">Cartographic Ethics</h3>
 <p>In the history of the European conquest of the Americas and Africa, cartography was often part and parcel of the transatlantic slave trade, royal dispensations, and other biopolitical structures—ayuntamientos, land grants, cadastral surveys, and so on. Even the Atlas’s own menus borrow from that history: a boxed panel set on a map descends from the cartouche, a signifier of colonial epistemology and science. Whatever their intent, maps claim a fidelity that can obscure the knowledge of the people who live there, particularly when place names record an act or history no longer remembered. The match between a map’s scale and what it represents is an artifice, and extending it into a visual geography borders on violence.</p>
 <p>The Atlas seeks to counter the minimization of Indigenous creators in other atlas projects and to invert the atlas as a colonial lens. Maps are not purely Western devices, and connecting stories has long been part of many Indigenous knowledge frameworks. Drawing on Métis scholar Chris Andersen (2009), the Atlas declines to center the idea that Indigenous epistemologies are necessarily different while upholding the notion that Indigenous Cinema is a fruitful analytic. The Atlas holds that indexing, citation, and cartography can serve projects that uphold Indigenous sovereignty, Landback, and agency. Through filmographic research, the Atlas aims to be a map of many maps, guided by one principle: that Indigenous Cinema in the Americas is beautiful, inspired, and worth sharing.</p>
@@ -212,13 +242,13 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 
 <h2 id="goals">Long-Term Goals</h2>
 <p>The following goals have not been implemented, except where noted. The project has no partners or commitments for them at this stage. They are intended primarily to benefit filmmakers and Indigenous communities.</p>
-<p><strong>Libraries and archives.</strong> The project would record which libraries, cinematheques, film archives, Indigenous cultural institutions, festivals, distributors, and community media organizations hold each film. Librarians could then add their holdings and recommend titles for acquisition, and the Atlas could help libraries coordinate purchases and share films that have little institutional distribution.</p>
-<p><strong>Filmmakers.</strong> Filmmaker entries often link to websites and public accounts, and the Atlas aims to add their distributors. Educators and institutions could then request a screening, an interview, or a copy of a film.</p>
-<p><strong>Access and distribution.</strong> Entry information would show where a film can be legally streamed, rented, bought, screened, or licensed for teaching, and who distributes it. Films held under community access protocols would not be listed. At present, the Atlas links only to <a href="watch.html">films that are publicly available online</a>.</p>
-<p><strong>Preservation.</strong> The Atlas aims to bring attention to lesser-known historical productions. It would work with Indigenous media organizations, archives, and filmmakers to identify audiovisual materials at risk. Some of these materials are created by Indigenous communities and filmmakers, while others sit in archives or elsewhere. The Atlas hopes to eventually connect preservation partners. Communities and creators will decide how their cultural materials circulate, are described, and are preserved.</p>
-<p><strong>Research.</strong> Further tools would compare films across multiple nations, territories, languages, periods, forms, and themes at once, including diasporic, transborder, and trans-Indigenous filmmaking, production, circulation, and collaboration.</p>
-<p><strong>Teaching and public programs.</strong> The Atlas would develop teaching resources, thematic filmographies, and curated viewing lists; support screenings, filmmaker visits, and community programming; and help bring Indigenous Cinema into university and other curricula.</p>
-<p><strong>Stewardship.</strong> The Atlas would add more graduate and undergraduate research positions, offer the whole site in more languages, and seek long-term institutional stewardship with collaborative governance. Available now: the Atlas’s menus in English, Spanish, Portuguese, and French.</p>
+<details class="goal"><summary>Libraries and archives</summary><p>The project would record which libraries, cinematheques, film archives, Indigenous cultural institutions, festivals, distributors, and community media organizations hold each film. Librarians could then add their holdings and recommend titles for acquisition, and the Atlas could help libraries coordinate purchases and share films that have little institutional distribution.</p></details>
+<details class="goal"><summary>Filmmakers</summary><p>Filmmaker entries often link to websites and public accounts, and the Atlas aims to add their distributors. Educators and institutions could then request a screening, an interview, or a copy of a film.</p></details>
+<details class="goal"><summary>Access and distribution</summary><p>Entry information would show where a film can be legally streamed, rented, bought, screened, or licensed for teaching, and who distributes it. Films held under community access protocols would not be listed. At present, the Atlas links only to <a href="watch.html">films that are publicly available online</a>.</p></details>
+<details class="goal"><summary>Preservation</summary><p>The Atlas aims to bring attention to lesser-known historical productions. It would work with Indigenous media organizations, archives, and filmmakers to identify audiovisual materials at risk. Some of these materials are created by Indigenous communities and filmmakers, while others sit in archives or elsewhere. The Atlas hopes to eventually connect preservation partners. Communities and creators will decide how their cultural materials circulate, are described, and are preserved.</p></details>
+<details class="goal"><summary>Research</summary><p>Further tools would compare films across multiple nations, territories, languages, periods, forms, and themes at once, including diasporic, transborder, and trans-Indigenous filmmaking, production, circulation, and collaboration.</p></details>
+<details class="goal"><summary>Teaching and public programs</summary><p>The Atlas would develop teaching resources, thematic filmographies, and curated viewing lists; support screenings, filmmaker visits, and community programming; and help bring Indigenous Cinema into university and other curricula.</p></details>
+<details class="goal"><summary>Stewardship</summary><p>The Atlas would add more graduate and undergraduate research positions, offer the whole site in more languages, and seek long-term institutional stewardship with collaborative governance. Available now: the Atlas’s menus in English, Spanish, Portuguese, and French.</p></details>
 
 <h2 id="team">Team</h2>
 <ul class="team">
@@ -236,7 +266,7 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 </li>
 </ul>
 
-<h2 id="works-cited">Works Cited</h2>
+<details class="fold"><summary><h2 id="works-cited">Works Cited <span class="count">(8)</span></h2></summary>
 <ul class="cited">
 <li>Andersen, Chris. “Critical Indigenous Studies: From Difference to Density.” <i>Cultural Studies Review</i>, vol. 15, no. 2, 2009, <a href="https://doi.org/10.5130/csr.v15i2.2039">https://doi.org/10.5130/csr.v15i2.2039 ↗</a>.</li>
 <li>Byrd, Jodi A. <i>The Transit of Empire: Indigenous Critiques of Colonialism</i>. University of Minnesota Press, 2011.</li>
@@ -248,6 +278,7 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <li>Storfjell, Troy (@storfjta). “Indigeneity is an analytic, not an identity.” X, 19 January 2021, <a href="https://x.com/storfjta/status/1351770335851364352">https://x.com/storfjta/status/1351770335851364352 ↗</a>.</li>
 </ul>
 <p class="small">More books, festivals, and archives are on the <a href="resources.html">Resources</a> page.</p>
+</details>
 
 <p class="cta"><a href="corrections.html">Corrections, withdrawal, and participation →</a></p>
 <p class="credit">Last updated December 7, 2026. Created by John Kennedy Godoy, University of Colorado Boulder. Geography from Natural Earth; Indigenous land references from Native Land Digital. Film images are the property of their makers and distributors. See the linked source for more information. Type set in Noto Serif and Karla (SIL Open Font License).</p>
@@ -261,9 +292,19 @@ if(location.hash==='#scholarship')location.replace('resources.html#books');
 document.querySelectorAll('.person').forEach(p=>{const b=p.querySelector('.bio');p.classList.add('clamp');if(b.scrollHeight<=b.clientHeight+2){p.classList.remove('clamp');return;}
  const m=document.createElement('button');m.type='button';m.className='more';m.textContent='More';m.setAttribute('aria-expanded','false');
  m.onclick=()=>{const open=p.classList.toggle('clamp');m.textContent=open?'More':'Less';m.setAttribute('aria-expanded',String(!open));};b.after(m);});
+// The contents bar's two menus: a press opens the list of parts under its word; a second press, Escape, a press elsewhere or a choice closes it.
+(()=>{const wrap=document.querySelector('.contents-wrap');if(!wrap)return;const tr=[...wrap.querySelectorAll('a.has-drop')];
+ const close=()=>tr.forEach(a=>{a.setAttribute('aria-expanded','false');document.getElementById(a.getAttribute('aria-controls')).hidden=true;});
+ tr.forEach(a=>{a.setAttribute('role','button');a.addEventListener('click',e=>{e.preventDefault();const p=document.getElementById(a.getAttribute('aria-controls')),was=!p.hidden;close();if(was)return;
+   a.setAttribute('aria-expanded','true');p.hidden=false;const w=wrap.getBoundingClientRect(),r=a.getBoundingClientRect();p.style.left=Math.max(0,Math.min(r.left-w.left-12,w.width-p.offsetWidth))+'px';});});
+ wrap.querySelectorAll('.drop a').forEach(l=>l.addEventListener('click',()=>{const d=document.querySelector(l.getAttribute('href'));const f=d&&d.closest('details');if(f)f.open=true;close();}));
+ addEventListener('click',e=>{if(!wrap.contains(e.target))close();});addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ // an address that points inside a fold opens it
+ const openFor=()=>{const d=location.hash&&document.querySelector(location.hash);const f=d&&d.closest('details');if(f)f.open=true;};openFor();addEventListener('hashchange',openFor);})();
 // The contents bar marks the section being read.
 (()=>{const links=[...document.querySelectorAll('nav.contents a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- const mark=()=>{let cur=null;for(const h of secs){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));};
+ const mark=()=>{let cur=null;for(const h of secs){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));
+  const w=document.querySelector('.contents-wrap'),d=document.documentElement;if(w)w.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,d.scrollHeight-innerHeight))).toFixed(4));};
  addEventListener('scroll',mark,{passive:true});mark();})();
 </script>
 </body>

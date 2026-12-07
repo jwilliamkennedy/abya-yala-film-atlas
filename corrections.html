@@ -72,6 +72,10 @@ button{font:600 15px/1 'Atlas Sans',sans-serif;padding:12px 18px;border-radius:9
 button.secondary{background:transparent;color:var(--gold)}
 .note{font-size:.88em;color:var(--muted)}
 #copied{font-size:.88em;color:var(--gold)}
+/* 7 Dec: type at the sizes of the other text pages */
+main{font-size:17px;line-height:1.6}
+h1{font-size:clamp(30px,22px + 2.1vw,42px);line-height:1.12}
+.lede{font-size:clamp(18px,16.5px + .3vw,20px)}
 </style>
 <script defer src="assets/counter.js"></script>
 <style id="site-nav-css">
@@ -97,7 +101,7 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=0d167163"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=e28f585a"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=eb897932"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=f3f7487b"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
 </head>
