@@ -1015,3 +1015,18 @@ John, 11:32 pm: "push it and the othera to beta and main". Carried to Main: the 
 Carried to Main on the same word: the About page alone (beta 63e5bdad). No other file on the beta differs from Main; no data.
 
 **Same night, 11:52 pm (beta only).** John, 11:49 pm, on fourteen more: "Fine. These are mostly taste. But 14 is bad. Communities and creators will decide". Thirteen applied as shown to him. In Preservation, only the last sentence changed, in his words: "Communities and creators will decide how their cultural materials circulate, are described, and are preserved." Not on Main.
+
+## About page: restructured (6 Dec, 11:58 pm; beta only)
+
+John, 11:49 pm: "Come back and propose deletions, trims, sub-menu condensing possibly, and other structural-formatting changes"; on the thirteen proposals, 11:53 pm: "Fine. Make sure all grammar, syntax, and prose is aligned after edits"; "Clarify no honororia or stipends for the web project itself". Proposals 1 to 11 built (the recommended ones); 12 (the CARE Statement moved to the Data page) and 13 (Goals collapsed) not built.
+
+- **Work in Progress is no longer a section.** Its sentences on sources went into Background's fourth paragraph; acquisitions and grant money became Background's last paragraph; the outreach sentence, the sentence on misrepresented claims and the apology went into Project Status.
+- **Said once now:** collaborators (Background); disputed claims (the practice list); films not yet reached (Evidence and Care); correction and removal no longer closes the practice paragraph. The Use of AI opt-out was kept.
+- **CARE, Ethics:** "Its founder takes no honoraria or stipends for work on the Atlas itself."
+- **Evidence and Care:** "In practice" is a list of six points; "anonymous form" links to the Corrections page.
+- **Cartographic Ethics:** two paragraphs, the critique and then the Atlas's answer ("Yet" dropped from the sentence on maps).
+- **Landback line:** under the lede.
+- **Contents bar:** Background, The Map, Connect, Ethics, Status and Goals, Team. Under the Ethics heading, a row of links to its five parts.
+- The page is about 2,400 words before Team, from about 2,650.
+
+Checked: the page check passed locally (13 pages, 3 widths, 0 problems); no script error at desktop or phone width; the phone page is no wider than before.
