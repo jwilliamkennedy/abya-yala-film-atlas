@@ -993,3 +993,11 @@ John, 10:28 and 10:32 pm, on a list of proposed edits to the About page: "The ot
 - Long-Term Goals: "would" throughout Libraries and Access; Stewardship made a sentence.
 - Grammar: four commas before "and" joining two clauses; "labeled"; "in your own collections"; "and is not part of its claims"; semicolons in the Teaching goal.
 - Still open with John: the sentence on what maps occlude beside Andersen, and the Map section's sentence beginning "Not always".
+
+## About page: nineteen sentences made plainer (6 Dec, 11:32 pm)
+
+John, 11:29 pm, on twenty proposed rewrites: "All but 17. ... The rest are good; here are 2 I prefer". Beta only; not on Main.
+
+- Seventeen sentences replaced with the plainer wording shown to him: the lede's second sentence ("land, peoples, and cinema") and the purpose sentence; three in Background; two in Work in Progress; the two on placement in The Map; the two of Connect that are not quotation; three in Cartographic Ethics (his own sentence on other atlas projects among them); one in Filmographic Ethics; the opening of Evidence and Care; the opening of Authority to Control.
+- Two in his own wording: the sentence on a challenged claim ("Where an Indigenous person or community challenges a claim, the team removes that entry to the queue through an anonymous form already present on the website"; "such entry" set as "that entry") and the sentence on SEO patterns in Responsibility.
+- Not changed: the sentence in Evidence and Care beginning "In fact, such a practice" (his 17), still with him.
