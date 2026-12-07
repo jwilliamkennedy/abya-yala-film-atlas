@@ -27,6 +27,13 @@ TL_CSS = '''<style>
 .tl-n{color:var(--muted);font-size:14px;white-space:nowrap}
 .tl-range{width:100%;height:44px;margin:0;accent-color:var(--atlas-select,#ad884e);cursor:pointer}
 .tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
+.tl-page{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:2px 0 8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tl-page[hidden]{display:none}.tl-page span{margin-right:4px}
+.tl-page button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.tl-page button::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateX(-2px) rotate(-45deg)}
+.tl-page #tl-prev::before{transform:translateX(2px) rotate(135deg)}
+.tl-page button:hover:not(:disabled){border-color:var(--ink)}.tl-page button:disabled{opacity:.35;cursor:default}
+@media(max-width:700px){.tl-page button{width:44px;height:44px}}
 .tl-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px}
 main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;border-radius:10px;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transform:translateY(6px) scale(.985);transition:opacity .28s ease,transform .28s ease}
 :root main .tl-stills a.on{opacity:1;transform:none}
@@ -50,6 +57,7 @@ main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect
 TL_TIME = ('<div class="tl-time" hidden><output class="tl-year" id="tl-year" for="tl-range"></output>'
            '<input class="tl-range" id="tl-range" type="range" min="0" max="0" step="1" value="0" aria-label="Year">'
            '<span class="tl-n" id="tl-n"></span><div class="tl-ends"><span id="tl-first"></span><span id="tl-last"></span></div></div>'
+           '<div class="tl-page" id="tl-page" hidden><span id="tl-where"></span><button type="button" id="tl-prev" aria-label="Earlier films of this year"></button><button type="button" id="tl-next" aria-label="More films of this year"></button></div>'
            '<div class="tl-stills" id="tl-stills" hidden></div>')
 TL_JS = '''<script>
 (()=>{'use strict';
@@ -61,7 +69,7 @@ const films=rows.map(li=>{const a=li.querySelector('a.t'),b=li.querySelector('[d
 const byYear=new Map();for(const f of films){if(!byYear.has(f.y))byYear.set(f.y,[]);byYear.get(f.y).push(f);}
 const years=[...byYear.keys()].sort((a,b)=>a-b);if(years.length<2)return;
 const $=id=>document.getElementById(id),time=document.querySelector('.tl-time'),range=$('tl-range'),out=$('tl-year'),count=$('tl-n'),box=$('tl-stills');
-const N=8,bad=new Set();let turn=0;
+const N=8,bad=new Set(),order=new Map(),page=$('tl-page'),where=$('tl-where'),prev=$('tl-prev'),next=$('tl-next');let turn=0,at=0,start=0,starts=[];
 const decades=[...document.querySelectorAll('details.dec')];
 const openDecade=y=>{const id='d'+Math.floor(y/10)*10;decades.forEach(d=>{d.open=d.id===id;});};
 /* eight places, made once */
@@ -69,22 +77,32 @@ const cards=[];for(let i=0;i<N;i++){const a=document.createElement('a'),img=new 
   img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';a.hidden=true;a.append(img,s);box.append(a);cards.push({a,img,s,film:null});}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* the year's own films first; a year with fewer than eight stills borrows from the nearest years */
-function candidates(i){const seen=new Set(),list=[];const take=k=>{if(k<0||k>=years.length)return;list.push(...shuffle(byYear.get(years[k]).filter(f=>f.src&&!bad.has(f.src)&&!seen.has(f.src)&&seen.add(f.src))));};
-  take(i);for(let d=1;list.length<N*2&&d<years.length;d++){take(i-d);take(i+d);}return list;}
-function show(i){const my=++turn,y=years[i],n=byYear.get(y).length;
+function own(i){if(!order.has(i))order.set(i,shuffle(byYear.get(years[i]).filter(f=>f.src)));return order.get(i).filter(f=>!bad.has(f.src));}
+function candidates(i){const mine=own(i);if(mine.length>N)return mine;
+  const seen=new Set(mine.map(f=>f.src)),list=mine.slice();const take=k=>{if(k<0||k>=years.length)return;list.push(...own(k).filter(f=>!seen.has(f.src)&&seen.add(f.src)));};
+  for(let d=1;list.length<N*2&&d<years.length;d++){take(i-d);take(i+d);}return list;}
+function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
+  if(i!==at||from===undefined){at=i;start=0;starts=[];}else start=from;
   out.textContent=y;count.textContent=n+(n===1?' film':' films');range.setAttribute('aria-valuetext',y+', '+count.textContent);
-  const list=candidates(i);let next=0;
-  cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[next++];
+  const list=candidates(i),total=own(i).length,paged=total>N;let nx=start,fails=0;
+  /* the arrows step through a year that has more than eight stills */
+  /* a still that fails to load leaves the year's list, so the place counts only stills that can be shown */
+  const mark=()=>{if(my!==turn)return;page.hidden=!paged;if(!paged)return;const tot=own(i).length,last=Math.max(0,Math.min(Math.min(nx,list.length)-fails,tot));
+    where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot;prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
+  mark();
+  cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[nx++];mark();
       if(!f){c.a.classList.remove('on');c.a.hidden=true;c.film=null;return;}
       const probe=new Image();probe.referrerPolicy='no-referrer';probe.decoding='async';
-      probe.onload=()=>{if(my!==turn)return;if(probe.naturalWidth<80){bad.add(f.src);fill();return;}
+      probe.onload=()=>{if(my!==turn)return;if(probe.naturalWidth<80){bad.add(f.src);fails++;fill();return;}
         c.film=f;c.img.src=f.src;c.a.href=f.h;c.a.setAttribute('aria-label',f.t+(f.m?', '+f.m:'')+', '+f.y);
         const tt=document.createElement('b'),sm=document.createElement('small');tt.textContent=f.t;sm.textContent=(f.m?f.m+' · ':'')+f.y;c.s.replaceChildren(tt,sm);
         c.a.hidden=false;requestAnimationFrame(()=>c.a.classList.add('on'));};
-      probe.onerror=()=>{bad.add(f.src);fill();};probe.src=f.src;};
+      probe.onerror=()=>{bad.add(f.src);if(my===turn){fails++;fill();}};probe.src=f.src;};
     c.a.classList.remove('on');fill();});}
 let frame=0;range.addEventListener('input',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>show(+range.value));});
 range.addEventListener('change',()=>openDecade(years[+range.value]));
+next.addEventListener('click',()=>{starts.push(start);show(at,+next.dataset.to||start+N);});
+prev.addEventListener('click',()=>{show(at,starts.length?starts.pop():Math.max(0,start-N));});
 /* a bar, or an address that names a decade, moves the slider there and opens the decade */
 const toDecade=k=>{const i=years.findIndex(y=>y>=k);if(i<0)return;range.value=i;show(i);openDecade(years[i]);};
 document.querySelectorAll('nav.bars a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toDecade(+a.getAttribute('href').slice(2));try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}}));
