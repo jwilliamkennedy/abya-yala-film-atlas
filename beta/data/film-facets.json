@@ -1,9 +1,9 @@
 {
  "title": "Indigenous Cinema Atlas · film facets",
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "license": "See data.html",
- "films_on_public_map": 4711,
- "film_entries": 4711,
+ "films_on_public_map": 4705,
+ "film_entries": 4705,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -107,7 +107,7 @@
   ]
  },
  "language_authority": {
-  "source": "Glottolog (glottolog-cldf, fetched 2026-12-06)",
+  "source": "Glottolog (glottolog-cldf, fetched 2026-12-07)",
   "languages": [
    {
     "label": "Anishinaabemowin (Ojibwe)",
@@ -485,7 +485,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 631
+    "films": 629
    },
    {
     "label": "Spanish",
@@ -106353,159 +106353,6 @@
    "families": [],
    "form": "Documentary",
    "length": null
-  },
-  "Q20261204-77-F2": {
-   "title": "Sounds of Faith",
-   "year": 1997,
-   "makers": [
-    {
-     "id": "Q20261204-77",
-     "name": "Malinda Maynor Lowery"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Music and Performance",
-    "Kinship"
-   ],
-   "primary_theme": "Music and Performance",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Documentary",
-   "length": "Short"
-  },
-  "Q20261204-78-F1": {
-   "title": "Courage",
-   "year": 2025,
-   "makers": [
-    {
-     "id": "Q20261204-78",
-     "name": "Eric Michael Hernandez"
-    }
-   ],
-   "languages": [
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://www.rednationff.com/courage/"
-    }
-   ],
-   "themes": [
-    "Self-Representation and Countering Stereotypes",
-    "Music and Performance",
-    "Youth"
-   ],
-   "primary_theme": "Self-Representation and Countering Stereotypes",
-   "families": [
-    "Expression and Representation",
-    "Lives and Relations"
-   ],
-   "form": "Fiction",
-   "length": "Short"
-  },
-  "Q20261205-41-F1": {
-   "title": "Taino Daka (I Am)",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "Q20261205-41",
-     "name": "Alex Zacarias"
-    }
-   ],
-   "languages": [
-    {
-     "label": "English",
-     "as_credited": "English",
-     "glottocode": "stan1293",
-     "iso639_3": "eng",
-     "match": "exact",
-     "indigenous": false,
-     "source": "https://filmfreeway.com/TAINODAKAIAM"
-    }
-   ],
-   "themes": [
-    "Self-Representation and Countering Stereotypes",
-    "Resistance Movements"
-   ],
-   "primary_theme": "Self-Representation and Countering Stereotypes",
-   "families": [
-    "Expression and Representation",
-    "Sovereignty and Politics"
-   ],
-   "form": "Documentary",
-   "length": "Feature"
-  },
-  "Q20261205-42-F1": {
-   "title": "Dak’Toká Taíno (I am Taíno)",
-   "year": 2018,
-   "makers": [
-    {
-     "id": "Q20261205-42",
-     "name": "Alba Enid García Rivas"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Memory and Oral History",
-    "Kinship"
-   ],
-   "primary_theme": "Memory and Oral History",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations"
-   ],
-   "form": "Animation",
-   "length": "Short"
-  },
-  "Q20261205-43-F1": {
-   "title": "We Are Still Here, The Taino Lives!",
-   "year": 2016,
-   "makers": [
-    {
-     "id": "Q20261205-43",
-     "name": "Ermelinda Cortés"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Self-Representation and Countering Stereotypes",
-    "Memory and Oral History"
-   ],
-   "primary_theme": "Self-Representation and Countering Stereotypes",
-   "families": [
-    "Expression and Representation",
-    "Knowledge and Continuity"
-   ],
-   "form": "Documentary",
-   "length": null
-  },
-  "Q20261205-45-F1": {
-   "title": "Decolonizing Dinner",
-   "year": null,
-   "makers": [
-    {
-     "id": "Q20261205-45",
-     "name": "Alejandro Miranda Cruz"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Food Sovereignty",
-    "Self-Representation and Countering Stereotypes"
-   ],
-   "primary_theme": "Food Sovereignty",
-   "families": [
-    "Expression and Representation",
-    "Land and Environment"
-   ],
-   "form": "Documentary",
-   "length": "Short"
   },
   "Q20261205-134-F1": {
    "title": "Benach: Senderos de Reconciliación Ancestral",
