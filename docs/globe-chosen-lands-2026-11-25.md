@@ -1003,3 +1003,7 @@ John, 11:29 pm, on twenty proposed rewrites: "All but 17. ... The rest are good;
 - Not changed: the sentence in Evidence and Care beginning "In fact, such a practice" (his 17), still with him.
 
 **Same night, 11:35 pm.** John, 11:32 pm, gave his own wording for the last sentence and for the one before it: affiliation is "collated from entries and descriptions at established film festivals and in filmographic databases" ("in" added), with "festivals" linked to the Resources page's list of festivals; and "In fact, inferring identity in that way shaped how visual ethnography, a type of anthropology, came to be conflated with Indigenous Cinema, and it still informs search results and the study of Native and Indigenous Cinema."
+
+## Thirtieth promotion (6 Dec, 11:36 pm)
+
+John, 11:32 pm: "push it and the othera to beta and main". Carried to Main: the About page alone (beta 8eb73fe7), with the evening's review of its text (77ae177, bd13e62, 8eb73fe7). No other file on the beta differs from Main; no data.
