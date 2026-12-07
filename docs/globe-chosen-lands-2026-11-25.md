@@ -1030,3 +1030,5 @@ John, 11:49 pm: "Come back and propose deletions, trims, sub-menu condensing pos
 - The page is about 2,400 words before Team, from about 2,650.
 
 Checked: the page check passed locally (13 pages, 3 widths, 0 problems); no script error at desktop or phone width; the phone page is no wider than before.
+
+**7 Dec, 12:01 am (beta only).** John, on the Use of AI sentence offering removal to those who do not want their information handled by AI: "I dont think it needs that. It reads like a problem where none is". The sentence is out.
