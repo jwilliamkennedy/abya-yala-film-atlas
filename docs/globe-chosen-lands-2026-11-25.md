@@ -1042,3 +1042,5 @@ Checked: the page check passed locally (13 pages, 3 widths, 0 problems); no scri
 John, 12:02 am: "Push all these fixes to the beta; then push to main." Carried to Main (beta 9995b6e6): the About page (the thirteen trims and his sentence on who decides preservation; the restructure; the Use of AI sentence on removal, out; the final eight) and the Data page ("citation from determination"). No other page differs; the data files are the same apart from line endings.
 
 Checked before: the page check passed locally on the restructured page (13 pages, 3 widths, 0 problems).
+
+**7 Dec, 12:26 am (beta and Main).** Resources page: "The Atlas is a finding aid" ("discovery aid" out). John, 12:17 am, asked whether to change it on both: "Check pushes are live first. Then yes". Checked first: Site check passed on 4336202; the beta's About and Data pages and the .org's About and Data pages opened in Chrome with the new text.
