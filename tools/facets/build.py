@@ -125,7 +125,13 @@ for r in P:
 
 # Published film IDs are authoritative; suspected duplicate titles require
 # reviewed catalogue corrections rather than automatic title-based merging.
-WORKS = len(films)
+# The total shown on the Languages and Themes pages is the map's own count of films (tools/pages/works.py: co-directed
+# credits are one film), so every page gives one figure (John, 7 Dec 2026). Tags stay per film ID, as above.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pages'))
+import works
+GROUPS = [g for g in works.group_credits([(f, r) for r in P for f in r['films']]) if any(not works.is_collab(r) for _, r in g['credits'])]
+WORKS = len(GROUPS)
+def works_with(field): return sum(1 for g in GROUPS if any(films[f['id']][field] for f, _ in g['credits']))
 if facet_conflicts:
     print('Published facet conflicts (omitted from work-level indexes):', json.dumps(facet_conflicts, ensure_ascii=False), file=sys.stderr)
 
@@ -224,12 +230,12 @@ for l in order:
     if a.get('iso639_3'): codes.append(f'<a href="https://iso639-3.sil.org/code/{esc(a["iso639_3"])}" rel="noopener" title="International language code (ISO 639-3)">ISO code {esc(a["iso639_3"])}</a>')
     if a.get('match') == 'unresolved': codes.append(esc(a.get('note', 'variety not stated in the credit')))
     fl = sorted(by_lang[l], key=lambda x: (x[1]['year'] or 9999, x[1]['title'].lower()))
-    items.append((l, f'<li id="{esc(key(l).replace(" ", "-"))}"><h2>{esc(l)}</h2><p class="codes">{len(fl)} film{"s" if len(fl) != 1 else ""} · {" · ".join(codes)}</p>{histogram(*decades(fl, LANG_LO), LANG_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>'))
-n_lang_films = sum(1 for e in films.values() if e['languages'])
+    items.append((l, f'<li id="{esc(key(l).replace(" ", "-"))}"><h2>{esc(l)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""} · {" · ".join(codes)}</p>{histogram(*decades(fl, LANG_LO), LANG_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>'))
+n_lang_films = works_with('languages')
 ind = [l for l in order if A.get(l, {}).get('indigenous') == 'yes']
 page('languages.html', 'Languages', f'Films on the Indigenous Cinema Atlas by the languages spoken in them, with Glottolog and ISO 639-3 codes.',
      f'<h1>Languages</h1>'
-     f'<p class="who">{len(ind)} Indigenous languages across {n_lang_films} films with a recorded language, of {WORKS:,} films on the public map. Each language links to its Glottolog entry; where a credit names a language group rather than one variety, the group is linked. Languages are recorded only as a film’s credits or synopsis state them. Updated {TODAY}.</p>'
+     f'<p class="who">{len(ind)} Indigenous languages across {n_lang_films:,} films with a recorded language, of {WORKS:,} films on the public map. Each language links to its Glottolog entry; where a credit names a language group rather than one variety, the group is linked. Languages are recorded only as a film’s credits or synopsis state them. Updated {TODAY}.</p>'
      # the index: Indigenous languages by region, then the other languages in the films; each with its count and decade strip
      + f'<div class="facet-index" data-choose="Choose a language" data-all="All languages" data-prev="Previous language" data-next="Next language">'
      + strip_key(LANG_LO)
@@ -251,12 +257,12 @@ for fam, tags in T['families'].items():
     for t in tags:
         fl = sorted(by_theme.get(t, []), key=lambda x: (x[1]['year'] or 9999, x[1]['title'].lower()))
         if not fl: continue
-        lis.append(f'<li id="{esc(key(t).replace(" ", "-"))}"><h2>{esc(t)}</h2><p class="codes">{len(fl)} film{"s" if len(fl) != 1 else ""}</p>{histogram(*decades(fl, THEME_LO), THEME_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>')
+        lis.append(f'<li id="{esc(key(t).replace(" ", "-"))}"><h2>{esc(t)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""}</p>{histogram(*decades(fl, THEME_LO), THEME_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>')
     secs.append(f'<section class="fam"><h2 style="font:400 28px/1.2 Georgia,serif">{esc(fam)}</h2><ul class="facet-list">{"".join(lis)}</ul></section>')
-n_th = sum(1 for e in films.values() if e['themes'])
+n_th = works_with('themes')
 page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 30 themes in five families, each tagged from a published synopsis.',
      f'<h1>Themes</h1>'
-     f'<p class="who">There are {n_th} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
+     f'<p class="who">There are {n_th:,} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
      # the index: the five families, each theme with its count and decade strip (facets-20261123.js turns it into one theme at a time)
      + '<div class="facet-index" data-choose="Choose a theme" data-all="All themes" data-prev="Previous theme" data-next="Next theme">' + strip_key(THEME_LO) + ''.join(
          f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(key(t).replace(" ", "-")), t, by_theme[t], THEME_LO) for t in tags if by_theme.get(t)) + '</ul></section>'

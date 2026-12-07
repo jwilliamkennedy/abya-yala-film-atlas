@@ -1149,3 +1149,16 @@ Carried to Main on the same word (beta b66f9c05): the Timeline page alone, with 
 ## Thirty-seventh promotion (7 Dec, 2:59 am)
 
 Carried to Main on John's word ("Push.", 2:58 am), beta 72a98e09: 63 directing credits from 1930 to 1953 for Wallace W. Fox and Edwin Carewe, each checked on AFI, with 61 images checked by eye; Fox's Chickasaw identity cited to Jacob Floyd, *ReFocus: The Films of Wallace Fox* (Edinburgh University Press, 2022), pp. 67–87. Held in the Queue for conflicting credits: *Sea Goin' Sheiks* and *Resurrección*. No page layout changes.
+
+**7 Dec, 3:07 am: Wallace W. Fox held.** John: "Yeah let's hold him for now", then "REmove from main and beta". Removed from Published by a `remove` row (research d4caaba); his 63 credits are back in the Queue. His filmmaker page deleted from the beta by hand, since the rebuild leaves removed pages behind.
+
+**7 Dec, 3:12 am: five fixes John sent ("do these and push beta to main").**
+1. *One film total.* The rail counted 4,496, Themes 4,557, Timeline 3,934 + 710: three ways of counting. The map's way (co-directed credits are one film) is now the only one, in `tools/pages/works.py`, used by Timeline, Themes and Languages; `check_pages.py` stops the build if the pages and the rail disagree. With Fox held the figure is 4,433: 3,813 with a year, 620 without.
+2. *The Timeline's arrows* now say what they count: "1–8 of 123 stills", beside the year's count of films.
+3. *Commas* in every count of a thousand or more (Timeline, Themes, Languages, Filmmakers A–Z).
+4. *One left edge.* Themes, Languages, Timeline, Screening, the filmmaker pages and Corrections take the column of About, Data and CARE, and Resources (one rule in `site-menu.css`). Measured at 1440 and 1100: every page's heading starts at the same place.
+5. *Decade bars* follow the square root of the count and carry their numbers, so the 1920s to 1980s can be seen beside the 2010s and 2020s.
+
+## Thirty-eighth promotion (7 Dec)
+
+Carried to Main on the same word: Fox's removal and the five fixes above.

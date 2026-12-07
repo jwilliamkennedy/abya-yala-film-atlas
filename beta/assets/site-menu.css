@@ -157,6 +157,10 @@ main .about-tabs a[aria-current=page]{color:var(--ui-ink,#14181c);box-shadow:ins
 }
 
 /* About, Data and CARE, and Resources share one column in one place, so the tabs and titles do not move between them (23 Nov 2026) */
+/* Every page with a text column (Themes, Languages, Timeline, Screening, the filmmaker pages, Corrections) starts at the
+   same left edge and runs to the same width as About, Data and CARE, and Resources (John, 7 Dec 2026). */
+body:not(.atlas-page)>main:not(.w){box-sizing:border-box;max-width:60rem;padding-top:clamp(28px,4vw,44px);padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
+html[data-rail] body:not(.atlas-page)>main:not(.w){margin-left:max(0px,min(calc((100% - 60rem) / 2),5vw));margin-right:auto}
 main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){box-sizing:border-box;max-width:60rem;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 88px;font-size:17px;line-height:1.6}
 main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h1{font:400 clamp(30px,22px + 2.1vw,42px)/1.12 var(--ui-serif,Georgia,serif);margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
 main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > nav.eyebrow.pair{min-height:38px;margin:0 0 26px}

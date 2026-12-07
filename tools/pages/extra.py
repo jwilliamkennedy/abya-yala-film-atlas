@@ -10,7 +10,7 @@ def write(name, title, desc, body):
     open(os.path.join(out, name), 'w', encoding='utf-8').write(h + '<main><script src="assets/screening.js"></script>' + body + '</main></body></html>')
 EXTRA_CSS = '''<style>.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
 .bars a{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;color:var(--muted);font-size:12px;height:100%}
-.bars a span{width:100%;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}.bars a:hover span{opacity:1}
+.bars a b{font:11px var(--sans);font-weight:400;color:var(--muted);margin-bottom:3px;font-variant-numeric:tabular-nums}.bars a span{width:100%;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}.bars a:hover span{opacity:1}
 .tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl .y{color:var(--muted);font-size:14px}.tl .t{font:400 18px/1.3 var(--serif);color:var(--ink);border:0;overflow-wrap:anywhere}.tl small{display:block;color:var(--muted);font-size:13px;grid-column:2/3}
 .scr{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:1px 10px;cursor:pointer;white-space:nowrap}.scr[aria-pressed=true]{background:var(--ui-accent,#3d6178);color:var(--ui-accent-ink,#fff)}
@@ -96,12 +96,12 @@ function candidates(i){const mine=own(i);if(mine.length>N)return mine;
 const arrange=()=>cards.slice().sort((a,b)=>(a.film?a.film.y:1e9)-(b.film?b.film.y:1e9)).forEach(c=>box.append(c.a));
 function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
   if(i!==at||from===undefined){at=i;start=0;starts=[];}else start=from;
-  out.textContent=y;count.textContent=n+(n===1?' film':' films');range.setAttribute('aria-valuetext',y+', '+count.textContent);
+  out.textContent=y;count.textContent=n.toLocaleString('en-US')+(n===1?' film':' films');range.setAttribute('aria-valuetext',y+', '+count.textContent);
   const list=candidates(i),total=own(i).length,paged=total>N;let nx=start,fails=0;
   /* the arrows step through a year that has more than eight stills */
   /* a still that fails to load leaves the year's list, so the place counts only stills that can be shown */
   const mark=()=>{if(my!==turn)return;page.hidden=!paged;if(!paged)return;const tot=own(i).length,last=Math.max(0,Math.min(Math.min(nx,list.length)-fails,tot));
-    where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot;prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
+    where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot+(tot===1?' still':' stills');prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
   mark();
   cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[nx++];mark();
       if(!f){c.a.classList.remove('on');c.a.hidden=true;c.film=null;return;}
@@ -129,18 +129,30 @@ films = []
 for r in d:
     for f in r['films']:
         films.append((f, r))
-dated_raw = [x for x in films if isinstance(x[0]['year'], int)]
-merged = {}
-for f, r in dated_raw:
-    k = (re.sub(r'[^a-z0-9]+', ' ', f['title'].lower()).strip(), f['year'])
-    if k in merged: merged[k][2].append(r)
-    else: merged[k] = (f, r, [r])
-dated = [(f, r) for f, r, _ in merged.values()]
-co = {f['id']: rs for f, r, rs in merged.values()}
+# A film is what the map's rail counts (tools/pages/works.py): co-directed credits are one film, and a film credited
+# only to a labeled non-Indigenous collaborator is not counted. Dated + undated = the rail's total (John, 7 Dec 2026).
+import works
+groups = [g for g in works.group_credits(films) if any(not works.is_collab(r) for _, r in g['credits'])]
+TOTAL = len(groups)
+assert TOTAL == works.film_total(d), (TOTAL, works.film_total(d))
+merged = []
+for g in groups:
+    if not isinstance(g['year'], int): continue
+    f, r = next(((f, r) for f, r in g['credits'] if not works.is_collab(r)), g['credits'][0])
+    if f.get('year') != g['year']: f = dict(f, year=g['year'])
+    rs = []
+    for _, x in g['credits']:
+        if not any(x['id'] == y['id'] for y in rs): rs.append(x)
+    merged.append((f, r, rs))
+dated = [(f, r) for f, r, _ in merged]
+UNDATED = TOTAL - len(dated)
+co = {f['id']: rs for f, r, rs in merged}
 decades = {}
 for f, r in dated: decades.setdefault(f['year'] // 10 * 10, []).append((f, r))
 mx = max(len(v) for v in decades.values())
-bars = ''.join(f'<a href="#d{k}" title="{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'} in the {k}s"><span style="height:{max(2, round(130 * len(decades[k]) / mx))}px"></span>{k}s</a>' for k in sorted(decades))
+# Bar heights follow the square root of the count and each bar carries its number: on a straight scale the decades
+# before the 1990s were flat lines beside the 2010s and 2020s (John, 7 Dec 2026).
+bars = ''.join(f'<a href="#d{k}" title="{len(decades[k]):,} film{'' if len(decades[k]) == 1 else 's'} in the {k}s"><b>{len(decades[k]):,}</b><span style="height:{max(3, round(112 * (len(decades[k]) / mx) ** .5))}px"></span>{k}s</a>' for k in sorted(decades))
 # Non-Indigenous collaborators carry their label beside their name (John, 1 Dec 2026); the people shown is an Indigenous co-director's.
 def is_collab(x): return str(x.get('entity') or '').lower().startswith('collaborator')
 def who(f, r):
@@ -159,10 +171,10 @@ def decade_body(items):
         return '<ol class="tl">' + ''.join(row(f, r) for f, r in items) + '</ol>'
     years = {}
     for f, r in items: years.setdefault(f['year'], []).append((f, r))
-    return ''.join(f'<details class="yr" id="y{y}"><summary>{y} <small>{len(v)} film{'' if len(v) == 1 else 's'}</small></summary><ol class="tl">' + ''.join(row(f, r) for f, r in v) + '</ol></details>' for y, v in sorted(years.items()))
-secs = ''.join(f'<details class="dec" id="d{k}"><summary><h2>{k}s <small>{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'}</small></h2></summary>' + decade_body(decades[k]) + '</details>' for k in sorted(decades))
-write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{len(dated)} dated films on the public map, by decade.',
-      EXTRA_CSS + TL_CSS + f'<h1>Timeline</h1><p class="who">{len(dated)} dated films on the public map, by decade. {len([x for x in films if not isinstance(x[0]["year"], int)])} more film credits have no year recorded yet. <a href="./?menu=more">Explore film periods on the map</a>.</p><nav class="bars" aria-label="Films per decade">{bars}</nav>' + TL_TIME + secs + TL_JS)
+    return ''.join(f'<details class="yr" id="y{y}"><summary>{y} <small>{len(v):,} film{'' if len(v) == 1 else 's'}</small></summary><ol class="tl">' + ''.join(row(f, r) for f, r in v) + '</ol></details>' for y, v in sorted(years.items()))
+secs = ''.join(f'<details class="dec" id="d{k}"><summary><h2>{k}s <small>{len(decades[k]):,} film{'' if len(decades[k]) == 1 else 's'}</small></h2></summary>' + decade_body(decades[k]) + '</details>' for k in sorted(decades))
+write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{TOTAL:,} films on the public map; {len(dated):,} have a year and are shown by decade.',
+      EXTRA_CSS + TL_CSS + f'<h1>Timeline</h1><p class="who">{TOTAL:,} films on the public map. {len(dated):,} have a year and are shown here by decade; {UNDATED:,} have no year recorded yet. <a href="./?menu=more">Explore film periods on the map</a>.</p><nav class="bars" aria-label="Films per decade">{bars}</nav>' + TL_TIME + secs + TL_JS)
 write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and saved map views from the Indigenous Cinema Atlas.', EXTRA_CSS + '''
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}
 .tabs button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}

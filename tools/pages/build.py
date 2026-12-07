@@ -151,7 +151,7 @@ blocks = ''.join(f'<h2 id="L-{k}">{k}</h2><ul class="dir">' + ''.join(
     f'<li{" class=is-collaborator" if is_collab(r) else ""} data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"]) + (" collaborator" if is_collab(r) else "")).lower())}"><a href="{esc(r["id"])}.html">{esc(r["name"])}</a><small>{f"<span class=collab>{COLLAB}</span>Works with {esc(works_with(r) or r['country'])}" if is_collab(r) else esc(r["nation"] or r["country"])} · {len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</small></li>'
     for r in letters[k]) + '</ul>' for k in order)
 makers_n = sum(1 for r in pages if not is_collab(r)); collab_n = len(pages) - makers_n
-body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n} filmmakers on the public map, each with a permanent page you can cite.'
+body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n:,} filmmakers on the public map, each with a permanent page you can cite.'
         + (f' {collab_n} {COLLAB if collab_n == 1 else "Collaborators (Non-Indigenous)"} {"is" if collab_n == 1 else "are"} also listed, labeled, and not counted.' if collab_n else '') + '</p>'
         f'<input id="q" type="search" placeholder="Find a filmmaker or people" aria-label="Find a filmmaker or people"><nav class="az" aria-label="Jump to letter">{az}</nav>{blocks}'
         '<script>(()=>{const q=document.getElementById("q");q.oninput=()=>{const t=q.value.trim().toLowerCase();for(const li of document.querySelectorAll("ul.dir li"))li.hidden=!!t&&!li.dataset.q.includes(t);'

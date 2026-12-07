@@ -15,11 +15,14 @@ JS = '''() => { const r = s => { const e = document.querySelector(s); if (!e) re
   return [Math.round(c.x), Math.round(c.y)]; };
   return { brand: r('header .brand'), nav: r('header nav.primary'), more: r('header .more-menu summary'),
            items: [...document.querySelectorAll('header nav.primary > a, header nav.primary > button')].filter(e=>!e.getAttribute('href')?.endsWith('?constellate=1')).map(e => e.textContent.trim()).join('|'),
+           total: (()=>{ const l=document.querySelector('.atlas-ledger b'); if(l) return l.textContent.trim();
+             const m=/([0-9,]+) films on the public map|of ([0-9,]+) films tagged/.exec(document.querySelector('p.who')?.textContent||''); return m?(m[1]||m[2]):''; })(),
            rail: r('#atlas-rail .rail-item[data-rail="map"]'),
            railItems: [...document.querySelectorAll('#atlas-rail .rail-item .full')].map(e => e.textContent.trim()).join('|') }; }'''
 
 async def main(base, chrome=None):
     problems = []
+    totals = {}
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': chrome} if chrome else {}), args=['--no-sandbox'])
         for w, h in WIDTHS:
@@ -46,6 +49,9 @@ async def main(base, chrome=None):
                     }""")
                     if watch['loaders'] != 1 or watch['films'] <= 0 or not watch['ordered']:
                         problems.append(f'{w}px {page}: Watch data missing, duplicated, empty or loaded after globe: {watch}')
+                # One figure for the collection on every page that states it (the map's count; tools/pages/works.py).
+                if page in ('flat.html', 'languages.html', 'themes.html', 'timeline.html') and w == WIDTHS[0][0]:
+                    totals[page] = got['total']
                 await ctx.close()
                 if errors:
                     problems.append(f'{w}px {page}: script error: {errors[0][:160]}')
@@ -98,6 +104,8 @@ async def main(base, chrome=None):
             if errors:
                 problems.append(f'{w}px public globe: script error: {errors[0][:160]}')
         await b.close()
+    if len(set(totals.values())) != 1 or '' in totals.values():
+        problems.append(f'film total differs between pages (or is missing): {totals}')
     for x in problems:
         print('PROBLEM', x)
     print(f'page check: {len(PAGES)+1} pages x {len(WIDTHS)} widths, {len(problems)} problems')
