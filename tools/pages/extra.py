@@ -17,6 +17,82 @@ EXTRA_CSS = '''<style>.bars{display:flex;align-items:flex-end;gap:6px;height:150
 #list li{grid-template-columns:28px 1fr auto}#list textarea{grid-column:2/4;width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);min-height:38px}
 .ctag{display:inline-block;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
 .mv{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}</style>'''
+# The Timeline's slider (7 Dec 2026): drag through the years that have films; eight stills from the year under the thumb stand above the list,
+# each naming its film and linking to it, as on the opening screen. Decades fold: each opens to its films. Without scripts the slider stays hidden
+# and the decades open and close on their own.
+TL_CSS = '''<style>
+.tl-time{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;margin:22px 0 10px}
+.tl-time[hidden],.tl-stills[hidden]{display:none}
+.tl-year{font:400 clamp(30px,22px + 2.1vw,42px)/1 var(--serif);min-width:2.6em;font-variant-numeric:tabular-nums}
+.tl-n{color:var(--muted);font-size:14px;white-space:nowrap}
+.tl-range{width:100%;height:44px;margin:0;accent-color:var(--atlas-select,#ad884e);cursor:pointer}
+.tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
+.tl-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px}
+main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;border-radius:10px;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transform:translateY(6px) scale(.985);transition:opacity .28s ease,transform .28s ease}
+:root main .tl-stills a.on{opacity:1;transform:none}
+:root main .tl-stills a[hidden]{display:block;visibility:hidden}
+.tl-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tl-stills span,.tl-stills span b,.tl-stills small{color:#fff}
+.tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.78));font:400 14px/1.25 var(--serif);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tl-stills span b{font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tl-stills small{display:block;margin-top:2px;font:400 11.5px/1.3 var(--sans);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-stills a:hover img,.tl-stills a:focus-visible img{transform:scale(1.03)}.tl-stills img{transition:transform .3s ease}
+@media(max-width:700px){.tl-stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tl-time{grid-template-columns:auto 1fr}.tl-n{grid-column:1/-1;grid-row:3}}
+@media(prefers-reduced-motion:reduce){:root main .tl-stills a,.tl-stills img{transition:none;transform:none}}
+.dec{border-top:1px solid var(--line)}.dec:last-of-type{border-bottom:1px solid var(--line)}
+.dec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px}
+.dec>summary::-webkit-details-marker{display:none}
+.dec>summary::before{content:"";flex:none;width:.5em;height:.5em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);opacity:.7;transition:transform .15s}
+.dec[open]>summary::before{transform:rotate(45deg)}
+.dec>summary h2{margin:0}.dec>summary:hover h2{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.dec .tl li:last-child{border-bottom:0}
+</style>'''
+TL_TIME = ('<div class="tl-time" hidden><output class="tl-year" id="tl-year" for="tl-range"></output>'
+           '<input class="tl-range" id="tl-range" type="range" min="0" max="0" step="1" value="0" aria-label="Year">'
+           '<span class="tl-n" id="tl-n"></span><div class="tl-ends"><span id="tl-first"></span><span id="tl-last"></span></div></div>'
+           '<div class="tl-stills" id="tl-stills" hidden></div>')
+TL_JS = '''<script>
+(()=>{'use strict';
+const rows=[...document.querySelectorAll('.dec ol.tl > li')];if(!rows.length)return;
+const films=rows.map(li=>{const a=li.querySelector('a.t'),b=li.querySelector('[data-screen]');
+  /* a film placed on the globe opens there, as the opening screen's stills do; any other opens on its filmmaker's page */
+  const h=('g' in li.dataset)&&b&&b.dataset.fid?'./?film='+encodeURIComponent(b.dataset.fid)+'&open=film':a.getAttribute('href');
+  return {y:+li.querySelector('.y').textContent,t:a.textContent,h,m:b?b.dataset.maker:'',src:li.dataset.img||''};});
+const byYear=new Map();for(const f of films){if(!byYear.has(f.y))byYear.set(f.y,[]);byYear.get(f.y).push(f);}
+const years=[...byYear.keys()].sort((a,b)=>a-b);if(years.length<2)return;
+const $=id=>document.getElementById(id),time=document.querySelector('.tl-time'),range=$('tl-range'),out=$('tl-year'),count=$('tl-n'),box=$('tl-stills');
+const N=8,bad=new Set();let turn=0;
+const decades=[...document.querySelectorAll('details.dec')];
+const openDecade=y=>{const id='d'+Math.floor(y/10)*10;decades.forEach(d=>{d.open=d.id===id;});};
+/* eight places, made once */
+const cards=[];for(let i=0;i<N;i++){const a=document.createElement('a'),img=new Image(),s=document.createElement('span');
+  img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';a.hidden=true;a.append(img,s);box.append(a);cards.push({a,img,s,film:null});}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* the year's own films first; a year with fewer than eight stills borrows from the nearest years */
+function candidates(i){const seen=new Set(),list=[];const take=k=>{if(k<0||k>=years.length)return;list.push(...shuffle(byYear.get(years[k]).filter(f=>f.src&&!bad.has(f.src)&&!seen.has(f.src)&&seen.add(f.src))));};
+  take(i);for(let d=1;list.length<N*2&&d<years.length;d++){take(i-d);take(i+d);}return list;}
+function show(i){const my=++turn,y=years[i],n=byYear.get(y).length;
+  out.textContent=y;count.textContent=n+(n===1?' film':' films');range.setAttribute('aria-valuetext',y+', '+count.textContent);
+  const list=candidates(i);let next=0;
+  cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[next++];
+      if(!f){c.a.classList.remove('on');c.a.hidden=true;c.film=null;return;}
+      const probe=new Image();probe.referrerPolicy='no-referrer';probe.decoding='async';
+      probe.onload=()=>{if(my!==turn)return;if(probe.naturalWidth<80){bad.add(f.src);fill();return;}
+        c.film=f;c.img.src=f.src;c.a.href=f.h;c.a.setAttribute('aria-label',f.t+(f.m?', '+f.m:'')+', '+f.y);
+        const tt=document.createElement('b'),sm=document.createElement('small');tt.textContent=f.t;sm.textContent=(f.m?f.m+' · ':'')+f.y;c.s.replaceChildren(tt,sm);
+        c.a.hidden=false;requestAnimationFrame(()=>c.a.classList.add('on'));};
+      probe.onerror=()=>{bad.add(f.src);fill();};probe.src=f.src;};
+    c.a.classList.remove('on');fill();});}
+let frame=0;range.addEventListener('input',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>show(+range.value));});
+range.addEventListener('change',()=>openDecade(years[+range.value]));
+/* a bar, or an address that names a decade, moves the slider there and opens the decade */
+const toDecade=k=>{const i=years.findIndex(y=>y>=k);if(i<0)return;range.value=i;show(i);openDecade(years[i]);};
+document.querySelectorAll('nav.bars a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toDecade(+a.getAttribute('href').slice(2));try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}}));
+range.max=years.length-1;range.value=years.length-1;$('tl-first').textContent=years[0];$('tl-last').textContent=years[years.length-1];
+time.hidden=false;box.hidden=false;
+const m=/^#d(\\d{4})$/.exec(location.hash);if(m)toDecade(+m[1]);else show(years.length-1);
+})();
+</script>'''
 films = []
 for r in d:
     for f in r['films']:
@@ -39,12 +115,14 @@ def who(f, r):
     rs = co.get(f['id'], [r]); named = next((x for x in rs if not is_collab(x) and x['nation']), None)
     return ', '.join(esc(x['name']) + (' <span class="ctag">Collaborator (Non-Indigenous)</span>' if is_collab(x) else '') for x in rs) + (' · ' + esc(named['nation'].split(';')[0]) if named else '')
 def row(f, r):
-    return (f'<li><span class="y">{f["year"]}</span><span><a class="t" href="maker/{esc(r["id"])}.html#{esc(f["id"])}">{esc(f["title"])}</a>'
+    img = next((x.get('image') for x in [f] if x.get('image')), '')
+    placed = any(x.get('lands') for x in co.get(f['id'], [r]))   # on the globe: its still opens the film there
+    return (f'<li{(' data-img="' + esc(img) + '"') if img else ''}{' data-g' if placed else ''}><span class="y">{f["year"]}</span><span><a class="t" href="maker/{esc(r["id"])}.html#{esc(f["id"])}">{esc(f["title"])}</a>'
             f'<small>{who(f, r)}</small></span>'
             f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{f["year"]}" data-maker="{esc(", ".join(x["name"] for x in co.get(f["id"], [r])))}" data-page="maker/{esc(r["id"])}.html#{esc(f["id"])}" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button></li>')
-secs = ''.join(f'<h2 id="d{k}">{k}s <small>{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'}</small></h2><ol class="tl">' + ''.join(row(f, r) for f, r in sorted(decades[k], key=lambda x: (x[0]['year'], x[0]['title'].lower()))) + '</ol>' for k in sorted(decades))
+secs = ''.join(f'<details class="dec" id="d{k}"><summary><h2>{k}s <small>{len(decades[k])} film{'' if len(decades[k]) == 1 else 's'}</small></h2></summary><ol class="tl">' + ''.join(row(f, r) for f, r in sorted(decades[k], key=lambda x: (x[0]['year'], x[0]['title'].lower()))) + '</ol></details>' for k in sorted(decades))
 write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{len(dated)} dated films on the public map, by decade.',
-      EXTRA_CSS + f'<h1>Timeline</h1><p class="who">{len(dated)} dated films on the public map, by decade. {len([x for x in films if not isinstance(x[0]["year"], int)])} more film credits have no year recorded yet. <a href="./?menu=more">Explore film periods on the map</a>.</p><nav class="bars" aria-label="Films per decade">{bars}</nav>{secs}')
+      EXTRA_CSS + TL_CSS + f'<h1>Timeline</h1><p class="who">{len(dated)} dated films on the public map, by decade. {len([x for x in films if not isinstance(x[0]["year"], int)])} more film credits have no year recorded yet. <a href="./?menu=more">Explore film periods on the map</a>.</p><nav class="bars" aria-label="Films per decade">{bars}</nav>' + TL_TIME + secs + TL_JS)
 write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and saved map views from the Indigenous Cinema Atlas.', EXTRA_CSS + '''
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}
 .tabs button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
