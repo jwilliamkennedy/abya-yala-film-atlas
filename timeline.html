@@ -126,7 +126,10 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 function own(i){if(!order.has(i)){const all=byYear.get(years[i]).filter(f=>f.src);order.set(i,shuffle(all.filter(f=>f.w)).concat(shuffle(all.filter(f=>!f.w))));}return order.get(i).filter(f=>!bad.has(f.src));}
 function candidates(i){const mine=own(i);if(mine.length>N)return mine;
   const seen=new Set(mine.map(f=>f.src)),list=mine.slice();const take=k=>{if(k<0||k>=years.length)return;list.push(...own(k).filter(f=>!seen.has(f.src)&&seen.add(f.src)));};
-  for(let d=1;list.length<N*2&&d<years.length;d++){take(i-d);take(i+d);}return list;}
+  for(let d=1;list.length<N*2&&d<years.length;d++){take(i-d);take(i+d);}
+  /* borrowed stills stand in the order of their years, earliest first */
+  return list.slice(0,N).sort((a,b)=>a.y-b.y).concat(list.slice(N));}
+const arrange=()=>cards.slice().sort((a,b)=>(a.film?a.film.y:1e9)-(b.film?b.film.y:1e9)).forEach(c=>box.append(c.a));
 function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
   if(i!==at||from===undefined){at=i;start=0;starts=[];}else start=from;
   out.textContent=y;count.textContent=n+(n===1?' film':' films');range.setAttribute('aria-valuetext',y+', '+count.textContent);
@@ -142,9 +145,9 @@ function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
       probe.onload=()=>{if(my!==turn)return;if(probe.naturalWidth<80){bad.add(f.src);fails++;fill();return;}
         c.film=f;c.img.src=f.src;c.a.href=f.h;c.a.classList.toggle('w',f.w);c.a.setAttribute('aria-label',f.t+(f.m?', '+f.m:'')+', '+f.y+(f.w?', can be watched online':''));
         const tt=document.createElement('b'),sm=document.createElement('small');tt.textContent=f.t;sm.textContent=(f.m?f.m+' · ':'')+f.y;c.s.replaceChildren(tt,sm);
-        c.a.hidden=false;requestAnimationFrame(()=>c.a.classList.add('on'));};
+        c.a.hidden=false;arrange();requestAnimationFrame(()=>c.a.classList.add('on'));};
       probe.onerror=()=>{bad.add(f.src);if(my===turn){fails++;fill();}};probe.src=f.src;};
-    c.a.classList.remove('on');fill();});}
+    c.a.classList.remove('on');c.film=null;fill();});}
 let frame=0;range.addEventListener('input',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>show(+range.value));});
 range.addEventListener('change',()=>openDecade(years[+range.value]));
 next.addEventListener('click',()=>{starts.push(start);show(at,+next.dataset.to||start+N);});
