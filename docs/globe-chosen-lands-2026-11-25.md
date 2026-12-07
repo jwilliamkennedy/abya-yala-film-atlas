@@ -1063,3 +1063,15 @@ Checked: page check locally (13 pages, 3 widths, 0 problems); no script error an
 John, 12:41 am, on the restamped pages: "No its fine. Accepted. Push to main." Carried to Main (beta c5855288): the About page's reading width, type sizes, phone contents bar, linked Works Cited and image margins; the three About tabs as words (`assets/site-menu.css`), with that stylesheet's version on every page. No data.
 
 Checked before: Globe acceptance, Globe terrain and discovery and Queue validation passed on c5855288; the page check passed locally (13 pages, 3 widths, 0 problems). The hosted Site check on c5855288 had not finished.
+
+## About page: menus that open, and the tabs on the .org (7 Dec, 1:05 am)
+
+John, 12:41 am: "I still think the page needs some menus with drop down arrows or some toggle feature of a kind?"; 12:55 am, on the proposals and on the tabs: "Yes fix the tabs and others. Ensure Main is working."
+
+- **Tabs on the .org (beta and Main).** The .org serves `/about`, `/data` and `/resources` without `.html`, and `assets/site-menu.js` built the three tabs only for addresses ending in `.html`; the .org showed the older two-word strip, with no tab for Data and CARE. The script now reads an address without an extension as its `.html` page. Its version restamped on every page (`tools/pages/nav.py beta`), version stamp only.
+- **Contents bar (beta only).** "Ethics" and "Status and Goals" carry an arrow and open a list of their parts (five; three, Works Cited among them); a second press, Escape, a press elsewhere or a choice closes it. Without scripts the two words are still links to their sections. The row of small links under the Ethics heading is gone.
+- **Long-Term Goals (beta only).** Seven names, each opening to its paragraph.
+- **Works Cited (beta only).** Folded, with its count; an address or a menu choice that points inside opens it.
+- Not built: "In practice" as a fold.
+
+Checked: page check locally (13 pages, 3 widths, 0 problems); the menus, a goal and Works Cited opened and closed in a local browser at desktop and phone widths with no script error.
