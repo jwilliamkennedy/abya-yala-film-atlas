@@ -38,6 +38,7 @@
 (function(){
   var pages=[['about.html','About'],['data.html','Data and CARE'],['resources.html','Resources']];
   var here=location.pathname.split('/').pop()||'index.html';
+  if(here.indexOf('.')<0)here+='.html'; /* the .org serves /about for about.html */
   if(!pages.some(function(p){return p[0]===here;}))return;
   function start(){
     var main=document.querySelector('main');if(!main||document.querySelector('.about-tabs'))return;
