@@ -100,6 +100,9 @@ main>p,main>h2,main>h3,main>ul.practice,main>ul.cited,main>nav.subcontents{max-w
 /* menus that open: two in the contents bar; the goals and Works Cited fold */
 .contents-wrap{position:relative;margin:0 0 clamp(36px,5vw,52px)}
 .contents-wrap .contents{margin:0}
+/* the bar stays with the reader at every width; a gold thread along its foot shows how far down the page they are */
+@media(max-width:900px){.contents-wrap{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line);margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px)}}
+.contents-wrap::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--read,0)*100%);background:var(--atlas-select,#ad884e);pointer-events:none}
 :root main nav.contents a.has-drop::after,.goal>summary::before,.fold>summary h2::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
 :root main nav.contents a.has-drop::after{margin:0 0 .22em .5em;opacity:.7}
 :root main nav.contents a.has-drop[aria-expanded="true"]{color:var(--ink)}
@@ -122,7 +125,7 @@ main>details{max-width:45rem}
 .fold>summary h2 .count{font:400 .5em/1 var(--ui-sans,system-ui,sans-serif);color:var(--muted)}
 .fold>summary h2::after{align-self:center;margin-left:.3em;font-size:.6em;opacity:.7}
 .fold[open]>summary h2::after{transform:rotate(225deg)}
-@media(max-width:600px){.drop{left:0!important;right:0;min-width:0}:root main .drop a{min-height:44px}}
+@media(max-width:600px){.drop{left:16px!important;right:16px;min-width:0}:root main .drop a{min-height:44px}}
 .lede-2+.lede-2{font-size:.86em;margin-top:-14px}
 .person .role,.land-band figcaption{font-size:12px}
 main strong{font-weight:600}
@@ -301,7 +304,8 @@ document.querySelectorAll('.person').forEach(p=>{const b=p.querySelector('.bio')
  const openFor=()=>{const d=location.hash&&document.querySelector(location.hash);const f=d&&d.closest('details');if(f)f.open=true;};openFor();addEventListener('hashchange',openFor);})();
 // The contents bar marks the section being read.
 (()=>{const links=[...document.querySelectorAll('nav.contents a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- const mark=()=>{let cur=null;for(const h of secs){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));};
+ const mark=()=>{let cur=null;for(const h of secs){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));
+  const w=document.querySelector('.contents-wrap'),d=document.documentElement;if(w)w.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,d.scrollHeight-innerHeight))).toFixed(4));};
  addEventListener('scroll',mark,{passive:true});mark();})();
 </script>
 </body>

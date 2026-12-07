@@ -1079,3 +1079,5 @@ Checked: page check locally (13 pages, 3 widths, 0 problems); the menus, a goal 
 **Carried to Main, 1:06 am (beta 61d00c39):** the tab script and its version on every page. Main's About page keeps its text and layout; the menus and folds wait on John's look at the beta.
 
 **7 Dec, 1:08 am (beta only).** John, on the contents bar: "That should be a bit larger." Its words are 16px (15px on phones) from 14px, with wider gaps; the lists it opens are 15.5px.
+
+**7 Dec, 1:12 am (beta only).** John, asked whether to hold the contents bar in place on phones too: "Fine show me". The bar now stays at the top at every width (it did only beside the left rail), and a one-pixel gold thread along its foot grows with the reader's place on the page; it moves only as the reader scrolls. Checked locally at desktop and phone widths: page check 0 problems, no script error, the Ethics menu opens under the held bar.
