@@ -94,6 +94,27 @@ h3{margin:28px 0 8px}
 :root[data-rail] .contents{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line)}
 h2,h3{scroll-margin-top:72px}
 :root main nav.contents a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
+/* 7 Dec: a reading measure for the text; type no smaller than 12px; room around the photograph; phone targets */
+main>p,main>h2,main>h3,main>ul.practice,main>ul.cited,main>nav.subcontents{max-width:45rem}
+.person .bio{max-width:40rem}
+.lede-2+.lede-2{font-size:.86em;margin-top:-14px}
+.person .role,.land-band figcaption{font-size:12px}
+main strong{font-weight:600}
+.land-band{margin:16px 0 36px}
+#zazil-collins .portrait img{transform:scale(1.45);transform-origin:46% 46%}
+:root main .cited a{color:inherit;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);overflow-wrap:anywhere}
+:root main .cited a:hover{border-bottom-color:var(--ink)}
+@media(max-width:600px){
+ .contents{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+ .contents::-webkit-scrollbar{display:none}
+ .contents a{flex:none}
+ :root main nav.contents a,:root main nav.subcontents a{padding:15px 0}
+ .person .more{min-height:44px}
+ .land-band{aspect-ratio:auto;overflow:visible;background:none;margin:8px 0 22px;border-radius:0}
+ .land-band img{height:auto;aspect-ratio:2/1;border-radius:12px}
+ .land-band figcaption{position:static;width:auto;margin:6px 0 0;padding:0;background:none;border-radius:0;color:var(--muted);font-size:12px}
+ :root main .land-band figcaption a{color:var(--muted)!important;-webkit-text-fill-color:currentColor;border-bottom-color:var(--line)}
+}
 </style>
 <script defer src="assets/counter.js"></script>
 <style id="site-nav-css">
@@ -119,7 +140,7 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=a6757a02"><script defer src="assets/site-menu.js?v=3ce4d36d"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=0d167163"><script defer src="assets/site-menu.js?v=3ce4d36d"></script><script defer src="i18n-20261107.js?v=078cefbf"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=eb897932"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=f3f7487b"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
 </head>
@@ -217,14 +238,14 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 
 <h2 id="works-cited">Works Cited</h2>
 <ul class="cited">
-<li>Andersen, Chris. “Critical Indigenous Studies: From Difference to Density.” <i>Cultural Studies Review</i>, vol. 15, no. 2, 2009, https://doi.org/10.5130/csr.v15i2.2039.</li>
+<li>Andersen, Chris. “Critical Indigenous Studies: From Difference to Density.” <i>Cultural Studies Review</i>, vol. 15, no. 2, 2009, <a href="https://doi.org/10.5130/csr.v15i2.2039">https://doi.org/10.5130/csr.v15i2.2039 ↗</a>.</li>
 <li>Byrd, Jodi A. <i>The Transit of Empire: Indigenous Critiques of Colonialism</i>. University of Minnesota Press, 2011.</li>
-<li>Carroll, Stephanie Russo, et al. “The CARE Principles for Indigenous Data Governance.” <i>Data Science Journal</i>, vol. 19, no. 1, 2020, https://doi.org/10.5334/dsj-2020-043.</li>
-<li>Global Indigenous Data Alliance. “CARE Principles for Indigenous Data Governance.” 2019, https://www.gida-global.org/care.</li>
+<li>Carroll, Stephanie Russo, et al. “The CARE Principles for Indigenous Data Governance.” <i>Data Science Journal</i>, vol. 19, no. 1, 2020, <a href="https://doi.org/10.5334/dsj-2020-043">https://doi.org/10.5334/dsj-2020-043 ↗</a>.</li>
+<li>Global Indigenous Data Alliance. “CARE Principles for Indigenous Data Governance.” 2019, <a href="https://www.gida-global.org/care">https://www.gida-global.org/care ↗</a>.</li>
 <li>Harjo, Sterlin, and Taika Waititi, creators. <i>Reservation Dogs</i>. FX, 2021–2023.</li>
 <li>Madarieta, Ethan. <i>Land’s Language: On Mapuche Memory, Translation, and the Territorial Aporia</i>. Northwestern University Press, 2026.</li>
-<li>Picq, Manuela L. “Indigeneity as Political Category.” <i>Public Humanities</i>, vol. 2, 2026, https://doi.org/10.1017/pub.2026.10288.</li>
-<li>Storfjell, Troy (@storfjta). “Indigeneity is an analytic, not an identity.” X, 19 January 2021, https://x.com/storfjta/status/1351770335851364352.</li>
+<li>Picq, Manuela L. “Indigeneity as Political Category.” <i>Public Humanities</i>, vol. 2, 2026, <a href="https://doi.org/10.1017/pub.2026.10288">https://doi.org/10.1017/pub.2026.10288 ↗</a>.</li>
+<li>Storfjell, Troy (@storfjta). “Indigeneity is an analytic, not an identity.” X, 19 January 2021, <a href="https://x.com/storfjta/status/1351770335851364352">https://x.com/storfjta/status/1351770335851364352 ↗</a>.</li>
 </ul>
 <p class="small">More books, festivals, and archives are on the <a href="resources.html">Resources</a> page.</p>
 

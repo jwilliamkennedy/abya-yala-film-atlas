@@ -1044,3 +1044,16 @@ John, 12:02 am: "Push all these fixes to the beta; then push to main." Carried t
 Checked before: the page check passed locally on the restructured page (13 pages, 3 widths, 0 problems).
 
 **7 Dec, 12:26 am (beta and Main).** Resources page: "The Atlas is a finding aid" ("discovery aid" out). John, 12:17 am, asked whether to change it on both: "Check pushes are live first. Then yes". Checked first: Site check passed on 4336202; the beta's About and Data pages and the .org's About and Data pages opened in Chrome with the new text.
+
+## About page: type, menus and images (7 Dec, 12:40 am; beta only)
+
+John, 12:29 am: "examine font size and menu layout and interface on about page ... and image margins"; on eleven proposals, 12:32 am: "Do them all."
+
+- **Reading width.** The text (paragraphs, headings, lists, Works Cited) holds to 45rem, about 73 characters a line at desktop from 88; the photograph, the contents bar and the Team cards keep the full column; bios hold to 40rem inside their cards.
+- **Type.** The Landback line at the size of the page's small print; role labels and the photograph's caption at 12px (from 11.5 and 10.5); bold run-in heads at weight 600.
+- **Tabs.** About, Data and CARE, Resources as words with the contents bar's underline, not pills (`assets/site-menu.css`; `tools/pages/nav.py beta` restamped its version on every page, 1,957 pages, version stamp only).
+- **Phone.** The contents bar is one row that scrolls sideways, fading at the right; the contents links, the Ethics links and "More" are 44px tall; the photograph's caption sits under the photograph as plain text.
+- **Works Cited.** The five addresses are links.
+- **Images.** More room between the title and the photograph and below it; Zazil Collins's portrait drawn in on her face.
+
+Checked: page check locally (13 pages, 3 widths, 0 problems); no script error and nothing wider than the screen at desktop or phone width; looked at in screenshots at both.
