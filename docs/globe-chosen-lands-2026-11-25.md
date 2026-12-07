@@ -1013,3 +1013,5 @@ John, 11:32 pm: "push it and the othera to beta and main". Carried to Main: the 
 ## Thirty-first promotion (6 Dec, 11:47 pm)
 
 Carried to Main on the same word: the About page alone (beta 63e5bdad). No other file on the beta differs from Main; no data.
+
+**Same night, 11:52 pm (beta only).** John, 11:49 pm, on fourteen more: "Fine. These are mostly taste. But 14 is bad. Communities and creators will decide". Thirteen applied as shown to him. In Preservation, only the last sentence changed, in his words: "Communities and creators will decide how their cultural materials circulate, are described, and are preserved." Not on Main.
