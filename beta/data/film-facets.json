@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-07",
  "license": "See data.html",
- "films_on_public_map": 4705,
- "film_entries": 4705,
+ "films_on_public_map": 4702,
+ "film_entries": 4702,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -58528,28 +58528,6 @@
    "form": null,
    "length": null
   },
-  "NEW-b07ea294228b-WORK-1": {
-   "title": "On the Boat",
-   "year": null,
-   "makers": [
-    {
-     "id": "NEW-b07ea294228b",
-     "name": "Rochelle Smallwood"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Linguistic Preservation",
-    "Kinship"
-   ],
-   "primary_theme": "Linguistic Preservation",
-   "families": [
-    "Knowledge and Continuity",
-    "Lives and Relations"
-   ],
-   "form": null,
-   "length": "Short"
-  },
   "NEW-5746f6e4ef72-WORK-1": {
    "title": "We Arrive With Fire | Ne-kah Nuue’m Mehl Mech",
    "year": null,
@@ -78709,26 +78687,6 @@
    ],
    "form": "Fiction",
    "length": null
-  },
-  "Q20261124-97-F1": {
-   "title": "Tomena",
-   "year": 2019,
-   "makers": [
-    {
-     "id": "Q20261124-97",
-     "name": "Gary Medina Cook"
-    }
-   ],
-   "languages": [],
-   "themes": [
-    "Music and Performance"
-   ],
-   "primary_theme": "Music and Performance",
-   "families": [
-    "Expression and Representation"
-   ],
-   "form": "Fiction",
-   "length": "Short"
   },
   "QM-eb80bb7374-M1": {
    "title": "Quando os Maíra’yr Criaram a Noite",
@@ -102054,22 +102012,6 @@
    "form": "Documentary",
    "length": "Short"
   },
-  "Q20261205-127-F1": {
-   "title": "Variz",
-   "year": 2024,
-   "makers": [
-    {
-     "id": "Q20261205-127",
-     "name": "Bismark Karuá Tapuia-Tarairiú"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": "Documentary",
-   "length": "Short"
-  },
   "Q20261205-128-F1": {
    "title": "Corraveara",
    "year": null,
@@ -104342,10 +104284,6 @@
     {
      "id": "Q20261205-60",
      "name": "Aníbal Perez Cardona"
-    },
-    {
-     "id": "Q20261205-62",
-     "name": "Fábio de Oliveira"
     },
     {
      "id": "Q20261205-61",
