@@ -1036,3 +1036,9 @@ Checked: the page check passed locally (13 pages, 3 widths, 0 problems); no scri
 **7 Dec, 12:04 am (beta only).** John, on a final pass of eight: "Apply." "This work is ongoing" (the sentence had lost its referent in the move); "The Atlas lets you explore"; "It proceeds on the view"; "Each record is linked to its sources. A film's themes are drawn from"; "It does not claim to represent cultural knowledge"; in Project Status, the sentence on voluntary participation before the one on endorsement; a serial comma in the closing link; the footer date, December 7.
 
 **7 Dec, 12:05 am.** Data page: "The Atlas therefore distinguishes citation from determination" ("discovery" out, on John's ruling against discovery language; John: "Fine").
+
+## Thirty-second promotion (7 Dec, 12:07 am)
+
+John, 12:02 am: "Push all these fixes to the beta; then push to main." Carried to Main (beta 9995b6e6): the About page (the thirteen trims and his sentence on who decides preservation; the restructure; the Use of AI sentence on removal, out; the final eight) and the Data page ("citation from determination"). No other page differs; the data files are the same apart from line endings.
+
+Checked before: the page check passed locally on the restructured page (13 pages, 3 widths, 0 problems).
