@@ -1057,3 +1057,9 @@ John, 12:29 am: "examine font size and menu layout and interface on about page .
 - **Images.** More room between the title and the photograph and below it; Zazil Collins's portrait drawn in on her face.
 
 Checked: page check locally (13 pages, 3 widths, 0 problems); no script error and nothing wider than the screen at desktop or phone width; looked at in screenshots at both.
+
+## Thirty-third promotion (7 Dec, 12:50 am)
+
+John, 12:41 am, on the restamped pages: "No its fine. Accepted. Push to main." Carried to Main (beta c5855288): the About page's reading width, type sizes, phone contents bar, linked Works Cited and image margins; the three About tabs as words (`assets/site-menu.css`), with that stylesheet's version on every page. No data.
+
+Checked before: Globe acceptance, Globe terrain and discovery and Queue validation passed on c5855288; the page check passed locally (13 pages, 3 widths, 0 problems). The hosted Site check on c5855288 had not finished.
