@@ -1032,3 +1032,5 @@ John, 11:49 pm: "Come back and propose deletions, trims, sub-menu condensing pos
 Checked: the page check passed locally (13 pages, 3 widths, 0 problems); no script error at desktop or phone width; the phone page is no wider than before.
 
 **7 Dec, 12:01 am (beta only).** John, on the Use of AI sentence offering removal to those who do not want their information handled by AI: "I dont think it needs that. It reads like a problem where none is". The sentence is out.
+
+**7 Dec, 12:04 am (beta only).** John, on a final pass of eight: "Apply." "This work is ongoing" (the sentence had lost its referent in the move); "The Atlas lets you explore"; "It proceeds on the view"; "Each record is linked to its sources. A film's themes are drawn from"; "It does not claim to represent cultural knowledge"; in Project Status, the sentence on voluntary participation before the one on endorsement; a serial comma in the closing link; the footer date, December 7.
