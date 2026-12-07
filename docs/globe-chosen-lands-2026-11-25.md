@@ -960,3 +960,11 @@ John, 6:30 pm: "assign agents to look for other fraught claims and tribal format
 Carried to Main: the data only (no code changed since the twenty-sixth promotion). The Queue review of 6 Dec (research dbce65c, fcd8f34: 21 credits added, 314 corrected, 1 removed); John's removals that evening (the four Taíno and two Lumbee records the review had re-added, 42c6645; Gary Medina Cook, Rochelle Smallwood and the two Tapuia records, with Mike MacDonald recorded as Mi'kmaw, 7fa4b2d); the filmmaker pages those removals left behind. Net since the twenty-sixth: 15 credits added, 317 corrected, 11 removed.
 
 Checked before: Site check passed on 39fd932 (beta); Globe acceptance, Globe terrain and discovery and Queue validation passed on c7b1c5f; no root page names the beta's address. The audit's findings (133, none acted on) are in the project doc `claude/fraught-claims-audit-2026-12-06.md`.
+
+## Twenty-eighth promotion (6 Dec, evening)
+
+John, 6:57 pm, on the audit of fraught claims: "No BC Metis. None of those 6. Correct for Maya (in Yucatan). Should just be Maya. Move to queue the 96. Implement others as yo usee fit." 7:07 pm, asked whether to push the beta to Main: "Yes."
+
+Carried to Main: data only (research a69a0f9, beta e6ec609 and e9d533c). 94 filmmakers off the atlas: the six the audit suggested, Kaayla Whachell (BC Métis Federation), and 87 unverified records moved to the Queue until a source names the person's own people; 19 records corrected (Jaime Magaña Caamal now "Maya"); their filmmaker pages removed. The audit and the decisions are in the project doc `claude/fraught-claims-audit-2026-12-06.md`.
+
+Checked before: Site check, Globe acceptance, Globe terrain and discovery and Queue validation passed on e6ec609; no root page names the beta's address.
