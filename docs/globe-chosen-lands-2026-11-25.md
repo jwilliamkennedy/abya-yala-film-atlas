@@ -1077,3 +1077,5 @@ John, 12:41 am: "I still think the page needs some menus with drop down arrows o
 Checked: page check locally (13 pages, 3 widths, 0 problems); the menus, a goal and Works Cited opened and closed in a local browser at desktop and phone widths with no script error.
 
 **Carried to Main, 1:06 am (beta 61d00c39):** the tab script and its version on every page. Main's About page keeps its text and layout; the menus and folds wait on John's look at the beta.
+
+**7 Dec, 1:08 am (beta only).** John, on the contents bar: "That should be a bit larger." Its words are 16px (15px on phones) from 14px, with wider gaps; the lists it opens are 15.5px.
