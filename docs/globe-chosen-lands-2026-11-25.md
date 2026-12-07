@@ -1145,3 +1145,7 @@ Checked before: locally as recorded above; on the hosted beta in Chrome, at 1922
 ## Thirty-sixth promotion (7 Dec, 2:34 am)
 
 Carried to Main on the same word (beta b66f9c05): the Timeline page alone, with borrowed stills in the order of their years. No other page differs; no data.
+
+## Thirty-seventh promotion (7 Dec, 2:59 am)
+
+Carried to Main on John's word ("Push.", 2:58 am), beta 72a98e09: 63 directing credits from 1930 to 1953 for Wallace W. Fox and Edwin Carewe, each checked on AFI, with 61 images checked by eye; Fox's Chickasaw identity cited to Jacob Floyd, *ReFocus: The Films of Wallace Fox* (Edinburgh University Press, 2022), pp. 67–87. Held in the Queue for conflicting credits: *Sea Goin' Sheiks* and *Resurrección*. No page layout changes.
