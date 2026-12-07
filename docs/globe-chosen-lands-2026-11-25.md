@@ -1133,3 +1133,9 @@ Checked locally (images stood in for, since the test browser has no outside netw
 - **Stills.** In each year, films with a watch link come first (1,335 dated films have one), in a new order each visit, then the rest; a watchable still carries a small play mark and says so to screen readers.
 - **Years.** A decade with more than 100 films (`BY_YEAR_OVER` in `tools/pages/extra.py`: the 1990s, 2000s, 2010s and 2020s) opens to its years, each a row with an arrow and a count that opens to its films: 37 year rows. Letting go of the slider opens that year's row as well as its decade. An address ending in a year (`#y2019`) opens it.
 - Checked locally at desktop and phone widths: watchable films filled the first four pages of 2016; the year rows open and close, with and without scripts; the Screening list button inside a year row works; page check 0 problems; no script error.
+
+## Thirty-fifth promotion (7 Dec, 2:33 am)
+
+John, 2:15 am: "Then test; then push to main". Carried to Main (beta cd6947f3): the Timeline's year slider, its eight stills with watchable films first, the arrows through a year's stills, decades that fold and the large ones folding by year; and the text pages' column at its middle width (864px), with the stylesheet's version on every page. No data.
+
+Checked before: locally as recorded above; on the hosted beta in Chrome, at 1922, 1972, 1994, 2016 and 2026, eight stills shown and all eight images loaded, the decade and year rows opening with the slider, 37 year rows.
