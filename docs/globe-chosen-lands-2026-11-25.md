@@ -1162,3 +1162,13 @@ Carried to Main on John's word ("Push.", 2:58 am), beta 72a98e09: 63 directing c
 ## Thirty-eighth promotion (7 Dec)
 
 Carried to Main on the same word: Fox's removal and the five fixes above.
+
+## Where you are, New, and Print (7 Dec, evening; beta only)
+
+From the 2025 CaGIS map competition's Best of Show (the Atlas of Ungulate Migration), at John's request ("do 2").
+
+- **Where you are** (`assets/globe-locator.js`): once the whole Earth is out of view, a small globe (112px, on a paper ring) sits at the upper right under the bar, or under the theme's key when one is on. It turns with the view; a gold frame is the part of the Earth on screen (measured from the map: `AtlasGlobe.screenGlobe`); the chosen land is a gold point; with a theme on, its lands are small lights. Pressing it returns to the whole Earth over the same place (`AtlasGlobe.showEarth`). Hidden while a menu, a film or Connect is open, and below 761px.
+- **New** (`assets/atlas-new.js`): thumbnails of films first seen on the atlas in the past seven days carry a small "New" label. The dates are in `beta/data/first-seen.json`, kept by `tools/atlas/first_seen.py`, which `tools/rebuild_pages.sh` now runs after `build.py`. A new film id whose title was already on the beta keeps the earlier date (co-directed merges). Seeded from the history of `beta/atlas-data.js`; films on the first recorded beta carry 2026-11-08.
+- **What's new** card at the lower left while no land is open: the week's dates, the count of films and filmmakers first seen in it, and four stills (newest days first, watchable films first) that open their film (`AtlasGlobe.openFilm`). It steps aside for the film panel, the guide, menus, a film and Connect; × hides it until newer films arrive (`atlas-new-seen`).
+- **Print** in an open film's card: one page with the still, the card's words, the themes, the address that opens the film again (`?film=…&open=film`) and the date.
+- Styles in `assets/globe-extras.css`; new interface words have Spanish, Portuguese and French rows.

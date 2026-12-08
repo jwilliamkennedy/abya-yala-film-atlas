@@ -412,7 +412,13 @@ const T=[
  ["Filmmakers", "Cineastas", "Cineastas", "Cinéastes"],
  ["Enter", "Entrar", "Entrar", "Entrer"],
  ["films", "películas", "filmes", "films"],
- ["filmmakers", "cineastas", "cineastas", "cinéastes"]
+ ["filmmakers", "cineastas", "cineastas", "cinéastes"],
+ ["What’s new", "Novedades", "Novidades", "Nouveautés"],
+ ["New", "Nuevo", "Novo", "Nouveau"],
+ ["First on the Atlas this week", "Primera vez en el Atlas esta semana", "Primeira vez no Atlas esta semana", "Première fois sur l’Atlas cette semaine"],
+ ["Print", "Imprimir", "Imprimir", "Imprimer"],
+ ["Print this film as one page", "Imprimir esta película en una página", "Imprimir este filme em uma página", "Imprimer ce film sur une page"],
+ ["Where you are on the Earth. Press to see the whole Earth.", "Dónde está en la Tierra. Pulse para ver toda la Tierra.", "Onde você está na Terra. Toque para ver a Terra inteira.", "Où vous êtes sur la Terre. Appuyez pour voir toute la Terre."]
 ];
 const IDX={es:1,pt:2,fr:3};
 const DICT={};for(const row of T)DICT[row[0]]=row;

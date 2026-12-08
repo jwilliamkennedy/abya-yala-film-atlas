@@ -8,6 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 BASE=https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta
 python3 tools/atlas/build.py "$1" "$2"
+python3 tools/atlas/first_seen.py beta   # when each film first appeared: the map's New marks
 python3 tools/pages/dump.py "$3" tools/pages/public.json ${4:-}
 python3 tools/pages/build.py tools/pages/public.json beta "$BASE"
 python3 tools/pages/extra.py tools/pages/public.json beta
