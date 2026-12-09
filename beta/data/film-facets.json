@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-09",
  "license": "See data.html",
- "films_on_public_map": 4474,
- "film_entries": 4535,
+ "films_on_public_map": 4541,
+ "film_entries": 4604,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -8763,6 +8763,22 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261209-71022-F1": {
+   "title": "Piluk",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "DIR-0086",
+     "name": "Elisapie"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "RESEARCH-FILM-20261031-800-0014": {
    "title": "Bihttoš (Rebel)",
    "year": 2014,
@@ -8998,6 +9014,102 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261209-71024-F1": {
+   "title": "Other Side of the 49th",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71025-F1": {
+   "title": "Illusion Delusion",
+   "year": 2015,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71026-F1": {
+   "title": "Lifer",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71027-F1": {
+   "title": "Trafficking",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71028-F1": {
+   "title": "Walk to the Beat of the Drum",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71029-F1": {
+   "title": "Reclaim(ed)",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "DIR-0088",
+     "name": "Ervin Chartrand"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
   },
   "FILM-0075": {
    "title": "Rosie",
@@ -33382,6 +33494,134 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71001-F1": {
+   "title": "Lily Gladstone: Far Out There",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261209-71002-F1": {
+   "title": "Ok Breathe Auralee",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71003-F1": {
+   "title": "The Indigenoid",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71004-F1": {
+   "title": "Continental Divide",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71005-F1": {
+   "title": "Undertow",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71006-F1": {
+   "title": "Bella Vista",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
+  },
+  "Q20261209-71007-F1": {
+   "title": "Culture Within the Ice",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71008-F1": {
+   "title": "Fire Season",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-bf34d84a3c19",
+     "name": "Brooke Pepion Swaney"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "NEW-ec378ac9f637-WORK-1": {
    "title": "Kin",
    "year": 2023,
@@ -34345,6 +34585,86 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71009-F1": {
+   "title": "The Bannocking",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-da58b683f110",
+     "name": "Damien Eagle Bear"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261209-71010-F1": {
+   "title": "Is That One of Your Jokes",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "NEW-da58b683f110",
+     "name": "Damien Eagle Bear"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71011-F1": {
+   "title": "Napi",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-da58b683f110",
+     "name": "Damien Eagle Bear"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71012-F1": {
+   "title": "Pwi'napsii",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-da58b683f110",
+     "name": "Damien Eagle Bear"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71013-F1": {
+   "title": "Beyond the Reach of Law & Order",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "NEW-da58b683f110",
+     "name": "Damien Eagle Bear"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "NEW-5ba881030fa8-WORK-1": {
    "title": "Niimi",
    "year": 2025,
@@ -34432,6 +34752,38 @@
    ],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261209-71031-F1": {
+   "title": "Band-Aid",
+   "year": 1999,
+   "makers": [
+    {
+     "id": "NEW-c353ac25a797",
+     "name": "Daniel Prouty"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
+  },
+  "Q20261209-71032-F1": {
+   "title": "First Nation Blue",
+   "year": 1996,
+   "makers": [
+    {
+     "id": "NEW-c353ac25a797",
+     "name": "Daniel Prouty"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
   },
   "NEW-7314e3db4581-WORK-1": {
    "title": "Midnight Migrations: Wëdzey Tąy (Caribou Trails)",
@@ -34557,6 +34909,134 @@
    ],
    "form": "Fiction",
    "length": "Feature"
+  },
+  "Q20261209-71014-F1": {
+   "title": "Zombies Don't Eat Stupid People",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71015-F1": {
+   "title": "You Did What?",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71016-F1": {
+   "title": "Red Button",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71017-F1": {
+   "title": "The Bachelor",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71018-F1": {
+   "title": "The Feather News",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261209-71019-F1": {
+   "title": "7TH GEN",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261209-71020-F1": {
+   "title": "Reclaim(ed)",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261209-71021-F1": {
+   "title": "Wild Cards",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "NEW-2e4ac5c54066",
+     "name": "Darcy Waite"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
   },
   "NEW-dfdd07a8d99a-WORK-1": {
    "title": "An Amazon night’s dream",
@@ -46084,6 +46564,22 @@
    "form": null,
    "length": null
   },
+  "Q20261209-71067-F1": {
+   "title": "We Are Guardians",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "LEAD-20261031-0067",
+     "name": "Erisvan Bone Guajajara"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "RESEARCH-FILM-20261031-800-NEW-343": {
    "title": "The Opening Address",
    "year": 2024,
@@ -55100,6 +55596,22 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71030-F1": {
+   "title": "Fifteen",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "NEW-6f392d1dc3a3",
+     "name": "Cody Cayou"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "NEW-dc54dcde5a1a-WORK-1": {
    "title": "Akicita: The Battle of Standing Rock",
    "year": 2018,
@@ -55378,6 +55890,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261209-71023-F1": {
+   "title": "Fixing Juvie Justice",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "NEW-58e37d552da9",
+     "name": "Elizabeth Lindsey"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "NEW-bf9e2aaca57a-WORK-1": {
    "title": "Let My People Go Skiing",
@@ -60487,22 +61015,6 @@
    "form": null,
    "length": "Short"
   },
-  "Q20261209-70002-F1": {
-   "title": "The New Next Generation",
-   "year": 2017,
-   "makers": [
-    {
-     "id": "QM-3fea5f68f3",
-     "name": "Ashley Mark-Ottereyes"
-    }
-   ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
-  },
   "QM-c90ae6ef19-M1": {
    "title": "My Father, My Hero",
    "year": 2024,
@@ -62476,6 +62988,54 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261209-71033-F1": {
+   "title": "Last Stop Video Rentals",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261108-32",
+     "name": "Eric Janvier"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
+  },
+  "Q20261209-71034-F1": {
+   "title": "Ancestral Ink",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261108-32",
+     "name": "Eric Janvier"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71035-F1": {
+   "title": "Reserved",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261108-32",
+     "name": "Eric Janvier"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "Q20261108-33-F1": {
    "title": "Bad Press",
    "year": 2023,
@@ -62518,6 +63078,54 @@
    "form": "Documentary",
    "length": "Short"
   },
+  "Q20261209-71036-F1": {
+   "title": "Memory",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "Q20261108-34",
+     "name": "Cedar Sherbert"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71037-F1": {
+   "title": "Finding Sahara",
+   "year": 2014,
+   "makers": [
+    {
+     "id": "Q20261108-34",
+     "name": "Cedar Sherbert"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71038-F1": {
+   "title": "Liquid",
+   "year": 2001,
+   "makers": [
+    {
+     "id": "Q20261108-34",
+     "name": "Cedar Sherbert"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "Q20261108-35-F1": {
    "title": "Kikuyu Land",
    "year": 2026,
@@ -62538,6 +63146,54 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261209-71039-F1": {
+   "title": "Between the Rains",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261108-35",
+     "name": "Andrew H. Brown"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71040-F1": {
+   "title": "Kifaru",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261108-35",
+     "name": "Andrew H. Brown"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71041-F1": {
+   "title": "When Lambs Become Lions",
+   "year": 2019,
+   "makers": [
+    {
+     "id": "Q20261108-35",
+     "name": "Andrew H. Brown"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "QM-b581191e82-F1": {
    "title": "(((((/*\\)))))",
@@ -62728,6 +63384,22 @@
    "form": "Animation",
    "length": "Short"
   },
+  "Q20261209-71068-F1": {
+   "title": "I Heard a Light",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "Q20261108-49",
+     "name": "Beric Dean Manywounds"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "QM-fa560b068c-M1": {
    "title": "Agricultura en tiempos de pandemia",
    "year": 2020,
@@ -62791,6 +63463,22 @@
     "Lives and Relations"
    ],
    "form": "Fiction",
+   "length": "Short"
+  },
+  "Q20261209-71069-F1": {
+   "title": "Firecracker Bullets",
+   "year": 2022,
+   "makers": [
+    {
+     "id": "Q20261108-62",
+     "name": "Chad Charlie"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
    "length": "Short"
   },
   "Q20261108-63-F1": {
@@ -64169,6 +64857,22 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71042-F1": {
+   "title": "Nubes entre las voces",
+   "year": 2025,
+   "makers": [
+    {
+     "id": "Q20261113-01",
+     "name": "Casandra Casasola"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "BETA25-20261105-23-FILM1": {
    "title": "Óscar",
    "year": 2010,
@@ -64651,6 +65355,54 @@
    ],
    "form": "Animation",
    "length": "Series"
+  },
+  "Q20261209-71043-F1": {
+   "title": "Wapos Bay: Long Goodbyes",
+   "year": 2011,
+   "makers": [
+    {
+     "id": "Q20261114-05",
+     "name": "Dennis Jackson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": "Feature"
+  },
+  "Q20261209-71044-F1": {
+   "title": "Christmas at Wapos Bay",
+   "year": 2002,
+   "makers": [
+    {
+     "id": "Q20261114-05",
+     "name": "Dennis Jackson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Animation",
+   "length": null
+  },
+  "Q20261209-71045-F1": {
+   "title": "Vistas: Dancers of the Grass",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "Q20261114-05",
+     "name": "Dennis Jackson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "Q20261114-06-F1": {
    "title": "Arnattaujuup Unikkaaqtuaqtangit",
@@ -66749,6 +67501,134 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261209-71046-F1": {
+   "title": "The Break",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71047-F1": {
+   "title": "Choking Ghost",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71048-F1": {
+   "title": "Let Me In",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71049-F1": {
+   "title": "Happy Birthday, Claire",
+   "year": 2016,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71050-F1": {
+   "title": "The Device",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71051-F1": {
+   "title": "The Right Stuff",
+   "year": 2013,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71052-F1": {
+   "title": "Language of a Nation",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
+  "Q20261209-71053-F1": {
+   "title": "Mixed Plate Storytime",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261114-42",
+     "name": "Conrad Lihilihi"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
+  },
   "Q20261114-43-F1": {
    "title": "Mandayaki e Takino",
    "year": 2020,
@@ -67213,6 +68093,22 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261209-71054-F1": {
+   "title": "someone I used to know",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261114-50",
+     "name": "Cris Romento"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "Q20261114-51-F1": {
    "title": "E Haku Inoa: To Weave a Name",
@@ -67816,6 +68712,54 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71055-F1": {
+   "title": "Back to Pikagikum",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "Q20261114-113",
+     "name": "Coleen Rajotte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71056-F1": {
+   "title": "Jaynelle: Facing the Past, Moving Forward",
+   "year": 2004,
+   "makers": [
+    {
+     "id": "Q20261114-113",
+     "name": "Coleen Rajotte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71057-F1": {
+   "title": "Realm",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "Q20261114-113",
+     "name": "Coleen Rajotte"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "Q20261114-114-F1": {
    "title": "Yada Yada",
    "year": null,
@@ -67965,6 +68909,22 @@
    "families": [],
    "form": null,
    "length": null
+  },
+  "Q20261209-71070-F1": {
+   "title": "Back in Time",
+   "year": 2012,
+   "makers": [
+    {
+     "id": "Q20261114-117",
+     "name": "Dan Bigbee, Jr."
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Series"
   },
   "Q20261114-118-F1": {
    "title": "Only the Devil Speaks Cree",
@@ -71897,6 +72857,38 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-71066-F1": {
+   "title": "The Windigo",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-06",
+     "name": "Brenda Fisher"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Feature"
+  },
+  "Q20261209-71058-F1": {
+   "title": "Ricky Killed A Guy",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261122-07",
+     "name": "Blake Pickens"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
   "Q20261122-08-F1": {
    "title": "Respected by Her People",
    "year": 2021,
@@ -71969,6 +72961,102 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261209-71059-F1": {
+   "title": "Salmon People: Preserving A Way of Life",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71060-F1": {
+   "title": "The River Remembers",
+   "year": 2026,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71061-F1": {
+   "title": "The Sound",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261209-71062-F1": {
+   "title": "West Shore",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
+  },
+  "Q20261209-71063-F1": {
+   "title": "Native Transformations",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261209-71064-F1": {
+   "title": "Our Sacred Obligation",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "Q20261122-11",
+     "name": "Darrell Hillaire"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": "Short"
   },
   "Q20261122-13-F1": {
    "title": "Stroke: The Circle of Healing",
@@ -72211,6 +73299,22 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261209-71065-F1": {
+   "title": "Vow of Silence: The Assassination of Annie Mae",
+   "year": 2024,
+   "makers": [
+    {
+     "id": "Q20261122-17",
+     "name": "Amanda Erickson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
   },
   "NEW-96a391c360a1-F1": {
    "title": "Ownership",
