@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-09",
  "license": "See data.html",
- "films_on_public_map": 4541,
- "film_entries": 4604,
+ "films_on_public_map": 4542,
+ "film_entries": 4605,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -61014,6 +61014,22 @@
    "families": [],
    "form": null,
    "length": "Short"
+  },
+  "Q20261209-72001-F1": {
+   "title": "The New Next Generation",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "QM-3fea5f68f3",
+     "name": "Ashley Mark-Ottereyes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "QM-c90ae6ef19-M1": {
    "title": "My Father, My Hero",
