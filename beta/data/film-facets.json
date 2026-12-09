@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-09",
  "license": "See data.html",
- "films_on_public_map": 4434,
- "film_entries": 4495,
+ "films_on_public_map": 4474,
+ "film_entries": 4535,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -184,7 +184,7 @@
     "note": "Credits name Cree without a variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 35
+    "films": 36
    },
    {
     "label": "Plains Cree",
@@ -296,7 +296,7 @@
     "note": "Inuktitut in Canadian credits usually names the eastern variety",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 48
+    "films": 51
    },
    {
     "label": "Iñupiaq",
@@ -478,7 +478,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 596
+    "films": 603
    },
    {
     "label": "Spanish",
@@ -520,7 +520,7 @@
     "note": "",
     "region": "",
     "region_basis": "",
-    "films": 54
+    "films": 55
    },
    {
     "label": "Vietnamese",
@@ -716,7 +716,7 @@
     "note": "",
     "region": "North America",
     "region_basis": "Glottolog countries",
-    "films": 16
+    "films": 17
    },
    {
     "label": "Quechua",
@@ -1562,6 +1562,22 @@
    ],
    "form": "Documentary",
    "length": "Feature"
+  },
+  "Q20261209-70005-F1": {
+   "title": "Autodemarcação Já!",
+   "year": 2023,
+   "makers": [
+    {
+     "id": "DIR-0013",
+     "name": "Aldira Akai Munduruku"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "FILM-0015": {
    "title": "Bicicletas de Nhanderú",
@@ -4229,14 +4245,33 @@
   },
   "FILM-0062": {
    "title": "Amisk",
-   "year": null,
+   "year": 1977,
    "makers": [
     {
      "id": "DIR-0059",
      "name": "Alanis Obomsawin"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Cree",
+     "as_credited": "Cree",
+     "glottocode": "cree1272",
+     "iso639_3": "cre",
+     "match": "group",
+     "indigenous": true,
+     "source": "https://www.tenk.ca/en/documentaires/arts/amisk"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.tenk.ca/en/documentaires/arts/amisk"
+    }
+   ],
    "themes": [
     "Extractivism",
     "Land Defense",
@@ -5438,11 +5473,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-207-F1": {
    "title": "Xúsum",
@@ -5518,11 +5557,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-211-F1": {
    "title": "Moose Call",
@@ -5602,11 +5645,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Youth"
+   ],
+   "primary_theme": "Youth",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-215-F1": {
    "title": "Partridge",
@@ -5618,11 +5665,17 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Memory and Oral History",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Memory and Oral History",
+   "families": [
+    "Knowledge and Continuity",
+    "Land and Environment"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0063": {
    "title": "Angry Inuk",
@@ -7003,6 +7056,22 @@
    ],
    "form": "Experimental",
    "length": null
+  },
+  "Q20261208-07-F1": {
+   "title": "360 Degrees",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "DIR-0073",
+     "name": "Caroline Monnet"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   },
   "FILM-0069": {
    "title": "Finding Dawn",
@@ -8655,14 +8724,33 @@
   },
   "FILM-SRC-0394": {
    "title": "If the Weather Permits",
-   "year": null,
+   "year": 2003,
    "makers": [
     {
      "id": "DIR-0086",
      "name": "Elisapie"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://collection.nfb.ca/film/if_the_weather_permits"
+    },
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://collection.nfb.ca/film/if_the_weather_permits"
+    }
+   ],
    "themes": [
     "Elders and Knowledge",
     "Youth"
@@ -12461,14 +12549,24 @@
   },
   "FILM-SRC-NFB-00063": {
    "title": "Hands of History",
-   "year": null,
+   "year": 1994,
    "makers": [
     {
      "id": "DIR-0119",
      "name": "Loretta Todd"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.femfilm.ca/film_search.php?film=todd-hands&lang=e"
+    }
+   ],
    "themes": [
     "Art, Craft and Making",
     "Women and Gender"
@@ -13768,12 +13866,28 @@
      "name": "Zacharias Kunuk"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://cinelasamericas.org/new-releases-claiff20/2017/maliglutit/"
+    }
+   ],
+   "themes": [
+    "Kinship",
+    "More-than-Human Relations"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Land and Environment",
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
   },
   "DIR-0132-W1031-1": {
    "title": "Guanzillum",
@@ -17692,7 +17806,7 @@
   },
   "Q20261115-762-F3": {
    "title": "Crossing the Line",
-   "year": null,
+   "year": 2009,
    "makers": [
     {
      "id": "DIR-0158",
@@ -17711,6 +17825,22 @@
    ],
    "form": "Fiction",
    "length": "Short"
+  },
+  "Q20261208-05-F1": {
+   "title": "Mohawk Girls",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "DIR-0158",
+     "name": "Tracey Deer"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "DIR-0159-F1": {
    "title": "Portraits from a Fire",
@@ -18045,12 +18175,22 @@
      "name": "Zacharias Kunuk"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "Inuktitut",
+     "as_credited": "Inuktitut",
+     "glottocode": "east2534",
+     "iso639_3": "ike",
+     "match": "probable",
+     "indigenous": true,
+     "source": "https://mubi.com/en/us/films/from-inuk-point-of-view"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Documentary",
+   "length": "Short"
   },
   "Q20261115-650-F2": {
    "title": "Alert Bay",
@@ -22290,9 +22430,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Displacement and Migration",
+    "Kinship"
+   ],
+   "primary_theme": "Displacement and Migration",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -23389,7 +23535,7 @@
    "primary_theme": null,
    "families": [],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "BETA30B-20261107-F04": {
    "title": "Vayijeletik",
@@ -28214,12 +28360,33 @@
     {
      "id": "DIR-0304",
      "name": "Sarah Eagle Heart"
+    },
+    {
+     "id": "NEW-d5797dcfcb56",
+     "name": "Jesse Short Bull"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://tribecafilm.com/festival/archive/lakota-nation-vs-united-states-2022"
+    }
+   ],
+   "themes": [
+    "Land Defense",
+    "Resistance Movements",
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Land Defense",
+   "families": [
+    "Land and Environment",
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Feature"
   },
@@ -28344,10 +28511,24 @@
      "name": "Sky Hopinka"
     }
    ],
-   "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://vdb.vdb.org/titles/anti-objects-or-space-without-path-or-boundary"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": null,
    "length": "Short"
   },
@@ -31671,6 +31852,22 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261209-70003-F1": {
+   "title": "New Blood",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-3b7e9c5a5cc1",
+     "name": "Adam Solway"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "NEW-a5ec37084949-WORK-1": {
    "title": "Wolverine and Little Thunder: An Eel Hunting Adventure",
    "year": 2025,
@@ -31700,6 +31897,22 @@
     "Land and Environment",
     "Lives and Relations"
    ],
+   "form": "Animation",
+   "length": "Short"
+  },
+  "Q20261209-70004-F1": {
+   "title": "Little Thunder (Vistas)",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-a5ec37084949",
+     "name": "Alan Syliboy"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
    "form": "Animation",
    "length": "Short"
   },
@@ -32185,6 +32398,70 @@
    "form": "Documentary",
    "length": "Series"
   },
+  "Q20261205-98401-F3": {
+   "title": "Dene A Journey — S1 E3: Real Gwich'in Spirit with Tania and Nina Larsson",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-5f50a0036382",
+     "name": "Amos Scott"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-98401-F4": {
+   "title": "Dene A Journey — S1 E4: Buffalo's Return with Joe Buffalo",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-5f50a0036382",
+     "name": "Amos Scott"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-98401-F5": {
+   "title": "Dene A Journey — S1 E5: Denendeh My Homeland with Amos Scott & Riel Stevenson-Burke",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-5f50a0036382",
+     "name": "Amos Scott"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-98401-F6": {
+   "title": "Dene A Journey — S1 E6: Dene Today & Tomorrow",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-5f50a0036382",
+     "name": "Amos Scott"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "NEW-5895019ac1c2-WORK-1": {
    "title": "On the Ice",
    "year": 2011,
@@ -32385,6 +32662,22 @@
     "Lives and Relations"
    ],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261209-70006-F1": {
+   "title": "Representation",
+   "year": null,
+   "makers": [
+    {
+     "id": "NEW-28bcdcd1880f",
+     "name": "Anpa’o Locke"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
    "length": "Short"
   },
   "NEW-733d4188c088-WORK-1": {
@@ -38065,7 +38358,7 @@
   },
   "Q20261126-9863-F5": {
    "title": "Shaniss",
-   "year": null,
+   "year": 2016,
    "makers": [
     {
      "id": "NEW-33a7a2f9023e",
@@ -38077,6 +38370,22 @@
    "primary_theme": null,
    "families": [],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261208-08-F1": {
+   "title": "Elle et moi (She and I)",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "NEW-33a7a2f9023e",
+     "name": "Meky Ottawa"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Fiction",
    "length": "Short"
   },
   "NEW-2652d494da73-WORK-1": {
@@ -39886,14 +40195,24 @@
   },
   "Q20261114-67-F2": {
    "title": "Red Rover",
-   "year": null,
+   "year": 2018,
    "makers": [
     {
      "id": "NEW-c46238144cea",
      "name": "Shane Belcourt"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://www.youtube.com/watch?v=HTyVuiIsrQs"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
@@ -47080,14 +47399,24 @@
   },
   "FILM-SRC-0395": {
    "title": "Indigenous Plant Divas",
-   "year": null,
+   "year": 2008,
    "makers": [
     {
      "id": "DIR-0395",
      "name": "Kamala Todd"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "English",
+     "as_credited": "English",
+     "glottocode": "stan1293",
+     "iso639_3": "eng",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://ecoleouverte.ca/en/resources/57559"
+    }
+   ],
    "themes": [
     "Health and Healing",
     "More-than-Human Relations",
@@ -52650,6 +52979,22 @@
    "form": "Documentary",
    "length": "Feature"
   },
+  "Q20261209-70007-F1": {
+   "title": "Life in an isolated village in eastern Greenland",
+   "year": 1972,
+   "makers": [
+    {
+     "id": "NEW-08552066d2ee",
+     "name": "Aqqaluk Lynge"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
   "NEW-af9802b816c1-WORK-1": {
    "title": "Inuk Woman City Blues",
    "year": 2002,
@@ -54045,6 +54390,22 @@
    "form": null,
    "length": null
   },
+  "Q20261204-75-F34": {
+   "title": "Bajo la fogata",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "NEW-378fa041ccbf",
+     "name": "Yomira Maciso"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "NEW-16d1987f7410-WORK-1": {
    "title": "Intrepid Shadows",
    "year": 1966,
@@ -54137,11 +54498,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
-   "form": null,
-   "length": null
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   },
   "NEW-671c1281743a-WORK-1": {
    "title": "Spider's Web",
@@ -59350,6 +59715,22 @@
    "form": null,
    "length": null
   },
+  "Q20261209-70001-F1": {
+   "title": "Where do I belong?",
+   "year": null,
+   "makers": [
+    {
+     "id": "BETA6-20261107-D03",
+     "name": "Danika St-Laurent"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "BETA6-20261107-F04": {
    "title": "Inniun ueshkat mak anutshish",
    "year": 2020,
@@ -60105,6 +60486,22 @@
    "families": [],
    "form": null,
    "length": "Short"
+  },
+  "Q20261209-70002-F1": {
+   "title": "The New Next Generation",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "QM-3fea5f68f3",
+     "name": "Ashley Mark-Ottereyes"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
   },
   "QM-c90ae6ef19-M1": {
    "title": "My Father, My Hero",
@@ -67119,11 +67516,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Music and Performance"
+   ],
+   "primary_theme": "Music and Performance",
+   "families": [
+    "Expression and Representation"
+   ],
    "form": "Music Video",
-   "length": null
+   "length": "Short"
   },
   "Q20261114-58-F2": {
    "title": "Reality Show: A Video Diary of Joy Harjo",
@@ -67376,6 +67777,22 @@
    ],
    "form": "Documentary",
    "length": "Short"
+  },
+  "Q20261208-02-F1": {
+   "title": "The Sacred Sundance: The Transfer of a Ceremony",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261114-111",
+     "name": "Brian J. Francis"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "Q20261114-113-F1": {
    "title": "Jaynelle: It’s Never Easy to Escape the Past",
@@ -68185,6 +68602,28 @@
     "Lives and Relations"
    ],
    "form": null,
+   "length": "Short"
+  },
+  "Q20261208-18-F1": {
+   "title": "Writing the Land",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261115-401",
+     "name": "Kevin Lee Burton"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Linguistic Preservation",
+    "Urban Indigeneity"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
    "length": "Short"
   },
   "Q20261115-402-F1": {
@@ -70127,11 +70566,15 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Residential and Boarding Schools"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity"
+   ],
    "form": null,
-   "length": null
+   "length": "Short"
   },
   "QW-WAPI-V577319145": {
    "title": "Remnants",
@@ -70357,12 +70800,22 @@
      "name": "Karen Pinette Fontaine"
     }
    ],
-   "languages": [],
+   "languages": [
+    {
+     "label": "French",
+     "as_credited": "French",
+     "glottocode": "stan1290",
+     "iso639_3": "fra",
+     "match": "exact",
+     "indigenous": false,
+     "source": "https://2024.fcvq.ca/programmation/20-ans-de-recit-au-coeur-des-premiers-peuples-wapikoni-2024-09-11-14h30"
+    }
+   ],
    "themes": [],
    "primary_theme": null,
    "families": [],
-   "form": null,
-   "length": null
+   "form": "Fiction",
+   "length": "Short"
   },
   "QW-WAPI-V189786503": {
    "title": "Un matin",
@@ -74364,6 +74817,27 @@
    ],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261207-03-F1": {
+   "title": "Donna's Story",
+   "year": 2001,
+   "makers": [
+    {
+     "id": "NEW-515490cd69b8",
+     "name": "Doug Cuthand"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Health and Healing",
+    "Kinship"
+   ],
+   "primary_theme": "Health and Healing",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
   },
   "NEW-c65bda6a5d3a-F1": {
    "title": "Secret History: Lore And Legends",
@@ -101628,6 +102102,42 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261203-58302-F2": {
+   "title": "U Síianka’anil Itsamnaj yéetel Ixchel. Dones de Itzamná e Ixchel",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261203-58302",
+     "name": "María Clementina Iuit Cetz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261203-58302-F3": {
+   "title": "U si’insunta’ab Celestún (El diamante de Celestún)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-58302",
+     "name": "María Clementina Iuit Cetz"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
   "Q20261203-58303-F1": {
    "title": "La dignidad maya",
    "year": 2011,
@@ -101835,6 +102345,377 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261205-54-F1": {
+   "title": "K’amol B’ey (Autoridad Maya)",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-54",
+     "name": "Victorino Tejaxún"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Sovereignty and Self-Determination"
+   ],
+   "primary_theme": "Sovereignty and Self-Determination",
+   "families": [
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261205-209-F1": {
+   "title": "Heartbeat Alaska",
+   "year": 1990,
+   "makers": [
+    {
+     "id": "Q20261205-209",
+     "name": "Jeanie Greene"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Series"
+  },
+  "Q20261206-82-F1": {
+   "title": "Follow Me Home",
+   "year": 1996,
+   "makers": [
+    {
+     "id": "Q20261206-82",
+     "name": "Peter Bratt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Art, Craft and Making",
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Art, Craft and Making",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261206-82-F2": {
+   "title": "La Mission",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "Q20261206-82",
+     "name": "Peter Bratt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Kinship",
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "Kinship",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Fiction",
+   "length": "Feature"
+  },
+  "Q20261206-82-F3": {
+   "title": "Dolores",
+   "year": 2017,
+   "makers": [
+    {
+     "id": "Q20261206-82",
+     "name": "Peter Bratt"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Resistance Movements",
+    "Women and Gender"
+   ],
+   "primary_theme": "Resistance Movements",
+   "families": [
+    "Lives and Relations",
+    "Sovereignty and Politics"
+   ],
+   "form": "Documentary",
+   "length": "Feature"
+  },
+  "Q20261207-93-F1": {
+   "title": "A Day in Santa Fe",
+   "year": 1931,
+   "makers": [
+    {
+     "id": "Q20261207-93",
+     "name": "Lynn Riggs"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261207-76-F1": {
+   "title": "46 OHK Hanauma",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261207-76",
+     "name": "Oliver Homealani Kupau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261207-76-F2": {
+   "title": "45 OHK Film East Oahu",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261207-76",
+     "name": "Oliver Homealani Kupau"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261207-81-F1": {
+   "title": "A Day with the Boys",
+   "year": 1969,
+   "makers": [
+    {
+     "id": "Q20261207-81",
+     "name": "Clu Gulager"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Experimental",
+   "length": null
+  },
+  "Q20261207-82-F1": {
+   "title": "Edmonton’s Unwanted Women",
+   "year": 1968,
+   "makers": [
+    {
+     "id": "Q20261207-82",
+     "name": "Maria Campbell"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
+  "Q20261208-03-F1": {
+   "title": "Innu-Aimun - The Innu Language",
+   "year": 2009,
+   "makers": [
+    {
+     "id": "Q20261208-03",
+     "name": "Carl Grégoire"
+    }
+   ],
+   "languages": [
+    {
+     "label": "Innu-aimun",
+     "as_credited": "Innu-aimun",
+     "glottocode": "mont1268",
+     "iso639_3": "moe",
+     "match": "exact",
+     "indigenous": true,
+     "source": "https://www.nfb.ca/film/innuaaimun_the_innu_language/"
+    }
+   ],
+   "themes": [
+    "Linguistic Preservation",
+    "Music and Performance"
+   ],
+   "primary_theme": "Linguistic Preservation",
+   "families": [
+    "Expression and Representation",
+    "Knowledge and Continuity"
+   ],
+   "form": "Music Video",
+   "length": "Short"
+  },
+  "Q20261208-09-F1": {
+   "title": "French Man, Native Son",
+   "year": 1997,
+   "makers": [
+    {
+     "id": "Q20261208-09",
+     "name": "Monika Ille"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261208-12-F1": {
+   "title": "The Gift of Diabetes",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261208-12",
+     "name": "O. Brion Whitford"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261208-14-F1": {
+   "title": "Our City Our Voices: Follow the Eagle and Slo-Pitch",
+   "year": 2005,
+   "makers": [
+    {
+     "id": "Q20261208-14",
+     "name": "Vera Wabegijig"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261208-15-F1": {
+   "title": "NuHoNiYeh: Our Story",
+   "year": 1993,
+   "makers": [
+    {
+     "id": "Q20261208-15",
+     "name": "Mary Code"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261208-17-F1": {
+   "title": "First Stories - His Guidance (Okiskinotahewewin)",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261208-17",
+     "name": "Duane Linklater"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261207-07-F1": {
+   "title": "First Stories - Two Spirited",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261207-07",
+     "name": "Sharon A. Desjarlais"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "LGBTQIA2S"
+   ],
+   "primary_theme": "LGBTQIA2S",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261207-08-F1": {
+   "title": "Second Stories - It Had to Be Done",
+   "year": 2008,
+   "makers": [
+    {
+     "id": "Q20261207-08",
+     "name": "Tessa Desnomie"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Residential and Boarding Schools",
+    "Women and Gender"
+   ],
+   "primary_theme": "Residential and Boarding Schools",
+   "families": [
+    "Knowledge and Continuity",
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261207-08-F2": {
+   "title": "First Stories - ati-wîcahsin (It's Getting Easier)",
+   "year": 2007,
+   "makers": [
+    {
+     "id": "Q20261207-08",
+     "name": "Tessa Desnomie"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Elders and Knowledge",
+    "Memory and Oral History"
+   ],
+   "primary_theme": "Elders and Knowledge",
+   "families": [
+    "Knowledge and Continuity"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261208-70-F1": {
+   "title": "Nishnawbe-Aski: The People and the Land",
+   "year": 1977,
+   "makers": [
+    {
+     "id": "Q20261208-70",
+     "name": "Phyllis Wilson Ferguson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
