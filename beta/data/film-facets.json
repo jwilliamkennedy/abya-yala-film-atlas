@@ -37,7 +37,7 @@
  },
  "fields": {
   "language": "Languages spoken in the film; label is the atlas form, as_credited is the wording of the credit; codes from Glottolog (glottocode) and ISO 639-3",
-  "theme": "Themes from the atlas vocabulary (30 tags in 5 families), tagged only from a published synopsis whose URL is kept",
+  "theme": "Themes from the atlas vocabulary (31 tags in 5 families), tagged only from a published synopsis whose URL is kept",
   "form": "Documentary, Fiction, Animation, Experimental, Hybrid or Music Video",
   "length": "Short, Mid-length, Feature or Series"
  },
@@ -56,6 +56,7 @@
     "Resistance Movements",
     "Borders",
     "Displacement and Migration",
+    "Transborder Indigeneity",
     "State Violence and Genocide",
     "Justice, Truth and Reconciliation",
     "MMIWG2S"
@@ -22114,7 +22115,8 @@
    "themes": [
     "Displacement and Migration",
     "Land Defense",
-    "Extractivism"
+    "Extractivism",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Displacement and Migration",
    "families": [
@@ -25662,7 +25664,8 @@
    "languages": [],
    "themes": [
     "Displacement and Migration",
-    "Borders"
+    "Borders",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Displacement and Migration",
    "families": [
@@ -25770,7 +25773,8 @@
    "languages": [],
    "themes": [
     "Displacement and Migration",
-    "Borders"
+    "Borders",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Displacement and Migration",
    "families": [
@@ -27862,7 +27866,8 @@
    "themes": [
     "Borders",
     "Sovereignty and Self-Determination",
-    "Resistance Movements"
+    "Resistance Movements",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Borders",
    "families": [
@@ -59499,7 +59504,8 @@
    "languages": [],
    "themes": [
     "Displacement and Migration",
-    "Borders"
+    "Borders",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Displacement and Migration",
    "families": [
@@ -69688,7 +69694,8 @@
    "languages": [],
    "themes": [
     "Sovereignty and Self-Determination",
-    "Borders"
+    "Borders",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Sovereignty and Self-Determination",
    "families": [
@@ -76612,7 +76619,8 @@
    "themes": [
     "Collective and Community Media",
     "Displacement and Migration",
-    "Urban Indigeneity"
+    "Urban Indigeneity",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Collective and Community Media",
    "families": [
@@ -84046,7 +84054,8 @@
    "themes": [
     "Archives, Museums and Repatriation",
     "Borders",
-    "Memory and Oral History"
+    "Memory and Oral History",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Archives, Museums and Repatriation",
    "families": [
@@ -91394,7 +91403,8 @@
     }
    ],
    "themes": [
-    "Borders"
+    "Borders",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Borders",
    "families": [
@@ -101038,9 +101048,14 @@
     }
    ],
    "languages": [],
-   "themes": [],
-   "primary_theme": null,
-   "families": [],
+   "themes": [
+    "Borders",
+    "Transborder Indigeneity"
+   ],
+   "primary_theme": "Borders",
+   "families": [
+    "Sovereignty and Politics"
+   ],
    "form": "Documentary",
    "length": "Short"
   },
@@ -101501,7 +101516,8 @@
    ],
    "languages": [],
    "themes": [
-    "Displacement and Migration"
+    "Displacement and Migration",
+    "Transborder Indigeneity"
    ],
    "primary_theme": "Displacement and Migration",
    "families": [
