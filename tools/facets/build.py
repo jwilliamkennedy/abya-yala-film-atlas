@@ -150,7 +150,7 @@ with open(f'{BETA}/data/languages.csv', 'w', newline='', encoding='utf-8') as fh
     w = csv.DictWriter(fh, fieldnames=list(lang_rows[0].keys())); w.writeheader(); w.writerows(lang_rows)
 doc = {'title': 'Indigenous Cinema Atlas · film facets', 'generated': TODAY, 'license': 'See data.html', 'films_on_public_map': WORKS, 'film_entries': len(films), 'published_field_conflicts': facet_conflicts,
        'fields': {'language': 'Languages spoken in the film; label is the atlas form, as_credited is the wording of the credit; codes from Glottolog (glottocode) and ISO 639-3',
-                  'theme': 'Themes from the atlas vocabulary (30 tags in 5 families), tagged only from a published synopsis whose URL is kept',
+                  'theme': 'Themes from the atlas vocabulary (31 tags in 5 families), tagged only from a published synopsis whose URL is kept',
                   'form': 'Documentary, Fiction, Animation, Experimental, Hybrid or Music Video', 'length': 'Short, Mid-length, Feature or Series'},
        'vocabularies': {'themes': T['families'], 'forms': ['Documentary', 'Fiction', 'Animation', 'Experimental', 'Hybrid', 'Music Video'],
                         'lengths': ['Short', 'Mid-length', 'Feature', 'Series']},
@@ -260,7 +260,7 @@ for fam, tags in T['families'].items():
         lis.append(f'<li id="{esc(key(t).replace(" ", "-"))}"><h2>{esc(t)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""}</p>{histogram(*decades(fl, THEME_LO), THEME_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>')
     secs.append(f'<section class="fam"><h2 style="font:400 28px/1.2 Georgia,serif">{esc(fam)}</h2><ul class="facet-list">{"".join(lis)}</ul></section>')
 n_th = works_with('themes')
-page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 30 themes in five families, each tagged from a published synopsis.',
+page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 31 themes in five families, each tagged from a published synopsis.',
      f'<h1>Themes</h1>'
      f'<p class="who">There are {n_th:,} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
      # the index: the five families, each theme with its count and decade strip (facets-20261123.js turns it into one theme at a time)

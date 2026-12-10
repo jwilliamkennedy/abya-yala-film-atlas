@@ -55,7 +55,7 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
                 errors.append(f'{where}: language "{l}" is not in the Lists sheet (add it to the language authority first)')
         for t in split_list(r.get('themes')):
             if t not in themes:
-                errors.append(f'{where}: theme "{t}" is not one of the 30 themes')
+                errors.append(f'{where}: theme "{t}" is not one of the themes on the Lists sheet')
         if v(r.get('form')) and v(r.get('form')) not in forms:
             errors.append(f"{where}: form \"{v(r.get('form'))}\" is not in the list")
         if v(r.get('length')) and v(r.get('length')) not in lengths:

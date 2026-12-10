@@ -316,10 +316,18 @@ def build(path, state_path, check_only=False):
                 if (rid, l) not in have:
                     edges.append({'record': rid, 'land': l, 'basis': 'atlas.xlsx', 'method': 'Land link entered in the Published sheet of atlas.xlsx.', 'status': 'provisional'})
     all_ids = [r['id'] for r in state['records']] + [f['id'] for r in state['records'] for f in r['films']]
-    facets = film_tags(records, owned['ATLAS_THEMES_1103'], state['globals'].get('ATLAS_THEMES_1103', {}).get('families', {}), pub)
+    # Theme families: the snapshot's order, plus any theme the Lists sheet adds later, placed in its Lists family
+    # (Transborder Indigeneity joined Sovereignty and Politics on 9 Dec 2026, after Displacement and Migration).
+    theme_families = {k: list(v) for k, v in state['globals'].get('ATLAS_THEMES_1103', {}).get('families', {}).items()}
+    known = {t for ts in theme_families.values() for t in ts}
+    for t, f in fam.items():
+        if t and f and t not in known:
+            ts = theme_families.setdefault(f, [])
+            ts.insert(ts.index('Displacement and Migration') + 1 if 'Displacement and Migration' in ts else len(ts), t)
+    facets = film_tags(records, owned['ATLAS_THEMES_1103'], theme_families, pub)
     sizes = bake.write(records, state['countries'], state['meta'], owned, state['globals'], edges=edges, all_ids=all_ids, facets=facets)
     nw, ne = watch_index(records, {**{k: v for k, v in state['globals'].get('ATLAS_FILM_EXPLORATION', {}).items()}, **owned['ATLAS_FILM_EXPLORATION']}, facets,
-                         owned['ATLAS_PROFILE_MEDIA'], state['countries'], state['globals'].get('ATLAS_THEMES_1103', {}).get('families', {}))
+                         owned['ATLAS_PROFILE_MEDIA'], state['countries'], theme_families)
     print(f'  watch: {nw} films, {ne} playable on the page')
     out = pathlib.Path('beta/data/atlas-published.csv')
     with open(out, 'w', newline='', encoding='utf-8') as fh:

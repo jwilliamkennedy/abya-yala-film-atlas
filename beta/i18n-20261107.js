@@ -320,7 +320,7 @@ const T=[
  ["One theme: Water", "Un tema: Water", "Um tema: Water", "Un thème : Water"],
  ["One land: Wayúu", "Un territorio: Wayúu", "Um território: Wayúu", "Un territoire : Wayúu"],
  ["One line: Misak → Wallmapu", "Una línea: Misak → Wallmapu", "Uma linha: Misak → Wallmapu", "Une ligne : Misak → Wallmapu"],
- ["All 30 themes…", "Los 30 temas…", "Os 30 temas…", "Les 30 thèmes…"],
+ ["All 31 themes…", "Los 31 temas…", "Os 31 temas…", "Les 31 thèmes…"],
  ["Open saved connections", "Abrir conexiones guardadas", "Abrir conexões salvas", "Ouvrir des liens enregistrés"],
  ["Click two films and say why they connect", "Haz clic en dos películas y di por qué se relacionan", "Clique em dois filmes e diga por que se relacionam", "Cliquez sur deux films et dites ce qui les relie"],
  ["Click two films, then say why they connect.", "Haz clic en dos películas y luego di por qué se relacionan.", "Clique em dois filmes e depois diga por que se relacionam.", "Cliquez sur deux films, puis dites ce qui les relie."],
