@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-10",
  "license": "See data.html",
- "films_on_public_map": 4541,
- "film_entries": 4604,
+ "films_on_public_map": 4544,
+ "film_entries": 4607,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -25999,6 +25999,22 @@
    "families": [],
    "form": "Documentary",
    "length": "Series"
+  },
+  "Q20261205-51095-F1": {
+   "title": "Oaxacalifornia",
+   "year": 2002,
+   "makers": [
+    {
+     "id": "DIR-0248",
+     "name": "Yolanda Cruz"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": null
   },
   "FILM-0213": {
    "title": "Burwa Dii Ebo (The Wind and the Water)",
@@ -103188,7 +103204,7 @@
    "primary_theme": null,
    "families": [],
    "form": "Documentary",
-   "length": null
+   "length": "Short"
   },
   "Q20261203-58302-F1": {
    "title": "kili'ich -k'óoche' (Sagrado K'óoche')",
@@ -103812,6 +103828,38 @@
     {
      "id": "Q20261208-70",
      "name": "Phyllis Wilson Ferguson"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261209-91-F1": {
+   "title": "Angpøndøkay: gente de lengua, agua y tierra",
+   "year": 2021,
+   "makers": [
+    {
+     "id": "Q20261209-91",
+     "name": "Keving Hernán S"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
+  "Q20261209-92-F1": {
+   "title": "Lencho",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261209-92",
+     "name": "Lorenzo Salinas"
     }
    ],
    "languages": [],
