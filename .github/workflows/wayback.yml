@@ -4,7 +4,7 @@
 name: Archive addresses
 on:
   schedule:
-    - cron: "23 11 * * *"
+    - cron: "23 */6 * * *"   # every six hours; a run with nothing left to do ends in about a minute
   workflow_dispatch:
     inputs:
       limit:
@@ -12,7 +12,7 @@ on:
         default: ""
       saves:
         description: Most new copies to request in this run
-        default: "400"
+        default: "600"
 permissions:
   contents: write
 concurrency:
@@ -39,7 +39,7 @@ jobs:
       - name: Look up and request copies
         env:
           LIMIT: ${{ inputs.limit }}
-          SAVES: ${{ inputs.saves || '400' }}
+          SAVES: ${{ inputs.saves || '600' }}
         run: |
           python3 tools/health/wayback.py beta/data/atlas-published.csv state audit/urls.csv
           cat state/report.md >> "$GITHUB_STEP_SUMMARY"

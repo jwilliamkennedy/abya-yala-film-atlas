@@ -9,7 +9,7 @@ STATE_DIR holds wayback.csv from earlier runs (the ci-wayback branch); the run a
 that has a copy. Writes STATE_DIR/wayback.csv, STATE_DIR/report.md and STATE_DIR/repairable.csv (pages the last
 link audit found broken that have a copy: each is a ready correction for the Queue).
 
-Environment: BUDGET (seconds for the whole run, default 6000), SAVES (most new copies to request, default 400),
+Environment: BUDGET (seconds for the whole run, default 6000), SAVES (most new copies to request, default 600),
 LIMIT (only the first N pages, for a trial run).
 """
 import csv, os, re, sys, time, threading
@@ -21,7 +21,7 @@ import requests
 SRC, STATE = sys.argv[1], sys.argv[2]
 AUDIT = sys.argv[3] if len(sys.argv) > 3 else ''
 BUDGET = float(os.environ.get('BUDGET', '6000'))
-SAVES = int(os.environ.get('SAVES', '400'))
+SAVES = int(os.environ.get('SAVES', '600'))
 LIMIT = int(os.environ.get('LIMIT', '0'))
 TODAY = time.strftime('%Y-%m-%d', time.gmtime())
 RETRY_DAYS = 30          # look again for a copy of a page that had none
@@ -164,17 +164,24 @@ def main():
     # 2. request a copy for pages with none, sources for identity first
     want = [u for u in urls if state[u].get('how') == 'none' and int(state[u].get('tries') or 0) < MAX_TRIES]
     asked = saved = refused_run = 0
-    for u in want:
-        if asked >= SAVES or time.time() - t0 > BUDGET or refused_run >= 8: break
-        asked += 1; row = state[u]; row['tries'] = str(int(row.get('tries') or 0) + 1)
+    halt = threading.Event()
+
+    def ask(u):
+        if halt.is_set() or time.time() - t0 > BUDGET: return u, None
         res = save_copy(u)
-        if isinstance(res, tuple):
-            row.update(wayback_url=res[0], captured=res[1], how='saved', checked=TODAY, note=''); saved += 1; refused_run = 0
-        else:
-            row.update(checked=TODAY, note='copy requested ' + TODAY + ': ' + res)
-            refused_run = refused_run + 1 if ('429' in res or 'unreachable' in res) else 0
-            if '429' in res: time.sleep(60)
-        time.sleep(6)
+        time.sleep(60 if (isinstance(res, str) and '429' in res) else 4)
+        return u, res
+
+    with ThreadPoolExecutor(3) as ex:       # three at a time: each copy takes a minute or two to make
+        for u, res in ex.map(ask, want[:SAVES]):
+            if res is None: continue
+            asked += 1; row = state[u]; row['tries'] = str(int(row.get('tries') or 0) + 1)
+            if isinstance(res, tuple):
+                row.update(wayback_url=res[0], captured=res[1], how='saved', checked=TODAY, note=''); saved += 1; refused_run = 0
+            else:
+                row.update(checked=TODAY, note='copy requested ' + TODAY + ': ' + res)
+                refused_run = refused_run + 1 if ('429' in res or 'unreachable' in res) else 0
+                if refused_run >= 8: halt.set()      # the service is refusing this runner: leave the rest for the next run
     print('requested', asked, 'saved', saved, flush=True)
 
     # 3. write: every row ever recorded stays (a page dropped from the atlas keeps its copy on file)
