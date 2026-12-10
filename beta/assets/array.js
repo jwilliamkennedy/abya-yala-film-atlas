@@ -131,7 +131,7 @@ const filmOf=t=>{const b=t?.closest?.('.aa-still');return b?data.films.get(b.dat
 
 function mount(){
  const h=host();if(!h)return false;if(root&&root.isConnected)return true;
- root=el('section','atlas-array');root.id='atlas-array';root.setAttribute('aria-label','Films arranged by theme');root.hidden=true;
+ root=el('section','atlas-array');root.id='atlas-array';root.setAttribute('aria-label','Films arranged by theme');root.tabIndex=-1;root.hidden=true;
  const bar=el('div','aa-bar');caption=el('p','aa-caption');caption.setAttribute('role','status');
  const sort=el('div','aa-order');sort.setAttribute('role','group');sort.setAttribute('aria-label','Order of each row');
  for(const [k,t] of [['year','By year'],['land','By land']]){const b=act(t,()=>{order=k;for(const o of sort.children)o.setAttribute('aria-pressed',String(o.dataset.order===order));draw();});b.dataset.order=k;b.setAttribute('aria-pressed',String(k===order));sort.append(b);}
@@ -157,7 +157,7 @@ const api={
  async open(){
   await window.AtlasCollectionEditorReady;if(!C()||!mount())return false;
   if(!data){data=build();draw();}
-  root.hidden=false;host().classList.add('has-array');paint();mark();$('.aa-name',body)?.focus({preventScroll:true});return true;
+  root.hidden=false;host().classList.add('has-array');paint();mark();root.focus({preventScroll:true});return true;
  },
  close(){if(!root||root.hidden)return;root.hidden=true;host()?.classList.remove('has-array');clearTimeout(restTimer);rest=null;mark();$('#globe-array-open')?.focus({preventScroll:true});},
  toggle(){return api.isOpen?(api.close(),false):api.open();}

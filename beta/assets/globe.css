@@ -2238,6 +2238,7 @@ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-collectio
 /* ── The array (9 Dec 2026): films arranged by theme, in words and stills. assets/array.js ── */
 #atlas-array{position:absolute;left:12px;right:12px;bottom:calc(var(--globe-footer-height,44px) + 4px);height:clamp(300px,58%,620px);z-index:6;display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;background:var(--p-bg);border:1px solid var(--p-line);border-radius:10px;box-shadow:var(--p-shadow);color:var(--p-ink);font:400 13.5px/1.45 var(--ui-sans,system-ui,sans-serif);overflow:hidden}
 #atlas-array[hidden]{display:none}
+#atlas-array:focus{outline:0}
 #atlas-rotational-globe[data-menu]:not([data-menu=""]):not([data-layout=compact]) #atlas-array{right:calc(min(520px,100vw - 24px) + 24px)}
 #atlas-rotational-globe.has-array #globe-encounter,#atlas-rotational-globe.has-array #atlas-new-card{visibility:hidden!important;pointer-events:none!important}
 #atlas-array .aa-bar{display:flex;align-items:baseline;gap:16px;padding:10px 14px 8px;border-bottom:1px solid var(--p-line)}
