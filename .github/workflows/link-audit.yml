@@ -1,5 +1,7 @@
 name: Link and source audit
 on:
+  schedule:
+    - cron: "41 10 1 * *"   # the 1st of each month
   workflow_dispatch:
 permissions:
   contents: write

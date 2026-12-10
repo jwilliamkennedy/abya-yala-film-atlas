@@ -1,0 +1,53 @@
+# Archive addresses: a Wayback Machine copy for every source page the published atlas rests on.
+# The record is wayback.csv on the ci-wayback branch (not deployed). Each run adds to it and never rewrites the
+# branch's history, so a bad run cannot lose earlier copies. Runs here are free (public repository).
+name: Archive addresses
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Only the first N pages (trial run); blank for all
+        default: ""
+      saves:
+        description: Most new copies to request in this run
+        default: "400"
+permissions:
+  contents: write
+concurrency:
+  group: wayback
+  cancel-in-progress: false
+jobs:
+  wayback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests >/dev/null
+      - name: Earlier record (ci-wayback) and the last link audit (ci-link-audit)
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads "$REPO" ci-wayback >/dev/null; then
+            git clone -q --depth 1 --branch ci-wayback "$REPO" state
+            test -s state/wayback.csv || { echo "::error::ci-wayback exists but has no wayback.csv; stopping so nothing is overwritten."; exit 1; }
+          else
+            mkdir state && git -C state init -q -b ci-wayback
+          fi
+          mkdir audit
+          git fetch -q --depth 1 origin ci-link-audit && git show FETCH_HEAD:urls.csv > audit/urls.csv || rm -f audit/urls.csv
+      - name: Look up and request copies
+        env:
+          LIMIT: ${{ inputs.limit }}
+          SAVES: ${{ inputs.saves || '400' }}
+        run: |
+          python3 tools/health/wayback.py beta/data/atlas-published.csv state audit/urls.csv
+          cat state/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Add this run to the ci-wayback branch
+        run: |
+          cd state
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add wayback.csv report.md repairable.csv 2>/dev/null || git add wayback.csv report.md
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Archive addresses $(date -u +%F) of ${GITHUB_SHA::7}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-wayback

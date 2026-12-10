@@ -53,4 +53,26 @@ ids = [r['id'] for r in d]
 rep += (f"\n## Data checks\n\n- Filmmakers on the public map: {len(d)}; films: {sum(len(r['films']) for r in d)}\n"
         f"- Duplicate record IDs: {len(ids) - len(set(ids))}\n- Names or aliases shared by two records: {len(dupe_names)}\n- Same title twice under one filmmaker: {len(dupe_films)}\n")
 for x in (dupe_names + dupe_films)[:40]: rep += f"  - {x}\n"
+# Addresses: a record on the main site whose id is missing from the beta loses its page at the next promotion.
+# Removals are expected; a record that is still on the beta under another id has been renumbered, and its old links break.
+try:
+    def _load(p):
+        mk, fl = {}, {}
+        for r in csv.DictReader(open(p, newline='', encoding='utf-8')):
+            mk[r['filmmaker_id']] = nm(r['name'])
+            if r['film_id']: fl[(r['film_id'], r['filmmaker_id'])] = nm(r['title'])
+        return mk, fl
+    mmk, mfl = _load('data/atlas-published.csv'); bmk, bfl = _load('beta/data/atlas-published.csv')
+    gone_mk = [i for i in mmk if i not in bmk]; bnames = {}
+    for i, n in bmk.items(): bnames.setdefault(n, i)
+    ren_mk = [f"{i} is now {bnames[mmk[i]]}" for i in gone_mk if mmk[i] in bnames]
+    bfilm_ids = {i for i, _ in bfl}; btitles = {}
+    for (i, m), t in bfl.items(): btitles.setdefault((m, t), i)
+    gone_fl = sorted({i for i, _ in mfl} - bfilm_ids)
+    ren_fl = sorted({f"{i} is now {btitles[(m, t)]}" for (i, m), t in mfl.items() if i not in bfilm_ids and (m, t) in btitles})
+    rep += (f"\n## Addresses\n\n- Filmmaker pages on the main site with no page on the beta: {len(gone_mk)} ({len(ren_mk)} look renumbered)\n"
+            f"- Film ids on the main site missing from the beta: {len(gone_fl)} ({len(ren_fl)} look renumbered)\n")
+    for x in (ren_mk + ren_fl)[:40]: rep += f"  - {x}\n"
+except Exception as e:
+    rep += f"\n## Addresses\n\n- not checked ({type(e).__name__})\n"
 open('out/report.md', 'w').write(rep); print(rep)
