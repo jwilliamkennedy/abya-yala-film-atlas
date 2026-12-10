@@ -20,9 +20,9 @@ import requests
 
 SRC, STATE = sys.argv[1], sys.argv[2]
 AUDIT = sys.argv[3] if len(sys.argv) > 3 else ''
-BUDGET = float(os.environ.get('BUDGET', '6000'))
-SAVES = int(os.environ.get('SAVES', '600'))
-LIMIT = int(os.environ.get('LIMIT', '0'))
+BUDGET = float(os.environ.get('BUDGET') or 6000)
+SAVES = int(os.environ.get('SAVES') or 600)
+LIMIT = int(os.environ.get('LIMIT') or 0)
 TODAY = time.strftime('%Y-%m-%d', time.gmtime())
 RETRY_DAYS = 30          # look again for a copy of a page that had none
 MAX_TRIES = 3            # requests for a new copy, per page
