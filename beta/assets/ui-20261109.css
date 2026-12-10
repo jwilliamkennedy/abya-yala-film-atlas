@@ -90,7 +90,6 @@ body.atlas-page .map-panel{background:var(--ui-wash)}
 #index .view-switch button:hover{color:var(--ui-ink)!important}
 #index .view-switch button[aria-pressed="true"]{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important}
 
-
 #index .view-history button{font:400 14px/1 var(--ui-sans)!important;color:var(--ui-muted)!important}
 #index .index-topline{display:none!important} /* the view switch names the list */
 #index .search{background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;padding:0 12px!important;min-height:44px;box-shadow:none!important}
@@ -221,17 +220,6 @@ html[data-reading-theme="night"] #atlas .land-shading{opacity:.8}
 
 /* ---------- Constellate ---------- */
 
-
-
-
-
-
-
-
-
-
-
-
 #weave-find-films{display:none!important} /* Find films stays in the top bar */
 #constellate-title{font:400 var(--t-title)/1.1 var(--ui-serif)!important;letter-spacing:-.01em;color:var(--ui-ink)!important}
 #weave-empty-hint h2{font:400 36px/1.12 var(--ui-serif)!important;letter-spacing:-.015em;color:var(--ui-ink)!important}
@@ -272,9 +260,7 @@ body:not(.atlas-page) main a[href^="http"]{color:var(--ui-accent)}
  body.atlas-page main{grid-template-columns:1fr!important}
  #index .view-switch{width:100%}
  #index .view-switch button{flex:1}
- 
- 
- 
+
  #weave-empty-hint .weave-intro-films>*:nth-child(n+3),#weave-empty-hint [class*="intro-films"]>*:nth-child(n+3){display:none}
  #weave-empty-hint h2{font-size:28px!important}
 }
@@ -318,7 +304,6 @@ html[data-reading-theme="night"] body:not(.atlas-page) :is(.muted,.meta,small,.c
 html[data-reading-theme="night"] body:not(.atlas-page) :is(input,select,textarea,button){background-color:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-line)}
 html[data-reading-theme="night"] body:not(.atlas-page) :is(.cite,.card,table,pre,code){background-color:var(--ui-surface)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
 
-
 :root:not(#_) #index #selection-summary #selection-path *{white-space:nowrap!important;word-break:normal!important;width:auto!important;display:inline!important}
 :root:not(#_) #index #selection-summary:not([hidden]){flex-wrap:wrap!important}
 :root:not(#_) #index #selection-summary .sel-links:empty{display:none!important}
@@ -326,11 +311,11 @@ html[data-reading-theme="night"] body:not(.atlas-page) :is(.cite,.card,table,pre
 :root:not(#_) .ui-ph[hidden],:root:not(#_) img:not([hidden]) ~ .ui-ph{display:none!important}
 
 /* 2026-11-09: complete A–Z access without hiding the horizontal scroll. */
-#index .ui-alpha-shell{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;gap:3px;width:100%;min-width:0}
+#index .ui-alpha-shell{display:grid;width:100%;min-width:0}
 html body #index .ui-alpha-shell #maker-alphabet,
-html body #index .ui-alpha-shell #film-alphabet{width:100%!important;min-width:0!important;max-width:100%;overflow-x:auto!important;scrollbar-width:thin!important;scrollbar-color:var(--ui-muted) transparent;mask-image:none!important;overscroll-behavior-inline:contain;touch-action:pan-x;padding-bottom:9px!important;scroll-behavior:smooth}
-#index .ui-alpha-shell .ui-alpha-arrow{display:flex;align-items:center;justify-content:center;width:30px;height:34px;padding:0;border:1px solid var(--ui-line);border-radius:7px;background:var(--ui-surface);color:var(--ui-ink);font:26px/1 var(--ui-sans);cursor:pointer}
-#index .ui-alpha-shell .ui-alpha-arrow:hover:not(:disabled){background:var(--ui-wash)}
+html body #index .ui-alpha-shell #film-alphabet{width:100%!important;min-width:0!important;max-width:100%;overflow-x:auto!important;scrollbar-color:var(--ui-muted) transparent;mask-image:none!important;overscroll-behavior-inline:contain;touch-action:pan-x;padding-bottom:9px!important;scroll-behavior:smooth}
+#index .ui-alpha-shell .ui-alpha-arrow{display:flex;align-items:center;justify-content:center;width:30px;color:var(--ui-ink);font:26px/1 var(--ui-sans);cursor:pointer}
+
 #index .ui-alpha-shell .ui-alpha-arrow:disabled{opacity:.3;cursor:default}
 #index .ui-alpha-shell:not(.has-overflow) .ui-alpha-arrow{visibility:hidden}
 
@@ -355,10 +340,9 @@ html body #index #maker-browser,
 html body #index #film-browser{margin-top:0!important;margin-bottom:0!important}
 html body #index .index-control-row{margin-top:3px!important;padding-top:5px!important}
 
-
 /* Source-map navigation, November 2026.
    The footer is click-through for map gestures, but its actual links must receive clicks. */
-body.atlas-page .map-footer{z-index:7;pointer-events:none}
+
 body.atlas-page .map-footer a{
   position:relative;z-index:1;display:inline-block;pointer-events:auto!important;
   cursor:pointer;text-decoration:underline;text-underline-offset:3px;
@@ -379,8 +363,7 @@ body.atlas-page #map-info .map-external-links{
 }
 body.atlas-page #map-info .map-external-links strong{display:block;font-size:13px;line-height:1.4}
 body.atlas-page #map-info .map-external-links a{
-  display:block;min-height:38px;padding:8px 0;position:relative;
-  pointer-events:auto;touch-action:manipulation;line-height:1.45
+  display:block;min-height:38px;padding:8px 0;position:relative;line-height:1.45
 }
 
 /* Native Land Digital and other external map credits must be clickable on iOS, desktop and keyboard. */
@@ -389,7 +372,6 @@ body.atlas-page .map-footer .map-source-links{pointer-events:auto!important;posi
 body.atlas-page .map-footer .map-source-links a{pointer-events:auto!important;touch-action:manipulation}
 body.atlas-page #map-info .map-external-links a,
 body.atlas-page #layers a{pointer-events:auto!important;touch-action:manipulation}
-
 
 /* Relational discovery belongs to the Atlas interface, not a mismatched oversized chapter heading. */
 body.atlas-page #index .adjacent-visible{margin-top:22px;padding-top:16px;border-top:1px solid var(--reading-line,#c6ccd1)}
@@ -509,11 +491,11 @@ body.land-tinted #map-selection-focus{border-left-color:var(--land)!important;bo
 :root:not(#_):not(#__) #index #selection-summary .selection-label{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important}
 :root:not(#_):not(#__) #index #selection-summary .selection-label::before,:root:not(#_):not(#__) #index #selection-summary #selection-name::before{display:inline-block!important;flex:none!important}
 :root:not(#_):not(#__) #index #selection-summary #selection-path{flex-basis:100%!important}
-:root:not(#_):not(#__) #index #selection-summary #selection-path{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+:root:not(#_):not(#__) #index #selection-summary #selection-path{display:flex!important;align-items:center!important;gap:8px!important;}
 :root:not(#_):not(#__) #index #selection-summary #selection-path>*{display:inline!important;margin:0!important}
 :root:not(#_):not(#__) #index #reading-context .reading-context-actions{justify-content:flex-start!important}
 :root:not(#_):not(#__) #index #selection-summary #selection-path{min-width:0!important;max-width:100%!important;overflow:visible!important}
-:root:not(#_):not(#__) #index #selection-summary #selection-path>*{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+:root:not(#_):not(#__) #index #selection-summary #selection-path>*{min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}
 :root:not(#_):not(#__) #index #reading-context .reading-context-actions>button{font-size:var(--t-small)!important}
 /* ---- Header counts (2026-11-15): stacked and aligned with the index panel's left edge; they follow its width ---- */
 @media (min-width:1200px){

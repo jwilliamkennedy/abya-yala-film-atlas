@@ -1,10 +1,12 @@
+/* The globe's own styles: six stylesheets folded into one on 9 Dec 2026, in the order index.html loaded them (later rules win). Edit here. */
+/* ── globe-experiment.css ── */
 /* Opt-in globe: one map surface, fixed aperture, responsive cinema encounters. */
-#atlas-rotational-globe{position:absolute;inset:0;z-index:12;background:#101b29;color:#e9edf1;overflow:hidden;font-family:var(--ui-sans,system-ui,sans-serif)}
+#atlas-rotational-globe{position:absolute;inset:0;z-index:12;overflow:hidden;font-family:var(--ui-sans,system-ui,sans-serif)}
 #globe-surface{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #globe-surface.grabbing{cursor:grabbing}
-#globe-aperture{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border:1.4px solid #bdced6;border-radius:50%;box-shadow:0 0 0 1px #101b2940;pointer-events:none;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+#globe-aperture{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border:1.4px solid #bdced6;border-radius:50%;box-sizing:border-box;}
 #atlas-rotational-globe.has-tuning #globe-aperture{border-color:#d9e8cf}
-#atlas-rotational-globe.has-cinema #globe-aperture{border-color:#f2edbd;box-shadow:0 0 0 3px #e4ecc022,0 0 15px #e2ecb32b}
+
 body.atlas-globe-experiment :is(#atlas,#atlas-basemap,#constellate-graph){visibility:hidden!important;pointer-events:none!important}
 body.atlas-globe-experiment #constellate-mode{z-index:27}
 body.atlas-globe-experiment #weave-theme-lens{z-index:24}
@@ -13,12 +15,12 @@ body.atlas-globe-experiment #constellate-mode :is(.cm-add,#weave-trace,#weave-dr
 body.atlas-globe-experiment #constellate-popup :is(.wl-all,[data-preview-add],[data-weave-follow],[data-constellate-add],#weave-order,#weave-legend,#weave-line-key,#weave-suggest,#weave-find-films,.weave-thread-heading,.constellate-collection,#constellate-detail,#weave-browse-films){display:none!important}
 body.atlas-globe-experiment #constellate-popup:not([hidden]){z-index:26}
 body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){display:none!important}
-.globe-instructions{position:absolute;top:60px;left:50%;transform:translateX(-50%);font-size:12px;color:#c1d1d9;pointer-events:none;white-space:nowrap}
+.globe-instructions{position:absolute;color:#c1d1d9;pointer-events:none;white-space:nowrap}
 
 .globe-buttons{display:flex;gap:5px;justify-content:flex-end}
 .globe-buttons button,.globe-footer button,.globe-more,.globe-choices button{min-height:32px;padding:5px 9px;background:#20364a;color:#eef1f4;border:1px solid #587080;border-radius:5px;cursor:pointer;font:500 12px/1.3 var(--ui-sans,system-ui,sans-serif)}
-#globe-encounter{position:absolute;bottom:48px;left:12px;z-index:3;display:grid;gap:7px;width:min(320px,calc(100% - 24px));max-height:42%;overflow:auto;box-sizing:border-box;padding:13px 14px;background:#16283aef;border:1px solid #506779;border-radius:9px;box-shadow:0 5px 20px #08131b45;overscroll-behavior:contain;transition:opacity .15s}
-#atlas-rotational-globe.is-moving #globe-encounter{opacity:.42;pointer-events:none}
+#globe-encounter{position:absolute;bottom:48px;left:12px;z-index:3;width:min(320px,calc(100% - 24px));overflow:auto;box-sizing:border-box;border:1px solid #506779;overscroll-behavior:contain;}
+#atlas-rotational-globe.is-moving #globe-encounter{pointer-events:none}
 
 .globe-encounter-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;justify-content:space-between}
 .globe-encounter-heading>strong,#globe-encounter>strong{font:500 19px/1.2 var(--ui-serif,Georgia,serif);color:#f1f0e6}
@@ -29,19 +31,16 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 .globe-footer>span:first-child{flex:1;min-width:100px}.globe-footer a{color:#d5e5eb;text-decoration:underline}.globe-footer button{flex:none;min-height:28px}
 #atlas-rotational-globe :is(button,select,canvas):focus-visible{outline:2px solid #dcebc8;outline-offset:-2px}
 .globe-fallback{position:absolute;bottom:50px;left:16px;right:16px;z-index:40;background:#263d54;color:white;padding:10px;border-radius:7px}
-@media(max-width:760px){#globe-aperture{width:46px;height:46px}.globe-instructions{display:none}.globe-buttons button{min-height:26px;font-size:11px;padding:3px 6px}#globe-encounter{left:6px;bottom:61px;width:min(240px,calc(100% - 12px));max-height:32%;padding:8px;gap:4px}.globe-encounter-heading>strong,#globe-encounter>strong{font-size:16px}.globe-footer{font-size:9px;padding:4px 6px}}
-@media(prefers-reduced-motion:reduce){#globe-aperture,#globe-encounter{transition:none}}
+@media(max-width:760px){#globe-aperture{width:46px;height:46px}.globe-instructions{display:none}.globe-buttons button{font-size:11px;padding:3px 6px}#globe-encounter{left:6px;bottom:61px;width:min(240px,calc(100% - 12px));}.globe-encounter-heading>strong,#globe-encounter>strong{font-size:16px}.globe-footer{padding:4px 6px}}
 
 /* Keep the explicit return control reachable above the discovery dock. */
 
 /* Softer encounter transition and larger readable film labels. */
-#atlas-rotational-globe{background:#101b29}
-#globe-aperture{border-color:#afc8d1;transition:border-color .22s ease,box-shadow .22s ease}
-#atlas-rotational-globe.has-cinema #globe-aperture{border-color:#e9dfb5;box-shadow:0 0 0 3px #e4ecc018,0 0 12px #e2ecb31c}
-#globe-encounter{background:#142537ed;transition:opacity .22s ease;border-color:#516a7a}
-#atlas-rotational-globe.is-moving #globe-encounter{opacity:.66}
 
-@media(max-width:760px){}
+#globe-aperture{border-color:#afc8d1;transition:border-color .22s ease,box-shadow .22s ease}
+
+#globe-encounter{transition:opacity .22s ease;}
+
 @media(prefers-reduced-motion:reduce){#globe-aperture,#globe-encounter{transition:none}}
 
 /* Native globe stays behind the offline canvas until the style has initialized. */
@@ -61,7 +60,7 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 #globe-live-map .maplibregl-canvas:focus-visible{outline:2px solid #dcebc8;outline-offset:-2px}
 
 /* Discovery first: one large, legible film encounter with optional deeper actions. */
-#globe-encounter{width:min(350px,calc(100% - 24px));max-height:56%;gap:8px;background:#142735f2;border-color:#607b7e}
+#globe-encounter{width:min(350px,calc(100% - 24px));}
 .globe-featured{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}
 .globe-feature-art{border:0;background:#233d43;border-radius:6px;overflow:hidden;padding:0;aspect-ratio:4/3;width:100%;cursor:pointer}
 .globe-feature-art .weave-media-thumb{width:100%!important;height:100%!important;aspect-ratio:auto!important;display:block}
@@ -81,9 +80,9 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 .globe-land-source{font-size:11px;color:#b9c9ce}.globe-land-source p{margin:5px 0;line-height:1.4}
 .globe-share-url{width:100%;font-size:11px}
 
-#globe-live-map .maplibregl-ctrl-bottom-right{bottom:55px;right:8px}
+#globe-live-map .maplibregl-ctrl-bottom-right{right:8px}
 #globe-live-map .maplibregl-ctrl-scale{background:#172c38c9;color:#dbe5e6;border-color:#dbe5e6}
-@media(max-width:760px){#globe-encounter{width:min(260px,calc(100% - 12px));max-height:39%;gap:5px}.globe-featured{grid-template-columns:78px minmax(0,1fr);gap:7px}.globe-film-title{font-size:13px}.globe-feature-copy small{font-size:10px}.globe-buttons button{min-height:27px}#globe-live-map .maplibregl-ctrl-bottom-right{bottom:72px}}
+@media(max-width:760px){.globe-featured{grid-template-columns:78px minmax(0,1fr);gap:7px}.globe-film-title{font-size:13px}.globe-feature-copy small{font-size:10px}.globe-buttons button{min-height:27px}}
 
 /* The shared thumbnail CSS positions images absolutely. Establish a containing
  block for every globe thumbnail so a film image cannot cover the map or buttons. */
@@ -94,19 +93,18 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 
 #globe-encounter .globe-cycle{min-width:36px;min-height:36px}
 #globe-live-map canvas{touch-action:none;overscroll-behavior:contain}
-@media(max-width:760px){#globe-encounter{max-height:36%;width:min(260px,calc(100% - 12px))}}
+@media(max-width:760px){#globe-encounter{width:min(260px,calc(100% - 12px))}}
 
 /* Quiet reference layer toggle, not a new editing mode. */
 
 #globe-aperture{box-shadow:0 0 0 1px #14263850}
-#atlas-rotational-globe.has-cinema #globe-aperture{box-shadow:0 0 0 2px #dce8b719,0 0 8px #e2ecb320}
 
 /* Optional visibility settings are collapsed, leaving the map interaction area clear. */
 .globe-settings{font:11px/1.4 system-ui,sans-serif;color:#c8d9dc}.globe-settings summary{cursor:pointer;padding:4px 2px}.globe-settings label{display:block;margin:4px 0}.globe-settings select{width:100%}
 @media(max-width:760px){.globe-settings{font-size:10px}}
 
 /* A single encounter preview, not a new layer of permanent poster markers. */
-#globe-emergent{position:absolute;z-index:2;display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:7px;border:1px solid #a0b9a3;background:#182d39e8;color:#f4f0e7;text-align:left;box-shadow:0 5px 18px #101b2966;cursor:pointer;overflow:hidden;animation:globe-emerge .2s ease-out}
+#globe-emergent{position:absolute;z-index:2;flex-direction:column;border-radius:7px;border:1px solid #a0b9a3;color:#f4f0e7;text-align:left;box-shadow:0 5px 18px #101b2966;cursor:pointer;overflow:hidden;animation:globe-emerge .2s ease-out}
 #globe-emergent[hidden]{display:none!important}
 #globe-emergent .globe-emergent-art{position:relative;display:block;flex:1;min-height:0;width:100%;overflow:hidden;border-radius:3px}
 #globe-emergent .weave-media-thumb{position:relative;display:block;width:100%;height:100%;overflow:hidden}
@@ -118,7 +116,7 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 /* Intrinsic artwork, independent of generic Constellate thumbnail styles.
  * Never stretch/crop artwork, never upscale tiny originals, never apply map tint.
  * Featured card follows its actual ratio inside a bounded adaptive column. */
-#globe-encounter .globe-featured{grid-template-columns:minmax(100px,44%) minmax(0,1fr);align-items:start}
+
 #globe-encounter .globe-feature-art.globe-artwork{aspect-ratio:auto;height:auto;min-height:72px;max-height:212px;display:flex;align-items:center;justify-content:center;background:#101920;padding:0;border:0;align-self:start}
 #atlas-rotational-globe .globe-artwork{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#101920;border-radius:4px}
 #atlas-rotational-globe .globe-artwork img{position:static!important;inset:auto!important;display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;pointer-events:none}
@@ -127,13 +125,13 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 
 #atlas-rotational-globe .globe-artwork:not([data-art-state=ready]) img{visibility:hidden;position:absolute!important}
 
-#globe-emergent{background:#152632f5;border-color:#8bada0;padding:6px;gap:4px}
+#globe-emergent{background:#152632f5;border-color:#8bada0;}
 #globe-emergent .globe-emergent-title{font:600 12px/1.2 system-ui,sans-serif;flex:none;min-height:14px}
 .globe-emergent-meta{font:10px/1.2 system-ui,sans-serif;color:#c9d5d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-#globe-encounter .globe-film-facts{font-size:11px;color:#d5dedc}
+#globe-encounter .globe-film-facts{color:#d5dedc}
 #atlas-rotational-globe.is-moving #globe-encounter{opacity:.82}
 
-@media(max-width:760px){#globe-encounter .globe-featured{grid-template-columns:minmax(76px,39%) minmax(0,1fr)}#globe-encounter .globe-feature-art.globe-artwork{max-height:132px}#atlas-rotational-globe .globe-art-feature img{max-height:min(132px,var(--art-natural-height,132px))!important}#globe-emergent .globe-emergent-title{font-size:11px}.globe-emergent-meta{font-size:9px}}
+@media(max-width:760px){#globe-encounter .globe-feature-art.globe-artwork{max-height:132px}#atlas-rotational-globe .globe-art-feature img{max-height:min(132px,var(--art-natural-height,132px))!important}#globe-emergent .globe-emergent-title{font-size:11px}.globe-emergent-meta{font-size:9px}}
 
 /* Tight image border-boxes: the artwork, not the grid slot, owns its frame.
  * Captions are separate; all source-image edges remain visible. */
@@ -155,9 +153,6 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
  height:auto!important;min-width:0;max-width:none;min-height:0;max-height:none;
  display:flex;align-items:stretch;padding:6px;gap:4px;
 }
- width:var(--poster-image-width)!important;height:auto!important;flex:none;
-}
-#globe-emergent .globe-emergent-title{min-height:0;overflow-wrap:anywhere}
 #globe-emergent .globe-emergent-meta{max-width:100%;min-width:0}
 @media(max-width:760px){
  #globe-encounter .globe-art-feature[data-art-state=ready]{width:min(100%,var(--art-mobile-width))!important}
@@ -179,13 +174,11 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 
 .globe-overlap[open] .globe-choices{margin-top:4px}
 
-#globe-encounter{max-height:44%;gap:7px}
 .globe-instructions{top:65px;font-size:11px;left:12px;transform:none}
 @media(max-width:760px){
 
- #globe-encounter{max-height:36%;width:min(260px,calc(100% - 62px));gap:5px}
- 
- #globe-encounter .globe-overlap{font-size:11px}
+ #globe-encounter{width:min(260px,calc(100% - 62px));}
+
 }
 
 /* Exact public metadata is available without crowding the default encounter. */
@@ -203,15 +196,15 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 /* Compact cinema encounter: one image, one title, one metadata/action block.
    Other territories and sources stay accessible without duplicating cards. */
 #globe-encounter{width:min(348px,calc(100% - 24px));max-height:48%;padding:12px;gap:6px;border-radius:8px;scrollbar-width:thin}
-#globe-encounter .globe-encounter-heading{align-items:baseline;gap:5px;margin:0}
+#globe-encounter .globe-encounter-heading{gap:5px;margin:0}
 #globe-encounter .globe-encounter-heading>strong{font-size:17px;line-height:1.22;overflow-wrap:anywhere}
 #globe-encounter .globe-encounter-heading small{font-size:11px;white-space:nowrap}
-#globe-encounter .globe-association{font:11px/1.3 system-ui,sans-serif;color:#b9c8ce}
-#globe-encounter .globe-featured{grid-template-columns:minmax(78px,37%) minmax(0,1fr);gap:10px;margin:4px 0}
+#globe-encounter .globe-association{font:11px/1.3 system-ui,sans-serif;}
+
 #globe-encounter .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-feature-width),118px)!important}
-#globe-encounter .globe-feature-copy{gap:4px}
-#globe-encounter .globe-film-title{font-size:15px;line-height:1.2}
-#globe-encounter .globe-film-byline,#globe-encounter .globe-film-facts{font-size:12px;line-height:1.3}
+
+#globe-encounter .globe-film-title{font-size:15px;}
+
 #globe-encounter .globe-film-actions{gap:6px;align-items:center;margin-top:2px}
 #globe-encounter .globe-film-actions a{font:600 12px/1.4 system-ui,sans-serif}
 #globe-encounter .globe-view-link{padding:5px 8px;border-radius:5px}
@@ -223,21 +216,20 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 #globe-encounter .globe-source-label{font-weight:600;color:#c6d6d7}
 #globe-encounter .globe-source-group .globe-film-themes button{font-size:11px;padding:4px 6px;text-align:left}
 #globe-encounter .globe-source-group .globe-related{white-space:normal;max-width:100%}
-#globe-encounter .globe-choices{display:grid;max-height:150px;gap:4px}
+#globe-encounter .globe-choices{display:grid;max-height:150px;}
 @media(max-width:760px){
  #globe-encounter{width:min(270px,calc(100% - 62px));max-height:36%;padding:8px;gap:4px}
  #globe-encounter .globe-encounter-heading>strong{font-size:15px}
- #globe-encounter .globe-featured{grid-template-columns:minmax(62px,35%) minmax(0,1fr);gap:7px}
+ 
  #globe-encounter .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-mobile-width),88px)!important}
- #globe-encounter .globe-film-title{font-size:13px}
- #globe-encounter .globe-film-byline,#globe-encounter .globe-film-facts{font-size:11px}
+
  #globe-encounter .globe-film-actions a{font-size:11px}
 }
 
 /* Keep required active-layer credits on the map; place full documentation behind one link. */
-#atlas-rotational-globe .globe-footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;padding:4px 10px;font:11px/1.4 system-ui,sans-serif;color:#cbd8dd;background:#132533f2}
+#atlas-rotational-globe .globe-footer{display:flex;justify-content:space-between;gap:3px 10px;padding:4px 10px;font:11px/1.4 system-ui,sans-serif;}
 #globe-attribution{flex:1 1 450px;min-width:0;overflow-wrap:anywhere}#globe-attribution [hidden]{display:none!important}.globe-map-sources{flex:none;white-space:nowrap;font-weight:600;text-underline-offset:2px}
-@media(max-width:760px){#atlas-rotational-globe .globe-footer{font-size:10px;padding:3px 6px;gap:1px 6px}#globe-attribution{flex-basis:100%}.globe-map-sources{margin-left:auto}}
+@media(max-width:760px){#atlas-rotational-globe .globe-footer{font-size:10px;padding:3px 6px;}#globe-attribution{flex-basis:100%}.globe-map-sources{margin-left:auto}}
 
 /* Reserve actual attribution height as credits wrap. */
 #atlas-rotational-globe{--globe-footer-height:44px}
@@ -246,10 +238,10 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 #globe-live-map .maplibregl-ctrl-bottom-right{bottom:calc(var(--globe-footer-height) + 4px)}
 #atlas-rotational-globe .globe-footer{padding-bottom:max(4px,env(safe-area-inset-bottom))}
 
-#globe-encounter .globe-land-group{color:#b5cacb;font-weight:600;padding:4px 2px 0}
-#globe-encounter .globe-land-choice{text-align:left;overflow-wrap:anywhere;white-space:normal}
+#globe-encounter .globe-land-group{font-weight:600;}
+#globe-encounter .globe-land-choice{text-align:left;}
 .globe-theme-coverage{font:11px/1.4 system-ui,sans-serif;margin:6px 0;color:#c4d6d4}.globe-theme-coverage[hidden]{display:none}
-#globe-encounter .globe-related-list{display:grid;gap:5px}#globe-encounter .globe-related-list button{display:grid;gap:2px;text-align:left;white-space:normal;min-width:0;overflow-wrap:anywhere}#globe-encounter .globe-related-list button small{font-size:11px;font-weight:400;color:#c6d5d5}
+#globe-encounter .globe-related-list button{display:grid;gap:2px;text-align:left;white-space:normal;min-width:0;overflow-wrap:anywhere}#globe-encounter .globe-related-list button small{font-size:11px;font-weight:400;color:#c6d5d5}
 @keyframes globe-art-arrive{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .globe-art-arrive{animation:globe-art-arrive .18s ease-out both}@media(prefers-reduced-motion:reduce){.globe-art-arrive{animation:none}}
 
@@ -261,7 +253,6 @@ body.atlas-globe-experiment #atlas-theme-web :is(#tw-seed,[data-start-term]){dis
 
 /* Globe owns its navigation; the flat toolbar returns only on leaving globe. */
 body.atlas-globe-experiment #constellate-mode{display:none!important}
-#atlas-rotational-globe .globe-instructions{display:none}
 
 #globe-collection-panel .globe-collection-settings{border-top:1px solid #607b7e55;padding-top:5px}#globe-collection-panel .globe-collection-settings[open]{display:grid;gap:6px}
 #atlas-rotational-globe.globe-live #globe-surface{visibility:visible;opacity:1;pointer-events:none;transition:opacity .25s ease}
@@ -271,7 +262,6 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 #globe-encounter .globe-reading-journey{border-top:1px solid #607b7e55;padding:5px 0;display:grid;gap:4px;font:12px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}#globe-encounter .globe-reading-journey p{margin:0}#globe-encounter .globe-reading-journey .globe-buttons{align-items:center}#globe-encounter .globe-reading-journey button{min-height:32px}
 
 /* Fit navigation within the actual map panel, not an assumed browser viewport. */
-#atlas-rotational-globe{--globe-menu-room:370px}
 
 @media(max-width:760px){
 
@@ -281,7 +271,7 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 /* The film is the encounter, not the availability of its artwork. */
 #atlas-rotational-globe .globe-artwork[hidden]{display:none!important}
 #globe-encounter .globe-featured{grid-template-columns:minmax(0,1fr);gap:0}
-#globe-encounter .globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){grid-template-columns:minmax(78px,37%) minmax(0,1fr);gap:10px}
+
 #globe-encounter .globe-feature-art[data-art-state=ready]{background:transparent;min-height:0}
 #globe-encounter .globe-feature-copy{min-width:0}
 #globe-encounter .globe-film-title{font-size:clamp(15px,1.3vw,19px);line-height:1.28;overflow-wrap:anywhere}
@@ -293,8 +283,7 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 #globe-encounter{background:linear-gradient(135deg,#162b35f5,#132532ef);border-color:#718e8970;box-shadow:0 6px 26px #08131b36}
 #globe-encounter .globe-art-arrive{animation-duration:.28s}
 @media(max-width:760px){
- #globe-encounter .globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){grid-template-columns:minmax(62px,35%) minmax(0,1fr);gap:7px}
- #globe-encounter .globe-film-title{font-size:15px}
+
  #globe-encounter .globe-film-byline,#globe-encounter .globe-film-facts{font-size:12px}
  
 }
@@ -334,12 +323,12 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
    Close views use a smaller, precise target instead of a large acquisition ring. */
 #atlas-rotational-globe #globe-aperture{width:var(--globe-target-size,58px);height:var(--globe-target-size,58px)}
 #atlas-rotational-globe[data-target-mode=landscape] #globe-aperture{border-width:1px}
-#atlas-rotational-globe[data-target-mode=local] #globe-aperture{border-width:1px;border-color:#d7e6dfb8;box-shadow:0 0 0 1px #14263866}
+#atlas-rotational-globe[data-target-mode=local] #globe-aperture{border-width:1px;}
 #atlas-rotational-globe[data-target-mode=local] #globe-aperture::before,
-#atlas-rotational-globe[data-target-mode=local] #globe-aperture::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d7e6dfdb;pointer-events:none}
+#atlas-rotational-globe[data-target-mode=local] #globe-aperture::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 #atlas-rotational-globe[data-target-mode=local] #globe-aperture::before{width:8px;height:1px}
 #atlas-rotational-globe[data-target-mode=local] #globe-aperture::after{width:1px;height:8px}
-#atlas-rotational-globe[data-target-mode=local].has-cinema #globe-aperture{border-color:#e9dfb5;box-shadow:0 0 0 1px #e4ecc022}
+#atlas-rotational-globe[data-target-mode=local].has-cinema #globe-aperture{box-shadow:0 0 0 1px #e4ecc022}
 #atlas-rotational-globe.is-moving[data-target-mode=local] #globe-aperture{border-color:#c4d5d0a0;box-shadow:none}
 
 /* A grouped cinema star opens only its actual collected credits; the temporary
@@ -351,34 +340,34 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 #globe-collection-panel .globe-star-group button{font-size:12px;text-align:left}
 
 /* Navigation: one layout owner, spacing scale and inherited atlas typeface. */
-#atlas-rotational-globe{--globe-menu-room:370px;--globe-gutter:12px;--globe-panel-width:320px;--globe-control-height:38px;--globe-ui-font:var(--ui-sans,system-ui,sans-serif);--globe-panel-bg:#162b39f5;--globe-control-bg:#233b46;--globe-rule:#587078;--globe-ink:#e8eeeb}
+#atlas-rotational-globe{--globe-menu-room:370px;--globe-gutter:12px;--globe-panel-width:320px;--globe-control-height:38px;--globe-ui-font:var(--ui-sans,system-ui,sans-serif);}
 #atlas-rotational-globe .globe-guide{position:absolute;z-index:5;top:var(--globe-gutter);right:var(--globe-gutter);left:auto;width:max-content;max-width:calc(100% - 2 * var(--globe-gutter));display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-#atlas-rotational-globe .globe-primary{display:grid;grid-template-columns:repeat(5,max-content);align-items:stretch;gap:4px;padding:4px;max-width:100%;box-sizing:border-box;background:var(--globe-panel-bg);border:1px solid var(--globe-rule);border-radius:8px;pointer-events:auto}
-#atlas-rotational-globe .globe-primary button,#atlas-rotational-globe .globe-zoom button{box-sizing:border-box;margin:0;min-height:var(--globe-control-height);padding:7px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--globe-ink);font:600 13px/1.25 var(--globe-ui-font);cursor:pointer;white-space:nowrap}
+#atlas-rotational-globe .globe-primary{display:grid;grid-template-columns:repeat(5,max-content);align-items:stretch;max-width:100%;box-sizing:border-box;pointer-events:auto}
+#atlas-rotational-globe .globe-primary button,#atlas-rotational-globe .globe-zoom button{box-sizing:border-box;margin:0;min-height:var(--globe-control-height);padding:7px 10px;border:1px solid transparent;border-radius:5px;font:600 13px/1.25 var(--globe-ui-font);cursor:pointer;white-space:nowrap}
 #atlas-rotational-globe .globe-primary button[aria-expanded=true]{background:#344f52;border-color:#75918b}
 #atlas-rotational-globe .globe-primary button.has-filter{color:#f1e5b4}
 #atlas-rotational-globe #globe-surprise{background:#284c45;border-color:#53776b}
-#atlas-rotational-globe .globe-menu-panel{position:absolute;top:calc(100% + 8px);right:0;box-sizing:border-box;width:min(var(--globe-panel-width),calc(100vw - 2 * var(--globe-gutter)));max-width:100%;max-height:min(65vh,var(--globe-menu-room),540px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--globe-panel-bg);border:1px solid var(--globe-rule);border-radius:8px;color:var(--globe-ink);box-shadow:0 6px 22px #0c192a55;pointer-events:auto;font:13px/1.4 var(--globe-ui-font)}
+#atlas-rotational-globe .globe-menu-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(var(--globe-panel-width),calc(100vw - 2 * var(--globe-gutter)));max-width:100%;max-height:min(65vh,var(--globe-menu-room),540px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:10px;pointer-events:auto;}
 #atlas-rotational-globe .globe-menu-panel[hidden],#atlas-rotational-globe .globe-menu-panel [hidden]{display:none!important}
 #atlas-rotational-globe .globe-menu-panel>*{min-width:0;flex-shrink:0}
 #atlas-rotational-globe .globe-menu-panel :is(label,summary){font:600 12px/1.4 var(--globe-ui-font);color:var(--globe-ink)}
-#atlas-rotational-globe .globe-menu-panel label{margin:0;display:grid;gap:5px}
+#atlas-rotational-globe .globe-menu-panel label{gap:5px}
 #atlas-rotational-globe .globe-menu-panel :is(input,select,textarea,button){box-sizing:border-box;max-width:100%;min-height:var(--globe-control-height);font:500 13px/1.35 var(--globe-ui-font);border-radius:5px}
 #atlas-rotational-globe .globe-menu-panel :is(input,select,textarea){width:100%;color:var(--globe-ink);background:var(--globe-control-bg);border:1px solid #678095;padding:7px 9px;margin:0}
-#atlas-rotational-globe .globe-menu-panel button{border:1px solid var(--globe-rule);background:var(--globe-control-bg);color:var(--globe-ink);padding:7px 9px;cursor:pointer;text-align:center}
-#atlas-rotational-globe .globe-menu-panel button:disabled{opacity:.55;cursor:default}
-#atlas-rotational-globe .globe-menu-panel .globe-buttons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#atlas-rotational-globe .globe-menu-panel button{text-align:center}
+
+#atlas-rotational-globe .globe-menu-panel .globe-buttons{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
 #atlas-rotational-globe .globe-menu-panel details{border-top:1px solid #607b7e55;padding:7px 0 0}
 #atlas-rotational-globe .globe-menu-panel details[open]{display:grid;gap:8px}
 #atlas-rotational-globe .globe-menu-panel p{margin:0;font-family:var(--globe-ui-font)}
 #atlas-rotational-globe .globe-menu-panel .globe-collected-item,#atlas-rotational-globe .globe-menu-panel .globe-search-film{text-align:left;white-space:normal;overflow-wrap:anywhere}
 #atlas-rotational-globe #globe-lands[aria-pressed=true],#atlas-rotational-globe #globe-landscape[aria-pressed=true]{background:#385a50;border-color:#91ab96}
-#atlas-rotational-globe .globe-zoom{position:absolute;right:var(--globe-gutter);bottom:calc(var(--globe-footer-height) + 32px);z-index:4;display:grid;overflow:hidden;border:1px solid var(--globe-rule);border-radius:7px;background:var(--globe-panel-bg)}
+#atlas-rotational-globe .globe-zoom{position:absolute;right:var(--globe-gutter);bottom:calc(var(--globe-footer-height) + 32px);z-index:4;display:grid;overflow:hidden;border:1px solid var(--globe-rule);border-radius:7px;}
 #atlas-rotational-globe .globe-zoom button{min-width:42px;padding:0;font-size:21px}
 #atlas-rotational-globe .globe-zoom button+button{border-top:1px solid var(--globe-rule);border-radius:0}
 #atlas-rotational-globe[data-layout=compact]{--globe-gutter:8px;--globe-control-height:44px}
 #atlas-rotational-globe[data-layout=compact] .globe-guide{left:var(--globe-gutter);width:auto;align-items:stretch}
-#atlas-rotational-globe[data-layout=compact] .globe-primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#atlas-rotational-globe[data-layout=compact] .globe-primary{grid-template-columns:repeat(3,minmax(0,1fr));}
 #atlas-rotational-globe[data-layout=compact] .globe-primary button{white-space:normal;padding:6px 4px;font-size:12px}
 #atlas-rotational-globe[data-layout=compact] #globe-collection-toggle{grid-column:span 2}
 #atlas-rotational-globe[data-layout=compact] .globe-menu-panel{width:100%;max-height:var(--globe-menu-room)}
@@ -399,19 +388,19 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 /* The encounter is a compact reading card, not a second navigation menu. */
 #atlas-rotational-globe #globe-encounter{font-family:var(--ui-sans,system-ui,sans-serif)}
 #atlas-rotational-globe #globe-encounter:is([data-expanded=true],:has(.globe-encounter-disclosures>details[open])){max-height:min(74%,620px,var(--globe-encounter-room,620px))}
-#globe-encounter .globe-expand-encounter{grid-column:2;grid-row:1/span 3;align-self:start;justify-self:end;min-height:34px;min-width:34px;background:transparent;border:1px solid #718e8960;border-radius:5px;color:#dbe6db;font:500 18px/1 var(--ui-sans,system-ui,sans-serif);cursor:pointer}
+#globe-encounter .globe-expand-encounter{grid-column:2;align-self:start;justify-self:end;background:transparent;border-radius:5px;font:500 18px/1 var(--ui-sans,system-ui,sans-serif);cursor:pointer}
 #globe-encounter .globe-expand-encounter:focus-visible{outline:2px solid #e9dfb5;outline-offset:2px}
-#globe-encounter .globe-encounter-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px}
+#globe-encounter .globe-encounter-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;}
 #globe-encounter .globe-encounter-heading>:not(.globe-expand-encounter){grid-column:1;min-width:0}
 #globe-encounter .globe-encounter-heading>strong{font:500 17px/1.25 var(--ui-serif,Georgia,serif)}
 #globe-encounter .globe-encounter-heading :is(.globe-cinema-count,.globe-association,.globe-active-theme){font:500 11px/1.35 var(--ui-sans,system-ui,sans-serif);white-space:normal;overflow-wrap:anywhere}
-#globe-encounter .globe-featured{margin:2px 0;align-items:start}
+
 #globe-encounter .globe-film-title{font:600 15px/1.3 var(--ui-sans,system-ui,sans-serif)}
-#globe-encounter .globe-encounter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#globe-encounter .globe-encounter-actions :is(a,button){font:600 12px/1.3 var(--ui-sans,system-ui,sans-serif);min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center;padding:6px 10px;border-radius:5px}
+#globe-encounter .globe-encounter-actions{display:flex;flex-wrap:wrap;align-items:center;}
+#globe-encounter .globe-encounter-actions :is(a,button){font:600 12px/1.3 var(--ui-sans,system-ui,sans-serif);box-sizing:border-box;display:inline-flex;align-items:center;border-radius:5px}
 #globe-encounter .globe-encounter-actions [hidden]{display:none!important}
-#globe-encounter .globe-encounter-disclosures>details>summary{font:500 12px/1.4 var(--ui-sans,system-ui,sans-serif);color:#d3e3d9;text-decoration:none;cursor:pointer;padding:5px 7px;overflow-wrap:anywhere;border:1px solid #718e894a;border-radius:4px}
-#globe-encounter .globe-encounter-disclosures>details[open]>summary{background:#233b46;border-color:#718e89}
+#globe-encounter .globe-encounter-disclosures>details>summary{font:500 12px/1.4 var(--ui-sans,system-ui,sans-serif);cursor:pointer;overflow-wrap:anywhere;}
+#globe-encounter .globe-encounter-disclosures>details[open]>summary{border-color:#718e89}
 #globe-encounter .globe-encounter-disclosures>details[open]>summary{color:#f1edda}
 #globe-encounter .globe-related-list{display:grid;gap:4px}
 #globe-encounter .globe-source-group>a{display:block;margin:5px 0}
@@ -422,11 +411,11 @@ body.atlas-globe-experiment #constellate-mode{display:none!important}
 #atlas-rotational-globe[data-target-mode=local] #globe-aperture::before,#atlas-rotational-globe[data-target-mode=local] #globe-aperture::after{background:#d7e6dfa0}
 #atlas-rotational-globe[data-ready=true]{animation:atlas-globe-entry .42s ease-out both}
 @keyframes atlas-globe-entry{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){#atlas-rotational-globe #globe-encounter{padding:9px;gap:6px;width:min(270px,calc(100% - 62px));max-height:min(38%,var(--globe-encounter-room,420px))}#globe-encounter .globe-encounter-actions :is(a,button){min-height:44px}#globe-encounter .globe-encounter-disclosures>details>summary{min-height:32px;box-sizing:border-box;display:list-item}#globe-encounter .globe-film-title{font-size:14px}#globe-encounter .globe-expand-encounter{min-height:44px;min-width:44px}}
+@media(max-width:760px){#atlas-rotational-globe #globe-encounter{width:min(270px,calc(100% - 62px));max-height:min(38%,var(--globe-encounter-room,420px))}#globe-encounter .globe-encounter-disclosures>details>summary{min-height:32px;box-sizing:border-box;display:list-item}#globe-encounter .globe-film-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#atlas-rotational-globe[data-ready=true]{animation:none}#atlas-rotational-globe #globe-aperture{transition:none}}
 
 /* Short landscape screens keep the film card and toolbar in separate regions. */
-@media(max-height:500px) and (orientation:landscape){#atlas-rotational-globe #globe-encounter{width:min(280px,38%);padding:7px;max-height:min(48%,var(--globe-encounter-room,420px))}}
+@media(max-height:500px) and (orientation:landscape){#atlas-rotational-globe #globe-encounter{width:min(280px,38%);max-height:min(48%,var(--globe-encounter-room,420px))}}
 
 /* Independent globe stage: legacy editor is only a contextual preview overlay, never a layout column. */
 #atlas-globe-stage>#atlas-rotational-globe{position:absolute;inset:0;z-index:1}
@@ -449,7 +438,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter .globe-encounter-actions{margin-top:4px;gap:4px}
 #globe-encounter .globe-encounter-actions :is(a,button){min-height:28px;padding:4px 7px;font-size:11px}
 #globe-encounter .globe-film-strip{min-width:0;border-top:1px solid #718e893b;padding-top:5px}
-#globe-encounter .globe-strip-heading{display:flex;align-items:center;gap:5px;margin-bottom:4px;color:#c8d8d3;font:500 11px/1.3 system-ui,sans-serif}
+#globe-encounter .globe-strip-heading{display:flex;align-items:center;margin-bottom:4px;color:#c8d8d3;font:500 11px/1.3 system-ui,sans-serif}
 #globe-encounter .globe-strip-heading strong{margin-right:auto;font-weight:600}
 #globe-encounter .globe-strip-heading .globe-cycle{min-width:25px;min-height:25px;padding:0;border:0;background:#243e47;font-size:18px}
  #globe-encounter .globe-strip-track{position:relative;display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;align-items:stretch;padding:2px 0 4px}
@@ -466,7 +455,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter .globe-list-copy{display:grid;gap:2px;min-width:0}
 #globe-encounter .globe-theme-trace{border:1px solid #a89462;border-radius:4px;color:#ead6a3;background:transparent;padding:6px 8px;text-align:left}
 #globe-encounter .globe-theme-trace[aria-pressed=true]{background:#574d33;color:#fff1c7}
-@media(max-width:760px){#atlas-rotational-globe #globe-encounter{width:min(280px,calc(100% - 62px));gap:5px;padding:8px;max-height:min(46%,var(--globe-encounter-room,410px))}#globe-encounter .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-mobile-width),65px)!important}#globe-encounter .globe-encounter-actions :is(a,button){min-height:40px}#globe-encounter .globe-strip-heading .globe-cycle{min-width:36px;min-height:34px}#globe-encounter .globe-expand-encounter{min-height:36px;min-width:36px}#globe-encounter .globe-strip-item{flex-basis:58px}}
+@media(max-width:760px){#atlas-rotational-globe #globe-encounter{width:min(280px,calc(100% - 62px));gap:5px;padding:8px;max-height:min(46%,var(--globe-encounter-room,410px))}#globe-encounter .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-mobile-width),65px)!important}#globe-encounter .globe-encounter-actions :is(a,button){min-height:40px}#globe-encounter .globe-strip-heading .globe-cycle{min-width:36px;min-height:34px}#globe-encounter .globe-expand-encounter{min-height:36px;min-width:36px}}
 @media(max-height:500px) and (orientation:landscape){#atlas-rotational-globe #globe-encounter{width:min(295px,39%);max-height:min(57%,var(--globe-encounter-room,410px));padding:6px;gap:4px}#globe-encounter .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-feature-width),60px)!important}}
 
 /* Protect the focal aperture; expanded details may use more room by explicit request. */
@@ -567,9 +556,9 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 /* Cinema belt: the artwork and community encounter share one surface. */
 #atlas-rotational-globe #globe-encounter[data-belt=true]{
  left:var(--globe-gutter);right:auto;width:min(var(--belt-width,960px),calc(100% - 2 * var(--globe-gutter) - 46px));
- display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);
+ display:grid;
  grid-template-areas:"head strip" "film strip" "branches branches";align-items:start;
- gap:6px 12px;padding:9px 12px;max-height:min(38%,300px,var(--globe-encounter-room,300px));
+ gap:6px 12px;padding:9px 12px;
  background:linear-gradient(110deg,#142735fa,#142735f2);border-radius:9px;
 }
 #atlas-rotational-globe #globe-encounter[data-belt=true]>.globe-encounter-heading{grid-area:head;align-self:start;min-width:0}
@@ -589,8 +578,8 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter[data-belt=true] .globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){grid-template-columns:minmax(45px,25%) minmax(0,1fr);gap:7px}
 #globe-encounter[data-belt=true] .globe-feature-art[data-art-state=ready]{width:min(100%,var(--art-feature-width),65px)!important}
 #globe-encounter[data-belt=true] .globe-strip-track{gap:7px;scroll-snap-type:x proximity;padding:2px 1px 5px;justify-content:flex-start;align-items:stretch}
-#globe-encounter[data-belt=true] .globe-strip-item{flex:0 0 104px;scroll-snap-align:start;gap:4px;background:#1a303b;border-radius:4px;padding:4px}
-#globe-encounter[data-belt=true] .globe-strip-item[aria-current=true]{background:#284742}
+#globe-encounter[data-belt=true] .globe-strip-item{flex:0 0 104px;scroll-snap-align:start;gap:4px;border-radius:4px;padding:4px}
+
 #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{box-sizing:border-box;width:100%;min-height:0;height:78px;flex:0 0 78px;display:flex;align-items:center;justify-content:center;background:#101f29}
 #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame.globe-no-art{background:transparent;border:1px solid #718e8930}
 #globe-encounter .globe-text-art{font:10px/1.2 system-ui,sans-serif;color:#92aaa4;text-align:center}
@@ -602,7 +591,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter[data-belt=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(78px * var(--art-ratio,1)))!important;max-width:100%}
 #globe-encounter[data-belt=true] .globe-strip-title{font-size:11px;line-height:1.2}
 #globe-encounter .globe-strip-maker{font:10px/1.2 system-ui,sans-serif;color:#a9c2b9;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-align:left}
-#atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head strip";max-height:min(24%,180px,var(--globe-encounter-room,180px))}
+#atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head strip";}
 #globe-encounter[data-belt=true][data-collapsed=true]>:is(.globe-featured,.globe-encounter-disclosures){display:none!important}
 #globe-encounter[data-belt=true][data-collapsed=true] .globe-strip-item .globe-thumb-frame{height:52px;flex-basis:52px}
 #globe-encounter[data-belt=true][data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(52px * var(--art-ratio,1)))!important}
@@ -611,8 +600,8 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter[data-belt=true] .globe-credit-data{max-width:100%;overflow-wrap:anywhere}
 #atlas-rotational-globe.is-moving #globe-encounter[data-belt=true]{opacity:.72}
 @media(max-width:760px){
- #atlas-rotational-globe #globe-encounter[data-belt=true]{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "strip" "film" "branches";padding:7px;gap:5px;max-height:min(39%,280px,var(--globe-encounter-room,280px))}
- #atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head" "strip";max-height:min(29%,190px,var(--globe-encounter-room,190px))}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]{grid-template-areas:"head" "strip" "film" "branches";padding:7px;gap:5px;}
+ #atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head" "strip";}
  #globe-encounter[data-belt=true] .globe-encounter-heading>strong{font-size:15px}
  #globe-encounter[data-belt=true] .globe-strip-item{flex-basis:82px}
  #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{height:56px;flex-basis:56px}
@@ -623,8 +612,8 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
  #globe-encounter[data-belt=true] .globe-belt-controls button{min-height:34px}
 }
 @media(max-height:500px) and (orientation:landscape){
- #atlas-rotational-globe #globe-encounter[data-belt=true]{max-height:min(40%,155px,var(--globe-encounter-room,155px));grid-template-columns:minmax(140px,210px) minmax(0,1fr);grid-template-areas:"head strip" "film strip" "branches branches";padding:5px 7px;gap:4px 8px}
- #atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head strip";max-height:min(32%,120px,var(--globe-encounter-room,120px))}
+ #atlas-rotational-globe #globe-encounter[data-belt=true]{grid-template-areas:"head strip" "film strip" "branches branches";padding:5px 7px;gap:4px 8px}
+ #atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true]{grid-template-areas:"head strip";}
  #globe-encounter[data-belt=true] .globe-strip-item{flex-basis:78px}
  #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{height:44px;flex-basis:44px}
  #globe-encounter[data-belt=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(44px * var(--art-ratio,1)))!important}
@@ -722,7 +711,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-encounter .globe-participation-link{display:inline-block;font-size:11px;line-height:1.5;color:#c4dcd1;text-decoration:underline;text-underline-offset:3px;margin:3px 0;overflow-wrap:anywhere}
 /* 2026-11-25: no reticle. A land opens when it is chosen; its name shows under the pointer. */
 #atlas-rotational-globe #globe-aperture{visibility:hidden!important}
-#globe-hover-name{position:absolute;left:0;top:0;z-index:3;pointer-events:none;padding:3px 8px;border-radius:4px;background:#f4f5f6;color:#14181c;font:500 12px/1.3 system-ui,sans-serif;box-shadow:0 1px 3px #14181c33;white-space:nowrap;transition:none}
+#globe-hover-name{position:absolute;left:0;top:0;z-index:3;pointer-events:none;padding:3px 8px;border-radius:4px;font:500 12px/1.3 system-ui,sans-serif;box-shadow:0 1px 3px #14181c33;white-space:nowrap;transition:none}
 #globe-landscape{display:none!important}
 #globe-encounter.is-empty{display:none!important}
 /* 2026-11-25: Constellate and thumbnail menus */
@@ -742,7 +731,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 @media(max-width:760px){#atlas-rotational-globe #globe-encounter .globe-encounter-actions{flex-wrap:wrap}}
 /* Gather */
 #atlas-rotational-globe #globe-gather-toggle[aria-pressed=true]{background:#fbf9f2;color:#14181c}
-#atlas-rotational-globe .globe-gather-list{display:grid;gap:4px;max-height:min(46vh,380px);overflow:auto;margin:8px 0}
+#atlas-rotational-globe .globe-gather-list{max-height:min(46vh,380px);overflow:auto;margin:8px 0}
 #atlas-rotational-globe .globe-gather-list .globe-land-choice{text-align:left}
 #atlas-rotational-globe .globe-primary{flex-wrap:nowrap!important;white-space:nowrap}
 #atlas-rotational-globe .globe-primary>button{padding-left:10px!important;padding-right:10px!important}
@@ -750,12 +739,11 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 @media(max-width:760px){#atlas-rotational-globe .globe-primary{overflow-x:auto;max-width:calc(100vw - 16px)}}
 #atlas-rotational-globe:not([data-layout=compact]) .globe-primary{grid-template-columns:repeat(6,max-content)}
 /* Thumbnails that rise above the nodes close in */
-.globe-map-thumb{position:relative;width:84px;height:60px;padding:0;border:2px solid #fbf8ee;border-radius:7px;background:#1b262e;overflow:hidden;cursor:pointer;box-shadow:0 3px 10px #0008;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease}
+.globe-map-thumb{position:relative;width:84px;height:60px;padding:0;background:#1b262e;cursor:pointer;opacity:0;transform:translateY(4px);}
 .globe-map-thumb.is-ready{opacity:1;transform:none}
 .globe-map-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.globe-map-thumb:hover,.globe-map-thumb:focus-visible{border-color:#f2d99b;z-index:5;transform:scale(1.25);outline:none}
-.globe-map-thumb-count{position:absolute;right:2px;bottom:2px;min-width:14px;padding:0 3px;border-radius:7px;background:#0d141bd9;color:#fbf8ee;font:600 9.5px/14px system-ui,sans-serif;text-align:center}
-@media(prefers-reduced-motion:reduce){.globe-map-thumb{transition:none}}
+.globe-map-thumb:hover,.globe-map-thumb:focus-visible{border-color:#f2d99b;outline:none}
+.globe-map-thumb-count{position:absolute;color:#fbf8ee;font:600 9.5px/14px system-ui,sans-serif;text-align:center}
 
 /* Artwork loading: a quiet shimmer, not a label */
 @keyframes globe-shimmer{0%{background-position:-120px 0}100%{background-position:120px 0}}
@@ -763,21 +751,21 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe .globe-feature-art[data-art-state=loading]{background:linear-gradient(90deg,#1b262e 0,#26343d 50%,#1b262e 100%) no-repeat;background-size:240px 100%;animation:globe-shimmer 1.2s linear infinite}
 @media(prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-thumb-frame,#atlas-rotational-globe .globe-feature-art{animation:none!important}}
 /* Menu panel: one family for Find, Themes, Map, Gather and Constellate */
-#atlas-rotational-globe .globe-menu-panel{width:min(340px,calc(100vw - 24px))!important;box-sizing:border-box;padding:16px 16px 14px!important;border-radius:14px!important;background:var(--p-bg)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--p-line)!important;box-shadow:var(--p-shadow)!important;color:var(--p-soft);font:400 13.5px/1.45 var(--ui-sans,system-ui,sans-serif)}
-#atlas-rotational-globe .globe-menu-panel label,#atlas-rotational-globe .globe-menu-panel .globe-source-label{display:block;margin:12px 0 6px;font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
+#atlas-rotational-globe .globe-menu-panel{width:min(340px,calc(100vw - 24px))!important;box-sizing:border-box;background:var(--p-bg)!important;-webkit-backdrop-filter:blur(12px);border:1px solid var(--p-line)!important;box-shadow:var(--p-shadow)!important;}
+#atlas-rotational-globe .globe-menu-panel label,#atlas-rotational-globe .globe-menu-panel .globe-source-label{display:block;font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;}
 #atlas-rotational-globe .globe-menu-panel label:first-child{margin-top:0}
-#atlas-rotational-globe .globe-menu-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;box-sizing:border-box;min-height:38px;padding:8px 12px;border-radius:10px;border:1px solid var(--p-line);background:var(--p-fill-2);color:var(--p-ink);font:400 13.5px/1.3 var(--ui-sans,system-ui,sans-serif);outline:none}
-#atlas-rotational-globe .globe-menu-panel :is(input,select,textarea):focus-visible{border-color:var(--p-select);box-shadow:0 0 0 3px rgba(242,217,155,.18)}
-#atlas-rotational-globe .globe-menu-panel button{min-height:36px;border-radius:10px!important;border:1px solid var(--p-line)!important;background:var(--p-fill)!important;color:var(--p-ink)!important;font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;padding:8px 12px!important;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+#atlas-rotational-globe .globe-menu-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;box-sizing:border-box;padding:8px 12px;background:var(--p-fill-2);font:400 13.5px/1.3 var(--ui-sans,system-ui,sans-serif);outline:none}
+
+#atlas-rotational-globe .globe-menu-panel button{font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;padding:8px 12px!important;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 #atlas-rotational-globe .globe-menu-panel button:hover{background:var(--p-line)!important;border-color:rgba(251,248,238,.26)!important}
-#atlas-rotational-globe .globe-menu-panel button:focus-visible{outline:2px solid var(--p-select);outline-offset:2px}
+
 #atlas-rotational-globe .globe-menu-panel button:disabled{opacity:.45;cursor:default}
 #atlas-rotational-globe .globe-menu-panel .globe-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #atlas-rotational-globe .globe-menu-panel .globe-buttons>button{flex:1 1 0}
 #atlas-rotational-globe .globe-menu-panel .globe-collection-heading strong{display:block;font:400 21px/1.2 Georgia,'Times New Roman',serif;color:var(--p-ink)}
 #atlas-rotational-globe .globe-menu-panel .globe-collection-heading small{display:block;margin-top:2px;font-size:12px;color:var(--p-muted)}
 #atlas-rotational-globe .globe-menu-panel .globe-collection-info{margin:6px 0;color:var(--p-muted);font-size:12.5px}
-#atlas-rotational-globe .globe-menu-panel details>summary{cursor:pointer;margin:10px 0 6px;font:600 12px/1.3 var(--ui-sans,system-ui,sans-serif);color:var(--p-soft);list-style:none}
+#atlas-rotational-globe .globe-menu-panel details>summary{cursor:pointer;font:600 12px/1.3 var(--ui-sans,system-ui,sans-serif);list-style:none}
 #atlas-rotational-globe .globe-menu-panel details>summary::-webkit-details-marker{display:none}
 #atlas-rotational-globe .globe-menu-panel details>summary::before{content:'›';display:inline-block;width:12px;transition:transform .15s ease;color:var(--p-muted)}
 #atlas-rotational-globe .globe-menu-panel details[open]>summary::before{transform:rotate(90deg)}
@@ -786,7 +774,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe .globe-menu-panel .globe-link-reason-chip{flex:0 0 auto;min-height:30px;border-radius:999px!important;border-color:var(--p-line)!important;padding:5px 12px!important}
 #atlas-rotational-globe .globe-menu-panel .globe-link-reason-chip:hover{background:var(--p-select)!important;color:var(--p-accent-ink)!important}
 #atlas-rotational-globe .globe-menu-panel hr,#atlas-rotational-globe .globe-menu-panel .globe-divider{border:0;border-top:1px solid var(--p-line);margin:12px 0}
-#atlas-rotational-globe.globe-night .globe-menu-panel{background:rgba(6,10,18,.92)!important;border-color:rgba(242,217,155,.16)!important}
+
 #atlas-rotational-globe .globe-menu-panel .globe-collected-item{justify-content:flex-start!important}
 #atlas-rotational-globe .globe-menu-panel .globe-collected-item>span:last-child{flex:1 1 auto;text-align:left}
 #atlas-rotational-globe .globe-menu-panel .globe-constellate-tools>button{flex:1 1 0;white-space:normal;line-height:1.2}
@@ -798,14 +786,14 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe .globe-menu-panel input.globe-name-constellation{font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.2}
 #atlas-rotational-globe .globe-menu-panel input.globe-name-thread{font-size:12px;opacity:.72}
 #atlas-rotational-globe .globe-settings-actions{flex-wrap:wrap}
-.globe-map-thumb::after{content:"";position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:#fbf8ee;transform:translateX(-50%)}
-.globe-map-thumb{overflow:visible}.globe-map-thumb img{border-radius:5px}
+.globe-map-thumb::after{content:"";position:absolute;left:50%;bottom:-7px;height:7px;transform:translateX(-50%)}
+.globe-map-thumb{overflow:visible}
 .globe-map-thumb-count{font-size:11px;line-height:16px;min-width:18px;right:4px;bottom:4px}
 .globe-map-thumb:hover,.globe-map-thumb:focus-visible{transform:scale(1.12)}
 @media(max-width:760px){.globe-map-thumb{width:64px;height:46px}}
 /* Draw: lands switch on and off in the result list */
 #atlas-rotational-globe .globe-gather-row{display:flex;gap:6px;align-items:stretch}
-#atlas-rotational-globe .globe-gather-toggle-land{flex:1 1 auto;display:flex;align-items:center;gap:8px;text-align:left;justify-content:flex-start!important}
+#atlas-rotational-globe .globe-gather-toggle-land{flex:1 1 auto;display:flex;align-items:center;gap:8px;}
 #atlas-rotational-globe .globe-gather-toggle-land .globe-gather-name{flex:1 1 auto}
 #atlas-rotational-globe .globe-gather-check{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;border:1px solid var(--p-select);color:var(--p-select);font-size:11px;flex:none}
 #atlas-rotational-globe .globe-gather-toggle-land[aria-pressed=false]{opacity:.5}
@@ -824,10 +812,10 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 .globe-map-thumb.is-collected{border-color:#f2d99b;box-shadow:0 0 0 3px rgba(242,217,155,.18),0 4px 16px #000c}
 .globe-map-thumb.is-collected::after{background:#f2d99b}
 /* Gather: the films along the line */
-#atlas-rotational-globe .globe-gather-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 4px}
-#atlas-rotational-globe .globe-menu-panel button.globe-gather-film{padding:0!important;height:auto!important;min-height:0!important;aspect-ratio:1/1;overflow:hidden;border-radius:6px!important;border:1px solid var(--p-line)!important;background:#1b262e!important}
-#atlas-rotational-globe .globe-gather-film .globe-thumb-frame,#atlas-rotational-globe .globe-gather-film .globe-strip-art{display:block;width:100%;height:100%}
-#atlas-rotational-globe .globe-gather-film img{width:100%;height:100%;object-fit:cover;display:block}
+#atlas-rotational-globe .globe-gather-strip{display:grid;grid-template-columns:repeat(6,1fr);}
+#atlas-rotational-globe .globe-menu-panel button.globe-gather-film{padding:0!important;height:auto!important;min-height:0!important;overflow:hidden;border-radius:6px!important;border:1px solid var(--p-line)!important;background:#1b262e!important}
+#atlas-rotational-globe .globe-gather-film .globe-thumb-frame,#atlas-rotational-globe .globe-gather-film .globe-strip-art{display:block;}
+#atlas-rotational-globe .globe-gather-film img{display:block}
 #atlas-rotational-globe .globe-gather-film:hover{border-color:var(--p-select)!important}
 /* Map thumbnails: MapLibre places the anchor; the card inside carries the look and the motion */
 .globe-map-thumb-anchor{line-height:0}
@@ -836,22 +824,22 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 .globe-map-thumb.is-playable::before{content:"";position:absolute;left:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#0d141bd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 4.6v6.8L11.6 8z' fill='%23fbf8ee'/%3E%3C/svg%3E") center/16px no-repeat}
 @media(prefers-reduced-motion:reduce){.globe-map-thumb{transition:none}.globe-map-thumb:hover,.globe-map-thumb:focus-visible{transform:none}}
 /* The film stage: a film in the centre of the globe, over its land; it plays there */
-#globe-player{box-sizing:border-box;width:min(760px,calc(100vw - 28px));max-width:100%;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;padding:14px 18px 14px;border-radius:16px;border:1px solid var(--p-line);background:var(--p-bg);color:var(--p-soft);box-shadow:var(--p-shadow);font:400 13.5px/1.45 var(--ui-sans,system-ui,sans-serif)}
+#globe-player{box-sizing:border-box;width:min(760px,calc(100vw - 28px));max-width:100%;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;padding:14px 18px 14px;border:1px solid var(--p-line);background:var(--p-bg);color:var(--p-soft);font:400 13.5px/1.45 var(--ui-sans,system-ui,sans-serif)}
 #globe-player[data-state=playing]{width:max(min(420px,calc(100vw - 28px)),min(940px,calc(100vw - 28px),calc((100dvh - 410px)*1.7778)))}
-#globe-player::backdrop{background:rgba(5,10,16,.56)}
+
 #globe-player :is(button,a){font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif);color:var(--p-ink)}
 #globe-player :is(button,a):focus-visible{outline:2px solid var(--p-select);outline-offset:2px}
 #globe-player .globe-stage-top{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-#globe-player .globe-stage-land{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:5px 12px 5px 10px;border-radius:999px;border:1px solid var(--p-line);background:var(--p-fill);cursor:pointer;font-family:Georgia,"Times New Roman",serif;font-size:14px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#globe-player .globe-stage-land{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;border:1px solid var(--p-line);background:var(--p-fill);cursor:pointer;font-family:Georgia,"Times New Roman",serif;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #globe-player .globe-stage-land:hover{border-color:var(--p-muted)}
-#globe-player .globe-stage-dot{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(251,248,238,.9)}
-#globe-player .globe-stage-count{color:var(--p-muted);font-size:12px;font-variant-numeric:tabular-nums}
-#globe-player .globe-stage-close{margin-left:auto;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--p-line);background:transparent;cursor:pointer}
+#globe-player .globe-stage-dot{flex:none;width:10px;height:10px;border-radius:50%;}
+#globe-player .globe-stage-count{color:var(--p-muted);font-variant-numeric:tabular-nums}
+#globe-player .globe-stage-close{margin-left:auto;border-radius:999px;border:1px solid var(--p-line);background:transparent;cursor:pointer}
 #globe-player .globe-stage-close:hover{background:var(--p-line)}
 #globe-player .globe-stage-body{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:22px;align-items:start}
-#globe-player .globe-stage-media{position:relative;display:grid;place-items:center;min-width:180px;max-width:340px;border-radius:10px;overflow:hidden;background:var(--p-fill-2);transform-origin:50% 50%}
-#globe-player .globe-stage-media img{display:block;max-width:100%;max-height:340px;width:auto;height:auto}
-#globe-player .globe-stage-media[data-art=loading]{min-height:200px;width:300px;background:linear-gradient(100deg,var(--p-fill-2) 30%,#1c2a36 50%,var(--p-fill-2) 70%) 0 0/200% 100%;animation:globe-stage-shimmer 1.4s linear infinite}
+#globe-player .globe-stage-media{position:relative;display:grid;place-items:center;min-width:180px;border-radius:10px;overflow:hidden;background:var(--p-fill-2);transform-origin:50% 50%}
+#globe-player .globe-stage-media img{display:block;max-width:100%;width:auto;height:auto}
+#globe-player .globe-stage-media[data-art=loading]{min-height:200px;width:300px;animation:globe-stage-shimmer 1.4s linear infinite}
 @keyframes globe-stage-shimmer{to{background-position:-200% 0}}
 #globe-player .globe-stage-art{display:block;line-height:0}
 #globe-player .globe-stage-initials{display:grid;place-items:center;width:260px;height:190px;font:400 54px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;color:var(--p-select);opacity:.85}
@@ -863,84 +851,81 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#06090d}
 #globe-player h2{margin:0;font:400 clamp(21px,2.6vw,28px)/1.18 Georgia,"Times New Roman",serif;color:var(--p-ink);overflow-wrap:anywhere;outline:none}
 #globe-player p{margin:0}
-#globe-player .globe-stage-byline{margin-top:6px;font-size:14.5px;color:var(--p-soft)}
-#globe-player .globe-stage-byline a{font-size:14.5px;text-decoration:underline;text-decoration-color:var(--p-muted);text-underline-offset:3px}
-#globe-player .globe-stage-affiliation{margin-top:3px;color:var(--p-muted);font-size:13px}
-#globe-player .globe-stage-facts{margin-top:8px;color:var(--p-muted);font-size:12.5px}
+#globe-player .globe-stage-byline{margin-top:6px;color:var(--p-soft)}
+#globe-player .globe-stage-byline a{text-decoration:underline;text-underline-offset:3px}
+#globe-player .globe-stage-affiliation{margin-top:3px;color:var(--p-muted);}
+#globe-player .globe-stage-facts{margin-top:8px;color:var(--p-muted);}
 #globe-player .globe-stage-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-#globe-player .globe-stage-actions>:is(a,button){display:inline-flex;align-items:center;min-height:38px;box-sizing:border-box;padding:8px 14px;border-radius:10px;border:1px solid var(--p-line);background:var(--p-fill);text-decoration:none;cursor:pointer}
+#globe-player .globe-stage-actions>:is(a,button){display:inline-flex;align-items:center;box-sizing:border-box;border-radius:10px;border:1px solid var(--p-line);background:var(--p-fill);text-decoration:none;cursor:pointer}
 #globe-player .globe-stage-actions>:is(a,button):hover{border-color:var(--p-muted)}
 #globe-player .globe-stage-actions>.globe-stage-primary{background:var(--p-accent);border-color:var(--p-accent);color:var(--p-accent-ink);font-weight:600}
-#globe-player .globe-stage-actions>.globe-stage-primary:hover{background:var(--p-accent)}
+
 #globe-player .globe-stage-actions>button:disabled{opacity:.55;cursor:default}
 #globe-player .globe-stage-themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-#globe-player .globe-stage-themes button{min-height:26px;padding:3px 10px;border-radius:999px;border:1px solid var(--p-line);background:transparent;color:var(--p-muted);font-size:12px;cursor:pointer}
-#globe-player .globe-stage-themes button:hover{border-color:var(--p-select);color:var(--p-ink)}
-#globe-player .globe-stage-note{margin-top:10px;color:var(--p-muted);font-size:11.5px}
+#globe-player .globe-stage-themes button{border-radius:999px;border:1px solid var(--p-line);background:transparent;color:var(--p-muted);cursor:pointer}
+
+#globe-player .globe-stage-note{margin-top:10px;color:var(--p-muted);}
 #globe-player .globe-stage-note+.globe-stage-note{margin-top:2px}
 #globe-player[data-state=playing] .globe-stage-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:start}
 #globe-player[data-state=playing] .globe-stage-copy>*{grid-column:1}
 #globe-player[data-state=playing] .globe-stage-actions{grid-column:2;grid-row:1/span 3;margin:0;justify-content:flex-end}
 #globe-player[data-state=playing] :is(.globe-stage-themes,.globe-stage-note,.globe-stage-facts){display:none}
 #globe-player[data-state=playing] h2{font-size:clamp(19px,2.1vw,23px)}
-#globe-player[data-state=playing] .globe-stage-more-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+
 #globe-player[data-state=playing] .globe-stage-more{margin-top:12px;padding-top:10px}
 #globe-player .globe-stage-more{margin-top:16px;padding-top:12px;border-top:1px solid var(--p-line)}
 #globe-player .globe-stage-more>small{display:block;margin-bottom:8px;font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
-#globe-player .globe-stage-more-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:start}
+#globe-player .globe-stage-more-list{display:grid;align-items:start}
 #globe-player .globe-stage-more-film{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;min-width:0}
 #globe-player .globe-stage-thumb{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--p-fill-2)}
 #globe-player .globe-stage-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 #globe-player .globe-stage-thumb i{font:400 20px/1 Georgia,"Times New Roman",serif;font-style:normal;color:var(--p-select);opacity:.8}
 #globe-player .globe-stage-thumb::after{content:"";position:absolute;left:5px;bottom:5px;width:18px;height:18px;border-radius:50%;background:#0d141bd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 4.6v6.8L11.6 8z' fill='%23fbf8ee'/%3E%3C/svg%3E") center/18px no-repeat}
-#globe-player .globe-stage-more-film>span:last-child{display:block;margin-top:5px;font-size:11.5px;line-height:1.25;color:var(--p-muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#globe-player .globe-stage-more-film>span:last-child{display:block;margin-top:5px;line-height:1.25;color:var(--p-muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #globe-player .globe-stage-more-film:hover .globe-stage-thumb{box-shadow:0 0 0 2px var(--p-select)}
 #globe-player .globe-stage-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:10px;border-top:1px solid var(--p-line)}
 #globe-player .globe-stage-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;flex:1 1 auto}
-#globe-player .globe-stage-links a{font-size:12px;color:var(--p-muted);text-decoration:underline;text-underline-offset:3px}
+#globe-player .globe-stage-links a{color:var(--p-muted);text-decoration:underline;text-underline-offset:3px}
 #globe-player .globe-stage-links a:hover{color:var(--p-ink)}
-#globe-player .globe-stage-step{flex:none;min-height:34px;padding:6px 12px;border-radius:10px;border:1px solid var(--p-line);background:var(--p-fill);cursor:pointer;white-space:nowrap}
+#globe-player .globe-stage-step{flex:none;border-radius:10px;border:1px solid var(--p-line);background:var(--p-fill);cursor:pointer;white-space:nowrap}
 #globe-player .globe-stage-step:hover{border-color:var(--p-muted)}
 @media(max-width:640px){
-#globe-player{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px 12px 10px;border-radius:14px}
+#globe-player{max-height:calc(100dvh - 16px);padding:12px 12px 10px;}
 #globe-player .globe-stage-body{grid-template-columns:minmax(0,1fr);gap:14px}
-#globe-player .globe-stage-media{max-width:none;justify-self:center}
-#globe-player .globe-stage-media img{max-height:min(38dvh,300px)}
+#globe-player .globe-stage-media{justify-self:center}
+
 #globe-player[data-state=playing] .globe-stage-copy{grid-template-columns:minmax(0,1fr)}
 #globe-player[data-state=playing] .globe-stage-actions{grid-column:1;grid-row:auto;margin-top:12px;justify-content:flex-start}
-#globe-player .globe-stage-more-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-#globe-player .globe-stage-actions>:is(a,button),#globe-player .globe-stage-step,#globe-player .globe-stage-close,#globe-player .globe-stage-land{min-height:44px}
+
 }
-@media(max-height:560px) and (min-width:641px){#globe-player .globe-stage-media img{max-height:44dvh}#globe-player[data-state=playing]{width:max(360px,min(940px,calc(100vw - 28px),calc((100dvh - 170px)*1.7778)))}#globe-player[data-state=playing] .globe-stage-more{display:none}}
+@media(max-height:560px) and (min-width:641px){#globe-player[data-state=playing]{width:max(360px,min(940px,calc(100vw - 28px),calc((100dvh - 170px)*1.7778)))}#globe-player[data-state=playing] .globe-stage-more{display:none}}
 @media(prefers-reduced-motion:reduce){#globe-player .globe-stage-media[data-art=loading]{animation:none}#globe-player .globe-stage-playmark{transition:none}}
 /* The film box: centred under the globe; one family with the menus and the film stage (ink, cream, gold) */
-#atlas-rotational-globe #globe-encounter{background:var(--p-bg)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--p-line)!important;border-radius:14px!important;box-shadow:var(--p-shadow)!important;color:var(--p-soft)}
+#atlas-rotational-globe #globe-encounter{-webkit-backdrop-filter:blur(12px);}
 /* centred when there is room; never under the zoom buttons */
 @media(min-width:761px){#atlas-rotational-globe #globe-encounter[data-belt=true]{--box-w:min(var(--belt-width,960px),100% - 2 * var(--globe-gutter) - 46px);left:max(var(--globe-gutter),min(calc(50% - var(--box-w) / 2),calc(100% - var(--globe-gutter) - 46px - var(--box-w))))}}
-#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong{font:400 21px/1.15 Georgia,"Times New Roman",serif;color:var(--p-ink);letter-spacing:0}
+
 #atlas-rotational-globe #globe-encounter .globe-cinema-count,#atlas-rotational-globe #globe-encounter .globe-cinema-count button{color:var(--p-muted)}
 #atlas-rotational-globe #globe-encounter .globe-film-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--p-ink)}
-#atlas-rotational-globe #globe-encounter .globe-director-link{text-decoration-color:var(--p-muted)}
+
 #atlas-rotational-globe #globe-encounter :is(.globe-director-affiliation,.globe-film-facts){color:var(--p-muted)}
 #atlas-rotational-globe #globe-encounter :is(.globe-association,.globe-encounter-evidence,.globe-encounter-evidence :is(a,button)){color:var(--p-muted)!important}
 #atlas-rotational-globe #globe-encounter .globe-feature-art{border-radius:6px;overflow:hidden;cursor:pointer}
-#atlas-rotational-globe #globe-encounter .globe-encounter-actions>:is(a,button){min-height:27px;box-sizing:border-box;display:inline-flex;align-items:center;padding:4px 10px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;background:var(--p-fill)!important;color:var(--p-ink)!important;font:500 12px/1.2 var(--ui-sans,system-ui,sans-serif)!important;text-decoration:none!important}
-#atlas-rotational-globe #globe-encounter .globe-encounter-actions>:is(a,button):hover{border-color:var(--p-muted)!important}
-#atlas-rotational-globe #globe-encounter .globe-encounter-actions>.globe-view-link{background:var(--p-accent)!important;border-color:var(--p-accent)!important;color:var(--p-accent-ink)!important;font-weight:600!important}
+#atlas-rotational-globe #globe-encounter .globe-encounter-actions>:is(a,button){min-height:27px;box-sizing:border-box;display:inline-flex;align-items:center;padding:4px 10px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;font:500 12px/1.2 var(--ui-sans,system-ui,sans-serif)!important;text-decoration:none!important}
+
+#atlas-rotational-globe #globe-encounter .globe-encounter-actions>.globe-view-link{font-weight:600!important}
 #atlas-rotational-globe #globe-encounter .globe-encounter-actions>.globe-connect-mode[aria-pressed=true]{background:rgba(242,217,155,.16)!important;border-color:var(--p-select)!important}
 #atlas-rotational-globe #globe-encounter .globe-encounter-actions>button:disabled{opacity:.55}
-#atlas-rotational-globe #globe-encounter .globe-strip-heading>strong{font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
+#atlas-rotational-globe #globe-encounter .globe-strip-heading>strong{font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);text-transform:uppercase;}
 #atlas-rotational-globe #globe-encounter .globe-strip-position{color:var(--p-muted);font-variant-numeric:tabular-nums}
-#atlas-rotational-globe #globe-encounter :is(.globe-cycle,.globe-collapse-belt,.globe-expand-encounter){border-radius:8px!important;border:1px solid var(--p-line)!important;background:var(--p-fill)!important;color:var(--p-ink)!important}
-#atlas-rotational-globe #globe-encounter :is(.globe-cycle,.globe-collapse-belt,.globe-expand-encounter):hover:not(:disabled){border-color:var(--p-muted)!important}
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item{border-radius:8px}
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[aria-current=true]{background:var(--p-fill);border-color:transparent;box-shadow:inset 0 -2px 0 var(--p-select)}
+#atlas-rotational-globe #globe-encounter :is(.globe-cycle,.globe-collapse-belt,.globe-expand-encounter){border-radius:8px!important;border:1px solid var(--p-line)!important;}
+
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[aria-current=true]{border-color:transparent;}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[aria-current=true] .globe-strip-title{color:var(--p-ink)}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-strip-maker{color:var(--p-muted)}
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{background:var(--p-fill-2);border-radius:6px;overflow:hidden}
-@media(hover:hover){#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item:not([aria-current=true]):hover{background:var(--p-fill)}}
+
 #atlas-rotational-globe #globe-encounter .globe-encounter-disclosures>details>summary{color:var(--p-muted)}
-#atlas-rotational-globe #globe-encounter .globe-encounter-disclosures{border-top-color:var(--p-line)}
+
 /* Map thumbnails: a finer card */
 .globe-map-thumb{border:1.5px solid rgba(251,248,238,.94);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .globe-map-thumb img{border-radius:4px}
@@ -959,11 +944,11 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe.globe-night{--p-ground:#060a14;--p-bg:rgba(9,13,21,.95);--p-ink:#fbf8ee;--p-soft:#e9e6dc;--p-muted:#9fb0b8;--p-line:rgba(251,248,238,.15);--p-fill:rgba(251,248,238,.05);--p-fill-2:#141f29;--p-accent:#f2d99b;--p-accent-ink:#14181c;--p-select:#f2d99b;--p-shadow:0 18px 50px rgba(0,0,0,.5);--p-veil:rgba(5,10,16,.56)}
 #atlas-rotational-globe #globe-live-map{background:var(--p-ground)}
 /* top bar: words and an underline */
-#atlas-rotational-globe .globe-primary{background:transparent!important;border:0!important;box-shadow:none!important;gap:2px!important;padding:0!important}
+#atlas-rotational-globe .globe-primary{border:0!important;gap:2px!important;}
 #atlas-rotational-globe .globe-primary button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--p-ink)!important;font:500 13.5px/1.2 var(--ui-sans,system-ui,sans-serif)!important;letter-spacing:.01em}
-#atlas-rotational-globe .globe-primary button:is([aria-expanded=true],[aria-pressed=true],.has-filter){box-shadow:inset 0 -1.5px 0 var(--p-select)!important}
+
 #atlas-rotational-globe .globe-primary button:hover{box-shadow:inset 0 -1.5px 0 var(--p-line)!important}
-#atlas-rotational-globe .globe-primary button:focus-visible{outline:2px solid var(--p-ink);outline-offset:-2px}
+
 #atlas-rotational-globe .globe-footer{background:var(--p-ground)!important;color:var(--p-muted)!important;border-top:1px solid var(--p-line)}
 #atlas-rotational-globe .globe-footer :is(a,span,button){color:var(--p-muted)!important}
 #atlas-rotational-globe .globe-zoom{background:var(--p-bg)!important;border-color:var(--p-line)!important;box-shadow:0 1px 2px rgba(20,24,28,.08)}
@@ -992,7 +977,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe #globe-encounter :is(button,a):focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item{border-color:transparent!important;border-radius:6px}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[aria-current=true]{background:transparent!important;box-shadow:inset 0 -2px 0 var(--p-select)}
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{background:var(--p-fill-2)!important;border-radius:5px;overflow:hidden}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{border-radius:5px;overflow:hidden}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame.globe-no-art{border:0!important}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame::after{color:var(--p-select)!important;background:var(--p-fill-2)!important}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-strip-title{font-family:Georgia,"Times New Roman",serif;font-weight:400!important;color:var(--p-ink)!important}
@@ -1001,11 +986,9 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 /* larger stills where the window has room (card size is set by the layout, see beltLayout) */
 #atlas-rotational-globe #globe-encounter[data-belt=true]:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]){--belt-standard-height:min(42%,288px,var(--globe-encounter-room,288px));--belt-ribbon-height:min(28%,168px,var(--globe-encounter-room,168px))}
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-track{gap:10px}
-#atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item{max-width:148px;flex-basis:148px}
-#atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item .globe-thumb-frame{height:96px;flex-basis:96px}
+
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(96px * var(--art-ratio,1)))!important}
-#atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item .globe-strip-title{font-size:13.5px;line-height:1.25}
-#atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-thumb-frame{height:72px;flex-basis:72px}
+
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(72px * var(--art-ratio,1)))!important}
 /* the centre view */
 #globe-player{border-radius:12px;border-color:var(--p-line);box-shadow:var(--p-shadow)}
@@ -1033,18 +1016,18 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #atlas-rotational-globe #globe-more-panel>*{grid-column:1/-1;min-width:0}
 #atlas-rotational-globe #globe-more-panel>.globe-buttons{display:contents}
 #atlas-rotational-globe #globe-more-panel>.globe-buttons>button{grid-column:auto;order:-1;margin:0 0 4px}
-#atlas-rotational-globe #globe-more-panel .globe-floating-setting{display:flex!important;align-items:center;gap:9px;margin:14px 0 2px;font:400 13.5px/1.3 var(--ui-sans,system-ui,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;color:var(--p-ink)!important;cursor:pointer}
+#atlas-rotational-globe #globe-more-panel .globe-floating-setting{font:400 13.5px/1.3 var(--ui-sans,system-ui,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
 #atlas-rotational-globe #globe-more-panel .globe-floating-setting input{width:16px;height:16px;margin:0;accent-color:var(--p-ink)}
 #atlas-rotational-globe #globe-more-panel :is(#globe-csv-status,.globe-detail-status){margin-top:10px;font-size:11.5px;color:var(--p-muted)}
 /* Themes menu: every theme in view */
-#atlas-rotational-globe #globe-theme-panel{width:min(430px,calc(100vw - 24px))!important;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#atlas-rotational-globe #globe-theme-panel{width:min(430px,calc(100vw - 24px))!important;max-height:calc(100dvh - 150px);overscroll-behavior:contain;scrollbar-width:thin}
 #atlas-rotational-globe #globe-theme-panel #weave-theme-lens,#atlas-rotational-globe #globe-theme-panel #globe-theme-coverage{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);opacity:0;pointer-events:none;margin:0!important;padding:0!important}
-#atlas-rotational-globe .globe-theme-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 12px}
+#atlas-rotational-globe .globe-theme-head{display:flex;gap:4px 10px;}
 #atlas-rotational-globe .globe-theme-head strong{font:400 21px/1.2 Georgia,"Times New Roman",serif;color:var(--p-ink)}
 #atlas-rotational-globe .globe-theme-head small{font-size:12.5px;color:var(--p-muted);font-variant-numeric:tabular-nums}
 #atlas-rotational-globe .globe-menu-panel button.globe-theme-clear{margin-left:auto;min-height:30px;padding:4px 12px!important;border-radius:999px!important;font-size:12.5px!important}
-#atlas-rotational-globe .globe-theme-films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
-#atlas-rotational-globe .globe-menu-panel button.globe-theme-film{padding:0!important;min-height:0!important;height:auto!important;border:0!important;border-radius:5px!important;overflow:hidden;aspect-ratio:1/1;background:var(--p-fill-2)!important}
+#atlas-rotational-globe .globe-theme-films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
+#atlas-rotational-globe .globe-menu-panel button.globe-theme-film{padding:0!important;min-height:0!important;height:auto!important;border:0!important;overflow:hidden;aspect-ratio:1/1;background:var(--p-fill-2)!important}
 #atlas-rotational-globe .globe-theme-film .globe-stage-thumb{display:grid;place-items:center;width:100%;height:100%}
 #atlas-rotational-globe .globe-theme-film img{display:block;width:100%;height:100%;object-fit:cover}
 #atlas-rotational-globe .globe-theme-film i{font:400 16px/1 Georgia,serif;font-style:normal;color:var(--p-select)}
@@ -1069,14 +1052,14 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 /* the chosen themes, named in their line colours */
 #atlas-rotational-globe #globe-theme-key{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
 #atlas-rotational-globe #globe-theme-key[hidden],#atlas-rotational-globe[data-menu=theme] #globe-theme-key{display:none}
-#atlas-rotational-globe .globe-theme-key-item{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:4px 10px 4px 9px;border:0;border-radius:999px;background:var(--p-bg);color:var(--p-ink);font:500 12.5px/1.2 var(--ui-sans,system-ui,sans-serif);cursor:pointer;box-shadow:0 1px 2px rgba(34,28,18,.10),0 6px 18px rgba(34,28,18,.10)}
+#atlas-rotational-globe .globe-theme-key-item{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--p-bg);color:var(--p-ink);font:500 12.5px/1.2 var(--ui-sans,system-ui,sans-serif);cursor:pointer;box-shadow:0 1px 2px rgba(34,28,18,.10),0 6px 18px rgba(34,28,18,.10)}
 #atlas-rotational-globe .globe-theme-key-item i{width:14px;height:3px;border-radius:2px;background:#e3c877}
 #atlas-rotational-globe .globe-theme-key-item[data-web=b] i{background:#9fc0e0}
-#atlas-rotational-globe .globe-theme-key-item em{font-style:normal;color:var(--p-muted);font-size:14px;line-height:1}
-#atlas-rotational-globe .globe-theme-key-item:hover em{color:var(--p-ink)}
+#atlas-rotational-globe .globe-theme-key-item em{font-style:normal;line-height:1}
+
 #atlas-rotational-globe .globe-theme-key-item:focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
 /* Gather before the first stroke: one quiet line, not a box */
-#atlas-rotational-globe #globe-gather-panel:has(>.globe-gather-hint:only-child){width:auto!important;padding:8px 16px!important;border-radius:999px!important;box-shadow:0 1px 2px rgba(34,28,18,.10),0 6px 18px rgba(34,28,18,.10)!important;border:0!important}
+#atlas-rotational-globe #globe-gather-panel:has(>.globe-gather-hint:only-child){width:auto!important;box-shadow:0 1px 2px rgba(34,28,18,.10),0 6px 18px rgba(34,28,18,.10)!important;border:0!important}
 #atlas-rotational-globe #globe-gather-panel:has(>.globe-gather-hint:only-child) .globe-gather-hint{margin:0;font-size:12.5px;color:var(--p-muted)}
 /* the site's own night theme (the moon in the rail): the globe stands on the rail's night paper; the earth stays lit. Constellate's night is darker still. */
 html[data-reading-theme="night"] #atlas-rotational-globe:not(.globe-night){--p-ground:#0f1830;--p-bg:#16223d;--p-ink:#f2e8cf;--p-soft:#e6dcc4;--p-muted:#b9c1d6;--p-line:rgba(185,193,214,.24);--p-fill:rgba(242,232,207,.06);--p-fill-2:#1c2b48;--p-accent:#e0c58a;--p-accent-ink:#0f1830;--p-select:#e0c58a;--p-shadow:0 18px 50px rgba(0,0,0,.5);--p-veil:rgba(10,16,34,.62)}
@@ -1088,7 +1071,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 /* ---------- A size up (26 Nov, 1 am): larger stills and text in the film box and in the centre view ---------- */
 #atlas-rotational-globe #globe-encounter[data-belt=true]:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]){--belt-standard-height:min(46%,298px,var(--globe-encounter-room,298px));--belt-ribbon-height:min(30%,184px,var(--globe-encounter-room,184px))}
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item{max-width:164px;flex-basis:164px}
-#atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item .globe-thumb-frame{height:108px;flex-basis:108px}
+
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"]) .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(108px * var(--art-ratio,1)))!important}
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-thumb-frame{height:80px;flex-basis:80px}
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="164"],[data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,var(--art-natural-width),calc(80px * var(--art-ratio,1)))!important}
@@ -1185,16 +1168,16 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-menu-panel .globe-gather-switch[aria-pressed=true]{background:var(--p-accent)!important;color:var(--p-accent-ink)!important;border-color:var(--p-accent)!important}
 #atlas-rotational-globe .globe-menu-panel .globe-gather-switch:focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
 /* Film strip: centred, slightly larger stills, and a dock that swells under the pointer (26 Nov) */
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{justify-content:safe center;padding-top:16px}
+#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{justify-content:safe center;}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item{position:relative;align-items:center;text-align:center;--dock-scale:.9;--dock-emphasis:.92}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[data-dock-distance="1"]{--dock-scale:.95;--dock-emphasis:.96}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item[aria-current=true]{--dock-scale:1;--dock-emphasis:1}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item :is(.globe-strip-title,.globe-strip-maker){text-align:center;width:100%}
 #atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item .globe-thumb-frame{margin-inline:auto}
-#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track.is-docking .globe-strip-item .globe-thumb-frame{transition:transform 90ms linear,opacity 90ms linear}
+
 @media(hover:hover){#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-item:not([aria-current=true]):hover{--dock-scale:1.08;--dock-emphasis:1}}
-#atlas-rotational-globe #globe-encounter[data-belt=true][data-collapsed=true] .globe-strip-track{padding-top:6px}
-@media(max-width:760px){#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{padding-top:6px;justify-content:flex-start}}
+
+@media(max-width:760px){#atlas-rotational-globe #globe-encounter[data-belt=true] .globe-strip-track{justify-content:flex-start}}
 /* Film panel: grasp the head to move it, grasp the strip to slide a page; stills sit on the panel with their words centred beneath (26 Nov, evening) */
 #atlas-rotational-globe #globe-encounter .globe-encounter-heading{cursor:grab}
 #atlas-rotational-globe #globe-encounter .globe-encounter-heading :is(button,a){cursor:pointer}
@@ -1225,7 +1208,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-theme-drum[data-keys=true]{border-color:#b0852a}
 #atlas-rotational-globe .globe-theme-drum:focus,#atlas-rotational-globe .globe-theme-drum:focus-visible{outline:none!important;box-shadow:none!important}
 #atlas-rotational-globe .globe-theme-drum[data-keys=true]{box-shadow:0 0 0 1px #b0852a!important}
-#atlas-rotational-globe .globe-theme-head{flex-wrap:nowrap;align-items:center;min-height:32px}
+#atlas-rotational-globe .globe-theme-head{flex-wrap:nowrap;align-items:center;}
 #atlas-rotational-globe .globe-drum-window{position:relative;flex:1 1 auto;min-width:0;height:150px;perspective:700px;overflow:hidden;cursor:grab;touch-action:none}
 #atlas-rotational-globe .globe-drum-perfs{position:relative;flex:0 0 17px;height:150px;perspective:700px;overflow:hidden;background:rgba(127,127,127,.07)}
 #atlas-rotational-globe .globe-drum-perfs[data-side=left]{border-right:1px solid rgba(127,127,127,.22)}
@@ -1250,7 +1233,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe{--globe-shift:0px;--globe-menu-width:520px;background:var(--p-ground,#101b29)}
 @media(min-width:1181px){#atlas-rotational-globe:not([data-layout=compact]){--globe-shift:clamp(0px,calc(100vw - 1180px),300px)}}
 #atlas-rotational-globe #globe-surface{width:calc(100% - var(--globe-shift))}
-#atlas-rotational-globe #globe-live-map{inset:0 var(--globe-shift) 0 0}
+
 #atlas-rotational-globe #globe-aperture,#atlas-rotational-globe .globe-instructions{left:calc((100% - var(--globe-shift)) / 2)}
 @media(min-width:761px){#atlas-rotational-globe #globe-encounter[data-belt=true]{left:max(var(--globe-gutter),min(calc(50% - var(--globe-shift) / 2 - var(--box-w) / 2),calc(100% - var(--globe-gutter) - 46px - var(--box-w))))}}
 #atlas-rotational-globe:not([data-layout=compact]) .globe-guide{width:min(var(--globe-menu-width),calc(100% - 2 * var(--globe-gutter)));align-items:stretch}
@@ -1284,7 +1267,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-encounter[data-belt=true][data-reel=only]{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "strip"}
 #atlas-rotational-globe #globe-encounter[data-belt=true][data-reel]:not([data-reel=""]){max-height:min(42%,340px,var(--globe-encounter-room,340px))}
 #atlas-rotational-globe #globe-encounter[data-belt=true][data-reel]:not([data-reel=""]):is([data-expanded=true],:has(.globe-encounter-disclosures>details[open])){max-height:min(70%,570px,var(--globe-encounter-room,570px))}
-
 
 /* The strip, 28 Nov: an arrow at each end, a dock that swells under the pointer, and a reel that answers while the globe turns */
 #atlas-rotational-globe #globe-encounter .globe-strip-row{display:flex;align-items:stretch;gap:8px;min-width:0}
@@ -1342,26 +1324,25 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-encounter:is([data-belt-card="136"],[data-belt-card="150"]) .globe-strip-track{gap:10px}
 #atlas-rotational-globe #globe-encounter[data-belt-card="150"] .globe-strip-item{max-width:150px;flex-basis:150px}
 #atlas-rotational-globe #globe-encounter[data-belt-card="136"] .globe-strip-item{max-width:136px;flex-basis:136px}
-#globe-player[data-loose=true] .globe-stage-media{max-width:250px}
-#globe-player[data-loose=true] .globe-stage-media img{max-height:250px}
-#globe-player[data-loose=true] .globe-stage-initials{width:220px;height:160px;font-size:46px}
+
+#globe-player[data-loose=true] .globe-stage-initials{font-size:46px}
 
 /* 28 Nov, later: the map runs the full width (its centre is offset in the map itself); Genres in place of Map; view tools with the zoom buttons; a way back to the detailed globe */
 #atlas-rotational-globe #globe-live-map{inset:0}
-#atlas-rotational-globe #globe-more-panel .globe-genre-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+#atlas-rotational-globe #globe-more-panel .globe-genre-head{gap:12px;}
 #atlas-rotational-globe #globe-more-panel .globe-genre-head>strong{font:400 22px/1.1 Georgia,"Times New Roman",serif;color:var(--p-ink)}
-#atlas-rotational-globe #globe-more-panel .globe-genre-head>small{color:var(--p-muted);font-size:13px}
+#atlas-rotational-globe #globe-more-panel .globe-genre-head>small{color:var(--p-muted);}
 #atlas-rotational-globe #globe-more-panel .globe-genre-head>.globe-theme-clear{margin-left:auto}
-#atlas-rotational-globe #globe-more-panel .globe-pill-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px}
+#atlas-rotational-globe #globe-more-panel .globe-pill-row{display:flex;flex-wrap:wrap;}
 #atlas-rotational-globe #globe-more-panel .globe-pill-row:last-child{margin-bottom:2px}
-#atlas-rotational-globe #globe-more-panel .globe-pill-label{flex:0 0 58px;font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
-#atlas-rotational-globe #globe-more-panel button.globe-genre-pill{display:inline-flex;align-items:baseline;gap:6px;min-height:34px!important;height:auto!important;padding:6px 13px!important;border-radius:999px!important;border:1px solid var(--p-line)!important;background:var(--p-fill)!important;color:var(--p-ink)!important;font:500 13.5px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}
+#atlas-rotational-globe #globe-more-panel .globe-pill-label{font:600 10.5px/1.2 var(--ui-sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted)}
+#atlas-rotational-globe #globe-more-panel button.globe-genre-pill{display:inline-flex;align-items:baseline;gap:6px;height:auto!important;cursor:pointer;}
 #atlas-rotational-globe #globe-more-panel button.globe-genre-pill em{font-style:normal;font-size:11px;color:var(--p-muted);font-variant-numeric:tabular-nums}
 #atlas-rotational-globe #globe-more-panel button.globe-genre-pill:hover{border-color:var(--p-muted)!important}
-#atlas-rotational-globe #globe-more-panel button.globe-genre-pill[aria-pressed=true]{background:var(--p-ink)!important;border-color:var(--p-ink)!important;color:var(--p-bg)!important}
+#atlas-rotational-globe #globe-more-panel button.globe-genre-pill[aria-pressed=true]{border-color:var(--p-ink)!important;}
 #atlas-rotational-globe #globe-more-panel button.globe-genre-pill[aria-pressed=true] em{color:var(--p-bg);opacity:.7}
 #atlas-rotational-globe #globe-more-panel .globe-more-native{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#atlas-rotational-globe #globe-more-panel .globe-floating-setting{margin:6px 0 0!important;font-size:12.5px!important;color:var(--p-muted)!important}
+#atlas-rotational-globe #globe-more-panel .globe-floating-setting{font-size:12.5px!important;color:var(--p-muted)!important}
 #atlas-rotational-globe .globe-view-tools{position:absolute;right:var(--globe-gutter);bottom:calc(var(--globe-footer-height) + 32px + 96px);z-index:4;display:grid;overflow:hidden;border:1px solid var(--p-line);border-radius:7px;background:var(--p-bg);box-shadow:0 1px 2px rgba(20,24,28,.08)}
 #atlas-rotational-globe .globe-view-tools button{display:grid;place-items:center;min-width:42px;width:42px;height:40px;padding:0;border:0;border-radius:0;background:transparent;color:var(--p-ink);cursor:pointer}
 #atlas-rotational-globe .globe-view-tools button+button{border-top:1px solid var(--p-line)}
@@ -1402,11 +1383,11 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-collection-panel[data-films="0"] :is(#globe-constellation-name,#globe-thread-name),#atlas-rotational-globe #globe-collection-panel[data-threads="1"] #globe-thread-name{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
 
 /* Genres: one left edge. The row's label sits in its own column and wrapped pills line up under the first pill. */
-#atlas-rotational-globe #globe-more-panel .globe-genre-head{margin:0 0 16px}
-#atlas-rotational-globe #globe-more-panel .globe-pill-row{position:relative;padding-left:72px;gap:8px;margin:0 0 14px;align-items:flex-start}
-#atlas-rotational-globe #globe-more-panel .globe-pill-label{position:absolute;left:0;top:11px;flex:none}
+
+#atlas-rotational-globe #globe-more-panel .globe-pill-row{position:relative;}
+#atlas-rotational-globe #globe-more-panel .globe-pill-label{position:absolute;left:0;flex:none}
 #atlas-rotational-globe #globe-more-panel #globe-genre-pills{margin:0 0 4px}
-#atlas-rotational-globe #globe-more-panel .globe-floating-setting{display:flex!important;align-items:center;gap:9px;margin:14px 0 0 72px!important}
+#atlas-rotational-globe #globe-more-panel .globe-floating-setting{display:flex!important;align-items:center;gap:9px;}
 #atlas-rotational-globe #globe-more-panel #globe-csv-status{margin:10px 0 0 72px}
 
 /* Connect: one press joins the newest pair; an easy Clear */
@@ -1421,14 +1402,11 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe #globe-who-panel .globe-who-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
 #atlas-rotational-globe #globe-who-panel .globe-who-head>strong{font:400 22px/1.15 Georgia,"Times New Roman",serif;color:var(--p-ink)}
 #atlas-rotational-globe #globe-who-panel .globe-who-head>small{color:var(--p-muted);font-size:13px}
-#atlas-rotational-globe #globe-who-panel .globe-who-list{display:grid;gap:2px;margin:0 0 10px}
-#atlas-rotational-globe #globe-who-panel button.globe-who-land{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;width:100%;min-height:0!important;height:auto!important;padding:9px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--p-ink)!important;text-align:left;cursor:pointer}
-#atlas-rotational-globe #globe-who-panel button.globe-who-land:hover{background:var(--p-fill)!important}
+
 #atlas-rotational-globe #globe-who-panel button.globe-who-land[aria-current=true]{background:var(--p-fill-2)!important}
-#atlas-rotational-globe #globe-who-panel .globe-who-name{font:400 16.5px/1.25 Georgia,"Times New Roman",serif}
-#atlas-rotational-globe #globe-who-panel button.globe-who-land>small{font:400 12px/1.3 var(--ui-sans,system-ui,sans-serif);color:var(--p-muted);white-space:nowrap}
+
 #atlas-rotational-globe #globe-who-panel button.globe-who-land>small.globe-who-makers{grid-column:1/-1;white-space:normal;color:var(--p-soft);font-size:12.5px;line-height:1.45}
-#atlas-rotational-globe #globe-who-panel .globe-who-more{margin:0 0 10px 10px;font-size:12px;color:var(--p-muted)}
+
 #atlas-rotational-globe #globe-who-panel button.globe-who-go{width:100%;min-height:38px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;background:transparent!important;color:var(--p-ink)!important;font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
 #atlas-rotational-globe #globe-who-panel button.globe-who-go:hover{border-color:var(--p-muted)!important}
 #atlas-rotational-globe .globe-told-genres{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--p-line)}
@@ -1451,7 +1429,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-told-here button.globe-genre-pill em{font-style:normal;font-size:10.5px;color:var(--p-muted)}
 #atlas-rotational-globe .globe-told-here button.globe-genre-pill[aria-pressed=true]{background:var(--p-ink)!important;border-color:var(--p-ink)!important;color:var(--p-bg)!important}
 #atlas-rotational-globe .globe-told-here button.globe-genre-pill[aria-pressed=true] em{color:var(--p-bg);opacity:.7}
-#atlas-rotational-globe #globe-who-panel .globe-who-langs{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--p-soft)}
+
 /* On a phone the second question's "here" summary waits for the phone layout; the panel must end above the footer. */
 #atlas-rotational-globe[data-layout=compact] .globe-told-here{display:none}
 
@@ -1473,7 +1451,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe .globe-here-who .globe-who-more{margin:0 0 8px 10px;font-size:12px;color:var(--p-muted)}
 #atlas-rotational-globe .globe-menu-panel .globe-here-who button.globe-who-go{width:100%;min-height:36px!important;border-radius:9px!important;border:1px solid var(--p-line)!important;background:transparent!important;color:var(--p-ink)!important;font:500 13px/1.2 var(--ui-sans,system-ui,sans-serif)!important;cursor:pointer}
 #atlas-rotational-globe[data-layout=compact] .globe-here-who{display:none}
-#atlas-rotational-globe .globe-primary #globe-theme-toggle{order:-1}
 
 /* Five on the bar (John, 28 Nov): Here · Themes · Genres · Find · Encounter. Each holds one thing. */
 #atlas-rotational-globe .globe-primary #globe-theme-toggle{order:0}
@@ -1492,16 +1469,16 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 /* Panels carry no title: the bar already says the word. A state line sits under the control and appears only when something is chosen. */
 #atlas-rotational-globe .globe-theme-head{margin:0 0 12px;min-height:28px}
 #atlas-rotational-globe .globe-theme-head[hidden]{display:none!important}
-#atlas-rotational-globe #globe-more-panel .globe-genre-head{display:flex;align-items:center;min-height:28px;margin:6px 0 0}
+#atlas-rotational-globe #globe-more-panel .globe-genre-head{display:flex;align-items:center;min-height:28px;}
 #atlas-rotational-globe #globe-more-panel .globe-genre-head>small{font-size:12.5px;font-variant-numeric:tabular-nums}
 #atlas-rotational-globe #globe-more-panel button.globe-genre-pill em{display:none}
 #atlas-rotational-globe #globe-more-panel #globe-csv-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Filmmakers: names first, in serif; a count shows only for the row under the pointer or focus; languages beneath. */
-#atlas-rotational-globe #globe-who-panel{padding:8px 8px 12px!important}
+
 #atlas-rotational-globe #globe-who-panel .globe-who-list{display:grid;gap:0;margin:0}
-#atlas-rotational-globe #globe-who-panel button.globe-who-land{min-height:44px!important;padding:0 12px!important;align-items:center;border-radius:0!important}
+#atlas-rotational-globe #globe-who-panel button.globe-who-land{align-items:center;}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land+button.globe-who-land{box-shadow:inset 0 1px 0 var(--p-line)}
-#atlas-rotational-globe #globe-who-panel button.globe-who-land:hover{background:var(--p-fill)!important}
+
 #atlas-rotational-globe #globe-who-panel .globe-who-name{font:400 17px/1.25 Georgia,"Times New Roman",serif;color:var(--p-ink);text-align:left}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land>small{font:400 12px/1.3 var(--ui-sans,system-ui,sans-serif);color:var(--p-muted);white-space:nowrap;opacity:0;transition:opacity .16s ease-out}
 #atlas-rotational-globe #globe-who-panel button.globe-who-land:hover>small,#atlas-rotational-globe #globe-who-panel button.globe-who-land:focus-visible>small{opacity:1}
@@ -1581,7 +1558,7 @@ html[data-reading-theme="night"] #atlas-rotational-globe .globe-primary,html[dat
 #atlas-rotational-globe[data-layout=compact] #globe-more-panel .globe-years-ticks>span{flex:0 0 26px}
 
 /* The film heads its panel (John, 29 Nov). The heading row keeps only the theme's name, small, and the panel's buttons. */
-#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong{font:600 10.5px/1.3 var(--ui-sans,system-ui,sans-serif)!important;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted)!important}
+#atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong{font:600 10.5px/1.3 var(--ui-sans,system-ui,sans-serif)!important;text-transform:uppercase;color:var(--p-muted)!important}
 #atlas-rotational-globe #globe-encounter .globe-encounter-heading>strong:empty,#atlas-rotational-globe #globe-encounter .globe-encounter-heading>.globe-cinema-count:empty{display:none!important}
 #atlas-rotational-globe #globe-encounter .globe-featured .globe-film-title{font:400 24px/1.14 Georgia,"Times New Roman",serif!important;letter-spacing:0!important;color:var(--p-ink)!important;text-align:left;white-space:normal!important;height:auto!important}
 #atlas-rotational-globe #globe-encounter .globe-credit-details .globe-encounter-evidence{margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -1635,7 +1612,6 @@ html[data-reading-theme="night"] #atlas-rotational-globe.globe-encounter-on{--li
 #atlas-rotational-globe .globe-theme-with em{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:var(--p-muted);font-size:14px;line-height:1}
 #atlas-rotational-globe .globe-theme-with:hover em{background:var(--p-ink);color:var(--p-bg)}
 #atlas-rotational-globe .globe-theme-with:focus-visible{outline:2px solid var(--p-ink);outline-offset:1px}
-
 
 /* How an affiliation is known, under the affiliation (1 Dec 2026) */
 #globe-player .globe-stage-basis{margin-top:1px;color:var(--p-muted);font-size:11.5px}
@@ -1754,4 +1730,478 @@ html body #atlas-rotational-globe.globe-night:not(#_):not(#__) #globe-theme-fami
  html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) .globe-guide .globe-primary>button:not([data-tucked]){grid-column:auto!important;width:100%!important;min-height:44px!important;padding:0 2px!important;font-size:13px!important;font-weight:400!important;letter-spacing:0!important}
  html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) #globe-theme-families{width:calc(100vw - 16px);box-sizing:border-box;padding:0 4px!important}
  html body #atlas-rotational-globe[data-layout=compact]:not(#_):not(#__) #globe-theme-families .globe-family-pill{flex:1 1 auto!important;font-size:11.5px!important;padding:0 3px!important;letter-spacing:0!important}
+}
+
+/* ── type-scale-20261201.css ── */
+/* Type scale for the globe interface (audit, Dec 1 2026).
+   Sans (Atlas Sans / Karla): 11 caps and meta · 12.5 secondary · 14.5 primary
+   Serif (Georgia): 16 lists and strip titles · 21 panel heading · 24 film title
+   Loaded last so it settles sizes that earlier layers left scattered. */
+
+/* Karla 500 was used across the interface but never declared, so it fell back to 400. */
+@font-face{font-family:'Atlas Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts72/karla-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atlas Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts72/karla-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--t-xs:11px;--t-sm:12.5px;--t-md:14.5px;--t-serif-s:16px;--t-serif-m:21px;--t-serif-l:24px}
+
+/* 1. One sans family: system-ui had leaked into the footer, status line, strip credits, counters and theme chips. */
+html body #atlas-rotational-globe:not(#_) :is(.globe-footer,.globe-footer *,#globe-status,.globe-strip-maker,.globe-strip-position,.globe-strip-heading .globe-cycle,#globe-close-encounter,.globe-film-themes button,#globe-csv-status,#globe-encounter .globe-source-group,#globe-encounter .globe-source-group *,#globe-encounter .globe-association,#globe-encounter .globe-encounter-evidence,#globe-encounter .globe-encounter-evidence *){font-family:var(--ui-sans)!important}
+
+/* 2. Small capitals labels: one size, weight and tracking everywhere. */
+html body #atlas-rotational-globe:not(#_) :is(#globe-who-panel .globe-who-label,#globe-find-panel>label,.globe-pill-label,.globe-more-native>label,.globe-collection-settings>label,.globe-catalog-filters>label,#globe-encounter .globe-source-label){font-size:var(--t-xs)!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase}
+html body #atlas-rotational-globe:not(#_) :is(.globe-years-ticks span,#globe-csv-status){font-size:var(--t-xs)!important}
+
+/* 3. Secondary controls at 12.5. */
+html body #atlas-rotational-globe:not(#_) :is(.globe-catalog-filters>summary,.globe-collection-settings>summary,#globe-new-thread,.globe-settings-actions button,#globe-constellate-draw){font-size:var(--t-sm)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-encounter-actions>a,.globe-encounter-actions>button,.globe-section-label){font-size:var(--t-sm)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-film-themes button{font-size:var(--t-sm)!important;font-weight:500}
+
+/* 4. Filmmakers list: one serif size for both the centre names and A–Z. */
+html body #atlas-rotational-globe:not(#_) #globe-who-panel button.globe-who-land{font-size:var(--t-serif-s)!important}
+
+/* 5. Film panel on desktop: byline at primary size, strip titles on the serif list size, credits at 12.5. */
+@media (min-width:901px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-film-byline,.globe-film-byline a){font-size:var(--t-md)!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-item .globe-strip-title{font-size:var(--t-serif-s)!important;line-height:1.25}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-item .globe-strip-maker{font-size:var(--t-sm)!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter :is(.globe-director-affiliation,.globe-film-facts,.globe-strip-position){font-size:var(--t-sm)!important}
+}
+
+/* 6. Phone: nothing readable below 11, affiliation level with the facts line. */
+@media (max-width:900px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-director-affiliation{font-size:12px!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-position{font-size:var(--t-xs)!important}
+}
+
+/* 7. Top bar: equal space between the words rather than equal boxes, so Find–Filmmakers and Themes–Genres no longer read as different gaps. */
+html body #atlas-rotational-globe:not(#_):not([data-layout=compact]) .globe-guide .globe-primary{display:flex!important}
+html body #atlas-rotational-globe:not(#_):not([data-layout=compact]) .globe-guide .globe-primary button:not([data-tucked]){flex:1 1 auto!important;width:auto!important;padding:0 12px!important}
+
+/* ---- Layout pass (Dec 1 2026) ---- */
+
+/* 8. One way to move through films: the side arrows (and ←/→, PageUp/PageDown, swipe). The header « » duplicated them. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter .globe-strip-heading .globe-cycle{display:none!important}
+
+/* 9. Theme view: the theme names the panel across the top and the films take the full width — no empty left column, no second "Films" heading. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only]:not([data-collapsed=true]){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "strip"!important;grid-template-rows:auto auto!important;height:auto!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-encounter-heading{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:baseline;gap:14px;width:auto!important;min-height:0!important;padding-right:48px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-encounter-heading>*{width:auto!important;margin:0!important;flex:none!important;white-space:nowrap}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel .globe-strip-track{padding-top:14px!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel .globe-strip-heading{display:none!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true][data-reel=only] .globe-theme-reel{width:auto!important}
+
+/* 10. Desktop: the panel runs from the gutter to the map controls, so its right edge lines up with them at every width; the films stay centred inside. */
+@media (min-width:761px){
+  html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]{--box-w:calc(100% - 3 * var(--globe-gutter) - 46px)!important;left:var(--globe-gutter)!important;width:var(--box-w)!important;max-width:none!important}
+  html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true] .globe-strip-track{justify-content:safe center!important}
+}
+
+/* 11. Bottom row: actions (boxed) and sections (text) are two kinds of thing; a hairline now separates them. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{background:linear-gradient(var(--p-line),var(--p-line)) no-repeat;background-size:1px 20px;background-position:calc(max(272px,calc(var(--acts-w,260px) + 14px)) - 9px) calc(50% + 4px)}
+
+/* ── guide.css ── */
+/* The atlas guide (3 Dec 2026): first-visit card, "?" button, one-time note on the lines. */
+#atlas-rotational-globe .atlas-guide{position:absolute;left:28px;top:28px;z-index:30;box-sizing:border-box;width:360px;max-height:calc(100% - 120px);overflow:auto;padding:20px 22px 16px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 1px 2px rgba(20,24,28,.08),0 12px 32px rgba(20,24,28,.12);font-size:14px;line-height:1.5}
+#atlas-rotational-globe .atlas-guide[hidden]{display:none}
+@media(min-width:761px){#atlas-rotational-globe .atlas-guide{resize:both;min-width:280px;min-height:200px;max-width:calc(100% - 56px)}}
+#atlas-rotational-globe .atlas-guide.is-moving{box-shadow:0 2px 4px rgba(20,24,28,.10),0 18px 40px rgba(20,24,28,.16)}
+#atlas-rotational-globe .atlas-guide.is-moving .atlas-guide-head{cursor:grabbing}
+.atlas-guide-head{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.atlas-guide h2{margin:0;font:400 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--p-ink)}
+.atlas-guide-x{flex:none;width:30px;height:30px;margin:-6px -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-muted);font:300 22px/1 system-ui,sans-serif;cursor:pointer}
+.atlas-guide-x:hover{background:rgba(20,24,28,.06);color:var(--p-ink)}
+.atlas-guide-lead{margin:10px 0 14px;color:var(--p-soft)}
+.atlas-guide-rows{display:grid;grid-template-columns:92px 1fr;gap:7px 10px;margin:0;padding:12px 0 0;border-top:1px solid var(--p-line);font-size:13.5px;line-height:1.4}
+.atlas-guide-rows dt{margin:0;color:#7a5a2a}
+.atlas-guide-rows dd{margin:0;color:var(--p-soft)}
+.atlas-guide-lines{margin:14px 0 0;padding:10px 12px;border-radius:7px;background:rgba(20,24,28,.045);color:var(--p-soft);font-size:13px;line-height:1.5}
+.atlas-guide-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.atlas-guide-foot small{color:var(--p-muted);font-size:12px}
+.atlas-guide-go{flex:none;padding:7px 18px;border:0;border-radius:999px;background:var(--p-ink);color:var(--p-bg);font:inherit;font-size:13.5px;cursor:pointer}
+.atlas-guide-go:hover{opacity:.88}
+.atlas-guide button:focus-visible,.globe-guide-open:focus-visible,.atlas-guide-note button:focus-visible{outline:2px solid #ad884e;outline-offset:2px}
+#atlas-rotational-globe .globe-view-tools .globe-guide-open{font:400 18px/1 Georgia,"Times New Roman",serif;color:#7a5a2a}
+#atlas-rotational-globe .globe-view-tools .globe-guide-open[aria-expanded=true]{background:rgba(173,136,78,.16)}
+#atlas-guide-note{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:var(--globe-menu-width,520px);max-width:100%;margin-top:8px;padding:9px 12px 9px 14px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);color:var(--p-soft);font-size:13px;line-height:1.45;box-shadow:0 1px 2px rgba(20,24,28,.08);pointer-events:auto}
+#atlas-guide-note button{flex:none;padding:4px 10px;border:1px solid var(--p-line);border-radius:999px;background:transparent;color:var(--p-ink);font:inherit;font-size:12.5px;cursor:pointer}
+#globe-theme-panel[hidden]+#atlas-guide-note{display:none}
+html[data-reading-theme=night] .atlas-guide-rows dt,html[data-reading-theme=night] #atlas-rotational-globe .globe-view-tools .globe-guide-open{color:var(--p-accent,#e0c58a)}
+html[data-reading-theme=night] .atlas-guide-lines{background:rgba(255,255,255,.06)}
+@media(max-width:760px){
+ #atlas-rotational-globe .atlas-guide{left:0;right:0;top:auto;bottom:0;width:100%;max-height:72%;border-radius:14px 14px 0 0;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+ .atlas-guide-rows{grid-template-columns:84px 1fr}
+ #atlas-guide-note{width:auto}
+}
+
+/* ── opening.css ── */
+/* The opening screen (4 Dec 2026): stills drift and change around the title; Enter opens the globe. */
+#atlas-opening{display:none}
+html[data-opening=on] #atlas-opening{display:block;position:fixed;inset:0;z-index:2147483000;overflow:hidden;color:#1f262c;transition:opacity .5s ease .2s}
+html[data-opening=on] body{overflow:hidden}
+#atlas-opening.ao-closing{opacity:0;pointer-events:none}
+/* On Enter the stills and words go first, then the ground, so the title never sits over the iris. */
+.ao-field,.ao-center{transition:opacity .25s ease}
+#atlas-opening.ao-closing .ao-field,#atlas-opening.ao-closing .ao-center{opacity:0}
+.ao-field{position:absolute;inset:0}
+.ao-slot{position:absolute;animation:ao-drift 9s ease-in-out infinite;will-change:transform}
+.ao-card{display:block;position:relative;width:100%;height:120px;border-radius:12px;overflow:hidden;background:#e3e6e9;box-shadow:0 6px 24px rgba(25,24,23,.10);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .6s ease,transform .6s ease;color:#f4f2ec;text-decoration:none;outline:none}
+.ao-card.show{opacity:1;transform:none}
+.ao-card img{display:block;width:100%;height:100%;object-fit:cover}
+.ao-veil{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px 12px;background:linear-gradient(to top,rgba(15,14,12,.74),rgba(15,14,12,0) 58%);opacity:0;transition:opacity .22s ease;font:400 12px/1.3 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)}
+.ao-veil b{font:400 13.5px/1.25 Georgia,"Times New Roman",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ao-veil small{font-size:11.5px;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-card:hover .ao-veil,.ao-card:focus-visible .ao-veil{opacity:1}
+.ao-card:focus-visible{box-shadow:0 0 0 2px #f4f5f6,0 0 0 4px #ad884e}
+.ao-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,88vw);text-align:center;z-index:2}
+.ao-center h1{margin:0;font:400 clamp(34px,5vw,58px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:.005em;color:#1f262c}
+.ao-center h1 em{font-style:italic}
+.ao-counts{display:flex;justify-content:center;gap:34px;margin:22px 0 26px;font:400 13px/1.3 var(--ui-sans,"Atlas Sans",system-ui,sans-serif);color:#5a646d}
+.ao-counts[hidden]{display:flex;visibility:hidden}
+.ao-counts b{display:block;margin-bottom:3px;font:400 24px/1 Georgia,"Times New Roman",serif;color:#1f262c}
+.ao-enter{padding:11px 34px;border:0;border-radius:999px;background:#2b3238;color:#fbfbfa;font:400 15px/1 var(--ui-sans,"Atlas Sans",system-ui,sans-serif);letter-spacing:.02em;cursor:pointer;transition:background .2s ease}
+.ao-enter:hover{background:#14181c}
+.ao-enter:focus-visible{outline:2px solid #ad884e;outline-offset:3px}
+@keyframes ao-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-9px)}}
+html[data-reading-theme=night] #atlas-opening{background:#101826;color:#e7ebf3}
+html[data-reading-theme=night] .ao-center h1,html[data-reading-theme=night] .ao-counts b{color:#e7ebf3}
+html[data-reading-theme=night] .ao-counts{color:#b9c1d6}
+html[data-reading-theme=night] .ao-card{background:#1b2436}
+html[data-reading-theme=night] .ao-enter{background:#e7ebf3;color:#101826}
+@media(max-width:760px){.ao-counts{gap:24px;margin:18px 0 22px}.ao-veil{display:none}}
+@media(prefers-reduced-motion:reduce){.ao-slot{animation:none}.ao-card{transition:opacity .3s ease;transform:none}#atlas-opening{transition:none}}
+/* 5 Dec 2026. The Earth stands faintly behind the title: the ground lets a little of the globe through, softened. The iris waits out of sight while this screen is up. */
+html[data-opening=on] #atlas-opening{background:rgba(244,245,246,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-reading-theme=night][data-opening=on] #atlas-opening{background:rgba(16,24,38,.84)}
+html[data-opening=on] #globe-stage-loading{visibility:hidden}
+/* On Enter the stills travel to the globe: the words go, the ground clears, and the travelling stills fade once the globe's own stand beneath them. After that the iris is not shown. */
+html[data-opening=on] #atlas-opening.ao-flying{background:rgba(244,245,246,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);pointer-events:none;transition:background-color .9s ease,-webkit-backdrop-filter .9s ease,backdrop-filter .9s ease}
+html[data-reading-theme=night][data-opening=on] #atlas-opening.ao-flying{background:rgba(16,24,38,0)}
+#atlas-opening.ao-flying .ao-center{opacity:0;transition:opacity .35s ease}
+#atlas-opening.ao-flying .ao-veil{display:none}
+#atlas-opening.ao-flying .ao-card{will-change:left,top,width,height}
+#atlas-opening.ao-landed .ao-card{opacity:0!important;transition:opacity .55s ease!important}
+html[data-entry-flight] #globe-stage-loading{display:none!important}
+@media(prefers-reduced-transparency:reduce){html[data-opening=on] #atlas-opening{background:#f4f5f6;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-reading-theme=night][data-opening=on] #atlas-opening{background:#101826}}
+
+/* ── globe-look.css ── */
+/* The globe's look (5 Dec 2026). One sheet, loaded after the globe's own, for what John asked to see on the beta:
+   the Earth's edge on paper, the stills in the opening screen's manner with one in focus, a theme's lifted lines,
+   lighter controls, and the credits as a layer on the map. The Earth's tone, the names' typeface and the lines themselves are set in globe.js. */
+
+/* The Earth's edge on paper: a thinner, greyer air in place of the blue-white haze. The night page keeps its own glow. */
+html:not([data-reading-theme=night]) #atlas-rotational-globe:not(.globe-night){--limb-haze:92,100,108;--limb-haze-far:150,156,162}
+html:not([data-reading-theme=night]) body #atlas-rotational-globe.globe-live[data-limb=on]:not(.globe-night) #globe-live-map{background:radial-gradient(circle at var(--limb-x) var(--limb-y),rgba(var(--limb-haze),0) calc(var(--limb-r) - 1px),rgba(var(--limb-haze),.32) var(--limb-r),rgba(var(--limb-haze),.12) calc(var(--limb-r)*1.02),rgba(var(--limb-haze-far),.05) calc(var(--limb-r)*1.06),rgba(var(--limb-haze-far),0) calc(var(--limb-r)*1.13)),var(--p-ground)}
+
+/* A theme's lifted lines are drawn on their own canvas over the map, under the stills. */
+#globe-arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Stills, in the opening screen's manner: rounded, a soft shadow, no outline. Films cited in Connect keep their ochre edge. */
+html body #atlas-rotational-globe .globe-map-thumb:not(.is-collected){border:0;border-radius:9px;background:#18212a;box-shadow:0 10px 26px rgba(6,10,16,.36),0 1px 3px rgba(6,10,16,.3)}
+html body #atlas-rotational-globe .globe-map-thumb:not(.is-collected) img{border-radius:9px}
+html body #atlas-rotational-globe .globe-map-thumb:not(.is-collected)::after{width:1px;background:rgba(251,248,238,.7)}
+/* At rest: no stem, a poster stays tall, and the play mark shows only on the still in focus or under the pointer. */
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb::after{display:none}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb.is-poster{width:64px;height:90px}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb.is-playable::before{left:6px;bottom:6px;opacity:0;transition:opacity .3s ease}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus .globe-map-thumb.is-playable::before,
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far .globe-map-thumb.is-playable:is(:hover,:focus-visible)::before{opacity:1}
+/* One in focus: the still nearest the middle of the view stands a little larger; the others sit back a shade. */
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb{scale:1;filter:brightness(.95) saturate(.94)}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus:not(.is-cited) .globe-map-thumb,
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){filter:none}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus:not(.is-cited) .globe-map-thumb{scale:1.14;box-shadow:0 14px 34px rgba(6,10,16,.42),0 1px 3px rgba(6,10,16,.3)}
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far.is-focus{z-index:3}
+/* Passing between the far view and the close one, a still that stays grows or shrinks to its new size; it does not jump. Close in, a still comes and goes over 0.45 s (0.25 s before 6 Dec, 1 pm). */
+html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb{transition:opacity .6s ease,transform .6s ease,scale .5s cubic-bezier(.3,.1,.2,1),filter .5s ease,box-shadow .5s ease,width .5s cubic-bezier(.3,.1,.2,1),height .5s cubic-bezier(.3,.1,.2,1)}
+html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor:not(.is-far):not(.is-cited) .globe-map-thumb:not(:hover):not(:focus-visible){transition:opacity .45s ease,transform .45s ease,border-color .15s ease,filter .5s ease,box-shadow .5s ease,width .5s cubic-bezier(.3,.1,.2,1),height .5s cubic-bezier(.3,.1,.2,1)}
+html.motion-ok body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){transition:opacity .25s ease,transform .18s ease,scale .5s cubic-bezier(.3,.1,.2,1),filter .2s ease}
+@media(max-width:760px){html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb.is-poster{width:44px;height:62px}}
+/* While the opening screen is up, and while its pictures travel to the globe, the globe's own stills wait unseen. */
+html.ao-hold-stills body #atlas-rotational-globe .globe-map-thumb,
+html body #atlas-rotational-globe.globe-seating .globe-map-thumb{opacity:0!important;transition:none!important}
+
+@media(min-width:761px){
+ /* The view tools and the zoom: separate round glyphs on a little frosted ground, in place of two boxed stacks. */
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools,html body #atlas-rotational-globe:not(#_) .globe-zoom{display:grid;gap:6px;overflow:visible;border:0!important;border-radius:0;background:transparent!important;box-shadow:none}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools button,html body #atlas-rotational-globe:not(#_) .globe-zoom button{box-sizing:border-box;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border:0!important;border-radius:50%!important;background:rgba(246,247,248,.66)!important;-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 1px 2px rgba(20,24,28,.12);color:var(--p-ink)!important}
+ html body #atlas-rotational-globe:not(#_) .globe-zoom button{font-size:19px;font-weight:400;line-height:1}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools button:hover,html body #atlas-rotational-globe:not(#_) .globe-zoom button:hover{background:rgba(250,250,250,.92)!important}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools button[aria-pressed=true],html body #atlas-rotational-globe:not(#_) .globe-view-tools button[data-copied=true]{background:var(--p-ink)!important;color:var(--p-bg)!important}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools .globe-guide-open{color:#7a5a2a!important}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools .globe-guide-open[aria-expanded=true]{background:rgba(233,220,196,.92)!important}
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools{bottom:calc(var(--globe-footer-height) + 32px + 92px)}
+ html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-view-tools button,html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-zoom button{background:rgba(22,30,46,.62)!important;box-shadow:0 0 0 1px rgba(185,193,214,.14)}
+ html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-view-tools button:hover,html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-zoom button:hover{background:rgba(34,44,66,.9)!important}
+ html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-view-tools .globe-guide-open{color:var(--p-accent,#e0c58a)!important}
+
+ /* The credits as a layer on the map: no strip across the foot of the page; the same words, each group on its own frosted ground. */
+ html body #atlas-rotational-globe:not(#_) .globe-footer{background:transparent!important;border-top:0!important;pointer-events:none;padding-left:8px;padding-right:8px}
+ html body #atlas-rotational-globe:not(#_) .globe-footer #globe-attribution,html body #atlas-rotational-globe:not(#_) .globe-footer .globe-map-sources{pointer-events:auto;padding:3px 9px;border-radius:999px;background:rgba(246,247,248,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:10.5px;line-height:1.5;white-space:nowrap}
+ html body #atlas-rotational-globe:not(#_) .globe-footer #globe-attribution{flex:0 1 auto!important;margin-right:auto;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ html body #atlas-rotational-globe:not(#_) .globe-footer .globe-map-sources{flex:none}
+ html body #atlas-rotational-globe:not(#_) .globe-footer :is(a,span,button){color:#4a545d!important}
+ html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-footer #globe-attribution,html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-footer .globe-map-sources{background:rgba(16,24,38,.72)}
+ html[data-reading-theme=night] body #atlas-rotational-globe:not(#_) .globe-footer :is(a,span,button){color:#b9c1d6!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ html body #atlas-rotational-globe:not(#_) .globe-view-tools button,html body #atlas-rotational-globe:not(#_) .globe-zoom button{background:var(--p-bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+ html body #atlas-rotational-globe:not(#_) .globe-footer #globe-attribution,html body #atlas-rotational-globe:not(#_) .globe-footer .globe-map-sources{background:var(--p-ground);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* The chosen place's name: lettering above the map, larger, in the lighter ochre. */
+.globe-name-chosen{pointer-events:none;max-width:11em;text-align:center;white-space:normal;font:400 17.5px/1.15 var(--ui-serif,'Noto Serif',Georgia,serif);letter-spacing:.01em;color:#ffd074;text-shadow:0 0 2px rgba(10,16,22,.95),0 0 5px rgba(10,16,22,.85),0 1px 1px rgba(10,16,22,.9)}
+.globe-name-chosen i{font-size:.82em}
+html.motion-ok .globe-name-chosen span,html.motion-ok .globe-name-chosen i{animation:globe-name-in .3s ease both}
+@keyframes globe-name-in{from{opacity:0}to{opacity:1}}
+
+/* ---- Thumbnails: one measure (5 Dec, evening). John: "Some thumb nails blow up huge, some dont blow up in proportion… Ensure thumbnail proportions always scale appropriately across all menus."
+   Until now an image was never drawn larger than its file and the film panel's lead image took whatever height the text left it, so a small file stayed small and a long title or a theme's heading squeezed the image to 56 px.
+   Now each place has one set measure. An image is whole, in its own shape, as large as the measure allows, and at most twice the size of its file. */
+
+/* The film panel's lead image: a mat the width of the column and one height (112 px; 92 px under a theme's heading; 150 px with the panel expanded). The image stands in its middle. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured{--lead-h:112px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-featured{--lead-h:92px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-expanded=true]>.globe-featured{--lead-h:150px}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--lead-box:min(var(--lead-h),calc(100cqw / var(--art-ratio,1.5)),calc(2 * var(--art-natural-height,999px)));--lead-pad:calc((var(--lead-h) - var(--lead-box)) / 2);flex:0 0 auto!important;align-self:center!important;width:auto!important;max-width:100%!important;height:var(--lead-box)!important;min-height:0!important;max-height:none!important;aspect-ratio:var(--art-ratio,1.5)!important;margin-block:var(--lead-pad)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]::before{top:calc(-1 * var(--lead-pad))!important;bottom:calc(-1 * var(--lead-pad))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured:not(:has(>.globe-feature-art[data-art-state=ready]:not([hidden])))::before{flex:0 0 var(--lead-h)!important;min-height:0!important;max-height:none!important}
+/* The text under it keeps to a set room, so the image never gives way: the title to two lines, the affiliation and the facts to one each. All are whole in the film's own card. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured .globe-film-title{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:none!important;font-size:22px!important;line-height:1.14!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])>.globe-featured :is(.globe-director-affiliation,.globe-film-facts){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* With a theme on and a film open, the theme's name, its count and Clear theme are one line across the top of the panel, where the word Films stood; they no longer take three lines out of the film's column. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading{grid-column:1/-1!important;grid-row:1!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:6px 12px;min-height:30px;height:30px;box-sizing:border-box;z-index:2;pointer-events:none}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>*{pointer-events:auto}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>strong{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>.globe-cinema-count{flex:none;white-space:nowrap}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-encounter-heading>.globe-active-theme{flex:none;margin:0!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-film-strip>.globe-strip-heading>strong{visibility:hidden}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not([data-single=true])[data-reel=on]>.globe-featured{grid-row:2!important}
+
+/* The strip: each still fits one box for its card size, small files included. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="164"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(120px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="176"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(126px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="188"] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(132px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-card="164"][data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(80px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter:is([data-belt-card="176"],[data-belt-card="188"])[data-collapsed=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(90px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+
+/* A place with one film: the image to 180 px high, and the text beside it, not half a panel away. */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .globe-feature-art[data-art-state=ready]{width:min(100%,calc(180px * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true] .globe-art-feature img{width:100%!important;height:auto!important}
+/* (The first form of this rule, a grid with a column as wide as the image, measured the image by its file and pushed the text out of the panel. The two now stand in a row.) */
+@media(min-width:761px){
+ /* Only where there is an image: a film without one keeps its one column. */
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden])){display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:24px!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-art{flex:0 0 auto!important}
+ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-single=true]>.globe-featured:has(>.globe-feature-art[data-art-state=ready]:not([hidden]))>.globe-feature-copy{flex:1 1 0!important;min-width:0!important}
+}
+
+/* The film's own card: the image in one frame (340 by 255), whatever its shape, with the text beginning at the same place for every film. */
+@media(min-width:761px){
+ html body #globe-player[data-state=card] .globe-stage-body{grid-template-columns:340px minmax(0,1fr)!important}
+ html body #globe-player[data-state=card] .globe-stage-media{width:340px!important;max-width:340px!important;height:255px!important;display:flex!important;align-items:center;justify-content:center;justify-self:start!important;background:var(--p-fill-2)!important;border-radius:10px;overflow:hidden}
+ html body #globe-player[data-state=card] .globe-stage-media .globe-stage-art{display:flex!important;width:100%;height:100%;align-items:center;justify-content:center}
+ html body #globe-player[data-state=card] .globe-stage-media img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;border-radius:0!important}
+}
+
+/* A still on the globe under the pointer comes to the size of the still in focus and no further: the two enlargements no longer add up. */
+html body #atlas-rotational-globe .globe-map-thumb-anchor.is-far:not(.is-cited) .globe-map-thumb:is(:hover,:focus-visible){transform:none!important;scale:1.14}
+
+/* ---- Menus: one grammar (5 Dec, evening). John: "Work on menus, all of them, their interfacing, layout, and aesthetics."
+   The five panels under the bar (Find, Filmmakers, Themes, Genres, Connect) take one inset, one kind of field, one kind of small heading, one kind of row and one kind of button. */
+@media(min-width:761px){
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel{padding:16px 16px 14px!important}
+ /* Small headings */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-label,
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-more-native>label{font:400 12.5px/1.3 var(--menu-sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--p-muted,#5a646d)!important}
+ /* Fields: one height, one border, and the ochre for the field in use (the black ring is gone) */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field){box-sizing:border-box!important;width:100%;height:40px!important;min-height:40px!important;margin:0!important;padding:0 12px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;background-color:var(--p-bg)!important;color:var(--p-ink)!important;font:400 14px/1.2 var(--menu-sans)!important;outline:0!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):hover{border-color:rgba(40,34,24,.3)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(input[type=search],select):not(.globe-name-field):focus{border-color:#b3883f!important;box-shadow:0 0 0 3px rgba(179,136,63,.2)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-find-panel>label:not(:first-child){margin-top:6px!important}
+ /* Filmmakers: each name is a row that answers the pointer across the panel's width */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land{display:block!important;box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;min-height:36px!important;padding:6px 8px!important;border:0!important;border-radius:6px!important;background:transparent!important;text-align:left!important;font:400 15.5px/1.3 var(--menu-sans)!important;transition:background-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-land:is(:hover,:focus-visible){background:var(--p-fill-2)!important;outline:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{color:var(--p-muted,#5a646d)!important;font:400 12px/1.2 var(--menu-sans)!important}
+ /* Genres: each choice is a word; the one chosen takes the ink and the ochre line (6 Dec; a pill with an edge on 5 Dec) */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill{box-sizing:border-box;min-height:34px!important;padding:5px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:color-mix(in srgb,var(--p-ink) 76%,var(--p-bg))!important;font:400 14.5px/1.2 var(--menu-sans)!important;transition:color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:is(:hover,:focus-visible),
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill[aria-pressed=true]{background:transparent!important;color:var(--p-ink)!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill:focus-visible{outline:2px solid #b3883f!important;outline-offset:3px}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-genre-pill::after{left:0!important;bottom:2px!important;width:100%!important;height:1.5px!important;margin-left:0!important;border-radius:0!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-pill-row{gap:0 20px!important;align-items:center!important}
+ /* Themes: the drum's edge is a plain hairline (6 Dec: the ochre is kept for what is chosen), and the stills beneath it take the globe's corners */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-drum{border-width:1px!important;border-color:rgba(40,34,24,.22)!important;box-shadow:none!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film :is(.globe-stage-thumb,img){border-radius:7px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film{transition:scale .15s ease,box-shadow .15s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-theme-film:is(:hover,:focus-visible){scale:1.05;box-shadow:0 6px 16px rgba(20,24,28,.22);z-index:1}
+ /* Buttons in the panels: one height and edge */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open){min-height:34px!important;border:1px solid var(--p-line)!important;border-radius:8px!important;font:400 13.5px/1.2 var(--menu-sans)!important;transition:background-color .12s ease,border-color .12s ease}
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>.globe-menu-panel :is(.globe-buttons>button,.globe-theme-clear,.globe-draw-link,.globe-gather-open):is(:hover,:focus-visible){background:var(--p-fill-2)!important;border-color:rgba(40,34,24,.3)!important}
+ /* The bar: the open menu's word carries a longer ochre line */
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-primary>button[aria-expanded=true]{color:var(--p-ink)!important}
+}
+@media(min-width:761px){
+ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-label,html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide .globe-who-letter>small{padding-left:0!important;margin-left:0!important}
+}
+/* ---- Menus: one hand (6 Dec). John: "my point lingers on the font, the cell-pill vibe look"; shown a plan: "Fine. Get to work on these items."
+   First set wholly in the map's serif; John, 12:50 pm: "I prefer Karla." and "The Atlas can keep the font it has". So the bar and its panels are in Karla,
+   the site's interface face, names included, and the map's own labels are as they were. (Karla lacks a letter in 10 of the 1,714 filmmakers' names,
+   such as the ʻokina; the browser draws those letters from the system's sans.)
+   Kept from the morning: no capitals and no bold; an option is a word and the chosen one takes the ink and the ochre line; the bar is the one capsule;
+   the ochre marks what is chosen and nothing else; a panel has its soft shadow and no edge; A to Z in Filmmakers. */
+#atlas-rotational-globe{--menu-sans:var(--ui-sans,"Atlas Sans",system-ui,sans-serif)}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel *,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families button,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key *,
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note *{font-family:var(--menu-sans)!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none!important}
+/* Small headings and counts: plain, lower case, the muted ink */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(.globe-who-label,.globe-pill-label,.globe-more-native>label,#globe-find-panel>label,.globe-find-lands>label,.globe-catalog-filters>label,.globe-collection-settings>label){font-size:12.5px!important;line-height:1.3!important;color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(#globe-genre-count,.globe-theme-head>small,#globe-theme-coverage,.globe-who-none,.globe-who-letter>small){color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide :is(#globe-genre-count,.globe-theme-head>small){font-size:12.5px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel input::placeholder{color:var(--p-muted,#5a646d);opacity:1}
+/* A labeled collaborator keeps the band */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-who-land>small.globe-collab-tag{font-family:var(--menu-sans)!important;font-size:11px!important;line-height:1.6!important;padding:0 6px!important}
+/* Clear is a word with a line under it, not a box */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-theme-clear{min-height:34px!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--p-ink)!important;font-size:13.5px!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-theme-clear:is(:hover,:focus-visible){background:transparent!important;text-decoration-color:currentColor!important}
+/* The years: plain figures; the one in force in ink */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span{font-size:11.5px!important;color:var(--p-muted,#5a646d)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-years-ticks>span.is-on{color:var(--p-ink)!important}
+/* The theme families and the key of filters in force: the panel's corners, not a capsule */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families{border-radius:10px!important}
+/* Each family takes the width of its own word, with the room shared between them: in five equal columns the long words ran into one another and off the edge (John, 6 Dec: "Look at expressiveness. Its jumbled") */
+html body #atlas-rotational-globe[data-menu=theme]:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families{display:flex!important;justify-content:space-between!important;align-items:stretch;gap:0!important;padding:0 16px!important}
+html body #atlas-rotational-globe:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 4px!important;white-space:nowrap}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill:focus-visible{border-radius:4px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key .globe-theme-key-item{border-radius:8px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note button{border-radius:8px!important}
+/* A panel: the soft shadow and no edge (by day; at night and in Connect the edge is what shows it) */
+html:not([data-reading-theme=night]) body #atlas-rotational-globe:not(.globe-night):not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel{border-color:transparent!important}
+@media(min-width:761px){
+ /* The bar: its size as before, and the words at rest a shade darker than before */
+ html body #atlas-rotational-globe:not([data-layout=compact]):not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button{font-size:15px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-primary>button:not([aria-expanded=true]):not([aria-pressed=true]):not(:hover){color:color-mix(in srgb,var(--p-ink) 76%,var(--p-bg))!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-families .globe-family-pill{font-size:13.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-theme-key .globe-theme-key-item span{font-size:13.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel :is(summary,.globe-floating-setting){font-size:13px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel .globe-connect-start li{font-size:14.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>.globe-menu-panel button:not(.globe-who-land):not(.globe-genre-pill):not(.globe-theme-film):not(.globe-who-index-letter):not(.globe-theme-clear){font-size:13.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#atlas-guide-note span{font-size:13.5px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-pill-row{padding-left:72px!important}
+}
+/* Filmmakers: A to Z down the panel's edge (John, 6 Dec: "an A-Z in film makers besides the centered 5 would be helpful"). A letter brings its names to the top of the list. */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel:has(>.globe-who-index:not([hidden])) :is(.globe-who-near,.globe-who-all){margin-right:30px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index{position:absolute;right:8px;top:64px;bottom:12px;width:24px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;margin:0;padding:0}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index[hidden]{display:none!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter{flex:1 1 0;min-height:0!important;height:auto!important;max-height:22px;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;color:var(--p-muted,#5a646d)!important;font-size:11px!important;line-height:1!important;text-align:center;cursor:pointer}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter:is(:hover,:focus-visible){color:var(--p-ink)!important;background:var(--p-fill-2)!important;outline:0!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide>#globe-who-panel>.globe-who-index>.globe-who-index-letter[aria-current=true]{color:var(--p-ink)!important;box-shadow:inset 0 -1.5px 0 #b3883f!important}
+
+/* On a phone the lead image keeps its 96 px, small files included. */
+@media(max-width:760px){html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt=true]:not([data-single=true])>.globe-featured>.globe-feature-art[data-art-state=ready]{--art-room:min(170px,calc(2 * var(--art-natural-height,170px)),calc(100cqw / var(--art-ratio,1.5)))}}
+
+/* ── An open film is shown once (5 Dec, night) ──────────────────────────────────────────────────────────────────
+   With a film's own card open beside the panel (under a theme), the card carries the film: its picture, title,
+   maker, Watch, Cite and the film's page. The panel below had carried the same again in its left column. While
+   the card is open that column and the buttons the card already has step aside, and the panel is the strip and
+   the ways onward; they return when the card closes. Not where the card opens over a dimmed page (a place's
+   films), and not on a phone: there the card covers the panel. */
+@media(min-width:761px){
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-featured{display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-encounter-actions>:not(.globe-connect-mode){display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]{grid-template-columns:0 minmax(0,1fr)!important;column-gap:0!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]>.globe-film-strip{width:calc(100% - 272px)!important;justify-self:center!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter>.globe-film-strip .globe-strip-position{visibility:hidden!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter[data-layout=wide]:not([data-collapsed=true])>.globe-encounter-disclosures{padding-left:calc(var(--acts-w,88px) + 14px)!important;background-position:calc(var(--acts-w,88px) + 5px) calc(50% + 4px)!important}
+ /* The narrower panel keeps its left column for the theme's name; only the film's own lines leave it. */
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-art,html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-copy>:not(.globe-encounter-actions),html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured .globe-encounter-actions>:not(.globe-connect-mode){display:none!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured,html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured>.globe-feature-copy{display:block!important;align-self:start!important}
+ html body #atlas-rotational-globe:has(>#globe-player[data-loose=true]):not(#_):not(#__) #globe-encounter:not([data-layout=wide])>.globe-featured .globe-encounter-actions{margin:0!important;transform:none!important;position:static!important}
+}
+
+/* Themes: the drum is a strip of film over a roller, seen through a gate (6 Dec, John: "i need the aesthetics there on the
+   film canister design greatly improved"). Before, it was a grey box with table rules and a dotted edge. Now the strip is film
+   base, dark against the panel; each theme is a frame on it with a frame line between; the perforations are punched through
+   to the panel behind, two to a frame; the roller's curve is light falling off above and below; and the theme
+   that is chosen is the one lit frame in the gate, with the ochre kept for it alone. */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-theme-drum{--film:#26363f;--film-frame:rgba(246,239,221,.085);--film-ink:rgba(246,239,221,.66);--film-lit:#f6efdd;--film-lit-ink:#18242c;--film-hole:var(--p-bg,#fbf9f4);border:0!important;border-radius:12px!important;background:var(--film)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.55)!important}
+html[data-reading-theme=night] body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-theme-drum{--film:#080e1e;--film-frame:rgba(242,232,207,.075);--film-ink:rgba(242,232,207,.62);--film-lit:#f2e8cf;--film-lit-ink:#0f1830;--film-hole:#3a4c78;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(185,193,214,.12)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-theme-drum[data-keys=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 0 1px #b0852a!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-window,html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-perfs{height:164px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-shade{display:none!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-body::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:12px;background:linear-gradient(180deg,rgba(3,6,10,.82) 0,rgba(3,6,10,.34) 20%,rgba(255,255,255,.04) 50%,rgba(3,6,10,.34) 80%,rgba(3,6,10,.82) 100%)}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-body::after{left:30px!important;right:30px!important;height:30px!important;margin-top:-15px!important;border:0!important;border-radius:4px;box-shadow:0 0 0 1px rgba(246,239,221,.3);z-index:4}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-perfs{flex:0 0 28px!important;background:transparent!important;border:0!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-perf{left:8px!important;right:8px!important;height:7px!important;margin-top:-3.5px!important;border-radius:2px!important;background:var(--film-hole)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-item{left:2px!important;right:2px!important;height:27px!important;margin-top:-13.5px!important;padding:0 10px!important;line-height:26px!important;font-size:15px!important;border-radius:3px!important;background:var(--film-frame)!important;box-shadow:none!important;color:var(--film-ink)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-item[data-len=xl]{font-size:13px!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-item[data-slot=true]{color:var(--film-lit)!important;background:rgba(246,239,221,.11)!important}
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-item[data-on=true]{color:var(--film-lit-ink)!important;background:var(--film-lit)!important;font-weight:600!important;box-shadow:0 0 0 1px #b0852a,0 0 22px rgba(246,239,221,.22)!important}
+@media(max-width:700px){
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-perfs{flex-basis:22px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-perf{left:6px!important;right:6px!important}
+ html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-guide .globe-drum-body::after{left:24px!important;right:24px!important}
+}
+
+/* ── globe-extras.css ── */
+/* 7 Dec 2026: the small globe that shows where you are (globe-locator.js), the New mark and What's new card
+   (atlas-new.js), and the one-page print of a film (printStage in globe.js). */
+
+/* ---------- Where you are ---------- */
+#atlas-rotational-globe .globe-locator{--loc-sea:#2c4057;--loc-land:#56614a;--loc-light:#f2e8cf;--loc-frame:#e0c58a;--loc-frame-fill:rgba(224,197,138,.16);--loc-rim:rgba(20,24,28,.2);
+ position:absolute;top:68px;right:var(--globe-gutter,12px);z-index:4;width:112px;height:112px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;cursor:zoom-out;
+ box-shadow:0 0 0 3px var(--p-bg,#fbfcfc),0 0 0 4px var(--p-line,rgba(20,24,28,.14)),0 8px 22px rgba(20,24,28,.22);animation:globe-locator-in .28s ease-out both}
+#atlas-rotational-globe .globe-locator[hidden]{display:none}
+#atlas-rotational-globe .globe-locator canvas{display:block;border-radius:50%}
+#atlas-rotational-globe .globe-locator:focus-visible{outline:2px solid var(--p-select,#ad884e);outline-offset:3px}
+html[data-reading-theme=night] #atlas-rotational-globe .globe-locator{--loc-rim:rgba(242,232,207,.22)}
+@keyframes globe-locator-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#atlas-rotational-globe .globe-locator{animation:none}}
+
+/* ---------- New ---------- */
+#atlas-rotational-globe .globe-thumb-frame{position:relative}
+#atlas-rotational-globe .atlas-new-mark{position:absolute;top:5px;left:5px;z-index:2;padding:1px 5px 2px;border-radius:3px;background:var(--p-bg,#fbfcfc);color:var(--p-ink,#14181c);
+ font:600 9.5px/1.3 var(--globe-ui-font,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 1px 2px rgba(20,24,28,.18);pointer-events:none}
+#atlas-rotational-globe .atlas-new-mark::before{content:"";display:inline-block;width:5px;height:5px;margin:0 4px 1px 0;border-radius:50%;background:var(--p-select,#ad884e);vertical-align:middle}
+
+/* ---------- What's new ---------- */
+#atlas-rotational-globe .atlas-new-card{position:absolute;left:16px;bottom:52px;z-index:5;box-sizing:border-box;width:296px;padding:12px 14px 14px;border:1px solid var(--p-line,rgba(20,24,28,.14));border-radius:10px;
+ background:var(--p-bg,#fbfcfc);color:var(--p-ink,#14181c);box-shadow:var(--p-shadow,0 16px 44px rgba(20,24,28,.14));font:14px/1.45 var(--globe-ui-font,system-ui,sans-serif);
+ transition:opacity .2s ease,transform .2s ease}
+#atlas-rotational-globe .atlas-new-card[data-away=true]{opacity:0;transform:translateY(6px);pointer-events:none;visibility:hidden;transition:opacity .15s ease,transform .15s ease,visibility 0s .15s}
+#atlas-rotational-globe .atlas-new-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#atlas-rotational-globe .atlas-new-head h2{margin:0;font:600 11px/1.2 var(--globe-ui-font,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase}
+#atlas-rotational-globe .atlas-new-x{margin:-4px -6px -4px 0;padding:2px 7px;border:0;border-radius:5px;background:transparent;color:var(--p-muted,#5a646d);font:18px/1 var(--globe-ui-font,system-ui,sans-serif);cursor:pointer}
+#atlas-rotational-globe .atlas-new-x:hover{background:var(--p-fill,rgba(20,24,28,.045));color:var(--p-ink,#14181c)}
+#atlas-rotational-globe .atlas-new-when{margin:6px 0 0;color:var(--p-muted,#5a646d);font-size:13px}
+#atlas-rotational-globe .atlas-new-count{margin:2px 0 0;font-size:14px}
+#atlas-rotational-globe .atlas-new-count b{font-weight:600}
+#atlas-rotational-globe .atlas-new-count span{margin-left:.28em}
+#atlas-rotational-globe .atlas-new-stills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+#atlas-rotational-globe .atlas-new-film{display:block;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+#atlas-rotational-globe .atlas-new-pic{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:var(--p-soft,#e9e6dc)}
+#atlas-rotational-globe .atlas-new-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+#atlas-rotational-globe .atlas-new-film:hover img,#atlas-rotational-globe .atlas-new-film:focus-visible img{transform:scale(1.04)}
+#atlas-rotational-globe .atlas-new-film:focus-visible{outline:2px solid var(--p-select,#ad884e);outline-offset:2px;border-radius:4px}
+#atlas-rotational-globe .atlas-new-film-title{display:block;margin-top:4px;overflow:hidden;font-size:11px;line-height:1.25;white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:760px){#atlas-rotational-globe .atlas-new-card{display:none}}
+
+/* ---------- One film, printed ---------- */
+#atlas-print-sheet{display:none}
+@media print{
+ html.atlas-printing-film body>*:not(#atlas-print-sheet),html.atlas-printing-film dialog{display:none!important}
+ html.atlas-printing-film,html.atlas-printing-film body{height:auto!important;overflow:visible!important;background:#fff!important}
+ html.atlas-printing-film #atlas-print-sheet{display:block!important;max-width:6.5in;margin:0 auto;color:#111;font:11pt/1.45 var(--ui-serif,Georgia,serif)}
+ #atlas-print-sheet>img{display:block;max-width:100%;max-height:3.6in;margin:0 0 .22in;object-fit:contain}
+ #atlas-print-sheet h2{margin:0 0 .06in;font-size:20pt;line-height:1.15;font-weight:400}
+ #atlas-print-sheet p{margin:0 0 .07in}
+ #atlas-print-sheet a{color:#111;text-decoration:none}
+ #atlas-print-sheet .globe-stage-byline{font-size:12pt}
+ #atlas-print-sheet :is(.globe-stage-basis,.globe-stage-note){color:#444;font-size:9.5pt}
+ #atlas-print-sheet .atlas-print-themes{margin-top:.12in;font-size:10pt}
+ #atlas-print-sheet footer{display:flex;flex-wrap:wrap;gap:.04in .18in;margin-top:.3in;padding-top:.1in;border-top:.5pt solid #999;color:#444;font:8.5pt/1.4 var(--ui-sans,Helvetica,Arial,sans-serif);word-break:break-all}
+ #atlas-print-sheet footer strong{color:#111;word-break:normal}
 }

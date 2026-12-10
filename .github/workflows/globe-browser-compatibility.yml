@@ -10,7 +10,7 @@ on:
       - 'beta/assets/atlas-route.js'
       - 'beta/assets/rail-20261121.js'
       - 'beta/flat.html'
-      - 'beta/assets/globe-experiment.css'
+      - 'beta/assets/globe.css'
       - 'beta/assets/catalogue.js'
       - 'beta/assets/collection-editor.js'
       - 'beta/assets/collection-store.js'

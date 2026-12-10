@@ -8,7 +8,7 @@ on:
       - 'beta/assets/atlas-route.js'
       - 'tools/pages/templates/watch.html'
       - 'tools/qa/globe-core.cjs'
-      - 'beta/assets/globe-experiment.css'
+      - 'beta/assets/globe.css'
       - 'beta/assets/catalogue.js'
       - 'beta/assets/collection-editor.js'
       - 'beta/assets/collection-store.js'
