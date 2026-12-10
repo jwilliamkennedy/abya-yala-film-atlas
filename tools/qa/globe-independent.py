@@ -515,7 +515,7 @@ async def run(browser,name,viewport):
             assert await page.evaluate("window.AtlasGlobe.discovery.collection.links===0")
             await page.locator("#globe-connect-featured").click()
             assert await page.locator("#globe-connect-featured").is_disabled()
-            assert await page.locator("#globe-collection-toggle").inner_text()=="Linking (1)"
+            assert await page.locator("#globe-collection-toggle").inner_text()=="Connecting (1)"
             first_land=await page.evaluate("window.AtlasGlobe.discovery.featured.land")
             await page.locator("#globe-surprise").click()
             await page.wait_for_function("(id)=>window.AtlasGlobe.focus.settled && window.AtlasGlobe.discovery.featured?.land!==id && !!window.AtlasGlobe.discovery.featured",arg=first_land)
@@ -545,19 +545,19 @@ async def run(browser,name,viewport):
             await page.wait_for_function("window.AtlasGlobe.discovery.collection.items===2 && window.AtlasGlobe.discovery.collection.links===1 && window.AtlasGlobe.discovery.collection.stars===2")
             await page.locator("#globe-read-thread").click()
             await page.wait_for_function("window.AtlasGlobe.focus.settled && !!document.querySelector('.globe-reading-journey')")
-            await page.locator('[aria-label="Next film in thread"]').click()
+            await page.locator('[aria-label="Next film in the program"]').click()
             await page.wait_for_function("window.AtlasGlobe.focus.settled && document.querySelector('.globe-reading-journey')?.textContent.includes('A test of an authored connection')")
             # Add an actual unmapped catalogue film to the temporary test draft.
             unmapped=await page.evaluate("""()=>{const I=AtlasGlobe.artworkInventory(),c=I.credits.find(x=>!x.lands.length);if(!c)return null;const f=AtlasCollectionEditor.globeCreditIndex().films.find(x=>x.id===c.id);if(!f||!AtlasCollections.add(f))return null;AtlasGlobe.sync();return {id:f.id,title:f.title};}""")
             assert unmapped
             before_unmapped=await page.evaluate("AtlasGlobe.camera")
-            await page.locator('#globe-encounter [aria-label="Next film in thread"]').click()
+            await page.locator('#globe-encounter [aria-label="Next film in the program"]').click()
             await page.wait_for_function("id=>document.querySelector('#globe-encounter').dataset.film===id && AtlasGlobe.discovery.featured===null",arg=unmapped["id"])
             assert await page.locator(".globe-unmapped-title").inner_text()==unmapped["title"]
             assert await page.evaluate("AtlasGlobe.camera")==before_unmapped
             assert not await page.locator("#weave-offmap-rail").is_visible(),(name,"flat workspace rail appeared over globe reading")
             assert not await page.evaluate("document.querySelector('#atlas-rotational-globe').classList.contains('has-cinema')"),(name,"unmapped reading incorrectly signaled a cinematic location")
-            await page.locator('#globe-encounter [aria-label="Previous film in thread"]').click()
+            await page.locator('#globe-encounter [aria-label="Previous film in the program"]').click()
             await page.wait_for_function("AtlasGlobe.focus.settled && !!AtlasGlobe.discovery.featured && !document.querySelector('.globe-unmapped-title')")
             print(name,"globe collect, author, save, restore and complete thread reading passed",flush=True)
             if name=="desktop":
