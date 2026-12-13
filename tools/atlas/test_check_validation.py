@@ -365,6 +365,9 @@ class LandLinkNamesThePeopleTest(unittest.TestCase):
         self.assertIn('LAND-ICA-KAHNAWAKE', flagged[0])
         quoted = dict(mohawk, source_1_quote='a Mohawk filmmaker from Kahnawake')
         self.assertEqual(self.run_check(row, pub=quoted), ([], []))
+        # a same-people pair never stands in for the community's own name
+        pairs = self.pairs(['Mohawk', 'LAND-ICA-KAHNAWAKE', 'same-people', 'named on one record', '2026-12-13'])
+        self.assertTrue([n for n in self.run_check(row, pub=mohawk, pairs=pairs)[1] if 'LAND-ICA-KAHNAWAKE' in n])
 
     def test_auto_accept_never_accepts_an_unnamed_land_link(self):
         with tempfile.TemporaryDirectory() as temp:

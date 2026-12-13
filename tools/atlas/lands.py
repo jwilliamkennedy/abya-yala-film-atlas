@@ -135,7 +135,13 @@ SAME = 'same-people'
 WORD_COLS = ('nation', 'community', 'aliases', 'source_1_quote', 'source_2_quote', 'source_3_quote')
 _MARKS = str.maketrans({c: '' for c in ":·ˑ'’ʼʻ`´ꞌ"})
 _NOT_TERMS = {'land', 'lands', 'people', 'peoples', 'language', 'nation', 'nations', 'first nation', 'first nations',
-              'tribe', 'band', 'community', 'territory', 'reserve', 'reservation', 'pueblo', 'the'}
+              'tribe', 'band', 'community', 'territory', 'reserve', 'reservation', 'pueblo', 'the', 'western', 'eastern',
+              'northern', 'southern', 'del norte', 'del sur',
+              # places that qualify a land's name in brackets ("Cheyenne-Arapaho (Oklahoma)"): never a people's name
+              'oklahoma', 'wisconsin', 'north carolina', 'bc', 'yukon', 'mexico', 'guerrero', 'michoacan', 'morelos',
+              'puebla', 'tlaxcala', 'veracruz', 'hidalgo', 'san luis potosi', 'oaxaca', 'bay of plenty', 'wellington',
+              'taranaki'}
+_GENERIC = {'nation', 'nations', 'first', 'tribe', 'indians'}   # "Prairie Band Potawatomi Nation" = "Prairie Band Potawatomi"
 
 def pairs_path(atlas):
     return os.path.join(atlas, 'master', 'lists', 'land-pairs.csv')
@@ -155,8 +161,9 @@ def read_pairs(atlas):
         return {}
     out = {}
     for r in _read(p, PAIR_COLS):
-        if r['nation_term'] and r['land_id']:
-            out[(_norm(r['nation_term']), r['land_id'])] = dict(r, verdict=verdict_of(r['verdict']))
+        k = (_norm(r['nation_term']), r['land_id'])
+        if r['nation_term'] and r['land_id'] and (k not in out or out[k]['verdict'] == SAME):
+            out[k] = dict(r, verdict=verdict_of(r['verdict']))   # two spellings that read alike: the stricter verdict holds
     return out
 
 def read_with_pending(atlas):
@@ -180,13 +187,15 @@ def row_words(row):
     return ' ; '.join(p for p in parts if p.strip())
 
 def land_terms(land_id, table):
-    """The names a land answers to: its name split at brackets and slashes, its aliases, people and place (first part),
-    and those of the land it is shown as (parent_id)."""
+    """The names a land answers to: its name split at brackets and slashes, its aliases and people, and those of the
+    land it is shown as (parent_id). A place is not a people's name: place qualifiers are left out, and a point's place
+    (first part) counts only for a point of kind Land, where the place is the community (Kahnawà:ke, Ohsweken)."""
     out, seen = set(), set()
     while land_id in table and land_id not in seen:
         seen.add(land_id)
         r = table[land_id]
-        for cell in (r.get('name'), r.get('aliases'), r.get('people'), (r.get('place') or '').split(',')[0]):
+        place = (r.get('place') or '').split(',')[0] if r.get('kind') == 'Land' else ''
+        for cell in (r.get('name'), r.get('aliases'), r.get('people'), place):
             for t in re.split(r'[()\[\]/;,]', cell or ''):
                 n = _norm(t)
                 if len(n.replace(' ', '')) >= 3 and n not in _NOT_TERMS:
@@ -194,12 +203,23 @@ def land_terms(land_id, table):
         land_id = r.get('parent_id')
     return out
 
+def _loose(t):
+    return ' '.join(w for w in t.split() if w not in _GENERIC)
+
 def _has(words_n, term_n):
-    return bool(term_n) and f' {term_n} ' in f' {words_n} '
+    """The term stands in the words as a whole phrase; or, leaving out Nation, First, Tribe and Indians, a phrase of two
+    or more words does ("Oneida of the Thames" names the Oneida Nation of the Thames; "Seneca" alone names no Nation)."""
+    if not term_n:
+        return False
+    if f' {term_n} ' in f' {words_n} ':
+        return True
+    loose = _loose(term_n)
+    return len(loose.split()) >= 2 and f' {loose} ' in f' {_loose(words_n)} '
 
 def link_verdict(row, land_id, table, pairs):
     """(ok, pair): ok when the row's words name the land or a same-people pair covers it; pair = a reviewed pair whose
-    nation term is in the row's words and whose verdict is not same-people (or None)."""
+    nation term is in the row's words and whose verdict is not same-people (or None). A community point (LAND-ICA-…)
+    passes only when the row's words name it: a pair never stands in for the community's name."""
     words = _norm(row_words(row))
     if any(_has(words, t) for t in land_terms(land_id, table)):
         return True, None
@@ -207,8 +227,10 @@ def link_verdict(row, land_id, table, pairs):
     for (term, lid), p in pairs.items():
         if lid != land_id or not (_has(words, term) or term == _norm(row.get('nation'))):
             continue
-        if p['verdict'] == SAME:
+        if p['verdict'] == SAME and not land_id.startswith('LAND-ICA-'):
             return True, None
+        if p['verdict'] == SAME:
+            continue
         bad = bad or p
     return False, bad
 
