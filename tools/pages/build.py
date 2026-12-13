@@ -159,4 +159,30 @@ body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n:,} filmmakers on the
 open(os.path.join(out, 'maker', 'index.html'), 'w', encoding='utf-8').write(page('Filmmakers A–Z · Indigenous Cinema Atlas', f'{makers_n} Indigenous filmmakers on the atlas, A to Z.', body, 1))
 urls = [f'{BASE}/', f'{BASE}/about.html', f'{BASE}/resources.html', f'{BASE}/watch.html', f'{BASE}/maker/'] + [f'{BASE}/maker/{r["id"]}.html' for r in pages]
 open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{esc(u)}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls) + '</urlset>\n')
-print('pages', len(pages), '+ index + sitemap')
+# Old addresses (13 Dec 2026): a filmmaker page that was published under a former id (<out>/ids-data.js, written by
+# tools/atlas/build.py from the research repository's atlas/master/ids.csv) becomes a small page that sends readers on
+# to the permanent one, film anchors (#film id) included. Not indexed, not in the sitemap.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+import ids as IDS
+former = IDS.read_js(os.path.join(out, 'ids-data.js'))
+live = {r['id']: r for r in pages}
+back = {}
+for a in former:
+    back.setdefault(former[a], []).append(a)
+moved = 0
+for old, new in sorted(former.items()):
+    p = os.path.join(out, 'maker', old + '.html')
+    if IDS.kind_of(new) != 'filmmaker' or not os.path.exists(p):
+        continue
+    target = f'{new}.html' if new in live else 'index.html'
+    films = {f2: f['id'] for f in (live.get(new) or {}).get('films', []) for f2 in back.get(f['id'], [])}
+    url = f'{BASE}/maker/{target}'
+    open(p, 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        f'<title>Moved · Indigenous Cinema Atlas</title><link rel="canonical" href="{esc(url)}">'
+        f'<meta http-equiv="refresh" content="0; url={esc(target)}">'
+        f'<script>(()=>{{const f={json.dumps(films, separators=(",", ":"))},h=decodeURIComponent(location.hash.slice(1));'
+        f'location.replace({json.dumps(target)}+(h?"#"+encodeURIComponent(f[h]||h):""));}})();</script></head>'
+        f'<body><p>This page has moved: <a href="{esc(target)}">{esc((live.get(new) or {}).get("name") or "Filmmakers A–Z")}</a>.</p></body></html>\n')
+    moved += 1
+print('pages', len(pages), '+ index + sitemap', f'+ {moved} pages at former addresses' if moved else '')

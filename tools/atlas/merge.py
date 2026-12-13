@@ -4,15 +4,21 @@ usage: python3 tools/atlas/merge.py <atlas folder (CSV files; see atlasio.py)>
   queue_status "accepted" rows are applied, then marked "merged" (they stay in the Queue as the record of the change):
     add filmmaker / add film / lead   the row is appended to Published (a lead becomes published)
     correct   queue_target = a film_id: that film's row takes the Queue row's cells;
-              queue_target = a filmmaker_id: the filmmaker columns of all their rows take the Queue row's values
+              queue_target = a filmmaker_id: the filmmaker columns of all their rows take the Queue row's values;
+              a blank cell leaves the value unchanged, a cell that reads exactly "[clear]" empties it
     remove    the target rows leave Published and are copied back into the Queue (status "removed"): nothing is deleted;
               queue_target = a film_id with filmmaker_id set removes only that filmmaker's credit on the film
 Machine columns of Published rows are kept, so unchanged values stay exact. Writes the Published fingerprint
-(atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step."""
+(atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step.
+Ids (once atlas/master/ids.csv exists; tools/atlas/ids.py): a former id in a Queue row is read as the id that replaced
+it. A new filmmaker or film whose id is temporary (any id that is not DIR-NNNN / FILM-NNNN and not yet published) or
+blank gets the next DIR-/FILM- number; the temporary id is recorded in ids.csv as a former id, and references to it in
+this batch (queue_target, filmmaker_id, co_directed_with) and in Published co_directed_with are rewritten."""
 import sys, hashlib, json, datetime, copy
 from openpyxl import load_workbook
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
+import ids as IDS
 
 def fingerprint(ws):
     h = hashlib.sha256()
@@ -20,14 +26,63 @@ def fingerprint(ws):
         h.update(json.dumps([None if v in ('', None) else str(v) for v in row], ensure_ascii=False).encode())
     return h.hexdigest()
 
+def number_new(wp, wq, P, Q, table, fold):
+    """Give the accepted new rows their DIR-/FILM- ids (see the module note). Returns {temporary id: new id}."""
+    def cell(ws, r, c, M):
+        x = ws.cell(r, M[c]).value
+        return '' if x is None else str(x).strip()
+    pub_m = {cell(wp, x, 'filmmaker_id', P) for x in range(3, wp.max_row + 1)} - {''}
+    pub_f = {cell(wp, x, 'film_id', P) for x in range(3, wp.max_row + 1)} - {''}
+    taken = pub_m | pub_f
+    for x in range(3, wq.max_row + 1):          # every id the Queue and its history hold: no number is given twice
+        taken.update(cell(wq, x, c, Q) for c in ('filmmaker_id', 'film_id', 'queue_target'))
+        taken.update(IDS.split_ids(cell(wq, x, 'co_directed_with', Q)))
+    acc = [x for x in range(3, wq.max_row + 1) if cell(wq, x, 'queue_status', Q) == 'accepted']
+    batch, by_name = {}, {}
+    def new(kind, former=None):
+        nid = table.mint(kind, taken)
+        taken.add(nid)
+        if former:
+            table.record(former, nid, kind)
+            batch[former] = nid
+        return nid
+    for x in acc:
+        a = cell(wq, x, 'queue_action', Q)
+        if a in ('add filmmaker', 'lead'):
+            mid = cell(wq, x, 'filmmaker_id', Q)
+            if not mid and fold(cell(wq, x, 'name', Q)):
+                k = fold(cell(wq, x, 'name', Q))
+                wq.cell(x, Q['filmmaker_id']).value = by_name[k] = by_name.get(k) or new('filmmaker')
+            elif mid and mid not in pub_m and not IDS.is_canonical(mid, 'filmmaker') and mid not in batch:
+                new('filmmaker', mid)
+        if a in ('add filmmaker', 'add film', 'lead', 'correct'):
+            fid = cell(wq, x, 'film_id', Q)
+            if not fid and a != 'correct' and cell(wq, x, 'title', Q):
+                wq.cell(x, Q['film_id']).value = new('film')
+            elif fid and fid not in pub_f and not IDS.is_canonical(fid, 'film') and fid not in batch:
+                new('film', fid)
+    for x in acc:                                # references to the temporary ids inside this batch
+        for c in ('filmmaker_id', 'film_id', 'queue_target'):
+            t = cell(wq, x, c, Q)
+            if t in batch:
+                wq.cell(x, Q[c]).value = batch[t]
+    for ws, M, rows in ((wq, Q, acc), (wp, P, range(3, wp.max_row + 1))):
+        for x in rows:
+            cd = cell(ws, x, 'co_directed_with', M)
+            nv = '; '.join(batch.get(t, t) for t in IDS.split_ids(cd))
+            if cd and nv != '; '.join(IDS.split_ids(cd)):
+                ws.cell(x, M['co_directed_with']).value = nv
+    return batch
+
 def main(path):
     import build, check, atlasio
     wbv = atlasio.load(path)
     pub_rows = build.read_sheet(wbv['Published'], PUBLISHED_COLS)
     q_rows = build.read_sheet(wbv['Queue'], QUEUE_COLS)
+    table = IDS.load(path) if IDS.active(path) else None
     # Validate only the actual accepted transaction. No partial publication.
     accepted = [r for r in q_rows if check.v(r.get('queue_status')) == 'accepted']
-    errs, _ = check.check_queue(accepted, wbv, pub_rows)
+    errs, _ = check.check_queue(accepted, wbv, pub_rows, table)
     if errs:
         raise SystemExit('not merged (atomic batch):\n' + '\n'.join(errs))
     wb = atlasio.load(path)
@@ -37,7 +92,18 @@ def main(path):
     maker_cols = [c[0] for c in MAKER]
     film_cols = [c for c in PUBLISHED_COLS if c not in maker_cols and c not in ('maker_json', 'film_json')]
     today = datetime.date.today().isoformat()
+    minted = number_new(wp, wq, P, Q, table, atlasio.fold) if table is not None else {}
     def qv(r, c): return wq.cell(r, Q[c]).value
+    def patch(pr, r, c):
+        # A correction is always a patch: blank leaves the value unchanged, "[clear]" empties it.
+        x = qv(r, c)
+        if x in (None, ''):
+            return
+        if str(x).strip() == IDS.CLEAR:
+            if c not in IDS.NO_CLEAR:
+                wp.cell(pr, P[c]).value = None
+        else:
+            wp.cell(pr, P[c]).value = x
     def prow_values(r): return {c: wp.cell(r, i).value for c, i in P.items()}
     applied = {'added': 0, 'corrected': 0, 'removed': 0}
     removed_rows = []
@@ -70,15 +136,13 @@ def main(path):
             for pr in range(3, wp.max_row + 1):
                 fid, mid = wp.cell(pr, P['film_id']).value, wp.cell(pr, P['filmmaker_id']).value
                 if t == fid and str(mid) == str(qv(r, 'filmmaker_id') or mid):
-                    # A correction is always a patch; blank means leave unchanged.
                     for c in film_cols:
-                        if qv(r, c) not in (None, ''):
-                            wp.cell(pr, P[c]).value = qv(r, c)
+                        patch(pr, r, c)
                     hit = True
                 if t == mid:
                     for c in maker_cols:
-                        if c != 'filmmaker_id' and qv(r, c) not in (None, ''):
-                            wp.cell(pr, P[c]).value = qv(r, c)
+                        if c != 'filmmaker_id':
+                            patch(pr, r, c)
                     hit = True
             if not hit:
                 raise SystemExit(f'not merged (atomic batch): Queue row {r}: target {t} not found')
@@ -135,11 +199,15 @@ def main(path):
                         conflicts.add((fid, *mids, reason))
         return conflicts
     result_rows = build.read_sheet(wp, PUBLISHED_COLS)
-    errors, _ = check.check_published(result_rows, wb)
+    errors, _ = check.check_published(result_rows, wb, table)
     introduced = relation_pairs(result_rows) - relation_pairs(pub_rows)
     if errors or introduced:
         raise SystemExit('not merged (atomic batch): ' + repr((errors, sorted(introduced))))
     atlasio.save(wb, path)
+    if table is not None:
+        table.save()
+        if minted:
+            print('new ids:', ', '.join(f'{a} -> {b}' for a, b in minted.items()))
     fp = fingerprint(atlasio.load(path)['Published'])
     open(atlasio.fp_path(path), 'w').write(fp + '\n')
     print(applied, '| Published fingerprint', fp[:12])

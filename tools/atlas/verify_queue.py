@@ -165,7 +165,7 @@ def main(path, out, leads=False):
             checks = {}
             for c in ('languages', 'year', 'title'):
                 val = v(r.get(c))
-                if val:
+                if val and val != '[clear]':     # "[clear]" empties the cell: nothing to look for on the page
                     found = all(has(t, x)[0] for x in split_list(val)) if c == 'languages' else has(t, val)[0]
                     checks[c] = found
             res['checks']['evidence'] = {'url': src, **checks, 'fetch': t[:20] if t.startswith('__') else 'ok'}

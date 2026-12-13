@@ -7,10 +7,16 @@ Errors stop the build; notes are printed for review. Rules:
              Lists sheet; links start with http; new filmmakers have a source; new films have a title and a source.
   Queue      queue_action and queue_status from the lists; every add or correct row has an evidence link and a proposer;
              a correct or remove row names an existing ID in queue_target; nothing in Queue reuses a Published film_id
-             unless it corrects or removes it."""
+             unless it corrects or removes it; "[clear]" (empty this cell) only in a correct row, never on
+             filmmaker_id, film_id, name or title.
+  Ids        once atlas/master/ids.csv exists (tools/atlas/ids.py): every Published filmmaker_id is DIR-NNNN and every
+             film_id FILM-NNNN (or blank on a filmmaker-only row), and co_directed_with holds no replaced id. Queue rows
+             may carry replaced ids (they are read as the current ones) or temporary or blank ids on new rows (the merge
+             numbers them)."""
 import re, sys, collections, unicodedata
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
+import ids as IDS
 
 MAKER_COLS = [c[0] for c in MAKER]
 
@@ -269,10 +275,31 @@ def check_corrected_relations(rows, published, errors):
                     errors.append(f'{where}: moves {old[0]} from {old[1]} to {new[1]} but co-director {co} stays on {old[1]}; move co-directors together')
 
 
-def check_published(rows, wb):
+def check_ids(rows, table, errors, notes):
+    """The master's ids follow the scheme (DIR-NNNN, FILM-NNNN) once it is in force. co_directed_with may also name a
+    co-director who is not published (a name, or the id of a lead), but never an id that has been replaced."""
+    other = set()
+    for r in rows:
+        where = f"Published row {r['_row']}"
+        mid, fid = v(r.get('filmmaker_id')), v(r.get('film_id'))
+        if mid and not IDS.is_canonical(mid, 'filmmaker'):
+            errors.append(f'{where}: filmmaker_id "{mid}" is not a DIR-NNNN id' + (f' (it was replaced by {table.resolve(mid)})' if table.is_former(mid) else ''))
+        if fid and not IDS.is_canonical(fid, 'film'):
+            errors.append(f'{where}: film_id "{fid}" is not a FILM-NNNN id' + (f' (it was replaced by {table.resolve(fid)})' if table.is_former(fid) else ''))
+        for t in split_list(r.get('co_directed_with')):
+            if table.is_former(t):
+                errors.append(f'{where}: co_directed_with names {t}, which was replaced by {table.resolve(t)}')
+            elif not IDS.is_canonical(t, 'filmmaker'):
+                other.add(t)
+    if other:
+        notes.append(f'Published: co_directed_with names {len(other)} co-directors who are not published (names or ids of unpublished records)')
+
+def check_published(rows, wb, table=None):
     errors, notes = [], []
     L = lists_of(wb)
     check_rows(rows, L, 'Published', L.get('status (Published)', ON_MAP), errors, notes)
+    if table is not None:
+        check_ids(rows, table, errors, notes)
     # the same film_id on several filmmakers' rows is a co-directed film; twice for one filmmaker is a duplicate
     ids = collections.Counter((v(r.get('filmmaker_id')), v(r.get('film_id'))) for r in rows if v(r.get('film_id')))
     for (mid, fid), n in ids.items():
@@ -280,7 +307,31 @@ def check_published(rows, wb):
             errors.append(f'Published: film_id {fid} appears {n} times for filmmaker {mid}')
     return errors, relation_notes(rows) + notes
 
-def check_queue(rows, wb, published_rows):
+def clear_cells(rows, errors):
+    """A correct row's "[clear]" cell empties that cell in Published. Checked here, then read as blank by the rest of
+    the check (the merge applies it)."""
+    for r in rows:
+        cols = [c for c, x in r.items() if isinstance(c, str) and not c.startswith('_') and v(x) == IDS.CLEAR]
+        for c in cols:
+            if v(r.get('queue_action')) != 'correct':
+                errors.append(f"Queue row {r['_row']}: \"{IDS.CLEAR}\" in {c} is only for a correct row")
+            elif c in IDS.NO_CLEAR or c in ('queue_action', 'queue_target', 'queue_status', 'proposed_by', 'proposed_on', 'evidence_url', 'review_note', 'qid'):
+                errors.append(f"Queue row {r['_row']}: {c} cannot be cleared")
+            r[c] = ''
+        if cols:
+            r['_clear'] = cols
+
+def provisional_ids(rows):
+    """New rows may leave their ids blank (the merge numbers them): a blank filmmaker_id on an add filmmaker or lead
+    row stands for "the new filmmaker of this name", a blank film_id on a titled new credit for a film of its own."""
+    for r in rows:
+        a = v(r.get('queue_action'))
+        if a in ('add filmmaker', 'lead') and not v(r.get('filmmaker_id')) and v(r.get('name')):
+            r['filmmaker_id'] = 'new filmmaker: ' + v(r['name'])
+        if a in ('add filmmaker', 'add film', 'lead') and not v(r.get('film_id')) and v(r.get('title')):
+            r['film_id'] = f"new film: row {r['_row']}"
+
+def check_queue(rows, wb, published_rows, table=None):
     errors, notes = [], []
     L = lists_of(wb)
     rows = [r for r in rows if v(r.get('queue_status')) not in ('merged', 'removed', 'rejected')]  # history rows are not re-checked
@@ -307,6 +358,9 @@ def check_queue(rows, wb, published_rows):
         r['_queue'] = True
         r['_target_directors'] = sorted(film_directors.get(v(r.get('queue_target')), ()))
         valid_rows.append(r)
+    clear_cells(valid_rows, errors)
+    if table is not None:
+        provisional_ids(valid_rows)
 
     check_rows(valid_rows, L, 'Queue', None, errors, notes)
     for r in valid_rows:
@@ -333,14 +387,15 @@ if __name__ == '__main__':
     wb = atlasio.load(sys.argv[1])
     pub = build.read_sheet(wb['Published'], PUBLISHED_COLS)
     q = build.read_sheet(wb['Queue'], QUEUE_COLS)
-    e1, n1 = check_published(pub, wb)
+    table = IDS.load(sys.argv[1]) if IDS.active(sys.argv[1]) else None
+    e1, n1 = check_published(pub, wb, table)
     import os, merge
     fp_file = atlasio.fp_path(sys.argv[1])
     if os.path.exists(fp_file):
         fp = merge.fingerprint(wb['Published'])
         if fp != open(fp_file).read().strip():
             e1.append('Published was changed outside the merge step. Proposals go in the Queue; only tools/atlas/merge.py changes Published.')
-    e2, n2 = check_queue(q, wb, pub)
+    e2, n2 = check_queue(q, wb, pub, table)
     for e in e1 + e2:
         print('ERROR', e)
     print(f'{len(pub)} Published rows, {len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')

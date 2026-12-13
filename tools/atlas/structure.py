@@ -18,7 +18,7 @@ ALLOWED = {
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
-    'atlas/master': re.compile(r'^((filmmakers|films)(-[a-z]{1,2}-[a-z]{1,2})?\.csv|lists\.csv|PUBLISHED\.sha256|README\.md)$'),
+    'atlas/master': re.compile(r'^((filmmakers|films)(-[a-z]{1,2}-[a-z]{1,2})?\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$'),
     'atlas/queue': re.compile(r'^((proposals|leads|history(-[a-z]+)?)(-[a-z]{1,2}-[a-z]{1,2})?\.csv|README\.md)$'),
 }
 OPENED = re.compile(r'^.+\.csv$')

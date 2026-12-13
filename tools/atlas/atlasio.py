@@ -8,6 +8,8 @@ tools the atlas folder (e.g. atlas/); a path ending in .xlsx still opens a workb
   <atlas>/master/films*.csv          one row per credit: row (its order), filmmaker_id, film columns, by filmmaker name
   <atlas>/master/lists.csv           the Lists sheet, cell for cell
   <atlas>/master/PUBLISHED.sha256    fingerprint of Published, written by the merge
+  <atlas>/master/ids.csv             former ids and the DIR-/FILM- ids that replaced them (tools/atlas/ids.py); open Queue
+                                     rows that carry a former id are read with the current one
   <atlas>/queue/proposals*.csv       open proposals (new, needs more, accepted), by name
   <atlas>/queue/leads*.csv           open leads, by name
   <atlas>/queue/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name
@@ -206,7 +208,17 @@ def queue_rows(path, makers, film_makers=None):
             r['qid'] = f'Q{nxt:06d}'; nxt += 1
         seen.add(r['qid'])
     rows.sort(key=lambda r: qnum(r['qid']))
+    import ids
+    table = ids.load(path) if ids.active(path) else None
     for r in rows:
+        # open rows may carry ids that were replaced (atlas/master/ids.csv): they are read as the current ids, and the
+        # next save writes the current ids. History rows keep the ids they were written with.
+        if table and r.get('queue_status') in OPEN:
+            for c in ('queue_target', 'filmmaker_id', 'film_id'):
+                if table.is_former(r.get(c)):
+                    r[c] = table.resolve(r[c])
+            if r.get('co_directed_with'):
+                r['co_directed_with'] = table.resolve_list(r['co_directed_with'])
         # add film rows may leave the filmmaker columns blank: they are copied from Published
         if r.get('queue_action') == 'add film' and r.get('queue_target') in makers and not r.get('name'):
             r.update(makers[r['queue_target']])

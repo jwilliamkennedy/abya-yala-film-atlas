@@ -7,13 +7,16 @@ usage: python3 tools/atlas/build.py <atlas folder> <reference state.json> [--che
   3. Builds the film tags (languages, themes, form, length) with tools/facets/build.py, which also rewrites the Languages and
      Themes pages and the tag downloads in beta/data.
   4. Writes beta/atlas-data.js (everything of ours in one file) and makes beta/index.html load it (tools/atlas/bake.py),
-     and beta/data/atlas-published.csv (the Published sheet without the machine columns)."""
+     and beta/data/atlas-published.csv (the Published sheet without the machine columns).
+  5. Writes beta/ids-data.js: the former ids and the ids that replaced them (atlas/master/ids.csv), so old links and
+     saved selections keep working (tools/atlas/ids.py)."""
 import csv, json, re, sys, copy, pathlib
 from openpyxl import load_workbook
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
 from schema import _set_sources
 import bake, check
+import ids as IDS
 
 def cellnorm(v):
     if v is None:
@@ -170,7 +173,7 @@ def build(path, state_path, check_only=False):
     wb = atlasio.load(path)
     state = json.load(open(state_path, encoding='utf-8'))
     pub = read_sheet(wb['Published'], PUBLISHED_COLS)
-    errors, warnings = check.check_published(pub, wb)
+    errors, warnings = check.check_published(pub, wb, IDS.load(path) if IDS.active(path) else None)
     if errors:
         print('WORKBOOK CHECK FAILED — nothing written:')
         for e in errors[:60]:
@@ -329,6 +332,7 @@ def build(path, state_path, check_only=False):
     nw, ne = watch_index(records, {**{k: v for k, v in state['globals'].get('ATLAS_FILM_EXPLORATION', {}).items()}, **owned['ATLAS_FILM_EXPLORATION']}, facets,
                          owned['ATLAS_PROFILE_MEDIA'], state['countries'], theme_families)
     print(f'  watch: {nw} films, {ne} playable on the page')
+    print(f'  former ids: {IDS.write_js(path, "beta/ids-data.js")} (beta/ids-data.js)')
     out = pathlib.Path('beta/data/atlas-published.csv')
     with open(out, 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
