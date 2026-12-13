@@ -159,6 +159,17 @@ def read_pairs(atlas):
             out[(_norm(r['nation_term']), r['land_id'])] = dict(r, verdict=verdict_of(r['verdict']))
     return out
 
+def read_with_pending(atlas):
+    """The lands table plus the lands an open "add land" proposal would add, so a link to one can be judged by name."""
+    table = read(atlas)
+    if table is None:
+        return None
+    table = dict(table)
+    for p in _read(proposals_path(atlas), PCOLS) or []:
+        if p['land_action'] == 'add land' and p['land_status'] in ('new', 'needs more', 'accepted') and p['land_id'] not in table:
+            table[p['land_id']] = {c: p[c] for c in COLS}
+    return table
+
 def row_words(row):
     """The row's own words: nation, community, aliases and every stored source quote (more_sources: the words part)."""
     parts = [str(row.get(c) or '') for c in WORD_COLS]

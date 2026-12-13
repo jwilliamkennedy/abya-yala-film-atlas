@@ -123,7 +123,7 @@ def main(path):
     errs, _ = check.check_queue(accepted, wbv, pub_rows, table)
     # a land link reviewed as not naming the person's own people does not merge (John, 13 Dec 2026)
     import lands as LANDS
-    errs += LANDS.check_links(accepted, pub_rows, LANDS.read(path), LANDS.read_pairs(path),
+    errs += LANDS.check_links(accepted, pub_rows, LANDS.read_with_pending(path), LANDS.read_pairs(path),
                               table.resolve if table is not None else (lambda x: check.v(x)))[0]
     if errs:
         raise SystemExit('not merged (atomic batch):\n' + '\n'.join(errs))

@@ -93,7 +93,7 @@ def main(atlas, verify_path):
     pending = pending_ids(atlas)
     res = IDS.load(atlas).resolve          # a former id (atlas/master/ids.csv) is read as the id that replaced it
     names, titles, makers = set(), {}, {}
-    land_table, pairs = LANDS.read(atlas), LANDS.read_pairs(atlas)
+    land_table, pairs = LANDS.read_with_pending(atlas), LANDS.read_pairs(atlas)
     for f in glob.glob(os.path.join(atlas, 'master', 'filmmakers*.csv')):
         for r in csv.DictReader(open(f, encoding='utf-8')):
             makers[r['filmmaker_id']] = r

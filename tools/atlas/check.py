@@ -441,7 +441,7 @@ if __name__ == '__main__':
     e4, n4 = LANDS.check(None, [(f"Queue row {r['_row']}", r.get('lands')) for r in q if v(r.get('queue_status')) in ('new', 'needs more', 'accepted')],
                          table=LANDS.read(sys.argv[1]))
     # land links: a new or changed link names the person's own people or community (John, 13 Dec 2026)
-    e5, n5 = LANDS.check_links(q, pub, LANDS.read(sys.argv[1]), LANDS.read_pairs(sys.argv[1]),
+    e5, n5 = LANDS.check_links(q, pub, LANDS.read_with_pending(sys.argv[1]), LANDS.read_pairs(sys.argv[1]),
                                table.resolve if table is not None else (lambda x: v(x)))
     e1, n1, e2, n2 = e1 + e3, n1 + n3, e2 + e4 + e5, n2 + n4 + n5
     for e in e1 + e2:
