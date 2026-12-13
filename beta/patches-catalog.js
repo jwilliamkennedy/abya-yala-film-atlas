@@ -61,8 +61,7 @@ window.AtlasMapLabelLayout=(()=>{
  const baseCache=new Map(),baseName=s=>{const k=String(s||'');let v=baseCache.get(k);if(v===undefined){v=k.replace(/\s*\([^)]*\)\s*/g,' ').trim().normalize('NFD').replace(/[’‘ʻʼ`]/g,"'").replace(/\p{Diacritic}/gu,'').toLowerCase();baseCache.set(k,v);}return v;};
  function sourceMatches(name,source){
   const a=baseName(name),b=baseName(source);
-  // The source explicitly lists Binnizá among its names; this is a spelling relay, not an affiliation inference.
-  return a===b||(a==='binniza'&&b.split('/').some(part=>part.trim()==='binniza'))||(a==="maaya'"&&/maya \(yucateco\)/i.test(source));
+  return a===b||(a==="maaya'"&&/maya \(yucateco\)/i.test(source));
  }
  function clipRing(points,box){
   let out=points;
