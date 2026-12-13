@@ -32,17 +32,9 @@ for(const [id,sourceId,sourceName] of window.AtlasLandAliasRelays||[]){
  (target.relatedNames||=[]).push({id:alias.id,name:alias.name,context:alias.supplied?.context||'',usage:alias.supplied?.usage||''});
  aliasLandIds.set(id,target.id);lands.splice(lands.indexOf(alias),1);
 }
-// A browsing group uses existing community references; no combined territorial boundary is created.
-const mayaMemberIds=new Set(['NAME-088','NAME-089','NAME-090','NAME-091','NAME-093','NAME-094','NAME-095','LAND-35926','LAND-35828','LAND-36628','LAND-35963']);
-const mayaMembers=lands.filter(l=>mayaMemberIds.has(l.id));
-const mayaGroup={id:'GROUP-MAYA',name:'Maya',aliases:['Maya communities',...mayaMembers.flatMap(l=>[l.name,...l.aliases])],supplied:null,browseGroup:true,members:mayaMembers.map(l=>l.id),groups:[...new Map(mayaMembers.flatMap(l=>l.groups).map(g=>[g.id,g])).values()]};
-lands.push(mayaGroup);
-// A shared index for filmmakers recorded only as "Maya" in Guatemala, with no specific people named
-// (John, 4 Dec 2026). It spans the Maya territories of Guatemala as one entry and claims none of them;
-// a filmmaker whose people is named keeps that people's own land.
-const mayaGuatemalaIds=['NAME-088','NAME-089','NAME-090','NAME-091','NAME-093','NAME-094','LAND-35926','LAND-35828','LAND-36270','LAND-36552','LAND-33739','LAND-32734','LAND-32562','LAND-36021','LAND-32707','LAND-33871','LAND-33611','LAND-33527','LAND-36544'];
-const mayaGuatemalaMembers=lands.filter(l=>mayaGuatemalaIds.includes(l.id));
-lands.push({id:'GROUP-MAYA-GT',name:'Maya (Guatemala)',aliases:['Maya Guatemala','Maya, Guatemala','Guatemalan Maya'],supplied:{context:'Shared index for filmmakers recorded as Maya in Guatemala without a specific people. It spans the Maya territories of Guatemala and claims none of them.',usage:'Shared index'},sharedIndex:true,members:mayaGuatemalaMembers.map(l=>l.id),groups:[...new Map(mayaGuatemalaMembers.flatMap(l=>l.groups).map(g=>[g.id,g])).values()]});
+// Maya peoples and the collective "Maya" are entries of their own in the land data, each with its own
+// sourced name and point (12 Dec 2026); there is no browse group and no shared index.
+const mayaMemberIds=new Set(),mayaMembers=[];
 lands.sort((a,b)=>a.name.localeCompare(b.name));
 const canonicalLandId=id=>hawaiiRelay?.aliases.includes(id)?hawaiiRelay.canonical:aliasLandIds.get(id)||(typeof id==='string'&&id.startsWith('LAND-')?(groupToLand.get(id.slice(5))?.id||id):id);
 // Beta 90: indexed lookup (was a scan of every land on every call, which froze theme-weaving).
@@ -50,7 +42,6 @@ let landIndex=new Map(),landIndexOf=null,landIndexLen=-1;const landById=id=>{if(
 
 // Display aliases only: source names, distinct references and affiliation edges stay intact.
 const shortLandNames=new Map([
- ["Ben ‘Zaa/Binnizá/Mén Diiste/Bene Xhon (Zapoteco)","Binnizá"],
  ["Iximulew","Ixim Ulew"],
  ["Wallmapu (Mapuche)","Wallmapu"],
  ["Tekohá (Guarani)","Tekohá"],
@@ -64,9 +55,8 @@ const shortLandNames=new Map([
 ]);
 function landDisplayName(l){const name=l?.name||'';return /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(name)?name:shortLandNames.get(name)||name;}
 
-// Repair a homonym collision: source 36469 is Maya in Australia, not the Maya peoples of the Americas.
-// These relays use only the specific affiliation already recorded on each edge; status and evidence stay unchanged.
-const mayaAffiliationRelays=[[/k['’]?iche/i,'LAND-36164'],[/kaqchikel/i,'LAND-36187'],[/poqomchi/i,'LAND-35828'],[/tsotsil|tzotzil/i,'LAND-36628'],[/tseltal|tzeltal/i,'LAND-35963'],[/\bmam\b/i,'LAND-35926'],[/q['’]?eqchi/i,'LAND-36036']];
+// Filmmakers often write their people as "Maya K’iche’", "Maya Mam" and so on; these lands answer to those forms.
+const mayaPeopleLands=['LAND-36164','LAND-36187','LAND-35828','LAND-36628','LAND-35963','LAND-35926','LAND-36036'];
 const guaraniAffiliationRelays=[
  [/\bkaiowa\b|\bpai\s+tavytera\b/i,'LAND-33460'],
  [/\b(?:nhande[wv]a|nande[wv]a|ava[\s-]+guarani)\b/i,'LAND-33458'],
@@ -81,11 +71,9 @@ function repairedLandEdges(e){
   const targets=guaraniAffiliationRelays.filter(([pattern])=>pattern.test(basis)).map(([,id])=>canonicalLandId(id)).filter(id=>landById(id)?.groups.length);
   if(targets.length)return [...new Set(targets)].map(land=>({...e,land,navigationCorrection:'Specific Guarani affiliation matched to its named source territory'}));
  }
- if(e.land!=='LAND-36469')return [{...e,land}];
- const targets=mayaAffiliationRelays.filter(([pattern])=>pattern.test(e.basis||'')).map(([,id])=>canonicalLandId(id));
- return targets.map(land=>({...e,land,navigationCorrection:'Maya homonym repaired from the recorded specific affiliation'}));
+ return [{...e,land}];
 }
-for(const [pattern,id] of mayaAffiliationRelays){const l=landById(id);if(l){l.aliases.push('Maya '+l.name);if(/Mam/.test(l.groups[0]?.name||''))l.aliases.push('Maya Mam');if(/Tzotzil/.test(l.name))l.aliases.push('Maya Tsotsil');if(/Tzeltal/.test(l.name))l.aliases.push('Maya Tseltal');}}
+for(const id of mayaPeopleLands){const l=landById(id);if(l){l.aliases.push('Maya '+l.name);if(/Mam/.test(l.groups[0]?.name||''))l.aliases.push('Maya Mam');if(/Tzotzil/.test(l.name))l.aliases.push('Maya Tsotsil');if(/Tzeltal/.test(l.name))l.aliases.push('Maya Tseltal');}}
 const crossEdges=[...new Map((window.ATLAS_LAND_CROSSINDEX?.edges||[]).flatMap(repairedLandEdges).filter(e=>!(window.AtlasCatalogAudit61?.edgeExclusions||[]).some(x=>x.record===e.record&&x.land===e.land)).sort((a,b)=>Number(a.status==='sourced')-Number(b.status==='sourced')).map(e=>[e.land+'|'+e.record,e])).values()],edgesByLand=new Map(),edgesByRecord=new Map();
 for(const e of crossEdges){if(!edgesByLand.has(e.land))edgesByLand.set(e.land,[]);edgesByLand.get(e.land).push(e);if(!edgesByRecord.has(e.record))edgesByRecord.set(e.record,[]);edgesByRecord.get(e.record).push(e);}
 const landLinks=l=>{const id=canonicalLandId(typeof l==='string'?l:l.id),item=landById(id);if(!item?.browseGroup)return edgesByLand.get(id)||[];return [...new Map(item.members.flatMap(id=>edgesByLand.get(id)||[]).sort((a,b)=>Number(a.status==='sourced')-Number(b.status==='sourced')).map(e=>[e.record,e])).values()];};
@@ -100,5 +88,8 @@ function viewingRoutes(f){
 function recordLandReferences(id){return (edgesByRecord.get(id)||[]).map(e=>({id:e.land,name:landDisplayName(landById(e.land)),status:e.status,basis:e.basis,source:e.source||'',mapped:!!landById(e.land)?.groups.length})).filter(e=>e.name).sort((a,b)=>Number(b.status==='sourced')-Number(a.status==='sourced')||Number(/wallmapu/i.test(b.name))-Number(/wallmapu/i.test(a.name)));}
 
 const records=window.ATLAS_FLAT?.records||[],byRecord=new Map(records.map(r=>[r.id,r]));
-return {territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
+for(const l of lands){const f=l.groups[0]?.features?.[0]?.properties||{};l.usage=l.supplied?.usage||f.usage||'';l.people=f.people||'';}
+// Each name is marked (Land), (People) or (Language) (John, 12 Dec 2026). Unmarked entries are people's names until audited.
+function landKind(l){const u=(l?.usage||'').toLowerCase();return /^language/.test(u)?'Language':(!u||/^(people|confederacy|political)/.test(u))?'People':'Land';}
+return {landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
 })();

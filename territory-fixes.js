@@ -2,7 +2,7 @@
    Removes a duplicate Nahua polygon, tidies two Native Land spellings, keeps Nahuát (El Salvador) separate,
    and adds a broad "Nahua" land joining the Mexican Nahua polygons. Runs right after territories-data.js. */
 'use strict';
-(()=>{const T=window.ATLAS_TERRITORIES;if(!T||!Array.isArray(T.features))return;T.features=T.features.filter(f=>!(String(f.id)==='32548'&&f.properties&&f.properties.name==='Nahua'));const rename={'33889':['Nahua','Nahuát'],'35908':['Nahua ( Morelos, Puebla, Tlaxcala, Veracruz, Hidalgo, San Luis Potosi, Oaxaca)','Nahua (Morelos, Puebla, Tlaxcala, Veracruz, Hidalgo, San Luis Potosí, Oaxaca)'],'35940':['Nahua (Michoacan)','Nahua (Michoacán)']};for(const f of T.features){const n=rename[String(f.id)];if(n&&f.properties&&f.properties.name===n[0])f.properties.name=n[1];}const broad=new Set(['36587','35989','35940','35908','36336','36407','36658']);for(const f of T.features.filter(f=>broad.has(String(f.id))))T.features.push({type:'Feature',id:'NAHUA-'+f.id,properties:{...f.properties,name:'Nahua',broadOf:String(f.id)},geometry:structuredClone(f.geometry)});})();
+(()=>{const T=window.ATLAS_TERRITORIES;if(!T||!Array.isArray(T.features))return;T.features=T.features.filter(f=>!(String(f.id)==='32548'&&f.properties&&f.properties.name==='Nahua'));const rename={'33889':['Nahua','Nahuát']};/* the other spellings are in the Atlas Lands table (atlas/master/lands.csv) since 13 Dec 2026 */for(const f of T.features){const n=rename[String(f.id)];if(n&&f.properties&&f.properties.name===n[0])f.properties.name=n[1];}const broad=new Set(['36587','35989','35940','35908','36336','36407','36658']);for(const f of T.features.filter(f=>broad.has(String(f.id))))T.features.push({type:'Feature',id:'NAHUA-'+f.id,properties:{...f.properties,name:'Nahua',broadOf:String(f.id)},geometry:structuredClone(f.geometry)});})();
 
 /* Hawaiʻi: the supplied catalogue name and the old Native Land export use
    different names for the same geographic reference. Keep the original source
@@ -25,7 +25,7 @@
  const existing=idx.edges||[];
  // The old crossindex linked Puhipau's collective Nā Maka o ka ʻĀina to the
  // unrelated Maká people of South America by a substring. Remove only that edge.
- const edges=existing.filter(e=>!(e.record==='NEW-c2f1143331bb'&&e.land==='LAND-33208'&&e.match==='maka'))
+ const edges=existing.filter(e=>!(e.record==='DIR-1805'&&e.land==='LAND-33208'&&e.match==='maka'))
   .map(e=>aliases.has(e.land)?{...e,land:canonical}:e);
  const linked=new Set(edges.filter(e=>e.land===canonical).map(e=>e.record));
  for(const rec of records){

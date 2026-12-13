@@ -63,7 +63,6 @@
  .weave-media-thumb *{animation:none!important;transition:none!important}
 }
 
-
 /* Constellate 8 Nov · opening editorial preview, single-ribbon graphics and quieter controls */
 #weave-empty-hint{
  position:absolute;z-index:16;left:50%;top:47%;transform:translate(-50%,-50%);
@@ -189,8 +188,6 @@
 #constellate-graph .constellate-card .weave-card-art{opacity:1}
 /* Header: make core actions legible; keep advanced layout within Options. */
 
-
-
 #constellate-popup .constellate-heading{
  gap:7px;border-bottom:1px solid var(--reading-line);
  padding-bottom:8px;
@@ -224,8 +221,7 @@
  #weave-empty-hint .weave-intro-films::before{top:34px}
 }
 @media(max-width:760px){
- 
- 
+
  #weave-empty-hint{
   top:48%;width:calc(100% - 24px);max-height:calc(100% - 105px);
   padding:17px 15px 16px;border-radius:9px;
@@ -237,13 +233,12 @@
  #weave-empty-hint .weave-intro-film .weave-media-thumb{height:58px}
  #weave-empty-hint .weave-intro-film strong{min-height:0}
  #weave-empty-hint .weave-intro-actions button{min-height:40px;font-size:12px}
- #weave-peek{max-width:min(300px,calc(100% - 24px))}
+ 
  .weave-title-card .weave-play-art{flex:0 0 76px;width:76px;height:96px}
 }
 @media(max-height:590px){
  #weave-empty-hint{top:115px;transform:translateX(-50%);max-height:calc(100% - 140px)}
 }
-
 
 /* Film imagery continues into the thread order and selected film details. */
 #weave-order-list [data-order-select]{align-items:center;gap:9px}
@@ -255,7 +250,7 @@
 #weave-order-list [data-order-select]>.weave-media-thumb .weave-media-placeholder>b{font-size:13px}
 #weave-order-list [data-order-select]>.weave-media-thumb .weave-media-placeholder>small{font-size:8px!important}
 #weave-order-list [data-order-select]>span:not(.weave-media-thumb){flex:1;min-width:0;font-size:17px;line-height:1.35;font-weight:500}
-#constellate-popup #weave-order-list [data-order-select] small{font-size:14px;line-height:1.35}
+#constellate-popup #weave-order-list [data-order-select] small{line-height:1.35}
 #constellate-popup .constellate-result strong{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
 #constellate-popup .constellate-result small{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 #constellate-context .weave-context-preview{
@@ -275,14 +270,7 @@
 #constellate-context .weave-context-preview .weave-media-placeholder>b{font-size:20px}
 #constellate-context .weave-context-preview .weave-media-placeholder>small{font-size:10px!important}
 
-
 /* 8 Nov · Draw threads is the main interaction, not a hidden feature. */
-
-
-
-
-
-
 
 #constellate-graph.weave-drawing-mode .constellate-card:not(.concept),
 #constellate-graph.weave-drawing-mode .weave-stop{cursor:crosshair!important}
@@ -312,13 +300,9 @@
 }
 
 @media(max-width:760px){
- 
- 
- 
- 
+
  #weave-draw-help{flex-wrap:wrap}
 }
-
 
 /* Dense Constellate: complete relationships, lighter secondary ribbons.
    The numbered stops remain visible when film thumbnails are sampled. */
@@ -340,8 +324,6 @@
 /* Theme web and Draw are transient layers over the same map.
    Suppress the dock without changing map dimensions or discarding its contents. */
 body.is-theme-weaving:is(.is-theme-web-open,.weave-tracing) #constellate-popup{visibility:hidden!important;pointer-events:none!important}
-
-
 
 #atlas-theme-web[hidden]{display:none!important}
 #atlas-theme-web{
@@ -522,7 +504,6 @@ html[data-weave-stage="start"] #constellate-popup{display:none!important}
 :root:not(#_):not(#__)[data-weave-stage="start"] body .map-panel{grid-column:1/-1!important;width:auto!important}
 html[data-weave-stage="start"] .map-panel .zoom,html[data-weave-stage="start"] .map-toolbar .map-actions{visibility:hidden}
 
-
 html[data-weave-web="1"] #weave-start{display:none!important}
 
 /* The previous engine introduction is superseded by #weave-start.
@@ -572,17 +553,6 @@ html[data-weave-stage="start"] #weave-start{display:block}
 
 /* ---------- toolbar: modes, then building tools (only while building), then the weave's own actions ---------- */
 
-
-
-
-
-
-
-
-
-
-
-
 /* ---------- the atlas stays behind the weave ---------- */
 html[data-weave-stage] #atlas .land-word{opacity:.32;transition:opacity .2s}
 html[data-weave-stage] #atlas .land-word:hover{opacity:.8}
@@ -595,7 +565,7 @@ html[data-weave-stage] #atlas .land-watch,html[data-weave-stage] #atlas .land-th
  #weave-start .ws-paths{grid-template-columns:1fr}
  #weave-start .ws-saved select{min-width:0;width:100%}
 }
-#weave-start .ws-example-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#weave-start .ws-example-films{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #weave-start .ws-example-films .weave-intro-film{min-width:0;font:400 12px/1.3 var(--ui-sans);color:var(--ui-muted)}
 #weave-start .ws-example-films .weave-media-thumb{display:block;border-radius:6px;overflow:hidden;background:var(--ui-wash)}
 #weave-start .ws-example-films img{width:100%;height:100%;object-fit:cover;display:block}
@@ -631,7 +601,6 @@ html[data-weave-stage] #atlas .land-watch,html[data-weave-stage] #atlas .land-th
 /* Respect the hidden attribute even though atlas.css gives the hover preview display:flex. */
 #weave-peek[hidden]{display:none!important}
 
-
 /* Read-stage repair, 2026-11-10. One film at a time, with complete path on demand. */
 html[data-weave-stage="read"] body.is-theme-weaving #constellate-popup{
  min-width:0;overflow-y:auto!important;overscroll-behavior-y:contain;
@@ -659,7 +628,7 @@ html[data-weave-stage="read"] .weave-read-focus-eyebrow{display:flex;align-items
 html[data-weave-stage="read"] .weave-read-thread-mark{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%}
 html[data-weave-stage="read"] .weave-read-focus-main{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:start}
 html[data-weave-stage="read"] .weave-read-focus-main .weave-media-thumb{
- position:relative;display:block;width:132px;height:auto;aspect-ratio:4/5;overflow:hidden;border-radius:5px;background:var(--reading-line)
+ position:relative;display:block;height:auto;aspect-ratio:4/5;overflow:hidden;border-radius:5px;background:var(--reading-line)
 }
 html[data-weave-stage="read"] .weave-read-focus-main .weave-media-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 html[data-weave-stage="read"] .weave-read-focus-main .weave-media-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;color:var(--reading-muted)}
@@ -684,9 +653,7 @@ html[data-weave-stage="read"] .weave-read-empty{padding:22px 16px;border:1px sol
 html[data-weave-stage="read"] .weave-read-empty h4{margin:0 0 8px}
 html[data-weave-stage="read"] #weave-read-panel>.constellate-actions{gap:6px}
 html[data-weave-stage="read"] #weave-read-panel>.constellate-actions button{min-height:42px;padding:7px 10px}
-@media(max-width:900px){
- 
-}
+
 @media(max-width:760px){
  html[data-weave-stage="read"] body.atlas-page.is-theme-weaving.weave-dock-open main{
   height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
@@ -700,7 +667,7 @@ html[data-weave-stage="read"] #weave-read-panel>.constellate-actions button{min-
  }
  html[data-weave-stage="read"] .weave-read-focus{padding:14px}
  html[data-weave-stage="read"] .weave-read-focus-main{grid-template-columns:92px minmax(0,1fr);gap:12px}
- html[data-weave-stage="read"] .weave-read-focus-main .weave-media-thumb{width:92px}
+ 
  html[data-weave-stage="read"] .weave-read-nav{gap:4px}
  html[data-weave-stage="read"] .weave-read-nav button{font-size:12px!important;min-height:40px!important}
  html[data-weave-stage="read"] .weave-read-nav span{font-size:11px}
@@ -713,7 +680,6 @@ html[data-weave-stage="read"] #weave-read-panel>.constellate-actions button{min-
  html[data-weave-stage="read"] #weave-read-panel .weave-read-trail>summary{display:none!important}
  html[data-weave-stage="read"] #weave-read-panel .weave-read-thread{display:block!important}
 }
-
 
 /* Read must not inherit another mode's screen-covering dark layers. */
 html[data-weave-stage="read"] body.is-theme-weaving .map-panel::before,
@@ -744,7 +710,6 @@ html[data-weave-stage="read"] body.is-theme-weaving #atlas .weave-night-veil{dis
 #weave-line-key .wk-about{display:block;margin-top:3px;font-weight:400;opacity:.85}
 #weave-phone-cue{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;min-height:46px;padding:10px 14px;border:0;border-radius:23px;background:#16233f;color:#e4e8ec;font:600 14px/1.2 'Atlas Sans',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #weave-phone-cue[hidden]{display:none}
-
 
 .ws-example-threads{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:6px}
 .ws-example-threads li{padding:9px 12px;border:1px solid var(--reading-line,#d4d5d7);border-radius:8px;font:500 15px/1.3 var(--ui-serif,var(--ui-serif,Georgia,serif))}
@@ -783,8 +748,7 @@ html[data-ui-zoom="far"] body.is-theme-weaving #atlas .land-word[data-ui-tier="1
 html[data-ui-zoom="far"] body.is-theme-weaving #atlas .land-word[data-ui-tier="2"] {opacity:.50!important}
 html[data-ui-zoom="far"] body.is-theme-weaving #atlas .land-word[data-ui-tier="3"] {opacity:.30!important}
 html[data-ui-zoom="far"] body.is-theme-weaving #atlas .land-word[data-ui-tier="4"] {opacity:.16!important}
-body.is-theme-weaving #atlas .country-label-name,
-body.is-theme-weaving #atlas .marker-count {font-size:11px!important;opacity:.6}
+
 body.is-theme-weaving #atlas-basemap {filter:brightness(.92) saturate(1.06)!important}
 :root[data-reading-theme="night"] body.is-theme-weaving #atlas-basemap {filter:brightness(.88) saturate(1.06)!important}
 
@@ -802,11 +766,6 @@ body.is-theme-weaving #constellate-graph .weave-stop text {
 }
 body.is-theme-weaving #constellate-graph .weave-cross-count {
  stroke:#071120!important;stroke-width:2px!important;
-}
-@media(max-width:680px) {
- body.is-theme-weaving #atlas .land-word-label,
- body.is-theme-weaving #atlas .land-word-label tspan {stroke-width:1.25px!important}
- body.is-theme-weaving #constellate-graph .weave-cord {stroke-width:2.35!important}
 }
 
 /* Constellate is a night-sky canvas regardless of the reader's chosen day/night chrome.
@@ -948,10 +907,8 @@ body.is-theme-weaving #constellate-graph .constellate-edge-label{paint-order:str
 
 /* 24 Nov 2026: plain threads. One line per thread in its colour over a thin halo; numbered stops are the only marks.
    (Replaces the Night Loom warp lines, braided strands, glow and grain of 11 Nov.) */
-body.is-theme-weaving #constellate-graph .weave-cord.weave-strand{fill:none;stroke-width:2.4px!important;stroke-opacity:1!important;stroke-linecap:round;stroke-linejoin:round}
-body.is-theme-weaving #constellate-graph .weave-thread.is-quiet .weave-cord.weave-strand{stroke-width:1.6px!important;stroke-opacity:.8!important}
-body.is-theme-weaving #constellate-graph .weave-thread.is-focus .weave-cord.weave-strand{stroke-width:3px!important}
-body.is-theme-weaving #constellate-graph .weave-thread-halo{stroke-width:5.5px!important;stroke-opacity:.6!important}
+body.is-theme-weaving #constellate-graph .weave-cord.weave-strand{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
 body.is-theme-weaving #constellate-graph .weave-leader{stroke-dasharray:none!important;stroke-opacity:.22!important;stroke-width:1px}
 body.weave-unmapped #constellate-graph{background-image:none}
 
@@ -970,16 +927,7 @@ body.is-theme-weaving #constellate-graph .weave-star-label{pointer-events:boundi
 
 /* Distinct primary modes, with a visible current mode. */
 
-
-
-
-
-
 /* Secondary actions live in one legible menu. */
-
-
-
-
 
 /* The reading path shows its position and keeps the navigation in view. */
 html[data-weave-stage="read"] #weave-read-panel .weave-read-progress{
@@ -1012,9 +960,7 @@ html[data-weave-stage="read"] #weave-read-panel .weave-read-nav button:not(:disa
 #weave-player .weave-player-controls button:focus-visible,
 #weave-player #weave-play-speed:focus-visible{outline:2px solid #e9d9ad;outline-offset:2px}
 @media(max-width:760px){
-  
-  
-  
+
   /* On phones the map panel can start below the fold. Anchor the letterbox
      to the viewport so the Play controls, especially Close, remain reachable. */
   body.weave-playing #weave-player{
@@ -1031,7 +977,6 @@ html[data-weave-stage="read"] #weave-read-panel .weave-read-nav button:not(:disa
 @media(prefers-reduced-motion:reduce){
   #weave-player .weave-title-card{scroll-behavior:auto}
 }
-
 
 /* Film-to-film geometry: card thumbnails are the thread endpoints; dotted land leaders remain separate. */
 body.is-constellating #constellate-graph.weave-drawing-mode .constellate-card{
@@ -1077,8 +1022,6 @@ body.is-constellating #constellate-graph .weave-leader{
 }
 /* Play is a third real mode, not an unselected action beside Build and Read. */
 
-
-
 /* Two genuinely distinct actions: Build a constellation or Follow a sourced path.
    Presentation stays available from Follow, not as a competing top-level mode. */
 
@@ -1116,8 +1059,6 @@ body.is-constellating #constellate-graph .weave-leader{
 #weave-theme-more .weave-theme-complete{font-size:12px;color:var(--reading-muted,#59646c)}
 
 /* 2026-11-11: restore Build / Follow / Play as distinct visible modes. */
-
-
 
 /* Help expands inside the dock, never behind the map or outside its scroll area. */
 body.is-constellating #constellate-popup .constellate-heading{
@@ -1242,7 +1183,6 @@ body.is-constellating #constellate-popup #constellate-how[open]>ol strong{
  .weave-discovery-hint{display:none}
 }
 
-
 /* Play's eyebrow is visible; the separate live announcement remains available. */
 #weave-player #weave-play-thread{
   display:block;position:static;max-width:100%;white-space:normal;
@@ -1255,7 +1195,6 @@ body.is-constellating #constellate-popup #constellate-how[open]>ol strong{
 #weave-discovery-tools label{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;flex-shrink:0}
 #weave-discovery-tools input[type="checkbox"]{display:inline-block;flex:0 0 16px;min-width:16px;margin:0}
 
-
 /* The legacy notice has a fixed top declaration; translate that same notice to
    the map's bottom presentation strip without adding cascade priority. */
 body.is-constellating #atlas #weave-notice{
@@ -1265,7 +1204,6 @@ body.is-constellating #atlas #weave-notice{
   box-sizing:border-box;
   pointer-events:none
 }
-
 
 /* Job 2: films without a mapped land appear in a rail, not at a country pin.
    This is part of the existing map component, not a new overlay stylesheet. */
@@ -1311,7 +1249,6 @@ body.weave-playing #weave-offmap-rail{visibility:hidden;pointer-events:none}
  #weave-offmap-rail [data-offmap-item]{flex-basis:148px}
 }
 
-
 /* Job 3: source and citation text must wrap inside the Follow/Share dock. */
 #weave-citation,#weave-read-panel .weave-read-note,#weave-read-panel .weave-read-connections,
 #weave-share-panel,#weave-read-panel .weave-prose{
@@ -1356,7 +1293,6 @@ body.weave-playing #weave-offmap-rail{visibility:hidden;pointer-events:none}
   #weave-order-list .weave-order-move{flex-wrap:wrap;justify-content:flex-end}
 }
 
-
 /* Job 4: four counted selectors remain usable beside the existing search controls. */
 #weave-discovery-tools label.weave-discovery-facet{
   flex:1 1 43%;min-width:134px;max-width:100%;
@@ -1378,9 +1314,9 @@ body.weave-playing #weave-offmap-rail{visibility:hidden;pointer-events:none}
    In Play the lands go to dusk and the film is the light: a pool of light sits on the
    current film (set by playLight() in constellate.js), its thread is drawn in its night
    dye, the other threads recede, and the label on the map is the land's name. */
-body.weave-playing:not(.weave-unmapped) #constellate-graph.weave-play-focus{background:radial-gradient(circle 360px at var(--play-x,50%) var(--play-y,42%),rgba(6,10,24,0) 0,rgba(6,10,24,.16) 34%,rgba(6,10,24,.8) 100%)}
+
 #constellate-graph.weave-play-focus .weave-thread:not(.is-focus){opacity:.2}
-#constellate-graph.weave-play-focus .weave-stop.current{filter:drop-shadow(0 0 6px rgba(255,238,190,.95)) drop-shadow(0 0 20px rgba(255,214,130,.6))}
+
 #constellate-graph.weave-play-focus .constellate-card.selected>:not(.weave-land-caption){display:none!important}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph.weave-play-focus .constellate-card.selected .weave-land-caption{font:italic 500 20px/1 var(--ui-serif,var(--ui-serif,Georgia,serif))!important;font-family:var(--ui-serif,Georgia),'Noto Sans Canadian Aboriginal','Noto Sans Cherokee','Noto Sans Osage',serif!important;fill:#fff4d6!important;paint-order:stroke fill;stroke:#070c1a!important;stroke-width:4.5px!important;stroke-linejoin:round;text-anchor:middle}
 body.is-theme-weaving #constellate-graph.weave-play-focus .constellate-edge{opacity:.3!important}
@@ -1392,36 +1328,35 @@ body.weave-playing:not(.weave-unmapped) .map-panel{background:#0c1629!important}
 #weave-trace-layer{position:absolute;inset:0;z-index:18;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
 #weave-trace-layer[hidden]{display:none}
 #weave-trace-layer svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#weave-trace-layer .wt-casing{fill:none;stroke:rgba(7,12,26,.62);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-#weave-trace-layer .wt-line{fill:none;stroke:#ffe6a3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,214,130,.9))}
-#weave-trace-layer .wt-dots circle{fill:#fff7e0;stroke:#070c1a;stroke-width:1.5}
-#weave-trace-layer .wt-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;width:max-content;max-width:min(92%,660px);padding:9px 18px;border-radius:999px;background:rgba(7,12,26,.9);color:#fff4d6;font-size:14px;font-weight:500;line-height:1.35;text-align:center;pointer-events:none}
+#weave-trace-layer .wt-casing{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#weave-trace-layer .wt-line{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+#weave-trace-layer .wt-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;width:max-content;max-width:min(92%,660px);border-radius:999px;line-height:1.35;text-align:center;pointer-events:none}
 #weave-trace-layer .wt-hint:empty{display:none}
-#weave-trace-layer .wt-result{position:absolute;right:16px;top:60px;width:min(340px,calc(100% - 32px));max-height:calc(100% - 80px);display:flex;flex-direction:column;box-sizing:border-box;padding:16px 18px;border:1px solid rgba(28,39,48,.2);border-radius:14px;background:#f4f5f6;color:#1c2730;box-shadow:0 18px 50px rgba(4,8,18,.45);cursor:default}
+#weave-trace-layer .wt-result{position:absolute;right:16px;top:60px;width:min(340px,calc(100% - 32px));max-height:calc(100% - 80px);display:flex;flex-direction:column;box-sizing:border-box;cursor:default}
 #weave-trace-layer .wt-result[hidden]{display:none}
 #weave-trace-layer .wt-eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9c3a22}
-#weave-trace-layer .wt-result h3{margin:4px 0 10px;font-family:var(--ui-serif,Georgia,serif);font-size:24px;font-weight:500;line-height:1.15;color:#1c2730}
-#weave-trace-layer .wt-result ol{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0;list-style:none;counter-reset:wt;border-top:1px solid rgba(28,39,48,.14)}
-#weave-trace-layer .wt-result li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(28,39,48,.1);font-size:14.5px;counter-increment:wt}
+#weave-trace-layer .wt-result h3{font-family:var(--ui-serif,Georgia,serif);font-weight:500;line-height:1.15;}
+#weave-trace-layer .wt-result ol{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0;list-style:none;counter-reset:wt;}
+#weave-trace-layer .wt-result li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;counter-increment:wt}
 #weave-trace-layer .wt-result li label{display:flex;align-items:baseline;gap:9px;min-width:0;cursor:pointer}
-#weave-trace-layer .wt-result li input{flex:none;width:15px;height:15px;margin:0;accent-color:#9c3a22;transform:translateY(2px)}
+#weave-trace-layer .wt-result li input{flex:none;width:15px;height:15px;margin:0;transform:translateY(2px)}
 #weave-trace-layer .wt-result li:has(input:not(:checked)) span{color:#8a9299;text-decoration:line-through}
 #weave-trace-layer .wt-long{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#efe6d2;font-size:13px;line-height:1.4;color:#1c2730}
 #weave-trace-layer .wt-actions button[hidden]{display:none}
 #weave-trace-layer .wt-actions button:disabled{opacity:.45;cursor:default}
-#weave-trace-layer .wt-result li small{flex:none;color:#55606a;font-size:12.5px}
+#weave-trace-layer .wt-result li small{flex:none;font-size:12.5px}
 #weave-trace-layer .wt-note{margin:10px 0 12px;font-size:12.5px;line-height:1.45;color:#55606a}
 #weave-trace-layer .wt-actions{display:flex;flex-wrap:wrap;gap:8px}
-#weave-trace-layer .wt-actions button{min-height:38px;padding:0 13px;border:1px solid rgba(28,39,48,.28);border-radius:8px;background:transparent;color:#1c2730;font:inherit;font-size:13.5px;cursor:pointer}
-#weave-trace-layer .wt-actions .wt-primary{flex:1 1 100%;min-height:42px;border-color:#9c3a22;background:#9c3a22;color:#fff;font-weight:600}
+#weave-trace-layer .wt-actions button{padding:0 13px;font-size:13.5px;cursor:pointer}
+#weave-trace-layer .wt-actions .wt-primary{flex:1 1 100%;border-color:#9c3a22;}
 #weave-trace-layer .wt-actions button:focus-visible{outline:2.5px solid #1d4e89;outline-offset:2px}
-body.weave-tracing #atlas .land-shading .nation-wash.trace-lit{--territory-wash:1.5;stroke:#ffe6a3!important;stroke-opacity:1!important;stroke-width:1.3px!important}
+body.weave-tracing #atlas .land-shading .nation-wash.trace-lit{--territory-wash:1.5;stroke-opacity:1!important;}
 
 #weave-start .ws-trace{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--ui-accent) 7%,transparent);font:400 14px/1.4 var(--ui-sans);color:var(--ui-ink)}
 #weave-start .ws-trace button{flex:none;font:600 14px/1 var(--ui-sans);color:var(--ui-accent);background:var(--ui-paper,#f4f5f6);border:1px solid var(--ui-accent);border-radius:999px;padding:10px 16px;cursor:pointer}
 #weave-start .ws-trace button:hover{background:var(--ui-accent);color:var(--ui-accent-ink)}
-@media (max-width:700px){#weave-trace-layer .wt-result{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62%}#weave-trace-layer .wt-hint{top:auto;bottom:14px;border-radius:14px}#weave-trace-layer.has-result .wt-hint{display:none}}
-
+@media (max-width:700px){#weave-trace-layer .wt-result{bottom:8px;}#weave-trace-layer .wt-hint{top:auto;bottom:14px;border-radius:14px}#weave-trace-layer.has-result .wt-hint{display:none}}
 
 #weave-trace-layer.has-result{cursor:default}
 
@@ -1456,7 +1391,7 @@ body:has(#constellate-mode details[open]) #weave-notice{display:none}
 #constellate-mode .cm-add{position:relative;flex:none}
 #constellate-mode .cm-add>summary{border-color:var(--ui-line);font-weight:600;padding:0 14px 0 11px}
 #constellate-mode .cm-add[open]>summary{background:var(--ui-wash)}
-#constellate-mode #weave-play{flex:none;padding:0 15px 0 12px;border-radius:999px;background:var(--ui-accent);border-color:var(--ui-accent);color:var(--ui-accent-ink,#fff);font-weight:600}
+#constellate-mode #weave-play{flex:none;padding:0 15px 0 12px;border-radius:999px;font-weight:600}
 #constellate-mode #weave-play:hover{background:color-mix(in srgb,var(--ui-accent) 86%,#000)}
 #constellate-mode #weave-play .cm-ico{width:13px;height:13px}
 
@@ -1523,10 +1458,9 @@ html[data-weave-stage="start"] #constellate-mode :is(.cm-add,.cm-tools,#weave-pl
 #constellate-popup #weave-discovery-tools select{width:100%!important;max-width:none!important;min-width:0!important;height:36px;min-height:36px!important;margin:0!important;font:400 13.5px/1.2 var(--ui-sans);letter-spacing:0;text-transform:none;color:var(--ui-ink)}
 #constellate-popup #weave-discovery-tools #weave-discovery-clear{grid-column:2;justify-self:end;height:32px;min-height:32px;padding:0 12px;border:1px solid var(--ui-line);border-radius:8px;background:transparent;color:var(--ui-accent);font:600 13px/1 var(--ui-sans)}
 /* Draw a line: Draw / Move map switch (bottom centre); in Move the layer lets the map through */
-#weave-trace-layer .wt-mode{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(7,12,26,.9);box-shadow:0 8px 24px rgba(4,8,18,.35);cursor:default}
-#weave-trace-layer .wt-mode button{height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#d8deea;font:600 13.5px/1 var(--ui-sans);cursor:pointer}
-#weave-trace-layer .wt-mode button[aria-pressed="true"]{background:#ffe6a3;color:#1c2730}
-#weave-trace-layer .wt-mode button:focus-visible{outline:2.5px solid #ffe6a3;outline-offset:2px}
+#weave-trace-layer .wt-mode{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);cursor:default}
+#weave-trace-layer .wt-mode button{border:0;cursor:pointer}
+
 #weave-trace-layer.is-moving{pointer-events:none;cursor:auto}
 #weave-trace-layer.is-moving svg{visibility:hidden}
 #weave-trace-layer.is-moving .wt-mode,#weave-trace-layer.is-moving .wt-result,#weave-trace-layer.is-moving .wt-hint{pointer-events:auto}
@@ -1549,7 +1483,7 @@ body.weave-tracing #atlas .land-word,body.weave-tracing #atlas .land-word *{poin
 #weave-start .ws-close:hover{background:var(--ui-wash)}
 #weave-start .ws-close:focus-visible{outline:2.5px solid var(--ui-accent);outline-offset:2px}
 /* Map page: the land's way into Constellate */
-#index .reading-context-actions .land-thread{color:var(--ui-accent);font-weight:600}
+#index .reading-context-actions .land-thread{font-weight:600}
 /* ══ Side panel header (13 Nov 2026): constellation picker first, then +, Details, ?, × on one row ══ */
 :root:not(#_):not(#__) #constellate-popup .constellate-heading.cp-tidy{display:flex!important;align-items:center!important;gap:4px!important;flex-wrap:nowrap!important;padding-bottom:10px!important}
 :root:not(#_):not(#__) #constellate-popup .cp-tidy>h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important}
@@ -1593,20 +1527,20 @@ html[data-weave-stage="read"] .weave-read-focus-main .weave-media-thumb{width:92
 #weave-order-summary .cm-desc-empty:hover{color:var(--ui-accent)}
 /* Draw on the Map page (13 Nov): the same line, for browsing; lands open on the map; one button makes a thread */
 body.is-constellating #map-draw-line{display:none!important}
-#map-draw-line[aria-pressed="true"]{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important}
-#weave-trace-layer .wt-result .wt-open{padding:0;border:0;background:none;color:#1c2730;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(28,39,48,.25);text-underline-offset:3px}
-#weave-trace-layer .wt-result .wt-open:hover{color:#9c3a22;text-decoration-color:currentColor}
+
+#weave-trace-layer .wt-result .wt-open{padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;text-decoration-color:rgba(28,39,48,.25);text-underline-offset:3px}
+#weave-trace-layer .wt-result .wt-open:hover{text-decoration-color:currentColor}
 #weave-trace-layer .wt-result li:has(input:not(:checked)) .wt-open{color:#8a9299;text-decoration:line-through}
 @media (max-width:700px){#weave-trace-layer.is-browse .wt-result{top:8px;bottom:auto;max-height:58%}#weave-trace-layer.is-browse .wt-mode{bottom:auto;top:8px}#weave-trace-layer.is-browse.has-result .wt-mode{display:none}#weave-trace-layer.is-browse .wt-hint{top:56px;bottom:auto}}
 /* Draw a line, minimal (13 Nov): count, theme, lands, credit */
-#weave-trace-layer .wt-result h3{margin:0 0 8px;font-size:21px}
-#weave-trace-layer .wt-result .wt-theme{width:100%;height:36px;margin:0 0 8px;padding:0 8px;border:1px solid rgba(28,39,48,.22);border-radius:8px;background:#fff;color:#1c2730;font:500 13.5px/1 var(--ui-sans)}
+#weave-trace-layer .wt-result h3{font-size:21px}
+#weave-trace-layer .wt-result .wt-theme{width:100%;margin:0 0 8px;padding:0 8px;}
 #weave-trace-layer .wt-result li small{font-variant-numeric:tabular-nums}
 #weave-trace-layer .wt-result li.is-empty{display:none}
 #weave-trace-layer .wt-result .wt-actions{margin-top:12px}
-#weave-trace-layer .wt-credit{margin:10px 0 0;font-size:11.5px;color:#6a737c}
-#weave-trace-layer .wt-mode .wt-theme-pick{height:34px;max-width:170px;margin-left:4px;padding:0 10px;border:0;border-radius:999px;background:#1c2742;color:#ffe6a3;font:600 13px/1 var(--ui-sans);cursor:pointer}
-@media (max-width:700px){#weave-trace-layer .wt-mode .wt-theme-pick{max-width:120px}}
+
+#weave-trace-layer .wt-mode .wt-theme-pick{margin-left:4px;}
+
 @media (min-width:701px){#weave-trace-layer.has-result .wt-mode{left:calc((100% - 356px)/2)}}
 
 /* ══ Draw, softened (14 Nov 2026): translucent white surfaces, graphite instead of red, hairlines.
@@ -1636,8 +1570,8 @@ body.weave-tracing #atlas .land-shading .nation-wash.trace-lit{stroke:#fff!impor
 #weave-trace-layer .wt-switch input:checked+.wt-knob::after{transform:translateX(14px)}
 #weave-trace-layer .wt-mode .wt-theme-pick{height:30px;max-width:180px;margin:0;padding:0 26px 0 10px;border:0;border-radius:9px;background:var(--dw-track) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236e6e73' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center;-webkit-appearance:none;appearance:none;color:var(--dw-ink);font:500 13px/1 var(--ui-sans);cursor:pointer}
 #weave-trace-layer .wt-mode .wt-theme-pick:disabled{opacity:.4;cursor:default}
-#weave-trace-layer .wt-result{background:var(--dw-fill);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--dw-line);border-radius:16px;box-shadow:var(--dw-shadow);color:var(--dw-ink);padding:16px 16px 12px}
-#weave-trace-layer .wt-result h3{color:var(--dw-ink);font:600 19px/1.2 var(--ui-sans);letter-spacing:-.01em}
+#weave-trace-layer .wt-result{-webkit-backdrop-filter:blur(24px) saturate(180%);}
+
 #weave-trace-layer .wt-result .wt-theme{height:32px;border:0;border-radius:9px;background:var(--dw-track);color:var(--dw-ink);font:500 13px/1 var(--ui-sans)}
 #weave-trace-layer .wt-result ol{border-top:.5px solid var(--dw-line)}
 #weave-trace-layer .wt-result li{border-bottom:.5px solid var(--dw-line);color:var(--dw-ink);font-size:14px}
@@ -1648,7 +1582,7 @@ body.weave-tracing #atlas .land-shading .nation-wash.trace-lit{stroke:#fff!impor
 #weave-trace-layer .wt-actions button{min-height:34px;border:0;border-radius:10px;background:var(--dw-track);color:var(--dw-ink);font:500 13px/1 var(--ui-sans)}
 #weave-trace-layer .wt-actions .wt-primary{min-height:40px;border:0;background:#1d1d1f;color:#fff;font-weight:600}
 :root[data-reading-theme="night"] #weave-trace-layer .wt-actions .wt-primary{background:#f5f5f7;color:#1d1d1f}
-#weave-trace-layer .wt-credit{color:var(--dw-sub)}
+
 /* with a theme on: its lands stay; the rest fade and cannot be caught */
 body.weave-tracing.trace-themed #atlas .land-shading .nation-wash:not(.trace-theme){opacity:.1!important}
 body.weave-tracing.trace-themed #atlas .land-word:not(.trace-theme){opacity:.22!important}
@@ -1677,7 +1611,6 @@ html[data-weave-stage="start"] .index-resizer,body.weave-playing .index-resizer{
 
 #constellate-graph [data-read-thread]{pointer-events:bounding-box;cursor:pointer}
 #constellate-graph [data-read-thread]:focus-visible{outline:2px solid currentColor}
-
 
 /* Link films (2026-11-21): while linking, the thread being built is drawn above the cards, so each click visibly extends
    it; its stops carry the order. It never takes clicks, so every card stays clickable. The step guide at the top of the
@@ -1792,7 +1725,7 @@ body.is-constellating.weave-empty:not(.weave-show-atlas) #atlas .land-thumb[data
 /* ══ Night sky (24 Nov 2026) ════════════════════════════════════════════════════════════════
    Constellate switches the page to the night theme (restored on Exit). The territories sink into the dark so the
    lands' markers read as stars and the threads as the only colour; a land's films open at the top of the panel. */
-html[data-ui][data-reading-theme=night] body.is-theme-weaving #atlas .land-shading .nation-wash{fill-opacity:clamp(0,calc(var(--territory-wash,.36) * .42),.9)!important;stroke-opacity:.35!important}
+html[data-ui][data-reading-theme=night] body.is-theme-weaving #atlas .land-shading .nation-wash{fill-opacity:clamp(0,calc(var(--territory-wash,.36) * .42),.9)!important;}
 html[data-reading-theme=night] body.is-theme-weaving #atlas .land-word{opacity:.5!important}
 html[data-ui-zoom=far][data-reading-theme=night] body.is-theme-weaving #atlas .land-word[data-ui-tier]{opacity:.42!important}
 html[data-reading-theme=night] body.is-theme-weaving #atlas .land-word:is(:hover,:focus-visible,.selected){opacity:1!important}
@@ -1800,13 +1733,13 @@ html[data-reading-theme=night] body.is-theme-weaving #atlas .land-word:is(:hover
 #weave-editor[data-tab="thread"] #constellate-detail:has(#constellate-idea-form){order:-6}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph .constellate-card.concept .weave-star-hit{fill:transparent;fill-opacity:0;stroke:transparent;stroke-opacity:0;pointer-events:all}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph .constellate-card.concept:focus-visible .weave-star-hit{stroke:var(--reading-accent);stroke-opacity:1}
-#constellate-graph .concept .weave-idea-star{stroke:#111b2a;stroke-width:1.4;stroke-linejoin:round;pointer-events:none}
-#constellate-graph .concept.selected .weave-idea-star{stroke:#fff;stroke-width:2;filter:none}
+#constellate-graph .concept .weave-idea-star{stroke-linejoin:round;pointer-events:none}
+#constellate-graph .concept.selected .weave-idea-star{filter:none}
 #constellate-graph.weave-star-build .weave-stop{visibility:hidden;pointer-events:none}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph .weave-film-node .weave-film-hit{fill:transparent;fill-opacity:0;stroke:transparent;stroke-opacity:0;pointer-events:all}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph .weave-film-node:focus-visible .weave-film-hit{stroke:#f3e6c4;stroke-opacity:1}
-#constellate-graph .weave-film-light{stroke:#d5e1e9;stroke-width:.7;filter:none;pointer-events:none}
-#constellate-graph .weave-film-node:is(.selected,:hover,:focus-visible) .weave-film-light{stroke:#e1e7eb;stroke-width:1.1;filter:none}
+#constellate-graph .weave-film-light{stroke:#d5e1e9;stroke-width:.7;pointer-events:none}
+#constellate-graph .weave-film-node:is(.selected,:hover,:focus-visible) .weave-film-light{stroke:#e1e7eb;stroke-width:1.1;}
 :root[data-reading-theme] body.is-theme-weaving #constellate-graph .weave-film-node :is(.weave-film-number,.weave-film-title){fill:#f3f4ff;stroke:#0c1426;stroke-width:3.2;paint-order:stroke fill;stroke-linejoin:round;pointer-events:none}
 #constellate-graph .weave-film-number{font:600 12px/1 var(--ui-sans)}
 #constellate-graph .weave-film-title{font:500 14px/1 var(--ui-sans);opacity:0}
@@ -1820,7 +1753,7 @@ body.is-constellating #atlas .land-sky-star{cursor:pointer;pointer-events:all;ou
 #atlas .land-sky-hit{fill:transparent;stroke:none;pointer-events:all}
 #atlas .land-sky-light{fill:#fff0ce;stroke:#fff8eb;stroke-width:.65;filter:drop-shadow(0 0 4px #f7d991);pointer-events:none}
 #atlas .land-sky-star[data-multiple=true] .land-sky-light{fill:#e0eaff;stroke:#fff}
-#atlas .land-sky-label{opacity:0;fill:#fff2d8;stroke:#0b1527;stroke-width:3.5;paint-order:stroke fill;font:500 14px/1 var(--ui-sans);pointer-events:none}
+#atlas .land-sky-label{opacity:0;stroke:#0b1527;paint-order:stroke fill;font:500 14px/1 var(--ui-sans);pointer-events:none}
 #atlas .land-sky-star:is(:hover,:focus-visible,.is-selected) .land-sky-label{opacity:1}
 #atlas .land-sky-star:is(:hover,:focus-visible,.is-selected) .land-sky-light{fill:#fff;stroke:#fff;stroke-width:1.8;filter:drop-shadow(0 0 7px #fff2c9)}
 #atlas .land-sky-star:focus-visible .land-sky-hit{stroke:#fff3d1;stroke-width:1.5}
@@ -1846,7 +1779,7 @@ body.weave-empty #weave-order .weave-order-tools{display:none}
 #weave-suggest .weave-discovery-copy>.weave-theme-tags{font-size:12px;line-height:1.4;color:var(--reading-accent)}
 #weave-suggest .weave-discovery-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px}
 #weave-suggest .weave-discovery-actions button,#weave-suggest .weave-discovery-actions a{min-height:36px;display:inline-flex;align-items:center;font-size:13px;white-space:normal}
-#weave-trace-layer .wt-film-preview{margin:10px 0}
+
 #weave-trace-layer .wt-shared-theme{font:600 13px/1.4 var(--ui-sans);color:var(--dw-ink);margin:0 0 8px;overflow-wrap:anywhere}
 #weave-trace-layer .wt-film-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(108px,44%);gap:9px;overflow-x:auto;padding:2px 0 7px;overscroll-behavior-inline:contain}
 #weave-trace-layer .wt-film-card{min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -1870,13 +1803,12 @@ body.weave-theme-lens #atlas .land-sky-star.theme-match .land-sky-light{fill:#ff
 body.weave-theme-lens #atlas .land-sky-star:not(.theme-match):is(:hover,:focus-visible,.is-selected){opacity:.85}
 body.is-theme-web-open #weave-theme-lens,body.weave-playing #weave-theme-lens,body.weave-unmapped #weave-theme-lens,body.weave-tracing #weave-theme-lens,html[data-weave-stage="read"] #weave-theme-lens{display:none!important}
 body.is-constellating #weave-trace-layer :is(.wt-switch,.wt-theme-pick,.wt-sep,.wt-theme){display:none!important}
-@media(max-width:700px){#weave-theme-lens{top:58px;left:8px;width:min(240px,calc(100% - 16px));padding:5px 7px}#weave-theme-lens select{min-height:32px;font-size:12px}}
-
+@media(max-width:700px){#weave-theme-lens{top:58px;left:8px;width:min(240px,calc(100% - 16px));padding:5px 7px}#weave-theme-lens select{font-size:12px}}
 
 /* Film-to-film comparison, using the same sourced artwork as the discovery cards. */
 #weave-film-pair[hidden]{display:none!important}
 #weave-editor[data-tab="add"] #weave-film-pair{display:none!important}
-#weave-editor[data-tab="thread"] #weave-film-pair:not([hidden]){order:-6}
+
 #weave-film-pair{padding:12px 0;border-top:1px solid var(--reading-line);border-bottom:1px solid var(--reading-line)}
 .weave-pair-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .weave-pair-head h3{margin:0;font-size:18px}
@@ -1907,14 +1839,14 @@ body.is-constellating #weave-trace-layer :is(.wt-switch,.wt-theme-pick,.wt-sep,.
 /* Archive, film and personal concept are distinct; color reinforces shape. */
 body.is-theme-weaving{--cx-archive:#ece8db;--cx-film:#a8cbe5;--cx-concept:#e8bf76;--cx-night:#111d30;--cx-slate:#293b50}
 body.is-constellating #atlas .land-sky-light{fill:var(--cx-archive);stroke:none;filter:none}
-body.is-constellating #atlas .land-sky-star[data-multiple=true] .land-sky-light{fill:var(--cx-archive);stroke:var(--cx-archive)}
-body.is-constellating #atlas .land-sky-star:is(.is-selected,.film-preview-land) .land-sky-hit{stroke:var(--cx-film);stroke-width:1.7;fill:none;stroke-dasharray:3 2}
+
+body.is-constellating #atlas .land-sky-star:is(.is-selected,.film-preview-land) .land-sky-hit{fill:none;}
 body.is-constellating #atlas .land-sky-star:is(.film-preview-land,.is-selected) .land-sky-label{opacity:1}
-#constellate-graph .weave-film-node .weave-film-ring{fill:none;stroke:var(--cx-film);stroke-width:1.4;opacity:0;pointer-events:none}
+#constellate-graph .weave-film-node .weave-film-ring{fill:none;stroke:var(--cx-film);opacity:0;pointer-events:none}
 #constellate-graph .weave-film-node:is(.selected,:focus-visible,:hover) .weave-film-ring{opacity:1}
 #constellate-graph .concept .weave-idea-star{fill:var(--cx-night);stroke:var(--cx-concept);stroke-width:2}
 #constellate-graph .concept.selected .weave-idea-star{stroke:#fff;stroke-width:2}
-#constellate-graph .weave-film-light{filter:none}
+
 #weave-film-preview[hidden],#weave-lens-results[hidden]{display:none!important}
 #weave-editor[data-tab="add"] :is(#weave-film-preview,#weave-lens-results){display:none!important}
 #weave-editor[data-tab="thread"] #weave-film-preview:not([hidden]){order:-10}
@@ -2058,7 +1990,7 @@ body.weave-playing:not(.weave-unmapped) #constellate-graph.weave-play-focus{back
 #weave-trace-layer .wt-route-stop summary{cursor:pointer}
 #weave-trace-layer .wt-result :is(button,select,a,summary):focus-visible{outline:2px solid #8faec4;outline-offset:2px}
 #weave-trace-layer .wt-result .wt-actions{position:sticky;bottom:-12px;flex:none;margin:10px -16px -12px;padding:10px 16px 12px;background:var(--reading-paper,#f4f5f6);border-top:1px solid var(--dw-line);z-index:1}
-#weave-trace-layer .wt-credit{font-size:11px;margin:5px 0 0;color:var(--dw-sub)}
+#weave-trace-layer .wt-credit{color:var(--dw-sub)}
 @media(max-width:700px){#weave-trace-layer .wt-result{width:auto}#weave-trace-layer .wt-result>ol{max-height:88px}#weave-trace-layer .wt-route-film{grid-template-columns:68px minmax(0,1fr)}#weave-trace-layer .wt-route-film>.weave-media-thumb{width:68px}}
 
 /* Let the open toolbar menu sit above its sibling editor dock. The map's

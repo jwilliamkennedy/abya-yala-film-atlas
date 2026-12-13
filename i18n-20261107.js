@@ -320,7 +320,7 @@ const T=[
  ["One theme: Water", "Un tema: Water", "Um tema: Water", "Un thème : Water"],
  ["One land: Wayúu", "Un territorio: Wayúu", "Um território: Wayúu", "Un territoire : Wayúu"],
  ["One line: Misak → Wallmapu", "Una línea: Misak → Wallmapu", "Uma linha: Misak → Wallmapu", "Une ligne : Misak → Wallmapu"],
- ["All 30 themes…", "Los 30 temas…", "Os 30 temas…", "Les 30 thèmes…"],
+ ["All 31 themes…", "Los 31 temas…", "Os 31 temas…", "Les 31 thèmes…"],
  ["Open saved connections", "Abrir conexiones guardadas", "Abrir conexões salvas", "Ouvrir des liens enregistrés"],
  ["Click two films and say why they connect", "Haz clic en dos películas y di por qué se relacionan", "Clique em dois filmes e diga por que se relacionam", "Cliquez sur deux films et dites ce qui les relie"],
  ["Click two films, then say why they connect.", "Haz clic en dos películas y luego di por qué se relacionan.", "Clique em dois filmes e depois diga por que se relacionam.", "Cliquez sur deux films, puis dites ce qui les relie."],
@@ -412,7 +412,13 @@ const T=[
  ["Filmmakers", "Cineastas", "Cineastas", "Cinéastes"],
  ["Enter", "Entrar", "Entrar", "Entrer"],
  ["films", "películas", "filmes", "films"],
- ["filmmakers", "cineastas", "cineastas", "cinéastes"]
+ ["filmmakers", "cineastas", "cineastas", "cinéastes"],
+ ["What’s new", "Novedades", "Novidades", "Nouveautés"],
+ ["New", "Nuevo", "Novo", "Nouveau"],
+ ["First on the Atlas this week", "Primera vez en el Atlas esta semana", "Primeira vez no Atlas esta semana", "Première fois sur l’Atlas cette semaine"],
+ ["Print", "Imprimir", "Imprimir", "Imprimer"],
+ ["Print this film as one page", "Imprimir esta película en una página", "Imprimir este filme em uma página", "Imprimer ce film sur une page"],
+ ["Where you are on the Earth. Press to see the whole Earth.", "Dónde está en la Tierra. Pulse para ver toda la Tierra.", "Onde você está na Terra. Toque para ver a Terra inteira.", "Où vous êtes sur la Terre. Appuyez pour voir toute la Terre."]
 ];
 const IDX={es:1,pt:2,fr:3};
 const DICT={};for(const row of T)DICT[row[0]]=row;

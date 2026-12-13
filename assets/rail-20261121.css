@@ -137,7 +137,7 @@ html[data-rail="compact"] #atlas-rail .rail-tools .rail-toggle{grid-column:1/-1;
 :root:not(#_):not(#__)[data-rail] #index .index-header{border-bottom:0!important;padding-bottom:4px!important}
 /* the header row wraps by itself: the panel can be dragged from 320px to 900px wide, and at the narrow end
    Filters and the more menu drop to a second line instead of sliding under the tabs */
-:root:not(#_):not(#__)[data-rail] #index .index-command-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:10px!important;row-gap:12px!important;padding:16px 24px 4px!important}
+:root:not(#_):not(#__)[data-rail] #index .index-command-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:12px!important;padding:16px 24px 4px!important}
 :root:not(#_):not(#__)[data-rail] #index .index-command-bar>*{flex:0 0 100%!important;min-width:0;order:5!important}
 :root:not(#_):not(#__)[data-rail] #index .index-command-bar>.view-history{flex:0 0 auto!important;order:1!important;display:flex!important;gap:2px;margin:0!important}
 :root:not(#_):not(#__)[data-rail] #index .index-command-bar>.view-switch{flex:0 0 auto!important;order:2!important;margin:0!important;border:0!important;padding:3px!important;background:var(--ui-wash)!important}
