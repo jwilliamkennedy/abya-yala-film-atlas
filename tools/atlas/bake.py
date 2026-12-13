@@ -6,57 +6,13 @@
   beta/index.html          made to load it (plus the land points and names, land-points-data.js, and territory-fixes.js)
                            instead of any layers; flat.html loads the Native Land shapes
 
-Normally called by tools/atlas/build.py (from the atlas CSV files). For the one-time identity test it can bake a captured
-state directly:  python3 tools/atlas/bake.py <state.json> --all-records   (never commit that output: it holds leads)."""
-import json, re, sys, pathlib
+Called by tools/atlas/build.py (from the atlas CSV files)."""
+import json, re, sys, os, pathlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schema import INTERNAL_WORDS  # noqa: E402
 
 B = pathlib.Path('beta')
 OWNED = ['ATLAS_PROFILE_MEDIA', 'ATLAS_FILM_EXPLORATION', 'ATLAS_THEMES_1103']
-# Only these historical scripts were folded into atlas-data.js. Other loaders
-# have independent owners and must survive publication, including cache keys.
-LEGACY_PAGE_LAYERS = {
-    'artwork-additions-data.js',
-    'atlas-update-1031-data.js',
-    'autonyms-data.js',
-    'beta-pilot25-20261105-data.js',
-    'beta-test-1101-data.js',
-    'card-verification-data.js',
-    'connections-data.js',
-    'country-relay-data.js',
-    'dedupe-20261107-data.js',
-    'facets-data.js',
-    'film-exploration-data.js',
-    'land-crossindex-data.js',
-    'landlinks-1031-data.js',
-    'mirror-filmography-20261107-data.js',
-    'next25-20261105-data.js',
-    'pilot-catalog-data.js',
-    'profile-media-data.js',
-    'rebuild-supplement-data.js',
-    'research-1101-data.js',
-    'research-1102-data.js',
-    'research-additions-data.js',
-    'south-america-directors-50-batch2-data.js',
-    'south-america-directors-50-data.js',
-    'themes-1103-data.js',
-    'thumbnail-expansion-data.js',
-    'thumbnails-1102-data.js',
-    'thumbnails-af-20261107-data.js',
-    'thumbnails-mirror-gap-20261107-data.js',
-    'thumbnails-sourced-1031-data.js',
-    'thumbnails-wiki-data.js',
-    'titlefix-20261107-data.js',
-    'verification-data.js',
-    'verified-ayoreo-20261107-data.js',
-    'verified11d-20261107-data.js',
-    'verified30-20261106-data.js',
-    'verified30b-20261107-data.js',
-    'verified4c-20261107-data.js',
-    'verified6-20261107-data.js',
-    'verified8d-20261107-data.js',
-    'watch-20261107-data.js',
-}
-
 def js(name, value):
     return f'window.{name}=' + json.dumps(value, ensure_ascii=False, separators=(',', ':')) + ';\n'
 
@@ -121,7 +77,6 @@ def neutral(text):
     return text
 
 
-INTERNAL_WORDS = re.compile(r'research lead|pending|audit|verif|workbook|queue|staged|mirror|import|fill\b|recorded with the film', re.I)
 
 # Old-site fields that no page reads: left out of the public file (13 Dec 2026, data review step 3). They stay in
 # atlas/legacy/published-json.csv in the private research repository.
@@ -195,29 +150,11 @@ def write(records, countries, meta, owned, base_globals, edges=None, keep_record
     return {'atlas-data.js MB': round((B / 'atlas-data.js').stat().st_size / 1e6, 2)}
 
 def page(path=B / 'index.html'):
-    """Make the beta page load atlas-data.js instead of any data layers (idempotent: run on the flat page it changes nothing)."""
+    """Make sure the map page loads territory-fixes.js after its land data (idempotent). The old per-layer data scripts
+    were folded into atlas-data.js on 8 Nov 2026; none is left on any page."""
     html = path.read_text(encoding='utf-8')
-    tags = list(re.finditer(r'[ \t]*<script\b[^>]*\bsrc="([^"?]+)(?:\?[^"]*)?"[^>]*></script>\n?', html))
     out = html
-    needs_catalogue = not any(tag.group(1) == "atlas-data.js" for tag in tags)
-    for m in tags:
-        src = m.group(1)
-        if src in LEGACY_PAGE_LAYERS:
-            rep = '<script src="atlas-data.js"></script>\n' if needs_catalogue else ''
-            needs_catalogue = False
-            out = out.replace(m.group(0), rep, 1)
     if 'territory-fixes.js' not in out:
         out = re.sub(r'(<script\b[^>]*\bsrc="(?:territories-data|land-points-data)\.js[^"]*"[^>]*></script>)', r'\1<script src="territory-fixes.js" defer></script>', out, count=1)
-    path.write_text(out, encoding='utf-8')
-
-if __name__ == '__main__':
-    state = json.load(open(sys.argv[1], encoding='utf-8'))
-    g = state['globals']
-    ON_MAP = {'Map Ready', 'Discovery · credit supported', 'Discovery · directing credit sourced'}
-    recs = state['records'] if '--all-records' in sys.argv else [r for r in state['records'] if r['status'] in ON_MAP]
-    ids = {f['id'] for r in recs for f in r['films']}
-    owned = {'ATLAS_PROFILE_MEDIA': {k: v for k, v in g.get('ATLAS_PROFILE_MEDIA', {}).items() if k in ids},
-             'ATLAS_FILM_EXPLORATION': {k: v for k, v in g.get('ATLAS_FILM_EXPLORATION', {}).items() if k in ids},
-             'ATLAS_THEMES_1103': {k: v for k, v in g.get('ATLAS_THEMES_1103', {}).get('films', {}).items() if k in ids}}
-    all_ids = [r['id'] for r in state['records']] + [f['id'] for r in state['records'] for f in r['films']]
-    print(write(recs, state['countries'], state['meta'], owned, g, keep_record_arrays='--all-records' in sys.argv, all_ids=all_ids))
+    if out != html:
+        path.write_text(out, encoding='utf-8')

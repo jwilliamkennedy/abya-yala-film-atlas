@@ -18,15 +18,7 @@ import build
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 IndigenousCinemaAtlas/1.0 (research check)'}
 CACHE = {}
 
-_FOLD = str.maketrans({'ł': 'l', 'Ł': 'l', 'ŋ': 'n', 'Ŋ': 'n', 'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ß': 'ss',
-                       'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ʼ': '', '’': '', 'ʻ': '', "'": '', 'ꞌ': ''})
-
-def norm(t):
-    """Case- and accent-insensitive text for matching. Letters outside ASCII are folded (Ł to l, ŋ to n) or kept
-    (syllabics, other scripts), never dropped: dropping them turned "Łingít" into "ingit"."""
-    t = unicodedata.normalize('NFKD', str(t or '').translate(_FOLD))
-    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
-    return re.sub(r'[\W_]+', ' ', t).strip()
+norm = fold  # schema.fold: one text fold for every tool
 
 def text_of(url):
     if url in CACHE:

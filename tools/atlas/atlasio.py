@@ -25,17 +25,8 @@ to any file of its kind; the next save puts it in the right one."""
 import csv, io, os, re, sys, unicodedata
 from openpyxl import Workbook, load_workbook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import PUBLISHED_COLS, QUEUE_COLS, MAKER  # noqa: E402
-
-MACH = ['maker_json', 'film_json']
-MAKER_COLS = [c[0] for c in MAKER]
-FILM_COLS = [c for c in PUBLISHED_COLS if c not in MAKER_COLS and c not in MACH]
-QCOLS = ['qid'] + [c for c in QUEUE_COLS if c not in MACH]
-OPEN = ('new', 'needs more', 'accepted')
-NUM = {'year', 'runtime_min'}
-LIMIT = 700 * 1024
-RANGE = r'(?:-([a-z]{1,2})-([a-z]{1,2}))?'
-QUEUE_FILE = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)' + RANGE + r'\.csv$')
+from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS, MACHINE_COLS as MACH,  # noqa: E402
+                    OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum)
 csv.field_size_limit(10 ** 8)
 
 def legacy(path, name):
@@ -51,13 +42,6 @@ def fp_path(path):
     """Where the Published fingerprint lives for this atlas."""
     return os.path.join(path, 'master', 'PUBLISHED.sha256') if is_folder(path) else \
         os.path.join(os.path.dirname(os.path.abspath(path)), 'PUBLISHED.sha256')
-
-def fold(s):
-    return unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
-
-def qnum(q):
-    m = re.fullmatch(r'Q(\d+)', q or '')
-    return int(m.group(1)) if m else None
 
 def raw(v):                       # master cells: exactly as stored
     return '' if v is None else str(v)

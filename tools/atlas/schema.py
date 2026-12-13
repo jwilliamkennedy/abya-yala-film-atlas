@@ -6,7 +6,7 @@ its atlas/DATA.md). One row per film credit; a filmmaker's columns repeat on eac
 The tools still hold it in memory as three sheets: Published (the master), Queue and Lists (vocabularies).
 Until the legacy files are retired, maker_json / film_json (atlas/legacy) keep the old site's record: where a cell
 still shows what that record renders to, the old value is kept; an edited cell or a new row is read from the cell."""
-import json, re
+import json, re, unicodedata
 
 SEP = '; '        # lists inside a cell
 FSEP = ' | '      # fields inside one source / question / watch entry
@@ -173,3 +173,57 @@ ENTITIES = ['Person', 'Collective', 'Collaborator (Non-Indigenous)']
 
 def dumps(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':'))  # key order kept as recorded
+
+# ---------------- the tables and their files (research repository, atlas/) ----------------
+# Every tool takes these from here (13 Dec 2026, data review step 2); standard library only, so auto_accept.py and
+# the health tools need no openpyxl.
+MAKER_COLS = [c[0] for c in MAKER]                                  # atlas/master/filmmakers-*.csv
+MACHINE_COLS = [c[0] for c in MACHINE]                              # atlas/legacy/published-json.csv (retiring)
+FILM_COLS = [c for c in PUBLISHED_COLS if c not in MAKER_COLS and c not in MACHINE_COLS]  # films-*.csv after row, filmmaker_id
+QCOLS = ['qid'] + [c for c in QUEUE_COLS if c not in MACHINE_COLS]  # every Queue file: the 69 columns
+OPEN_STATUSES = ('new', 'needs more', 'accepted')                    # rows in proposals / leads; the rest are history
+SPLIT_LIMIT = 700 * 1024      # a CSV file is split in two when it passes this on saving
+VIEW_LIMIT = 950 * 1024       # no CSV file people open may pass this (GitHub's file view stops at 1 MB)
+RANGE = r'(?:-([a-z]{1,2})-([a-z]{1,2}))?'                         # a file's name range: leads-a-e.csv
+QUEUE_FILE = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)' + RANGE + r'\.csv$')
+OPEN_QUEUE_FILE = re.compile(r'^(proposals|leads)' + RANGE + r'\.csv$')
+MASTER_FILE = re.compile(r'^((filmmakers|films)' + RANGE + r'\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$')
+
+# ---------------- identifiers ----------------
+ID_KINDS = {'filmmaker': 'DIR', 'film': 'FILM'}                     # DIR-NNNN, FILM-NNNN (tools/atlas/ids.py)
+QID = re.compile(r'Q(\d+)')                                         # Queue row: Q000000
+CLEAR = '[clear]'                                                    # in a correct row: empty this cell
+NO_CLEAR = ('filmmaker_id', 'film_id', 'name', 'title')
+# Land ids in the lands column ("Name [ID]"): a Native Land Digital feature, a point the atlas added, the atlas's own
+# land names, and community names kept from the October 2026 batches.
+LAND_ID = re.compile(r'LAND-\d+|LAND-ICA-[A-Z0-9-]+|NAME-\d{3}|SA50-COMMUNITY-[0-9a-f]+|SAB2-COMMUNITY-[0-9a-f]+|REFERENCE-\d{8}-[A-Z0-9-]+')
+
+def qnum(q):
+    m = QID.fullmatch(q or '')
+    return int(m.group(1)) if m else None
+
+# ---------------- text ----------------
+_FOLD = str.maketrans({'ł': 'l', 'Ł': 'l', 'ŋ': 'n', 'Ŋ': 'n', 'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ß': 'ss',
+                       'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ʼ': '', '’': '', 'ʻ': '', "'": '', 'ꞌ': ''})
+
+def fold(t):
+    """Case- and accent-insensitive text for matching names and titles. Letters outside ASCII are folded (Ł to l, ŋ to
+    n) or kept (syllabics, other scripts), never dropped: dropping them turned "Łingít" into "ingit"."""
+    t = unicodedata.normalize('NFKD', str(t or '').translate(_FOLD))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r'[\W_]+', ' ', t).strip()
+
+def search_key(s):
+    """The map's search key (assets: accents dropped, every other non-letter a space), so typing variants match."""
+    return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in unicodedata.normalize('NFD', str(s or '')) if not unicodedata.combining(c)).lower()).strip()
+
+# Review wording that stays out of what visitors read: the map's data (credit details, language notes) ...
+INTERNAL_WORDS = re.compile(r'research lead|pending|audit|verif|workbook|queue|staged|mirror|import|fill\b|recorded with the film', re.I)
+# ... and, more strictly, the filmmaker pages (credit details, quotes, source types)
+INTERNAL_WORDS_PAGE = re.compile(r'verif|pending|confirm|do not|not imported|inferred|secure|rights|audit|research|mirror|staged|promot|checked|retain|import|lead\b|workbook|queue|assess|establish|independent|catalog|discovery|evidence|programme|program |listed|documented|review|preserve|per source|attribution|credits? the|describes', re.I)
+# Watch links: a whole film, not a trailer (the build's Watch page) ...
+WATCH_RE = re.compile(r'watch|full film|stream|viewing|ver pel[ií]cula|ver filme|wapikoni', re.I)
+NOT_WATCH_RE = re.compile(r'trailer|teaser|preview|tráiler', re.I)
+# ... and the same test as the filmmaker pages apply it (JavaScript, in the page export)
+PAGE_WATCH_JS, PAGE_NOT_WATCH_JS = r'/watch|full film|stream|viewing|ver pelicula|ver filme/i', r'/trailer|teaser|preview/i'
+

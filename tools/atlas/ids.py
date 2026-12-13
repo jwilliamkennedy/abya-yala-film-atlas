@@ -12,13 +12,13 @@ number and records the temporary id here. The scheme is in force once ids.csv ex
 This module needs only the standard library (auto_accept.py runs without openpyxl)."""
 import csv, datetime, json, os, re
 
-KINDS = {'filmmaker': 'DIR', 'film': 'FILM'}
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schema import ID_KINDS as KINDS, CLEAR, NO_CLEAR, OPEN_QUEUE_FILE  # noqa: E402  (one definition for every tool)
 CANON = {k: re.compile(p + r'-(\d{4,})') for k, p in KINDS.items()}
 QID = re.compile(r'Q\d{6,}')
 COLS = ['former_id', 'current_id', 'kind', 'assigned_on']
 ID_COLS = ('queue_target', 'filmmaker_id', 'film_id', 'co_directed_with')
-CLEAR = '[clear]'                                     # in a correct row: empty this cell in Published
-NO_CLEAR = ('filmmaker_id', 'film_id', 'name', 'title')
 TOKEN = re.compile(r'[A-Za-z0-9_-]+')                 # an id is a whole token: DIR-0059 never matches inside DIR-0059-W1031-4
 ID_LIKE = re.compile(r'[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9_]+)+')
 DATE = re.compile(r'(?<!\d)(20\d\d)-?(0[1-9]|1[0-2])-?(0[1-9]|[12]\d|3[01])(?!\d)')
@@ -259,7 +259,7 @@ def _open_queue(atlas, table, log):
     q = os.path.join(atlas, 'queue')
     total = 0
     for f in sorted(os.listdir(q)):
-        if not re.match(r'^(proposals|leads)(-[a-z]{1,2}-[a-z]{1,2})?\.csv$', f):
+        if not OPEN_QUEUE_FILE.match(f):
             continue
         p = os.path.join(q, f)
         raw = open(p, encoding='utf-8', newline='').read()

@@ -7,8 +7,9 @@ Run by the research repository's Queue check after the format check; prints ERRO
   - nothing may be added outside the layout below: no new workflows, scripts or loose files. Agents ask John first;
     one-off work goes in archive/ (where nothing runs) or in an issue comment."""
 import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, QUEUE_FILE  # noqa: E402
 
-LIMIT = 950 * 1024
 ALLOWED = {
     '.': {'atlas', 'archive', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
     'atlas': {'master', 'queue', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md', 'DATA.md'},
@@ -18,8 +19,8 @@ ALLOWED = {
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
-    'atlas/master': re.compile(r'^((filmmakers|films)(-[a-z]{1,2}-[a-z]{1,2})?\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$'),
-    'atlas/queue': re.compile(r'^((proposals|leads|history(-[a-z]+)?)(-[a-z]{1,2}-[a-z]{1,2})?\.csv|README\.md)$'),
+    'atlas/master': MASTER_FILE,
+    'atlas/queue': re.compile(f'(?:{QUEUE_FILE.pattern})|^README\\.md$'),
 }
 OPENED = re.compile(r'^.+\.csv$')
 

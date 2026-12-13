@@ -80,8 +80,7 @@ def film_tags(records, themes, families, published):
         t = open(f'{d}/facets.js', encoding='utf-8').read()
         return json.loads(t[t.index('window.ATLAS_FACETS=') + len('window.ATLAS_FACETS='):].rstrip().rstrip(';'))
 
-WATCH_RE = re.compile(r'watch|full film|stream|viewing|ver pel[ií]cula|ver filme|wapikoni', re.I)
-NOT_RE = re.compile(r'trailer|teaser|preview|tráiler', re.I)
+NOT_RE = NOT_WATCH_RE  # schema.py
 
 def embed_of(url):
     """A player address the Watch page can show inline, when the host allows it."""

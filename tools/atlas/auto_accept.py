@@ -13,16 +13,7 @@ The identity rule is the atlas's: the quote must be the page's own words naming 
 import csv, glob, io, json, os, re, sys, unicodedata, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ids as IDS
-
-_FOLD = str.maketrans({'ł': 'l', 'Ł': 'l', 'ŋ': 'n', 'Ŋ': 'n', 'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ß': 'ss',
-                       'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ʼ': '', '’': '', 'ʻ': '', "'": '', 'ꞌ': ''})
-
-def norm(t):
-    """Case- and accent-insensitive text for matching. Letters outside ASCII are folded (Ł to l, ŋ to n) or kept
-    (syllabics, other scripts), never dropped: dropping them turned "Łingít" into "ingit"."""
-    t = unicodedata.normalize('NFKD', str(t or '').translate(_FOLD))
-    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
-    return re.sub(r'[\W_]+', ' ', t).strip()
+from schema import fold as norm, QUEUE_FILE, qnum
 
 def ok(c, keys):
     return bool(c) and c.get('fetch') == 'ok' and all(c.get(k) for k in keys)
@@ -68,11 +59,8 @@ def pending_ids(atlas):
     order; the next number after the highest; a blank or repeated id takes the next one). verify_queue.py checks
     rows under these ids before the tidy writes them to disk, so without this a new row waits a whole extra run.
     Keyed by the row's other cells; a key shared by two blank-id rows is left out (those wait for the tidy)."""
-    # the same file pattern, reading and numbering as atlasio.py (copied here so this step needs no openpyxl)
-    queue_file = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)(?:-([a-z]{1,2})-([a-z]{1,2}))?\.csv$')
-    def qnum(q):
-        m = re.fullmatch(r'Q(\d+)', q or '')
-        return int(m.group(1)) if m else None
+    # the same file pattern, reading and numbering as atlasio.py (both from schema.py, which needs no openpyxl)
+    queue_file = QUEUE_FILE
     csv.field_size_limit(10 ** 8)
     d = os.path.join(atlas, 'queue')
     rows = []

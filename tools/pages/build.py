@@ -41,7 +41,8 @@ ul.dir{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:28px}ul.dir
 main.is-collaborator .who{border-left:4px solid #d9a25a;padding-left:10px}ul.dir li.is-collaborator{border-left:4px solid #d9a25a;padding-left:8px}ul.dir small .collab{font-size:10px;margin:0 6px 0 0;padding:0 5px}
 @media (max-width:560px){ol.films li{grid-template-columns:88px 1fr}.thumb,.noimg{width:88px}}
 '''
-INTERNAL = re.compile(r'verif|pending|confirm|do not|not imported|inferred|secure|rights|audit|research|mirror|staged|promot|checked|retain|import|lead\b|workbook|queue|assess|establish|independent|catalog|discovery|evidence|programme|program |listed|documented|review|preserve|per source|attribution|credits? the|describes', re.I)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+from schema import INTERNAL_WORDS_PAGE as INTERNAL  # noqa: E402
 def public_credit(c):
     """what a visitor reads: the credit's role, plus a collaborator's name when the detail gives one; never the review wording"""
     c = str(c or '')

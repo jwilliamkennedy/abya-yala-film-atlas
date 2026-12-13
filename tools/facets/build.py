@@ -19,8 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
 BASE = 'https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta'
 esc = lambda s: html.escape(str(s or ''), quote=True)
-def key(s):  # same as the map's: accents dropped, every other non-letter (’ ' - …) a space, so typing variants match
-    return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in unicodedata.normalize('NFD', str(s or '')) if not unicodedata.combining(c)).lower()).strip()
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+from schema import search_key as key  # noqa: E402  (the map's search key: accents dropped, other non-letters a space)
 
 P = json.load(open(PUB, encoding='utf-8'))
 if '--themes' in OPT:

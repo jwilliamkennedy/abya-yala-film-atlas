@@ -107,10 +107,9 @@ def main(path):
     wp, wq = wb['Published'], wb['Queue']
     ph = [c.value for c in wp[2]]; qh = [c.value for c in wq[2]]
     P = {h: i + 1 for i, h in enumerate(ph) if h}; Q = {h: i + 1 for i, h in enumerate(qh) if h}
-    maker_cols = [c[0] for c in MAKER]
-    film_cols = [c for c in PUBLISHED_COLS if c not in maker_cols and c not in ('maker_json', 'film_json')]
+    maker_cols = MAKER_COLS
     today = datetime.date.today().isoformat()
-    minted = number_new(wp, wq, P, Q, table, atlasio.fold) if table is not None else {}
+    minted = number_new(wp, wq, P, Q, table, fold) if table is not None else {}
     def qv(r, c): return wq.cell(r, Q[c]).value
     def patch(pr, r, c):
         # A correction is always a patch: blank leaves the value unchanged, "[clear]" empties it.

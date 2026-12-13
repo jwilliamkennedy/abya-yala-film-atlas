@@ -1,8 +1,10 @@
 """Export the public (on-map) records from the loaded beta runtime: python3 dump.py <beta url> <out.json>"""
-import asyncio, json, sys
+import asyncio, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+from schema import PAGE_WATCH_JS, PAGE_NOT_WATCH_JS  # noqa: E402
 from urllib.parse import urljoin
 from playwright.async_api import async_playwright
-JS = '''()=>{const A=window.Atlas,on=window.ATLAS_ON_MAP,M=window.ATLAS_PROFILE_MEDIA||{};const WATCH=/watch|full film|stream|viewing|ver pelicula|ver filme/i,NOT=/trailer|teaser|preview/i;
+JS = '''()=>{const A=window.Atlas,on=window.ATLAS_ON_MAP,M=window.ATLAS_PROFILE_MEDIA||{};const WATCH=''' + PAGE_WATCH_JS + ''',NOT=''' + PAGE_NOT_WATCH_JS + ''';
 const lands=id=>{try{return [...new Set((A.recordLandReferences?A.recordLandReferences(id):[]).map(l=>l&&((A.landDisplayName?A.landDisplayName(l):l.name)+(A.landKind?' ('+A.landKind((A.landById&&A.landById(l.id))||l)+')':''))).filter(Boolean))]}catch(e){return []}};
 return A.allRecords().filter(r=>on.has(r.status)).map(r=>({id:r.id,name:r.name,aliases:(r.aliases||[]).map(a=>typeof a==='string'?a:a&&a.name).filter(Boolean),
  nation:r.nation||r.community||'',community:r.community||'',entity:r.entity||'',country:r.countryName||'',status:r.status,unverified:/ancestral affiliation unverified/i.test(r.affiliation||''),lands:lands(r.id),

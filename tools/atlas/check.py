@@ -20,7 +20,6 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
 import ids as IDS
 
-MAKER_COLS = [c[0] for c in MAKER]
 
 def lists_of(wb):
     wl = wb['Lists']

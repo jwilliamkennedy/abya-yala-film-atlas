@@ -8,7 +8,7 @@ check_pages.py compares the two, so a change to the JavaScript rule that is not 
 usage: from works import group_credits, film_total
   group_credits(items)  items = [(film, record), ...] in record order -> list of groups, each a list of (film, record)
   film_total(records)   the rail's figure"""
-import re, os, unicodedata
+import re, os, sys, unicodedata
 
 def _aliases():
     js = open(os.path.join(os.path.dirname(__file__), '..', '..', 'beta', 'patches-catalog.js'), encoding='utf-8').read()
@@ -21,10 +21,8 @@ def _aliases():
     return al
 ALIASES = _aliases()
 
-def norm(s):
-    s = unicodedata.normalize('NFD', str(s or ''))
-    s = re.sub('[̀-ͯ]', '', s).lower()
-    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+from schema import search_key as norm  # noqa: E402
 def main_title(t): return norm(re.split(r'\s+/\s+|:\s', str(t or ''))[0])
 def is_collab(r): return str(r.get('entity') or '').lower().startswith('collaborator')
 
