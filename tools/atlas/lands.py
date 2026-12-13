@@ -17,7 +17,7 @@ touched): one row per change, land_action "correct land" (land_id + the cells th
 lands.csv and marks it "merged". Standard library only."""
 import csv, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import LAND_ID, CLEAR, split_list, SEP  # noqa: E402
+from schema import LAND_ID, CLEAR, split_list, SEP, fold  # noqa: E402
 
 COLS = ['land_id', 'name', 'kind', 'people', 'aliases', 'parent_id', 'country_codes', 'place', 'lat', 'lon',
         'location_source', 'location_note', 'native_land_id', 'name_source', 'name_source_url', 'name_note', 'shown']
@@ -122,6 +122,169 @@ def land_ids(cell):
         if m and m.group(1).strip() not in out:
             out.append(m.group(1).strip())
     return out
+
+# ------------------------------------------------------------------ land links and the people the person names
+# John's ruling of 13 Dec 2026 (Daniel Flores y Ascencio, DIR-0615): a land link names the person's own people or
+# community as their own words name it (or another spelling or autonym of that same people), never a people inferred
+# from history, region, a community's affiliation, a treaty group or ancestry. A new or changed link whose land the
+# row's own words (nation, community, aliases, source quotes) do not name, and whose (nation term, land) pair is not
+# marked same-people in atlas/master/lists/land-pairs.csv, needs independent review: it is never accepted
+# automatically. A pair reviewed as not the same people stops an accepted row.
+PAIR_COLS = ['nation_term', 'land_id', 'verdict', 'reason', 'reviewed_on']
+SAME = 'same-people'
+WORD_COLS = ('nation', 'community', 'aliases', 'source_1_quote', 'source_2_quote', 'source_3_quote')
+_MARKS = str.maketrans({c: '' for c in ":·ˑ'’ʼʻ`´ꞌ"})
+_NOT_TERMS = {'land', 'lands', 'people', 'peoples', 'language', 'nation', 'nations', 'first nation', 'first nations',
+              'tribe', 'band', 'community', 'territory', 'reserve', 'reservation', 'pueblo', 'the'}
+
+def pairs_path(atlas):
+    return os.path.join(atlas, 'master', 'lists', 'land-pairs.csv')
+
+def _norm(t):
+    return fold(str(t or '').translate(_MARKS))
+
+def verdict_of(x):
+    """'same-people' for the reviewed verdicts that pass ('same people', 'Same-people' …); anything else as written."""
+    k = re.sub(r'[\s_-]+', '-', (x or '').strip().lower())
+    return SAME if k in ('same-people', 'same') else k
+
+def read_pairs(atlas):
+    """{(normalised nation term, land_id): {verdict, reason, nation_term}} from land-pairs.csv; {} when there is none."""
+    p = pairs_path(atlas) if atlas else None
+    if not p or not os.path.exists(p):
+        return {}
+    out = {}
+    for r in _read(p, PAIR_COLS):
+        if r['nation_term'] and r['land_id']:
+            out[(_norm(r['nation_term']), r['land_id'])] = dict(r, verdict=verdict_of(r['verdict']))
+    return out
+
+def row_words(row):
+    """The row's own words: nation, community, aliases and every stored source quote (more_sources: the words part)."""
+    parts = [str(row.get(c) or '') for c in WORD_COLS]
+    for line in str(row.get('more_sources') or '').splitlines():
+        bits = line.split('|')
+        if len(bits) > 1:
+            parts.append(bits[1])
+    return ' ; '.join(p for p in parts if p.strip())
+
+def land_terms(land_id, table):
+    """The names a land answers to: its name split at brackets and slashes, its aliases, people and place (first part),
+    and those of the land it is shown as (parent_id)."""
+    out, seen = set(), set()
+    while land_id in table and land_id not in seen:
+        seen.add(land_id)
+        r = table[land_id]
+        for cell in (r.get('name'), r.get('aliases'), r.get('people'), (r.get('place') or '').split(',')[0]):
+            for t in re.split(r'[()\[\]/;,]', cell or ''):
+                n = _norm(t)
+                if len(n.replace(' ', '')) >= 3 and n not in _NOT_TERMS:
+                    out.add(n)
+        land_id = r.get('parent_id')
+    return out
+
+def _has(words_n, term_n):
+    return bool(term_n) and f' {term_n} ' in f' {words_n} '
+
+def link_verdict(row, land_id, table, pairs):
+    """(ok, pair): ok when the row's words name the land or a same-people pair covers it; pair = a reviewed pair whose
+    nation term is in the row's words and whose verdict is not same-people (or None)."""
+    words = _norm(row_words(row))
+    if any(_has(words, t) for t in land_terms(land_id, table)):
+        return True, None
+    bad = None
+    for (term, lid), p in pairs.items():
+        if lid != land_id or not (_has(words, term) or term == _norm(row.get('nation'))):
+            continue
+        if p['verdict'] == SAME:
+            return True, None
+        bad = bad or p
+    return False, bad
+
+def queue_maker_view(r, published_maker):
+    """The filmmaker as a Queue row would leave them: a correct (or add film) row's blank cells keep the published value,
+    its "[clear]" cells (r['_clear'], or the literal) empty it."""
+    out = dict(published_maker or {})
+    cleared = set(r.get('_clear') or ())
+    for c in ('lands', 'more_sources') + WORD_COLS:
+        x = str(r.get(c) or '').strip()
+        if c in cleared or x == CLEAR:
+            out[c] = ''
+        elif x:
+            out[c] = x
+    return out
+
+def new_links(r, published_maker):
+    """The land ids a Queue row adds: on add filmmaker every id in its lands cell, on correct / add film those not
+    already on the published filmmaker."""
+    cell = str(r.get('lands') or '').strip()
+    if not cell or cell == CLEAR:
+        return []
+    have = set(land_ids((published_maker or {}).get('lands')))
+    return [l for l in land_ids(cell) if l not in have]
+
+def link_text(cell, land_id):
+    return next((e for e in split_list(cell) if e.endswith(f'[{land_id}]')), land_id)
+
+def unnamed_links(r, published_maker, table, pairs):
+    """[(link text, reviewed-not-same pair or None)] for every new link the row's own words do not name."""
+    if not table:
+        return []
+    view = queue_maker_view(r, published_maker)
+    out = []
+    for l in new_links(r, published_maker):
+        if l not in table:
+            continue                      # an unknown id is already an error of its own
+        ok, bad = link_verdict(view, l, table, pairs)
+        if not ok:
+            out.append((link_text(r.get('lands'), l), bad))
+    return out
+
+def link_message(text, bad):
+    if bad:
+        return (f'land link "{text}": the pair ({bad["nation_term"]} → {bad["land_id"]}) was reviewed as '
+                f'{bad["verdict"] or "not the same people"} in atlas/master/lists/land-pairs.csv'
+                + (f' ({bad["reason"]})' if bad.get('reason') else '')
+                + '; a land link names the person\'s own people or community as their words name it (RULINGS.md, 13 Dec 2026)')
+    return (f'land link "{text}" is not named in the row\'s own words (nation, community, aliases, source quotes) and its '
+            f'pair is not marked {SAME} in atlas/master/lists/land-pairs.csv: independent review needed (never accepted '
+            f'automatically); a land link names the person\'s own people or community as their words name it, a community '
+            f'point the community as they name it (RULINGS.md, 13 Dec 2026)')
+
+LINK_ACTIONS = ('add filmmaker', 'add film', 'correct')
+
+def check_links(queue_rows, published_rows, table, pairs, resolve=lambda x: (x or '').strip()):
+    """Errors and notes for the new or changed land links of open Queue rows. A link the row's words do not name and no
+    same-people pair covers is a note (independent review); on an accepted row whose pair was reviewed as not the same
+    people it is an error. The master itself is summarised in one note."""
+    errors, notes = [], []
+    if not table:
+        return errors, notes
+    makers = {}
+    for p in published_rows:
+        makers.setdefault(str(p.get('filmmaker_id') or '').strip(), p)
+    for r in queue_rows:
+        s, a = str(r.get('queue_status') or '').strip(), str(r.get('queue_action') or '').strip()
+        if s not in ('new', 'needs more', 'accepted') or a not in LINK_ACTIONS:
+            continue
+        mid = resolve(r.get('filmmaker_id')) or resolve(r.get('queue_target'))
+        if a == 'correct' and resolve(r.get('queue_target')) in makers:
+            mid = resolve(r.get('queue_target'))
+        pub = makers.get(mid) if a != 'add filmmaker' else None
+        where = f"Queue row {r.get('_row')}" + (f" ({r.get('qid')})" if r.get('qid') else '') + (f' {mid}' if mid else '')
+        for text, bad in unnamed_links(r, pub, table, pairs):
+            msg = f'{where}: {link_message(text, bad)}'
+            (errors if bad and s == 'accepted' else notes).append(msg if bad and s == 'accepted' else 'LANDS ' + msg)
+    loose = []
+    for mid, p in makers.items():
+        view = queue_maker_view({}, p)
+        for l in land_ids(p.get('lands')):
+            if l in table and not link_verdict(view, l, table, pairs)[0]:
+                loose.append(f'{mid} {l}')
+    if loose:
+        notes.append(f'Published: {len(loose)} land links are not named in the filmmaker\'s own words and have no '
+                     f'{SAME} pair in atlas/master/lists/land-pairs.csv: ' + ', '.join(loose[:20]) + (' …' if len(loose) > 20 else ''))
+    return errors, notes
 
 # ------------------------------------------------------------------ merge
 def merge(atlas, today):

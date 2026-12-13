@@ -296,5 +296,102 @@ class SourceAndAcceptRulesTest(unittest.TestCase):
             self.assertIn('Q000003,correct,F-OLD,accepted,', updated)
 
 
+class LandLinkNamesThePeopleTest(unittest.TestCase):
+    """John, 13 Dec 2026 (DIR-0615): a land link names the person's own people or community as their words name it."""
+    import lands as LANDS
+    TABLE = {
+        'LAND-33889': {'land_id': 'LAND-33889', 'name': 'Nahuát', 'aliases': '', 'people': '', 'place': '', 'parent_id': ''},
+        'LAND-36372': {'land_id': 'LAND-36372', 'name': 'Anishinabewaki ᐊᓂᔑᓈᐯᐗᑭ', 'aliases': '', 'people': '', 'place': '', 'parent_id': ''},
+        'LAND-33460': {'land_id': 'LAND-33460', 'name': 'Tekohá (Paĩ Tavytera/Kaiowá)', 'aliases': '', 'people': '', 'place': '', 'parent_id': ''},
+        'LAND-ICA-KAHNAWAKE': {'land_id': 'LAND-ICA-KAHNAWAKE', 'name': 'Kahnawà:ke', 'aliases': '', 'people': '', 'place': 'Kahnawà:ke, Quebec', 'parent_id': ''},
+        'LAND-36254': {'land_id': 'LAND-36254', 'name': "Kanien'kehá:ka", 'aliases': 'Mohawk', 'people': '', 'place': '', 'parent_id': ''},
+    }
+    DANIEL = dict(filmmaker_id='DIR-0615', nation='Maya/Ahuachapaneco; Nonualka', lands='',
+                  source_1_quote='Daniel Flores y Ascencio (Maya/Nonualco).')
+
+    def run_check(self, row, pub=None, pairs=None):
+        row = dict(dict(queue_action='correct', queue_status='new', queue_target='DIR-0615', filmmaker_id='DIR-0615',
+                        _row=7), **row)
+        return self.LANDS.check_links([row], [pub or self.DANIEL], self.TABLE, pairs or {})
+
+    def pairs(self, *rows):
+        with tempfile.TemporaryDirectory() as temp:
+            os.makedirs(os.path.join(temp, 'master', 'lists'))
+            with open(self.LANDS.pairs_path(temp), 'w', encoding='utf-8', newline='') as fh:
+                w = csv.writer(fh, lineterminator='\n')
+                w.writerow(self.LANDS.PAIR_COLS)
+                w.writerows(rows)
+            return self.LANDS.read_pairs(temp)
+
+    def test_a_people_the_person_does_not_name_needs_review(self):
+        errors, notes = self.run_check({'lands': 'Nahuát [LAND-33889]'})
+        self.assertEqual(errors, [])
+        flagged = [n for n in notes if n.startswith('LANDS ')]
+        self.assertEqual(len(flagged), 1, notes)
+        self.assertIn('"Nahuát [LAND-33889]"', flagged[0])
+        self.assertIn('independent review', flagged[0])
+
+    def test_a_pair_reviewed_as_another_people_stops_an_accepted_row(self):
+        pairs = self.pairs(['Nonualka', 'LAND-33889', 'not-same', 'Nonualka is his community name, not Nahuát', '2026-12-13'])
+        errors, _ = self.run_check({'lands': 'Nahuát [LAND-33889]', 'queue_status': 'accepted'}, pairs=pairs)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn('Nahuát [LAND-33889]', errors[0])
+        _, notes = self.run_check({'lands': 'Nahuát [LAND-33889]'}, pairs=pairs)
+        self.assertTrue(any('reviewed as not-same' in n for n in notes), notes)
+
+    def test_a_same_people_pair_passes(self):
+        ojibway = dict(filmmaker_id='DIR-1733', nation='Ojibway', lands='')
+        row = {'queue_target': 'DIR-1733', 'filmmaker_id': 'DIR-1733', 'lands': 'Anishinabewaki ᐊᓂᔑᓈᐯᐗᑭ [LAND-36372]'}
+        self.assertTrue(self.run_check(row, pub=ojibway)[1])
+        pairs = self.pairs(['Ojibway', 'LAND-36372', 'same-people', 'Ojibway is Anishinaabe', '2026-12-13'])
+        self.assertEqual(self.run_check(row, pub=ojibway, pairs=pairs), ([], []))
+
+    def test_a_land_named_in_the_row_passes_and_unchanged_links_are_not_rechecked(self):
+        kaiowa = dict(filmmaker_id='DIR-1334', nation='Kaiowá', lands='')
+        row = {'queue_target': 'DIR-1334', 'filmmaker_id': 'DIR-1334', 'lands': 'Tekohá (Paĩ Tavytera/Kaiowá) [LAND-33460]'}
+        self.assertEqual(self.run_check(row, pub=kaiowa), ([], []))
+        daniel = dict(self.DANIEL, lands='Nahuát [LAND-33889]')
+        _, notes = self.run_check({'lands': 'Nahuát [LAND-33889]', 'review_note': 'x'}, pub=daniel)
+        self.assertFalse([n for n in notes if n.startswith('LANDS ')], notes)
+        self.assertTrue(any(n.startswith('Published: 1 land links') for n in notes), notes)
+
+    def test_a_community_point_needs_the_community_in_the_rows_words(self):
+        mohawk = dict(filmmaker_id='DIR-0001', nation='Mohawk', lands='')
+        row = {'queue_target': 'DIR-0001', 'filmmaker_id': 'DIR-0001',
+               'lands': "Kanien'kehá:ka [LAND-36254]; Kahnawà:ke [LAND-ICA-KAHNAWAKE]"}
+        _, notes = self.run_check(row, pub=mohawk)
+        flagged = [n for n in notes if n.startswith('LANDS ')]
+        self.assertEqual(len(flagged), 1, notes)
+        self.assertIn('LAND-ICA-KAHNAWAKE', flagged[0])
+        quoted = dict(mohawk, source_1_quote='a Mohawk filmmaker from Kahnawake')
+        self.assertEqual(self.run_check(row, pub=quoted), ([], []))
+
+    def test_auto_accept_never_accepts_an_unnamed_land_link(self):
+        with tempfile.TemporaryDirectory() as temp:
+            os.makedirs(os.path.join(temp, 'queue'))
+            os.makedirs(os.path.join(temp, 'master', 'lists'))
+            with open(os.path.join(temp, 'master', 'lands.csv'), 'w', encoding='utf-8', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=self.LANDS.COLS, lineterminator='\n')
+                w.writeheader()
+                w.writerow({'land_id': 'LAND-33889', 'name': 'Nahuát', 'kind': 'People', 'shown': 'yes'})
+            with open(os.path.join(temp, 'master', 'filmmakers-a-z.csv'), 'w', encoding='utf-8', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=['filmmaker_id', 'name', 'aliases', 'nation', 'lands', 'source_1_quote'], lineterminator='\n')
+                w.writeheader()
+                w.writerow(dict(self.DANIEL, name='Daniel Flores y Ascencio', aliases=''))
+            csv_path = os.path.join(temp, 'queue', 'proposals.csv')
+            with open(csv_path, 'w', encoding='utf-8', newline='') as fh:
+                fh.write('qid,queue_action,queue_target,queue_status,proposed_by,filmmaker_id,title,credit,lands,review_note\n'
+                         'Q000009,add film,DIR-0615,new,ChatGPT,DIR-0615,A Film,Director,Nahuát [LAND-33889],\n')
+            verify_path = os.path.join(temp, 'verify.json')
+            with open(verify_path, 'w', encoding='utf-8') as fh:
+                json.dump([{'qid': 'Q000009', 'checks': {'credit': {'fetch': 'ok', 'title_found': True, 'name_found': True,
+                                                                    'explicit_directing_credit': True}}}], fh)
+            auto_accept.main(temp, verify_path)
+            with open(csv_path, encoding='utf-8', newline='') as fh:
+                updated = fh.read()
+            self.assertIn('Q000009,add film,DIR-0615,needs more,', updated)
+            self.assertIn('Nahuát [LAND-33889]', updated.split('needs more', 1)[1])
+
+
 if __name__ == '__main__':
     unittest.main()

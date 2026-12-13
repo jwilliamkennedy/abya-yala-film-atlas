@@ -11,6 +11,10 @@ Errors stop the build; notes are printed for review. Rules:
              filmmaker_id, film_id, name or title. A correct row aimed at a co-directed film may leave filmmaker_id
              blank when it changes only film facts (schema.FILM_FACT_COLS); a credit change names the filmmaker_id.
   Notes      co-directed films whose credit rows disagree on a film fact; language_codes that differ from the list.
+  Lands      every land id is in atlas/master/lands.csv. A new or changed land link whose land the row's own words
+             (nation, community, aliases, source quotes) do not name, and whose pair is not marked same-people in
+             atlas/master/lists/land-pairs.csv, is listed (LANDS) for independent review; on an accepted row whose pair
+             was reviewed as not the same people it is an error (John, 13 Dec 2026; lands.check_links).
   Ids        once atlas/master/ids.csv exists (tools/atlas/ids.py): every Published filmmaker_id is DIR-NNNN and every
              film_id FILM-NNNN (or blank on a filmmaker-only row), and co_directed_with holds no replaced id. Queue rows
              may carry replaced ids (they are read as the current ones) or temporary or blank ids on new rows (the merge
@@ -436,11 +440,14 @@ if __name__ == '__main__':
     e3, n3 = LANDS.check(sys.argv[1], [(f"Published {r['filmmaker_id']}", r.get('lands')) for r in pub])
     e4, n4 = LANDS.check(None, [(f"Queue row {r['_row']}", r.get('lands')) for r in q if v(r.get('queue_status')) in ('new', 'needs more', 'accepted')],
                          table=LANDS.read(sys.argv[1]))
-    e1, n1, e2, n2 = e1 + e3, n1 + n3, e2 + e4, n2 + n4
+    # land links: a new or changed link names the person's own people or community (John, 13 Dec 2026)
+    e5, n5 = LANDS.check_links(q, pub, LANDS.read(sys.argv[1]), LANDS.read_pairs(sys.argv[1]),
+                               table.resolve if table is not None else (lambda x: v(x)))
+    e1, n1, e2, n2 = e1 + e3, n1 + n3, e2 + e4 + e5, n2 + n4 + n5
     for e in e1 + e2:
         print('ERROR', e)
     print(f'{len(pub)} Published rows, {len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')
-    relation = [n for n in n1 + n2 if n.startswith('RELATION ')]
-    for n in relation + [n for n in n1 + n2 if not n.startswith('RELATION ')][:40]:
+    relation = [n for n in n1 + n2 if n.startswith(('RELATION ', 'LANDS '))]
+    for n in relation + [n for n in n1 + n2 if not n.startswith(('RELATION ', 'LANDS '))][:40]:
         print('note', n)
     sys.exit(1 if e1 or (e2 and '--published-only' not in sys.argv) else 0)

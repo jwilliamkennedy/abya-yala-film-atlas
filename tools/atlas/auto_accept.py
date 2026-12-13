@@ -8,11 +8,14 @@ Reads verify.json (written by verify_queue.py for every row with queue_status "n
   add film      -> accepted when the credit page shows the title and the filmmaker's name, and the filmmaker
                    does not already have a film with that title; otherwise "needs more"
   correct       -> accepted when the evidence page could be read and shows what the row adds; otherwise "needs more"
+  any of these  -> "needs more" when it adds a land link that the row's own words (nation, community, aliases, source
+                   quotes) do not name and atlas/master/lists/land-pairs.csv does not mark as the same people (lands.py)
 Each decision is written into review_note ("Auto-check <date>: ..."). Rows that are not "new" are not touched.
 The identity rule is the atlas's: the quote must be the page's own words naming the person's people."""
 import csv, glob, io, json, os, re, sys, unicodedata, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ids as IDS
+import lands as LANDS
 from schema import fold as norm, QUEUE_FILE, qnum
 
 def ok(c, keys):
@@ -89,9 +92,11 @@ def main(atlas, verify_path):
     V = {x['qid']: x.get('checks', {}) for x in json.load(open(verify_path, encoding='utf-8'))}
     pending = pending_ids(atlas)
     res = IDS.load(atlas).resolve          # a former id (atlas/master/ids.csv) is read as the id that replaced it
-    names, titles = set(), {}
+    names, titles, makers = set(), {}, {}
+    land_table, pairs = LANDS.read(atlas), LANDS.read_pairs(atlas)
     for f in glob.glob(os.path.join(atlas, 'master', 'filmmakers*.csv')):
         for r in csv.DictReader(open(f, encoding='utf-8')):
+            makers[r['filmmaker_id']] = r
             names.add(norm(r['name']))
             for a in re.split(r'[;|]', r.get('aliases') or ''):
                 if a.strip():
@@ -153,6 +158,10 @@ def main(atlas, verify_path):
                         problems.append('the evidence page does not show the ' + ' or the '.join(missing))
             else:
                 continue
+            # a new or changed land link must name the person's own people or community (John, 13 Dec 2026)
+            target = res(r.get('queue_target')) if act == 'correct' and res(r.get('queue_target')) in makers else res(r.get('filmmaker_id') or r.get('queue_target'))
+            for text, bad in LANDS.unnamed_links(r, makers.get(target) if act != 'add filmmaker' else None, land_table, pairs):
+                problems.append(LANDS.link_message(text, bad))
             status = 'needs more' if problems else 'accepted'
             note = f'Auto-check {today}: ' + ('; '.join(problems) + '.' if problems else 'sources confirmed (identity quote and credit on the cited pages).')
             r['queue_status'] = status
