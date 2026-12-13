@@ -1,13 +1,18 @@
-"""Compare the four public CSV exports with actual browser catalogue and globe indexes."""
+"""Compare the published records (the master, or as baked) and the public CSV downloads with the browser catalogue and globe indexes."""
 import asyncio,csv,json,os,collections,re
 from pathlib import Path
 from playwright.async_api import async_playwright
 BASE=os.getenv("ATLAS_QA_BASE","http://127.0.0.1:8985/beta/")
 def read(name):
     with open(Path("beta/data")/name,encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"atlas"))
+import public_rows
+# The detailed export is no longer published (13 Dec 2026): compare with the private master when ATLAS_MASTER names the
+# research atlas/ folder, else with the records as baked (tools/atlas/public_rows.py).
+def published_rows():return public_rows.rows(os.getenv("ATLAS_MASTER") or "beta")
 def parts(v):return {x.strip() for x in (v or "").split(";") if x.strip()}
 async def main():
-    pub=read("atlas-published.csv"); names=read("atlas-names.csv"); facets=read("film-facets.csv"); langs=read("languages.csv")
+    pub=published_rows(); names=read("atlas-names.csv"); facets=public_rows.facets("beta"); langs=read("languages.csv")
     async with async_playwright() as p:
         browser=await p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
         page=await browser.new_page(viewport={"width":1440,"height":900})

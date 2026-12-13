@@ -8,7 +8,9 @@ Errors stop the build; notes are printed for review. Rules:
   Queue      queue_action and queue_status from the lists; every add or correct row has an evidence link and a proposer;
              a correct or remove row names an existing ID in queue_target; nothing in Queue reuses a Published film_id
              unless it corrects or removes it; "[clear]" (empty this cell) only in a correct row, never on
-             filmmaker_id, film_id, name or title.
+             filmmaker_id, film_id, name or title. A correct row aimed at a co-directed film may leave filmmaker_id
+             blank when it changes only film facts (schema.FILM_FACT_COLS); a credit change names the filmmaker_id.
+  Notes      co-directed films whose credit rows disagree on a film fact; language_codes that differ from the list.
   Ids        once atlas/master/ids.csv exists (tools/atlas/ids.py): every Published filmmaker_id is DIR-NNNN and every
              film_id FILM-NNNN (or blank on a filmmaker-only row), and co_directed_with holds no replaced id. Queue rows
              may carry replaced ids (they are read as the current ones) or temporary or blank ids on new rows (the merge
@@ -23,6 +25,13 @@ MAKER_COLS = [c[0] for c in MAKER]
 def lists_of(wb):
     wl = wb['Lists']
     return {c[0].value: [x.value for x in c[1:] if x.value is not None] for c in wl.iter_cols()}
+
+def language_lookup(wb):
+    """language -> glottocode, paired row by row (a language without a code has a blank cell, which lists_of drops)."""
+    rows = list(wb['Lists'].iter_rows(values_only=True))
+    h = list(rows[0])
+    i, j = h.index('language'), h.index('glottocode')
+    return {r[i]: (r[j] if j < len(r) else None) or '' for r in rows[1:] if i < len(r) and r[i]}
 
 def v(x):
     if x is None:
@@ -40,10 +49,16 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
         if not v(r.get('filmmaker_id')):
             directors = r.get('_target_directors') or []
             if sheet == 'Queue' and len(directors) > 1:
+                # A correct row aimed at a co-directed film may leave filmmaker_id blank: its film facts go to every
+                # director's credit row. A change to one director's credit needs that director's filmmaker_id.
+                credit = [c for c in CREDIT_COLS if v(r.get(c)) and not (c == 'film_id' and v(r.get(c)) == v(r.get('queue_target')))]
+                if v(r.get('queue_action')) == 'correct' and not credit:
+                    continue
                 errors.append(
                     f"{where}: filmmaker_id is empty for co-directed film "
-                    f"{v(r.get('queue_target'))}; make a correct row for each "
-                    f"director ({', '.join(directors)})"
+                    f"{v(r.get('queue_target'))}; "
+                    + (f"{', '.join(credit)} belong to one director's credit: name the filmmaker_id ({', '.join(directors)})"
+                       if credit else f"name the filmmaker_id ({', '.join(directors)})")
                 )
             else:
                 errors.append(f'{where}: filmmaker_id is empty')
@@ -294,9 +309,33 @@ def check_ids(rows, table, errors, notes):
     if other:
         notes.append(f'Published: co_directed_with names {len(other)} co-directors who are not published (names or ids of unpublished records)')
 
+def film_fact_notes(rows, look):
+    """Facts kept on every credit row of a film that should agree (notes for now: the copies are being reconciled), and
+    language_codes that differ from the language list (the merge rewrites them)."""
+    notes, works = [], collections.defaultdict(list)
+    for r in rows:
+        if v(r.get('film_id')):
+            works[v(r['film_id'])].append(r)
+    differ = collections.Counter()
+    films = []
+    for fid, rs in works.items():
+        cols = [c for c in FILM_FACT_COLS if len({v(r.get(c)) for r in rs}) > 1]
+        if len(rs) > 1 and cols:
+            differ.update(cols)
+            films.append(fid)
+    if films:
+        notes.append(f'Published: {len(films)} co-directed films have different film facts on their directors\' rows '
+                     f'({", ".join(f"{c} {n}" for c, n in differ.most_common())}); one correct row aimed at the film_id, '
+                     f'with filmmaker_id blank, sets them on every row: {", ".join(sorted(films)[:30])}' + (' …' if len(films) > 30 else ''))
+    bad = [v(r.get('film_id')) for r in rows if v(r.get('language_codes')) != SEP.join((look.get(l) or '—') for l in split_list(r.get('languages')))]
+    if bad:
+        notes.append(f'Published: language_codes differs from the language list on {len(bad)} rows (the next merge rewrites it): {", ".join(bad[:20])}')
+    return notes
+
 def check_published(rows, wb, table=None):
     errors, notes = [], []
     L = lists_of(wb)
+    notes += film_fact_notes(rows, language_lookup(wb))
     check_rows(rows, L, 'Published', L.get('status (Published)', ON_MAP), errors, notes)
     if table is not None:
         check_ids(rows, table, errors, notes)

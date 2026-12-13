@@ -1,7 +1,9 @@
 /* Land points for the globe.
    The globe marks a land with one point and its name and draws no territory shapes,
    so its page does not need the shapes file. This writes beta/land-points-data.js:
-   one entry per source feature, carrying the name, the source link and a marker a few
+   one entry per source feature, carrying the name, the source link, the land's kind (usage) and
+   people where the atlas records them (so the globe marks Land / People / Language as the
+   filmmaker pages do), and a marker a few
    kilometres across centred on the point the atlas already uses for that land.
    No boundary coordinates are copied.
 
@@ -69,7 +71,7 @@ function build(){
  const features=[];
  for(const f of raw.features){const v=own.get(String(f.id));if(!v)continue;
   const r=.002*Math.pow(1.0015,rank.get(v.area));
-  features.push({type:'Feature',id:f.id,properties:{name:f.properties.name,url:f.properties.url,sourceId:f.properties.sourceId},geometry:{type:'Polygon',coordinates:[marker(v.at,r)]}});}
+  features.push({type:'Feature',id:f.id,properties:{name:f.properties.name,url:f.properties.url,sourceId:f.properties.sourceId,...(f.properties.usage?{usage:f.properties.usage}:{}),...(f.properties.people?{people:f.properties.people}:{})},geometry:{type:'Polygon',coordinates:[marker(v.at,r)]}});}
  const meta={...(raw.metadata||{}),landPoints:'Points and names only. Each entry is a marker a few kilometres across at the point the atlas uses for that land; no territory boundary is included. Built by tools/atlas/bake-land-points.cjs from territories-data.js.'};
  const text='window.ATLAS_TERRITORIES='+JSON.stringify({type:'FeatureCollection',features,metadata:meta})+';window.ATLAS_LAND_POINTS=true;\n';
  // Verify: the same lands, the same names, and every land's point within 60 m of the one the shapes give.
@@ -79,6 +81,7 @@ function build(){
  let worst=0,checked=0;const moved=[];
  for(const land of real.lands){const a=real.landById(land.id),b=pts.landById(land.id);
   assert.equal(b.groups.length,a.groups.length,'Groups differ for '+land.id);
+  assert.equal(pts.landKind(b),real.landKind(a),'Land / People / Language differs for '+land.id);
   const fa=a.groups.flatMap(g=>g.features),fb=b.groups.flatMap(g=>g.features);if(!fa.length)continue;
   const pa=cinemaAnchor(land,fa,relay),pb=cinemaAnchor(land,fb,built.relay);assert(pa&&pb,'No point for '+land.id);
   const d=G.distance(pa.coordinates,pb.coordinates);checked++;worst=Math.max(worst,d);if(d>60)moved.push({id:land.id,metres:Math.round(d),from:pa.sourceId,to:pb.sourceId});}

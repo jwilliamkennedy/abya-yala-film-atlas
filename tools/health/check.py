@@ -1,6 +1,6 @@
 """Nightly: export the public beta, test every image, watch and source link, and list films still without an image.
 Outputs (in out/): report.md, broken.csv, missing-images.csv."""
-import json, csv, sys, requests, re
+import json, csv, os, sys, requests, re
 from urllib.parse import urljoin
 BASE = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8772/beta/"
 from concurrent.futures import ThreadPoolExecutor
@@ -58,7 +58,9 @@ for x in (dupe_names + dupe_films)[:40]: rep += f"  - {x}\n"
 try:
     def _load(p):
         mk, fl = {}, {}
-        for r in csv.DictReader(open(p, newline='', encoding='utf-8')):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'atlas'))
+        import public_rows  # data/atlas-published.csv where it still exists (main site), else the site's atlas-data.js
+        for r in public_rows.rows(p):
             mk[r['filmmaker_id']] = nm(r['name'])
             if r['film_id']: fl[(r['film_id'], r['filmmaker_id'])] = nm(r['title'])
         return mk, fl

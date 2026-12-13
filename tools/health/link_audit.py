@@ -1,11 +1,11 @@
-"""Link and source audit of the published atlas (beta/data/atlas-published.csv).
+"""Link and source audit of the published atlas (the records in beta/atlas-data.js; tools/atlas/public_rows.py).
 
 For every film: does the image load, does its source page load and name the film, does the image
 appear on that page (or belong to the same YouTube/Vimeo video), do the Watch links work and point
 to this film, does the credit source load and name the film and the filmmaker. For every filmmaker:
 do the identity sources load.
 
-Usage: python3 tools/health/link_audit.py beta/data/atlas-published.csv out/
+Usage: python3 tools/health/link_audit.py beta out/   (beta = the published records; or the research atlas/ folder)
 Writes out/films.csv (one row per film credit with flags), out/urls.csv (every URL tested) and out/report.md.
 """
 import csv, json, re, sys, time, threading, unicodedata, os
@@ -23,7 +23,9 @@ HDR = {'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9,es;q=0.8,pt;q=0.7,fr
        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'}
 # The site loads every image with no referrer (since 2 Dec 2026), so images are tested the same way.
 
-rows = list(csv.DictReader(open(SRC, newline='', encoding='utf-8')))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'atlas'))
+import public_rows  # the records as published (atlas-data.js), or the private master when given its folder
+rows = public_rows.rows(SRC)
 
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()

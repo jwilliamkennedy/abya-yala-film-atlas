@@ -8,6 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPORTS = ('atlas-published.csv', 'atlas-names.csv', 'film-facets.csv', 'languages.csv')
+# Since 13 Dec 2026 the beta publishes only the names download and the language list; its records and film tags are read
+# from beta/atlas-data.js (tools/atlas/public_rows.py), as the globe reads them.
+BETA_EXPORTS = ('atlas-names.csv', 'languages.csv')
 
 
 def read(path):
@@ -53,8 +56,16 @@ def main():
         except (OSError, UnicodeError, ValueError, csv.Error, StopIteration) as exc:
             errors[path] = str(exc)
     releases = {}
+    sys.path.insert(0, str(ROOT/'tools'/'atlas'))
+    import public_rows
     for directory in ('data','beta/data'):
-        missing = [name for name in EXPORTS if directory+'/'+name not in tables]
+        if directory == 'beta/data':
+            missing = [name for name in BETA_EXPORTS if directory+'/'+name not in tables]
+            if not missing:
+                tables[directory+'/atlas-published.csv'] = public_rows.rows(str(ROOT/'beta'))
+                tables[directory+'/film-facets.csv'] = public_rows.facets(str(ROOT/'beta'))
+        else:
+            missing = [name for name in EXPORTS if directory+'/'+name not in tables]
         if missing:
             releases[directory] = {'missing_or_invalid': missing}
         else:

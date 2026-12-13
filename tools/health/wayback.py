@@ -4,7 +4,7 @@ For every source page in the published atlas (identity sources, credit sources, 
 image pages, Watch pages that are not a video player) this records a Wayback Machine copy: the latest one the
 Internet Archive already holds, or, where it holds none, a copy requested now.
 
-Usage: python3 tools/health/wayback.py beta/data/atlas-published.csv STATE_DIR [link-audit urls.csv]
+Usage: python3 tools/health/wayback.py beta STATE_DIR [link-audit urls.csv]
 STATE_DIR holds wayback.csv from earlier runs (the ci-wayback branch); the run adds to it and never drops a row
 that has a copy. Writes STATE_DIR/wayback.csv, STATE_DIR/report.md and STATE_DIR/repairable.csv (pages the last
 link audit found broken that have a copy: each is a ready correction for the Queue).
@@ -48,7 +48,9 @@ def skipped(u):
 def collect(path):
     """Every source page in the published atlas, with what it is a source for."""
     kinds = defaultdict(set)
-    for r in csv.DictReader(open(path, newline='', encoding='utf-8')):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'atlas'))
+    import public_rows  # the records as published (atlas-data.js), or the private master when given its folder
+    for r in public_rows.rows(path):
         for i in (1, 2, 3):
             u = (r.get(f'source_{i}_url') or '').strip()
             if u.startswith('http'): kinds[u].add('identity')

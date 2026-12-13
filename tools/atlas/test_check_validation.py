@@ -96,14 +96,21 @@ class AtlasQueueValidationTest(unittest.TestCase):
         self.assertEqual(len(errors), 1, errors)
         self.assertIn('malformed Queue action/status', errors[0])
 
-    def test_codirected_film_requires_explicit_maker_id(self):
-        rows = [correction(filmmaker_id='', _row=8)]
+    def test_codirected_credit_change_requires_explicit_maker_id(self):
+        rows = [correction(filmmaker_id='', _row=8, credit='Co-director')]
         pub = [published(), published(filmmaker_id='M2', name='Second Director')]
         errors, _ = self.validate(rows, pub)
         self.assertEqual(len(errors), 1, errors)
         self.assertIn('co-directed film FILM-1', errors[0])
         self.assertIn('M1', errors[0])
         self.assertIn('M2', errors[0])
+
+    def test_codirected_film_fact_needs_no_maker_id(self):
+        # 13 Dec 2026: one correct row aimed at a film_id sets a film fact on every director's credit row
+        rows = [correction(filmmaker_id='', _row=8, year='2020')]
+        pub = [published(), published(filmmaker_id='M2', name='Second Director')]
+        errors, _ = self.validate(rows, pub)
+        self.assertEqual(errors, [])
 
     def test_codirector_specific_patches_pass(self):
         pub = [published(), published(filmmaker_id='M2', name='Second Director')]

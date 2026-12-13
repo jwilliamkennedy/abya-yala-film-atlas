@@ -872,7 +872,7 @@ function underFocus(){
  return landsAt(targetCoordinate);
 }
 function matchingFilms(id,stamp=filterKey()){if(stamp!==matchingStamp){matchingStamp=stamp;matchingCache.clear();}if(!matchingCache.has(id))matchingCache.set(id,C().globeLandCatalogFilms(id).filter(f=>periodMatch(f)&&matchesFacets(f)));return matchingCache.get(id);}
-// Lazy public CSV projection: exact credit key, including multiline source evidence.
+// Public record projection: exact credit key (filmmaker_id|film_id), including multiline source evidence.
 let publicRowsPromise=null,facetRowsPromise=null,publicationStatus='loading',facetFilter={language:'',form:'',length:''},matchingCache=new Map(),matchingStamp='',filtersInitialized=false;
 function parsePublicCSV(raw,required=['filmmaker_id','film_id']){
  const rows=[];let row=[],cell='',quoted=false;raw=raw.replace(/^\uFEFF/,'');
@@ -884,8 +884,35 @@ function parsePublicCSV(raw,required=['filmmaker_id','film_id']){
  const header=rows.shift()||[];if(!required.every(k=>header.includes(k)))throw Error('Unexpected public CSV schema');
  return rows.filter(r=>r.some(Boolean)).map(r=>{if(r.length!==header.length)throw Error('Public CSV column mismatch');return Object.fromEntries(header.map((k,i)=>[k,r[i]]));});
 }
+// The public record of each credit, made from the records the page already loads (atlas-data.js), with the
+// master's column names. The detailed CSV export is no longer published (13 Dec 2026): the master stays private.
+function bakedPublicRows(){
+ const F=window.ATLAS_FLAT||{records:[]},M=window.ATLAS_PROFILE_MEDIA||{},X=window.ATLAS_FILM_EXPLORATION||{},cat=A();
+ const j=v=>Array.isArray(v)?v.filter(x=>x!=null&&x!=='').join('; '):(v==null?'':String(v));
+ const detail=s=>[s?.type||'',s?.authority||'',s?.checkedOn||''].join(' | ').replace(/[ |]+$/,'');
+ const credits=new Map();for(const r of F.records)for(const f of r.films||[]){if(!credits.has(f.id))credits.set(f.id,[]);credits.get(f.id).push(r.id);}
+ const map=new Map();
+ for(const r of F.records){
+  const S=Array.isArray(r.sources)?r.sources:[];let lands='';
+  try{lands=(cat?.recordLandReferences?cat.recordLandReferences(r.id):[]).filter(l=>l&&l.id).map(l=>(l.name||'')+' ['+l.id+']').join('; ');}catch{}
+  const maker={filmmaker_id:r.id,name:r.name||'',aliases:j((r.aliases||[]).map(a=>typeof a==='string'?a:a?.name||'')),entity:r.entity||'',nation:r.nation||'',community:r.community||'',
+   affiliation_basis:r.affiliation||'',country_codes:j(r.countryCodes),country_basis:r.countryBasis||'',lands,status:r.status||'',review_status:r.auditStatus||'',maker_evidence:r.evidence||''};
+  for(let i=0;i<3;i++){maker['source_'+(i+1)+'_url']=S[i]?.url||'';maker['source_'+(i+1)+'_quote']=S[i]?.evidence||'';maker['source_'+(i+1)+'_detail']=S[i]?detail(S[i]):'';}
+  maker.more_sources=S.slice(3).map(s=>[s.url||'',s.evidence||'',detail(s)].join(' | ')).join('\n');
+  for(const f of (r.films||[]).length?r.films:[{}]){
+   const m=M[f.id]||{},w=X[f.id]?.links||[];
+   const row={...maker,film_id:f.id||'',title:f.title||'',year:f.year==null?'':String(f.year),credit:f.credit||'',medium:f.medium||'',runtime_min:f.runtimeMinutes==null?'':String(f.runtimeMinutes),
+    co_directed_with:j((credits.get(f.id)||[]).filter(x=>x!==r.id)),film_source:f.sourceURL||'',languages:j(f.languageLabels),language_codes:j(f.languageCodes),language_source:f.languageSource||'',language_note:f.languageNote||'',
+    themes:j((f.themes||[]).map(t=>typeof t==='string'?t:t?.term)),primary_theme:f.primaryTheme||'',form:f.weaveForm||'',length:({S:'Short',F:'Feature'})[f.weaveLength]||f.weaveLength||'',theme_source:f.themeSource||'',
+    image_url:m.image||'',image_original:m.originalImage||'',image_page:m.sourceURL||'',image_credit:m.publisher||'',image_kind:m.kind||'',image_rights:m.rightsStatus||''};
+   for(const n of [1,2]){const l=w[n-1];row['watch_'+n+'_label']=l?l.title||'':'';row['watch_'+n+'_url']=l?l.url||'':'';row['watch_'+n+'_note']=l?l.context||'':'';}
+   const k=r.id+'|'+(f.id||'');if(!map.has(k))map.set(k,[]);map.get(k).push(row);
+  }
+ }
+ return map;
+}
 function publicRows(){
- if(!publicRowsPromise)publicRowsPromise=fetch(new URL('data/atlas-published.csv',document.baseURI),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Public record unavailable');return r.text();}).then(parsePublicCSV).then(rows=>{const map=new Map();for(const row of rows){const k=row.filmmaker_id+'|'+row.film_id;if(!map.has(k))map.set(k,[]);map.get(k).push(row);}return map;}).catch(e=>{publicRowsPromise=null;throw e;});
+ if(!publicRowsPromise)publicRowsPromise=Promise.resolve().then(bakedPublicRows).catch(e=>{publicRowsPromise=null;throw e;});
  return publicRowsPromise;
 }
 const publicGroups={
@@ -948,8 +975,13 @@ function creditDetails(film,summaryContent=[]){
  });return d;
 }
 function exactFacet(film){return C().globeMetadata(film)||window.ATLAS_FACETS?.films?.[film.film]||{};}
+// Film tags (language, theme, form, length) from the copy the page already loads (ATLAS_FACETS).
 function facetRows(){
- if(!facetRowsPromise)facetRowsPromise=fetch(new URL('data/film-facets.csv',document.baseURI),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Facet CSV unavailable');return r.text();}).then(raw=>parsePublicCSV(raw,['film_id','field','value'])).catch(e=>{facetRowsPromise=null;throw e;});
+ if(!facetRowsPromise)facetRowsPromise=Promise.resolve().then(()=>{const rows=[];for(const [id,v] of Object.entries(window.ATLAS_FACETS?.films||{})){
+  for(const l of v.l||[])rows.push({film_id:id,field:'language',value:l});
+  for(const t of v.t||[])rows.push({film_id:id,field:'theme',value:t,basis:t===v.p?'primary theme':''});
+  if(v.f)rows.push({film_id:id,field:'form',value:v.f});if(v.n)rows.push({film_id:id,field:'length',value:v.n});}
+  return rows;}).catch(e=>{facetRowsPromise=null;throw e;});
  return facetRowsPromise;
 }
 function showPublicationStatus(){

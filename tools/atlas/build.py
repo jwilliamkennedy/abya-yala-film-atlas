@@ -7,7 +7,7 @@ usage: python3 tools/atlas/build.py <atlas folder> <reference state.json> [--che
   3. Builds the film tags (languages, themes, form, length) with tools/facets/build.py, which also rewrites the Languages and
      Themes pages and the tag downloads in beta/data.
   4. Writes beta/atlas-data.js (everything of ours in one file) and makes beta/index.html load it (tools/atlas/bake.py),
-     and beta/data/atlas-published.csv (the Published sheet without the machine columns).
+     (The detailed export beta/data/atlas-published.csv is no longer written: the master stays private.)
   5. Writes beta/ids-data.js: the former ids and the ids that replaced them (atlas/master/ids.csv), so old links and
      saved selections keep working (tools/atlas/ids.py)."""
 import csv, json, re, sys, copy, pathlib
@@ -45,6 +45,16 @@ def read_sheet(ws, cols_expected):
         if any(v not in (None, '') for v in d.values()):
             d['_row'] = n
             out.append(d)
+    return out
+
+def land_ids(cell):
+    """The land ids of a lands cell: one per "; " entry, the bracket at the end of the entry ("Name [ID]"). A bracket
+    inside a label ("Otoe-Missouria [Oklahoma]") is part of the label, not an id."""
+    out = []
+    for entry in split_list(cellnorm(cell)):
+        m = re.search(r'\[([^\[\]]+)\]\s*$', entry)
+        if m and m.group(1).strip() not in out:
+            out.append(m.group(1).strip())
     return out
 
 def film_tags(records, themes, families, published):
@@ -224,7 +234,7 @@ def build(path, state_path, check_only=False):
         if not orig or [cellnorm(x) for x in cells] != [cellnorm(x) for x in source_cells(base)]:
             _set_sources(rec, cells)
             stats['edited cells'] += bool(orig)
-        lands = re.findall(r'\[([^\]]+)\]', cellnorm(first.get('lands')))
+        lands = land_ids(first.get('lands'))
         if lands != (orig or {}).get('_lands', []):
             land_edits[mid] = lands
         # films
@@ -262,6 +272,7 @@ def build(path, state_path, check_only=False):
             labels = split_list(row.get('languages'))
             if labels:
                 f['languageLabels'] = labels
+                f['languageCodes'] = split_list(row.get('language_codes'))
                 f['languageSource'] = cellnorm(row.get('language_source'))
                 f['languageNote'] = cellnorm(row.get('language_note'))
             # image
@@ -333,22 +344,11 @@ def build(path, state_path, check_only=False):
                          owned['ATLAS_PROFILE_MEDIA'], state['countries'], theme_families)
     print(f'  watch: {nw} films, {ne} playable on the page')
     print(f'  former ids: {IDS.write_js(path, "beta/ids-data.js")} (beta/ids-data.js)')
-    out = pathlib.Path('beta/data/atlas-published.csv')
-    with open(out, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.writer(fh)
-        # the public download: the record and its sources, without research notes, audit notes, open questions or process fields
-        INTERNAL_COLS = {'maker_json', 'film_json', 'maker_notes', 'audit_note', 'open_questions', 'film_notes', 'film_checked',
-                         'image_basis', 'image_checked', 'country_source', 'credit_note'}
-        cols = [c for c in PUBLISHED_COLS if c not in INTERNAL_COLS]
-        w.writerow(cols)
-        for row in pub:
-            pub_row = dict(row)
-            c = cellnorm(row.get('credit'))
-            if ' — ' in c and bake.INTERNAL_WORDS.search(c.split(' — ', 1)[1]):
-                pub_row['credit'] = c.split(' — ', 1)[0]
-            if bake.INTERNAL_WORDS.search(cellnorm(row.get('language_note'))) or '.csv' in cellnorm(row.get('language_note')):
-                pub_row['language_note'] = ''
-            w.writerow([bake.neutral(cellnorm(pub_row.get(c))) for c in cols])
+    # The detailed export (every column, every source quote) is no longer written to the public site (13 Dec 2026): the
+    # master in the private research repository is the full record; the map reads its records from atlas-data.js.
+    old = pathlib.Path('beta/data/atlas-published.csv')
+    if old.exists():
+        old.unlink()
     print(' | '.join(f'{k} {v}' for k, v in stats.items()), '| land-link edits', len(land_edits), '|', sizes)
 
 if __name__ == '__main__':

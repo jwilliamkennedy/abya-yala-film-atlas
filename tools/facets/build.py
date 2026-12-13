@@ -4,9 +4,9 @@ Run by tools/atlas/build.py (the inputs come from the atlas master):
 usage: python3 tools/facets/build.py <records json> <beta dir> --themes <themes json> --js-out <path>
 Inputs  : the published records (languages from the workbook's language columns), the theme tags (workbook theme columns),
           tools/facets/languages_authority.csv (checked against Glottolog; the workbook's Lists sheet carries the same list).
-Outputs : beta/data/film-facets.csv   one row per film, field and value, with code, source and basis (long form)
-          beta/data/film-facets.json  the same as one document, with vocabularies and the language authority
-          beta/data/languages.csv     the language authority with film counts
+Outputs : beta/data/languages.csv     the language authority with film counts
+          (with --exports <dir>: film-facets.csv / .json, one row per film, field and value, with source and basis; not
+          published since 13 Dec 2026)
           the compact copy the map loads (filters and search), written to --js-out and folded into beta/atlas-data.js
           beta/languages.html, beta/themes.html   browse pages
 """
@@ -40,28 +40,6 @@ def split_langs(raw):
     raw = '; '.join(raw) if isinstance(raw, list) else str(raw or '')
     return [x.strip() for x in re.split(r'\s*[,;|]\s*|\s+and\s+', raw) if x.strip() and not SKIP.match(x.strip())]
 
-FILLED = {}
-for path in sorted(glob.glob(f'{ROOT}/languages/filled/*.csv')):
-    for row in csv.DictReader(open(path, encoding='utf-8-sig')):
-        if row.get('languages', '').strip() and row.get('language_source_url', '').strip():
-            FILLED[row['film_id']] = (row['languages'], row['language_source_url'].strip(), os.path.basename(path))
-
-def form_from_medium(m):
-    k = key(m)
-    if not k: return None
-    for pat, form in [(r'music video', 'Music Video'), (r'animat|stop motion|puppet', 'Animation'), (r'docufiction|hybrid|performance', 'Hybrid'),
-                      (r'experimental|video art|installation', 'Experimental'), (r'documentar|\bdoc\b', 'Documentary'),
-                      (r'narrative|dramatic|fiction|comedy|television film', 'Fiction')]:
-        if re.search(pat, k): return form
-    return None
-def length_from_medium(m):
-    k = key(m)
-    if re.search(r'series', k): return 'Series'
-    if re.search(r'mid length', k): return 'Mid-length'
-    if re.search(r'short|mini', k): return 'Short'
-    if re.search(r'feature', k): return 'Feature'
-    return None
-
 rows, films, lang_count, theme_count = [], {}, collections.Counter(), collections.Counter()
 exact = published_facets(json.load(open(OPT['--published'], encoding='utf-8'))) if '--published' in OPT else {}
 facet_conflicts = {fid: c for fid, (_, _, c) in exact.items() if c}
@@ -84,10 +62,8 @@ for r in P:
             raw, lsrc, basis = values['languages'], sources['languages'], 'recorded in Published'
         elif f.get('languageLabels'):  # the atlas master: the language store since 8 Nov 2026
             raw, lsrc, basis = f['languageLabels'], f.get('languageSource', ''), (f.get('languageNote') if f.get('languageNote') and not re.search(r'\.csv|fill\b|atlas\.xlsx|in the atlas', f.get('languageNote')) else 'recorded with the film')
-        elif fid in FILLED:
-            raw, lsrc, part = FILLED[fid]; basis = 'checked against the source page'
-        else:
-            raw, lsrc, basis = f.get('languages'), f.get('source', ''), 'recorded with the film'
+        else:  # no language in the master: none is shown (old-site language text is not a fact of the atlas)
+            raw, lsrc, basis = [], '', ''
         for name in (raw if 'languages' in values else split_langs(raw)):
             a = (next((v for v in AUTH if v['label'] == name), None) if 'languages' in values else ALIAS.get(key(name)))
             label = a['label'] if a else name
@@ -107,7 +83,7 @@ for r in P:
         for tag in tags:
             add('theme', tag, FAMILY.get(tag, ''), sources.get('themes', tsrc), 'tagged from a published synopsis' + ('; primary theme' if tag == e['primary_theme'] else ''))
             theme_count[tag] += 1
-        for field, legacy, normalize in [('form', form, form_from_medium), ('length', {'S':'Short','F':'Feature','M':'Mid-length'}.get(length,length), length_from_medium)]:
+        for field, legacy in [('form', form), ('length', {'S':'Short','F':'Feature','M':'Mid-length'}.get(length,length))]:
             if field in conflicts:
                 continue
             if field in values:
@@ -116,11 +92,7 @@ for r in P:
             elif legacy:
                 e[field] = legacy
                 add(field, legacy, '', tsrc, 'from the published synopsis')
-            else:
-                v = normalize(f.get('medium'))
-                if v:
-                    e[field] = v
-                    add(field, v, '', f.get('source', ''), f'normalised from the recorded form "{f.get("medium")}"')
+            # a blank form or length stays blank: it is not guessed from the free-text medium (13 Dec 2026)
         films[fid] = e
 
 # Published film IDs are authoritative; suspected duplicate titles require
@@ -137,9 +109,18 @@ if facet_conflicts:
 
 
 os.makedirs(f'{BETA}/data', exist_ok=True)
-cols = ['film_id', 'title', 'year', 'field', 'value', 'code', 'source_url', 'basis']
-with open(f'{BETA}/data/film-facets.csv', 'w', newline='', encoding='utf-8') as fh:
-    w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
+# The long-form tag exports (film-facets.csv / .json, with a source per value) are no longer published (13 Dec 2026):
+# the map reads the compact copy in atlas-data.js, and the sources stay in the private master. --exports <dir> writes them
+# for review elsewhere.
+EXPORTS = OPT.get('--exports')
+for old in ('film-facets.csv', 'film-facets.json'):
+    if os.path.exists(f'{BETA}/data/{old}'):
+        os.remove(f'{BETA}/data/{old}')
+if EXPORTS:
+    os.makedirs(EXPORTS, exist_ok=True)
+    cols = ['film_id', 'title', 'year', 'field', 'value', 'code', 'source_url', 'basis']
+    with open(f'{EXPORTS}/film-facets.csv', 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
 lang_rows = []
 for a in AUTH:
     lang_rows.append({**a, 'films': lang_count.get(a['label'], 0)})
@@ -155,7 +136,8 @@ doc = {'title': 'Indigenous Cinema Atlas · film facets', 'generated': TODAY, 'l
        'vocabularies': {'themes': T['families'], 'forms': ['Documentary', 'Fiction', 'Animation', 'Experimental', 'Hybrid', 'Music Video'],
                         'lengths': ['Short', 'Mid-length', 'Feature', 'Series']},
        'language_authority': {'source': 'Glottolog (glottolog-cldf, fetched ' + TODAY + ')', 'languages': lang_rows}, 'films': films}
-json.dump(doc, open(f'{BETA}/data/film-facets.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if EXPORTS:
+    json.dump(doc, open(f'{EXPORTS}/film-facets.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 compact = {fid: {k: v for k, v in {'l': [x['label'] for x in e['languages']], 't': e['themes'], 'p': e['primary_theme'], 'f': e['form'], 'n': e['length']}.items() if v}
            for fid, e in films.items()}
 auth = {a['label']: {'g': a['glottocode'], 'i': a['iso639_3'], 'm': a['match'], 'x': a['indigenous'] == 'yes'} for a in AUTH}

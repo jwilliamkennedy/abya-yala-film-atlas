@@ -159,6 +159,13 @@ PUBLISHED_COLS = [c for _, cols, _ in GROUPS for c in cols]
 QUEUE_COLS = [c[0] for c in QUEUE] + PUBLISHED_COLS
 WIDTH = {c[0]: c[1] for c in MAKER + [(a, b) for a, b in FILM] + [(a, b) for a, b, _ in IMAGE] + WATCH + MACHINE + QUEUE}
 
+# A co-directed film has one film_id and a credit row under each director (13 Dec 2026, data review step 3):
+#   FILM_FACT_COLS  facts of the film itself: the same on every credit row of a film_id. A correct row aimed at a film_id
+#                   writes them to every credit row of that film (one Queue row for all its directors).
+#   CREDIT_COLS     facts of one director's credit: a correct row writes them to the row of the filmmaker_id it names.
+CREDIT_COLS = ['film_id', 'credit', 'credit_note', 'co_directed_with', 'film_source', 'film_notes', 'film_checked']
+FILM_FACT_COLS = [c[0] for c in FILM if c[0] not in CREDIT_COLS] + [c[0] for c in IMAGE] + [c[0] for c in WATCH]
+
 ON_MAP = ['Map Ready', 'Discovery · credit supported', 'Discovery · directing credit sourced']
 LEAD_STATUSES = ['Discovery · review pending', 'Candidate', 'Verification Needed']
 QUEUE_ACTIONS = ['add filmmaker', 'add film', 'correct', 'remove', 'lead']

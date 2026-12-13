@@ -3,11 +3,14 @@
 usage: python3 tools/atlas/merge.py <atlas folder (CSV files; see atlasio.py)>
   queue_status "accepted" rows are applied, then marked "merged" (they stay in the Queue as the record of the change):
     add filmmaker / add film / lead   the row is appended to Published (a lead becomes published)
-    correct   queue_target = a film_id: that film's row takes the Queue row's cells;
+    correct   queue_target = a film_id: the film's facts (title, year, languages, themes, image, watch ...) go to every
+              credit row of that film, the credit's own columns (credit, credit_note, co_directed_with, film_source,
+              film_notes, film_checked) to the row of the filmmaker_id the Queue row names;
               queue_target = a filmmaker_id: the filmmaker columns of all their rows take the Queue row's values;
               a blank cell leaves the value unchanged, a cell that reads exactly "[clear]" empties it
     remove    the target rows leave Published and are copied back into the Queue (status "removed"): nothing is deleted;
               queue_target = a film_id with filmmaker_id set removes only that filmmaker's credit on the film
+language_codes is written from languages and the language list on every Published row (it is never typed).
 Machine columns of Published rows are kept, so unchanged values stay exact. Writes the Published fingerprint
 (atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step.
 Ids (once atlas/master/ids.csv exists; tools/atlas/ids.py): a former id in a Queue row is read as the id that replaced
@@ -74,6 +77,21 @@ def number_new(wp, wq, P, Q, table, fold):
                 ws.cell(x, M['co_directed_with']).value = nv
     return batch
 
+def language_codes(languages, look):
+    """The codes of a languages cell, from the language list (glottocode), in the same order; "—" for a language that
+    has no code yet. language_codes is never typed: the merge writes it from languages."""
+    return SEP.join((look.get(l) or '—') for l in split_list(languages))
+
+def fill_language_codes(wp, P, look):
+    """Write language_codes on every Published row from its languages (so the cell always agrees with the list)."""
+    n = 0
+    for pr in range(3, wp.max_row + 1):
+        want = language_codes(wp.cell(pr, P['languages']).value, look) or None
+        if (wp.cell(pr, P['language_codes']).value or None) != want:
+            wp.cell(pr, P['language_codes']).value = want
+            n += 1
+    return n
+
 def main(path):
     import build, check, atlasio
     wbv = atlasio.load(path)
@@ -133,12 +151,22 @@ def main(path):
             applied['added'] += 1
         elif a == 'correct':
             hit = False
+            # aimed at a film_id: the film's own facts go to every credit row of that film (all its directors), the
+            # credit's columns only to the row of the filmmaker_id the Queue row names. A row that moves its credit to
+            # another film_id changes only that credit.
+            qmid = str(qv(r, 'filmmaker_id') or '').strip()
+            moves = str(qv(r, 'film_id') or '').strip() not in ('', t)
             for pr in range(3, wp.max_row + 1):
                 fid, mid = wp.cell(pr, P['film_id']).value, wp.cell(pr, P['filmmaker_id']).value
-                if t == fid and str(mid) == str(qv(r, 'filmmaker_id') or mid):
-                    for c in film_cols:
-                        patch(pr, r, c)
-                    hit = True
+                if t == fid:
+                    own = not qmid or str(mid) == qmid
+                    if own:
+                        for c in CREDIT_COLS:
+                            patch(pr, r, c)
+                    if own or not moves:
+                        for c in FILM_FACT_COLS:
+                            patch(pr, r, c)
+                    hit = hit or own
                 if t == mid:
                     for c in maker_cols:
                         if c != 'filmmaker_id':
@@ -183,6 +211,7 @@ def main(path):
         wq.cell(n, Q['queue_target']).value = vals.get('film_id') or vals.get('filmmaker_id')
         wq.cell(n, Q['proposed_on']).value = today; wq.cell(n, Q['review_note']).value = f'Removed from Published {today}; restore by setting queue_action "lead" or "add film" and status "accepted".'
     wp.protection.sheet = True
+    fill_language_codes(wp, P, check.language_lookup(wb))
     # Fail before writing any file if the resulting graph introduces a conflict.
     def relation_pairs(records):
         from collections import defaultdict
