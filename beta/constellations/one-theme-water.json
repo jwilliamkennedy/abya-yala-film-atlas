@@ -11,13 +11,13 @@
   "items": [
    {
     "type": "film",
-    "record": "NEW-921ff74244e5",
-    "film": "NEW-921ff74244e5-WORK-1"
+    "record": "DIR-1737",
+    "film": "FILM-4206"
    },
    {
     "type": "film",
-    "record": "NEW-6d73018c2cfc",
-    "film": "NEW-6d73018c2cfc-WORK-5"
+    "record": "DIR-1685",
+    "film": "FILM-4152"
    },
    {
     "type": "film",
@@ -26,18 +26,18 @@
    },
    {
     "type": "film",
-    "record": "LEAD-20261011-012",
-    "film": "LEAD-20261011-012-QM2111e9"
+    "record": "DIR-0451",
+    "film": "FILM-0292"
    },
    {
     "type": "film",
-    "record": "LEAD-20261008-008",
-    "film": "REVIEWFILM-20261008-008-01"
+    "record": "DIR-0444",
+    "film": "FILM-0288"
    },
    {
     "type": "film",
-    "record": "NEW-c2f732e6e7d6",
-    "film": "NEW-c2f732e6e7d6-WORK-1"
+    "record": "DIR-1806",
+    "film": "FILM-4281"
    }
   ],
   "threads": [
@@ -47,12 +47,12 @@
     "description": "Films tagged Water from their published synopses.",
     "color": "star-bluewhite",
     "items": [
-     "film:NEW-921ff74244e5:NEW-921ff74244e5-WORK-1",
-     "film:NEW-6d73018c2cfc:NEW-6d73018c2cfc-WORK-5",
+     "film:DIR-1737:FILM-4206",
+     "film:DIR-1685:FILM-4152",
      "film:LEAD-20261008-004:REVIEWFILM-20261008-004-02",
-     "film:LEAD-20261011-012:LEAD-20261011-012-QM2111e9",
-     "film:LEAD-20261008-008:REVIEWFILM-20261008-008-01",
-     "film:NEW-c2f732e6e7d6:NEW-c2f732e6e7d6-WORK-1"
+     "film:DIR-0451:FILM-0292",
+     "film:DIR-0444:FILM-0288",
+     "film:DIR-1806:FILM-4281"
     ],
     "notes": {}
    }

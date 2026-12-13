@@ -9,14 +9,14 @@ try{(function(){
 (()=>{
  const groups=[
  ['FILM-0188','FILM-0189'],
- ['REVIEWFILM-20261008-001-01','REVIEWFILM-20261008-002-01'],
- ['REVIEWFILM-20261008-008-01','REVIEWFILM-20261008-009-01'],
- ['SA50-20261014-59f87a2e3ce5-WORK-01','SA50-20261014-0eb675abc594-WORK-01','SA50-20261014-3646d5d9be66-WORK-02'],
+ ['FILM-0284','REVIEWFILM-20261008-002-01'],
+ ['FILM-0288','REVIEWFILM-20261008-009-01'],
+ ['FILM-0330','SA50-20261014-0eb675abc594-WORK-01','SA50-20261014-3646d5d9be66-WORK-02'],
  ['SA50-20261014-6e4c85b67329-WORK-01','SA50-20261014-ebfdde5694a3-WORK-01','SAB2-20261014-a56923e1ac7e-WORK-01','SAB2-20261014-2bb01fb41c3a-WORK-01','SAB2-20261014-1c023b64bff0-WORK-01','SAB2-20261014-1578a82f9243-WORK-01'],
- ['SA50-20261014-3646d5d9be66-WORK-01','SA50-20261014-eee8df9ab785-WORK-01','SAB2-20261014-0aef6d0ac10e-WORK-01','SAB2-20261014-cc42652768df-WORK-01','SAB2-20261014-c9a2bcfd4699-WORK-01'],
- ['SA50-20261014-14e876264d18-WORK-01','SAB2-20261014-4af382f5d619-WORK-01'],
+ ['FILM-0327','SA50-20261014-eee8df9ab785-WORK-01','SAB2-20261014-0aef6d0ac10e-WORK-01','SAB2-20261014-cc42652768df-WORK-01','SAB2-20261014-c9a2bcfd4699-WORK-01'],
+ ['FILM-0321','SAB2-20261014-4af382f5d619-WORK-01'],
  ['SAB2-20261014-5b6dc34f3c55-WORK-01','SAB2-20261014-df9a2b0fb783-WORK-01'],
- ['SAB2-20261014-e3499178f69e-WORK-01','SAB2-20261014-bcdd867e2132-WORK-01']
+ ['SAB2-20261014-e3499178f69e-WORK-01','FILM-0371']
  ];
  const aliases=new Map(groups.flatMap(g=>g.map(id=>[id,g[0]])));
  const workKey=x=>{const id=x.film||x.f?.id||x.id;return aliases.get(id)||id;};
@@ -96,7 +96,7 @@ window.AtlasMapLabelLayout=(()=>{
 try{(function(){
 'use strict';
 // Additive credit correction; private master files are untouched.
-(()=>{const record='DIR-0216',film={id:'FILM-NUDO-MIXTECO-2021',title:'Nudo mixteco',year:2021,medium:'Feature',languages:null,notes:null,review:false,credit:'Director',sourceURL:'https://moreliafilmfest.com/realizadores/cruz-angeles',checkedOn:'2026-10-30',checkedFields:['title','director','year']};
+(()=>{const record='DIR-0216',film={id:'FILM-3884',title:'Nudo mixteco',year:2021,medium:'Feature',languages:null,notes:null,review:false,credit:'Director',sourceURL:'https://moreliafilmfest.com/realizadores/cruz-angeles',checkedOn:'2026-10-30',checkedFields:['title','director','year']};
  const pilot=window.ATLAS_PILOT_CATALOG;
  if(pilot&&!pilot.credits.some(c=>c.record===record&&c.film.id===film.id))pilot.credits.push({record,film});
  const catalog=window.ATLAS_COLLECTION_CATALOG;
@@ -145,7 +145,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-ece62656570c",
+    "record": "DIR-1879",
     "codes": [
       "GRL"
     ],
@@ -155,7 +155,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-797d6554404b",
+    "record": "DIR-1704",
     "codes": [
       "GTM"
     ],
@@ -165,7 +165,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-65d746d4dc9c",
+    "record": "DIR-1673",
     "codes": [
       "GTM"
     ],
@@ -175,7 +175,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-4a3766c88a25",
+    "record": "DIR-1614",
     "codes": [
       "MEX"
     ],
@@ -185,7 +185,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-ab671ab16445",
+    "record": "DIR-1773",
     "codes": [
       "MEX"
     ],
@@ -195,7 +195,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-e5a5fc385de7",
+    "record": "DIR-1864",
     "codes": [
       "MEX"
     ],
@@ -205,7 +205,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-5234fdc3fab5",
+    "record": "DIR-1629",
     "codes": [
       "MEX"
     ],
@@ -215,7 +215,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-94635ab3c837",
+    "record": "DIR-1741",
     "codes": [
       "MEX"
     ],
@@ -235,7 +235,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-910d2e1ea6f9",
+    "record": "DIR-1735",
     "codes": [
       "USA"
     ],
@@ -255,7 +255,7 @@ window.AtlasCountryReview=(()=>{
     "checkedOn": "2026-10-31"
   },
   {
-    "record": "NEW-5a7d1437fd07",
+    "record": "DIR-1646",
     "codes": [
       "CAN"
     ],
@@ -278,7 +278,7 @@ window.AtlasCatalogAudit61=(()=>{
  const data={
   "countryReviews": [
     {
-      "record": "NEW-e6c05f35e08e",
+      "record": "DIR-1868",
       "codes": [
         "USA"
       ],
@@ -298,7 +298,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "Self-profile identifies Kuskatan, El Salvador, and a filmmaking company in Toronto. Both country references are retained."
     },
     {
-      "record": "NEW-ec7f745e784a",
+      "record": "DIR-1878",
       "codes": [
         "CAN"
       ],
@@ -307,7 +307,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI locates Miranda Currie in Yellowknife, Northwest Territories."
     },
     {
-      "record": "NEW-8671d0c8d6ab",
+      "record": "DIR-1722",
       "codes": [
         "CAN"
       ],
@@ -316,7 +316,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI locates Peter Brass in Regina, Saskatchewan."
     },
     {
-      "record": "NEW-d9e2f69c6a40",
+      "record": "DIR-1838",
       "codes": [
         "CAN"
       ],
@@ -325,7 +325,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI lists Rachel Beaulieu in Winnipeg and describes her Manitoba work."
     },
     {
-      "record": "NEW-790b3156f35a",
+      "record": "DIR-1702",
       "codes": [
         "CAN"
       ],
@@ -334,7 +334,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI lists Steven Davies in Victoria, British Columbia; its biography supplies his full name."
     },
     {
-      "record": "NEW-7cb1fcf6d3ba",
+      "record": "DIR-1712",
       "codes": [
         "CAN"
       ],
@@ -352,7 +352,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI explicitly locates Kim Stadfeld in Toronto, Ontario."
     },
     {
-      "record": "NEW-9a693520a54d",
+      "record": "DIR-1752",
       "codes": [
         "CAN"
       ],
@@ -361,7 +361,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "NSI describes Jay Cardinal Villeneuve’s origin in northern Alberta and film work in Vancouver."
     },
     {
-      "record": "NEW-ea1a043758b3",
+      "record": "DIR-1869",
       "codes": [
         "USA"
       ],
@@ -394,7 +394,7 @@ window.AtlasCatalogAudit61=(()=>{
       "note": "Display Nahuát-Nonualco at the user’s request; self-source spelling is Nawat-Nonualco. No Mexican Nahua territorial link is assigned."
     },
     {
-      "record": "NEW-e6c05f35e08e",
+      "record": "DIR-1868",
       "set": {
         "identityDescription": "Indigenous Mexican-American"
       },
@@ -403,8 +403,8 @@ window.AtlasCatalogAudit61=(()=>{
   ],
   "filmPatches": [
     {
-      "record": "NEW-c46238144cea",
-      "film": "NEW-c46238144cea-WORK-1",
+      "record": "DIR-1809",
+      "film": "FILM-4284",
       "set": {
         "year": 2025,
         "medium": "Documentary Feature",
@@ -414,8 +414,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 13
     },
     {
-      "record": "NEW-6481dcf12002",
-      "film": "NEW-6481dcf12002-WORK-1",
+      "record": "DIR-1670",
+      "film": "FILM-4127",
       "set": {
         "year": 2026,
         "medium": "Music Video",
@@ -425,7 +425,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 14
     },
     {
-      "record": "NEW-1364b94d56f9",
+      "record": "DIR-1529",
       "film": "NEW-1364b94d56f9-WORK-1",
       "set": {
         "year": 2026,
@@ -436,8 +436,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 15
     },
     {
-      "record": "NEW-c74dcc05c3f0",
-      "film": "NEW-c74dcc05c3f0-WORK-1",
+      "record": "DIR-1813",
+      "film": "FILM-4288",
       "set": {
         "year": 2025,
         "medium": "Documentary Feature",
@@ -447,8 +447,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 16
     },
     {
-      "record": "NEW-b5c3aa388940",
-      "film": "NEW-b5c3aa388940-WORK-1",
+      "record": "DIR-1786",
+      "film": "FILM-4258",
       "set": {
         "year": 2025,
         "medium": "Documentary Short",
@@ -458,8 +458,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 17
     },
     {
-      "record": "NEW-7b37398372f9",
-      "film": "NEW-7b37398372f9-WORK-1",
+      "record": "DIR-1709",
+      "film": "FILM-4177",
       "set": {
         "year": 2025,
         "medium": "Documentary Feature",
@@ -469,8 +469,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 18
     },
     {
-      "record": "NEW-5ba881030fa8",
-      "film": "NEW-5ba881030fa8-WORK-1",
+      "record": "DIR-1651",
+      "film": "FILM-4106",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -480,8 +480,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 19
     },
     {
-      "record": "NEW-4b48761bbc57",
-      "film": "NEW-4b48761bbc57-WORK-1",
+      "record": "DIR-1616",
+      "film": "FILM-4063",
       "set": {
         "year": 2025,
         "medium": "Documentary Short",
@@ -491,8 +491,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 20
     },
     {
-      "record": "NEW-df0d54c464f8",
-      "film": "NEW-df0d54c464f8-WORK-1",
+      "record": "DIR-1849",
+      "film": "FILM-4334",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -502,7 +502,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 21
     },
     {
-      "record": "NEW-72d1f9f5e205",
+      "record": "DIR-1692",
       "film": "NEW-72d1f9f5e205-WORK-1",
       "set": {
         "year": 2025,
@@ -513,8 +513,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 21
     },
     {
-      "record": "NEW-473fa4602c6b",
-      "film": "NEW-473fa4602c6b-WORK-1",
+      "record": "DIR-1610",
+      "film": "FILM-4056",
       "set": {
         "year": 2025,
         "medium": "Documentary Feature",
@@ -524,8 +524,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 22
     },
     {
-      "record": "NEW-f64866092029",
-      "film": "NEW-f64866092029-WORK-1",
+      "record": "DIR-1896",
+      "film": "FILM-4385",
       "set": {
         "year": 2026,
         "medium": "Documentary Short",
@@ -535,8 +535,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 23
     },
     {
-      "record": "NEW-7c78fdbe16c7",
-      "film": "NEW-7c78fdbe16c7-WORK-1",
+      "record": "DIR-1711",
+      "film": "FILM-4180",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -546,8 +546,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 24
     },
     {
-      "record": "NEW-ff0e80bc0b40",
-      "film": "NEW-ff0e80bc0b40-WORK-1",
+      "record": "DIR-1911",
+      "film": "FILM-4404",
       "set": {
         "year": 2026,
         "medium": "Dramatic Short",
@@ -557,7 +557,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 25
     },
     {
-      "record": "NEW-49dd86e44af1",
+      "record": "DIR-1612",
       "film": "NEW-49dd86e44af1-WORK-1",
       "set": {
         "year": 2026,
@@ -568,8 +568,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 25
     },
     {
-      "record": "NEW-fbac80ee10db",
-      "film": "NEW-fbac80ee10db-WORK-1",
+      "record": "DIR-1905",
+      "film": "FILM-4396",
       "set": {
         "year": 2026,
         "medium": "Dramatic Short",
@@ -579,8 +579,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 26
     },
     {
-      "record": "NEW-938e5240b40b",
-      "film": "NEW-938e5240b40b-WORK-1",
+      "record": "DIR-1740",
+      "film": "FILM-4209",
       "set": {
         "year": 2026,
         "medium": "Dramatic Short",
@@ -612,8 +612,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 29
     },
     {
-      "record": "NEW-a0c5fd50f188",
-      "film": "NEW-a0c5fd50f188-WORK-1",
+      "record": "DIR-1759",
+      "film": "FILM-4230",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -623,8 +623,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 30
     },
     {
-      "record": "NEW-15d5f34b0dd7",
-      "film": "NEW-15d5f34b0dd7-WORK-1",
+      "record": "DIR-1533",
+      "film": "FILM-3973",
       "set": {
         "year": 2026,
         "medium": "Dramatic Short",
@@ -634,7 +634,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 31
     },
     {
-      "record": "NEW-206c1f8493c6",
+      "record": "DIR-1549",
       "film": "NEW-206c1f8493c6-WORK-1",
       "set": {
         "year": 2026,
@@ -645,7 +645,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 31
     },
     {
-      "record": "NEW-f63c5d67dd80",
+      "record": "DIR-1895",
       "film": "NEW-f63c5d67dd80-WORK-1",
       "set": {
         "year": 2025,
@@ -656,8 +656,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 32
     },
     {
-      "record": "NEW-9be87ea2f6c9",
-      "film": "NEW-9be87ea2f6c9-WORK-1",
+      "record": "DIR-1755",
+      "film": "FILM-4227",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -667,8 +667,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 33
     },
     {
-      "record": "NEW-39a09ddff30e",
-      "film": "NEW-39a09ddff30e-WORK-1",
+      "record": "DIR-1593",
+      "film": "FILM-4035",
       "set": {
         "year": 2024,
         "medium": "Dramatic Short",
@@ -678,8 +678,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 34
     },
     {
-      "record": "NEW-ea9c6fdc5105",
-      "film": "NEW-ea9c6fdc5105-WORK-1",
+      "record": "DIR-1871",
+      "film": "FILM-4356",
       "set": {
         "year": 2024,
         "medium": "Experimental Short",
@@ -689,8 +689,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 35
     },
     {
-      "record": "NEW-f31285b461ae",
-      "film": "NEW-f31285b461ae-WORK-1",
+      "record": "DIR-1888",
+      "film": "FILM-4375",
       "set": {
         "year": 2024,
         "medium": "Music Video",
@@ -700,8 +700,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 36
     },
     {
-      "record": "NEW-24d192d7169f",
-      "film": "NEW-24d192d7169f-WORK-1",
+      "record": "DIR-1555",
+      "film": "FILM-3995",
       "set": {
         "year": 2024,
         "medium": "Documentary Short",
@@ -711,8 +711,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 37
     },
     {
-      "record": "NEW-da58b683f110",
-      "film": "NEW-da58b683f110-WORK-1",
+      "record": "DIR-1839",
+      "film": "FILM-4315",
       "set": {
         "year": 2025,
         "medium": "Documentary Feature",
@@ -722,8 +722,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 38
     },
     {
-      "record": "NEW-a26382b65f7e",
-      "film": "NEW-a26382b65f7e-WORK-1",
+      "record": "DIR-1764",
+      "film": "FILM-4234",
       "set": {
         "year": 2024,
         "medium": "Experimental Feature",
@@ -744,8 +744,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 40
     },
     {
-      "record": "NEW-2f13bf985833",
-      "film": "NEW-2f13bf985833-WORK-1",
+      "record": "DIR-1572",
+      "film": "FILM-4016",
       "set": {
         "year": 2023,
         "medium": "Dramatic Mid-Length",
@@ -755,7 +755,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 41
     },
     {
-      "record": "NEW-90a93a6d6b54",
+      "record": "DIR-1734",
       "film": "NEW-90a93a6d6b54-WORK-1",
       "set": {
         "year": 2024,
@@ -766,8 +766,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 42
     },
     {
-      "record": "NEW-86d0a18ee535",
-      "film": "NEW-86d0a18ee535-WORK-1",
+      "record": "DIR-1723",
+      "film": "FILM-4190",
       "set": {
         "year": 2024,
         "medium": "Experimental Short",
@@ -777,8 +777,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 43
     },
     {
-      "record": "NEW-4debd18cb5d1",
-      "film": "NEW-4debd18cb5d1-WORK-1",
+      "record": "DIR-1620",
+      "film": "FILM-4073",
       "set": {
         "year": 2024,
         "medium": "Documentary Short",
@@ -788,8 +788,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 44
     },
     {
-      "record": "NEW-11d1a00b41b7",
-      "film": "NEW-11d1a00b41b7-WORK-1",
+      "record": "DIR-1525",
+      "film": "FILM-3963",
       "set": {
         "year": 2024,
         "medium": "Dramatic Short",
@@ -799,8 +799,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 45
     },
     {
-      "record": "NEW-d4f5a65b029e",
-      "film": "NEW-d4f5a65b029e-WORK-1",
+      "record": "DIR-1829",
+      "film": "FILM-4303",
       "set": {
         "year": 2024,
         "medium": "Dramatic Short",
@@ -810,8 +810,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 46
     },
     {
-      "record": "NEW-ba0e237dc98a",
-      "film": "NEW-ba0e237dc98a-WORK-1",
+      "record": "DIR-1792",
+      "film": "FILM-4265",
       "set": {
         "year": 2025,
         "medium": "Dramatic Short",
@@ -821,8 +821,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 47
     },
     {
-      "record": "NEW-1567e52b3a80",
-      "film": "NEW-1567e52b3a80-WORK-1",
+      "record": "DIR-1532",
+      "film": "FILM-3972",
       "set": {
         "year": 2024,
         "medium": "Dramatic Short",
@@ -832,8 +832,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 48
     },
     {
-      "record": "NEW-315f602c7b8a",
-      "film": "NEW-315f602c7b8a-WORK-1",
+      "record": "DIR-1574",
+      "film": "FILM-4018",
       "set": {
         "year": 2025,
         "medium": "Documentary Short",
@@ -843,8 +843,8 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 49
     },
     {
-      "record": "NEW-32b9da7d3995",
-      "film": "NEW-32b9da7d3995-WORK-1",
+      "record": "DIR-1579",
+      "film": "FILM-4022",
       "set": {
         "year": 2025,
         "medium": "Documentary Short",
@@ -854,7 +854,7 @@ window.AtlasCatalogAudit61=(()=>{
       "finding": 50
     },
     {
-      "record": "NEW-e6c05f35e08e",
+      "record": "DIR-1868",
       "film": "NEW-e6c05f35e08e-WORK-1",
       "set": {
         "title": "AND THE KIDS SAY",
@@ -868,37 +868,37 @@ window.AtlasCatalogAudit61=(()=>{
   ],
   "workGroups": [
     [
-      "NEW-902ec5c62298-WORK-1",
+      "FILM-4203",
       "NEW-1364b94d56f9-WORK-1"
     ],
     [
-      "NEW-df0d54c464f8-WORK-1",
+      "FILM-4334",
       "NEW-72d1f9f5e205-WORK-1"
     ],
     [
-      "NEW-ff0e80bc0b40-WORK-1",
+      "FILM-4404",
       "NEW-49dd86e44af1-WORK-1"
     ],
     [
       "NEW-514e349bd362-WORK-1",
-      "NEW-a0c5fd50f188-WORK-1"
+      "FILM-4230"
     ],
     [
-      "NEW-15d5f34b0dd7-WORK-1",
+      "FILM-3973",
       "NEW-206c1f8493c6-WORK-1"
     ],
     [
-      "NEW-d2ab78a4b919-WORK-1",
+      "FILM-4301",
       "NEW-f63c5d67dd80-WORK-1"
     ]
   ],
   "edgeExclusions": [
     {
-      "record": "NEW-e6c05f35e08e",
+      "record": "DIR-1868",
       "land": "LAND-33889"
     },
     {
-      "record": "NEW-e6c05f35e08e",
+      "record": "DIR-1868",
       "land": "LAND-36658"
     }
   ]

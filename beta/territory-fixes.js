@@ -25,7 +25,7 @@
  const existing=idx.edges||[];
  // The old crossindex linked Puhipau's collective Nā Maka o ka ʻĀina to the
  // unrelated Maká people of South America by a substring. Remove only that edge.
- const edges=existing.filter(e=>!(e.record==='NEW-c2f1143331bb'&&e.land==='LAND-33208'&&e.match==='maka'))
+ const edges=existing.filter(e=>!(e.record==='DIR-1805'&&e.land==='LAND-33208'&&e.match==='maka'))
   .map(e=>aliases.has(e.land)?{...e,land:canonical}:e);
  const linked=new Set(edges.filter(e=>e.land===canonical).map(e=>e.record));
  for(const rec of records){

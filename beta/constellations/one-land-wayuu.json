@@ -12,37 +12,37 @@
    {
     "type": "film",
     "record": "DIR-0182",
-    "film": "Q20261112-11-F4"
+    "film": "FILM-0709"
    },
    {
     "type": "film",
     "record": "DIR-0187",
-    "film": "FILM-B25B-20"
+    "film": "FILM-3880"
    },
    {
     "type": "film",
-    "record": "NEW-0031c6469e76",
-    "film": "NEW-0031c6469e76-WORK-1"
+    "record": "DIR-1499",
+    "film": "FILM-3929"
    },
    {
     "type": "film",
     "record": "DIR-0183",
-    "film": "BETA30B-20261107-F01"
+    "film": "FILM-0497"
    },
    {
     "type": "film",
     "record": "DIR-0193",
-    "film": "DIR-0193-F1"
+    "film": "FILM-3729"
    },
    {
     "type": "film",
-    "record": "SA50-20261014-14e876264d18",
-    "film": "SA50-20261014-14e876264d18-WORK-01"
+    "record": "DIR-0470",
+    "film": "FILM-0321"
    },
    {
     "type": "film",
     "record": "DIR-0184",
-    "film": "DIR-0184-QMb170d7"
+    "film": "FILM-3721"
    },
    {
     "type": "film",
@@ -57,13 +57,13 @@
     "description": "The most recent film by each of eight filmmakers with a mapped reference to Wayúu land.",
     "color": "star-blue",
     "items": [
-     "film:DIR-0182:Q20261112-11-F4",
-     "film:DIR-0187:FILM-B25B-20",
-     "film:NEW-0031c6469e76:NEW-0031c6469e76-WORK-1",
-     "film:DIR-0183:BETA30B-20261107-F01",
-     "film:DIR-0193:DIR-0193-F1",
-     "film:SA50-20261014-14e876264d18:SA50-20261014-14e876264d18-WORK-01",
-     "film:DIR-0184:DIR-0184-QMb170d7",
+     "film:DIR-0182:FILM-0709",
+     "film:DIR-0187:FILM-3880",
+     "film:DIR-1499:FILM-3929",
+     "film:DIR-0183:FILM-0497",
+     "film:DIR-0193:FILM-3729",
+     "film:DIR-0470:FILM-0321",
+     "film:DIR-0184:FILM-3721",
      "film:SAB2-20261014-f1d1b424934d:SAB2-20261014-f1d1b424934d-WORK-01"
     ],
     "notes": {}
@@ -71,13 +71,13 @@
   ],
   "links": [],
   "pins": {
-   "film:DIR-0182:Q20261112-11-F4": "LAND-35837",
-   "film:DIR-0187:FILM-B25B-20": "LAND-35837",
-   "film:NEW-0031c6469e76:NEW-0031c6469e76-WORK-1": "LAND-35837",
-   "film:DIR-0183:BETA30B-20261107-F01": "LAND-35837",
-   "film:DIR-0193:DIR-0193-F1": "LAND-35837",
-   "film:SA50-20261014-14e876264d18:SA50-20261014-14e876264d18-WORK-01": "LAND-35837",
-   "film:DIR-0184:DIR-0184-QMb170d7": "LAND-35837",
+   "film:DIR-0182:FILM-0709": "LAND-35837",
+   "film:DIR-0187:FILM-3880": "LAND-35837",
+   "film:DIR-1499:FILM-3929": "LAND-35837",
+   "film:DIR-0183:FILM-0497": "LAND-35837",
+   "film:DIR-0193:FILM-3729": "LAND-35837",
+   "film:DIR-0470:FILM-0321": "LAND-35837",
+   "film:DIR-0184:FILM-3721": "LAND-35837",
    "film:SAB2-20261014-f1d1b424934d:SAB2-20261014-f1d1b424934d-WORK-01": "LAND-35837"
   }
  }

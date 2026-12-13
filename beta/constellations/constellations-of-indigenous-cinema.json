@@ -12,22 +12,22 @@
    {
     "type": "film",
     "record": "DIR-0307",
-    "film": "PILOT-43-island-weights"
+    "film": "FILM-4411"
    },
    {
     "type": "film",
     "record": "DIR-0307",
-    "film": "PILOT-43-fainting-spells"
+    "film": "FILM-4410"
    },
    {
     "type": "film",
     "record": "DIR-0307",
-    "film": "PILOT-43-kicking-clouds"
+    "film": "FILM-4412"
    },
    {
     "type": "film",
     "record": "DIR-0247",
-    "film": "PILOT-43-mama"
+    "film": "FILM-4413"
    },
    {
     "type": "film",
@@ -46,8 +46,8 @@
    },
    {
     "type": "film",
-    "record": "SAB2-20261014-2501b24c169e",
-    "film": "SAB2-20261014-2501b24c169e-WORK-01"
+    "record": "DIR-0496",
+    "film": "FILM-0360"
    }
   ],
   "threads": [
@@ -57,12 +57,12 @@
     "description": "Films that make and remake stories of origin.",
     "color": "maize",
     "items": [
-     "film:DIR-0307:PILOT-43-island-weights",
-     "film:DIR-0307:PILOT-43-fainting-spells"
+     "film:DIR-0307:FILM-4411",
+     "film:DIR-0307:FILM-4410"
     ],
     "notes": {
-     "film:DIR-0307:PILOT-43-island-weights": "Draws on a Ho-Chunk creation story.",
-     "film:DIR-0307:PILOT-43-fainting-spells": "Imagines a myth around Xąwįska."
+     "film:DIR-0307:FILM-4411": "Draws on a Ho-Chunk creation story.",
+     "film:DIR-0307:FILM-4410": "Imagines a myth around Xąwįska."
     }
    },
    {
@@ -71,12 +71,12 @@
     "description": "Intergenerational voice and family dialogue.",
     "color": "indigo",
     "items": [
-     "film:DIR-0307:PILOT-43-kicking-clouds",
-     "film:DIR-0247:PILOT-43-mama"
+     "film:DIR-0307:FILM-4412",
+     "film:DIR-0247:FILM-4413"
     ],
     "notes": {
-     "film:DIR-0307:PILOT-43-kicking-clouds": "Intergenerational voice.",
-     "film:DIR-0247:PILOT-43-mama": "Family dialogue."
+     "film:DIR-0307:FILM-4412": "Intergenerational voice.",
+     "film:DIR-0247:FILM-4413": "Family dialogue."
     }
    },
    {
@@ -88,21 +88,21 @@
      "film:DIR-0059:FILM-0247",
      "film:DIR-0103:FILM-0079",
      "film:DIR-0173:FILM-0113",
-     "film:SAB2-20261014-2501b24c169e:SAB2-20261014-2501b24c169e-WORK-01"
+     "film:DIR-0496:FILM-0360"
     ],
     "notes": {
      "film:DIR-0059:FILM-0247": "Inside the 1990 Kanehsatà:ke resistance.",
      "film:DIR-0103:FILM-0079": "Wet’suwet’en land defense, filmed from within.",
      "film:DIR-0173:FILM-0113": "Punalka: el Alto Bío-Bío (1995), in Mapudungun, made with the Mapuche communication group Lulul Mawidha.",
-     "film:SAB2-20261014-2501b24c169e:SAB2-20261014-2501b24c169e-WORK-01": "Mapuche life and territory in Wallmapu."
+     "film:DIR-0496:FILM-0360": "Mapuche life and territory in Wallmapu."
     }
    }
   ],
   "links": [
    {
     "id": "dd0eeddc-74b0-4976-b5c6-661fe6d7cafe",
-    "source": "film:DIR-0307:PILOT-43-island-weights",
-    "target": "film:DIR-0307:PILOT-43-fainting-spells",
+    "source": "film:DIR-0307:FILM-4411",
+    "target": "film:DIR-0307:FILM-4410",
     "label": "story-making",
     "note": "The first draws on a Ho-Chunk creation story; the second imagines a myth around Xąwįska.",
     "kind": "interpretation",
@@ -110,8 +110,8 @@
    },
    {
     "id": "b500c746-fd82-4903-9ef7-5c2c723385c8",
-    "source": "film:DIR-0307:PILOT-43-kicking-clouds",
-    "target": "film:DIR-0247:PILOT-43-mama",
+    "source": "film:DIR-0307:FILM-4412",
+    "target": "film:DIR-0247:FILM-4413",
     "label": "remembrance",
     "note": "From Hopinka’s Kicking the Clouds toward Xun Sero’s Mamá, through intergenerational voice and family dialogue.",
     "kind": "interpretation",
@@ -138,7 +138,7 @@
    {
     "id": "6821d1b8-8a1d-4ca4-9ec9-5d9326fd3f5b",
     "source": "film:DIR-0173:FILM-0113",
-    "target": "film:SAB2-20261014-2501b24c169e:SAB2-20261014-2501b24c169e-WORK-01",
+    "target": "film:DIR-0496:FILM-0360",
     "label": "shares land",
     "note": "Both films are made with Mapuche communities in Wallmapu.",
     "kind": "interpretation",
