@@ -11,7 +11,7 @@ import os, re, sys
 LIMIT = 950 * 1024
 ALLOWED = {
     '.': {'atlas', 'archive', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
-    'atlas': {'master', 'queue', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md'},
+    'atlas': {'master', 'queue', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md', 'DATA.md'},
     'atlas/legacy': {'published-json.csv', 'queue-json.csv', 'snapshot-2026-11-08.json', 'README.md'},
     '.github': {'workflows', 'atlas'},
     '.github/workflows': {'queue-check.yml', 'publish-beta.yml', 'leads-verify.yml', 'pages-fetch.yml', 'queue-push.yml'},

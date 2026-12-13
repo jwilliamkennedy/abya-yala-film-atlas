@@ -1,12 +1,11 @@
-"""The atlas (master and Queue CSV files; the atlas.xlsx download): the columns, how each cell is written from a record, and how it is read back.
+"""The atlas's columns, shared by every tool: how each cell is written from a record and read back.
 
-Design (agreed 8 Nov 2026): one row per film credit; a filmmaker's columns repeat on each of their rows and must
-agree (filmmaker_id is the key). A filmmaker with no films has one row with the film columns blank.
-Sheets: Published (what the beta shows), Queue (proposals: intake writes only here), Lists (hidden: vocabularies).
-
-Exact round trip: the hidden machine columns keep the original record / film as JSON. When a cell still shows
-what the original renders to, the original value is kept unchanged; when a cell was edited (or the row is new),
-the cell is parsed. So nothing is lost and every visible cell is editable."""
+The atlas is CSV in the private research repository (atlas/master, atlas/queue; every file and column is described in
+its atlas/DATA.md). One row per film credit; a filmmaker's columns repeat on each of their rows and must agree
+(filmmaker_id is the key); a film's facts repeat on each director's row and should agree (FILM_FACT_COLS).
+The tools still hold it in memory as three sheets: Published (the master), Queue and Lists (vocabularies).
+Until the legacy files are retired, maker_json / film_json (atlas/legacy) keep the old site's record: where a cell
+still shows what that record renders to, the old value is kept; an edited cell or a new row is read from the cell."""
 import json, re
 
 SEP = '; '        # lists inside a cell
