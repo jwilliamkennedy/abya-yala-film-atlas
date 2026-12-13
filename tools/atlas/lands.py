@@ -353,6 +353,19 @@ SUPPLIED = ('ATLAS_NAMES_DATA', 'ATLAS_RESEARCH_ADDITIONS', 'ATLAS_SOUTH_AMERICA
 def apply_globals(globals_, table):
     """Write the table's name, aliases, kind and notes into the land names and batch lands (in place). Returns changes."""
     n = 0
+    # a NAME- entry new to the table (13 Dec 2026, e.g. the Nahua umbrella NAME-172) joins the land names, so the card
+    # shows it; it has no geography
+    names = globals_.get('ATLAS_NAMES_DATA')
+    if isinstance(names, dict) and isinstance(names.get('records'), list):
+        have = {rec.get('id') for rec in names['records']}
+        for i, r in table.items():
+            if i.startswith('NAME-') and i not in have and r['shown'] != 'held':
+                region = 'Mexico and Mesoamerica' if 'MEX' in r['country_codes'] else ''
+                names['records'].append({'region': region, 'name': r['name'],
+                                         'usage': {'People': 'People / nation', 'Land': 'Land', 'Language': 'Language'}.get(r['kind'], r['kind']),
+                                         'context': r['name_note'], 'id': i, 'geometry': None, 'source': r['name_source'],
+                                         'sourceURL': r['name_source_url'], 'aliases': split_list(r['aliases'])})
+                n += 1
     for g in SUPPLIED:
         v = globals_.get(g) or {}
         for rec in v.get('records' if g == 'ATLAS_NAMES_DATA' else 'lands') or []:
