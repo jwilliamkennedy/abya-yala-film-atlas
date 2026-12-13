@@ -6,7 +6,7 @@ its atlas/DATA.md). One row per film credit; a filmmaker's columns repeat on eac
 The tools still hold it in memory as three sheets: Published (the master), Queue and Lists (vocabularies).
 Until the legacy files are retired, maker_json / film_json (atlas/legacy) keep the old site's record: where a cell
 still shows what that record renders to, the old value is kept; an edited cell or a new row is read from the cell."""
-import json, re, unicodedata
+import csv, json, os, re, unicodedata
 
 SEP = '; '        # lists inside a cell
 FSEP = ' | '      # fields inside one source / question / watch entry
@@ -226,4 +226,75 @@ WATCH_RE = re.compile(r'watch|full film|stream|viewing|ver pel[ií]cula|ver film
 NOT_WATCH_RE = re.compile(r'trailer|teaser|preview|tráiler', re.I)
 # ... and the same test as the filmmaker pages apply it (JavaScript, in the page export)
 PAGE_WATCH_JS, PAGE_NOT_WATCH_JS = r'/watch|full film|stream|viewing|ver pelicula|ver filme/i', r'/trailer|teaser|preview/i'
+
+# ---------------- vocabularies: atlas/master/lists/, one file per list (13 Dec 2026, data review step 4) ----------------
+# Each file has a header and one row per value, so pairs (theme and family, language and codes, country code and name)
+# can no longer slip. They change by hand (John or Claude), not through the Queue. The tools still see them as the old
+# Lists sheet (one column per list, in the old order), which lists_rows() rebuilds; without lists/ it reads lists.csv.
+LISTS_DIR = 'lists'
+LIST_FILE = re.compile(r'^([a-z]+(-[a-z]+)*\.csv|README\.md)$')
+# old Lists column -> (file, column in the file, filter on another column or None)
+LISTS_SHEET = [
+    ('status (Published)', 'statuses.csv', 'value', ('kind', 'published')),
+    ('status (Queue leads)', 'statuses.csv', 'value', ('kind', 'lead')),
+    ('entity', 'entities.csv', 'value', None),
+    ('queue_action', 'queue-actions.csv', 'value', None),
+    ('queue_status', 'queue-statuses.csv', 'value', None),
+    ('form', 'forms.csv', 'value', None),
+    ('length', 'lengths.csv', 'value', None),
+    ('theme', 'themes.csv', 'theme', None),
+    ('theme family', 'themes.csv', 'family', None),
+    ('language', 'languages.csv', 'label', None),
+    ('glottocode', 'languages.csv', 'glottocode', None),
+    ('iso639_3', 'languages.csv', 'iso639_3', None),
+    ('language indigenous', 'languages.csv', 'indigenous', None),
+    ('country code', 'countries.csv', 'code', None),
+    ('country name', 'countries.csv', 'name', None),
+    ('credit role', 'credit-roles.csv', 'value', None),
+    ('affiliation basis', 'affiliation-bases.csv', 'value', None),
+    ('country basis', 'country-bases.csv', 'value', None),
+    ('review status', 'review-statuses.csv', 'value', None),
+]
+
+def lists_dir(atlas):
+    d = os.path.join(atlas, 'master', LISTS_DIR)
+    return d if os.path.isdir(d) else None
+
+def read_list(atlas, name):
+    """One vocabulary file as a list of dicts (rows in file order)."""
+    with open(os.path.join(atlas, 'master', LISTS_DIR, name), encoding='utf-8-sig', newline='') as fh:
+        return [{k: (v or '').strip() for k, v in r.items()} for r in csv.DictReader(fh)]
+
+def lists_rows(atlas):
+    """The old Lists sheet as rows (header first): from atlas/master/lists/ when it exists, else atlas/master/lists.csv."""
+    d = lists_dir(atlas)
+    if not d:
+        with open(os.path.join(atlas, 'master', 'lists.csv'), encoding='utf-8', newline='') as fh:
+            return list(csv.reader(fh))
+    cols, cache = [], {}
+    for head, f, col, where in LISTS_SHEET:
+        rows = cache.setdefault(f, read_list(atlas, f))
+        cols.append([head] + [r[col] for r in rows if not where or r.get(where[0]) == where[1]])
+    n = max(len(c) for c in cols)
+    return [[c[i] if i < len(c) else '' for c in cols] for i in range(n)]
+
+def countries(atlas):
+    """Countries as the build uses them (code, name, region, coordinates [lon, lat], iso, scope, coverage, note)."""
+    out = []
+    for r in read_list(atlas, 'countries.csv'):
+        c = {'code': r['code'], 'name': r['name'], 'region': r['region'],
+             'coordinates': [json.loads(r['lon']), json.loads(r['lat'])], 'iso': r['iso']}
+        c.update({k: r[k] for k in ('scope', 'coverage', 'note')})
+        out.append(c)
+    return out
+
+def theme_families(atlas):
+    """{family: [themes]} in the order the site shows them (file order)."""
+    fam = {}
+    for r in read_list(atlas, 'themes.csv'):
+        fam.setdefault(r['family'], []).append(r['theme'])
+    return fam
+
+def languages_path(atlas):
+    return os.path.join(atlas, 'master', LISTS_DIR, 'languages.csv')
 

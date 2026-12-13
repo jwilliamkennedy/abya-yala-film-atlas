@@ -14,7 +14,8 @@ import csv, json, re, sys, copy, pathlib
 from openpyxl import load_workbook
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
-from schema import _set_sources
+from schema import _set_sources, lists_dir, languages_path, countries as lists_countries, theme_families as lists_theme_families
+COUNTRIES, LANGUAGES = [], None
 import bake, check
 import ids as IDS
 
@@ -73,7 +74,8 @@ def film_tags(records, themes, families, published):
         json.dump([{k: cellnorm(row.get(k)) for k in fields} for row in published if row.get('film_id')], open(f'{d}/published.json', 'w', encoding='utf-8'), ensure_ascii=False)
         here = os.path.dirname(os.path.abspath(__file__))
         out = subprocess.run([sys.executable, os.path.join(here, '..', 'facets', 'build.py'), f'{d}/pub.json', 'beta', '--themes', f'{d}/themes.json',
-                              '--js-out', f'{d}/facets.js', '--published', f'{d}/published.json'], capture_output=True, text=True)
+                              '--js-out', f'{d}/facets.js', '--published', f'{d}/published.json'] + (['--languages', LANGUAGES] if LANGUAGES else []),
+                             capture_output=True, text=True)
         if out.returncode:
             raise SystemExit('film tags failed:\n' + out.stderr[-2000:])
         print(' ', out.stdout.strip().splitlines()[-1])
@@ -193,6 +195,9 @@ def build(path, state_path, check_only=False):
     if check_only:
         print('workbook check passed:', len(pub), 'Published rows')
         return
+    # countries and theme families: atlas/master/lists/ (13 Dec 2026), else the frozen snapshot as before
+    global COUNTRIES
+    COUNTRIES = lists_countries(path) if lists_dir(path) else state['countries']
     fam = {}
     wl = wb['Lists']
     lists = {c[0].value: [x.value for x in c[1:] if x.value is not None] for c in wl.iter_cols()}
@@ -226,7 +231,7 @@ def build(path, state_path, check_only=False):
         if orig is None or rec.get('name') != orig.get('name'):
             rec['director'] = rec['name']
         if orig is None or rec.get('countryCodes') != orig.get('countryCodes'):
-            names = {c['code']: c['name'] for c in state['countries']}
+            names = {c['code']: c['name'] for c in COUNTRIES}
             rec['countryName'] = names.get(rec['country'], '') if rec.get('country') else 'Unassigned'
         scols = [c[0] for c in MAKER if c[0].startswith('source_') or c[0] == 'more_sources']
         cells = [first.get(c) for c in scols]
@@ -329,18 +334,22 @@ def build(path, state_path, check_only=False):
                 if (rid, l) not in have:
                     edges.append({'record': rid, 'land': l, 'basis': 'atlas.xlsx', 'method': 'Land link entered in the Published sheet of atlas.xlsx.', 'status': 'provisional'})
     all_ids = [r['id'] for r in state['records']] + [f['id'] for r in state['records'] for f in r['films']]
-    # Theme families: the snapshot's order, plus any theme the Lists sheet adds later, placed in its Lists family
-    # (Transborder Indigeneity joined Sovereignty and Politics on 9 Dec 2026, after Displacement and Migration).
-    theme_families = {k: list(v) for k, v in state['globals'].get('ATLAS_THEMES_1103', {}).get('families', {}).items()}
-    known = {t for ts in theme_families.values() for t in ts}
-    for t, f in fam.items():
-        if t and f and t not in known:
-            ts = theme_families.setdefault(f, [])
-            ts.insert(ts.index('Displacement and Migration') + 1 if 'Displacement and Migration' in ts else len(ts), t)
+    if lists_dir(path):   # atlas/master/lists/themes.csv: the themes in the order the site shows them, with their family
+        theme_families = lists_theme_families(path)
+    else:                 # the snapshot's order, plus any theme lists.csv added later, placed in its family
+        theme_families = {k: list(v) for k, v in state['globals'].get('ATLAS_THEMES_1103', {}).get('families', {}).items()}
+        known = {t for ts in theme_families.values() for t in ts}
+        for t, f in fam.items():
+            if t and f and t not in known:
+                ts = theme_families.setdefault(f, [])
+                ts.insert(ts.index('Displacement and Migration') + 1 if 'Displacement and Migration' in ts else len(ts), t)
+    global LANGUAGES
+    LANGUAGES = languages_path(path) if lists_dir(path) else None
     facets = film_tags(records, owned['ATLAS_THEMES_1103'], theme_families, pub)
-    sizes = bake.write(records, state['countries'], state['meta'], owned, state['globals'], edges=edges, all_ids=all_ids, facets=facets)
+    sizes = bake.write(records, COUNTRIES, state['meta'], owned, state['globals'], edges=edges, all_ids=all_ids, facets=facets,
+                       theme_families=theme_families)
     nw, ne = watch_index(records, {**{k: v for k, v in state['globals'].get('ATLAS_FILM_EXPLORATION', {}).items()}, **owned['ATLAS_FILM_EXPLORATION']}, facets,
-                         owned['ATLAS_PROFILE_MEDIA'], state['countries'], theme_families)
+                         owned['ATLAS_PROFILE_MEDIA'], COUNTRIES, theme_families)
     print(f'  watch: {nw} films, {ne} playable on the page')
     print(f'  former ids: {IDS.write_js(path, "beta/ids-data.js")} (beta/ids-data.js)')
     # The detailed export (every column, every source quote) is no longer written to the public site (13 Dec 2026): the

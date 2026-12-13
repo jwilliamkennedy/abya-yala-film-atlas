@@ -30,7 +30,8 @@ else:
     i = s.index('window.ATLAS_THEMES_1103=') + len('window.ATLAS_THEMES_1103='); T, _ = json.JSONDecoder().raw_decode(s[i:])
 FAMILY = {t: fam for fam, ts in T['families'].items() for t in ts}
 
-AUTH = list(csv.DictReader(open(f'{ROOT}/facets/languages_authority.csv', encoding='utf-8')))
+# the language list: atlas/master/lists/languages.csv (private research repository), handed over by tools/atlas/build.py
+AUTH = list(csv.DictReader(open(OPT.get('--languages') or f'{ROOT}/facets/languages_authority.csv', encoding='utf-8')))
 ALIAS = {}
 for a in AUTH:
     for name in [a['label']] + [x for x in a['also_credited_as'].split(';') if x.strip()]:
@@ -126,7 +127,7 @@ for a in AUTH:
     lang_rows.append({**a, 'films': lang_count.get(a['label'], 0)})
 for label, n in lang_count.items():
     if label not in {a['label'] for a in AUTH}:
-        lang_rows.append({'label': label, 'also_credited_as': '', 'glottocode': '', 'glottolog_name': '', 'glottolog_level': '', 'iso639_3': '', 'match': 'not in authority', 'indigenous': '', 'note': 'Add to tools/facets/languages_authority.csv', 'films': n})
+        lang_rows.append({'label': label, 'also_credited_as': '', 'glottocode': '', 'glottolog_name': '', 'glottolog_level': '', 'iso639_3': '', 'match': 'not in authority', 'indigenous': '', 'note': 'Add to atlas/master/lists/languages.csv (research repository)', 'films': n})
 with open(f'{BETA}/data/languages.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, fieldnames=list(lang_rows[0].keys())); w.writeheader(); w.writerows(lang_rows)
 doc = {'title': 'Indigenous Cinema Atlas · film facets', 'generated': TODAY, 'license': 'See data.html', 'films_on_public_map': WORKS, 'film_entries': len(films), 'published_field_conflicts': facet_conflicts,

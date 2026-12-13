@@ -8,7 +8,7 @@ Run by the research repository's Queue check after the format check; prints ERRO
     one-off work goes in archive/ (where nothing runs) or in an issue comment."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, QUEUE_FILE  # noqa: E402
+from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, QUEUE_FILE, LIST_FILE  # noqa: E402
 
 ALLOWED = {
     '.': {'atlas', 'archive', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
@@ -19,7 +19,8 @@ ALLOWED = {
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
-    'atlas/master': MASTER_FILE,
+    'atlas/master': re.compile(f'(?:{MASTER_FILE.pattern})|^lists$'),
+    'atlas/master/lists': LIST_FILE,
     'atlas/queue': re.compile(f'(?:{QUEUE_FILE.pattern})|^README\\.md$'),
 }
 OPENED = re.compile(r'^.+\.csv$')
@@ -35,6 +36,8 @@ def main(root):
                 errors.append(f'{d}/{f} is outside the agreed layout (ask John before adding workflows, scripts or files; one-off work goes in archive/)')
     for d, pat in PATTERNS.items():
         p = os.path.join(root, d)
+        if not os.path.isdir(p):
+            continue
         for f in sorted(os.listdir(p)):
             if not pat.match(f):
                 errors.append(f'{d}/{f} is not a master or Queue file (only the files described in {d}/README.md belong here)')

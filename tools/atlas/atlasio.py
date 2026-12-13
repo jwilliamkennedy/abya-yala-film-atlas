@@ -6,7 +6,7 @@ tools the atlas folder (e.g. atlas/); a path ending in .xlsx still opens a workb
 
   <atlas>/master/filmmakers*.csv     one row per filmmaker (the filmmaker columns), by name
   <atlas>/master/films*.csv          one row per credit: row (its order), filmmaker_id, film columns, by filmmaker name
-  <atlas>/master/lists.csv           the Lists sheet, cell for cell
+  <atlas>/master/lists/*.csv         the vocabularies, one file per list (the Lists sheet; before 13 Dec 2026 lists.csv)
   <atlas>/master/PUBLISHED.sha256    fingerprint of Published, written by the merge
   <atlas>/master/ids.csv             former ids and the DIR-/FILM- ids that replaced them (tools/atlas/ids.py); open Queue
                                      rows that carry a former id are read with the current one
@@ -26,7 +26,8 @@ import csv, io, os, re, sys, unicodedata
 from openpyxl import Workbook, load_workbook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS, MACHINE_COLS as MACH,  # noqa: E402
-                    OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum)
+                    OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum,
+                    lists_rows, lists_dir)
 csv.field_size_limit(10 ** 8)
 
 def legacy(path, name):
@@ -168,9 +169,7 @@ def master_rows(path):
         r = dict(makers[f['filmmaker_id']]); r.update({c: v for c, v in f.items() if c != 'row'})
         r.update({c: mach.get(k, {}).get(c, '') for c in MACH})
         rows.append(r)
-    with open(f'{d}/lists.csv', encoding='utf-8', newline='') as fh:
-        lists = list(csv.reader(fh))
-    return rows, lists
+    return rows, lists_rows(path)   # atlas/master/lists/ (one file per list), or the old lists.csv
 
 def queue_rows(path, makers, film_makers=None):
     d = os.path.join(path, 'queue')
@@ -307,13 +306,14 @@ def save(wb, path):
         if os.path.exists(old):
             os.remove(old)
     write(legacy(path, 'published-json.csv'), ['filmmaker_id', 'film_id'] + MACH, pub)
-    with open(f'{d}/lists.csv', 'w', newline='', encoding='utf-8') as fh:
-        w = csv.writer(fh, lineterminator='\n')
-        for r in wb['Lists'].iter_rows(values_only=True):
-            r = [raw(v) for v in r]
-            while r and r[-1] == '':
-                r.pop()
-            w.writerow(r)
+    if not lists_dir(path):   # since 13 Dec 2026 the vocabularies are atlas/master/lists/, edited by hand; never written here
+        with open(f'{d}/lists.csv', 'w', newline='', encoding='utf-8') as fh:
+            w = csv.writer(fh, lineterminator='\n')
+            for r in wb['Lists'].iter_rows(values_only=True):
+                r = [raw(v) for v in r]
+                while r and r[-1] == '':
+                    r.pop()
+                w.writerow(r)
     groups = {'proposals': [], 'leads': []}
     for r in queue:
         if r.get('queue_status') not in OPEN:

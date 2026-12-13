@@ -122,7 +122,7 @@ def prune(o):
         return [prune(x) for x in o]
     return o
 
-def write(records, countries, meta, owned, base_globals, edges=None, keep_record_arrays=False, all_ids=None, facets=None):
+def write(records, countries, meta, owned, base_globals, edges=None, keep_record_arrays=False, all_ids=None, facets=None, theme_families=None):
     """owned: {global: {film_id: entry}} for published films; base_globals: captured globals (reference source)."""
     film_ids = {f['id'] for r in records for f in r.get('films') or []}
     rec_ids = {r['id'] for r in records}
@@ -130,7 +130,9 @@ def write(records, countries, meta, owned, base_globals, edges=None, keep_record
     if edges is not None:
         ref['ATLAS_LAND_CROSSINDEX'] = dict(ref['ATLAS_LAND_CROSSINDEX'], edges=published_only(edges, rec_ids, film_ids))
     orphans = {}  # images, watch links and theme tags of films that are not on the map are not published (13 Dec 2026)
-    th_base = base_globals.get('ATLAS_THEMES_1103', {})
+    th_base = dict(base_globals.get('ATLAS_THEMES_1103', {}))
+    if theme_families is not None:   # the themes list of the atlas (atlas/master/lists/themes.csv)
+        th_base['families'] = theme_families
     head = ('/* The atlas data: built by tools/atlas/build.py from the atlas master (private research repository). Change the atlas through its Queue, not this file.\n'
             '   1. reference tables (land names and links, country index, verification notes; frozen 8 Nov 2026 from the layered beta)\n'
             '   2. filmmakers and films (Published sheet)  3. images, watch links, theme tags  4. film tags for filters (languages, themes, form, length) */\n')

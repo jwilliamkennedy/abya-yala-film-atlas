@@ -69,13 +69,13 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
             errors.append(f"{where}: entity \"{v(r.get('entity'))}\" (use Person, Collective or Collaborator (Non-Indigenous))")
         for c in split_list(r.get('country_codes')):
             if c not in countries:
-                errors.append(f'{where}: country code "{c}" is not in the Lists sheet')
+                errors.append(f'{where}: country code "{c}" is not in the country list (atlas/master/lists/countries.csv)')
         for l in split_list(r.get('languages')):
             if l not in langs:
-                errors.append(f'{where}: language "{l}" is not in the Lists sheet (add it to the language authority first)')
+                errors.append(f'{where}: language "{l}" is not in the language list (atlas/master/lists/languages.csv; add it there first)')
         for t in split_list(r.get('themes')):
             if t not in themes:
-                errors.append(f'{where}: theme "{t}" is not one of the themes on the Lists sheet')
+                errors.append(f'{where}: theme "{t}" is not one of the themes (atlas/master/lists/themes.csv)')
         if v(r.get('form')) and v(r.get('form')) not in forms:
             errors.append(f"{where}: form \"{v(r.get('form'))}\" is not in the list")
         if v(r.get('length')) and v(r.get('length')) not in lengths:
@@ -88,7 +88,7 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
             cats = L.get(lst)
             val = v(r.get(c))
             if cats and val and val.split(' — ')[0] not in cats:
-                errors.append(f'{where}: {c} "{val[:50]}" must start with one of the {lst} values on the Lists sheet (then optionally " — " and detail)')
+                errors.append(f'{where}: {c} "{val[:50]}" must start with one of the {lst} values (atlas/master/lists/) (then optionally " — " and detail)')
         y = r.get('year')
         if v(y) and not re.fullmatch(r'\d{4}', v(y)):
             notes.append(f'{where}: year "{v(y)}" is not a four-digit year')
