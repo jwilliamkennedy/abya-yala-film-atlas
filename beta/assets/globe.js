@@ -1114,8 +1114,8 @@ function button(label,fn,cls){const b=el('button',cls,label);b.type='button';b.a
  if(ref?.basis&&!/\b(?:confirm|unverified|needs verification|surname;|check identity)\b/i.test(ref.basis))b.append(el('p',null,ref.basis));
  if(ref)b.append(el('p',null,'This association does not establish a filming location.'));
  if(ref?.source){const a=externalLink('Association source ↗',ref.source);if(a)b.append(a);}
- b.append(el('p',null,'Name and location: Native Land Digital, 2023 layer via National Geographic MapMaker. The atlas marks a land with one point and draws no boundary.'));
- const page=land?.shapes?.map(x=>x.feature?.properties).find(q=>/^https:\/\/native-land\.ca\/listings\//.test(q?.url||'')),a=page?externalLink((page.name||land.name)+' at Native Land Digital ↗',page.url):externalLink('Native Land Digital ↗','https://native-land.ca/'),m=externalLink('Map sources ↗',new URL('map-sources.html',document.baseURI).href);if(a)b.append(a);if(m)b.append(m);
+ b.append(el('p',null,'Location: 2023 territory layer via National Geographic MapMaker. The atlas marks a land with one point and draws no boundary.'));
+ const page=land?.shapes?.map(x=>x.feature?.properties).find(q=>/^https:\/\/native-land\.ca\/listings\//.test(q?.url||'')),a=page?externalLink('Location source ↗',page.url):externalLink('Location source ↗','https://native-land.ca/'),m=externalLink('Map sources ↗',new URL('map-sources.html',document.baseURI).href);if(a)b.append(a);if(m)b.append(m);
  if(land){const fix=participationLink({land:land.id,name:land.name,kind:'land name or place'});if(fix){fix.textContent='This land’s name or place is wrong ↗';fix.classList.add('globe-land-fix');b.append(fix);}}
  return b;
 }
