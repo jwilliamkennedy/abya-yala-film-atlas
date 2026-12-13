@@ -1,6 +1,6 @@
 {
  "title": "Indigenous Cinema Atlas · film facets",
- "generated": "2026-12-10",
+ "generated": "2026-12-13",
  "license": "See data.html",
  "films_on_public_map": 4544,
  "film_entries": 4607,
@@ -101,7 +101,7 @@
   ]
  },
  "language_authority": {
-  "source": "Glottolog (glottolog-cldf, fetched 2026-12-10)",
+  "source": "Glottolog (glottolog-cldf, fetched 2026-12-13)",
   "languages": [
    {
     "label": "Anishinaabemowin (Ojibwe)",
