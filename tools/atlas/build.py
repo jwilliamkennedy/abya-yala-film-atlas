@@ -234,7 +234,10 @@ def build(path, state_path, check_only=False):
             if col in MAKER_APPLY:
                 MAKER_APPLY[col](rec, first.get(col))
         rec['director'] = rec['name']
-        rec['countryName'] = names.get(rec['country'], '') if rec.get('country') else 'Unassigned'
+        # every country the record names, joined as the published site showed them (e.g. "El Salvador / Canada");
+        # a record with no country reads "Location not assigned"
+        codes = rec.get('countryCodes') or ([rec['country']] if rec.get('country') else [])
+        rec['countryName'] = ' / '.join(names.get(c, c) for c in codes) if codes else 'Location not assigned'
         _set_sources(rec, [first.get(c) for c in scols])
         lands = land_ids(first.get('lands'))
         # a filmmaker's land links: the frozen links (with their status and basis) while the lands cell still names
