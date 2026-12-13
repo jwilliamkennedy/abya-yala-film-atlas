@@ -391,6 +391,14 @@ def apply_territories(site_beta, table, globals_=None):
         if r['parent_id'] or i in named or not i.startswith('LAND-'):
             continue
         f = feats.get(i[5:])
+        if not f and i.startswith('LAND-ICA-') and r['lat'] and r['lon'] and r['shown'] != 'held':
+            # a community point new to the table (13 Dec 2026): it gets its own feature, filled in below
+            lat, lon = json.loads(r['lat']), json.loads(r['lon'])
+            f = {'type': 'Feature', 'id': i[5:], 'properties': {'name': r['name'], 'sourceId': i[5:], 'atlasOwn': True,
+                                                                'lat': lat, 'lon': lon, 'usage': r['kind']},
+                 'geometry': {'type': 'Polygon', 'coordinates': [[[lon, round(lat + .02, 6)], [round(lon + .021388, 6), round(lat - .01, 6)],
+                                                                  [round(lon - .021388, 6), round(lat - .01, 6)], [lon, round(lat + .02, 6)]]]}}
+            body['features'].append(f); feats[i[5:]] = f; n += 1
         if not f:
             continue
         pr = f['properties']
