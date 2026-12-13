@@ -123,7 +123,7 @@ for r in data:
     body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p>' + (f'<p class="collab">{COLLAB}</p>' if collab else '') + f'<h1>{esc(nm)}</h1>'
             + (f'<p class="who">{esc(who)}</p>' if who else '')
             + ('<p class="unverified">Ancestral affiliation unverified: the only sources describe ancestry in third-party words. Not shown on the map by default.</p>' if r.get('unverified') else '')
-            + (f'<p class="lands">Land references on the atlas: {esc(", ".join(r["lands"]))}</p>' if r['lands'] else '')
+            + (f'<p class="lands">Names on the atlas: {esc(", ".join(r["lands"]))}</p>' if r['lands'] else '')
             + (f'<p class="aka">Also credited as {esc(", ".join(r["aliases"]))}</p>' if r['aliases'] else '')
             + f'<div class="actions"><a class="primary" href="../?maker={esc(r["id"])}">Open on the map</a><a href="{esc(correct)}">Suggest a correction</a></div>'
             + f'<h2>Films <small>{len(films)}</small></h2><ol class="films">{"".join(items)}</ol>'

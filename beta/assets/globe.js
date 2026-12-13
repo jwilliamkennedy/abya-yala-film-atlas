@@ -246,7 +246,7 @@ function collect(){
   const fs=[...new Map(l.groups.flatMap(g=>g.features).map(f=>[String(f.id),f])).values()].filter(f=>f.geometry);
   if(!fs.length)continue;
   const shapes=fs.map(f=>({feature:f,bounds:f.bounds||d3.geoBounds(f)}));
-  const r={id:l.id,name:A().landDisplayName(l),fullName:l.name||A().landDisplayName(l),aliases:l.aliases||[],shapes,count:C().globeLandFilmCount(l.id)};
+  const r={id:l.id,name:A().landDisplayName(l),fullName:l.name||A().landDisplayName(l),kind:A().landKind?A().landKind(l):'',aliases:l.aliases||[],shapes,count:C().globeLandFilmCount(l.id)};
   records.push(r);byId.set(r.id,r);
   if(!r.count)continue;
   const anchor=cinemaAnchor(l,fs),coord=anchor?.coordinates;
@@ -449,7 +449,7 @@ let hoverShown='';
   labelAnchors.set(r.id,a);return a;
  }
  function territoryLabelData(){
-  return {type:'FeatureCollection',features:[...labelAnchors].map(([id,a])=>({type:'Feature',properties:{land:id,name:byId.get(id).name,fullName:byId.get(id).fullName},geometry:{type:'Point',coordinates:a.coordinates}}))};
+  return {type:'FeatureCollection',features:[...labelAnchors].map(([id,a])=>({type:'Feature',properties:{land:id,name:kindName(byId.get(id)),fullName:byId.get(id).fullName},geometry:{type:'Point',coordinates:a.coordinates}}))};
  }
  function seedTerritoryLabels(){for(const p of points)labelAnchors.set(p.id,p.anchor);return territoryLabelData();}
  function updateTerritoryLabels(){
@@ -463,7 +463,7 @@ let hoverShown='';
   // Use the actual contained focal point, not a fabricated settlement or film location.
   const local=targetMode==='local'&&inside.find(r=>r.id===targetPrimary),anchor=local&&labelAnchors.get(local.id),xy=anchor&&live.project(anchor.coordinates),offscreen=local&&(!xy||xy.x<30||xy.y<30||xy.x>W-30||xy.y>H-30);
   const localKey=offscreen&&targetCoordinate?JSON.stringify([local.id,targetCoordinate]):'';
-  if(localKey!==localNameKey){localNameKey=localKey;live.getSource('native-local-label')?.setData(localKey?{type:'FeatureCollection',features:[{type:'Feature',properties:{name:local.name},geometry:{type:'Point',coordinates:targetCoordinate}}]}:emptyGeo());}
+  if(localKey!==localNameKey){localNameKey=localKey;live.getSource('native-local-label')?.setData(localKey?{type:'FeatureCollection',features:[{type:'Feature',properties:{name:kindName(local)},geometry:{type:'Point',coordinates:targetCoordinate}}]}:emptyGeo());}
   if(z<5.5||labelTimer)return;
   if(!labelQueue){
    // Begin with territories in the vicinity; remaining names are indexed in
@@ -485,9 +485,11 @@ let hoverShown='';
  }
  const countLabel=(n,word)=>n+' '+word+(n===1?'':'s');
  
+// Each name on the globe is marked (Land), (People) or (Language) (John, 12 Dec 2026); the mark is set as the label's gloss.
+ function kindName(r){return r?r.name+(r.kind?' ('+r.kind+')':''):'';}
  function livePointsData(){
   const focus=new Set(encounterClosed?[]:focusIds),stamp=filterKey(),lens=currentTheme().length?1:0;
-  return {type:'FeatureCollection',features:points.map(p=>{const stats=cinemaStats(matchingFilms(p.id,stamp));return {type:'Feature',properties:{land:p.id,name:p.name,tone:'rgb('+territoryTone(p.id)+')',focus:focus.has(p.id)?1:0,match:stats.credits>0?1:0,count:stats.credits,films:stats.films,makers:stats.makers,lens},geometry:{type:'Point',coordinates:p.coord}};})};
+  return {type:'FeatureCollection',features:points.map(p=>{const stats=cinemaStats(matchingFilms(p.id,stamp));return {type:'Feature',properties:{land:p.id,name:kindName(p),tone:'rgb('+territoryTone(p.id)+')',focus:focus.has(p.id)?1:0,match:stats.credits>0?1:0,count:stats.credits,films:stats.films,makers:stats.makers,lens},geometry:{type:'Point',coordinates:p.coord}};})};
  }
  let focusSourceKey='',pointSourceKey='',sourceUpdates={focus:0,points:0},focusFaded=false;
  const focusPaint={
