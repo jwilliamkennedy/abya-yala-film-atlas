@@ -106,10 +106,10 @@ for r in data:
         themes = ''.join(f'<span>{esc(t)}</span>' for t in f.get('themes') or [])
         items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft">{esc(f["title"])}{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
                      f'<p class="fm">{esc(" · ".join(x for x in [role, facts] if x))}</p>{f"<p class=tags>{themes}</p>" if themes else ""}<p class="fl">{"".join(links)}</p></div></li>')
-    quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
+    shown_quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
     srcs = ''.join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(urlparse(s["url"]).netloc.replace("www.",""))}</a>'
                    f'{" · " + esc(s["type"]) if s["type"] and not INTERNAL.search(s["type"]) and not re.search("credit", s["type"], re.I) else ""}'
-                   f'{" — “" + esc(quote(s["evidence"])[:200]) + "”" if quote(s["evidence"]) else ""}</li>'
+                   f'{" — “" + esc(shown_quote(s["evidence"])[:200]) + "”" if shown_quote(s["evidence"]) else ""}</li>'
                    for s in r['sources'] if not re.search('discovery', s['type'] or '', re.I))
     mla = f'“{esc(nm)}.” <i>{SITE}</i>, created by John Kennedy Godoy, University of Colorado Boulder, 2026, <span data-url>{esc(BASE)}/maker/{esc(r["id"])}.html</span>. Accessed <span data-acc></span>.'
     chi = f'Godoy, John Kennedy. “{esc(nm)}.” <i>{SITE}</i>. University of Colorado Boulder, 2026. <span data-urlfull>{esc(BASE)}/maker/{esc(r["id"])}.html</span>.'
