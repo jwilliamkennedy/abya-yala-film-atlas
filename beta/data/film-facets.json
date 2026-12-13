@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-13",
  "license": "See data.html",
- "films_on_public_map": 4548,
- "film_entries": 4611,
+ "films_on_public_map": 4550,
+ "film_entries": 4613,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -2487,10 +2487,6 @@
     {
      "id": "DIR-0028",
      "name": "Isael Maxakali"
-    },
-    {
-     "id": "DIR-0051",
-     "name": "Sueli Maxakali"
     }
    ],
    "languages": [],
@@ -77153,8 +77149,8 @@
    "length": "Series"
   },
   "Q20261122-107-F1": {
-   "title": "Coldspotters: Westcoast Most Haunted",
-   "year": null,
+   "title": "Unsettled Spirits",
+   "year": 2026,
    "makers": [
     {
      "id": "Q20261122-107",
@@ -91732,6 +91728,26 @@
    "form": "Fiction",
    "length": "Short"
   },
+  "Q20261203-100-F2": {
+   "title": "Radio Soberanía",
+   "year": 1997,
+   "makers": [
+    {
+     "id": "Q20261203-100",
+     "name": "Constancio Chileno"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Collective and Community Media"
+   ],
+   "primary_theme": "Collective and Community Media",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261203-101-F1": {
    "title": "3 campanas, 3 cicatrices, 1 muerto / Uñasjañani",
    "year": 2011,
@@ -100442,6 +100458,22 @@
    "form": "Fiction",
    "length": "Feature"
   },
+  "Q20261205-92011-F1": {
+   "title": "La siembra del agua",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-38",
+     "name": "Jorge Montiel"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": "Documentary",
+   "length": "Short"
+  },
   "Q20261205-55-F1": {
    "title": "Ciudad Blanca (White City)",
    "year": 2020,
@@ -106357,6 +106389,10 @@
     {
      "id": "Q20261208-03",
      "name": "Carl Grégoire"
+    },
+    {
+     "id": "Q20261208-04",
+     "name": "Spencer St-Onge"
     }
    ],
    "languages": [
