@@ -2,8 +2,8 @@
 
 usage: python3 tools/atlas/build.py <atlas folder> <reference state.json> [--check-only]
   1. Checks the workbook (tools/atlas/check.py rules): stops on any error, writes nothing.
-  2. Rebuilds every record and film from the Published rows. Cells that still show the original keep the original value
-     exactly; edited cells and new rows are read from the cells.
+  2. Rebuilds every record and film from the master's columns, in the master's order (the old site's per-record JSON was
+     retired on 13 Dec 2026).
   3. Builds the film tags (languages, themes, form, length) with tools/facets/build.py, which also rewrites the Languages and
      Themes pages and the tag downloads in beta/data.
   4. Writes beta/atlas-data.js (everything of ours in one file) and makes beta/index.html load it (tools/atlas/bake.py),
@@ -16,6 +16,7 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
 from schema import _set_sources, lists_dir, languages_path, countries as lists_countries, theme_families as lists_theme_families
 COUNTRIES, LANGUAGES = [], None
+BASE_LANDS = {}
 import bake, check
 import ids as IDS
 import lands as LANDS
@@ -211,122 +212,71 @@ def build(path, state_path, check_only=False):
     lists = {c[0].value: [x.value for x in c[1:] if x.value is not None] for c in wl.iter_cols()}
     fam = dict(zip(lists.get('theme', []), lists.get('theme family', [])))
 
+    global BASE_LANDS
+    BASE_LANDS = {}
+    for e in state['globals']['ATLAS_LAND_CROSSINDEX']['edges']:
+        BASE_LANDS.setdefault(e['record'], []).append(e['land'])
     by_maker = {}
     for row in pub:
         by_maker.setdefault(row['filmmaker_id'], []).append(row)
     records, owned = [], {'ATLAS_PROFILE_MEDIA': {}, 'ATLAS_FILM_EXPLORATION': {}, 'ATLAS_THEMES_1103': {}}
     land_edits = {}
-    stats = {'filmmakers': 0, 'films': 0, 'edited cells': 0, 'new filmmakers': 0, 'new films': 0}
+    stats = {'filmmakers': 0, 'films': 0}
+    names = {c['code']: c['name'] for c in COUNTRIES}
+    scols = [c[0] for c in MAKER if c[0].startswith('source_') or c[0] == 'more_sources']
+    # every record is read from the master's columns alone, in the master's order (row); the old site's per-record JSON
+    # was retired on 13 Dec 2026 (data review step 6)
     for mid, rows in by_maker.items():
         first = rows[0]
-        mj = next((r['maker_json'] for r in rows if r.get('maker_json')), None)
-        orig = json.loads(mj) if mj else None
-        if orig is None:
-            stats['new filmmakers'] += 1
-            rec = {'id': mid, 'name': '', 'director': '', 'aliases': [], 'films': [], 'sources': [], 'issues': [], 'metadata': {},
-                   'status': 'Map Ready', 'entity': 'Person', 'country': None, 'countryCodes': [], 'countryName': '', 'filmCount': '0'}
-            base = {}
-        else:
-            rec = {k: copy.deepcopy(v) for k, v in orig.items() if not k.startswith('_')}
-            base = rec
-        # filmmaker columns
+        rec = {'id': mid, 'name': '', 'director': '', 'aliases': [], 'films': [], 'sources': [], 'issues': [], 'metadata': {},
+               'status': 'Map Ready', 'entity': 'Person', 'country': None, 'countryCodes': [], 'countryName': '', 'filmCount': '0'}
         for col, _, render in MAKER:
             if col in MAKER_APPLY:
-                shown = cellnorm(render(base)) if orig else None
-                if cellnorm(first.get(col)) != shown:
-                    MAKER_APPLY[col](rec, first.get(col))
-                    stats['edited cells'] += bool(orig)
-        if orig is None or rec.get('name') != orig.get('name'):
-            rec['director'] = rec['name']
-        if orig is None or rec.get('countryCodes') != orig.get('countryCodes'):
-            names = {c['code']: c['name'] for c in COUNTRIES}
-            rec['countryName'] = names.get(rec['country'], '') if rec.get('country') else 'Unassigned'
-        scols = [c[0] for c in MAKER if c[0].startswith('source_') or c[0] == 'more_sources']
-        cells = [first.get(c) for c in scols]
-        if not orig or [cellnorm(x) for x in cells] != [cellnorm(x) for x in source_cells(base)]:
-            _set_sources(rec, cells)
-            stats['edited cells'] += bool(orig)
+                MAKER_APPLY[col](rec, first.get(col))
+        rec['director'] = rec['name']
+        rec['countryName'] = names.get(rec['country'], '') if rec.get('country') else 'Unassigned'
+        _set_sources(rec, [first.get(c) for c in scols])
         lands = land_ids(first.get('lands'))
-        if lands != (orig or {}).get('_lands', []):
+        # a filmmaker's land links: the frozen links (with their status and basis) while the lands cell still names
+        # the same lands; otherwise the cell's lands, as provisional links
+        if set(lands) != set(BASE_LANDS.get(mid, ())):
             land_edits[mid] = lands
-        # films
-        films = []
         for row in rows:
             if not row.get('film_id'):
                 continue
-            fj = json.loads(row['film_json']) if row.get('film_json') else None
-            if fj is None:
-                stats['new films'] += 1
-                f = {'id': row['film_id'], 'title': '', 'year': None, 'credit': 'Director', 'medium': None, 'languages': None,
-                     'notes': None, 'review': False}
-                fb, pos = {}, 10 ** 6 + len(films)
-            else:
-                f = {k: copy.deepcopy(v) for k, v in fj.items() if not k.startswith('_')}
-                fb, pos = f, fj['_pos']
-            # A Queue 'correct' action may unify co-directed film IDs without rewriting
-            # the hidden film_json. The visible Published film_id is authoritative.
-            # Preserve all other film metadata from the original machine record.
-            if cellnorm(row.get('film_id')) != cellnorm(f.get('id')):
-                f['id'] = cellnorm(row['film_id'])
-                stats['edited cells'] += bool(fj)
+            f = {'id': cellnorm(row['film_id']), 'title': '', 'year': None, 'credit': 'Director', 'medium': None, 'languages': None,
+                 'notes': None, 'review': False}
             for col, field in FILM_FIELD.items():
-                v = fb.get(field) if fj else None
-                if col in NUMERIC and fj and _same_number(row.get(col), v):
-                    continue
-                if cellnorm(row.get(col)) != ('' if not fj or v is None else cellnorm(show(col, v))):
-                    c = row.get(col)
-                    f[field] = num(c) if col in NUMERIC else (None if c in (None, '') else store(col, str(c).strip()))
-                    stats['edited cells'] += bool(fj)
-            terms = SEP.join(x['term'] for x in fb.get('themes') or [] if isinstance(x, dict)) if fj else None
-            if cellnorm(row.get('themes')) != (terms if fj else ''):
-                f['themes'] = [{'term': t, 'source': 'curator', 'family': fam.get(t, '')} for t in split_list(row.get('themes'))]
-                stats['edited cells'] += bool(fj)
+                c = row.get(col)
+                if cellnorm(c):   # a blank cell keeps the default (a blank credit reads as Director)
+                    f[field] = num(c) if col in NUMERIC else store(col, str(c).strip())
+            terms = split_list(row.get('themes'))
+            f['themes'] = [{'term': t, 'source': 'curator', 'family': fam.get(t, '')} for t in terms] if terms else None
             labels = split_list(row.get('languages'))
             if labels:
                 f['languageLabels'] = labels
                 f['languageCodes'] = split_list(row.get('language_codes'))
                 f['languageSource'] = cellnorm(row.get('language_source'))
                 f['languageNote'] = cellnorm(row.get('language_note'))
-            # image
-            img0 = (fj or {}).get('_image')
-            shown = [cellnorm((img0 or {}).get(k)) for _, _, k in IMAGE]
-            now = [cellnorm(row.get(c)) for c, _, _ in IMAGE]
-            if now != shown:
-                img = dict(img0 or {'title': f['title']})
-                for (c, _, k), v in zip(IMAGE, now):
-                    if v:
-                        img[k] = v
-                    else:
-                        img.pop(k, None)
-                img0 = img if img.get('image') else None
-            if img0:
-                owned['ATLAS_PROFILE_MEDIA'][f['id']] = img0
-            # watch
-            w0 = (fj or {}).get('_watch')
-            links0 = (w0 or {}).get('links', [])
-            shown = [cellnorm(x) for n in (1, 2) for x in ((links0[n - 1].get('title'), links0[n - 1].get('url'), links0[n - 1].get('context')) if len(links0) >= n else ('', '', ''))]
+            img = {'title': f['title']}
+            for c, _, k in IMAGE:
+                if cellnorm(row.get(c)):
+                    img[k] = cellnorm(row.get(c))
+            if img.get('image'):
+                owned['ATLAS_PROFILE_MEDIA'][f['id']] = img
             now = [cellnorm(row.get(f'watch_{n}_{k}')) for n in (1, 2) for k in ('label', 'url', 'note')]
-            if now != shown:
-                links = [{'title': now[i] or 'Watch', 'url': now[i + 1], 'context': now[i + 2]} for i in (0, 3) if now[i + 1]]
-                w0 = dict(w0 or {}, links=links) if links else None
-            if w0:
-                owned['ATLAS_FILM_EXPLORATION'][f['id']] = w0
-            # theme tags used by Constellate
-            th0 = (fj or {}).get('_th')
-            th_now = [split_list(row.get('themes')), cellnorm(row.get('primary_theme')), cellnorm(row.get('form')),
-                      cellnorm(store('length', cellnorm(row.get('length')))), cellnorm(row.get('theme_source'))]
-            if th0 and th_now == [th0[0], cellnorm(th0[1]), cellnorm(th0[2]), cellnorm(th0[3]), cellnorm(th0[4])]:
-                owned['ATLAS_THEMES_1103'][f['id']] = th0
-            elif th_now[4] and th_now[0]:
-                owned['ATLAS_THEMES_1103'][f['id']] = th_now
-            films.append((pos, f))
-        rec['films'] = [f for _, f in sorted(films, key=lambda x: x[0])]
-        if orig is None or [f['id'] for f in rec['films']] != orig.get('_film_ids'):
-            rec['filmCount'] = str(len(rec['films']))
-        records.append(((orig or {}).get('_pos', 10 ** 6 + len(records)), rec))
+            links = [{'title': now[i] or 'Watch', 'url': now[i + 1], 'context': now[i + 2]} for i in (0, 3) if now[i + 1]]
+            if links:
+                owned['ATLAS_FILM_EXPLORATION'][f['id']] = {'links': links}
+            th = [split_list(row.get('themes')), cellnorm(row.get('primary_theme')), cellnorm(row.get('form')),
+                  cellnorm(store('length', cellnorm(row.get('length')))), cellnorm(row.get('theme_source'))]
+            if th[4] and th[0]:
+                owned['ATLAS_THEMES_1103'][f['id']] = th
+            rec['films'].append(f)
+        rec['filmCount'] = str(len(rec['films']))
+        records.append(rec)
         stats['filmmakers'] += 1
         stats['films'] += len(rec['films'])
-    records = [r for _, r in sorted(records, key=lambda x: x[0])]
     # land links: replace a filmmaker's edges only where the lands cell was edited
     edges = None
     if land_edits:
@@ -359,7 +309,7 @@ def build(path, state_path, check_only=False):
     facets = film_tags(records, owned['ATLAS_THEMES_1103'], theme_families, pub)
     sizes = bake.write(records, COUNTRIES, state['meta'], owned, state['globals'], edges=edges, all_ids=all_ids, facets=facets,
                        theme_families=theme_families)
-    nw, ne = watch_index(records, {**{k: v for k, v in state['globals'].get('ATLAS_FILM_EXPLORATION', {}).items()}, **owned['ATLAS_FILM_EXPLORATION']}, facets,
+    nw, ne = watch_index(records, owned['ATLAS_FILM_EXPLORATION'], facets,
                          owned['ATLAS_PROFILE_MEDIA'], COUNTRIES, theme_families)
     print(f'  watch: {nw} films, {ne} playable on the page')
     print(f'  former ids: {IDS.write_js(path, "beta/ids-data.js")} (beta/ids-data.js)')

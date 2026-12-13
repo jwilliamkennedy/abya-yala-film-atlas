@@ -4,8 +4,8 @@ The atlas is CSV in the private research repository (atlas/master, atlas/queue; 
 its atlas/DATA.md). One row per film credit; a filmmaker's columns repeat on each of their rows and must agree
 (filmmaker_id is the key); a film's facts repeat on each director's row and should agree (FILM_FACT_COLS).
 The tools still hold it in memory as three sheets: Published (the master), Queue and Lists (vocabularies).
-Until the legacy files are retired, maker_json / film_json (atlas/legacy) keep the old site's record: where a cell
-still shows what that record renders to, the old value is kept; an edited cell or a new row is read from the cell."""
+The build reads every record from these columns alone (13 Dec 2026, data review step 6: the old site's per-record
+JSON, maker_json / film_json, is retired to the research repository's archive/)."""
 import csv, json, os, re, unicodedata
 
 SEP = '; '        # lists inside a cell
@@ -147,13 +147,12 @@ IMAGE = [('image_url', 30, 'image'), ('image_original', 30, 'originalImage'), ('
 WATCH = []
 for n in (1, 2):
     WATCH += [(f'watch_{n}_label', 18), (f'watch_{n}_url', 30), (f'watch_{n}_note', 22)]
-MACHINE = [('maker_json', 12), ('film_json', 12)]
+MACHINE = []   # retired 13 Dec 2026 (maker_json, film_json)
 QUEUE = [('queue_action', 14), ('queue_target', 16), ('queue_status', 12), ('proposed_by', 12), ('proposed_on', 11),
          ('evidence_url', 30), ('review_note', 30)]
 
 GROUPS = [('Filmmaker', [c[0] for c in MAKER], '1F4E79'), ('Film', [c[0] for c in FILM], '375623'),
-          ('Image', [c[0] for c in IMAGE], '833C0B'), ('Watch', [c[0] for c in WATCH], '7030A0'),
-          ('Machine (do not edit)', [c[0] for c in MACHINE], '7F7F7F')]
+          ('Image', [c[0] for c in IMAGE], '833C0B'), ('Watch', [c[0] for c in WATCH], '7030A0')]
 PUBLISHED_COLS = [c for _, cols, _ in GROUPS for c in cols]
 QUEUE_COLS = [c[0] for c in QUEUE] + PUBLISHED_COLS
 WIDTH = {c[0]: c[1] for c in MAKER + [(a, b) for a, b in FILM] + [(a, b) for a, b, _ in IMAGE] + WATCH + MACHINE + QUEUE}

@@ -13,9 +13,8 @@ tools the atlas folder (e.g. atlas/); a path ending in .xlsx still opens a workb
   <atlas>/queue/proposals*.csv       open proposals (new, needs more, accepted), by name
   <atlas>/queue/leads*.csv           open leads, by name
   <atlas>/queue/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name
-  <atlas>/legacy/                    old-site values the build still carries (nobody edits these):
-      published-json.csv  filmmaker_id, film_id, maker_json, film_json;  queue-json.csv  qid, maker_json, film_json;
-      snapshot-2026-11-08.json  the frozen reference tables (land names and links, countries, verification notes)
+  <atlas>/legacy/snapshot-2026-11-08.json   the frozen reference tables the build still reads (land links, land names'
+                                     shapes, verification notes); the old per-record JSON was retired on 13 Dec 2026
 
 Every file people open stays under GitHub's 1 MB file-view limit (connectors cannot open larger files). A file covers a
 range of names by their first two letters: "leads-a-l.csv" is names from A to L, "proposals.csv" is every name. When a
@@ -25,16 +24,10 @@ to any file of its kind; the next save puts it in the right one."""
 import csv, io, os, re, sys, unicodedata
 from openpyxl import Workbook, load_workbook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS, MACHINE_COLS as MACH,  # noqa: E402
+from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS,  # noqa: E402
                     OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum,
                     lists_rows, lists_dir)
 csv.field_size_limit(10 ** 8)
-
-def legacy(path, name):
-    """Old-site files: atlas/legacy/<name>, or where they were kept before 15 Nov 2026."""
-    new = os.path.join(path, 'legacy', name)
-    old = {'published-json.csv': ('master', 'machine.csv'), 'queue-json.csv': ('queue', 'machine.csv')}[name]
-    return new if os.path.exists(new) or not os.path.exists(os.path.join(path, *old)) else os.path.join(path, *old)
 
 def is_folder(path):
     return os.path.isdir(os.path.join(path, 'master'))
@@ -151,7 +144,6 @@ def master_rows(path):
             makers[m['filmmaker_id']] = m
     for f in files_of(d, 'films'):
         films += read(f'{d}/{f}')
-    mach = {(m['filmmaker_id'], m['film_id']): m for m in read(legacy(path, 'published-json.csv'))}
     missing = sorted({f['filmmaker_id'] for f in films} - set(makers))
     unused = sorted(set(makers) - {f['filmmaker_id'] for f in films})
     if missing or unused:
@@ -167,7 +159,6 @@ def master_rows(path):
             sys.exit(f'master: {k} appears twice in the films files')
         seen.add(k)
         r = dict(makers[f['filmmaker_id']]); r.update({c: v for c, v in f.items() if c != 'row'})
-        r.update({c: mach.get(k, {}).get(c, '') for c in MACH})
         rows.append(r)
     return rows, lists_rows(path)   # atlas/master/lists/ (one file per list), or the old lists.csv
 
@@ -184,7 +175,6 @@ def queue_rows(path, makers, film_makers=None):
             r = {k: (v or '').strip() for k, v in r.items() if k}
             if any(r.get(c) for c in QCOLS if c != 'qid'):
                 rows.append(r)
-    mach = {m['qid']: m for m in read(legacy(path, 'queue-json.csv'))}
     seen, nxt = set(), max([qnum(r.get('qid')) or 0 for r in rows] + [0]) + 1
     for r in rows:                               # blank or repeated ids get the next number
         if not qnum(r.get('qid')) or r['qid'] in seen:
@@ -212,7 +202,6 @@ def queue_rows(path, makers, film_makers=None):
                 r['filmmaker_id'] = t
             elif len(set((film_makers or {}).get(t, []))) == 1:
                 r['filmmaker_id'] = film_makers[t][0]
-        r.update({c: mach.get(r['qid'], {}).get(c, '') for c in MACH})
     return rows
 
 def sheet(wb, title, cols, rows, conv):
@@ -301,11 +290,6 @@ def save(wb, path):
     files['filmmakers'] = write_split(d, 'filmmakers', MAKER_COLS, list(makers.values()), lambda m: key(m['name']))
     files['films'] = write_split(d, 'films', ['row', 'filmmaker_id'] + FILM_COLS, pub,
                                  lambda r: key(makers[r['filmmaker_id']]['name']))
-    os.makedirs(os.path.join(path, 'legacy'), exist_ok=True)
-    for old in (f'{d}/machine.csv', f'{q}/machine.csv'):
-        if os.path.exists(old):
-            os.remove(old)
-    write(legacy(path, 'published-json.csv'), ['filmmaker_id', 'film_id'] + MACH, pub)
     if not lists_dir(path):   # since 13 Dec 2026 the vocabularies are atlas/master/lists/, edited by hand; never written here
         with open(f'{d}/lists.csv', 'w', newline='', encoding='utf-8') as fh:
             w = csv.writer(fh, lineterminator='\n')
@@ -328,7 +312,6 @@ def save(wb, path):
         m = QUEUE_FILE.match(f)
         if m and m.group(1) not in groups:
             os.remove(os.path.join(q, f))
-    write(legacy(path, 'queue-json.csv'), ['qid'] + MACH, [r for r in queue if r.get('maker_json') or r.get('film_json')])
     return files
 
 if __name__ == '__main__':

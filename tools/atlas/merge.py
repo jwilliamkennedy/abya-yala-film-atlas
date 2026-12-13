@@ -11,7 +11,7 @@ usage: python3 tools/atlas/merge.py <atlas folder (CSV files; see atlasio.py)>
     remove    the target rows leave Published and are copied back into the Queue (status "removed"): nothing is deleted;
               queue_target = a film_id with filmmaker_id set removes only that filmmaker's credit on the film
 language_codes is written from languages and the language list on every Published row (it is never typed).
-Machine columns of Published rows are kept, so unchanged values stay exact. Writes the Published fingerprint
+Writes the Published fingerprint
 (atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step.
 Ids (once atlas/master/ids.csv exists; tools/atlas/ids.py): a former id in a Queue row is read as the id that replaced
 it. A new filmmaker or film whose id is temporary (any id that is not DIR-NNNN / FILM-NNNN and not yet published) or
@@ -26,6 +26,26 @@ import ids as IDS
 def fingerprint(ws):
     h = hashlib.sha256()
     for row in ws.iter_rows(min_row=2, values_only=True):
+        h.update(json.dumps([None if v in ('', None) else str(v) for v in row], ensure_ascii=False).encode())
+    return h.hexdigest()
+
+def legacy_fingerprint(path, ws):
+    """The fingerprint as written before 13 Dec 2026, when the Published sheet also carried maker_json and film_json
+    (atlas/legacy/published-json.csv). Accepted by the check until the next merge writes the new one."""
+    import csv, os
+    p = os.path.join(path, 'legacy', 'published-json.csv')
+    if not os.path.isdir(path) or not os.path.exists(p):
+        return None
+    csv.field_size_limit(10 ** 9)
+    mach = {(m['filmmaker_id'], m['film_id']): m for m in csv.DictReader(open(p, encoding='utf-8', newline=''))}
+    rows = ws.iter_rows(min_row=2, values_only=True)
+    head = list(next(rows))
+    mi, fi = head.index('filmmaker_id'), head.index('film_id')
+    h = hashlib.sha256()
+    h.update(json.dumps([None if v in ('', None) else str(v) for v in head + ['maker_json', 'film_json']], ensure_ascii=False).encode())
+    for row in rows:
+        m = mach.get((row[mi] or '', row[fi] or ''), {})
+        row = list(row) + [m.get('maker_json'), m.get('film_json')]
         h.update(json.dumps([None if v in ('', None) else str(v) for v in row], ensure_ascii=False).encode())
     return h.hexdigest()
 
@@ -142,7 +162,6 @@ def main(path):
             if existing:  # a film for someone already published: their filmmaker columns come from Published, not the Queue copy
                 for c in maker_cols:
                     wp.cell(n, P[c]).value = wp.cell(existing, P[c]).value
-                wp.cell(n, P['maker_json']).value = None
             if not existing and wp.cell(n, P['status']).value not in ON_MAP:
                 # accepted = identity sourced and directing credit sourced (checked against both pages)
                 wp.cell(n, P['status']).value = 'Discovery · directing credit sourced'
@@ -186,14 +205,6 @@ def main(path):
                 raise SystemExit(f'not merged (atomic batch): Queue row {r}: removal target {t} not found')
             for pr in rows:
                 removed_rows.append(prow_values(pr))
-            # a filmmaker's hidden record data sits on one of their rows: if that row leaves, hand it to a row that stays
-            for pr in rows:
-                mj = wp.cell(pr, P['maker_json']).value
-                if mj:
-                    mid = wp.cell(pr, P['filmmaker_id']).value
-                    stay = [x for x in range(3, wp.max_row + 1) if x not in rows and wp.cell(x, P['filmmaker_id']).value == mid]
-                    if stay:
-                        wp.cell(stay[0], P['maker_json']).value = mj
             for pr in sorted(rows, reverse=True):
                 wp.delete_rows(pr)
             applied['removed'] += 1

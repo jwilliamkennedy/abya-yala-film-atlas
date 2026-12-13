@@ -93,7 +93,7 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
         y = r.get('year')
         if v(y) and not re.fullmatch(r'\d{4}', v(y)):
             notes.append(f'{where}: year "{v(y)}" is not a four-digit year')
-        new_film = v(r.get('film_id')) and not v(r.get('film_json')) and v(r.get('queue_action')) in ('', 'add filmmaker', 'add film')
+        new_film = sheet == 'Queue' and v(r.get('film_id')) and v(r.get('queue_action')) in ('add filmmaker', 'add film')
         if new_film and not v(r.get('title')):
             errors.append(f'{where}: new film has no title')
         if new_film and not v(r.get('film_source')):
@@ -126,16 +126,13 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
                     f"{sheet}: filmmaker {mid} has conflicting corrections "
                     f"to {c} on rows {', '.join(str(r['_row']) for r in patches)}"
                 )
-        mj = [r for r in rs if v(r.get('maker_json'))]
-        if len(mj) > 1:
-            errors.append(f"{sheet}: filmmaker {mid} has machine data on more than one row ({', '.join(str(r['_row']) for r in mj)})")
 
         if full:
             # A lead may lack an affiliation source; a proposed new
             # filmmaker may not. Film corrections do not introduce a maker.
             newcomers = [r for r in full if v(r.get('queue_action')) == 'add filmmaker']
             missing = next((r for r in newcomers if not v(r.get('source_1_url'))), None)
-            if sheet == 'Queue' and missing and not v(missing.get('maker_json')):
+            if sheet == 'Queue' and missing:
                 errors.append(
                     f"{sheet} row {missing['_row']}: new filmmaker {mid} "
                     f"has no source_1_url (the page that names their people)"
@@ -432,7 +429,7 @@ if __name__ == '__main__':
     fp_file = atlasio.fp_path(sys.argv[1])
     if os.path.exists(fp_file):
         fp = merge.fingerprint(wb['Published'])
-        if fp != open(fp_file).read().strip():
+        if fp != open(fp_file).read().strip() and merge.legacy_fingerprint(sys.argv[1], wb['Published']) != open(fp_file).read().strip():
             e1.append('Published was changed outside the merge step. Proposals go in the Queue; only tools/atlas/merge.py changes Published.')
     e2, n2 = check_queue(q, wb, pub, table)
     # the Atlas Lands table: every land id in a lands cell must be in it; the table and its proposals are well formed
