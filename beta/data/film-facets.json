@@ -2,8 +2,8 @@
  "title": "Indigenous Cinema Atlas · film facets",
  "generated": "2026-12-13",
  "license": "See data.html",
- "films_on_public_map": 4550,
- "film_entries": 4613,
+ "films_on_public_map": 4553,
+ "film_entries": 4616,
  "published_field_conflicts": {
   "SA50-20261014-59f87a2e3ce5-WORK-01": [
    "themes"
@@ -66205,6 +66205,10 @@
     {
      "id": "DIR-0375",
      "name": "Dennis Noel López Sosa"
+    },
+    {
+     "id": "Q20261126-58271",
+     "name": "Marilut Castro Sosa"
     }
    ],
    "languages": [],
@@ -99061,6 +99065,10 @@
     {
      "id": "Q20261204-38",
      "name": "Iracema Gãh Té Nascimento"
+    },
+    {
+     "id": "Q20261204-28",
+     "name": "Gilda Wankyly Kuita"
     }
    ],
    "languages": [],
@@ -106217,6 +106225,22 @@
    "form": "Documentary",
    "length": null
   },
+  "Q20261205-54-F2": {
+   "title": "Ri Ak’u’x Nikotz’ijan",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261205-54",
+     "name": "Victorino Tejaxún"
+    }
+   ],
+   "languages": [],
+   "themes": [],
+   "primary_theme": null,
+   "families": [],
+   "form": null,
+   "length": null
+  },
   "Q20261205-209-F1": {
    "title": "Heartbeat Alaska",
    "year": 1990,
@@ -106682,6 +106706,46 @@
    "families": [],
    "form": "Documentary",
    "length": null
+  },
+  "Q20261203-55-F1": {
+   "title": "Completing the Circle: Native American Athletes Giving Back to Their Community",
+   "year": null,
+   "makers": [
+    {
+     "id": "Q20261203-55",
+     "name": "Natalie Welch"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Self-Representation and Countering Stereotypes"
+   ],
+   "primary_theme": "Self-Representation and Countering Stereotypes",
+   "families": [
+    "Expression and Representation"
+   ],
+   "form": "Documentary",
+   "length": null
+  },
+  "Q20261203-55-F2": {
+   "title": "ᎡᏘᏴ ᏥᎾᎾᏛᏁᎮ ᎠᏰᎵᏐ ᎾᏛᏁᎰ / She Carries On",
+   "year": 2020,
+   "makers": [
+    {
+     "id": "Q20261203-55",
+     "name": "Natalie Welch"
+    }
+   ],
+   "languages": [],
+   "themes": [
+    "Women and Gender"
+   ],
+   "primary_theme": "Women and Gender",
+   "families": [
+    "Lives and Relations"
+   ],
+   "form": "Documentary",
+   "length": "Short"
   }
  }
 }
