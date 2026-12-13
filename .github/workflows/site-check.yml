@@ -186,7 +186,7 @@ jobs:
                 if True:  # the main site carries the beta build since the 26 Nov promotion
                     await page.locator('#weave-map-theme').wait_for(state='visible')
                     assert not await page.locator('#weave-start').is_visible(),(label,'welcome covers map')
-                    assert await page.locator('#weave-map-theme option[value]:not([value=""])').count()==30
+                    assert await page.locator('#weave-map-theme option[value]:not([value=""])').count()==31
                     before=await page.evaluate('JSON.stringify(window.AtlasCollections.current())')
                     await page.locator('#weave-map-theme').select_option('Water')
                     await page.locator('.weave-map-theme-results').wait_for(state='visible')
@@ -202,7 +202,7 @@ jobs:
                         themeY:theme?.getBoundingClientRect().y,filmY:film.getBoundingClientRect().y,
                         allVisible:visible(all),filmVisible:visible(film),chips:chips?.querySelectorAll('[data-ws-theme]').length||0,terms:[...all.options].filter(o=>o.value).length};
                     }""")
-                    assert searches['allVisible'] and searches['filmVisible'] and searches['chips']>0 and searches['terms']==30,(label,'theme and film entry controls unavailable',searches)
+                    assert searches['allVisible'] and searches['filmVisible'] and searches['chips']>0 and searches['terms']==31,(label,'theme and film entry controls unavailable',searches)
                     if not prefix:
                         assert searches['hasThemeSearch'] and searches['themeAboveChips'],(label,'main theme search is missing or below popular chips',searches)
                         assert abs(searches['themeY']-searches['filmY'])<24,(label,'theme and film searches not aligned',searches)
@@ -561,7 +561,7 @@ jobs:
             if beta:
               await p.locator('#weave-map-theme').wait_for(state='visible')
               assert not await p.locator('#weave-start').is_visible()
-              assert await p.locator('#weave-map-theme option[value]:not([value=""])').count()==30
+              assert await p.locator('#weave-map-theme option[value]:not([value=""])').count()==31
               before=await p.evaluate('JSON.stringify(window.AtlasCollections.current())')
               await p.locator('#weave-map-theme').select_option('Cosmology and Origin Stories')
               await p.locator('.weave-map-theme-results').wait_for(state='visible')
@@ -579,7 +579,7 @@ jobs:
                   themeY:q?.getBoundingClientRect().top, filmY:f.getBoundingClientRect().top,
                   filmVisible:visible(f),allVisible:visible(all),chips:chips?.querySelectorAll('[data-ws-theme]').length||0,terms:[...all.options].filter(o=>o.value).length};
               }""")
-              assert beginning['filmVisible'] and beginning['allVisible'] and beginning['chips']>0 and beginning['terms']==30,(label,'missing discovery controls',beginning)
+              assert beginning['filmVisible'] and beginning['allVisible'] and beginning['chips']>0 and beginning['terms']==31,(label,'missing discovery controls',beginning)
               if label.startswith('main'):
                 assert beginning['hasThemeSearch'] and beginning['themeBeforeChips'],(label,'main theme search must be above chips',beginning)
               if label=='main-desktop':
