@@ -19,6 +19,7 @@ import re, sys, collections, unicodedata
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
 import ids as IDS
+import lands as LANDS
 
 
 def lists_of(wb):
@@ -434,6 +435,11 @@ if __name__ == '__main__':
         if fp != open(fp_file).read().strip():
             e1.append('Published was changed outside the merge step. Proposals go in the Queue; only tools/atlas/merge.py changes Published.')
     e2, n2 = check_queue(q, wb, pub, table)
+    # the Atlas Lands table: every land id in a lands cell must be in it; the table and its proposals are well formed
+    e3, n3 = LANDS.check(sys.argv[1], [(f"Published {r['filmmaker_id']}", r.get('lands')) for r in pub])
+    e4, n4 = LANDS.check(None, [(f"Queue row {r['_row']}", r.get('lands')) for r in q if v(r.get('queue_status')) in ('new', 'needs more', 'accepted')],
+                         table=LANDS.read(sys.argv[1]))
+    e1, n1, e2, n2 = e1 + e3, n1 + n3, e2 + e4, n2 + n4
     for e in e1 + e2:
         print('ERROR', e)
     print(f'{len(pub)} Published rows, {len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')

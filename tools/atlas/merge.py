@@ -232,6 +232,10 @@ def main(path):
     if errors or introduced:
         raise SystemExit('not merged (atomic batch): ' + repr((errors, sorted(introduced))))
     atlasio.save(wb, path)
+    import lands as LANDS
+    nl = LANDS.merge(path, today)   # accepted rows of atlas/queue/lands-proposals.csv go into atlas/master/lands.csv
+    if nl:
+        print('lands table:', nl, 'proposals merged')
     if table is not None:
         table.save()
         if minted:

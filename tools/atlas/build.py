@@ -18,6 +18,7 @@ from schema import _set_sources, lists_dir, languages_path, countries as lists_c
 COUNTRIES, LANGUAGES = [], None
 import bake, check
 import ids as IDS
+import lands as LANDS
 
 def cellnorm(v):
     if v is None:
@@ -198,6 +199,13 @@ def build(path, state_path, check_only=False):
     # countries and theme families: atlas/master/lists/ (13 Dec 2026), else the frozen snapshot as before
     global COUNTRIES
     COUNTRIES = lists_countries(path) if lists_dir(path) else state['countries']
+    # the Atlas Lands table (atlas/master/lands.csv): names, kinds, people and the atlas's own points, written into the
+    # land data the pages read (tools/atlas/lands.py); lands it holds back are not linked
+    land_table, held = LANDS.read(path), set()
+    if land_table is not None:
+        print(f'  lands: {len(land_table)} in the table; {LANDS.apply_globals(state["globals"], land_table)} name changes, '
+              f'{LANDS.apply_territories("beta", land_table, state["globals"])} shape-file changes')
+        held = LANDS.held(land_table)
     fam = {}
     wl = wb['Lists']
     lists = {c[0].value: [x.value for x in c[1:] if x.value is not None] for c in wl.iter_cols()}
@@ -333,6 +341,9 @@ def build(path, state_path, check_only=False):
             for l in lands:
                 if (rid, l) not in have:
                     edges.append({'record': rid, 'land': l, 'basis': 'atlas.xlsx', 'method': 'Land link entered in the Published sheet of atlas.xlsx.', 'status': 'provisional'})
+    if held:
+        base = edges if edges is not None else state['globals']['ATLAS_LAND_CROSSINDEX']['edges']
+        edges = [e for e in base if e['land'] not in held]
     all_ids = [r['id'] for r in state['records']] + [f['id'] for r in state['records'] for f in r['films']]
     if lists_dir(path):   # atlas/master/lists/themes.csv: the themes in the order the site shows them, with their family
         theme_families = lists_theme_families(path)

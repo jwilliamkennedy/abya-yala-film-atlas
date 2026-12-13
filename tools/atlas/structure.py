@@ -19,9 +19,9 @@ ALLOWED = {
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
-    'atlas/master': re.compile(f'(?:{MASTER_FILE.pattern})|^lists$'),
+    'atlas/master': re.compile(f'(?:{MASTER_FILE.pattern})|^lists$|^lands\\.csv$'),
     'atlas/master/lists': LIST_FILE,
-    'atlas/queue': re.compile(f'(?:{QUEUE_FILE.pattern})|^README\\.md$'),
+    'atlas/queue': re.compile(f'(?:{QUEUE_FILE.pattern})|^README\\.md$|^lands-proposals\\.csv$'),
 }
 OPENED = re.compile(r'^.+\.csv$')
 
