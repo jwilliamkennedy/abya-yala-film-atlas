@@ -88,5 +88,8 @@ function viewingRoutes(f){
 function recordLandReferences(id){return (edgesByRecord.get(id)||[]).map(e=>({id:e.land,name:landDisplayName(landById(e.land)),status:e.status,basis:e.basis,source:e.source||'',mapped:!!landById(e.land)?.groups.length})).filter(e=>e.name).sort((a,b)=>Number(b.status==='sourced')-Number(a.status==='sourced')||Number(/wallmapu/i.test(b.name))-Number(/wallmapu/i.test(a.name)));}
 
 const records=window.ATLAS_FLAT?.records||[],byRecord=new Map(records.map(r=>[r.id,r]));
-return {territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
+for(const l of lands){const f=l.groups[0]?.features?.[0]?.properties||{};l.usage=l.supplied?.usage||f.usage||'';l.people=f.people||'';}
+// Each name is marked (Land), (People) or (Language) (John, 12 Dec 2026). Native Land's territories are named for peoples unless marked.
+function landKind(l){const u=(l?.usage||'').toLowerCase();return /^language/.test(u)?'Language':(!u||/^(people|confederacy|political)/.test(u))?'People':'Land';}
+return {landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
 })();

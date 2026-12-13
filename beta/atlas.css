@@ -3253,3 +3253,5 @@ header .ui-lang select{font:inherit;font-size:13px;min-height:30px;padding:0 6px
 /* Non-Indigenous collaborators credited with a named community: an amber band and a label. */
 .maker-dossier.is-collaborator{border-left:4px solid #d9a25a;padding-left:12px}
 .maker-dossier.is-collaborator .dossier-eyebrow{background:#d9a25a;color:#1b1a14;padding:1px 6px;border-radius:2px;font-weight:600}
+
+.land-kind{font-size:.82em;opacity:.72;font-weight:400;white-space:nowrap}
