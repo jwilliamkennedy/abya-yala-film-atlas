@@ -3,7 +3,7 @@
 Run by tools/atlas/build.py (the inputs come from the atlas master):
 usage: python3 tools/facets/build.py <records json> <beta dir> --themes <themes json> --js-out <path>
 Inputs  : the published records (languages from the workbook's language columns), the theme tags (workbook theme columns),
-          tools/facets/languages_authority.csv (checked against Glottolog; the workbook's Lists sheet carries the same list).
+          the language list atlas/master/lists/languages.csv (research repository; checked against Glottolog).
 Outputs : beta/data/languages.csv     the language authority with film counts
           (with --exports <dir>: film-facets.csv / .json, one row per film, field and value, with source and basis; not
           published since 13 Dec 2026)
@@ -31,7 +31,9 @@ else:
 FAMILY = {t: fam for fam, ts in T['families'].items() for t in ts}
 
 # the language list: atlas/master/lists/languages.csv (private research repository), handed over by tools/atlas/build.py
-AUTH = list(csv.DictReader(open(OPT.get('--languages') or f'{ROOT}/facets/languages_authority.csv', encoding='utf-8')))
+if '--languages' not in OPT:
+    sys.exit('facets/build.py needs --languages <atlas>/master/lists/languages.csv (tools/atlas/build.py passes it)')
+AUTH = list(csv.DictReader(open(OPT['--languages'], encoding='utf-8')))
 ALIAS = {}
 for a in AUTH:
     for name in [a['label']] + [x for x in a['also_credited_as'].split(';') if x.strip()]:
