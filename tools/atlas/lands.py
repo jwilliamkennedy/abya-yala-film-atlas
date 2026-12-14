@@ -422,11 +422,12 @@ def check_kin(rows, table):
     return errors
 
 def kin_of(rows, table):
-    """{umbrella_id: [land_id, …]} for the rows whose ids are in the table and shown."""
+    """{umbrella_id: [land_id, …]} for the independently reviewed rows (reviewed_on filled in) whose ids are in the
+    table and shown. A row waiting for review changes nothing on the site."""
     out = {}
     for r in rows:
         u, l = r['umbrella_id'], r['land_id']
-        if u in table and l in table and table[u]['shown'] != 'held' and table[l]['shown'] != 'held' and l not in out.setdefault(u, []):
+        if r['reviewed_on'] and u in table and l in table and table[u]['shown'] != 'held' and table[l]['shown'] != 'held' and l not in out.setdefault(u, []):
             out[u].append(l)
     return {u: ls for u, ls in out.items() if ls}
 
