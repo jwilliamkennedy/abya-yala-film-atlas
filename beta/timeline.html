@@ -136,7 +136,7 @@ function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
   const list=candidates(i),total=own(i).length,paged=total>N;let nx=start,fails=0;
   /* the arrows step through a year that has more than eight stills */
   /* a still that fails to load leaves the year's list, so the place counts only stills that can be shown */
-  const mark=()=>{if(my!==turn)return;page.hidden=!paged;if(!paged)return;const tot=own(i).length,last=Math.max(0,Math.min(Math.min(nx,list.length)-fails,tot));
+  const mark=()=>{if(my!==turn)return;const tot=own(i).length,last=Math.max(0,Math.min(Math.min(nx,list.length)-fails,tot));page.hidden=!paged||!tot||(start<=0&&last>=tot&&nx>=list.length);if(page.hidden)return;
     where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot+(tot===1?' still':' stills');prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
   mark();
   cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[nx++];mark();
