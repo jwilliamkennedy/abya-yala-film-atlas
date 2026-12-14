@@ -2307,3 +2307,9 @@ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-collectio
  #atlas-array .aa-theme .aa-still{width:96px;height:64px}
  #atlas-array .aa-order{gap:10px}
 }
+/* Kin (13 Dec 2026): a people's other lands and towns, in the land panel */
+#globe-encounter .globe-kin-step{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+#globe-encounter .globe-kin-step button{min-height:28px;padding:3px 11px;border:1px solid var(--p-line,#607b7e45);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+#globe-encounter .globe-kin-step small{font-size:11px;opacity:.75}
+#globe-encounter .globe-kin .globe-land-choice[aria-current=true]{font-weight:600}
+#globe-encounter .globe-kin .globe-land-choice:disabled{opacity:.55;cursor:default}

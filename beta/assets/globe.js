@@ -422,7 +422,7 @@ function loadRelief(){reliefState='unavailable';return;/* the fallback draws sto
   }
   ambientCount=unique.size;return {type:'FeatureCollection',features:[...unique.values()]};
  }
- const landLayerIds=['native-ambient-fill','native-ambient-line','land-color','land-outline','indigenous-names','indigenous-regional-names','indigenous-local-name'];
+ const landLayerIds=['native-ambient-fill','native-ambient-line','land-kin-fill','land-kin-line','land-kin-ring','land-kin-names','land-color','land-outline','indigenous-names','indigenous-regional-names','indigenous-local-name'];
  function opacityExpression(values){return ['interpolate',['linear'],['zoom'],...values.flatMap(([z,a])=>[z,Math.min(.85,a*landStrength)])];}
  function syncLandVisibility(){
   const b=$('#globe-lands');if(b){b.setAttribute('aria-pressed',String(landsVisible));b.textContent=landsVisible?'Lands: on':'Lands: off';}
@@ -504,8 +504,19 @@ let hoverShown='';
   if(!liveReady||!settled||wheelActive||live.isMoving())return;
   if(['native-lands','native-focus-edges','native-local-label'].every(id=>live.isSourceLoaded(id)))fadeFocus(false);
  }
+ // Kin (John, 13 Dec 2026: "Light up and navigation"). With a land open, the other lands and towns of the same people
+ // light up: regional lands as soft fills, every one as a ring with its name. Nothing shows at rest and no lines are drawn.
+ let kinKey='';
+ function updateKin(){
+  if(!liveReady||!live.getSource('land-kin'))return;const id=!encounterClosed&&!nightOn&&featured?.land||'',k=id&&A().landKin?A().landKin(id):null,here=k?A().landById(id)?.id:'';
+  const key=k?here+'|'+k.lands.map(l=>l.id).join(','):'';if(key===kinKey)return;kinKey=key;const polys=[],pts=[];
+  if(k)for(const l of k.lands){if(l.id===here)continue;const r=byId.get(l.id);if(!r)continue;const town=A().landKind(l)==='Land';
+   if(!town)for(const {feature} of r.shapes)polys.push({type:'Feature',properties:{land:r.id},geometry:geoPolygon(feature.geometry)});
+   const c=pointById.get(r.id)?.coord||territoryAnchor(r)?.coordinates;if(c)pts.push({type:'Feature',properties:{land:r.id,name:r.name,films:C().globeLandFilmCount(r.id)},geometry:{type:'Point',coordinates:c}});}
+  live.getSource('land-kin').setData({type:'FeatureCollection',features:polys});live.getSource('land-kin-points').setData({type:'FeatureCollection',features:pts});
+ }
  function updateLive(){
-  if(!liveReady)return;updateCollectionMap();updateThemeMap();
+  if(!liveReady)return;updateKin();updateCollectionMap();updateThemeMap();
   if(live.isMoving()||wheelActive){const t=nowMs();if(t-lastLiveUpdate<95)return;lastLiveUpdate=t;}
   updateTarget();if(!settled)near=screenPoints().filter(v=>v.match&&v.distance<=aperture()).sort((a,b)=>a.distance-b.distance||a.p.name.localeCompare(b.p.name));targetFeedback();
   // Keep the source stable while dragging. Rebuild only once the camera settles or theme changes.
@@ -643,7 +654,7 @@ let hoverShown='';
     'native-lands':{type:'geojson',data:emptyGeo(),tolerance:0,buffer:128,maxzoom:14},
     'native-labels':{type:'geojson',data:seedTerritoryLabels(),maxzoom:14},
     'native-local-label':{type:'geojson',data:emptyGeo(),maxzoom:14},
-    'cinema-points':{type:'geojson',data:livePointsData(),maxzoom:14},'globe-collected':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-authored-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'globe-theme-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'theme-weave':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'land-net':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'pole-caps':{type:'geojson',data:{type:'FeatureCollection',features:[['n',85,89.9],['s',-89.9,-85]].map(([pole,a,b])=>({type:'Feature',properties:{pole},geometry:{type:'Polygon',coordinates:[[[-180,a],[180,a],[180,b],[-180,b],[-180,a]]]}}))},maxzoom:4},'land-ties':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'land-hover':{type:'geojson',data:emptyGeo(),maxzoom:10},'gather-line':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'gather-hits':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-cluster':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-inner-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'journey-arc':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'globe-theme-destinations':{type:'geojson',data:emptyGeo(),maxzoom:14}
+    'cinema-points':{type:'geojson',data:livePointsData(),maxzoom:14},'globe-collected':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-authored-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'globe-theme-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'theme-weave':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'land-net':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'pole-caps':{type:'geojson',data:{type:'FeatureCollection',features:[['n',85,89.9],['s',-89.9,-85]].map(([pole,a,b])=>({type:'Feature',properties:{pole},geometry:{type:'Polygon',coordinates:[[[-180,a],[180,a],[180,b],[-180,b],[-180,a]]]}}))},maxzoom:4},'land-ties':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'land-hover':{type:'geojson',data:emptyGeo(),maxzoom:10},'land-kin':{type:'geojson',data:emptyGeo(),maxzoom:10},'land-kin-points':{type:'geojson',data:emptyGeo(),maxzoom:14},'gather-line':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'gather-hits':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-cluster':{type:'geojson',data:emptyGeo(),maxzoom:14},'globe-inner-links':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'journey-arc':{type:'geojson',data:emptyGeo(),tolerance:0,maxzoom:14},'globe-theme-destinations':{type:'geojson',data:emptyGeo(),maxzoom:14}
    },layers:[
     {id:'sea',type:'background',paint:{'background-color':'#2a3d54'}},
     {id:'fallback-land',type:'fill',source:'earth',paint:{'fill-color':'#56614a'}},
@@ -664,7 +675,7 @@ let hoverShown='';
     {id:'native-ambient-fill',type:'fill',source:'native-ambient',paint:{'fill-color':['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],0,.12,3,.13,6,.15,10,.15,14,.14],'fill-outline-color':'rgba(0,0,0,0)'}},
     {id:'native-ambient-feather',type:'line',source:'native-ambient-edges',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','color'],'line-opacity':0,'line-width':['interpolate',['linear'],['zoom'],0,4,4,9,8,16,12,26],'line-blur':['interpolate',['linear'],['zoom'],0,4,4,8,8,14,12,22]}},
     {id:'native-ambient-line',type:'line',source:'native-ambient-edges',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','color'],'line-opacity':['interpolate',['linear'],['zoom'],0,.55,3,.72,6,.82,12,.9],'line-width':['interpolate',['linear'],['zoom'],0,.35,4,.65,8,.95,14,1.4]}},
-    {id:'land-hover-fill',type:'fill',source:'land-hover',paint:{'fill-color':'#fdf8ea','fill-opacity':.17,'fill-outline-color':'rgba(0,0,0,0)'}},{id:'land-hover-line',type:'line',source:'land-hover',layout:{'line-join':'round'},paint:{'line-color':'#fdf8ea','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],1,1,6,1.6]}},{id:'land-color',type:'fill',source:'native-lands',paint:{'fill-color':['get','color'],'fill-opacity':['case',['==',['get','match'],0],.04,['==',['get','focus'],1],.32,.12],'fill-opacity-transition':{duration:160,delay:0},'fill-outline-color':'rgba(0,0,0,0)'}},
+    {id:'land-hover-fill',type:'fill',source:'land-hover',paint:{'fill-color':'#fdf8ea','fill-opacity':.17,'fill-outline-color':'rgba(0,0,0,0)'}},{id:'land-hover-line',type:'line',source:'land-hover',layout:{'line-join':'round'},paint:{'line-color':'#fdf8ea','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],1,1,6,1.6]}},{id:'land-kin-fill',type:'fill',source:'land-kin',paint:{'fill-color':'#ffd074','fill-opacity':.13,'fill-outline-color':'rgba(0,0,0,0)'}},{id:'land-kin-line',type:'line',source:'land-kin',layout:{'line-join':'round'},paint:{'line-color':'#ffd074','line-opacity':.6,'line-width':['interpolate',['linear'],['zoom'],1,.9,6,1.4]}},{id:'land-color',type:'fill',source:'native-lands',paint:{'fill-color':['get','color'],'fill-opacity':['case',['==',['get','match'],0],.04,['==',['get','focus'],1],.32,.12],'fill-opacity-transition':{duration:160,delay:0},'fill-outline-color':'rgba(0,0,0,0)'}},
     {id:'land-outline',type:'line',source:'native-focus-edges',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','color'],'line-opacity':['case',['==',['get','match'],0],.15,['==',['get','focus'],1],.7,.3],'line-width':['interpolate',['linear'],['zoom'],1,4,5,8,11,14],'line-blur':['interpolate',['linear'],['zoom'],1,3,5,6,11,10]}},
     {id:'theme-weave-glow',type:'line',source:'theme-weave',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','web'],'b','#a9c9e8','#f2d99b'],'line-opacity':ARCS?['interpolate',['linear'],['zoom'],4.6,0,5,.22]:.22,'line-width':['interpolate',['linear'],['zoom'],1,3,6,6],'line-blur':3}},
     {id:'theme-weave-halo',type:'circle',source:'theme-weave',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,8,6,13],'circle-color':['match',['get','web'],'b','#c4dcf2','#f6e2a8'],'circle-opacity':.26,'circle-blur':.7}},{id:'theme-weave-nodes',type:'circle',source:'theme-weave',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,3.4,6,5],'circle-color':['match',['get','web'],'b','#c4dcf2','#f6e2a8'],'circle-opacity':.96,'circle-stroke-color':'#14181c','circle-stroke-opacity':.4,'circle-stroke-width':.7}},{id:'theme-weave',type:'line',source:'theme-weave',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','web'],'b','#c4dcf2','#f6e2a8'],'line-opacity':ARCS?['interpolate',['linear'],['zoom'],4.6,0,5,.85]:.85,'line-width':['interpolate',['linear'],['zoom'],1,1,6,1.4]}},
@@ -689,6 +700,9 @@ let hoverShown='';
     {id:'journey-arc',type:'line',source:'journey-arc',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff6dc','line-opacity':.95,'line-width':2.4}},
     {id:'globe-cluster-star',type:'circle',source:'globe-cluster',paint:{'circle-radius':['case',['==',['get','selected'],1],5,3.8],'circle-color':'#fff8e4','circle-stroke-color':'#f2d99b','circle-stroke-width':1.4,'circle-opacity':.98}},
     {id:'cinema-names',type:'symbol',source:'cinema-points',minzoom:3.4,maxzoom:5.6,filter:['==',['get','match'],1],layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':['interpolate',['linear'],['zoom'],3.4,11,5.6,13],'text-anchor':'top','text-offset':[0,.75],'text-max-width':10,'text-padding':6,'symbol-sort-key':['-',0,['get','films']],'text-allow-overlap':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1,'text-opacity':['interpolate',['linear'],['zoom'],3.4,0,3.7,1,5.2,1,5.6,0]}},
+    // Kin (John, 13 Dec 2026): with a land open, the other lands and towns of the same people are ringed and named.
+    {id:'land-kin-ring',type:'circle',source:'land-kin-points',paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,5,4,7,8,9],'circle-color':'rgba(255,208,116,.16)','circle-stroke-color':'#ffd074','circle-stroke-width':1.2,'circle-stroke-opacity':.9,'circle-pitch-alignment':'map'}},
+    {id:'land-kin-names',type:'symbol',source:'land-kin-points',layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':['interpolate',['linear'],['zoom'],1.5,11.5,4,12.5,7,14],'text-anchor':'top','text-offset':[0,.75],'text-max-width':10,'text-padding':4,'symbol-sort-key':['-',0,['get','films']],'text-allow-overlap':false},paint:{'text-color':'#ffe6b0','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1}},
     {id:'indigenous-regional-names',type:'symbol',source:'native-labels',minzoom:5.5,layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':['interpolate',['linear'],['zoom'],5.5,12.5,11,15.5],'text-anchor':'top','text-offset':[0,.6],'text-padding':11,'text-max-width':12,'text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1,'text-opacity':['interpolate',['linear'],['zoom'],5.5,0,7,.82,10,.94]}},
     {id:'indigenous-local-name',type:'symbol',source:'native-local-label',minzoom:7,layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':15,'text-anchor':'top','text-offset':[0,1.5],'text-max-width':18,'text-padding':7,'text-allow-overlap':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1}},
     {id:'indigenous-names',type:'symbol',source:'native-labels',minzoom:3,filter:['in',['get','land'],['literal',[]]],layout:{'text-field':NAME_FIELD,'text-font':NAME_FONT,'text-size':['interpolate',['linear'],['zoom'],3,12,7,14,11,15],'text-anchor':'top','text-offset':[0,.65],'text-padding':7,'text-max-width':12,'text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':'#fbf8ee','text-halo-color':'rgba(10,16,22,.86)','text-halo-width':1.5,'text-halo-blur':1,'text-opacity':['interpolate',['linear'],['zoom'],3,0,4.3,1]}}
@@ -2257,6 +2271,21 @@ function communityMakers(films,land){
  for(const edge of A().landLinks(land)){const r=A().recordById(edge.record);if(r&&!groups.has(r.id))groups.set(r.id,{id:r.id,name:r.name,credits:[],works:0});}
  return [...groups.values()].sort((a,b)=>Number(b.works>0)-Number(a.works>0)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
 }
+// The people's other lands and towns, to step through (kin; see updateKin). The section stays open from one land to the next.
+let kinStay='';
+function kinSection(primary){
+ const k=A().landKin?A().landKin(primary.id):null;if(!k)return null;const order=k.lands.filter(l=>byId.has(l.id)),here=A().landById(primary.id)?.id,count=new Map(order.map(l=>[l.id,new Set(matchingFilms(l.id).map(f=>f.film||f.id)).size])),steps=order.filter(l=>count.get(l.id)||l.id===here),i=steps.findIndex(l=>l.id===here);
+ if(order.length<2&&!k.unplaced.length)return null;
+ const d=el('details','globe-kin'),list=el('div','globe-choices'),works=new Set();for(const l of order)for(const f of matchingFilms(l.id))works.add(f.film||f.id);
+ d.append(encounterSummary(k.umbrella.name,order.length));
+ const go=l=>{kinStay=l.id;gotoLand(l.id);};if(kinStay===here)d.open=true;d.addEventListener('toggle',()=>{if(!d.open&&kinStay===here)kinStay='';});
+ if(steps.length>1&&i>=0){const step=el('div','globe-kin-step'),n=steps.length,prev=button('‹ Previous',()=>go(steps[(i-1+n)%n]),'globe-kin-prev'),next=button('Next ›',()=>go(steps[(i+1)%n]),'globe-kin-next');prev.id='globe-kin-prev';next.id='globe-kin-next';step.append(prev,el('small',null,(i+1)+' of '+n),next);d.append(step);}
+ d.append(el('p','globe-connection-note','Lands and towns named by '+k.umbrella.name+' filmmakers in the atlas · '+countLabel(works.size,'film')));
+ for(const l of order){const r=byId.get(l.id),n=count.get(l.id),b=button(r.name+' · '+(n?countLabel(n,'film'):'no films yet'),()=>go(l),'globe-land-choice');b.dataset.landId=l.id;if(l.id===here){b.setAttribute('aria-current','true');b.setAttribute('aria-pressed','true');}else if(!n)b.disabled=true;list.append(b);}
+ d.append(list);
+ if(k.unplaced.length){const names=k.unplaced.map(id=>A().recordById(id)?.name).filter(Boolean).sort();if(names.length)d.append(el('p','globe-connection-note','Community not named: '+names.join(', ')));}
+ return d;
+}
 function filmmakerPicker(films,land){
  const groups=communityMakers(films,land);if(!groups.length)return null;
  const d=el('details','globe-land-makers'),list=el('div','globe-maker-list');
@@ -2357,7 +2386,7 @@ function drawEncounter(){
   copy.append(actionRow);card.append(art,copy);panel.append(card);updateCollectButton();const reading=journeyControls(film);if(reading)panel.append(reading);
   if(reelOn)panel.append(themeStrip(reel,film,oldStrip));
   else if(films.length>1){const strip=filmStrip(films,oldStrip);if(!sameLand)strip.classList.add('globe-belt-arrive');panel.append(strip);if(strip!==oldStrip)strip.querySelector('.globe-strip-track').scrollLeft=stripScroll;}else{panel.style.setProperty('--belt-width','560px');panel.dataset.beltCapacity='1';panel.dataset.beltVisible='0';filmStripStart=0;}
-  clearTimeout(prewarmTimer);const sections=[];if(films.length>1)sections.push(landFilmPicker(films));sections.push(filmmakerPicker(films,primary.id));const other=otherLands(chosen,primary);
+  clearTimeout(prewarmTimer);const sections=[];if(films.length>1)sections.push(landFilmPicker(films));sections.push(filmmakerPicker(films,primary.id));sections.push(kinSection(primary));const other=otherLands(chosen,primary);
   const source=landSources(ref,primary);source.prepend(evidence);if(external)source.append(external);if(profile)source.append(profile);source.append(participationLink({film,land:primary.id}));
   const language=facet.l||work?.languageLabels||work?.languages,lang=Array.isArray(language)?language.join(' · '):typeof language==='string'?language:'';
   if(lang){const info=el('div','globe-source-group globe-film-language');info.append(el('small','globe-source-label','Film language'),el('p',null,lang));source.prepend(info);}

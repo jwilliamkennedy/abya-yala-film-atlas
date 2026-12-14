@@ -206,6 +206,8 @@ def build(path, state_path, check_only=False):
     if land_table is not None:
         print(f'  lands: {len(land_table)} in the table; {LANDS.apply_globals(state["globals"], land_table)} name changes, '
               f'{LANDS.apply_territories("beta", land_table, state["globals"])} shape-file changes')
+        kin = LANDS.kin_of(LANDS.read_kin(path), land_table)
+        print(f'  kin: {len(kin)} umbrella(s), {sum(map(len, kin.values()))} land(s); {LANDS.apply_kin(state["globals"], kin)} record change(s)')
         held = LANDS.held(land_table)
     fam = {}
     wl = wb['Lists']

@@ -88,6 +88,8 @@ def check(atlas, rows_with_lands=(), table=None):
                 errors.append(f'{where}: land {l} is not in atlas/master/lands.csv (add it with an "add land" row in atlas/queue/lands-proposals.csv)')
         if any(e.count('[') > 1 for e in split_list(cell)):
             notes.append(f'{where}: a land name in the lands cell contains square brackets; only the id at the end of an entry may be bracketed')
+    if atlas is not None:
+        errors += check_kin(read_kin(atlas), table)
     props = (_read(proposals_path(atlas), PCOLS) or []) if atlas is not None else []
     adding = {}
     for n, p in enumerate(props, 2):
@@ -379,6 +381,66 @@ def apply_globals(globals_, table):
             # the kind: a supplied land's own usage, or (when it has none) its shape's, as the catalogue reads it
             if rec.get('usage') and kind_of(rec['usage']) != r['kind']:
                 rec['usage'] = r['kind']; n += 1
+    return n
+
+# ------------------------------------------------------------------ kin: an umbrella people and its regional lands
+# An umbrella people (the Nahua umbrella NAME-172) has no geography: it is on the card and in search only (John, 12 and
+# 13 Dec 2026). The regional lands it gathers are listed in atlas/master/lists/land-kin.csv, one row per land, each with
+# its basis and source. The site lights them together when one is open and steps between them (John, 13 Dec 2026:
+# "Light up and navigation"). This is not parent_id: nothing is joined, every land keeps its own name, shapes and films.
+# A town (kind Land) is never listed: it lights when a filmmaker linked to it is also linked to the umbrella or to one
+# of its lands (assets/catalogue.js, landKin).
+KIN_COLS = ['umbrella_id', 'land_id', 'basis', 'source_url', 'reviewed_on']
+
+def kin_path(atlas):
+    return os.path.join(atlas, 'master', 'lists', 'land-kin.csv')
+
+def read_kin(atlas):
+    """The rows of land-kin.csv; [] when there is none."""
+    p = kin_path(atlas) if atlas else None
+    return (_read(p, KIN_COLS) or []) if p and os.path.exists(p) else []
+
+def check_kin(rows, table):
+    """Errors in land-kin.csv against the lands table."""
+    errors, seen = [], set()
+    umbrellas = {r['umbrella_id'] for r in rows}
+    for n, r in enumerate(rows, 2):
+        where, u, l = f'land-kin.csv row {n}', r['umbrella_id'], r['land_id']
+        if u not in table or l not in table:
+            errors.append(f'{where}: {u if u not in table else l} is not in atlas/master/lands.csv'); continue
+        if not u.startswith('NAME-') or table[u]['parent_id']:
+            errors.append(f'{where}: the umbrella {u} must be a name of its own (NAME-…, no parent_id)')
+        if table[u]['kind'] != 'People' or table[l]['kind'] != 'People':
+            errors.append(f'{where}: an umbrella and its lands are kind People; a town lights through its filmmakers and is not listed')
+        if l == u or l in umbrellas:
+            errors.append(f'{where}: {l} is an umbrella and cannot be listed under one')
+        if (u, l) in seen or any(l == x for _, x in seen if (_, x) != (u, l)):
+            errors.append(f'{where}: {l} is listed more than once')
+        seen.add((u, l))
+        if not r['basis'] or not r['source_url'].startswith('https://'):
+            errors.append(f'{where}: a basis and an https source are needed')
+    return errors
+
+def kin_of(rows, table):
+    """{umbrella_id: [land_id, …]} for the rows whose ids are in the table and shown."""
+    out = {}
+    for r in rows:
+        u, l = r['umbrella_id'], r['land_id']
+        if u in table and l in table and table[u]['shown'] != 'held' and table[l]['shown'] != 'held' and l not in out.setdefault(u, []):
+            out[u].append(l)
+    return {u: ls for u, ls in out.items() if ls}
+
+def apply_kin(globals_, kin):
+    """Write each umbrella's lands onto its land-name record (kin: [land ids]), where the catalogue reads them."""
+    n = 0
+    for rec in ((globals_.get('ATLAS_NAMES_DATA') or {}).get('records') or []):
+        want = kin.get(rec.get('id')) or []
+        if (rec.get('kin') or []) != want:
+            if want:
+                rec['kin'] = list(want)
+            else:
+                rec.pop('kin', None)
+            n += 1
     return n
 
 def supplied_ids(globals_):
