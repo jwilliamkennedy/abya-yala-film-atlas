@@ -13,10 +13,16 @@ usage: python3 tools/atlas/merge.py <atlas folder (CSV files; see atlasio.py)>
 language_codes is written from languages and the language list on every Published row (it is never typed).
 Writes the Published fingerprint
 (atlas/master/PUBLISHED.sha256) that the check uses to spot edits made outside this step.
+The master's films are read and written in either layout (one row per credit, or separate films and credits tables;
+schema.master_layout); the Published sheet and its fingerprint are the same in both.
 Ids (once atlas/master/ids.csv exists; tools/atlas/ids.py): a former id in a Queue row is read as the id that replaced
 it. A new filmmaker or film whose id is temporary (any id that is not DIR-NNNN / FILM-NNNN and not yet published) or
 blank gets the next DIR-/FILM- number; the temporary id is recorded in ids.csv as a former id, and references to it in
-this batch (queue_target, filmmaker_id, co_directed_with) and in Published co_directed_with are rewritten."""
+this batch (queue_target, filmmaker_id, co_directed_with) and in Published co_directed_with are rewritten.
+Id states: the first run on an ids.csv without the state column derives every id's state and the missing rows
+(id_states.py); after that (once ids.csv has the state column): after the batch, every Published id is "active" in ids.csv, and an id
+that left Published becomes "removed" ("unpublished collaborator" while a co_directed_with still names it); see
+ids.Table.sync."""
 import sys, hashlib, json, datetime, copy
 from openpyxl import load_workbook
 sys.path.insert(0, __import__('os').path.dirname(__file__))
@@ -242,6 +248,14 @@ def main(path):
                         conflicts.add((fid, *mids, reason))
         return conflicts
     result_rows = build.read_sheet(wp, PUBLISHED_COLS)
+    # every id keeps a recorded state (atlas/master/ids.csv): new ids become "active", ids that left Published
+    # "removed" (or "unpublished collaborator" while a co_directed_with names them)
+    derived = {}
+    if table is not None and not table.has_states and atlasio.is_folder(path):
+        # the first run after ids.csv gained no state column: every state is derived from the atlas (id_states.py)
+        import id_states
+        derived = id_states.derive(table, result_rows, id_states.queue_rows(path), today)
+    states = table.sync(result_rows, today) if table is not None else {}
     errors, _ = check.check_published(result_rows, wb, table)
     introduced = relation_pairs(result_rows) - relation_pairs(pub_rows)
     if errors or introduced:
@@ -255,6 +269,10 @@ def main(path):
         table.save()
         if minted:
             print('new ids:', ', '.join(f'{a} -> {b}' for a, b in minted.items()))
+        if derived:
+            print('id states derived:', ', '.join(f'{n} {s}' for s, n in derived.most_common()), 'rows added')
+        if states:
+            print('id states:', ', '.join(f'{i} {o or "(new)"} -> {n}' for i, (o, n) in sorted(states.items())))
     fp = fingerprint(atlasio.load(path)['Published'])
     open(atlasio.fp_path(path), 'w').write(fp + '\n')
     print(applied, '| Published fingerprint', fp[:12])

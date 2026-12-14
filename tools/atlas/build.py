@@ -1,4 +1,6 @@
 """Build the beta's data from the atlas (the Published CSV files in atlas/master), after checking it.
+The master's films may be one row per credit or separate films and credits tables: atlasio.load gives the same
+Published sheet from either (schema.master_layout), so the build is the same.
 
 usage: python3 tools/atlas/build.py <atlas folder> <reference state.json> [--check-only]
   1. Checks the workbook (tools/atlas/check.py rules): stops on any error, writes nothing.

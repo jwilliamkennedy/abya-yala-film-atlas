@@ -1,6 +1,8 @@
 """Check the atlas (master + Queue CSV files). Used by build.py before anything is written, and by the research repo's Queue check on every commit.
 
 usage: python3 tools/atlas/check.py <atlas folder>
+The master is read through atlasio.load in either layout of its films (one row per credit, or separate films and
+credits tables; schema.master_layout); a malformed films or credits table stops the check with its message.
 Errors stop the build; notes are printed for review. Rules:
   Published  filmmaker_id on every row; film_id unique; a filmmaker's columns agree on all of their rows;
              status is one of the map statuses; entity, form, length, themes, languages and country codes come from the
@@ -18,7 +20,9 @@ Errors stop the build; notes are printed for review. Rules:
   Ids        once atlas/master/ids.csv exists (tools/atlas/ids.py): every Published filmmaker_id is DIR-NNNN and every
              film_id FILM-NNNN (or blank on a filmmaker-only row), and co_directed_with holds no replaced id. Queue rows
              may carry replaced ids (they are read as the current ones) or temporary or blank ids on new rows (the merge
-             numbers them)."""
+             numbers them). Once ids.csv has the state column: every state is one of schema.ID_STATES, alias rows
+             point at an id with its own row, every Published id is "active" and every "active" id is published
+             (ids.check_states)."""
 import re, sys, collections, unicodedata
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from schema import *
@@ -340,6 +344,7 @@ def check_published(rows, wb, table=None):
     check_rows(rows, L, 'Published', L.get('status (Published)', ON_MAP), errors, notes)
     if table is not None:
         check_ids(rows, table, errors, notes)
+        IDS.check_states(rows, table, errors, notes)   # every id's recorded state (atlas/master/ids.csv)
     # the same film_id on several filmmakers' rows is a co-directed film; twice for one filmmaker is a duplicate
     ids = collections.Counter((v(r.get('filmmaker_id')), v(r.get('film_id'))) for r in rows if v(r.get('film_id')))
     for (mid, fid), n in ids.items():
@@ -446,7 +451,8 @@ if __name__ == '__main__':
     e1, n1, e2, n2 = e1 + e3, n1 + n3, e2 + e4 + e5, n2 + n4 + n5
     for e in e1 + e2:
         print('ERROR', e)
-    print(f'{len(pub)} Published rows, {len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')
+    print(f'{len(pub)} Published rows ({"films and credits tables" if master_layout(sys.argv[1]) == "split" else "one row per credit"}), '
+          f'{len(q)} Queue rows | {len(e1) + len(e2)} errors | {len(n1) + len(n2)} notes')
     relation = [n for n in n1 + n2 if n.startswith(('RELATION ', 'LANDS '))]
     for n in relation + [n for n in n1 + n2 if not n.startswith(('RELATION ', 'LANDS '))][:40]:
         print('note', n)

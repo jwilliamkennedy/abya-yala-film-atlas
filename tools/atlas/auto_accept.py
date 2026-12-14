@@ -16,7 +16,7 @@ import csv, glob, io, json, os, re, sys, unicodedata, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ids as IDS
 import lands as LANDS
-from schema import fold as norm, QUEUE_FILE, qnum
+from schema import fold as norm, queue_files, qnum, master_film_rows
 
 def ok(c, keys):
     return bool(c) and c.get('fetch') == 'ok' and all(c.get(k) for k in keys)
@@ -62,18 +62,15 @@ def pending_ids(atlas):
     order; the next number after the highest; a blank or repeated id takes the next one). verify_queue.py checks
     rows under these ids before the tidy writes them to disk, so without this a new row waits a whole extra run.
     Keyed by the row's other cells; a key shared by two blank-id rows is left out (those wait for the tidy)."""
-    # the same file pattern, reading and numbering as atlasio.py (both from schema.py, which needs no openpyxl)
-    queue_file = QUEUE_FILE
+    # the same files, reading order and numbering as atlasio.py (both from schema.py, which needs no openpyxl)
     csv.field_size_limit(10 ** 8)
-    d = os.path.join(atlas, 'queue')
     rows = []
-    for f in sorted(os.listdir(d)):
-        if queue_file.match(f):
-            with open(f'{d}/{f}', encoding='utf-8-sig', newline='') as fh:
-                for r in csv.DictReader(fh):
-                    r = {k: (v or '').strip() for k, v in r.items() if k}
-                    if any(v for k, v in r.items() if k != 'qid'):
-                        rows.append(r)
+    for d, f in queue_files(atlas):          # atlas/queue/ and atlas/history/, in file-name order
+        with open(f'{d}/{f}', encoding='utf-8-sig', newline='') as fh:
+            for r in csv.DictReader(fh):
+                r = {k: (v or '').strip() for k, v in r.items() if k}
+                if any(v for k, v in r.items() if k != 'qid'):
+                    rows.append(r)
     seen, nxt, out, dup = set(), max([qnum(r.get('qid')) or 0 for r in rows] + [0]) + 1, {}, set()
     for r in rows:
         q = r.get('qid')
@@ -101,9 +98,8 @@ def main(atlas, verify_path):
             for a in re.split(r'[;|]', r.get('aliases') or ''):
                 if a.strip():
                     names.add(norm(a))
-    for f in glob.glob(os.path.join(atlas, 'master', 'films*.csv')):
-        for r in csv.DictReader(open(f, encoding='utf-8')):
-            titles.setdefault(r['filmmaker_id'], set()).add(norm(r['title']))
+    for r in master_film_rows(atlas):     # either layout of the master's films (schema.py)
+        titles.setdefault(r['filmmaker_id'], set()).add(norm(r['title']))
     tally = {'accepted': 0, 'needs more': 0}
     for path in sorted(glob.glob(os.path.join(atlas, 'queue', 'proposals*.csv'))):
         raw = open(path, encoding='utf-8', newline='').read()

@@ -5,14 +5,23 @@ on row 2, as they always have. load() builds those sheets in memory from the CSV
 tools the atlas folder (e.g. atlas/); a path ending in .xlsx still opens a workbook, for old copies.
 
   <atlas>/master/filmmakers*.csv     one row per filmmaker (the filmmaker columns), by name
-  <atlas>/master/films*.csv          one row per credit: row (its order), filmmaker_id, film columns, by filmmaker name
+  <atlas>/master/films*.csv          one row per credit: row (its order), filmmaker_id, film columns, by filmmaker name;
+                                     or, in the split layout (once credits*.csv exists), one row per film: film_id and
+                                     the film's facts, by title
+  <atlas>/master/credits*.csv        split layout only: one row per credit (row, filmmaker_id, film_id, the credit's own
+                                     columns), by filmmaker name
+  <atlas>/master/credit-facts*.csv   split layout only: film facts a credit row holds apart from its film's row (and those
+                                     of a credit row with no film_id). Both layouts load as the same Published sheet
+                                     (schema.master_film_rows); save() writes the layout already on disk.
   <atlas>/master/lists/*.csv         the vocabularies, one file per list (the Lists sheet; before 13 Dec 2026 lists.csv)
   <atlas>/master/PUBLISHED.sha256    fingerprint of Published, written by the merge
   <atlas>/master/ids.csv             former ids and the DIR-/FILM- ids that replaced them (tools/atlas/ids.py); open Queue
                                      rows that carry a former id are read with the current one
   <atlas>/queue/proposals*.csv       open proposals (new, needs more, accepted), by name
   <atlas>/queue/leads*.csv           open leads, by name
-  <atlas>/queue/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name
+  <atlas>/history/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name (until Dec
+                                     2026 in <atlas>/queue/; both layouts are read, and a save writes atlas/history/
+                                     once that folder exists)
   <atlas>/legacy/snapshot-2026-11-08.json   the frozen reference tables the build still reads (land links, land names'
                                      shapes, verification notes); the old per-record JSON was retired on 13 Dec 2026
 
@@ -26,8 +35,10 @@ from openpyxl import Workbook, load_workbook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS,  # noqa: E402
                     OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum,
-                    lists_rows, lists_dir)
+                    lists_rows, lists_dir, queue_files, history_dir, HISTORY_FILE, CREDIT_FILE_COLS, CREDIT_FACT_COLS,
+                    FILMS_TABLE_COLS, master_layout, master_film_rows, film_fact_splits, split_tables)
 csv.field_size_limit(10 ** 8)
+FILMS_FILES = 'films-files.txt'   # --split lists the films files it moved here; --join writes the same names
 
 def is_folder(path):
     return os.path.isdir(os.path.join(path, 'master'))
@@ -142,8 +153,7 @@ def master_rows(path):
             if m['filmmaker_id'] in makers:
                 sys.exit(f'master: filmmaker {m["filmmaker_id"]} is listed twice')
             makers[m['filmmaker_id']] = m
-    for f in files_of(d, 'films'):
-        films += read(f'{d}/{f}')
+    films = master_film_rows(path)              # credit rows, in either layout (schema.py)
     missing = sorted({f['filmmaker_id'] for f in films} - set(makers))
     unused = sorted(set(makers) - {f['filmmaker_id'] for f in films})
     if missing or unused:
@@ -163,15 +173,12 @@ def master_rows(path):
     return rows, lists_rows(path)   # atlas/master/lists/ (one file per list), or the old lists.csv
 
 def queue_rows(path, makers, film_makers=None):
-    d = os.path.join(path, 'queue')
     rows = []
-    for f in sorted(os.listdir(d)):
-        if not QUEUE_FILE.match(f):
-            continue
+    for d, f in queue_files(path):              # atlas/queue/ and atlas/history/, in file-name order (schema.py)
         for r in read(f'{d}/{f}'):
             bad = [k for k in r if k and k not in QCOLS]
             if bad:
-                sys.exit(f'queue/{f}: unknown columns {bad}')
+                sys.exit(f'{os.path.basename(d)}/{f}: unknown columns {bad}')
             r = {k: (v or '').strip() for k, v in r.items() if k}
             if any(r.get(c) for c in QCOLS if c != 'qid'):
                 rows.append(r)
@@ -257,11 +264,22 @@ def history_kind(r):
     s = re.sub(r'[^a-z]+', '-', (r.get('queue_status') or 'other').lower()).strip('-') or 'other'
     return f'history-{s}'
 
-def save(wb, path):
-    """Write Published, Queue and Lists back to the CSV files (or save the workbook, for an .xlsx path)."""
+def film_sort(fid):
+    m = re.fullmatch(r'FILM-(\d+)', fid)
+    return (0, int(m.group(1)), '') if m else (1, 0, fid)
+
+def row_numbers(path):
+    """{(filmmaker_id, film_id): row} as the master's files now number the credits (either layout)."""
+    return {(r['filmmaker_id'], r['film_id']): int(r['row']) for r in master_film_rows(path)
+            if re.fullmatch(r'\d+', r.get('row', ''))}
+
+def save(wb, path, layout=None, row_map=None):
+    """Write Published, Queue and Lists back to the CSV files (or save the workbook, for an .xlsx path). The films are
+    written in the layout already on disk (schema.master_layout), or in the one given ('split' or 'credit rows')."""
     if not is_folder(path):
         wb.save(path); return
     d, q = os.path.join(path, 'master'), os.path.join(path, 'queue')
+    layout = layout or master_layout(path)
     pub = sheet_dicts(wb['Published'], raw)
     makers, bad = {}, set()
     for r in pub:
@@ -277,19 +295,24 @@ def save(wb, path):
             r['qid'] = f'Q{nxt:06d}'; nxt += 1
     # "row" keeps Published's order. Rows keep the number they had (gaps are fine), so a change touches only its own
     # lines; a new row, or one whose number no longer fits, takes the next number after the row before it.
-    old = {}
-    for f in files_of(d, 'films'):
-        for r in read(f'{d}/{f}'):
-            if re.fullmatch(r'\d+', r.get('row', '')):
-                old[(r['filmmaker_id'], r['film_id'])] = int(r['row'])
+    old = row_numbers(path) if row_map is None else row_map
     prev_row = 0
     for r in pub:
         n = old.get((r['filmmaker_id'], r['film_id']), 0)
         r['row'] = prev_row = n if n > prev_row else prev_row + 1
     files = {}
     files['filmmakers'] = write_split(d, 'filmmakers', MAKER_COLS, list(makers.values()), lambda m: key(m['name']))
-    files['films'] = write_split(d, 'films', ['row', 'filmmaker_id'] + FILM_COLS, pub,
-                                 lambda r: key(makers[r['filmmaker_id']]['name']))
+    if layout == 'split':
+        films, credits, held = split_tables(pub)
+        films.sort(key=lambda f: film_sort(f['film_id']))
+        files['films'] = write_split(d, 'films', FILMS_TABLE_COLS, films, lambda r: key(r['title']))
+        files['credits'] = write_split(d, 'credits', CREDIT_FILE_COLS, credits,
+                                       lambda r: key(makers[r['filmmaker_id']]['name']))
+        files['credit-facts'] = write_split(d, 'credit-facts', CREDIT_FACT_COLS, held,
+                                            lambda r: key(makers[r['filmmaker_id']]['name']))
+    else:
+        files['films'] = write_split(d, 'films', ['row', 'filmmaker_id'] + FILM_COLS, pub,
+                                     lambda r: key(makers[r['filmmaker_id']]['name']))
     if not lists_dir(path):   # since 13 Dec 2026 the vocabularies are atlas/master/lists/, edited by hand; never written here
         with open(f'{d}/lists.csv', 'w', newline='', encoding='utf-8') as fh:
             w = csv.writer(fh, lineterminator='\n')
@@ -306,21 +329,78 @@ def save(wb, path):
             groups['leads'].append(r)
         else:
             groups['proposals'].append(r)
+    h = history_dir(path)                        # atlas/history/ (atlas/queue/ in the layout before Dec 2026)
     for base, rs in groups.items():
-        files[base] = write_split(q, base, QCOLS, rs, history_key if base.startswith('history-') else lambda r: key(r.get('name')))
-    for f in os.listdir(q):                      # files of a kind that no longer has rows (and the old history.csv)
-        m = QUEUE_FILE.match(f)
-        if m and m.group(1) not in groups:
-            os.remove(os.path.join(q, f))
+        past = base.startswith('history-')
+        files[base] = write_split(h if past else q, base, QCOLS, rs, history_key if past else lambda r: key(r.get('name')))
+    for f in os.listdir(q):                      # files of a kind that no longer has rows (and the old history.csv);
+        m = QUEUE_FILE.match(f)                  # once atlas/history/ exists, history files left in atlas/queue/ (their
+        if m and (m.group(1) not in groups or (h != q and m.group(1).startswith('history'))):  # rows were read and are
+            os.remove(os.path.join(q, f))        # now written in atlas/history/)
+    if h != q:
+        for f in os.listdir(h):
+            m = HISTORY_FILE.match(f)
+            if m and m.group(1) not in groups:
+                os.remove(os.path.join(h, f))
     return files
 
 if __name__ == '__main__':
     # python3 tools/atlas/atlasio.py <atlas folder> <out.xlsx> [template.xlsx]: write the atlas as one workbook
     # (into a copy of the template, keeping its formatting and drop-downs, when one is given)
     # python3 tools/atlas/atlasio.py <atlas folder> --tidy: rewrite the CSV files in their standard layout (ids, files)
+    # python3 tools/atlas/atlasio.py <atlas folder> --split <folder>: move the films files of the credit-row layout into
+    # <folder> (e.g. archive/films-credit-rows-YYYY-MM-DD/; nothing is deleted) and write the separate films and credits
+    # tables. Every credit row converts back cell for cell: facts a credit row holds apart from its film's row are kept
+    # in credit-facts*.csv (schema.split_tables); the report lists them.
     src, dst = sys.argv[1], sys.argv[2]
     if dst == '--tidy':
         print('tidy:', save(load(src), src)); sys.exit()
+    if dst == '--split':
+        if master_layout(src) == 'split':
+            sys.exit('split: the master already has separate films and credits tables')
+        mem, rows_now = load(src), row_numbers(src)
+        to = sys.argv[3]
+        os.makedirs(to, exist_ok=True)
+        m = os.path.join(src, 'master')
+        for f in files_of(m, 'films'):
+            if os.path.exists(os.path.join(to, f)):
+                sys.exit(f'split: {to}/{f} already exists; nothing moved')
+        names = files_of(m, 'films')
+        for f in names:
+            os.replace(os.path.join(m, f), os.path.join(to, f))
+        with open(os.path.join(to, FILMS_FILES), 'w', encoding='utf-8', newline='') as fh:   # for --join: the same files
+            fh.write(''.join(f + '\n' for f in names))
+        print('split:', save(mem, src, layout='split', row_map=rows_now))
+        for fid, cols in sorted(film_fact_splits(master_film_rows(src)).items()):
+            print(f'  film {fid}: its credit rows differ on {", ".join(cols)}; the film row takes, field by field, the '
+                  'value they share; each credit row keeps its own in credit-facts')
+        held = [r for f in files_of(os.path.join(src, 'master'), 'credit-facts')
+                for r in read(os.path.join(src, 'master', f))]
+        for mid in sorted({h['filmmaker_id'] for h in held if not h['film_id']}):
+            print(f'  filmmaker {mid}: a credit row with no film_id; its film facts are kept in credit-facts')
+        print(f'  held credit facts: {len(held)}'); sys.exit()
+    if dst == '--join':
+        # python3 tools/atlas/atlasio.py <atlas folder> --join <folder>: back to one row per credit, in the films file
+        # names --split recorded in <folder>/films-files.txt (so the master is byte-identical to before the split when
+        # nothing changed since). The split tables are moved into <folder>/split-tables/ (nothing is deleted).
+        if master_layout(src) != 'split':
+            sys.exit('join: the master already has one row per credit')
+        to = sys.argv[3]
+        listed = os.path.join(to, FILMS_FILES)
+        if not os.path.exists(listed):
+            sys.exit(f'join: {listed} is missing (written by --split); nothing changed')
+        names = [x.strip() for x in open(listed, encoding='utf-8') if x.strip()]
+        mem, rows_now = load(src), row_numbers(src)
+        m, keep = os.path.join(src, 'master'), os.path.join(to, 'split-tables')
+        moving = [f for base in ('films', 'credits', 'credit-facts') for f in files_of(m, base)]
+        if any(os.path.exists(os.path.join(keep, f)) for f in moving):
+            sys.exit(f'join: {keep} already holds split tables; nothing changed')
+        os.makedirs(keep, exist_ok=True)
+        for f in moving:
+            os.replace(os.path.join(m, f), os.path.join(keep, f))
+        for f in names:                                 # the recorded names decide the files' name ranges (write_split)
+            open(os.path.join(m, f), 'w').close()
+        print('join:', save(mem, src, layout='credit rows', row_map=rows_now)); sys.exit()
     tpl = sys.argv[3] if len(sys.argv) > 3 else None
     mem = load(src)
     if not tpl:

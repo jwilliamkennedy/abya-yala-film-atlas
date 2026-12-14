@@ -21,7 +21,9 @@ def main_title(s):
 IMAGE = ['image_url', 'image_original', 'image_page', 'image_credit', 'image_kind', 'image_rights']
 
 def load(atlas):
-    rows = [r for f in sorted(glob.glob(os.path.join(atlas, 'master', 'films-*.csv'))) for r in csv.DictReader(open(f, encoding='utf-8'))]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+    from schema import master_film_rows   # the credit rows, from either layout of the master's films
+    rows = master_film_rows(atlas)
     films = {}
     for r in rows:
         films.setdefault(r['film_id'], []).append(r)

@@ -9,15 +9,24 @@ Nothing is ever deleted from it, so an old id written anywhere (a Queue row, an 
 browser) still resolves. New Queue rows may carry any temporary id, or none: the merge gives them the next DIR/FILM
 number and records the temporary id here. The scheme is in force once ids.csv exists (active()).
 
+Every id has a recorded state (Task 2, item E): columns state and state_basis (the evidence), one of schema.ID_STATES.
+Each row records the id in former_id; current_id is what it resolves to. Alias rows (current_id differs: "former",
+"confirmed duplicate") are the only ones that resolve to another id and go into beta/ids-data.js; every other row
+("active", "removed", "unpublished collaborator", "unresolved") stands for itself. The merge keeps the states in step
+with Published (sync()); check_states() checks them. A file without the state column (before item E) still loads:
+a row is then "former" (its ids differ) or "active" (they are equal), and check_states() checks nothing.
+
 This module needs only the standard library (auto_accept.py runs without openpyxl)."""
-import csv, datetime, json, os, re
+import collections, csv, datetime, json, os, re
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import ID_KINDS as KINDS, CLEAR, NO_CLEAR, OPEN_QUEUE_FILE  # noqa: E402  (one definition for every tool)
+from schema import ID_STATES as STATES, ID_ALIAS_STATES as ALIAS_STATES  # noqa: E402
 CANON = {k: re.compile(p + r'-(\d{4,})') for k, p in KINDS.items()}
 QID = re.compile(r'Q\d{6,}')
 COLS = ['former_id', 'current_id', 'kind', 'assigned_on']
+STATE_COLS = ['state', 'state_basis']
 ID_COLS = ('queue_target', 'filmmaker_id', 'film_id', 'co_directed_with')
 TOKEN = re.compile(r'[A-Za-z0-9_-]+')                 # an id is a whole token: DIR-0059 never matches inside DIR-0059-W1031-4
 ID_LIKE = re.compile(r'[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9_]+)+')
@@ -60,24 +69,46 @@ def active(atlas):
 def today():
     return datetime.date.today().isoformat()
 
+def is_alias(r):
+    return r['current_id'] != r['former_id']
+
 class Table:
-    """The alias table: former id -> current id (transitive), plus minting of new numbers."""
-    def __init__(self, rows=(), file=None):
-        self.file, self.rows, self.map = file, [], {}
+    """The alias table: former id -> current id (transitive), plus minting of new numbers; and every id's state."""
+    def __init__(self, rows=(), file=None, has_states=None):
+        self.file, self.rows, self.map, self.reg = file, [], {}, {}
+        rows = list(rows)
+        # the state columns are in force once the file has them (a new, empty table starts with them)
+        self.has_states = has_states if has_states is not None else (not rows or 'state' in rows[0])
         for r in rows:
-            self._add({c: (r.get(c) or '').strip() for c in COLS})
+            self._add({c: (r.get(c) or '').strip() for c in COLS + STATE_COLS})
 
     def _add(self, r):
         if not r['former_id'] or not r['current_id']:
             return
+        r['state'] = r.get('state') or ('former' if is_alias(r) else 'active')
+        r.setdefault('state_basis', '')
+        if r['former_id'] in self.reg:          # a second row for one id: the first stands (check_states reports it)
+            self.rows.append(r)
+            return
         self.rows.append(r)
-        self.map[r['former_id']] = r
+        self.reg[r['former_id']] = r
+        if is_alias(r):
+            self.map[r['former_id']] = r
 
     def __len__(self):
-        return len(self.rows)
+        """The number of former ids (alias rows)."""
+        return len(self.map)
 
     def is_former(self, i):
         return (i or '').strip() in self.map
+
+    def state_of(self, i):
+        """The recorded state of an id (schema.ID_STATES), or '' when ids.csv has no row for it."""
+        r = self.reg.get((i or '').strip())
+        return r['state'] if r else ''
+
+    def alias_rows(self):
+        return [r for r in self.rows if is_alias(r)]
 
     def resolve(self, i):
         """Former id -> current id, following chains (a current id can itself be retired later). Anything else is
@@ -126,23 +157,108 @@ class Table:
             raise ValueError(f'ids.csv: {former} already resolves to {self.resolve(former)}, not {current}')
         if kind not in KINDS or not is_canonical(current, kind):
             raise ValueError(f'ids.csv: {current} is not a {kind} id')
-        self._add({'former_id': former, 'current_id': current, 'kind': kind, 'assigned_on': on or today()})
+        on = on or today()
+        r = self.reg.get(former)
+        if r is not None:
+            # a temporary id already registered for itself (an unpublished collaborator named in co_directed_with, an
+            # unresolved code) is now numbered: the same row becomes its alias, and keeps its earlier basis
+            if r['state'] == 'active' or is_canonical(former):
+                raise ValueError(f'ids.csv: {former} is {r["state"]}; a DIR/FILM id is never renumbered')
+            r.update(current_id=current, state='former',
+                     state_basis=f'numbered {current} on {on}' + (f'; earlier {r["state"]}: {r["state_basis"]}' if r['state_basis'] else f'; earlier {r["state"]}'))
+            self.map[former] = r
+            return
+        self._add({'former_id': former, 'current_id': current, 'kind': kind, 'assigned_on': on,
+                   'state': 'former', 'state_basis': ''})
+
+    def sync(self, published_rows, on=None):
+        """Keep the states in step with Published after a merge (published_rows: dicts with filmmaker_id, film_id,
+        co_directed_with). Every published id gets an "active" row; an "active" id that has left Published becomes
+        "unpublished collaborator" when a co_directed_with still names it, else "removed"; a removed or unpublished id
+        that is published again becomes "active". Alias rows are never changed here. Returns {id: (old, new)}."""
+        if not self.has_states:
+            return {}
+        on = on or today()
+        pub = {'filmmaker': set(), 'film': set()}
+        named = set()
+        for r in published_rows:
+            for k, c in (('filmmaker', 'filmmaker_id'), ('film', 'film_id')):
+                i = str(r.get(c) or '').strip()
+                if i:
+                    pub[k].add(i)
+            named.update(split_ids(r.get('co_directed_with')))
+        changed = {}
+        for k in KINDS:
+            for i in sorted(pub[k]):
+                r = self.reg.get(i)
+                if r is None:
+                    self._add({'former_id': i, 'current_id': i, 'kind': k, 'assigned_on': on, 'state': 'active', 'state_basis': ''})
+                    changed[i] = ('', 'active')
+                elif not is_alias(r) and r['state'] != 'active':
+                    changed[i] = (r['state'], 'active')
+                    r.update(state='active', state_basis=f'published again {on}; earlier {r["state"]}: {r["state_basis"]}'.rstrip(': '))
+        for r in self.rows:
+            if r['state'] == 'active' and not is_alias(r) and r['former_id'] not in pub.get(r['kind'], ()):
+                new = 'unpublished collaborator' if r['former_id'] in named else 'removed'
+                changed[r['former_id']] = ('active', new)
+                r.update(state=new, state_basis=f'left Published {on}' + ('; named in co_directed_with' if new != 'removed' else ''))
+        return changed
 
     def save(self, file=None):
         file = file or self.file
+        cols = COLS + (STATE_COLS if self.has_states else [])
         with open(file, 'w', newline='', encoding='utf-8') as fh:
-            w = csv.DictWriter(fh, fieldnames=COLS, lineterminator='\n')
+            w = csv.DictWriter(fh, fieldnames=cols, lineterminator='\n', extrasaction='ignore')
             w.writeheader()
             w.writerows(self.rows)
+
+def check_states(rows, table, errors, notes):
+    """ids.csv states (once the file has the state column): every value is one of schema.ID_STATES; an alias row is
+    "former" or "confirmed duplicate" and points at an id that has its own row; every other row stands for itself; one
+    row per id; every Published filmmaker_id and film_id is "active", and every "active" id is in Published."""
+    if table is None or not table.has_states:
+        return
+    seen = set()
+    for n, r in enumerate(table.rows, 2):
+        i, where = r['former_id'], f'ids.csv line {n} ({r["former_id"]})'
+        if i in seen:
+            errors.append(f'{where}: a second row for this id')
+        seen.add(i)
+        if r['state'] not in STATES:
+            errors.append(f'{where}: state "{r["state"]}" is not one of {", ".join(STATES)}')
+        elif is_alias(r) != (r['state'] in ALIAS_STATES):
+            errors.append(f'{where}: state "{r["state"]}" ' + ('needs current_id to be the id itself' if is_alias(r) else f'needs the id that replaced it in current_id'))
+        if r['kind'] not in KINDS:
+            errors.append(f'{where}: kind "{r["kind"]}" is not one of {", ".join(KINDS)}')
+        if is_alias(r) and r['current_id'] not in table.reg:
+            errors.append(f'{where}: current_id {r["current_id"]} has no row of its own (every id has a recorded state)')
+    pub = {'filmmaker': set(), 'film': set()}
+    for r in rows:
+        for k, c in (('filmmaker', 'filmmaker_id'), ('film', 'film_id')):
+            i = str(r.get(c) or '').strip()
+            if i:
+                pub[k].add(i)
+    for k in KINDS:
+        for i in sorted(pub[k]):
+            st = table.state_of(i)
+            if st != 'active':
+                errors.append(f'ids.csv: Published {k} id {i} is ' + (f'recorded as "{st}"' if st else 'not recorded') + ' (it should be "active")')
+    for r in table.rows:
+        if r['state'] == 'active' and r['former_id'] not in pub.get(r['kind'], ()):
+            errors.append(f'ids.csv: {r["former_id"]} is recorded as "active" but is not in Published')
+    c = collections.Counter(r['state'] for r in table.rows)
+    notes.append('Ids: ' + ', '.join(f'{c[s]} {s}' for s in STATES if c[s]))
 
 def load(atlas):
     """The atlas's alias table (empty, but with its file path, before the migration)."""
     p = path_of(atlas)
-    rows = []
+    rows, has = [], None
     if os.path.exists(p):
         with open(p, encoding='utf-8-sig', newline='') as fh:
-            rows = list(csv.DictReader(fh))
-    return Table(rows, p)
+            rd = csv.DictReader(fh)
+            rows = list(rd)
+            has = 'state' in (rd.fieldnames or [])
+    return Table(rows, p, has)
 
 def translator(mapping):
     """A function that rewrites every whole-token occurrence of a mapped id in a text (JSON, CSV, JS) and returns

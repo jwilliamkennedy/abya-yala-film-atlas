@@ -1,6 +1,6 @@
 """The atlas's columns, shared by every tool: how each cell is written from a record and read back.
 
-The atlas is CSV in the private research repository (atlas/master, atlas/queue; every file and column is described in
+The atlas is CSV in the private research repository (atlas/master, atlas/queue, atlas/history; every file and column is described in
 its atlas/DATA.md). One row per film credit; a filmmaker's columns repeat on each of their rows and must agree
 (filmmaker_id is the key); a film's facts repeat on each director's row and should agree (FILM_FACT_COLS).
 The tools still hold it in memory as three sheets: Published (the master), Queue and Lists (vocabularies).
@@ -186,10 +186,159 @@ VIEW_LIMIT = 950 * 1024       # no CSV file people open may pass this (GitHub's 
 RANGE = r'(?:-([a-z]{1,2})-([a-z]{1,2}))?'                         # a file's name range: leads-a-e.csv
 QUEUE_FILE = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)' + RANGE + r'\.csv$')
 OPEN_QUEUE_FILE = re.compile(r'^(proposals|leads)' + RANGE + r'\.csv$')
-MASTER_FILE = re.compile(r'^((filmmakers|films)' + RANGE + r'\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$')
+HISTORY_FILE = re.compile(r'^(history(?:-[a-z]+)?)' + RANGE + r'\.csv$')  # merged, rejected and removed Queue rows
+
+def history_dir(atlas):
+    """The folder of the Queue's history files: atlas/history/ once it exists; before that, atlas/queue/ (the layout
+    before Dec 2026). The tools read both layouts until the old one is dropped."""
+    h = os.path.join(atlas, 'history')
+    return h if os.path.isdir(h) else os.path.join(atlas, 'queue')
+
+def queue_files(atlas):
+    """Every file of Queue rows as (folder, file name): proposals and leads in atlas/queue/, history in atlas/history/
+    (or, in the old layout, atlas/queue/). Sorted by file name across both folders, the order in which load() gives a
+    blank or repeated qid the next number: the same order as when every file was in atlas/queue/, so a qid never
+    depends on where the history is kept. A history file in both folders is an error (its rows would be read twice)."""
+    q, h = os.path.join(atlas, 'queue'), os.path.join(atlas, 'history')
+    found = {f: q for f in os.listdir(q) if QUEUE_FILE.match(f)}
+    if os.path.isdir(h):
+        for f in os.listdir(h):
+            if HISTORY_FILE.match(f):
+                if f in found:
+                    raise SystemExit(f'{f} is in both atlas/queue/ and atlas/history/; keep the one in atlas/history/')
+                found[f] = h
+    return [(found[f], f) for f in sorted(found)]
+MASTER_FILE = re.compile(r'^((filmmakers|films|credits|credit-facts)' + RANGE + r'\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$')
+
+# ---------------- the master's films: two layouts (separate films and credits tables, approved by John 13 Dec 2026) ----
+# credit rows  films-*.csv holds one row per credit: row, filmmaker_id, then every film column (FILM_COLS); a film's
+#              facts repeat on each of its credit rows.
+# split        films-*.csv: one row per film (FILMS_TABLE_COLS: film_id and the film's facts), filed by title.
+#              credits-*.csv: one row per credit (CREDIT_FILE_COLS: row, filmmaker_id, film_id and the credit's own
+#              columns), filed by the filmmaker's name; a filmmaker with no film yet keeps one credit with film_id blank.
+#              credit-facts-*.csv (CREDIT_FACT_COLS: row, filmmaker_id, film_id, field, value): the film facts one credit
+#              row holds that differ from its film's row (a blank value is a held blank), and the facts of a credit row
+#              with no film_id. Nothing is chosen or lost: a film's row takes, field by field, the value its credit rows
+#              agree on, or the one value the non-blank cells share (the rest of its credit rows keep theirs here), or,
+#              where two credit rows hold different values, the value of the first credit row (by row).
+#              The layout is split when any credits*.csv file is in atlas/master.
+# Every tool reads both through master_film_rows(), which gives the credit rows of the old layout either way, so the
+# Published sheet (and its fingerprint) is the same in both.
+CREDIT_ROW_COLS = ['row', 'filmmaker_id'] + FILM_COLS
+CREDIT_FILE_COLS = ['row', 'filmmaker_id'] + CREDIT_COLS
+FILMS_TABLE_COLS = ['film_id'] + FILM_FACT_COLS
+CREDIT_FACT_COLS = ['row', 'filmmaker_id', 'film_id', 'field', 'value']
+
+def table_files(folder, base):
+    """The files of one master table (films, credits, credit-facts, filmmakers): base.csv or base-<range>.csv, sorted."""
+    pat = re.compile('^' + re.escape(base) + RANGE + r'\.csv$')
+    return sorted(f for f in os.listdir(folder) if pat.match(f)) if os.path.isdir(folder) else []
+
+def master_layout(atlas):
+    return 'split' if table_files(os.path.join(atlas, 'master'), 'credits') else 'credit rows'
+
+def _read_csv(path):
+    with open(path, encoding='utf-8-sig', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+def film_fact_splits(rows):
+    """{film_id: [film fact columns]} for every film whose credit rows do not carry the same facts (exact cells)."""
+    seen, out = {}, {}
+    for r in rows:
+        fid = _s(r.get('film_id'))
+        if not fid:
+            continue
+        facts = [_s(r.get(c)) for c in FILM_FACT_COLS]
+        if fid not in seen:
+            seen[fid] = facts
+        elif seen[fid] != facts:
+            cols = [c for c, a, b in zip(FILM_FACT_COLS, seen[fid], facts) if a != b]
+            out[fid] = sorted(set(out.get(fid, [])) | set(cols), key=FILM_FACT_COLS.index)
+    return out
+
+def split_tables(rows):
+    """Credit rows (CREDIT_ROW_COLS, in row order) as the three tables of the split layout: (films, credits, held).
+    films: one dict per film_id (first appearance order); credits: one per row; held: the per-credit facts that differ
+    from the film's row, and the facts of a credit row with no film_id (see the layout note above)."""
+    by = {}
+    for r in rows:
+        if _s(r.get('film_id')):
+            by.setdefault(_s(r['film_id']), []).append(r)
+    films = {}
+    for fid, rs in by.items():
+        f = {'film_id': fid}
+        for c in FILM_FACT_COLS:
+            vals = [_s(r.get(c)) for r in rs]
+            full = list(dict.fromkeys(v for v in vals if v))
+            f[c] = full[0] if len(full) == 1 else vals[0]
+        films[fid] = f
+    credits, held = [], []
+    for r in rows:
+        credits.append({c: _s(r.get(c)) for c in CREDIT_FILE_COLS})
+        film = films.get(_s(r.get('film_id')), {})
+        for c in FILM_FACT_COLS:
+            if _s(r.get(c)) != film.get(c, ''):
+                held.append({'row': _s(r.get('row')), 'filmmaker_id': _s(r.get('filmmaker_id')),
+                             'film_id': _s(r.get('film_id')), 'field': c, 'value': _s(r.get(c))})
+    return list(films.values()), credits, held
+
+def master_film_rows(atlas):
+    """The master's credit rows (CREDIT_ROW_COLS, file order, cells exactly as stored) in either layout. Stops with a
+    message on a malformed split layout: a film listed twice or with no id, a credit naming a film that is not in the
+    films table, a film with no credit, a held fact that names no credit row or no film fact, or an unknown column."""
+    d = os.path.join(atlas, 'master')
+    if master_layout(atlas) == 'credit rows':
+        return [r for f in table_files(d, 'films') for r in _read_csv(os.path.join(d, f))]
+    films = {}
+    for f in table_files(d, 'films'):
+        for r in _read_csv(os.path.join(d, f)):
+            if set(r) != set(FILMS_TABLE_COLS):
+                raise SystemExit(f'master/{f}: the films table needs exactly the columns {FILMS_TABLE_COLS}')
+            fid = r['film_id']
+            if not fid:
+                raise SystemExit(f'master/{f}: a film with no film_id')
+            if fid in films:
+                raise SystemExit(f'master: film {fid} is listed twice in the films table')
+            films[fid] = r
+    held = {}
+    for f in table_files(d, 'credit-facts'):
+        for h in _read_csv(os.path.join(d, f)):
+            if set(h) != set(CREDIT_FACT_COLS):
+                raise SystemExit(f'master/{f}: the held credit facts need exactly the columns {CREDIT_FACT_COLS}')
+            if h['field'] not in FILM_FACT_COLS:
+                raise SystemExit(f'master/{f}: row {h["row"]}: "{h["field"]}" is not a film fact')
+            k = (h['row'], h['filmmaker_id'], h['film_id'])
+            if h['field'] in held.get(k, {}):
+                raise SystemExit(f'master/{f}: row {h["row"]}: {h["field"]} is held twice')
+            held.setdefault(k, {})[h['field']] = h['value']
+    out, used = [], set()
+    for f in table_files(d, 'credits'):
+        for c in _read_csv(os.path.join(d, f)):
+            if set(c) != set(CREDIT_FILE_COLS):
+                raise SystemExit(f'master/{f}: the credits table needs exactly the columns {CREDIT_FILE_COLS}')
+            fid = c['film_id']
+            if fid and fid not in films:
+                raise SystemExit(f'master/{f}: credit {c["filmmaker_id"]} / {fid} names a film that is not in the films table')
+            r = {k: '' for k in CREDIT_ROW_COLS}
+            r.update(c)
+            if fid:
+                r.update({k: films[fid][k] for k in FILM_FACT_COLS})
+                used.add(fid)
+            r.update(held.pop((c['row'], c['filmmaker_id'], fid), {}))
+            out.append(r)
+    if held:
+        raise SystemExit(f'master: held credit facts for credits that are not in the credits table {sorted(held)[:5]}')
+    lone = sorted(set(films) - used)
+    if lone:
+        raise SystemExit(f'master: films with no credit {lone[:10]}')
+    return out
 
 # ---------------- identifiers ----------------
 ID_KINDS = {'filmmaker': 'DIR', 'film': 'FILM'}                     # DIR-NNNN, FILM-NNNN (tools/atlas/ids.py)
+# Every id's recorded state (atlas/master/ids.csv, column state; Task 2 item E). An alias row (current_id differs from
+# former_id) is "former" or "confirmed duplicate"; every other row stands for itself (current_id = former_id).
+ID_STATES = ('active', 'former', 'removed', 'unpublished collaborator', 'unresolved', 'confirmed duplicate')
+ID_ALIAS_STATES = ('former', 'confirmed duplicate')
 QID = re.compile(r'Q(\d+)')                                         # Queue row: Q000000
 CLEAR = '[clear]'                                                    # in a correct row: empty this cell
 NO_CLEAR = ('filmmaker_id', 'film_id', 'name', 'title')

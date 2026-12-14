@@ -103,10 +103,10 @@ def from_master(atlas):
         if re.match(r'filmmakers(-[a-z]{1,2}-[a-z]{1,2})?\.csv$', f):
             for m in csv.DictReader(open(os.path.join(d, f), encoding='utf-8-sig', newline='')):
                 makers[m['filmmaker_id']] = m
-    films = []
-    for f in files:
-        if re.match(r'films(-[a-z]{1,2}-[a-z]{1,2})?\.csv$', f):
-            films += list(csv.DictReader(open(os.path.join(d, f), encoding='utf-8-sig', newline='')))
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from schema import master_film_rows   # either layout: one row per credit, or films and credits tables
+    films = master_film_rows(atlas)
     films.sort(key=lambda r: int(r.get('row') or 0))
     for f in films:
         r = dict(makers.get(f['filmmaker_id'], {}))
