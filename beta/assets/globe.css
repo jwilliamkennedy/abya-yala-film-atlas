@@ -2318,4 +2318,12 @@ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .
 html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-item .globe-thumb-frame{height:var(--belt-frame)!important;flex-basis:var(--belt-frame)!important}
 html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(var(--belt-frame) * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
 html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-row>.globe-strip-end{height:var(--belt-frame)}
+/* 13 Dec 2026 QA fixes */
+html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-who-land[hidden],html body #atlas-rotational-globe:not(#_):not(#__):not(#___) .globe-who-letter[hidden]{display:none!important}
+#atlas-rotational-globe .globe-featured:has(>.globe-feature-art[hidden]){cursor:pointer}
+#atlas-rotational-globe .globe-notice{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:60;max-width:min(420px,calc(100% - 32px));padding:10px 16px;border-radius:10px;background:rgba(251,248,238,.96);color:#1d2a30;font:14px/1.4 var(--ui-sans,system-ui,sans-serif);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#globe-encounter .globe-belt-controls .globe-kin-step{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
+#globe-encounter .globe-belt-controls .globe-kin-step button{min-height:28px;min-width:30px;padding:0 8px;font-size:16px;line-height:1}
+#globe-encounter .globe-belt-controls .globe-kin-step small{font-size:11.5px;white-space:nowrap}
+@media (max-width:760px){#globe-encounter .globe-belt-controls .globe-kin-step small{display:none}}
 

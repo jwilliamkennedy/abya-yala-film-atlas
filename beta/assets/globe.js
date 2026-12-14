@@ -52,10 +52,10 @@ function restoreEncounter(){
  const {land:inboundLand,film,maker}=inboundEncounter;const land=A().landById(inboundLand)?.id||inboundLand;inboundEncounter=null;if(!land&&!film&&!maker)return;
  const idx=C().globeCreditIndex(),refs=f=>(idx.refs.get(f.id)||[]).filter(r=>byId.has(r.id));
  let work=film?idx.films.find(f=>f.id===film||f.film===film&&(!maker||f.record===maker)):null;
- if(film&&!work)return;
+ if(film&&!work){globeNotice('This film is not on the atlas at present.');return;}
  if(!work&&maker){const credits=idx.films.filter(f=>f.record===maker);work=credits.find(f=>refs(f).length)||credits[0];}
  const selected=byId.has(land)&&(!work||refs(work).some(r=>r.id===land))?land:(!land&&work?refs(work)[0]?.id:'');
- if(!selected){if(work)previewFromGlobe(work,'',null);else if(maker){const record=A().recordById(maker),input=$('#globe-search');if(record&&input){if(menuMode!=='find')setMenu('find');input.value=record.name||record.title||maker;input.dispatchEvent(new Event('input',{bubbles:true}));}}return;}
+ if(!selected){if(work)previewFromGlobe(work,'',null);else if(maker){const record=A().recordById(maker),input=$('#globe-search');if(record&&input){if(menuMode!=='find')setMenu('find');input.value=record.name||record.title||maker;input.dispatchEvent(new Event('input',{bubbles:true}));}else if(!record)globeNotice('This filmmaker is not on the atlas at present.');}return;}
  if(!initialCamera){gotoLand(selected,work?.id||'',true);return;}
  preferredLand=selected;pendingFilm=work?.id||'';focusKey='';scheduleSettle(80);
 }
@@ -196,6 +196,12 @@ function close(){
  closed=true;active=false;delete document.documentElement.dataset.globeEntry;clearStarDrag();closeGlobePlayer();clearTimeout(settleTimer);clearTimeout(labelTimer);labelTimer=0;cancelFlight();if(raf)cancelAnimationFrame(raf);raf=0;if(posterLayoutFrame)cancelAnimationFrame(posterLayoutFrame);posterLayoutFrame=0;ro?.disconnect();
  clearTimeout(liveTimer);stopWheel();zoomListeners?.abort();zoomListeners=null;restoreThemeLens();liveReady=false;live?.remove();live=null;liveHost=null;relief?.dispose();relief=null;host?.remove();host=null;document.body.classList.remove('atlas-globe-experiment');
 }
+// The address follows the land and film on screen (13 Dec 2026), so reload and copy give what is shown. It is replaced, not
+// pushed: Back still leaves the atlas as before.
+let addressTimer=0;
+function updateAddress(){clearTimeout(addressTimer);addressTimer=setTimeout(()=>{if(!featured||encounterClosed)return;try{const u=new URL(location.href),s=u.searchParams;for(const k of ['maker','film','land','at','open','pitch'])s.delete(k);s.set('land',featured.land);s.set('film',featured.film.id);if(u.href!==location.href)history.replaceState(history.state,'',u.href);}catch{}},400);}
+let noticeShown='';
+function globeNotice(text,tries=0){const h=$('#atlas-rotational-globe')||document.body;if(noticeShown===text)return;if(!h.classList.contains('globe-revealed')&&tries<120){setTimeout(()=>globeNotice(text,tries+1),500);return;}noticeShown=text;h.querySelector('.globe-notice')?.remove();const n=el('div','globe-notice',text);n.setAttribute('role','status');h.append(n);setTimeout(()=>n.remove(),12000);}
 function canonicalize(){
  const route=window.AtlasRoute?.canonical;if(!route)return;
  const target=new URL(route),local=new URL(location.href).searchParams.get('weave'),store=window.AtlasCollections;
@@ -615,7 +621,7 @@ let hoverShown='';
   clearTimeout(firstSceneTimer);firstSceneTimer=0;
   startup.firstVisible=nowMs();startup.firstRenderer=renderer;
   host.dataset.firstRenderer=renderer;host.dataset.ready='true';host.inert=false;
-  document.documentElement.dataset.globeEntry='ready';canonicalize();if(inboundStage)scheduleSettle(60);const menu=params.get('menu');if(['find','collection','more','theme'].includes(menu)&&menuMode!==menu)setMenu(menu);
+  document.documentElement.dataset.globeEntry='ready';canonicalize();{const mk=params.get('maker');if(mk&&!A().recordById(mk))globeNotice('This filmmaker is not on the atlas at present.');}if(inboundStage)scheduleSettle(60);const menu=params.get('menu');if(['find','collection','more','theme'].includes(menu)&&menuMode!==menu)setMenu(menu);
  }
  function failLive(reason){
   if(!active)return;liveFailure=String(reason||'');clearStarDrag();console.warn('Native globe unavailable; using local fallback',reason);const focused=!!liveHost?.contains(document.activeElement);if(liveReady&&live){try{readLiveCamera();}catch{}}stopWheel();zoomListeners?.abort();zoomListeners=null;
@@ -2289,8 +2295,9 @@ function kinSection(primary){
  if(order.length<2&&!k.unplaced.length)return null;
  const d=el('details','globe-kin'),list=el('div','globe-choices'),works=new Set();for(const l of order)for(const f of matchingFilms(l.id))works.add(f.film||f.id);
  d.append(encounterSummary(k.umbrella.name,order.length));
- const go=l=>{kinStay=l.id;gotoLand(l.id);};if(kinStay===here)d.open=true;d.addEventListener('toggle',()=>{if(!d.open&&kinStay===here)kinStay='';});
- if(steps.length>1&&i>=0){const step=el('div','globe-kin-step'),n=steps.length,prev=button('‹ Previous',()=>go(steps[(i-1+n)%n]),'globe-kin-prev'),next=button('Next ›',()=>go(steps[(i+1)%n]),'globe-kin-next');prev.id='globe-kin-prev';next.id='globe-kin-next';step.append(prev,el('small',null,(i+1)+' of '+n),next);d.append(step);}
+ // Stepping from the header keeps the section shut, so the place shows above the panel; a place picked from the list shuts it too.
+ const go=l=>{kinStay='';gotoLand(l.id);};
+ if(steps.length>1&&i>=0){const step=el('div','globe-kin-step'),n=steps.length,prev=button('‹',()=>go(steps[(i-1+n)%n]),'globe-kin-prev'),next=button('›',()=>go(steps[(i+1)%n]),'globe-kin-next');prev.id='globe-kin-prev';next.id='globe-kin-next';prev.setAttribute('aria-label','Previous '+k.umbrella.name+' place: '+byId.get(steps[(i-1+n)%n].id).name);next.setAttribute('aria-label','Next '+k.umbrella.name+' place: '+byId.get(steps[(i+1)%n].id).name);prev.title=prev.getAttribute('aria-label');next.title=next.getAttribute('aria-label');step.append(prev,el('small',null,k.umbrella.name+' '+(i+1)+' of '+n),next);const controls=$('#globe-encounter .globe-encounter-heading .globe-belt-controls');if(controls)controls.prepend(step);else d.append(step);}
  d.append(el('p','globe-connection-note','Lands and towns named by '+k.umbrella.name+' filmmakers in the atlas · '+countLabel(works.size,'film')));
  for(const l of order){const r=byId.get(l.id),n=count.get(l.id),b=button(r.name+' · '+(n?countLabel(n,'film'):'no films yet'),()=>go(l),'globe-land-choice');b.dataset.landId=l.id;if(l.id===here){b.setAttribute('aria-current','true');b.setAttribute('aria-pressed','true');}else if(!n)b.disabled=true;list.append(b);}
  d.append(list);
@@ -2385,8 +2392,10 @@ function drawEncounter(){
  applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,reelOn?'Clear theme':activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
  const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association'):'');
  if(film){
-  featured={land:primary.id,film};const card=el('div','globe-featured'+(sameEncounter?'':' globe-art-arrive')),reuseArt=oldArt&&oldArt.dataset.source===(C().sourceImage(film)||''),art=reuseArt?oldArt:el('button','globe-feature-art');
-  card.dataset.mark=titleMark(film.title);art.type='button';art.onclick=()=>openStage(film,primary.id,art);art.setAttribute('aria-label','Open '+film.title);if(!reuseArt)artwork(art,film,'feature');
+  featured={land:primary.id,film};updateAddress();const card=el('div','globe-featured'+(sameEncounter?'':' globe-art-arrive')),reuseArt=oldArt&&oldArt.dataset.source===(C().sourceImage(film)||''),art=reuseArt?oldArt:el('button','globe-feature-art');
+  card.dataset.mark=titleMark(film.title);art.type='button';art.onclick=()=>openStage(film,primary.id,art);
+  // A film with no image shows its letters on the card itself (the art button is hidden): the card opens it the same way (13 Dec 2026).
+  card.addEventListener('click',e=>{if(art.hidden&&!e.target.closest('button,a,input,select,details'))openStage(film,primary.id,card);});art.setAttribute('aria-label','Open '+film.title);if(!reuseArt)artwork(art,film,'feature');
   const copy=el('div','globe-feature-copy'),title=button(film.title,()=>previewFromGlobe(film,primary.id,title),'globe-film-title');title.title=film.title;
   const work=C().globeMetadata(film)?.film||A().recordById(film.record)?.films.find(x=>x.id===film.film),facet=exactFacet(film),format=facet.f||work?.weaveForm||work?.medium;
   const rawLength=facet.n||work?.weaveLength,length=({S:'Short',F:'Feature',M:'Mid-length'})[rawLength]||rawLength,runtime=Number(work?.runtimeMinutes)>0?Math.round(Number(work.runtimeMinutes))+' min':'';
@@ -2646,6 +2655,8 @@ function markup(){
   if(menuMode&&!guide&&!stays){menuClosedAt=nowMs();setMenu('');}},opts);
  // Window capture precedes document-level legacy Escape handlers, which can exit Connect.
  window.addEventListener('keydown',e=>{
+  // "/" opens Find, as the rail's Search shortcut says (13 Dec 2026)
+  if(e.key==='/'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.isComposing&&!e.target.closest?.('input,select,textarea,[contenteditable="true"]')){e.preventDefault();e.stopImmediatePropagation();if(menuMode!=='find')setMenu('find');else $('#globe-search')?.focus({preventScroll:true});return;}
   if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.isComposing&&/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&!e.target.closest?.('input,select,textarea,[contenteditable="true"],.globe-reading-journey,#constellate-popup')&&menuMode!=='collection'&&!gatherMode&&!readingJourney&&!nightOn){
    // One rule with a theme on, wherever the last press landed: left and right step the films, up and down roll the drum. Families change by their pills.
    const side=e.key==='ArrowLeft'||e.key==='ArrowRight',dir=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1,reel=themeReel(),reelOn=!!reel&&reel.items.length>1;
@@ -2668,7 +2679,7 @@ function markup(){
  $('#globe-clear-filters').onclick=clearDiscoveryFilters;$('#globe-csv-retry').onclick=synchronizePublication;
  const search=$('#globe-search'),results=$('#globe-search-results');
  const normalize=v=>String(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[ʻʼ‘’']/g,'').toLowerCase();
- search.addEventListener('input',()=>{const q=normalize(search.value).trim();results.replaceChildren();if(q.length<2)return;const idx=C().globeCreditIndex(),landMatches=records.filter(p=>normalize([p.name,p.fullName,...p.aliases].join(' ')).includes(q)).slice(0,5);for(const p of landMatches){const item=el('div','globe-search-result');item.append(button(p.name+' · '+p.count+' film credits',()=>{setMenu('');clearDiscoveryFilters();gotoLand(p.id);},'globe-search-film'),el('small',null,'Land reference'));results.append(item);}const matches=idx.films.filter(f=>{const r=A().recordById(f.record),work=r?.films.find(x=>x.id===f.film);return normalize([f.title,f.maker,r?.community,r?.nation,...(Array.isArray(r?.aliases)?r.aliases:[]),...(Array.isArray(work?.aliases)?work.aliases:[]),...(exactFacet(f).l||[]),...C().terms(f),...(idx.refs.get(f.id)||[]).flatMap(ref=>{const land=byId.get(ref.id);return land?[land.name,...land.aliases]:[];})].join(' ')).includes(q);});for(const f of matches.slice(0,12)){const refs=idx.refs.get(f.id)||[],ref=refs.find(x=>byId.has(x.id));const item=el('div','globe-search-result');const b=button(f.title+' · '+[f.maker,f.year].filter(Boolean).join(' · '),()=>{setMenu('');if(ref){clearDiscoveryFilters();gotoLand(ref.id,f.id,true);}else previewFromGlobe(f,'',null);},'globe-search-film');b.textContent='';const copy=el('span','globe-list-copy');copy.append(el('strong',null,f.title),el('small',null,[f.maker,f.year].filter(Boolean).join(' · ')));b.append(thumbnail(f),copy);item.append(b,el('small',null,ref?'Mapped land association':'No mapped land association'));if(!ref){const link=externalLink('Atlas record ↗',creditProfile(f));if(link)item.append(link);}results.append(item);}if(!matches.length&&!landMatches.length)results.append(el('p',null,'No matching films or lands.'));else if(matches.length>12)results.append(el('small',null,'Showing 12 of '+matches.length+' credits. Refine search.'));});
+ search.addEventListener('input',()=>{const q=normalize(search.value).trim();results.replaceChildren();if(q.length<2)return;const idx=C().globeCreditIndex(),landMatches=records.filter(p=>normalize([p.name,p.fullName,...p.aliases].join(' ')).includes(q)).map(p=>{const n=normalize(p.name);return {p,rank:(p.count>0?0:4)+(n===q?0:n.startsWith(q)?1:normalize(p.fullName||'').startsWith(q)?2:3)};}).sort((a,b)=>a.rank-b.rank||b.p.count-a.p.count||a.p.name.localeCompare(b.p.name)).slice(0,5).map(v=>v.p);for(const p of landMatches){const item=el('div','globe-search-result');item.append(button(p.name+' · '+p.count+' film credits',()=>{setMenu('');clearDiscoveryFilters();gotoLand(p.id);},'globe-search-film'),el('small',null,'Land reference'));results.append(item);}const matches=idx.films.filter(f=>{const r=A().recordById(f.record),work=r?.films.find(x=>x.id===f.film);return normalize([f.title,f.maker,r?.community,r?.nation,...(Array.isArray(r?.aliases)?r.aliases:[]),...(Array.isArray(work?.aliases)?work.aliases:[]),...(exactFacet(f).l||[]),...C().terms(f),...(idx.refs.get(f.id)||[]).flatMap(ref=>{const land=byId.get(ref.id);return land?[land.name,...land.aliases]:[];})].join(' ')).includes(q);});for(const f of matches.slice(0,12)){const refs=idx.refs.get(f.id)||[],ref=refs.find(x=>byId.has(x.id));const item=el('div','globe-search-result');const b=button(f.title+' · '+[f.maker,f.year].filter(Boolean).join(' · '),()=>{setMenu('');if(ref){clearDiscoveryFilters();gotoLand(ref.id,f.id,true);}else previewFromGlobe(f,'',null);},'globe-search-film');b.textContent='';const copy=el('span','globe-list-copy');copy.append(el('strong',null,f.title),el('small',null,[f.maker,f.year].filter(Boolean).join(' · ')));b.append(thumbnail(f),copy);item.append(b,el('small',null,ref?'Mapped land association':'No mapped land association'));if(!ref){const link=externalLink('Atlas record ↗',creditProfile(f));if(link)item.append(link);}results.append(item);}if(!matches.length&&!landMatches.length)results.append(el('p',null,'No matching films or lands.'));else if(matches.length>12)results.append(el('small',null,'Showing 12 of '+matches.length+' credits. Refine search.'));});
  const sel=$('#globe-find');for(const p of records){const o=el('option',null,p.name+(p.count?' ('+p.count+')':' · no films yet'));o.value=p.id;sel.append(o);}
  sel.onchange=()=>{if(sel.value){setMenu('');gotoLand(sel.value);}};
  const years=$('#globe-period');for(let y=1900;y<=2020;y+=20){const o=el('option',null,y+'–'+(y+19));o.value=String(y);years.append(o);}if([...years.options].some(o=>o.value===params.get('period'))){yearBand=params.get('period');years.value=yearBand;}years.onchange=()=>{setPeriod(years.value);refreshMenuLabels();};
@@ -2699,7 +2710,7 @@ function markup(){
   const track=$('#globe-encounter .globe-strip-track');if(!track)return;
   e.preventDefault();e.stopPropagation();track.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,cancelable:true}));
  });
- $('#globe-share').onclick=async()=>{const u=shareView();try{await navigator.clipboard.writeText(u);const b=$('#globe-share');b.dataset.copied='true';b.title='Link copied';setTimeout(()=>{const b=$('#globe-share');if(b){delete b.dataset.copied;b.title='Copy a link to this view';}},1600);}catch{const input=el('input','globe-share-url');input.value=u;input.readOnly=true;input.setAttribute('aria-label','Shareable globe link');$('#globe-share').after(input);input.select();}};
+ $('#globe-share').onclick=async()=>{const u=shareView();try{await navigator.clipboard.writeText(u);const b=$('#globe-share');b.dataset.copied='true';b.title='Link copied';setTimeout(()=>{const b=$('#globe-share');if(b){delete b.dataset.copied;b.title='Copy a link to this view';}},1600);}catch{const input=el('input','globe-share-url');input.value=u;input.readOnly=true;input.setAttribute('aria-label','Shareable globe link');document.querySelectorAll('.globe-share-url').forEach(x=>x.remove());$('#globe-share').after(input);input.select();input.addEventListener('blur',()=>setTimeout(()=>input.remove(),300),{once:true});}};
 
  $('#globe-home').onclick=()=>{filmComparison=null;renderFilmComparison();setMenu('');sel.value='';preferredLand='';heldLand='';filmOffset=0;landscape=false;$('#globe-landscape').setAttribute('aria-pressed','false');setCamera([-91,12],openingScale(),Math.round(clamp(600+d3.geoDistance(center,[-91,12])*160,600,1100)),0);};
  // Flip (John, 29 Nov): the globe turns to stand south at the top, and back. It is the map's bearing, so every land, light, line and still keeps its place on the Earth, and the names stay upright.
