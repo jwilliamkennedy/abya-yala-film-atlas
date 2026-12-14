@@ -27,5 +27,8 @@ assert body_template.count('{{FILM_CREDITS}}') == 2, 'CARE data page template co
 care_body = body_template.replace('{{FILM_CREDITS}}', f'{films_n:,}')
 head, _ = page.split('<main>', 1)
 head = head.replace('Filmmakers A–Z · Indigenous Cinema Atlas', 'Data · Indigenous Cinema Atlas').replace('href="../', 'href="').replace('src="../', 'src="')
+# the description is the Data page's own, not the A–Z list's it is built from (13 Dec 2026)
+import re
+head = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + html.escape(f'Data, care and reuse: the atlas\u2019s public download of film titles, years and filmmakers ({films_n:,} credits).') + '"', head)
 Path(os.path.join(out, 'data.html')).write_text(head + '<main>' + care_body + '</main></body></html>', encoding='utf-8')
 print('CARE names/year export', films_n, 'credits; publication page regenerated')
