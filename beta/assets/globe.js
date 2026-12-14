@@ -926,7 +926,7 @@ function bakedPublicRows(){
   for(const f of (r.films||[]).length?r.films:[{}]){
    const m=M[f.id]||{},w=X[f.id]?.links||[];
    const row={...maker,film_id:f.id||'',title:f.title||'',year:f.year==null?'':String(f.year),credit:f.credit||'',medium:f.medium||'',runtime_min:f.runtimeMinutes==null?'':String(f.runtimeMinutes),
-    co_directed_with:j((credits.get(f.id)||[]).filter(x=>x!==r.id)),film_source:f.sourceURL||'',languages:j(f.languageLabels),language_codes:j(f.languageCodes),language_source:f.languageSource||'',language_note:f.languageNote||'',
+    also_credited:j((credits.get(f.id)||[]).filter(x=>x!==r.id)),film_source:f.sourceURL||'',languages:j(f.languageLabels),language_codes:j(f.languageCodes),language_source:f.languageSource||'',language_note:f.languageNote||'',
     themes:j((f.themes||[]).map(t=>typeof t==='string'?t:t?.term)),primary_theme:f.primaryTheme||'',form:f.weaveForm||'',length:({S:'Short',F:'Feature'})[f.weaveLength]||f.weaveLength||'',theme_source:f.themeSource||'',
     image_url:m.image||'',image_original:m.originalImage||'',image_page:m.sourceURL||'',image_credit:m.publisher||'',image_kind:m.kind||'',image_rights:m.rightsStatus||''};
    for(const n of [1,2]){const l=w[n-1];row['watch_'+n+'_label']=l?l.title||'':'';row['watch_'+n+'_url']=l?l.url||'':'';row['watch_'+n+'_note']=l?l.context||'':'';}
@@ -941,7 +941,7 @@ function publicRows(){
 }
 const publicGroups={
  'Filmmaker':['filmmaker_id','name','aliases','entity','nation','community','affiliation_basis','country_codes','country_basis','lands','status','review_status','maker_evidence','source_1_url','source_1_quote','source_1_detail','source_2_url','source_2_quote','source_2_detail','source_3_url','source_3_quote','source_3_detail','more_sources'],
- 'Film credit':['film_id','title','year','credit','medium','runtime_min','co_directed_with','film_source'],
+ 'Film credit':['film_id','title','year','credit','medium','runtime_min','also_credited','film_source'],
  'Language and themes':['languages','language_codes','language_source','language_note','themes','primary_theme','form','length','theme_source'],
  'Artwork':['image_url','image_original','image_page','image_credit','image_kind','image_rights'],
  'Viewing':['watch_1_label','watch_1_url','watch_1_note','watch_2_label','watch_2_url','watch_2_note']
