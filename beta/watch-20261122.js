@@ -39,7 +39,9 @@ function play(f,{scroll=false,quiet=false,auto=false}={}){
  const embed=playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;
  const box=frame.parentElement,outside=$('#now-external'),link=$('#now-external-link');
  // Keep a single permanent provider link and switch its visibility only after its target is set.
- if(embed){frame.src=auto?withAutoplay(embed.embed):embed.embed;frame.title='Player: '+f.t;}
+ if(embed){const u=auto?withAutoplay(embed.embed):embed.embed;
+  // a new film replaces the player's page instead of adding a step to the browser's history, so Back leaves Watch as expected (13 Dec 2026)
+  if(frame.getAttribute('src')&&frame.contentWindow){try{frame.contentWindow.location.replace(u);frame.dataset.src=u;}catch(x){frame.src=u;}}else frame.src=u;frame.title='Player: '+f.t;}
  else{frame.removeAttribute('src');$('#now-external-title').textContent=f.t;link.href=l.url;link.textContent='Watch at '+host(l.url)+' ↗';}
  outside.hidden=!!embed;frame.hidden=!embed;box.classList.toggle('external-only',!embed);
  $('#now-title').textContent=f.t+(f.y?` (${f.y})`:'');

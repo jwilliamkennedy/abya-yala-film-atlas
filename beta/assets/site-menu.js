@@ -3,7 +3,10 @@
 (function(){
   if(window.__siteMenu)return;window.__siteMenu=1;
   function menus(){return document.querySelectorAll('header details.more-menu');}
-  document.addEventListener('pointerdown',function(e){menus().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
+  document.addEventListener('pointerdown',function(e){
+    /* with the phone menu open, More stays open for presses inside the menu (its theme and language controls sit outside More) (13 Dec 2026) */
+    if(document.documentElement.dataset.phoneMenu==='open'&&e.target.closest&&e.target.closest('header'))return;
+    menus().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;menus().forEach(function(d){if(d.open){d.open=false;var s=d.querySelector('summary');if(s)s.focus();}});});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('header details.more-menu>div a');if(a){var d=a.closest('details');if(d)d.open=false;}});
   /* the map's theme setting lives at the foot of More; the language selector stays at the top right of the header */
