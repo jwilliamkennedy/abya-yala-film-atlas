@@ -22,7 +22,7 @@ class ArchiveSplitTests(unittest.TestCase):
 
 
 class HistoryLayoutTests(unittest.TestCase):
-    """History moves from atlas/queue/ to atlas/history/ (Dec 2026): both layouts give the same rows and qids."""
+    """The Queue's history is in atlas/history/ (atlas/queue/ until 14 Dec 2026). Rows and qids are what they were."""
     HIST = 'qid,queue_action,queue_status,name\nQ000001,lead,merged,Ana\nQ000003,correct,rejected,Bea\n'
     OPEN = 'qid,queue_action,queue_status,name\nQ000003,correct,new,Cora\n,lead,new,Dina\n'
 
@@ -39,53 +39,43 @@ class HistoryLayoutTests(unittest.TestCase):
         for name, body in files.items():
             Path(folder, name).write_text(body, encoding='utf-8')
 
-    def queue(self, folder):
-        wb = atlasio.load(folder)
-        return [r for r in wb['Queue'].iter_rows(min_row=3, values_only=True)]
+    def qids(self, folder):
+        return {r['name']: r['qid'] for r in atlasio.sheet_dicts(atlasio.load(folder)['Queue'], atlasio.text)}
 
-    def test_same_rows_and_qids_in_both_layouts(self):
+    def test_qids_as_when_history_was_in_the_queue(self):
         import auto_accept
-        with tempfile.TemporaryDirectory() as old, tempfile.TemporaryDirectory() as new:
-            self.atlas(old, 'queue')
-            self.atlas(new, 'history')
-            self.assertEqual(self.queue(old), self.queue(new))
-            # the repeated Q000003 is renumbered on the open row (history is read first), the blank one after it
-            qids = {r['name']: r['qid'] for r in atlasio.sheet_dicts(atlasio.load(new)['Queue'], atlasio.text)}
-            self.assertEqual(qids, {'Ana': 'Q000001', 'Bea': 'Q000003', 'Cora': 'Q000004', 'Dina': 'Q000005'})
-            self.assertEqual(auto_accept.pending_ids(old), auto_accept.pending_ids(new))
+        with tempfile.TemporaryDirectory() as folder:
+            self.atlas(folder, 'history')
+            # history is read first, as it was in atlas/queue/: the repeated Q000003 is renumbered on the open row
+            self.assertEqual(self.qids(folder), {'Ana': 'Q000001', 'Bea': 'Q000003', 'Cora': 'Q000004', 'Dina': 'Q000005'})
+            self.assertEqual(sorted(auto_accept.pending_ids(folder).values()), ['Q000005'])
 
-    def test_save_writes_history_where_it_is_kept(self):
-        import os
-        with tempfile.TemporaryDirectory() as old, tempfile.TemporaryDirectory() as new:
-            self.atlas(old, 'queue')
-            self.atlas(new, 'history')
-            for folder in (old, new):
-                atlasio.save(atlasio.load(folder), folder)
-            self.assertEqual(sorted(os.listdir(Path(old, 'queue'))), ['history-merged.csv', 'history-rejected.csv', 'leads.csv', 'proposals.csv'])
-            self.assertEqual(sorted(os.listdir(Path(new, 'queue'))), ['leads.csv', 'proposals.csv'])
-            self.assertEqual(sorted(os.listdir(Path(new, 'history'))), ['history-merged.csv', 'history-rejected.csv'])
-            for f in ('history-merged.csv', 'history-rejected.csv'):
-                self.assertEqual(Path(old, 'queue', f).read_bytes(), Path(new, 'history', f).read_bytes())
-            self.assertEqual(self.queue(old), self.queue(new))
-
-    def test_history_left_in_the_queue_moves_on_save(self):
+    def test_save_writes_history_to_atlas_history(self):
         import os
         with tempfile.TemporaryDirectory() as folder:
-            self.atlas(folder, 'queue')
-            os.makedirs(Path(folder, 'history'))
-            before = self.queue(folder)
+            self.atlas(folder, 'history')
+            before = self.qids(folder)
             atlasio.save(atlasio.load(folder), folder)
             self.assertEqual(sorted(os.listdir(Path(folder, 'queue'))), ['leads.csv', 'proposals.csv'])
             self.assertEqual(sorted(os.listdir(Path(folder, 'history'))), ['history-merged.csv', 'history-rejected.csv'])
-            self.assertEqual(self.queue(folder), before)
+            self.assertEqual(self.qids(folder), before)
 
-    def test_a_history_file_in_both_folders_stops(self):
+    def test_history_left_in_the_queue_stops(self):
+        import auto_accept
         with tempfile.TemporaryDirectory() as folder:
             self.atlas(folder, 'queue')
-            self.atlas(folder, 'history')
             with self.assertRaises(SystemExit):
                 atlasio.load(folder)
+            with self.assertRaises(SystemExit):
+                auto_accept.pending_ids(folder)
 
+    def test_missing_history_stops_the_load(self):
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            self.atlas(folder, 'history')
+            os.remove(Path(folder, 'history', 'history-merged.csv')); os.rmdir(Path(folder, 'history'))
+            with self.assertRaises(SystemExit):
+                atlasio.load(folder)
 
 if __name__ == '__main__':
     unittest.main()

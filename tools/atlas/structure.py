@@ -8,7 +8,7 @@ Run by the research repository's Queue check after the format check; prints ERRO
     one-off work goes in archive/ (where nothing runs) or in an issue comment."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, QUEUE_FILE, HISTORY_FILE, LIST_FILE  # noqa: E402
+from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, OPEN_QUEUE_FILE, HISTORY_FILE, LIST_FILE  # noqa: E402
 
 ALLOWED = {
     # audit/ holds an audit pass while it is in progress, one folder per pass; a finished pass moves to archive/ with its
@@ -24,8 +24,8 @@ ALLOWED = {
 PATTERNS = {
     'atlas/master': re.compile(f'(?:{MASTER_FILE.pattern})|^lists$|^lands\\.csv$'),
     'atlas/master/lists': LIST_FILE,
-    # history files: atlas/history/ since Dec 2026; atlas/queue/ is still accepted until the move is done
-    'atlas/queue': re.compile(f'(?:{QUEUE_FILE.pattern})|^README\\.md$|^lands-proposals\\.csv$'),
+    'atlas/queue': re.compile(f'(?:{OPEN_QUEUE_FILE.pattern})|^README\\.md$|^lands-proposals\\.csv$'),
+    # the Queue's history (merged, rejected and removed rows): atlas/history/ since 14 Dec 2026
     'atlas/history': re.compile(f'(?:{HISTORY_FILE.pattern})|^README\\.md$'),
 }
 OPENED = re.compile(r'^.+\.csv$')
@@ -48,6 +48,8 @@ def main(root):
     for d, pat in PATTERNS.items():
         p = os.path.join(root, d)
         if not os.path.isdir(p):
+            if d == 'atlas/history':
+                errors.append(f'{d}/ is missing (the Queue history; the merge and the check read it)')
             continue
         for f in sorted(os.listdir(p)):
             if not pat.match(f):

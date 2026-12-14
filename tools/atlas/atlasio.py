@@ -19,9 +19,8 @@ tools the atlas folder (e.g. atlas/); a path ending in .xlsx still opens a workb
                                      rows that carry a former id are read with the current one
   <atlas>/queue/proposals*.csv       open proposals (new, needs more, accepted), by name
   <atlas>/queue/leads*.csv           open leads, by name
-  <atlas>/history/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name (until Dec
-                                     2026 in <atlas>/queue/; both layouts are read, and a save writes atlas/history/
-                                     once that folder exists)
+  <atlas>/history/history-merged*.csv, history-removed*.csv, history-rejected*.csv   the record, by name (in
+                                     <atlas>/queue/ until 14 Dec 2026)
   <atlas>/legacy/snapshot-2026-11-08.json   the frozen reference tables the build still reads (land links, land names'
                                      shapes, verification notes); the old per-record JSON was retired on 13 Dec 2026
 
@@ -34,7 +33,7 @@ import csv, io, os, re, sys, unicodedata
 from openpyxl import Workbook, load_workbook
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (PUBLISHED_COLS, QUEUE_COLS, MAKER_COLS, FILM_COLS, QCOLS,  # noqa: E402
-                    OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, QUEUE_FILE, fold, qnum,
+                    OPEN_STATUSES as OPEN, NUMERIC as NUM, SPLIT_LIMIT as LIMIT, RANGE, OPEN_QUEUE_FILE, fold, qnum,
                     lists_rows, lists_dir, queue_files, history_dir, HISTORY_FILE, CREDIT_FILE_COLS, CREDIT_FACT_COLS,
                     FILMS_TABLE_COLS, master_layout, master_film_rows, film_fact_splits, split_tables)
 csv.field_size_limit(10 ** 8)
@@ -174,7 +173,7 @@ def master_rows(path):
 
 def queue_rows(path, makers, film_makers=None):
     rows = []
-    for d, f in queue_files(path):              # atlas/queue/ and atlas/history/, in file-name order (schema.py)
+    for d, f in queue_files(path, need_history=True):   # atlas/queue/ and atlas/history/, in file-name order (schema.py)
         for r in read(f'{d}/{f}'):
             bad = [k for k in r if k and k not in QCOLS]
             if bad:
@@ -329,19 +328,15 @@ def save(wb, path, layout=None, row_map=None):
             groups['leads'].append(r)
         else:
             groups['proposals'].append(r)
-    h = history_dir(path)                        # atlas/history/ (atlas/queue/ in the layout before Dec 2026)
+    h = history_dir(path)                        # atlas/history/
     for base, rs in groups.items():
         past = base.startswith('history-')
         files[base] = write_split(h if past else q, base, QCOLS, rs, history_key if past else lambda r: key(r.get('name')))
-    for f in os.listdir(q):                      # files of a kind that no longer has rows (and the old history.csv);
-        m = QUEUE_FILE.match(f)                  # once atlas/history/ exists, history files left in atlas/queue/ (their
-        if m and (m.group(1) not in groups or (h != q and m.group(1).startswith('history'))):  # rows were read and are
-            os.remove(os.path.join(q, f))        # now written in atlas/history/)
-    if h != q:
-        for f in os.listdir(h):
-            m = HISTORY_FILE.match(f)
+    for d, kind in ((q, OPEN_QUEUE_FILE), (h, HISTORY_FILE)):   # files of a kind that no longer has rows (and the old
+        for f in os.listdir(d):                                  # history.csv)
+            m = kind.match(f)
             if m and m.group(1) not in groups:
-                os.remove(os.path.join(h, f))
+                os.remove(os.path.join(d, f))
     return files
 
 if __name__ == '__main__':

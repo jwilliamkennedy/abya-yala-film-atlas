@@ -184,30 +184,31 @@ OPEN_STATUSES = ('new', 'needs more', 'accepted')                    # rows in p
 SPLIT_LIMIT = 700 * 1024      # a CSV file is split in two when it passes this on saving
 VIEW_LIMIT = 950 * 1024       # no CSV file people open may pass this (GitHub's file view stops at 1 MB)
 RANGE = r'(?:-([a-z]{1,2})-([a-z]{1,2}))?'                         # a file's name range: leads-a-e.csv
-QUEUE_FILE = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)' + RANGE + r'\.csv$')
-OPEN_QUEUE_FILE = re.compile(r'^(proposals|leads)' + RANGE + r'\.csv$')
-HISTORY_FILE = re.compile(r'^(history(?:-[a-z]+)?)' + RANGE + r'\.csv$')  # merged, rejected and removed Queue rows
+QUEUE_FILE = re.compile(r'^(proposals|leads|history(?:-[a-z]+)?)' + RANGE + r'\.csv$')  # any file of Queue rows, by name
+OPEN_QUEUE_FILE = re.compile(r'^(proposals|leads)' + RANGE + r'\.csv$')                 # atlas/queue/
+HISTORY_FILE = re.compile(r'^(history(?:-[a-z]+)?)' + RANGE + r'\.csv$')  # atlas/history/: merged, rejected, removed rows
 
 def history_dir(atlas):
-    """The folder of the Queue's history files: atlas/history/ once it exists; before that, atlas/queue/ (the layout
-    before Dec 2026). The tools read both layouts until the old one is dropped."""
-    h = os.path.join(atlas, 'history')
-    return h if os.path.isdir(h) else os.path.join(atlas, 'queue')
+    """The folder of the Queue's history files (atlas/queue/ until 14 Dec 2026)."""
+    return os.path.join(atlas, 'history')
 
-def queue_files(atlas):
-    """Every file of Queue rows as (folder, file name): proposals and leads in atlas/queue/, history in atlas/history/
-    (or, in the old layout, atlas/queue/). Sorted by file name across both folders, the order in which load() gives a
-    blank or repeated qid the next number: the same order as when every file was in atlas/queue/, so a qid never
-    depends on where the history is kept. A history file in both folders is an error (its rows would be read twice)."""
-    q, h = os.path.join(atlas, 'queue'), os.path.join(atlas, 'history')
-    found = {f: q for f in os.listdir(q) if QUEUE_FILE.match(f)}
+def queue_files(atlas, need_history=False):
+    """Every file of Queue rows as (folder, file name): proposals and leads in atlas/queue/, history in atlas/history/.
+    Sorted by file name across both folders, the order in which load() gives a blank or repeated qid the next number:
+    the same order as when every file was in atlas/queue/. A history file left in atlas/queue/ stops the tools (its
+    rows would otherwise go unread, and their qids and ids could be given again); so does a missing atlas/history/
+    when need_history is set (the merge and the check need every id the history holds)."""
+    q, h = os.path.join(atlas, 'queue'), history_dir(atlas)
+    stray = sorted(f for f in os.listdir(q) if HISTORY_FILE.match(f))
+    if stray:
+        raise SystemExit(f'atlas/queue/ holds history files ({", ".join(stray[:3])}{" ..." if len(stray) > 3 else ""}); '
+                         'they belong in atlas/history/ (git mv them there)')
+    if need_history and not os.path.isdir(h):
+        raise SystemExit('atlas/history/ is missing: the Queue history must be read, so that no qid or id is given twice')
+    found = [(q, f) for f in os.listdir(q) if OPEN_QUEUE_FILE.match(f)]
     if os.path.isdir(h):
-        for f in os.listdir(h):
-            if HISTORY_FILE.match(f):
-                if f in found:
-                    raise SystemExit(f'{f} is in both atlas/queue/ and atlas/history/; keep the one in atlas/history/')
-                found[f] = h
-    return [(found[f], f) for f in sorted(found)]
+        found += [(h, f) for f in os.listdir(h) if HISTORY_FILE.match(f)]
+    return sorted(found, key=lambda x: x[1])
 MASTER_FILE = re.compile(r'^((filmmakers|films|credits|credit-facts)' + RANGE + r'\.csv|lists\.csv|ids\.csv|PUBLISHED\.sha256|README\.md)$')
 
 # ---------------- the master's films: two layouts (separate films and credits tables, approved by John 13 Dec 2026) ----
