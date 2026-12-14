@@ -113,5 +113,12 @@ function landKin(id){
  }
  kinCache.set(land.id,out);return out;
 }
-return {landKin,umbrellaOf,landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
+// A town or community point of the atlas (kind Land) and the peoples its filmmakers are linked to. On the map the town's
+// film still is not crowded out by the still of the people's wider land (John, 13 Dec 2026).
+const placePeoples=new Map();
+function landPeoples(id){const l=landById(id);if(!l||landKind(l)!=='Land'||!/^LAND-ICA-/.test(l.id))return [];if(!placePeoples.has(l.id)){const s=new Set();for(const e of edgesByLand.get(l.id)||[])for(const x of edgesByRecord.get(e.record)||[]){const m=landById(x.land);if(m&&m!==l&&landKind(m)==='People')s.add(m.id);}placePeoples.set(l.id,[...s]);}return placePeoples.get(l.id);}
+// On the map a name's closing list of three or more places is left off ("Nahua (Morelos, Puebla, … Oaxaca)" reads "Nahua");
+// the full name stays on the card, in lists and under the pointer.
+const landMapLabel=name=>String(name||'').replace(/\s*\([^()]*,[^()]*,[^()]*\)\s*$/,'')||name;
+return {landPeoples,landMapLabel,landKin,umbrellaOf,landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
 })();
