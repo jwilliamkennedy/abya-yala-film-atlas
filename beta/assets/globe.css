@@ -2313,3 +2313,9 @@ html body #atlas-rotational-globe:not(#_):not(#__) .globe-guide>#globe-collectio
 #globe-encounter .globe-kin-step small{font-size:11px;opacity:.75}
 #globe-encounter .globe-kin .globe-land-choice[aria-current=true]{font-weight:600}
 #globe-encounter .globe-kin .globe-land-choice:disabled{opacity:.55;cursor:default}
+/* Expanded panel (13 Dec 2026): the strip's cards grow with the panel (--belt-card, --belt-frame set by globe.js) */
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-item{max-width:var(--belt-card)!important;flex-basis:var(--belt-card)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-item .globe-thumb-frame{height:var(--belt-frame)!important;flex-basis:var(--belt-frame)!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-item .globe-strip-art[data-art-state=ready]{width:min(100%,calc(var(--belt-frame) * var(--art-ratio,1)),calc(2 * var(--art-natural-width,999px)))!important}
+html body #atlas-rotational-globe:not(#_) #globe-encounter[data-belt-big=true] .globe-strip-row>.globe-strip-end{height:var(--belt-frame)}
+

@@ -2067,7 +2067,9 @@ function reopenEncounter(){if(!encounterClosed)return;encounterClosed=false;focu
 const panelHeights={ribbon:124,standard:248};
 function applyPanelSize(panel=$('#globe-encounter')){if(!panel)return;if(!panel.dataset.userHeight&&!panel.dataset.dragging&&panel.offsetHeight>40&&panel.dataset.belt==='true'&&!$('#globe-encounter .globe-encounter-disclosures>details[open]')){const k=beltCollapsed?'ribbon':encounterExpanded?'':'standard';if(k)panelHeights[k]=panel.offsetHeight;}if(panelUserH&&encounterExpanded&&!beltCollapsed){panel.dataset.userHeight='true';panel.style.setProperty('--user-h',panelUserH+'px');}else{delete panel.dataset.userHeight;panel.style.removeProperty('--user-h');}}
 function setPanelSize(kind,h=0){const multi=$('#globe-encounter')?.dataset.single!=='true';panelUserH=kind==='custom'?Math.round(h):0;try{if(panelUserH)localStorage.setItem('atlas-globe-panel-h',String(panelUserH));else localStorage.removeItem('atlas-globe-panel-h');}catch{}
+ const was=encounterExpanded&&!beltCollapsed;
  if(kind==='ribbon'&&multi){setBeltCollapsed(true);}else{if(beltCollapsed)setBeltCollapsed(false);setEncounterExpanded(kind==='custom'||kind==='expanded');}
+ if(was!==(encounterExpanded&&!beltCollapsed)&&$('#globe-encounter .globe-film-strip')){focusKey='';drawEncounter();}
  applyPanelSize();placeEmergent();}
 function panelStep(dir){const state=beltCollapsed?0:encounterExpanded?2:1,next=clamp(state+dir,0,2);if(next===state)return;setPanelSize(next===0?'ribbon':next===1?'standard':'expanded');}
 // The grip sits on the panel's top edge, outside its scrolling box. Drag: below the ribbon closes, then ribbon, standard, or any taller height.
@@ -2162,7 +2164,9 @@ function beltWidth(){return host?.clientWidth||W;}
 function applyLivePadding(){if(!live||!host)return;const s=Math.max(0,Math.round(host.clientWidth-W));try{if(Math.abs((live.getPadding().right||0)-s)>.5)live.setPadding({top:0,bottom:0,left:0,right:s});}catch{}}
 // Both strips keep room for an arrow at each end. The theme reel shows five at most, with the current film in the middle.
 const STRIP_ENDS=104;
-function stripLayout(n,position=0,reel=false){return core.beltLayout(beltWidth(),H,n,position,reel?{ends:STRIP_ENDS,limit:5,centre:true}:{ends:STRIP_ENDS});}
+function stripLayout(n,position=0,reel=false){const scale=encounterExpanded&&!beltCollapsed?1.6:1;return core.beltLayout(beltWidth(),H,n,position,reel?{ends:STRIP_ENDS,limit:5,centre:true,scale}:{ends:STRIP_ENDS,scale});}
+// The strip's card size on the panel: the base size keeps its styles; an expanded panel's larger cards are set on top (data-belt-big).
+function markBeltCard(panel,layout){panel.dataset.beltCard=String(layout.base||layout.card);panel.dataset.beltBig=String(!!layout.scaled);if(layout.scaled){panel.style.setProperty('--belt-card',layout.card+'px');panel.style.setProperty('--belt-frame',Math.round(layout.card*.74)+'px');}else{panel.style.removeProperty('--belt-card');panel.style.removeProperty('--belt-frame');}}
 // The theme reel (John, 27 Nov): with a theme on, the strip holds every film of the theme, not one land's films.
 // Lands follow one another by nearness, starting from the open land or the one nearest the view, so stepping through the reel turns the globe a little at a time.
 let themeReelCache=null,reelFocusId='',reelAt=-1,reelKey='',reelStart=-1,reelStartKey='';
@@ -2202,7 +2206,7 @@ function themeReel(){
 function themeStrip(reel,selected,oldStrip=null){
  const items=reel.items,n=items.length,panel=$('#globe-encounter'),at=selected?items.findIndex(v=>v.film.id===selected.id):-1,position=Math.max(0,at),layout=stripLayout(n,position,true),size=layout.size;
  if(at>=0||reelKey!==reel.key){reelAt=at;reelKey=reel.key;}
- panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
+ panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);markBeltCard(panel,layout);
  const strip=el('div','globe-film-strip globe-theme-reel'),head=el('div','globe-strip-heading'),track=el('div','globe-strip-track'),count=el('small','globe-strip-position',at>=0?(at+1)+' of '+n:'');
  const go=reelGo,row=el('div','globe-strip-row');
  const prev=button('‹',()=>reelStep(-1),'globe-cycle globe-strip-end'),next=button('›',()=>reelStep(1),'globe-cycle globe-strip-end');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');prev.title='Previous film (←)';next.title='Next film (→)';prev.dataset.end='previous';next.dataset.end='next';prev.disabled=next.disabled=n===1;
@@ -2226,7 +2230,7 @@ function themeStrip(reel,selected,oldStrip=null){
 }
 function filmStrip(films,oldStrip=null){
  const order=beltOrder(films),selected=films[filmOffset],position=Math.max(0,order.findIndex(f=>f.id===selected.id)),n=order.length,layout=stripLayout(n,position),size=layout.size;
- const panel=$('#globe-encounter');panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);panel.dataset.beltCard=String(layout.card);
+ const panel=$('#globe-encounter');panel.style.setProperty('--belt-width',layout.width+'px');panel.dataset.beltCapacity=String(layout.capacity);panel.dataset.beltVisible=String(layout.visible);markBeltCard(panel,layout);
  const positionNow=()=>Math.max(0,order.findIndex(f=>f.id===films[filmOffset]?.id));
  const select=(i,focus=false)=>{if(!settled)return;filmOffset=films.indexOf(order[(i+n)%n]);focusKey='';drawEncounter();if(focus)$('#globe-encounter .globe-strip-item[aria-current=true]')?.focus({preventScroll:true});};
  const pageKey=JSON.stringify([films.map(f=>f.id),order.map(f=>f.id),layout.start,size,publicationStatus,order.slice(layout.start,layout.start+size).map(f=>C().sourceImage(f))]);
