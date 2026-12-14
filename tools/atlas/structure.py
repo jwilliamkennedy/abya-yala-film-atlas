@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import VIEW_LIMIT as LIMIT, MASTER_FILE, QUEUE_FILE, LIST_FILE  # noqa: E402
 
 ALLOWED = {
-    '.': {'atlas', 'archive', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
+    # audit/ holds an audit pass while it is in progress (13 Dec 2026); a finished pass moves to archive/
+    '.': {'atlas', 'archive', 'audit', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
     'atlas': {'master', 'queue', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md', 'DATA.md'},
     'atlas/legacy': {'published-json.csv', 'queue-json.csv', 'snapshot-2026-11-08.json', 'README.md'},
     '.github': {'workflows', 'atlas'},
