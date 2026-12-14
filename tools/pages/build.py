@@ -186,4 +186,20 @@ for old, new in sorted(former.items()):
         f'location.replace({json.dumps(target)}+(h?"#"+encodeURIComponent(f[h]||h):""));}})();</script></head>'
         f'<body><p>This page has moved: <a href="{esc(target)}">{esc((live.get(new) or {}).get("name") or "Filmmakers A–Z")}</a>.</p></body></html>\n')
     moved += 1
-print('pages', len(pages), '+ index + sitemap', f'+ {moved} pages at former addresses' if moved else '')
+# A filmmaker no longer on the public map (13 Dec 2026: removed records, e.g. returned to the Queue for verification) keeps
+# no public page: the page at its address says only that the filmmaker is not on the atlas at present and leads to the
+# A–Z list. Nothing about the record stays on it, and the file is kept (not deleted) so the address does not break.
+gone = 0
+for fn in sorted(os.listdir(os.path.join(out, 'maker'))):
+    rid = fn[:-5] if fn.endswith('.html') else ''
+    if not re.fullmatch(r'DIR-\d+', rid) or rid in live or rid in former:
+        continue
+    open(os.path.join(out, 'maker', fn), 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Not on the atlas · Indigenous Cinema Atlas</title>'
+        '<link rel="canonical" href="' + esc(BASE) + '/maker/index.html"></head>'
+        '<body style="font:16px/1.5 Georgia,serif;max-width:36rem;margin:12vh auto;padding:0 1.2rem;color:#1d2a30">'
+        '<p>This filmmaker is not on the atlas at present.</p>'
+        '<p><a href="index.html">Filmmakers A–Z</a> · <a href="../">Open the atlas</a></p></body></html>\n')
+    gone += 1
+print('pages', len(pages), '+ index + sitemap', f'+ {moved} pages at former addresses' if moved else '', f'+ {gone} addresses of filmmakers not on the atlas' if gone else '')
