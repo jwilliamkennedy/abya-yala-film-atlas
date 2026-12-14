@@ -16,7 +16,8 @@ const qualifiedSourceIds=new Map([
  ['NAME-015',new Set(['33550'])], // Dënéndeh; not Dënësųłinë́ Nëné or Acho Dene Koe
  ['NAME-063',new Set(['36317'])], // supplied context explicitly says Western Shoshone
  ['NAME-161',new Set(['33417'])], // Matsés (Mayoruna), not the distinct Matis source
- ['NAME-153',new Set(['36000'])]  // general Guarani source; specific subgroups below
+ ['NAME-153',new Set(['36000'])], // general Guarani source; specific subgroups below
+ ['NAME-172',new Set()]          // Nahua umbrella: card and search only, no geography; the regional Nahua lands stay separate
 ]);
 for(const n of names){if(hawaiiRelay?.aliases.includes(n.id))continue;const matches=groups.filter(g=>qualifiedSourceIds.has(n.id)?qualifiedSourceIds.get(n.id).has(g.id):(window.AtlasMapLabelLayout.sourceMatches(n.name,g.name)||
   (n.id==='NAME-074'&&g.id==='36103')||(n.id===hawaiiRelay?.canonical&&g.id===hawaiiRelay.sourceId)));const item={id:n.id,name:n.name,aliases:[...new Set([...(n.aliases||[]),...matches.map(g=>g.name),...(n.id===hawaiiRelay?.canonical?hawaiiRelay.labels:[])])],supplied:n,groups:matches};lands.push(item);for(const g of matches){usedGroups.add(g.id);groupToLand.set(g.id,item);}}
