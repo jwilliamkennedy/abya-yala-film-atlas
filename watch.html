@@ -41,7 +41,7 @@ h1{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);margin:0;letter-spacing:-.01
 #now-by{flex:1 1 280px;min-width:0}
 #now .by{font-size:14px;color:var(--muted);margin:0}
 #now .by a{color:var(--ink)}#now-out{white-space:nowrap}
-.now-acts{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.now-acts{display:flex;flex-wrap:wrap;gap:6px;flex:none}@media (max-width:560px){.now-acts{flex:1 1 100%;min-width:0}}
 .now-acts .btn{padding:0 13px;font-size:13.5px}
 .now-acts{position:relative}#share-note{position:absolute;right:0;top:calc(100% + 6px);font-size:12.5px;color:var(--muted);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#share-note.on{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;text-decoration:none}
@@ -185,7 +185,7 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=9a1e2011"><script defer src="assets/site-menu.js?v=65371898"></script><script defer src="i18n-20261107.js?v=c5c7db0d"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=9a1e2011"><script defer src="assets/site-menu.js?v=e8fe8e4f"></script><script defer src="i18n-20261107.js?v=c5c7db0d"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=d429d3eb"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=1698cf4e"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
 </head><body>
@@ -209,6 +209,6 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <p class="credit">Something wrong or missing? <a href="corrections.html">Suggest a correction</a>.</p>
 </main>
 <script src="watch-data.js?v=4"></script>
-<script src="watch-20261122.js?v=15"></script>
+<script src="watch-20261122.js?v=16"></script>
 <script src="assets/screening.js"></script>
 </body></html>

@@ -53,6 +53,10 @@
   all.type = 'button'; all.className = 'all'; all.textContent = L.all;
   [pick, prev, next, all].forEach(function (x) { bar.appendChild(x); });
   idx.parentNode.insertBefore(bar, idx);
+  // Where the bar rests in the page: once the sticky bar is stuck at the top its own position is 0, so a chosen theme is
+  // scrolled to from this marker instead (13 Dec 2026: a theme chosen low on the page opened deep inside its list).
+  var rest = document.createElement('div'); rest.setAttribute('aria-hidden', 'true'); bar.parentNode.insertBefore(rest, bar);
+  function barTop() { return rest.getBoundingClientRect().top + window.scrollY + (parseFloat(getComputedStyle(bar).marginTop) || 0) - 8; }
 
   function show(id, scroll) {
     var li = byId[id];
@@ -71,7 +75,7 @@
     panel.querySelectorAll('a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
     pick.open = false;
     if (scroll) {
-      var top = bar.getBoundingClientRect().top + window.scrollY - 8;
+      var top = barTop();
       if (window.scrollY > top || !li) window.scrollTo({ top: li ? top : 0, behavior: 'auto' });
     }
   }
@@ -95,5 +99,5 @@
   window.addEventListener('popstate', function () { fromHash(true); });
   window.addEventListener('hashchange', function () { fromHash(true); });
   fromHash(false);
-  if (root.classList.contains('facet-open')) { var t = bar.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo(0, t); }
+  if (root.classList.contains('facet-open')) { window.scrollTo(0, barTop()); }
 })();

@@ -16,7 +16,8 @@ const qualifiedSourceIds=new Map([
  ['NAME-015',new Set(['33550'])], // Dënéndeh; not Dënësųłinë́ Nëné or Acho Dene Koe
  ['NAME-063',new Set(['36317'])], // supplied context explicitly says Western Shoshone
  ['NAME-161',new Set(['33417'])], // Matsés (Mayoruna), not the distinct Matis source
- ['NAME-153',new Set(['36000'])]  // general Guarani source; specific subgroups below
+ ['NAME-153',new Set(['36000'])], // general Guarani source; specific subgroups below
+ ['NAME-172',new Set()]          // Nahua umbrella: card and search only, no geography; the regional Nahua lands stay separate
 ]);
 for(const n of names){if(hawaiiRelay?.aliases.includes(n.id))continue;const matches=groups.filter(g=>qualifiedSourceIds.has(n.id)?qualifiedSourceIds.get(n.id).has(g.id):(window.AtlasMapLabelLayout.sourceMatches(n.name,g.name)||
   (n.id==='NAME-074'&&g.id==='36103')||(n.id===hawaiiRelay?.canonical&&g.id===hawaiiRelay.sourceId)));const item={id:n.id,name:n.name,aliases:[...new Set([...(n.aliases||[]),...matches.map(g=>g.name),...(n.id===hawaiiRelay?.canonical?hawaiiRelay.labels:[])])],supplied:n,groups:matches};lands.push(item);for(const g of matches){usedGroups.add(g.id);groupToLand.set(g.id,item);}}
@@ -91,5 +92,33 @@ const records=window.ATLAS_FLAT?.records||[],byRecord=new Map(records.map(r=>[r.
 for(const l of lands){const f=l.groups[0]?.features?.[0]?.properties||{};l.usage=l.supplied?.usage||f.usage||'';l.people=f.people||'';}
 // Each name is marked (Land), (People) or (Language) (John, 12 Dec 2026). Unmarked entries are people's names until audited.
 function landKind(l){const u=(l?.usage||'').toLowerCase();return /^language/.test(u)?'Language':(!u||/^(people|confederacy|political)/.test(u))?'People':'Land';}
-return {landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
+// Kin (John, 13 Dec 2026: "Light up and navigation"). An umbrella people has no geography; the regional lands it
+// gathers are listed on its record (kin, from atlas/master/lists/land-kin.csv). A town is never listed: it belongs
+// with an umbrella when a filmmaker linked to it is also linked to the umbrella or to one of its lands. Nothing is
+// joined: each land keeps its own name, shapes and films.
+const kinUmbrella=new Map();
+for(const u of lands)for(const id of u.supplied?.kin||[]){const m=landById(id);if(m&&m!==u&&!kinUmbrella.has(m.id))kinUmbrella.set(m.id,u);}
+const umbrellaOf=id=>{const l=landById(id);return !l?null:(l.supplied?.kin||[]).length?l:kinUmbrella.get(l.id)||null;};
+const recordUmbrellas=rec=>[...new Set((edgesByRecord.get(rec)||[]).map(e=>umbrellaOf(e.land)).filter(Boolean))];
+let kinCache=new Map();
+function landKin(id){
+ const land=landById(id);if(!land||!kinUmbrella.size)return null;if(kinCache.has(land.id))return kinCache.get(land.id);
+ let umbrella=umbrellaOf(land.id);
+ if(!umbrella&&landKind(land)==='Land'){const seen=new Map();for(const e of edgesByLand.get(land.id)||[])for(const u of recordUmbrellas(e.record))seen.set(u,(seen.get(u)||0)+1);umbrella=[...seen].sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name))[0]?.[0]||null;}
+ let out=null;
+ if(umbrella){
+  const regional=(umbrella.supplied.kin||[]).map(landById).filter((l,i,a)=>l&&a.indexOf(l)===i),inKin=new Set([umbrella.id,...regional.map(l=>l.id)]),towns=new Map(),unplaced=[];
+  for(const [rec,edges] of edgesByRecord){if(!edges.some(e=>inKin.has(e.land)))continue;let placed=false;for(const e of edges){const l=landById(e.land);if(!l||!l.groups.length)continue;if(inKin.has(l.id)){placed=true;continue;}if(landKind(l)==='Land'){towns.set(l.id,l);placed=true;}}if(!placed)unplaced.push(rec);}
+  out={umbrella,regional,towns:[...towns.values()].sort((a,b)=>a.name.localeCompare(b.name)),unplaced,lands:[...regional,...[...towns.values()].sort((a,b)=>a.name.localeCompare(b.name))]};
+ }
+ kinCache.set(land.id,out);return out;
+}
+// A town or community point of the atlas (kind Land) and the peoples its filmmakers are linked to. On the map the town's
+// film still is not crowded out by the still of the people's wider land (John, 13 Dec 2026).
+const placePeoples=new Map();
+function landPeoples(id){const l=landById(id);if(!l||landKind(l)!=='Land'||!/^LAND-ICA-/.test(l.id))return [];if(!placePeoples.has(l.id)){const s=new Set();for(const e of edgesByLand.get(l.id)||[])for(const x of edgesByRecord.get(e.record)||[]){const m=landById(x.land);if(m&&m!==l&&landKind(m)==='People')s.add(m.id);}placePeoples.set(l.id,[...s]);}return placePeoples.get(l.id);}
+// On the map a name's closing list of three or more places is left off ("Nahua (Morelos, Puebla, … Oaxaca)" reads "Nahua");
+// the full name stays on the card, in lists and under the pointer.
+const landMapLabel=name=>String(name||'').replace(/\s*\([^()]*,[^()]*,[^()]*\)\s*$/,'')||name;
+return {landPeoples,landMapLabel,landKin,umbrellaOf,landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
 })();

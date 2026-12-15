@@ -2028,3 +2028,7 @@ body #weave-trace-layer .wt-result>.wt-actions{position:static;margin:0;padding:
 body #weave-trace-layer.is-figure .wt-dots circle.is-star{r:2.6px}
 body #weave-trace-layer.is-figure .wt-line{stroke:rgba(255,247,226,.9);stroke-width:1.2}
 body #weave-trace-layer.is-figure .wt-line{stroke-dasharray:none;stroke-dashoffset:0;animation:none;opacity:1;transition:opacity .6s ease}
+
+/* 13 Dec 2026: a film with no image in Connect search shows its placeholder inside its own small tile, so the title and "+ Add" stay readable and clickable */
+.constellate-result>.weave-search-art{position:relative;display:block;flex:0 0 48px;width:48px;height:42px;min-width:48px;overflow:hidden;border-radius:4px}
+.constellate-result>.weave-search-art>.weave-media-thumb{position:relative;display:block;width:100%;height:100%;overflow:hidden}

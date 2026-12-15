@@ -72,12 +72,14 @@ function beltLayout(width,height,count,position=0,opts=null){
  // The last page is filled from the end, so a strip never shows an empty slot.
  // On a roomy screen the cards take the largest size at which six still fit.
  // With a limit (the reel's five), the cards take the largest size at which that many fit, down to 136.
- const want=Math.min(6,limit),fits=c=>Math.floor((width-70-side-padding+gap)/(c+gap))>=want,sixFit=fits,card=landscape?78:mobile?82:roomy?(sixFit(188)?188:sixFit(176)?176:sixFit(164)||!(opts&&opts.limit)?164:fits(150)?150:fits(136)?136:164):104;
+ const want=Math.min(6,limit),fits=c=>Math.floor((width-70-side-padding+gap)/(c+gap))>=want,sixFit=fits,base=landscape?78:mobile?82:roomy?(sixFit(188)?188:sixFit(176)?176:sixFit(164)||!(opts&&opts.limit)?164:fits(150)?150:fits(136)?136:164):104,
+  // An expanded panel (opts.scale) takes larger cards, fewer to a page (John, 13 Dec 2026: Expand should expand the thumbnails too).
+  scale=!mobile&&!landscape&&opts&&opts.scale>1?opts.scale:1,card=Math.round(base*scale);
  const available=Math.max(card,width-(mobile?62:70));
  const capacity=Math.max(1,Math.min(landscape?5:6,limit,Math.floor((available-side-padding+gap)/(card+gap))));
  const total=Math.max(0,Math.floor(count)),size=Math.min(capacity,total),at=Math.max(0,Math.min(total-1,Math.floor(position))),start=!size?0:opts&&opts.centre?Math.max(0,Math.min(total-size,at-Math.floor(size/2))):Math.min(Math.floor(at/size)*size,total-size);
  const visible=Math.min(size,total-start),desired=Math.min(available,Math.max(mobile?230:side+padding+card,side+padding+size*(card+gap)-gap));
- return {capacity,size,start,visible,width:Math.floor(desired),card};
+ return {capacity,size,start,visible,width:Math.floor(desired),card,base,scaled:scale>1};
 }
 function wheelDelta(deltaY,mode,height,pinch=false){if(!Number.isFinite(deltaY))return 0;const unit=mode===1?16:mode===2?Math.max(1,height):1;return Math.max(-1.25,Math.min(1.25,-deltaY*unit*(pinch?.009:.004)/Math.LN2));}
 function zoomTarget(current,pending,delta,min,max){if(!Number.isFinite(delta)||!Number.isFinite(current))return current;return Math.max(min,Math.min(max,(Number.isFinite(pending)?pending:current)+delta));}
