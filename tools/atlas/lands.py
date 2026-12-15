@@ -14,10 +14,15 @@ Still applied by catalogue.js itself (until it reads the table directly): which 
 A land is corrected through atlas/queue/lands-proposals.csv (its own small format; the 69-column Queue row is not
 touched): one row per change, land_action "correct land" (land_id + the cells that change; "[clear]" empties one) or
 "add land" (a new land_id with its cells). Another agent or John sets land_status "accepted"; the merge applies it to
-lands.csv and marks it "merged". Standard library only."""
+lands.csv and marks it "merged". Standard library only.
+
+Closed rows (merged, rejected) leave the Queue file for the land history in atlas/history/lands-history-NN.csv, the
+same columns, in append-only volumes: a new volume starts when the last one passes SPLIT_LIMIT, and a volume is never
+rewritten. The merge moves them after every run; `python3 tools/atlas/lands.py <atlas> --archive-closed` does the
+same by hand. Moving is safe to repeat: a second run moves nothing."""
 import csv, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import LAND_ID, CLEAR, split_list, SEP, fold  # noqa: E402
+from schema import LAND_ID, CLEAR, split_list, SEP, fold, SPLIT_LIMIT  # noqa: E402
 
 COLS = ['land_id', 'name', 'kind', 'people', 'aliases', 'parent_id', 'country_codes', 'place', 'lat', 'lon',
         'location_source', 'location_note', 'native_land_id', 'name_source', 'name_source_url', 'name_note', 'shown']
@@ -33,6 +38,52 @@ def path(atlas):
 
 def proposals_path(atlas):
     return os.path.join(atlas, 'queue', 'lands-proposals.csv')
+
+CLOSED = ('merged', 'rejected')
+HISTORY_VOLUME = re.compile(r'^lands-history-(\d{2})\.csv$')
+
+def history_dir(atlas):
+    return os.path.join(atlas, 'history')
+
+def history_paths(atlas):
+    d = history_dir(atlas)
+    if not os.path.isdir(d):
+        return []
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if HISTORY_VOLUME.match(f)]
+
+def read_history(atlas):
+    """Every closed lands proposal, oldest volume first."""
+    out = []
+    for p in history_paths(atlas):
+        out += _read(p, PCOLS) or []
+    return out
+
+def archive_closed(atlas, limit=None):
+    """Move merged and rejected rows from the Queue file to the land history. Returns the number moved."""
+    limit = SPLIT_LIMIT if limit is None else limit
+    q = proposals_path(atlas)
+    rows = _read(q, PCOLS)
+    if not rows:
+        return 0
+    closed = [r for r in rows if r['land_status'] in CLOSED]
+    if not closed:
+        return 0
+    os.makedirs(history_dir(atlas), exist_ok=True)
+    vols = history_paths(atlas)
+    n = int(HISTORY_VOLUME.match(os.path.basename(vols[-1])).group(1)) if vols else 1
+    path = vols[-1] if vols else os.path.join(history_dir(atlas), f'lands-history-{n:02d}.csv')
+    for r in closed:
+        if os.path.exists(path) and os.path.getsize(path) >= limit:
+            n += 1
+            path = os.path.join(history_dir(atlas), f'lands-history-{n:02d}.csv')
+        new = not os.path.exists(path)
+        with open(path, 'a', encoding='utf-8', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=PCOLS, lineterminator='\n')
+            if new:
+                w.writeheader()
+            w.writerow({c: r[c] for c in PCOLS})
+    _write(q, PCOLS, [r for r in rows if r['land_status'] not in CLOSED])
+    return len(closed)
 
 def _read(p, cols):
     if not os.path.exists(p):
@@ -347,6 +398,7 @@ def merge(atlas, today):
     if n:
         _write(path(atlas), COLS, sorted(table.values(), key=lambda r: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', r['land_id'])]))
         _write(proposals_path(atlas), PCOLS, props)
+    archive_closed(atlas)
     return n
 
 # ------------------------------------------------------------------ build
@@ -510,3 +562,9 @@ def apply_territories(site_beta, table, globals_=None):
 
 def held(table):
     return {i for i, r in table.items() if r['shown'] == 'held'}
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[2] == '--archive-closed':
+        print('lands proposals moved to the land history:', archive_closed(sys.argv[1]))
+    else:
+        raise SystemExit('usage: python3 tools/atlas/lands.py <atlas> --archive-closed')

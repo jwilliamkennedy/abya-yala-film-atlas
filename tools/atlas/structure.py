@@ -26,7 +26,8 @@ PATTERNS = {
     'atlas/master/lists': LIST_FILE,
     'atlas/queue': re.compile(f'(?:{OPEN_QUEUE_FILE.pattern})|^README\\.md$|^lands-proposals\\.csv$'),
     # the Queue's history (merged, rejected and removed rows): atlas/history/ since 14 Dec 2026
-    'atlas/history': re.compile(f'(?:{HISTORY_FILE.pattern})|^README\\.md$'),
+    # and the land history, closed rows of atlas/queue/lands-proposals.csv (lands.py), since 15 Dec 2026
+    'atlas/history': re.compile(f'(?:{HISTORY_FILE.pattern})|^README\\.md$|^lands-history-\\d{{2}}\\.csv$'),
 }
 OPENED = re.compile(r'^.+\.csv$')
 AUDIT_FILES = {'README.md'}  # besides one folder per pass in progress

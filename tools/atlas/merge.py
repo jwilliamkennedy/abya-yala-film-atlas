@@ -265,6 +265,8 @@ def main(path):
     nl = LANDS.merge(path, today)   # accepted rows of atlas/queue/lands-proposals.csv go into atlas/master/lands.csv
     if nl:
         print('lands table:', nl, 'proposals merged')
+        # counted, so that the publish run sees a change and rebuilds the beta (it looks for the all-zero result)
+        applied['lands'] = nl
     if table is not None:
         table.save()
         if minted:
