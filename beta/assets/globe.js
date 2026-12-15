@@ -1800,6 +1800,40 @@ let thumbsTimer=0,thumbsLeft=0,thumbNext=0;
 function thumbsSoon(){const t=nowMs();if(t-thumbsLeft>=110){thumbsLeft=t;updateThumbs(true);}clearTimeout(thumbsTimer);thumbsTimer=setTimeout(thumbsRest,320);}
 // The view has not rested while a zoom is still running or a finger or button still holds the globe, however slowly the frames come.
 function thumbsRest(){if(live&&(wheelActive||gestureStart!==null||activeMapPointers.size||live.isMoving())){clearTimeout(thumbsTimer);thumbsTimer=setTimeout(thumbsRest,160);return;}updateThumbs();}
+// A still stands clear of its own place's name (John, 14 Dec 2026: stills lay over the first line of a name of two lines, as at Timiskaming First Nation).
+// Names are centred on their place, so a name of two or three lines reaches up under a still set a fixed 12 px above the place. The still is lifted to stand the same short way above the name's first line, however many lines the name takes.
+// The lines are counted by the map's own rule (the least ragged breaks under the layer's widest line), measured in the names' face. Far names stand on the place; closer names stand on the land's label anchor.
+const NAME_PX={far:[[1.5,12.5],[4,14],[5.6,15]],near:[[3,12],[7,14],[11,15]],wide:[[5.5,12.5],[11,15.5]]},NAME_BREAK=new Set([10,13,32,38,41,43,45,47,173,183,8203,8208,8211,8231]),nameBlocks=new Map(),nameAdvances=new Map();let nameCtx=null,nameFaces=0;
+// The map letters its names from its own copy of the names' face, which the page cannot measure with; the page loads the same two files under a name of its own. Until they are ready the measure is the page's serif, and the stills are settled once more when they arrive.
+function nameFacesAsk(){if(nameFaces)return;nameFaces=1;const done=()=>{nameFaces=2;nameBlocks.clear();nameAdvances.clear();clearTimeout(thumbsTimer);thumbsTimer=setTimeout(thumbsRest,320);};
+ try{const load=(family,file)=>new FontFace(family,'url('+new URL('assets/fonts-noto-serif/'+file,document.baseURI).href+')').load().then(f=>document.fonts.add(f));Promise.all([load('Atlas Names Measure','atlas-names-400.woff2'),load('Atlas Names Measure Italic','atlas-names-400-italic.woff2')]).then(done,()=>{nameFaces=2;});}catch{nameFaces=2;}}
+function namePx(stops,z){if(z<=stops[0][0])return stops[0][1];for(let i=1;i<stops.length;i++)if(z<=stops[i][0]){const [a,b]=[stops[i-1],stops[i]];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0]);}return stops[stops.length-1][1];}
+// The height of a name in ems, at a widest line of `maxEm` ems.
+function nameBlock(name,maxEm){
+ const key=maxEm+'|'+name;let lines=nameBlocks.get(key);if(lines)return lines*1.2;
+ nameFacesAsk();
+ try{nameCtx=nameCtx||document.createElement('canvas').getContext('2d');
+  let g;try{g=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(name)].map(v=>v.segment);}catch{g=[...name];}
+  const n=g.length,cut=name.indexOf(' ('),gloss=cut>0?g.join('').length===name.length?(()=>{let c=0,i=0;while(i<n&&c<cut){c+=g[i].length;i++;}return i;})():n:n,sp=maxEm<=10?.24:0;
+  const adv=i=>{const it=i>=gloss,k=(it?'i':'r')+g[i];let a=nameAdvances.get(k);if(a===undefined){nameCtx.font='24px "Atlas Names Measure'+(it?' Italic':'')+'","Noto Serif",serif';a=nameCtx.measureText(g[i]).width;nameAdvances.set(k,a);}return a*(it?.82:1)+sp;};
+  let total=0;for(let i=0;i<n;i++)total+=adv(i);
+  const max=maxEm*24;lines=1;
+  if(total>max){
+   const target=total/Math.ceil(total/max),bad=(w,pen,last)=>{const r=(w-target)**2;return last?(w<target?r/2:r*2):r+Math.abs(pen)*pen;},pot=[],
+    at=(index,x,pen,last)=>{let prior=null,b=bad(x,pen,last);for(const v of pot){const c=bad(x-v.x,pen,last)+v.badness;if(c<=b){prior=v;b=c;}}return {index,x,prior,badness:b};};
+   let d=0;for(let t=0;t<n;t++){if(t>0){const e=g[t-1].codePointAt(0),c=g[t].codePointAt(0);if(NAME_BREAK.has(e)||(t+1<n&&c===40))pot.push(at(t,d,(e===40?50:0)+(c===41?50:0),false));}if(!/^\s+$/u.test(g[t]))d+=adv(t);}
+   lines=0;for(let b=at(n,d,0,true);b;b=b.prior)lines++;
+  }
+ }catch{lines=Math.max(1,Math.ceil(name.length/(maxEm*1.9)));}
+ if(nameBlocks.size>4000)nameBlocks.clear();nameBlocks.set(key,lines);return lines*1.2;
+}
+function stillLift(p,z,q,tw){
+ if(!namesOn||!live)return 12;const text=String(p.label||p.name||'');if(!text)return 12;
+ let top=Infinity;
+ if(z<5.8)top=q.y-namePx(NAME_PX.far,z)*nameBlock(text,10)/2;
+ if(z>=5.2){const a=labelAnchors.get(p.id);let xy=null;try{xy=a&&live.project(a.coordinates);}catch{}if(xy&&Math.abs(xy.x-q.x)<tw/2+60)top=Math.min(top,xy.y-Math.max(namePx(NAME_PX.near,z),namePx(NAME_PX.wide,z))*nameBlock(text,12)/2);}
+ return Number.isFinite(top)?clamp(Math.round(q.y-top+5),12,46):12;
+}
 function updateThumbs(moving){
  if(!liveReady||!live||!mlLib?.Marker)return;
  moving=moving===true;
@@ -1837,7 +1871,7 @@ function updateThumbs(moving){
  // Thumbnails stand over films that are on screen, the most films first, never stacked on one another.
  const gx=far?tw*1.7:tw+6,gy=far?th*1.9:th+6;
  // Two stills that both stand need only not touch; a new one keeps the full distance from every other.
- let placed=cands.map(c=>{const q=live.project(c.p.coord);q.std=!starsOnly&&shown.has(c.p.id);return {...c,q};}).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge,q.std))).sort((a,b)=>(shown.has(b.p.id)-shown.has(a.p.id))||b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<(q.std&&k.std?tw+4:gx)&&Math.abs(k.y-q.y)<(q.std&&k.std?th+4:gy));
+ let placed=cands.map(c=>{const q=live.project(c.p.coord);q.std=!starsOnly&&shown.has(c.p.id);q.lift=stillLift(c.p,z,q,tw);return {...c,q};}).filter(({q})=>q.x>tw/2&&q.x<cw-tw/2&&q.y>th+12&&q.y<ch&&(!far||stillRoom(q,tw,th,midQ,edge,q.std))).sort((a,b)=>(shown.has(b.p.id)-shown.has(a.p.id))||b.n-a.n||a.p.id.localeCompare(b.p.id)),fits=q=>!kept.some(k=>Math.abs(k.x-q.x)<(q.std&&k.std?tw+4:gx)&&Math.abs((k.y-k.lift)-(q.y-q.lift))<(q.std&&k.std?th+4:gy));
  // A town's still is not crowded out by the still of its people's wider land (John, 13 Dec 2026): where a place and a people's land of the same filmmakers stand close on screen, the place keeps the still.
  if(!starsOnly&&A().landPeoples){const places=placed.map(c=>({q:c.q,of:A().landPeoples(c.p.id)})).filter(v=>v.of.length);if(places.length)placed=placed.filter(c=>!places.some(v=>v.of.includes(c.p.id)&&Math.abs(v.q.x-c.q.x)<tw*2.4&&Math.abs(v.q.y-c.q.y)<th*2.4));}
  let visible;
@@ -1865,7 +1899,7 @@ function updateThumbs(moving){
  const pace=reduced.matches||host.classList.contains('globe-seating')?0:far?120:90;
  // The names a new still will cover step aside first, and the still comes a beat after, so a name is not seen cut off under a picture and then taken away.
  if(pace&&visible.some(c=>!thumbMarkers.has(c.key))){thumbNext=Math.max(thumbNext,nowMs()+240);clearTimeout(nameHideTimer);nameHideTimer=setTimeout(namesUnderStills,40);}
- for(const {p,film,n,key} of visible){if(thumbMarkers.has(key))continue;
+ for(const {p,film,n,key,q} of visible){const lift=q?.lift||12,had=thumbMarkers.get(key);if(had){if(had.atlasLift!==lift){had.atlasLift=lift;had.setOffset([0,-lift]);}continue;}
   const holder=el('div','globe-map-thumb-anchor'+(far?' is-far':'')+(citedLook?' is-cited':'')),b=document.createElement('button');b.type='button';b.className='globe-map-thumb'+(starsOnly?' is-collected':'')+(viewingOf(film)?.kind==='play'?' is-playable':'');b.setAttribute('aria-label',film.title+' · '+p.name);holder.append(b);
   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{if(img.naturalHeight>img.naturalWidth*1.15)b.classList.add('is-poster');{const t=nowMs(),at=pace?Math.max(t,thumbNext):t;thumbNext=at+pace;setTimeout(()=>b.classList.add('is-ready'),at-t);}};img.onerror=()=>{thumbMarkers.get(key)?.remove();thumbMarkers.delete(key);};img.src=new URL(C().sourceImage(film),location.href).href;b.append(img);
   if(n>1)b.append(el('span','globe-map-thumb-count',String(n)));
@@ -1874,7 +1908,7 @@ function updateThumbs(moving){
   // A thumbnail brings its film up into the centre; the map turns to the film's land beneath it.
   b.addEventListener('click',e=>{e.stopPropagation();if(starsOnly){const x=collectedPoints().find(v=>v.id===film.id);if(x){openCollected(x);return;}}const staged=openStage(film,p.id,b);openFilmAt(p,film);if(!staged)focusEncounter();});
   holder.addEventListener('mouseenter',()=>{thumbHover++;const tip=$('#globe-hover-name');if(tip)tip.hidden=true;});holder.addEventListener('mouseleave',()=>{thumbHover=Math.max(0,thumbHover-1);});
-  thumbMarkers.set(key,new mlLib.Marker({element:holder,anchor:'bottom',offset:[0,-12]}).setLngLat(p.coord).addTo(live));}
+  {const mk=new mlLib.Marker({element:holder,anchor:'bottom',offset:[0,-lift]}).setLngLat(p.coord).addTo(live);mk.atlasLift=lift;thumbMarkers.set(key,mk);}}
  stillFocusSoon();
 }
 // The still nearest the middle of the view stands a little larger. As the globe turns, the next film to reach the middle takes its turn.
