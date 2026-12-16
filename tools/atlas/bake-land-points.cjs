@@ -71,7 +71,7 @@ function build(){
  const features=[];
  for(const f of raw.features){const v=own.get(String(f.id));if(!v)continue;
   const r=.002*Math.pow(1.0015,rank.get(v.area));
-  features.push({type:'Feature',id:f.id,properties:{name:f.properties.name,url:f.properties.url,sourceId:f.properties.sourceId,...(f.properties.usage?{usage:f.properties.usage}:{}),...(f.properties.people?{people:f.properties.people}:{})},geometry:{type:'Polygon',coordinates:[marker(v.at,r)]}});}
+  features.push({type:'Feature',id:f.id,properties:{name:f.properties.name,url:f.properties.url,sourceId:f.properties.sourceId,...(f.properties.usage?{usage:f.properties.usage}:{}),...(f.properties.people?{people:f.properties.people}:{}),...(f.properties.aliases?{aliases:f.properties.aliases}:{})},geometry:{type:'Polygon',coordinates:[marker(v.at,r)]}});}
  const meta={...(raw.metadata||{}),landPoints:'Points and names only. Each entry is a marker a few kilometres across at the point the atlas uses for that land; no territory boundary is included. Built by tools/atlas/bake-land-points.cjs from territories-data.js.'};
  const text='window.ATLAS_TERRITORIES='+JSON.stringify({type:'FeatureCollection',features,metadata:meta})+';window.ATLAS_LAND_POINTS=true;\n';
  // Verify: the same lands, the same names, and every land's point within 60 m of the one the shapes give.

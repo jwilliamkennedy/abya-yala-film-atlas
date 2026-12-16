@@ -539,6 +539,15 @@ def apply_territories(site_beta, table, globals_=None):
         cur = pr.get('usage', '')
         if kind_of(cur) != r['kind']:
             pr['usage'] = r['kind']; n += 1
+        # the table's other names for a Native Land land (16 Dec 2026): written on the land's first shape so that the
+        # pages can find the land by them (assets/catalogue.js gathers them from every shape of the land)
+        al = split_list(r['aliases'])
+        if not pr.get('atlasOwn') and (pr.get('aliases') or []) != al:
+            if al:
+                pr['aliases'] = al
+            else:
+                pr.pop('aliases', None)
+            n += 1
         if (pr.get('people') or '') != r['people']:
             if r['people']:
                 pr['people'] = r['people']
