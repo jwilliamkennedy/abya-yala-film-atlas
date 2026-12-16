@@ -1,11 +1,11 @@
 label,also_credited_as,glottocode,glottolog_name,glottolog_level,iso639_3,match,indigenous,note,region,region_basis,films
 Anishinaabemowin (Ojibwe),Ojibwe; Ojibway; Anishinaabemowin,ojib1241,Ojibwa,family,,group,yes,Credits name the language without a regional variety,North America,Glottolog coordinates,34
-Atikamekw,,atik1240,Atikamekw,language,atj,exact,yes,,North America,Glottolog countries,15
+Atikamekw,Nehirowimowin,atik1240,Atikamekw,language,atj,exact,yes,,North America,Glottolog countries,15
 Ayuujk (Mixe),Ayuujk / Mixe; Ayuujk; Mixe,mixe1286,Mixe,family,,group,yes,Credits name Ayuujk without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,2
-Blackfoot,,siks1238,Siksika,language,bla,exact,yes,,North America,Glottolog countries,3
+Blackfoot,Siksikai’powahsin,siks1238,Siksika,language,bla,exact,yes,,North America,Glottolog countries,3
 Cherokee,,cher1273,Cherokee,language,chr,exact,yes,,North America,Glottolog countries,5
 Cree,,cree1272,Cree,family,cre,group,yes,Credits name Cree without a variety,North America,Glottolog countries,36
-Plains Cree,Nehiyawewin,plai1258,Plains Cree,language,crk,exact,yes,,North America,Glottolog countries,4
+Plains Cree,Nehiyawewin; nēhiyawēwin,plai1258,Plains Cree,language,crk,exact,yes,,North America,Glottolog countries,4
 Denaakk’e (Koyukon),Denaakk’e; Koyukon,koyu1237,Koyukon,language,koy,exact,yes,,North America,Glottolog countries,1
 Dene,,,,,,unresolved,yes,Several Dene languages; the credit does not say which,North America,"region by hand: no Glottolog code (Dene languages, Canada)",2
 Diné (Navajo),Diné; Navajo; Diné Bizaad,nava1243,Navajo,language,nav,exact,yes,,North America,Glottolog countries,16
@@ -34,14 +34,14 @@ Aymara,Aimara; Aymara,nucl1667,Central-Southern Aymara,family,aym,group,yes,Cred
 Mapudungun,Mapuche language; la lengua del pueblo mapuche,mapu1245,Mapudungun,language,arn,exact,yes,,South America,Glottolog countries,29
 Ika (Arhuaco),Arhuaco; Ika; Iku,arhu1242,Arhuaco,language,arh,exact,yes,,South America,Glottolog countries,4
 Me'phaa (Tlapanec),Me’phaa; Me' phaa (Tlapaneco); Tlapanec; Tlapaneco,meph1234,Mephaa,family,,group,yes,Credits name Me'phaa without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,1
-Tsotsil (Tzotzil),Tzotzil; Tsotsil,tzot1259,Tzotzil,language,tzo,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,14
+Tsotsil (Tzotzil),Tzotzil; Tsotsil; Bats’i K’op,tzot1259,Tzotzil,language,tzo,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,14
 Wayuunaiki,Wayuu,wayu1243,Wayuu,language,guc,exact,yes,,South America,Glottolog countries,12
 Chinuk Wawa,Chinook Jargon; chinuk wawa,chin1492,Chinook-based pidgin,family,chn,group,yes,Glottolog separates the pidgin and the creolized Grand Ronde variety (chin1272); credits do not say which,North America,region by hand: Glottolog gives no coordinates (Pacific Northwest),3
-Shuar,,shua1257,Shuar,language,jiv,exact,yes,,South America,Glottolog countries,1
-Siekopai,Secoya; Siekopai,seco1241,Secoya,language,sey,exact,yes,,South America,Glottolog countries,1
+Shuar,Shuar Chicham,shua1257,Shuar,language,jiv,exact,yes,,South America,Glottolog countries,1
+Siekopai,Secoya; Siekopai; Paikoka,seco1241,Secoya,language,sey,exact,yes,,South America,Glottolog countries,1
 Waorani,Huaorani; Wao Tededo,waor1240,Waorani,language,auc,exact,yes,,South America,Glottolog countries,0
 Damana (Wiwa),Damana; Wiwa; Malayo,mala1522,Malayo,language,mbp,exact,yes,,South America,Glottolog countries,4
-Huave,Ikoots; huave,huav1256,Huavean,family,,group,yes,Credits say huave without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,3
+Huave,Ikoots; huave; Ombeayiüts; Ombeayüjts; Umbeyats; Umbeayuiits,huav1256,Huavean,family,,group,yes,Credits say huave without a variety,"Mexico, Central America and the Caribbean",Glottolog coordinates,3
 Innu-aimun,Innu; Montagnais,mont1268,Montagnais,language,moe,exact,yes,,North America,Glottolog countries,17
 Quechua,,quec1387,Quechuan,family,que,group,yes,Credits name Quechua without a variety,South America,Glottolog coordinates,20
 German,Deutsch,stan1295,German,language,deu,exact,no,,,,2
