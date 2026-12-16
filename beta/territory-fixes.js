@@ -59,11 +59,11 @@ window.AtlasLandAliasRelays = [
  ['NAME-077','35866','Kwakwaka’wakw A̱wi’nagwis'],
  ['NAME-140','33514','Mundurukânia (Wuy jugu)'],
  ['NAME-156','33700','So’to (Yekuana)'],
- ['NAME-092','35926','Winaq Qo’ (Mam)'],
+ ['NAME-092','35926','Mam'],
  ['NAME-100','36171','Ralámuli/Rarámari/Rarómari (Tarahumara)'],
  ['SA50-COMMUNITY-7d0acdc1d4','34123','A’i Cofán/Kofán'],
  ['SA50-COMMUNITY-fc2ea31de4','34123','A’i Cofán/Kofán'],
  ['SA50-COMMUNITY-6d728c70c1','34123','A’i Cofán/Kofán'],
- ['SA50-COMMUNITY-28d03658be','33648','Siekopa’aiInte/Aido-Pãi (Secoya)'],
+ ['SA50-COMMUNITY-28d03658be','33648','Siekopai (Secoya)'],
  ['SA50-COMMUNITY-188341b6b5','33671','Pasto']
 ];
