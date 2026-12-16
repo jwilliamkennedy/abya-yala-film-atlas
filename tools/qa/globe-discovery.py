@@ -195,7 +195,11 @@ async def check(browser,name,viewport):
     radius=await page.evaluate("AtlasGlobe.focus.target.radius")
     assert abs(final_aperture["width"]-2*radius)<.5,(name,"visible target and hit radius differ")
     assert await page.evaluate(SNAP)==snapshot,(name,"discovery mutated collection")
-    assert await page.evaluate("!location.search && !location.hash"), (name,"public URL changed during discovery")
+    # Since 13 Dec 2026 (d63b5f7) the address follows the film shown: land and film, nothing else, and no hash.
+    assert await page.evaluate("""() => {
+      const s=new URLSearchParams(location.search),f=window.AtlasGlobe.discovery.featured;
+      return !location.hash && [...s.keys()].every(k=>k==='land'||k==='film') && (!s.has('film')||!f||s.get('film')===f.film);
+    }"""), (name,"the address carries more than the land and film shown")
     assert not await page.locator("header .constellate-link").is_visible(), (name,"old Constellate navigation exposed")
     assert await page.locator("#globe-close,.globe-legacy-link").count()==0, (name,"old flat navigation exposed")
     # The view's centre stops short of the poles (79 degrees) however far north it is sent, and never falls below the least zoom there.
