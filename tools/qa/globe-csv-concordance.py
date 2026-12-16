@@ -18,13 +18,17 @@ async def main():
         page=await browser.new_page(viewport={"width":1440,"height":900})
         await page.goto(BASE+"?constellate=1&globe=1",wait_until="domcontentloaded",timeout=90000)
         await page.wait_for_function("window.AtlasGlobe?.active && window.AtlasGlobe.discovery.publication==='ready' && window.AtlasCollectionEditor?.globeCreditIndex",timeout=60000)
+        await page.evaluate("ids=>{window.__landIds=ids}",sorted({i for r in pub for i in re.findall(r"\[([A-Za-z0-9-]+)\]",r.get("lands") or "")}))
         live=await page.evaluate("""() => {
           const A=window.AtlasCatalogue,C=window.AtlasCollectionEditor,I=C.globeCreditIndex(),F=window.ATLAS_FACETS||{};
           return {makers:A.allRecords().map(r=>({id:r.id,name:r.name,community:r.community,nation:r.nation,countries:r.countryCodes,refs:A.recordLandReferences(r.id),publicMaker:C.globeMakerMetadata(r.id)})),
             films:I.films.map(x=>{const r=A.recordById(x.record),f=r.films.find(f=>f.id===x.film),m=C.globeMetadata(x);return {maker:x.record,film:x.film,title:x.title,year:x.year,credit:m?.film.credit||f.credit,refs:I.refs.get(x.id),terms:C.terms(x),image:C.sourceImage(x),watch:C.globeViewingRoutes(x).map(l=>l.url),facets:m?{l:m.l,f:m.f,n:m.n,p:m.p,t:m.t}:F.films?.[x.film]||{},exportFacet:C.globeFacetExport(x.film),baked:F.films?.[x.film]||{},hasPublic:!!m,publicRow:m?.row||null}}),
-            languages:F.languages||{},terms:Object.values(F.families||{}).flat()};
+            languages:F.languages||{},terms:Object.values(F.families||{}).flat(),
+            canon:Object.fromEntries((window.__landIds||[]).map(i=>[i,A.canonicalLandId(i)]))};
         }""")
         await browser.close()
+    canon=live.get("canon",{})
+    def land_ids(v):return sorted({canon.get(i,i) for i in re.findall(r"\[([A-Za-z0-9-]+)\]",v or "")})
     index={(x["maker"],x["film"]):x for x in live["films"]}; mid={x["id"]:x for x in live["makers"]}
     published={(r["filmmaker_id"],r["film_id"]):r for r in pub if r["film_id"]}
     discrepancy=collections.defaultdict(list)
@@ -35,9 +39,16 @@ async def main():
         x=index.get(k)
         if not x:note("published_credit_missing",k);continue
         if not x['hasPublic']:note('published_exact_row_missing',k)
-        elif x['publicRow']!=r:
-            for col in set(r)|set(x['publicRow']):
-                if r.get(col)!=x['publicRow'].get(col):note('public_csv_field_roundtrip',k+(col,),r.get(col),x['publicRow'].get(col))
+        else:
+            # 16 Dec 2026: the globe's row names the column also_credited (the panel says "Also credited"); the master
+            # and the baked rows name it co_directed_with. Lands are compared as sets of ids, each brought to the id
+            # the catalogue uses (a land joined to another answers by that one's id), names aside.
+            row=dict(x['publicRow'])
+            if 'also_credited' in row and 'co_directed_with' not in row:row['co_directed_with']=row.pop('also_credited')
+            for col in set(r)|set(row):
+                e,a=r.get(col),row.get(col)
+                if col=='lands':e,a=land_ids(e),land_ids(a)
+                if e!=a:note('public_csv_field_roundtrip',k+(col,),r.get(col),row.get(col))
         # Preserve raw source disagreements independently of corrected effective metadata.
         for col,field in [('themes','t'),('languages','l'),('form','f'),('length','n'),('primary_theme','p')]:
             if not r.get(col):continue
