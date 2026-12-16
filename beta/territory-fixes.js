@@ -62,7 +62,6 @@ window.AtlasLandAliasRelays = [
  ['NAME-092','35926','Mam'],
  ['NAME-047','36344','Tsistsistas (Cheyenne)'],
  ['NAME-048','36080','Hinono’ei (Arapaho)'],
- ['NAME-049','36292','Nʉmʉnʉʉ (Comanche)'],
  ['NAME-100','36171','Ralámuli/Rarámari/Rarómari (Tarahumara)'],
  ['SA50-COMMUNITY-7d0acdc1d4','34123','A’i Cofán/Kofán'],
  ['SA50-COMMUNITY-fc2ea31de4','34123','A’i Cofán/Kofán'],
