@@ -230,6 +230,9 @@ def main(path):
         wq.cell(n, Q['queue_action']).value = 'remove'; wq.cell(n, Q['queue_status']).value = 'removed'
         wq.cell(n, Q['queue_target']).value = vals.get('film_id') or vals.get('filmmaker_id')
         wq.cell(n, Q['proposed_on']).value = today; wq.cell(n, Q['review_note']).value = f'Removed from Published {today}; restore by setting queue_action "lead" or "add film" and status "accepted".'
+    # a renamed land: the name beside its id in the filmmakers' lands cells follows the lands table (16 Dec 2026). The
+    # ids are untouched, so no link changes; the table is read as this merge will leave it.
+    relabelled = LANDS.relabel_sheet(wp, P['lands'], LANDS.after_merge(path), P['filmmaker_id']) if 'lands' in P else 0
     wp.protection.sheet = True
     fill_language_codes(wp, P, check.language_lookup(wb))
     # Fail before writing any file if the resulting graph introduces a conflict.
@@ -267,6 +270,9 @@ def main(path):
         print('lands table:', nl, 'proposals merged')
         # counted, so that the publish run sees a change and rebuilds the beta (it looks for the all-zero result)
         applied['lands'] = nl
+    if relabelled:
+        print('lands cells:', relabelled, 'filmmakers brought up to the names in the lands table (ids unchanged)')
+        applied['land names in cells'] = relabelled
     if table is not None:
         table.save()
         if minted:

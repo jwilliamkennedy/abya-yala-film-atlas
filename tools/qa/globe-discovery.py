@@ -66,9 +66,9 @@ async def check(browser,name,viewport):
         aliases:['NAME-166','NAME-167','LAND-35877'].every(id=>A.landById(id)?.id==='NAME-165'),
         makers:makers.size,films:new Set((entry?.films||[]).map(f=>f.film||f.id)).size,
         credits:entry?.films.length||0,
-        ciara:makers.has('DIR-0332'),erin:makers.has('NEW-4a265d56f02e'),
-        wongKalu:makers.has('NEW-5b2be22f2d92'),
-        badMaka:A.recordLandReferences('NEW-c2f1143331bb').some(r=>r.id==='LAND-33208')};
+        ciara:makers.has('DIR-0332'),erin:makers.has('DIR-1613'),
+        wongKalu:makers.has('DIR-1649'),
+        badMaka:A.recordLandReferences('DIR-1805').some(r=>r.id==='LAND-33208')};
     }""")
     assert hawaii["name"] == "Hawaiʻi" and hawaii["source"] == "Nā moku ʻehā", hawaii
     assert hawaii["contained"] and hawaii["aliases"] and not hawaii["badMaka"], hawaii

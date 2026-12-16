@@ -373,6 +373,56 @@ def check_links(queue_rows, published_rows, table, pairs, resolve=lambda x: (x o
     return errors, notes
 
 # ------------------------------------------------------------------ merge
+def _apply(table, p):
+    """One accepted proposal applied to the table (in memory)."""
+    if p['land_action'] == 'add land':
+        table[p['land_id']] = {c: ('' if p[c] == CLEAR else p[c]) for c in COLS}
+        table[p['land_id']]['shown'] = table[p['land_id']]['shown'] or 'yes'
+    else:
+        r = table[p['land_id']]
+        for c in EDITABLE:
+            if p[c] == CLEAR:
+                r[c] = ''
+            elif p[c]:
+                r[c] = p[c]
+
+def after_merge(atlas):
+    """The lands table as the merge will leave it: the accepted proposals applied, nothing written."""
+    table = read(atlas)
+    if table is None:
+        return None
+    table = {i: dict(r) for i, r in table.items()}
+    for p in _read(proposals_path(atlas), PCOLS) or []:
+        if p['land_status'] == 'accepted':
+            _apply(table, p)
+    return table
+
+def relabel(cell, table):
+    """A lands cell with the name beside each id set to the land's name in the table ("Name [ID]; Name [ID]"). The ids,
+    their order and any entry whose id the table does not hold stay as they are. The id is what links a filmmaker to a
+    land; the name beside it is a label for the reader of the file, and a renamed land left the old label behind."""
+    entries, out = split_list(cell), []
+    for entry in entries:
+        m = re.search(r'\[([^\[\]]+)\]\s*$', entry)
+        r = table.get(m.group(1).strip()) if m else None
+        out.append(f"{r['name'].strip()} [{m.group(1).strip()}]" if r and (r.get('name') or '').strip() else entry)
+    return '; '.join(out) if out != entries else cell
+
+def relabel_sheet(ws, col, table, id_col=None):
+    """relabel() on every lands cell of the Published sheet (rows from 3). Returns the number of filmmakers whose cell
+    changed (the sheet repeats a filmmaker's cell on each of their credit rows; the files hold it once)."""
+    who = set()
+    if table is None:
+        return 0
+    for r in range(3, ws.max_row + 1):
+        c = ws.cell(r, col)
+        if c.value:
+            new = relabel(str(c.value), table)
+            if new != c.value:
+                c.value = new
+                who.add(ws.cell(r, id_col).value if id_col else r)
+    return len(who)
+
 def merge(atlas, today):
     """Apply accepted lands proposals to lands.csv; mark them merged. Returns the number applied."""
     table, props = read(atlas), _read(proposals_path(atlas), PCOLS)
@@ -382,16 +432,7 @@ def merge(atlas, today):
     for p in props:
         if p['land_status'] != 'accepted':
             continue
-        if p['land_action'] == 'add land':
-            table[p['land_id']] = {c: ('' if p[c] == CLEAR else p[c]) for c in COLS}
-            table[p['land_id']]['shown'] = table[p['land_id']]['shown'] or 'yes'
-        else:
-            r = table[p['land_id']]
-            for c in EDITABLE:
-                if p[c] == CLEAR:
-                    r[c] = ''
-                elif p[c]:
-                    r[c] = p[c]
+        _apply(table, p)
         p['land_status'] = 'merged'
         p['review_note'] = (p['review_note'] + f' Merged {today}.').strip()
         n += 1
