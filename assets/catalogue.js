@@ -20,8 +20,8 @@ const qualifiedSourceIds=new Map([
  ['NAME-172',new Set()]          // Nahua umbrella: card and search only, no geography; the regional Nahua lands stay separate
 ]);
 for(const n of names){if(hawaiiRelay?.aliases.includes(n.id))continue;const matches=groups.filter(g=>qualifiedSourceIds.has(n.id)?qualifiedSourceIds.get(n.id).has(g.id):(window.AtlasMapLabelLayout.sourceMatches(n.name,g.name)||
-  (n.id==='NAME-074'&&g.id==='36103')||(n.id===hawaiiRelay?.canonical&&g.id===hawaiiRelay.sourceId)));const item={id:n.id,name:n.name,aliases:[...new Set([...(n.aliases||[]),...matches.map(g=>g.name),...(n.id===hawaiiRelay?.canonical?hawaiiRelay.labels:[])])],supplied:n,groups:matches};lands.push(item);for(const g of matches){usedGroups.add(g.id);groupToLand.set(g.id,item);}}
-for(const g of groups)if(!usedGroups.has(g.id)){const item={id:'LAND-'+g.id,name:g.name,aliases:[],supplied:null,groups:[g]};lands.push(item);groupToLand.set(g.id,item);}
+  (n.id==='NAME-074'&&g.id==='36103')||(n.id===hawaiiRelay?.canonical&&g.id===hawaiiRelay.sourceId)));const item={id:n.id,name:n.name,aliases:[...new Set([...(n.aliases||[]),...matches.map(g=>g.name),...matches.flatMap(g=>g.features.flatMap(f=>f.properties.aliases||[])),...(n.id===hawaiiRelay?.canonical?hawaiiRelay.labels:[])])],supplied:n,groups:matches};lands.push(item);for(const g of matches){usedGroups.add(g.id);groupToLand.set(g.id,item);}}
+for(const g of groups)if(!usedGroups.has(g.id)){const item={id:'LAND-'+g.id,name:g.name,aliases:[...new Set(g.features.flatMap(f=>f.properties.aliases||[]))],supplied:null,groups:[g]};lands.push(item);groupToLand.set(g.id,item);}
 // Preserve source feature IDs and attach explicit, previously unplaced names to
 // their verified existing reference, without copying or combining polygons.
 for(const g of groups)for(const f of g.features)if(groupToLand.has(g.id))groupToLand.set(String(f.id),groupToLand.get(g.id));

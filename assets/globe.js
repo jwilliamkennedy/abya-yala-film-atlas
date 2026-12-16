@@ -2424,7 +2424,8 @@ function drawEncounter(){
  {let c=head.querySelector('.globe-belt-controls');if(!c){c=el('div','globe-belt-controls');head.append(c);}const x=button('×',()=>closeEncounter(),'globe-close-encounter');x.id='globe-close-encounter';x.setAttribute('aria-label','Close '+primary.name);x.title='Close (Esc)';c.append(x);}
  panel.append(head);if(reelOn){const row=head.querySelector('.globe-cinema-count');if(row)row.replaceChildren(document.createTextNode(countLabel(reel.items.length,'film')));}
  applyPanelSize(panel);installPanelMove();const activeThemes=currentTheme();if(activeThemes.length){const t=button('',clearThemes,'globe-active-theme');t.append(el('span',null,reelOn?'Clear theme':activeThemes.join(' · ')),el('em',null,'×'));t.setAttribute('aria-label','Clear '+activeThemes.join(' and '));t.title='Clear '+activeThemes.join(' and ');head.append(t);}
- const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association'):'');
+ const kindLand=A().landById(primary.id),kindWord=kindLand&&A().landKind?A().landKind(kindLand):'';
+ const assoc=el('small','globe-association',film?(ref?.status==='sourced'?'Documented land association':'Provisional land association')+(kindWord?' · '+kindWord:''):'');
  if(film){
   featured={land:primary.id,film};updateAddress();const card=el('div','globe-featured'+(sameEncounter?'':' globe-art-arrive')),reuseArt=oldArt&&oldArt.dataset.source===(C().sourceImage(film)||''),art=reuseArt?oldArt:el('button','globe-feature-art');
   card.dataset.mark=titleMark(film.title);art.type='button';art.onclick=()=>openStage(film,primary.id,art);
