@@ -884,7 +884,7 @@ void main(){
    row(mv,button('Cancel',leave));return;
   }
   const kept=crossed.filter(h=>!h.out),total=new Set(kept.flatMap(h=>h.films.map(f=>f.id))).size;
-  drawer.append(make('p',kept.length?'Your line crossed '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':'Your line crossed no films.'));
+  drawer.append(make('p',kept.length?'Your line crossed at least '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':'Your line crossed no films.'));
   if(kept.length){
    const grid=make('div');grid.className='crossed';
    for(const h of kept){
