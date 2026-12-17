@@ -369,7 +369,8 @@ void main(){
    const priority=active||mine?0:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
    list.push({p,x,y,active,f,media,priority,mine:!!mine});
   }
-  const maxPhotos=connected?28:Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
+  const crowd=connected&&citedGroups.size>12;
+  const maxPhotos=connected?(crowd?8:28):Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
@@ -400,7 +401,7 @@ void main(){
    const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
    const box=[px-wide,top,px+wide,top+ph];
    if(photo&&(!fits(box)||collides(box)))photo=false;
-   const important=active||mine||(feat&&!photoMode);
+   const important=active||mine&&!crowd||(feat&&!photoMode);
    if(!important&&!photo&&pin)plain(p);
    const node=p.el;
    if(!node.isConnected)labels.append(node);
@@ -818,9 +819,10 @@ void main(){
   const mark=f=>{for(const b of drawer.querySelectorAll('.strip button'))if(b.dataset.id===f.id)b.setAttribute('aria-pressed',picked.includes(f))};
   const toggle=f=>{picked=picked.includes(f)?picked.filter(x=>x!==f):[...picked,f];mark(f);tray()};
   const cite=join=>{
-   const done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));let ties=0;
-   if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length&&editor.globeConnect(done[i-1].id,done[i].id,'shares '+s.join(' · ')))ties++}
-   note=plural(done.length,'film')+' cited'+(join?', '+plural(ties,'connection'):'')+'.';picked=[];task='';refresh();
+   const had=store.current().items.length,was=store.current().links.length,done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));
+   if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length)editor.globeConnect(done[i-1].id,done[i].id,'shares '+s.join(' · '))}
+   const ties=store.current().links.length-was,apart=join?done.length-1-ties:0;
+   note=plural(store.current().items.length-had,'film')+' cited'+(join?', '+plural(ties,'connection'):'')+'.'+(apart>0?' '+(apart===1?'One pair shares':number(apart)[0].toUpperCase()+number(apart).slice(1)+' pairs share')+' no theme and '+(apart===1?'was':'were')+' left unconnected.':'');picked=[];task='';refresh();
   };
   function tray(){
    box.replaceChildren();
@@ -892,11 +894,12 @@ void main(){
    }
    drawer.append(grid);
    const add=(take,join)=>{
-    const done=take.filter(([f,id])=>editor.globeCollect(f,id)).map(([f])=>f);let ties=0;
-    if(join)for(let i=1;i<done.length;i++)if(editor.globeConnect(done[i-1].id,done[i].id,'along a line'))ties++;
-    note=plural(done.length,'film')+' added'+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();
+    const had=store.current().items.length,was=store.current().links.length,done=take.filter(([f,id])=>editor.globeCollect(f,id)).map(([f])=>f);
+    if(join)for(let i=1;i<done.length;i++)editor.globeConnect(done[i-1].id,done[i].id,'along a line');
+    const ties=store.current().links.length-was;
+    note=plural(store.current().items.length-had,'film')+' added'+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();
    };
-   const first=button(kept.length===1?'Add this film':'Add these '+kept.length+' films, connected in the order of your line',()=>add(kept.map(h=>[h.films[h.at],h.id]),true),'filled');
+   const first=button(kept.length===1?'Add this film':'Add these '+kept.length+' films, connected in the order of your line',()=>{const seen=new Set(),take=[];for(const h of kept){const f=[h.films[h.at],...h.films].find(x=>!seen.has(x.id));if(f){seen.add(f.id);take.push([f,h.id])}}add(take,true)},'filled');
    const d=row(first);
    if(total>kept.length&&total<=80)d.append(button('Add all '+total+' films, not connected',()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
   }
