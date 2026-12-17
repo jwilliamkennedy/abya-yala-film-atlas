@@ -308,7 +308,7 @@ function screenPoints(native=liveReady){
 }
 // A local Natural Earth equirectangular raster, inverse-projected per fragment.
 // The vector coastline remains authoritative: relief is clipped to the exact land path.
-function setupRelief(image){
+function setupRelief(image,home=false){
  const layer=document.createElement('canvas'),gl=layer.getContext('webgl',{alpha:true,antialias:false,preserveDrawingBuffer:true});
  if(!gl)throw Error('WebGL unavailable for relief');
  const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
@@ -333,6 +333,7 @@ function setupRelief(image){
   float lon=camera.x+atan(xy.x,z*cos(b)-xy.y*sin(b));
   vec2 uv=vec2(fract(lon/(2.0*PI)+0.5),clamp(0.5-lat/PI,0.0,1.0));
   vec3 earth=texture2D(raster,uv).rgb;
+  if(${home?'true':'false'}){gl_FragColor=vec4(earth,1.0);return;}
   // Desaturate the hypsometric base without erasing ridge-and-valley relief.
   float lum=dot(earth,vec3(0.299,0.587,0.114));
   vec3 tinted=mix(earth,vec3(lum),0.38);
@@ -351,6 +352,13 @@ function setupRelief(image){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
  const u={};for(const k of ['viewport','origin','camera','radius','raster'])u[k]=gl.getUniformLocation(program,k);
  gl.uniform1i(u.raster,0);
+ if(home)return (n,lon,lat)=>{
+  if(layer.width!==n||layer.height!==n)layer.width=layer.height=n;
+  gl.viewport(0,0,n,n);gl.uniform2f(u.viewport,n,n);gl.uniform2f(u.origin,.5,.5);
+  gl.uniform2f(u.camera,lon/DEG,lat/DEG);gl.uniform1f(u.radius,.5);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  return gl.isContextLost()?null:layer;
+ };
  layer.addEventListener('webglcontextlost',e=>{e.preventDefault();reliefState='unavailable';relief=null;renderSoon();});
  return {draw(){
   const factor=Math.min(dpr,1400/Math.max(W,H)),w=Math.max(1,Math.round(W*factor)),h=Math.max(1,Math.round(H*factor));
@@ -2772,6 +2780,11 @@ async function boot(){
   // module/connection still gets a usable local overview, not a blank map.
   firstSceneTimer=setTimeout(()=>{if(startup.firstVisible===null){showFirstScene('overview');draw();}},9000);
   bootLive();
+  if(document.documentElement.dataset.atlasHome && window.mountAtlasHome)
+   window.mountAtlasHome(earth, image=>setupRelief(image,true)).catch(error=>{
+    console.warn('Atlas home unavailable',error);
+    delete document.documentElement.dataset.atlasHome;
+   });
  }catch(e){fallback(e);}
 }
 Promise.resolve(window.AtlasCollectionEditorReady).then(editor=>{
