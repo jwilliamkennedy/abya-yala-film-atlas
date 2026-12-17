@@ -31,6 +31,18 @@ async def main():
             assert await page.locator('#atlas, #index, script[src*="encounters.js"], script[src*="constellate.js"]').count()==0
             assert not await page.locator("header .constellate-link").is_visible()
             assert await page.locator("#globe-close,.globe-legacy-link").count()==0
+            if not suffix:
+                home=page.locator("#atlas-home")
+                await home.wait_for(state="visible")
+                async with page.expect_navigation(wait_until="domcontentloaded"):
+                    await home.locator(".search").click()
+                await page.wait_for_function(READY,timeout=90000)
+                assert await page.locator("#globe-search").is_visible()
+                assert page.url==BASE+"?menu=find"
+                # Also retain the original check for the detailed globe's own
+                # search control and canonical address.
+                await page.goto(BASE+"?globe=1",wait_until="domcontentloaded",timeout=90000)
+                await page.wait_for_function(READY,timeout=90000)
             await page.locator("#globe-find-toggle").click()
             assert await page.locator("#globe-search").is_visible()
             assert page.url==BASE

@@ -23,6 +23,30 @@ async def check(browser,name,viewport):
     page.on("pageerror",lambda e: errors.append(str(e)))
     await page.goto(BASE,wait_until="domcontentloaded",timeout=90000)
     assert await page.evaluate("window.AtlasRoute?.globe && new URL(window.AtlasRoute.canonical).search==='' && new URL(window.AtlasRoute.canonical).hash===''"), "Clean beta entry did not select globe"
+    if viewport["width"] >= 901:
+        # The clean desktop route opens on the featured films. Verify that
+        # composition, then follow its menu to exercise the native map below.
+        home=page.locator("#atlas-home")
+        await home.wait_for(state="visible",timeout=60000)
+        assert await home.locator(".labels button").count()==7
+        assert await home.locator(".labels img").count()==1
+        assert await home.locator(".ticks button").count()==7
+        assert await home.locator(".play").get_attribute("aria-pressed")=="false"
+        assert await home.locator("h1").inner_text()=="Mamá"
+        assert await home.locator(".source a").get_attribute("href")
+        photo=await home.locator(".picture").bounding_box()
+        disc=await home.locator(".sphere").bounding_box()
+        assert photo and disc and photo["x"]>disc["x"]+disc["width"],(photo,disc)
+        assert abs(photo["x"]-940)<2 and abs(photo["width"]-436)<2,photo
+        await home.locator(".labels button").nth(2).click()
+        await home.locator("h1").filter(has_text="Lake").wait_for()
+        assert await home.locator(".labels img").get_attribute("src")==await home.locator(".picture img").get_attribute("src")
+        assert await home.locator(".labels button[aria-pressed=true]").count()==1
+        await home.locator(".reset").click()
+        await home.locator(".menu").click()
+        async with page.expect_navigation(wait_until="domcontentloaded",timeout=90000):
+            await home.locator('#pages a[href="?globe=1"]').click()
+        assert await home.count()==0
     # Measure the map plate before the delayed native renderer can reveal it.
     plate=await page.locator("#atlas-globe-stage").bounding_box()
     assert plate and plate["width"]>200 and plate["height"]>200, (name,"collapsed initial map",plate)

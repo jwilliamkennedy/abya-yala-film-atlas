@@ -21,6 +21,7 @@ const lookup={
  'jornal.usp.br':'Jornal da USP','americanindian.si.edu':'Smithsonian NMAI','lanzaverde.cl':'Lanza Verde'
 };
 const ui={
+ 'Full map':['Mapa completo','Mapa completo','Carte complète'],
  Watch:['Ver','Assistir','Voir'],Connect:['Conectar','Conectar','Relier'],About:['Acerca de','Sobre','À propos'],
  Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
  Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
