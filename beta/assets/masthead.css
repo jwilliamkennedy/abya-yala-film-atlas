@@ -54,7 +54,7 @@ html[data-masthead] body:not(.atlas-page)>main{margin-left:auto!important;margin
 #atlas-rail.atlas-mast details .ui-theme-toggle .sun{display:none}
 html[data-reading-theme=night] #atlas-rail.atlas-mast details .ui-theme-toggle .moon{display:none}
 html[data-reading-theme=night] #atlas-rail.atlas-mast details .ui-theme-toggle .sun{display:block}
-.atlas-mast :is(.lang,.mast-language){white-space:nowrap}
+#atlas-rail.atlas-mast .mast-language{display:block;white-space:nowrap}
 /* Square corners on the pages, as on the Atlas. */
 html[data-masthead] body>main :is(.land-band,.land-band img,.portrait,.portrait img,.team>li,.tl-stills a){border-radius:0!important}
 }
