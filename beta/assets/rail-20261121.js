@@ -24,7 +24,7 @@ const MENU=[
  ['screening','Saved','Saved','screening.html'],['about','About','About','about.html'],['data','Data and CARE','Data','data.html'],['resources','Resources','Resources','resources.html']
 ];
 const ICON={
- search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+ search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
  lands:'<path d="M3.5 9.5 9 4.5l6 2 .8 5-4.3 3.6-6.2-1z"/><path d="M12 13.5l4.6-2.3 4 3-1 4.6-4.8 1.7-3.6-2.8z"/>',
  constellate:'<circle cx="5" cy="17" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6 15.3 10.9 7.7M13.6 7.3l4.2 6M7 17l10-1.6"/>',
@@ -134,7 +134,7 @@ function setT(sel,v){const e=nav&&$(sel,nav);if(e&&e.textContent!==String(v))e.t
    Keep the page-specific content, language control and phone header. */
 function masthead(){
  root.dataset.masthead='true';
- nav=document.createElement('nav');nav.id='atlas-rail';nav.setAttribute('aria-label','Atlas');
+ nav=document.createElement('nav');nav.id='atlas-rail';nav.className='atlas-mast';nav.setAttribute('aria-label','Atlas');
  const row=([k,title,,href])=>{
   const a=document.createElement('a');a.className='rail-item';a.dataset.rail=k;a.href=HOME+href;
   const label=document.createElement('span');label.className='full';label.textContent=title;a.append(label);
@@ -148,7 +148,7 @@ function masthead(){
  const code=document.createElement('span');lang.append(code);
  const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
  toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
- menu.append(row(['full','Full map','','?map=full']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
+ menu.append(row(['full','Full map','','?map=full']),row(['search','Search','','?menu=find']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
  nav.append(brand,item('map'),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
  document.body.prepend(nav);
  const update=()=>{

@@ -53,14 +53,23 @@ function name(node,text){
 }
 // Software sampler for devices without WebGL. Use the same inverse orthographic
 // projection and clip to exactly the same Natural Earth coastline as the shader.
-function software(image){
+function software(image,coast){
  const src=make('canvas'),out=make('canvas'),ctx=out.getContext('2d');
- const w=src.width=image.naturalWidth,h=src.height=image.naturalHeight;
- const sc=src.getContext('2d');sc.drawImage(image,0,0);
+ const w=src.width=coast?2048:image.naturalWidth,h=src.height=coast?1024:image.naturalHeight;
+ const sc=src.getContext('2d');
+ if(coast){
+  // Rasterize the coastline once for moving frames, rather than clipping
+  // every polygon on every wheel event. The final pass uses the full vector mask.
+  const flat=d3.geoEquirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]);
+  sc.beginPath();d3.geoPath(flat,sc)(coast);sc.clip();
+ }
+ sc.drawImage(image,0,0,w,h);
  const pixels=new Uint32Array(sc.getImageData(0,0,w,h).data.buffer);
+ src.width=0;let data;
  return (n,lon,lat)=>{
-  n=Math.min(n,1200);out.width=out.height=n;
-  const data=ctx.createImageData(n,n),dest=new Uint32Array(data.data.buffer);
+  n=Math.min(n,1200);
+  if(data?.width!==n){out.width=out.height=n;data=ctx.createImageData(n,n)}
+  const dest=new Uint32Array(data.data.buffer);
   const a=lat*Math.PI/180,s=Math.sin(a),c=Math.cos(a);
   for(let j=0;j<n;j++){
    const y=1-(2*j+1)/n,r=1-y*y;
@@ -83,8 +92,9 @@ window.mountAtlasHome=async function(earth,shader){
  const styles=new Promise((ok,fail)=>{$('link').onload=ok;$('link').onerror=fail});
  document.body.append(host);
  const texture=new Image();texture.src='assets/home-earth.webp';
- await Promise.all([styles,texture.decode(),document.fonts.load('600 13px "Atlas Serif"'),document.fonts.load('400 72px HomeTitle')]);
- let drawTexture;
+ await Promise.all([styles,texture.decode(),document.fonts.load('600 13px "Atlas Serif"'),document.fonts.load('400 72px HomeTitle'),
+  document.fonts.load('500 29px "Atlas Serif"'),document.fonts.load('italic 500 29px "Atlas Serif"'),document.fonts.load('400 17px "Atlas Sans"')]);
+ let drawTexture,movingTexture;
  try{drawTexture=shader(texture)}catch{drawTexture=software(texture)}
  const ctx=$('canvas').getContext('2d'),proj=d3.geoOrthographic().clipAngle(90).precision(.4);
  const map=$('.map'),frame=$('.frame'),sphere=$('.sphere'),labels=$('.labels');
@@ -138,7 +148,8 @@ window.mountAtlasHome=async function(earth,shader){
  });
  const drawer=$('.drawer'),article=$('article'),base=new URL('./',location.href);
  let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false;
- let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer;
+ let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
+ let tween=null;
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -164,13 +175,13 @@ window.mountAtlasHome=async function(earth,shader){
   let img=p.el.querySelector('img.preview');
   if(img&&img.getAttribute('src')===src)return;
   img?.remove();img=make('img');img.className='preview';img.alt='';img.draggable=false;
-  img.onerror=()=>{failed.add(src);img.remove();clearTimeout(moveTimer);moveTimer=setTimeout(layout,65)};
+  img.onerror=()=>{failed.add(src);img.remove();clearTimeout(photoTimer);photoTimer=setTimeout(layout,65)};
   img.src=src;p.el.append(img);
  }
  const hover=make('div');hover.className='hover';hover.hidden=true;map.append(hover);
  function preview(el){
   hover.hidden=true;
-  hover.replaceChildren();if(!el||el.querySelector('img')||drag)return;
+  hover.replaceChildren();if(!el||el.querySelector('img')||drag||tween)return;
   const group=groups.get(el.dataset.land);if(!group?.length)return;
   const item=(initial&&featured.find(i=>i.land===el.dataset.land)?.f)||best(group);
   const src=imageFor(item);if(!src)return;
@@ -189,6 +200,7 @@ window.mountAtlasHome=async function(earth,shader){
  labels.addEventListener('focusin',e=>preview(e.target.closest('[data-land]')));
  labels.addEventListener('focusout',()=>{hover.hidden=true});
  function layout(){
+  if(tween)return;
   hover.replaceChildren();hover.hidden=true;
   const bounds=[],kept=new Set(),pictured=new Set(),anchor=new Map(),zoomed=rad>1.10,connected=mode==='collection';
   const list=[];
@@ -267,23 +279,36 @@ window.mountAtlasHome=async function(earth,shader){
    }
   }
  }
+ const radius=()=> (full?Math.min(614,cy-12):458)*rad;
  function draw(moving=false){
-  r=(full?Math.min(614,cy-12):458)*rad;
-  const side=2*r,n=moving?620:Math.min(2304,Math.round(side*Math.max(devicePixelRatio,1.65)));
+  r=radius();
+  const side=2*r,n=Math.min(2304,Math.round(side*Math.max(devicePixelRatio,1.65)));
   sphere.style.cssText='width:'+side+'px;height:'+side+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
   frame.classList.toggle('small',r<Math.hypot(cx-64,cy-37)||full);
   proj.rotate([-lon,-lat]).translate([cx,cy]).scale(r);
-  const canvas=ctx.canvas;canvas.width=canvas.height=n;
+  const canvas=ctx.canvas;
+  if(moving){drawPreview();layout();return}
+  canvas.width=canvas.height=n;
   const local=d3.geoOrthographic().rotate(proj.rotate()).translate([n/2,n/2]).scale(n/2).precision(.45);
   let surface=drawTexture(n,lon,lat);
   if(!surface){drawTexture=software(texture);surface=drawTexture(n,lon,lat)}
   ctx.save();ctx.beginPath();d3.geoPath(local,ctx)(earth);ctx.clip();ctx.drawImage(surface,0,0,n,n);ctx.restore();
   layout();
  }
+ function drawPreview(){
+  movingTexture??=software(texture,earth);
+  const n=620,canvas=ctx.canvas;
+  if(canvas.width!==n)canvas.width=canvas.height=n;
+  ctx.globalCompositeOperation='copy';
+  ctx.drawImage(movingTexture(n,lon,lat),0,0);
+  ctx.globalCompositeOperation='source-over';
+ }
  function resize(){
-  scale=Math.min(host.clientWidth/1440,Math.max(.78,host.clientHeight/900));
+  const top=$('.bar').getBoundingClientRect().height;
+  scale=Math.min(host.clientWidth/1440,Math.max(.78,(host.clientHeight-top)/804));
   frame.style.zoom=scale;
-  const height=Math.max(900,host.clientHeight/scale);
+  frame.style.marginTop=(top/scale-96)+'px';
+  const height=Math.max(900,(host.clientHeight-top)/scale+96);
   frame.style.height=height+'px';frame.style.setProperty('--extra',Math.max(0,(height-900)/2)+'px');
   frame.classList.toggle('full',full);cx=full?720:460;cy=(height-96)/2;
   $('.expand').setAttribute('aria-label',full?t('Close'):t('Full map'));
@@ -298,39 +323,87 @@ window.mountAtlasHome=async function(earth,shader){
   raf=requestAnimationFrame(()=>draw(!end));
   if(end)remember();else moveTimer=setTimeout(()=>move(true),135);
  }
- function zoom(factor,x=cx,y=cy,finish=true){
-  stop();const before=proj.invert([x,y]);
-  rad=Math.max(.65,Math.min(6,rad*factor));
-  if(before&&Math.hypot(x-cx,y-cy)<r*.98){
-   const after=proj.scale((full?Math.min(614,cy-12):458)*rad).invert([x,y]);
-   if(after&&after.every(Number.isFinite)){lon+=before[0]-after[0];lat=Math.max(-85,Math.min(85,lat+before[1]-after[1]))}
+ // Group a stream of wheel/pinch events into one animation. Keep the
+ // existing label placements until the final collision and thumbnail pass.
+ const ties=$('.ties');
+ function cancelZoom(){
+  if(!tween)return;
+  cancelAnimationFrame(tween.frame);tween=null;
+  ties.style.transform='';ties.style.visibility='';
+ }
+ function zoomFrame(time){
+  const z=tween,dt=Math.min(55,Math.max(1,time-z.time));
+  z.time=time;
+  const remaining=Math.log(z.goal/rad);
+  const done=motion.matches||Math.abs(remaining)<.003;
+  rad=done?z.goal:rad*Math.exp(Math.max(-.085,Math.min(.085,remaining*(1-Math.exp(-dt/65)))));
+  r=radius();
+  if(z.anchor){
+   // Solve the orthographic projection at the new radius, keeping the
+   // geographic point under the cursor fixed, including during reversals.
+   const {point,x,y}=z.anchor,k=Math.PI/180,phi=point[1]*k;
+   const u=x/r/Math.cos(phi);
+   if(Math.abs(u)<1&&Math.hypot(x,y)<r){
+    const delta=Math.asin(u),a=Math.sin(phi),b=Math.cos(phi)*Math.cos(delta);
+    const nextLat=(Math.atan2(a,b)-Math.asin(-y/r/Math.hypot(a,b)))/k;
+    lon+=((point[0]-delta/k-lon)%360+540)%360-180;
+    lat=Math.max(-85,Math.min(85,nextLat));
+   }
   }
-  move(finish);
+  if(done){cancelZoom();draw();remember();return}
+  if(z.anchor){
+   proj.rotate([-lon,-lat]);drawPreview();ties.style.visibility='hidden';
+  }else{
+   ties.style.transform='scale('+r/z.start+')';
+  }
+  proj.scale(r);
+  sphere.style.transform='scale('+r/z.base+')';
+  for(const p of z.visible){
+   const [x,y]=proj(p.coord);
+   p.el.style.left=x+'px';p.el.style.top=y+'px';
+  }
+  z.frame=requestAnimationFrame(zoomFrame);
+ }
+ function zoom(factor,x=cx,y=cy){
+  if(!Number.isFinite(factor)||factor<=0||factor===1)return;
+  if(!tween){
+   stop();cancelAnimationFrame(raf);clearTimeout(moveTimer);preview(null);
+   tween={goal:rad,start:r,base:parseFloat(sphere.style.width)/2,time:performance.now()-12,
+    visible:places.filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
+  }
+  tween.goal=Math.max(.65,Math.min(6,tween.goal*factor));
+  const d=Math.hypot(x-cx,y-cy),point=proj.invert([x,y]);
+  // Near a pole the far meridian can project onto the near one.
+  tween.anchor=d>1&&d<r*.98&&point&&Math.cos((point[0]-lon)*Math.PI/180)>0?
+   {point,x:x-cx,y:y-cy}:null;
  }
  function xy(e){const box=map.getBoundingClientRect();return [(e.clientX-box.left)/scale,(e.clientY-box.top)/scale]}
- $('.plus').onclick=()=>zoom(1.38);$('.minus').onclick=()=>zoom(1/1.38);
+ $('.plus').onclick=()=>zoom(1.22);$('.minus').onclick=()=>zoom(1/1.22);
  $('.reset').onclick=()=>navigate('');
  $('.expand').onclick=()=>{const q=new URLSearchParams(params);if(full)q.delete('map');else q.set('map','full');navigate(q,true)};
  map.addEventListener('wheel',e=>{
-  e.preventDefault();zoom(Math.exp(-Math.max(-.32,Math.min(.32,e.deltaY*(e.deltaMode?25:1)*.003))),...xy(e),false);
+  e.preventDefault();
+  const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?map.clientHeight:1);
+  zoom(Math.exp(-Math.max(-.16,Math.min(.16,pixels*(e.ctrlKey ? .006 : .0016)))),...xy(e));
  },{passive:false});
- map.ondblclick=e=>{if(!e.target.closest('a,button'))zoom(1.65,...xy(e))};
+ map.ondblclick=e=>{if(!e.target.closest('a,button'))zoom(1.38,...xy(e))};
  const gap=()=>{const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])};
  map.onpointerdown=e=>{
   if(e.button!==0||e.target.closest('a,button'))return;
+  if(tween){cancelZoom();draw();remember()}
   clearTimeout(timer);pointers.set(e.pointerId,xy(e));map.setPointerCapture(e.pointerId);
   if(pointers.size===2){pinch=gap();drag=null}else drag={start:xy(e),lon,lat};
  };
  map.onpointermove=e=>{
   if(!pointers.has(e.pointerId))return;
   const [x,y]=xy(e);pointers.set(e.pointerId,[x,y]);
-  if(pointers.size===2){const next=gap();zoom(next/(pinch||next),cx,cy,false);pinch=next;return}
+  if(pointers.size===2){const next=gap();zoom(next/(pinch||next));pinch=next;return}
   if(!drag)return;
   stop();lon=drag.lon-(x-drag.start[0])*65/r;lat=Math.max(-85,Math.min(85,drag.lat+(y-drag.start[1])*65/r));move();
  };
  map.onlostpointercapture=e=>{
   if(!pointers.delete(e.pointerId))return;
-  drag=null;pinch=0;move(true);schedule();
+  drag=null;pinch=0;if(!tween)move(true);schedule();
  };
  function schedule(){
   clearTimeout(timer);
@@ -386,6 +459,7 @@ window.mountAtlasHome=async function(earth,shader){
   else img.decode().then(done,()=>{failed.add(source);if(key===serial)layout()});
  }
  function select(next,manual=false){
+  if(tween){cancelZoom();draw()}
   if(!films.length)return;
   clearTimeout(timer);if(manual)stop();
   selected=(next+films.length)%films.length;
@@ -587,6 +661,7 @@ window.mountAtlasHome=async function(earth,shader){
  }
  function back(){if(history.state?.atlasStep)history.back();else navigate('')}
  function route(){
+  cancelZoom();clearTimeout(photoTimer);
   clearTimeout(timer);clearTimeout(debounce);clearTimeout(moveTimer);cancelAnimationFrame(raf);serial++;
   params=new URLSearchParams(location.search);
   for(const [key,val] of new URLSearchParams(location.hash.slice(1)))if(['maker','film','land'].includes(key)&&!params.has(key))params.set(key,val);
@@ -683,7 +758,7 @@ window.mountAtlasHome=async function(earth,shader){
  document.addEventListener('visibilitychange',schedule);
  window.addEventListener('pageshow',e=>{if(e.persisted)route()});
  window.addEventListener('popstate',route);
- window.addEventListener('resize',()=>{resize();move(true)});
+ window.addEventListener('resize',()=>{cancelZoom();resize();move(true)});
  window.AtlasDesktop={state:()=>({menu:mode,featured:primary?{film:current()?.f.id,land:primary}:null}),camera,
   thumbs:()=>all('.labels img').length,openFilm:id=>navigate(url('film',id)),openMenu:m=>{navigate(url('menu',m));return true}};
  route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
