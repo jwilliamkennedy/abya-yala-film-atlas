@@ -367,6 +367,7 @@ void main(){
    if(!f)continue;
    const media=connected&&!mine?'':imageFor(f);
    const priority=active||mine?0:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
+   if(mine)anchor.set(p.id,[x,y]);
    list.push({p,x,y,active,f,media,priority,mine:!!mine});
   }
   const crowd=connected&&citedGroups.size>12;
