@@ -242,6 +242,7 @@ void main(){
   return paint;
  }
  const landCanvas=make('canvas');landCanvas.className='terra';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
+ const lens=make('div');lens.className='lens';landCanvas.after(lens);
  let paintLand=null,mapW=920,mapH=804;
  try{paintLand=landPainter(landCanvas)}catch(error){console.warn('Atlas land painter unavailable',error)}
  if(!paintLand)landCanvas.remove();
@@ -299,6 +300,8 @@ void main(){
  let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false;
  let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
+ // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
+ let task='',picked=[],family='',trail=null,crossed=[],roam=false,armed=false,inking=null,playAt=0,playFilm=null,note='';
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -358,8 +361,9 @@ void main(){
    if(!fs?.length||d3.geoDistance([lon,lat],p.coord)>=Math.PI/2)continue;
    const [x,y]=proj(p.coord);
    if(x<7||x>2*cx-7||y<47||y>2*cy-7)continue;
+   if(r>rest()*1.02&&Math.hypot(x-cx,y-cy)>rest()-12)continue;
    const active=p.id===primary,mine=connected?citedGroups.get(p.id):null;
-   const f=active?current()?.f:mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
+   const f=active?(task==='play'&&playFilm?playFilm:current()?.f):mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
    if(!f)continue;
    const media=connected&&!mine?'':imageFor(f);
    const priority=active||mine?0:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
@@ -368,8 +372,9 @@ void main(){
   const maxPhotos=connected?28:Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
-  const side=r>470&&!full?46:3;
-  const fits=([l,t,h,b])=>l>side&&h<cx*2-side&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
+  const side=3,rim=rest()-7,round=r>rest()*1.02;
+  const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
+  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority);
   else list.sort((a,b)=>Number(b.active)-Number(a.active));
   const photoMode=zoomed||connected||!!term||full||!!searchText;
@@ -427,9 +432,11 @@ void main(){
     const line=document.createElementNS('http://www.w3.org/2000/svg','path');
     line.setAttribute('d','M'+a+' Q'+(a[0]+b[0])/2+','+(Math.min(a[1],b[1])-54)+' '+b);ties.append(line);
    }
-  }
+  }  paintTrail();
  }
- const radius=()=> (full?Math.min(614,cy-12):458)*rad;
+ // The Earth's outline at rest. Closer in, the land grows inside this same circle.
+ const rest=()=>full?Math.min(614,cy-12):458;
+ const radius=()=>rest()*rad;
  // Past this radius the whole map lies well inside the disc, and the sphere's
  // element (water, wash) is held to the map's box so that it stops growing.
  const deepAt=()=>Math.hypot(cx,cy)/.58;
@@ -438,6 +445,7 @@ void main(){
   sphere.style.cssText=deep?'width:'+mapW+'px;height:'+mapH+'px;left:0;top:0':'width:'+2*r+'px;height:'+2*r+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
  }
  function land(fetch=false){
+  map.style.setProperty('--lens',Math.max(0,Math.min(1,(r/rest()-1)/.3)).toFixed(3));
   if(!paintLand)return false;
   if(paintLand(mapW,mapH,cx,cy,r,lon,lat,Math.min(2,Math.max(1,devicePixelRatio*scale)),fetch))return true;
   paintLand=null;landCanvas.remove();return false;
@@ -480,6 +488,7 @@ void main(){
   $('.expand').title=full?t('Close'):t('Full map');
   $('.expand').setAttribute('aria-pressed',full);
   mapW=map.clientWidth;mapH=map.clientHeight;
+  map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',rest()+'px');
  }
  const camera=()=>({center:[lon,lat],zoom:rad,projection:'globe',renderer:'atlas'});
  const remember=()=>history.replaceState({...history.state,camera:camera(),credit:current()?.f.id,search:searchText,tab:searchTab},'',location.href);
@@ -562,11 +571,21 @@ void main(){
  const gap=()=>{const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])};
  map.onpointerdown=e=>{
   if(e.button!==0||e.target.closest('a,button'))return;
+  if(mode==='collection'&&task==='draw'&&!roam){
+   const q=proj.invert(xy(e));if(!q||!Number.isFinite(q[0]))return;
+   if(tween){cancelZoom();draw()}
+   map.setPointerCapture(e.pointerId);inking=e.pointerId;trail=[q];paintTrail();return;
+  }
   if(tween){cancelZoom();draw();remember()}
   clearTimeout(timer);pointers.set(e.pointerId,xy(e));map.setPointerCapture(e.pointerId);
   if(pointers.size===2){pinch=gap();drag=null}else drag={start:xy(e),lon,lat};
  };
  map.onpointermove=e=>{
+  if(inking===e.pointerId){
+   const at=xy(e),q=Math.hypot(at[0]-cx,at[1]-cy)<Math.min(r,rest())-2?proj.invert(at):null;
+   if(q&&Number.isFinite(q[0])){trail.push(q);paintTrail()}
+   return;
+  }
   if(!pointers.has(e.pointerId))return;
   const [x,y]=xy(e);pointers.set(e.pointerId,[x,y]);
   if(pointers.size===2){const next=gap();zoom(next/(pinch||next));pinch=next;return}
@@ -574,6 +593,7 @@ void main(){
   stop();lon=drag.lon-(x-drag.start[0])*65/r;lat=Math.max(-85,Math.min(85,drag.lat+(y-drag.start[1])*65/r));move();
  };
  map.onlostpointercapture=e=>{
+  if(inking===e.pointerId){inking=null;finishLine();return}
   if(!pointers.delete(e.pointerId))return;
   drag=null;pinch=0;if(!tween)move(true);schedule();
  };
@@ -771,34 +791,186 @@ void main(){
   }
   more();
  }
- function connections(){
-  drawer.replaceChildren();
-  const top=make('div');top.className='drawerTop';top.append(make('h2',t('Connect')),button('×',back,'close'));drawer.append(top);
-  const c=store.current(),items=c.items.map(x=>byID.get(x.id)).filter(Boolean);
-  drawer.append(make('p',t('Cited films')+' · '+items.length));
-  const list=make('div');list.className='results';drawer.append(list);
-  for(const f of items){
-   const a=link('',filmURL(f,c.pins[f.id]||refs(f)[0]?.id));thumbnail(a,f);
-   const label=make('span',f.title);label.append(make('small',[f.maker,landName(c.pins[f.id]||refs(f)[0]?.id)].filter(Boolean).join(' · ')));a.append(label);list.append(a);
+ function gatherCited(){
+  citedGroups=new Map();
+  if(mode!=='collection')return;
+  const c=store.current();
+  for(const x of c.items){
+   const f=byID.get(x.id),id=f&&(c.pins[x.id]||refs(f)[0]?.id);if(!id)continue;
+   if(!citedGroups.has(id))citedGroups.set(id,[]);
+   citedGroups.get(id).push(f);
   }
-  const actions=make('div');actions.className='row';
-  actions.append(link('+ '+t('Search'),'?menu=find'));
-  if(items.length)actions.append(button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):'Could not save'}));
-  drawer.append(actions);
+ }
+ const refresh=()=>{gatherCited();tally();connections();layout()};
+ const leave=()=>{task='';trail=null;crossed=[];roam=false;playFilm=null;primary='';connections();layout()};
+ const head=(title,label,fn)=>{const top=make('div');top.className='drawerTop';top.append(make('h2',title),button(label,fn,label==='×'?'close':'done'));drawer.append(top)};
+ const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
+ const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
+ const number=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||String(n);
+ const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+ const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
+ // Choose by theme: rows of stills under each theme's name, and a tray of the films chosen.
+ function themeRows(){
+  head('Choose by theme','Done',leave);
+  const fams=ATLAS_THEMES_1103.families;if(!fams[family])family=Object.keys(fams)[0];
+  const box=make('div');drawer.append(box);
+  const mark=f=>{for(const b of drawer.querySelectorAll('.strip button'))if(b.dataset.id===f.id)b.setAttribute('aria-pressed',picked.includes(f))};
+  const toggle=f=>{picked=picked.includes(f)?picked.filter(x=>x!==f):[...picked,f];mark(f);tray()};
+  const cite=join=>{
+   const done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));let ties=0;
+   if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length&&editor.globeConnect(done[i-1].id,done[i].id,'shares '+s.join(' · ')))ties++}
+   note=plural(done.length,'film')+' cited'+(join?', '+plural(ties,'connection'):'')+'.';picked=[];task='';refresh();
+  };
+  function tray(){
+   box.replaceChildren();
+   if(picked.length){const tr=make('div');tr.className='tray';for(const f of picked){const b=shot(button('',()=>toggle(f)),f);b.setAttribute('aria-label','Leave out '+f.title);tr.append(b)}box.append(tr)}
+   const s=picked.length>1?data(picked[0]).meta.t.filter(v=>picked.every(f=>data(f).meta.t.includes(v))):[];
+   box.append(make('p',!picked.length?'Press a film to choose it.':picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?(picked.length===2?'Both share ':'All '+number(picked.length)+' share ')+s.join(' · ')+'.':'These '+number(picked.length)+' share no one theme.'));
+   if(!picked.length)return;
+   const d=make('div');d.className='ways';
+   d.append(button(picked.length===1?'Cite this film':'Cite '+picked.length+' films',()=>cite(false)));
+   if(picked.length>1)d.append(button('Cite and connect in this order',()=>cite(true)));
+   d.append(button('Clear',()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
+  }
+  tray();
+  const tabs=make('div');tabs.className='tabs';
+  for(const g of Object.keys(fams)){const b=button(t(AtlasI18n.family(g)),()=>{family=g;connections()});b.setAttribute('aria-pressed',g===family);tabs.append(b)}
+  drawer.append(tabs);
+  for(const theme of fams[family]){
+   const pool=(index.byTheme.get(theme)||[]).map(f=>byID.get(f.id)).filter(f=>f&&refs(f).length&&imageFor(f));
+   if(!pool.length)continue;
+   const own=pool.filter(f=>!/^https?:/i.test(imageFor(f))),shown=[...own,...pool.filter(f=>!own.includes(f))].slice(0,12);
+   const h=make('h3',theme);h.append(make('small',String(pool.length)));drawer.append(h);
+   const strip=make('div');strip.className='strip';
+   for(const f of shown){const b=shot(button('',()=>toggle(f)),f);b.dataset.id=f.id;b.setAttribute('aria-label',f.title+' · '+f.maker);b.setAttribute('aria-pressed',picked.includes(f));strip.append(b)}
+   drawer.append(strip);
+  }
+ }
+ // Draw: a line across the globe gathers the lands it crosses, in the line's order.
+ function paintTrail(){
+  const ties=$('.ties');ties.querySelector('.trail')?.remove();
+  if(!trail||trail.length<2||mode!=='collection')return;
+  const pts=trail.filter(q=>d3.geoDistance([lon,lat],q)<Math.PI/2).map(q=>proj(q));if(pts.length<2)return;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');line.setAttribute('class','trail');
+  line.setAttribute('d','M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L'));ties.append(line);
+ }
+ function finishLine(){
+  const pts=(trail||[]).map(q=>proj(q));
+  if(pts.length<2){trail=null;paintTrail();return}
+  const hits=[];
+  for(const p of places){
+   const fs=groups.get(p.id);if(!fs?.length||d3.geoDistance([lon,lat],p.coord)>=Math.PI/2)continue;
+   const [x,y]=proj(p.coord);let near=1e9,along=0,run=0;
+   for(let i=1;i<pts.length;i++){
+    const [ax,ay]=pts[i-1],dx=pts[i][0]-ax,dy=pts[i][1]-ay,len=Math.hypot(dx,dy)||1e-6;
+    const u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(len*len))),d=Math.hypot(x-ax-u*dx,y-ay-u*dy);
+    if(d<near){near=d;along=run+u*len}
+    run+=len;
+   }
+   if(near<=28)hits.push({id:p.id,along,at:0,out:false,films:[...fs].sort((a,b)=>Number(!!imageFor(b))-Number(!!imageFor(a)))});
+  }
+  crossed=hits.sort((a,b)=>a.along-b.along).slice(0,120);task='result';connections();layout();
+ }
+ function lineTask(){
+  head('Draw','×',leave);
+  const again=()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()};
+  if(task==='draw'){
+   drawer.append(make('p','Draw across the globe.'));
+   const mv=button('Move the globe',()=>{roam=!roam;connections()});mv.setAttribute('aria-pressed',roam);
+   row(mv,button('Cancel',leave));return;
+  }
+  const kept=crossed.filter(h=>!h.out),total=new Set(kept.flatMap(h=>h.films.map(f=>f.id))).size;
+  drawer.append(make('p',kept.length?'Your line crossed '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':'Your line crossed no films.'));
+  if(kept.length){
+   const grid=make('div');grid.className='crossed';
+   for(const h of kept){
+    const cell=make('div'),f=h.films[h.at];
+    const b=shot(button('',()=>{h.at=(h.at+1)%h.films.length;connections()}),f);b.setAttribute('aria-label',f.title+' · '+landName(h.id)+(h.films.length>1?' · next film':''));
+    const x=button('×',()=>{h.out=true;connections()},'remove');x.setAttribute('aria-label','Leave out '+landName(h.id));
+    const cap=make('small');name(cap,landName(h.id));cell.append(b,cap,x);grid.append(cell);
+   }
+   drawer.append(grid);
+   const add=(take,join)=>{
+    const done=take.filter(([f,id])=>editor.globeCollect(f,id)).map(([f])=>f);let ties=0;
+    if(join)for(let i=1;i<done.length;i++)if(editor.globeConnect(done[i-1].id,done[i].id,'along a line'))ties++;
+    note=plural(done.length,'film')+' added'+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();
+   };
+   const first=button(kept.length===1?'Add this film':'Add these '+kept.length+' films, connected in the order of your line',()=>add(kept.map(h=>[h.films[h.at],h.id]),true),'filled');
+   const d=row(first);
+   if(total>kept.length&&total<=80)d.append(button('Add all '+total+' films, not connected',()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
+  }
+  row(button('Draw again',again),button('Cancel',leave));
+ }
+ // Play: the program's films one at a time, each on its land.
+ function program(){
+  const c=store.current(),list=(store.activeThread()?.items||[]).map(id=>byID.get(id)).filter(Boolean);
+  if(list.length<2){task='';playFilm=null;primary='';return connections()}
+  playAt=(playAt+list.length)%list.length;
+  const f=list[playAt],id=c.pins[f.id]||refs(f)[0]?.id||'',{meta,watch,description}=data(f);
+  playFilm=f;primary=id;
+  const step=n=>{playAt+=n;connections();layout()};
+  const top=make('div');top.className='playing';
+  top.append(make('span',t('Playing')+' · '+(playAt+1)+' '+t('of')+' '+list.length),button('End',leave));drawer.append(top);
+  const pic=make('div');pic.className='shot';thumbnail(pic,f);drawer.append(pic);
+  const h=make('h2',f.title);h.className='film';drawer.append(h);
+  drawer.append(make('p',[f.maker,description].filter(Boolean).join(' · ')));
+  if(id){const l=make('p');l.className='place';name(l,landName(id));drawer.append(l)}
+  if(meta.t.length)drawer.append(Object.assign(make('p',meta.t.join(' · ')),{className:'note'}));
+  for(const edge of c.links){
+   const other=edge.source===f.id?edge.target:edge.target===f.id?edge.source:'',o=byID.get(other);
+   if(o)drawer.append(Object.assign(make('p',(edge.source===f.id?'→ ':'← ')+o.title+' · '+edge.label),{className:'tie'}));
+  }
+  const prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');
+  const bar=row(prev,next);bar.classList.add('steps');
+  if(watch){const w=external(watch.title.replace(/^Watch/,t('Watch')),watch.url);bar.prepend(w)}
+  if(id)fit(id);
+ }
+ function connections(){
+  const keep=drawer.dataset.task===task?drawer.scrollTop:0;
+  drawer.replaceChildren();drawer.dataset.task=task;
+  frame.classList.toggle('drawing',task==='draw'&&!roam);
+  if(task==='theme'){themeRows();drawer.scrollTop=keep;return}
+  if(task==='draw'||task==='result'){lineTask();drawer.scrollTop=keep;return}
+  if(task==='play'){program();return}
+  head(t('Connect'),'×',back);
+  const c=store.current(),items=c.items.map(x=>byID.get(x.id)).filter(Boolean);
+  if(items.length<2)drawer.append(Object.assign(make('p',items.length?'Add a second film.':'How can films encounter each other?'),{className:'lede'}));
+  drawer.append(Object.assign(make('p','Add a film'),{className:'label'}));
+  row(link(t('Search'),'?menu=find'),button('Choose by theme',()=>{task='theme';connections()}),button('Draw',()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
+  if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
+  if(items.length){
+   drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
+   const list=make('div');list.className='results';drawer.append(list);
+   for(const f of items){
+    const id=c.pins[f.id]||refs(f)[0]?.id,line=make('div');line.className='cited';
+    const a=link('',filmURL(f,id));thumbnail(a,f);
+    const label=make('span',f.title);label.append(make('small',[f.maker,landName(id)].filter(Boolean).join(' · ')));a.append(label);
+    const x=button('×',()=>{store.remove(f.id);note='';armed=false;refresh()},'remove');x.setAttribute('aria-label','Remove '+f.title);x.title='Remove';
+    line.append(a,x);list.append(line);
+   }
+   const tools=row();
+   if(items.length>1)tools.append(button('Play',()=>{task='play';playAt=0;connections();layout()}));
+   tools.append(button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):'Could not save'}));
+   if(armed)tools.append(make('span','Clear every film and connection?'),button('Yes, clear',()=>{armed=false;note='';store.clear();refresh()}),button('No',()=>{armed=false;connections()}));
+   else tools.append(button('Clear',()=>{armed=true;connections()}));
+  }
   if(items.length>1){
    const form=make('form'),label=make('input');label.placeholder=t('Connection');label.maxLength=200;label.setAttribute('aria-label',t('Connection'));
    const pick=i=>{const s=make('select');s.setAttribute('aria-label',t('Films')+' '+(i+1));for(const f of items)s.add(new Option(f.title,f.id));s.selectedIndex=i;return s};
-   const a=pick(0),b=pick(1),save=make('button',t('Connect')+' →'),msg=make('small');
+   const a=pick(items.length-2),b=pick(items.length-1),save=make('button',t('Connect')+' →'),msg=make('small');
    form.append(a,b,label,save,msg);drawer.append(form);
    // A reason is not asked for at first: the themes two films share stand in for it.
-   const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?data(x).meta.t.filter(v=>data(y).meta.t.includes(v)):[]};
-   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):t('Connection')};
+   const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?shares(x,y):[]};
+   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):'Say how they meet'};
    a.onchange=b.onchange=hint;hint();
-   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=a.value===b.value?'Choose two different films.':'Say how they meet.';return}connections();layout()};
+   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=a.value===b.value?'Choose two different films.':'Say how they meet.';return}note='';refresh()};
   }
   for(const edge of c.links){
-   const a=byID.get(edge.source),b=byID.get(edge.target);if(a&&b)drawer.append(make('p',a.title+' → '+b.title+' · '+edge.label));
+   const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b)continue;
+   const p=make('p',a.title+' → '+b.title+' · '+edge.label);p.className='tie';
+   const x=button('×',()=>{store.removeLink(edge.id);refresh()},'remove');x.setAttribute('aria-label','Remove this connection');x.title='Remove';p.append(x);drawer.append(p);
   }
+  drawer.scrollTop=keep;
  }
  function filters(){
   const top=make('div');top.className='drawerTop';top.append(make('h2',t('Filters')),button('×',back,'close'));drawer.append(top);
@@ -869,15 +1041,8 @@ void main(){
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  citedGroups=new Map();
-  if(mode==='collection'){
-   const c=store.current();
-   for(const x of c.items){
-    const f=byID.get(x.id),id=f&&(c.pins[x.id]||refs(f)[0]?.id);if(!id)continue;
-    if(!citedGroups.has(id))citedGroups.set(id,[]);
-    citedGroups.get(id).push(f);
-   }
-  }
+  task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';
+  gatherCited();
   frame.classList.toggle('connect',mode==='collection');
   initial=!term&&!scope&&!lid&&!mid&&!fid;
   if(initial)films=featured;
@@ -934,10 +1099,11 @@ void main(){
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape'){
    e.stopImmediatePropagation();const b=$('[aria-expanded=true]');
-   if(b){popup();b.focus()}else if(mode||detail||full)back();return;
+   if(b){popup();b.focus()}else if(mode==='collection'&&task)leave();else if(mode||detail||full)back();return;
   }
   if(['INPUT','SELECT','TEXTAREA'].includes(root.activeElement?.tagName))return;
   if(e.key==='/'){e.preventDefault();e.stopImmediatePropagation();navigate('?menu=find');return}
+  if(mode==='collection'&&task==='play'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();playAt+=e.key==='ArrowLeft'?-1:1;connections();layout();return}
   if(!mode&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();select(selected+(e.key==='ArrowLeft'?-1:1),true)}
  }
  for(const [i,{f}] of featured.entries()){
