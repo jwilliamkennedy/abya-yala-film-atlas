@@ -142,7 +142,7 @@ void main(){
   gl.attachShader(tprog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   gl.attachShader(tprog,sh(gl.FRAGMENT_SHADER,`precision highp float;
 uniform sampler2D raster;uniform sampler2D tile;uniform vec2 centre;uniform vec2 camera;uniform float radius;
-uniform vec3 box;uniform float blend;uniform vec4 grade;uniform float lift;
+uniform vec3 box;uniform vec4 grade;uniform float lift;
 const float PI=3.141592653589793;
 void main(){
  vec2 xy=(gl_FragCoord.xy-centre)/radius;float rr=dot(xy,xy);
@@ -154,16 +154,21 @@ void main(){
  float my=0.5-log(tan(PI/4.0+clamp(lat,-1.4835,1.4835)/2.0))/(2.0*PI);
  vec2 uv=(vec2(mx,my)-box.xy)/box.z;
  if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)discard;
- float a=smoothstep(0.3,0.7,texture2D(raster,vec2(mx,clamp(0.5-lat/PI,0.0,1.0))).a)*blend;
+ vec2 q=vec2(mx,clamp(0.5-lat/PI,0.0,1.0)),d=vec2(1.6/4096.0,1.6/2048.0);
+ float a0=texture2D(raster,q).a,a1=texture2D(raster,q+d).a,a2=texture2D(raster,q-d).a,a3=texture2D(raster,q+vec2(d.x,-d.y)).a,a4=texture2D(raster,q+vec2(-d.x,d.y)).a;
+ float inland=smoothstep(0.55,0.95,min(a0,min(min(a1,a2),min(a3,a4))));
+ float near=smoothstep(0.02,0.3,max(a0,max(max(a1,a2),max(a3,a4))));
  vec3 c=texture2D(tile,uv).rgb;
+ // Near the shore the tile's own water draws the coastline, finer than the picture's edge.
+ float a=mix(near*(1.0-smoothstep(0.03,0.1,c.b-c.r)),1.0,inland);
  c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,grade.w)*grade.rgb+lift;
  c=mix(clamp(c,0.0,1.0),vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*0.55);
  gl_FragColor=vec4(c*a,a);
 }`));
   gl.bindAttribLocation(tprog,at,'a');gl.linkProgram(tprog);if(!gl.getProgramParameter(tprog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(tprog));
-  const tu={};for(const k of ['centre','camera','radius','box','blend','grade','lift','raster','tile'])tu[k]=gl.getUniformLocation(tprog,k);
+  const tu={};for(const k of ['centre','camera','radius','box','grade','lift','raster','tile'])tu[k]=gl.getUniformLocation(tprog,k);
   gl.useProgram(tprog);gl.uniform1i(tu.raster,0);gl.uniform1i(tu.tile,1);gl.useProgram(prog);
-  const tiles=new Map(),look={grade:[1,1,1,1],lift:0};
+  const tiles=new Map(),look={grade:[.9,.88,.84,.92],lift:.2};
   let lost=false,notify=null;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
   function request(key){
    const img=new Image(),entry={state:'loading',tex:null};tiles.set(key,entry);
@@ -218,9 +223,9 @@ void main(){
     if(fetch&&!tiles.has(key))request(key);
    }
    if(order.size){
-    gl.useProgram(tprog);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);
+    gl.useProgram(tprog);gl.enable(gl.BLEND);gl.blendColor(0,0,0,blend);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);gl.enable(gl.SCISSOR_TEST);
     gl.uniform2f(tu.centre,x*k,(H-y)*k);gl.uniform1f(tu.radius,rr*k);gl.uniform2f(tu.camera,lo*Math.PI/180,la*Math.PI/180);
-    gl.uniform1f(tu.blend,blend);gl.uniform4fv(tu.grade,look.grade);gl.uniform1f(tu.lift,look.lift);
+    gl.uniform4fv(tu.grade,look.grade);gl.uniform1f(tu.lift,look.lift);
     gl.activeTexture(gl.TEXTURE1);
     for(const o of [...order.values()].sort((p,q)=>p.z-q.z)){
      const n=2**o.z,pad=52,x0=Math.max(0,o.bb[0]-pad),y0=Math.max(0,o.bb[1]-pad),x1=Math.min(W,o.bb[2]+pad),y1=Math.min(H,o.bb[3]+pad);
@@ -236,7 +241,7 @@ void main(){
   paint.onTile=fn=>{notify=fn};paint.look=look;
   return paint;
  }
- const landCanvas=make('canvas');landCanvas.className='land';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
+ const landCanvas=make('canvas');landCanvas.className='terra';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
  let paintLand=null,mapW=920,mapH=804;
  try{paintLand=landPainter(landCanvas)}catch(error){console.warn('Atlas land painter unavailable',error)}
  if(!paintLand)landCanvas.remove();
