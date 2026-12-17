@@ -134,8 +134,11 @@ article.details h1{margin-top:10px}
 .scope{align-items:baseline;gap:16px}
 .scope .return{min-width:120px}
 
-/* Connect greys the Earth. */
-.frame.connect .sphere{filter:grayscale(1) brightness(1.06) contrast(.94)}
+/* Connect greys the Earth: a daylight grey, with the names in ink. */
+.frame.connect .sphere{background:#727272;filter:grayscale(1) brightness(2.2) contrast(.7)}
+.frame.connect .labels{color:#1c2940}
+.frame.connect .labels>*{text-shadow:0 0 4px #f4f5f6,0 0 2px #f4f5f6}
+.frame.connect .ties{stroke:#b9770e}
 /* A close view fades at its sides instead of ending on a hard edge. */
 .frame.close .map{-webkit-mask-composite:source-in;mask-composite:intersect;mask-image:linear-gradient(transparent,#000 56px),linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 /* The film's light stays a tint on the water. */
