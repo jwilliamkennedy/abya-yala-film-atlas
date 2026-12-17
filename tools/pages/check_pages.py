@@ -1,6 +1,6 @@
 """Check the beta before it is pushed: every kind of page loads without a script error, and the header (brand,
-menu, More, language) sits in the same place on every page at desktop, laptop and phone widths. At 901px and wider the left rail
-(assets/rail-20261121.js) takes the header's place, so there the rail must be present, in the same place, with the same items.
+menu, More, language) sits in the same place on every page at desktop, laptop and phone widths. At 901px and wider the desktop navigation
+(assets/rail-20261121.js) takes the header's place, so there the navigation must be present, in the same place, with the same items.
 Exits 1 with the differences if not. Needs the beta served locally (as for dump.py).
 usage: python3 tools/pages/check_pages.py http://127.0.0.1:8765/beta/ [chromium path]"""
 import sys, asyncio
@@ -17,6 +17,7 @@ JS = '''() => { const r = s => { const e = document.querySelector(s); if (!e) re
            items: [...document.querySelectorAll('header nav.primary > a, header nav.primary > button')].filter(e=>!e.getAttribute('href')?.endsWith('?constellate=1')).map(e => e.textContent.trim()).join('|'),
            total: (()=>{ const l=document.querySelector('.atlas-ledger b'); if(l) return l.textContent.trim();
              const m=/([0-9,]+) films on the public map|of ([0-9,]+) films tagged/.exec(document.querySelector('p.who')?.textContent||''); return m?(m[1]||m[2]):''; })(),
+           publicBar: document.documentElement.hasAttribute('data-masthead'),
            rail: r('#atlas-rail .rail-item[data-rail="map"]'),
            railItems: [...document.querySelectorAll('#atlas-rail .rail-item .full')].map(e => e.textContent.trim()).join('|') }; }'''
 
@@ -58,7 +59,14 @@ async def main(base, chrome=None):
                 if not got['nav'] or not got['more']:
                     problems.append(f'{w}px {page}: header menu missing'); continue
                 if w >= 901 and not got['rail']:
-                    problems.append(f'{w}px {page}: left rail missing'); continue
+                    problems.append(f'{w}px {page}: desktop menu missing'); continue
+                if w >= 901:
+                    if not 0 < got['rail'][0] < w or not 0 < got['rail'][1] < h:
+                        problems.append(f'{w}px {page}: Atlas menu outside viewport')
+                    if page=='flat.html':
+                        continue  # Explicit legacy workspace keeps its own rail.
+                    if not got['publicBar'] or 'Atlas|Watch|Connect|About' not in got['railItems']:
+                        problems.append(f'{w}px {page}: missing desktop navigation')
                 if ref is None:
                     ref = (page, got); continue
                 if w >= 901:

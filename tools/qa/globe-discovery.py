@@ -25,7 +25,7 @@ async def check(browser,name,viewport):
     assert await page.evaluate("window.AtlasRoute?.globe && new URL(window.AtlasRoute.canonical).search==='' && new URL(window.AtlasRoute.canonical).hash===''"), "Clean beta entry did not select globe"
     if viewport["width"] >= 901:
         # The clean desktop route opens on the featured films. Verify that
-        # composition, then follow its menu to exercise the native map below.
+        # composition and zoom before testing the explicit native map route.
         home=page.locator("#atlas-home")
         await home.wait_for(state="visible",timeout=60000)
         assert await home.locator(".labels button").count()==7
@@ -38,14 +38,26 @@ async def check(browser,name,viewport):
         disc=await home.locator(".sphere").bounding_box()
         assert photo and disc and photo["x"]>disc["x"]+disc["width"],(photo,disc)
         assert abs(photo["x"]-940)<2 and abs(photo["width"]-436)<2,photo
-        await home.locator(".labels button").nth(2).click()
+        area=await home.locator(".map").bounding_box()
+        for k,d in [('x','width'),('y','height')]:
+            assert abs(area[k]+area[d]/2-disc[k]-disc[d]/2)<2
+        await home.locator('.labels button[aria-label*="Lake"]').click()
         await home.locator("h1").filter(has_text="Lake").wait_for()
         assert await home.locator(".labels img").get_attribute("src")==await home.locator(".picture img").get_attribute("src")
         assert await home.locator(".labels button[aria-pressed=true]").count()==1
         await home.locator(".reset").click()
+        await home.locator(".plus").click()
+        await home.locator(".labels .preview").first.wait_for()
+        assert await home.locator(".labels img").count()>1
+        await home.locator(".labels .preview").first.click()
+        assert "film=" in page.url and "land=" in page.url and await home.is_visible()
         await home.locator(".menu").click()
-        async with page.expect_navigation(wait_until="domcontentloaded",timeout=90000):
-            await home.locator('#pages a[href="?globe=1"]').click()
+        await home.locator('#pages a[href="?map=full"]').click()
+        expanded=await home.locator(".sphere").bounding_box()
+        assert abs(expanded["x"]+expanded["width"]/2-viewport["width"]/2)<2
+        await home.locator(".expand").click()
+        assert await home.locator("article").is_visible()
+        await page.goto(BASE+"?globe=1",wait_until="domcontentloaded",timeout=90000)
         assert await home.count()==0
     # Measure the map plate before the delayed native renderer can reveal it.
     plate=await page.locator("#atlas-globe-stage").bounding_box()

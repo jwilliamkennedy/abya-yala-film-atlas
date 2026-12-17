@@ -34,11 +34,27 @@ async def main():
             if not suffix:
                 home=page.locator("#atlas-home")
                 await home.wait_for(state="visible")
-                async with page.expect_navigation(wait_until="domcontentloaded"):
-                    await home.locator(".search").click()
+                await home.locator(".search").click()
+                search=home.locator('input[type="search"]')
+                assert await search.is_visible() and page.url==BASE+"?menu=find"
+                await search.fill("Xun Sero")
+                await page.wait_for_url("**/*q=Xun+Sero")
+                await home.locator(".results a").filter(has_text="Mamá").first.click()
+                assert "film=" in page.url and await home.locator("h1").inner_text()=="Mamá"
+                await home.locator(".themes a").first.click()
+                assert "themes=" in page.url and await home.locator("article").is_visible()
+                await page.go_back()
+                await home.locator("h1").filter(has_text="Mamá").wait_for()
+                await page.reload(wait_until="domcontentloaded")
                 await page.wait_for_function(READY,timeout=90000)
-                assert await page.locator("#globe-search").is_visible()
-                assert page.url==BASE+"?menu=find"
+                assert await home.locator("h1").inner_text()=="Mamá"
+                await home.locator(".maker").click()
+                assert "maker=" in page.url and await home.is_visible()
+                await home.locator(".land").click()
+                assert "land=" in page.url and await home.is_visible()
+                await home.locator('nav a[href="?menu=collection"]').click()
+                assert await home.locator(".drawer").is_visible()
+                assert await page.locator("#atlas-rotational-globe").count()==0
                 # Also retain the original check for the detailed globe's own
                 # search control and canonical address.
                 await page.goto(BASE+"?globe=1",wait_until="domcontentloaded",timeout=90000)
@@ -76,7 +92,7 @@ async def main():
         print("LOCAL_COLLECTION_RELOAD",local,flush=True)
         await page.goto(BASE+"?menu=find",wait_until="domcontentloaded",timeout=90000)
         await page.wait_for_function(READY,timeout=90000)
-        assert await page.locator("#globe-search").is_visible()
+        assert await page.locator('#atlas-home input[type="search"]').is_visible()
         print("PUBLIC_FIND_LINK",page.url,flush=True)
         # Watch returns only to the public globe, and preserves supported
         # state even when there was no camera snapshot.

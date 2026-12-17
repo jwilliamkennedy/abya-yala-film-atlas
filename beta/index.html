@@ -7,14 +7,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta/assets/og-atlas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/icon-1107.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/maplibre/maplibre-gl.css"><link rel="stylesheet" href="atlas.css?v=16">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
 <script>
+// Ordinary desktop catalogue URLs share a single globe and navigation.
 if(window.AtlasRoute?.globe && matchMedia('(min-width:901px)').matches &&
- !location.hash && !/[?&](opening|guide|weave|globe|q|theme|atlas-do)=/.test(location.search) &&
- !new URL(AtlasRoute.canonical).search) {
+ !/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search) &&
+ !location.hash.startsWith('#weave=')) {
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=1','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=3','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
- setTimeout(()=>{if(document.documentElement.dataset.atlasHome==='pending')delete document.documentElement.dataset.atlasHome},12000);
 }
 </script>
 <style>
@@ -113,8 +113,8 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=2"></script>
-<script defer src="assets/globe.js?v=138-home"></script>
+<script defer src="assets/home.js?v=3"></script>
+<script defer src="assets/globe.js?v=139-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=4-flight"></script>
 <script defer src="assets/atlas-new.js?v=1"></script>
@@ -129,7 +129,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=1">
+ <link rel="stylesheet" href="assets/home.css?v=3">
  <div class="frame">
   <div class="bar">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
@@ -144,12 +144,15 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></button>
   </div>
   <div id="pages" class="popup" hidden>
-   <a href="?globe=1" data-text="Full map">Full map</a>
+   <a href="?map=full" data-text="Full map">Full map</a>
    <a href="?menu=find" data-text="Search">Search</a>
+   <a href="?menu=more" data-text="Filters">Filters</a>
    <a href="languages.html" data-text="Languages">Languages</a>
    <a href="themes.html" data-text="Themes">Themes</a>
    <a href="timeline.html" data-text="Timeline">Timeline</a>
    <a href="screening.html" data-text="Saved">Saved</a>
+   <a href="resources.html" data-text="Resources">Resources</a>
+   <a href="data.html" data-text="Data and CARE">Data and CARE</a>
    <a href="corrections.html" data-text="Suggest a correction">Suggest a correction</a>
   </div>
   <div class="map" role="region" aria-label="Atlas">
@@ -157,6 +160,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
     <div class="water"></div>
     <canvas></canvas>
    </div>
+   <svg class="ties" aria-hidden="true"></svg>
    <div class="labels"></div>
   </div>
   <button class="filter" aria-expanded="false" aria-controls="families">
@@ -168,10 +172,13 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <a href="map-sources.html" data-text="Map sources">Map sources</a>
    <button class="reset" data-text="Reset">Reset</button>
    <button class="minus" aria-label="Zoom out">−</button><button class="plus" aria-label="Zoom in">+</button>
+   <button class="expand" aria-label="Full map" title="Full map"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
   </div>
+  <section class="drawer" hidden aria-label="Atlas"></section>
   <article>
+   <div class="scope" hidden></div>
    <a class="picture"><img alt=""></a>
-   <div class="ticks"></div>
+   <div class="ticks"></div><div class="reel" hidden></div>
    <h1><a></a></h1>
    <div class="row"><a class="maker"></a><span class="meta"></span></div>
    <div class="themes"><span data-text="Themes">Themes</span></div>
@@ -180,6 +187,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <div class="source"><span data-text="Source">Source</span>: <a target="_blank" rel="noopener"></a></div>
    <div class="row actions"><a class="watch" target="_blank" rel="noopener"></a><button class="cite"></button></div>
    <div class="player"><button class="prev" aria-label="Previous film"></button><button class="play"></button><button class="next" aria-label="Next film"></button></div>
+   <section class="facts" hidden></section>
   </article>
  </div>
 </template>

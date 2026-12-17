@@ -130,19 +130,60 @@ function sync(){
 
 function setT(sel,v){const e=nav&&$(sel,nav);if(e&&e.textContent!==String(v))e.textContent=v;}
 
+/* Secondary desktop pages use the same masthead as the public Atlas.
+   Keep the page-specific content, language control and phone header. */
+function masthead(){
+ root.dataset.masthead='true';
+ nav=document.createElement('nav');nav.id='atlas-rail';nav.setAttribute('aria-label','Atlas');
+ const row=([k,title,,href])=>{
+  const a=document.createElement('a');a.className='rail-item';a.dataset.rail=k;a.href=HOME+href;
+  const label=document.createElement('span');label.className='full';label.textContent=title;a.append(label);
+  if(k===current())a.setAttribute('aria-current','page');
+  return a;
+ };
+ const item=k=>row(MENU.find(m=>m[0]===k));
+ const brand=document.createElement('a');brand.href=HOME;brand.className='mast-title';brand.innerHTML='Indigenous Cinema <em>Atlas</em>';
+ const search=document.createElement('a');search.href=findURL();search.setAttribute('aria-label','Search');search.innerHTML=svg('search');search.className='mast-search';
+ const lang=document.createElement('label');lang.className='mast-language';
+ const code=document.createElement('span');lang.append(code);
+ const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
+ toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
+ menu.append(row(['full','Full map','','?map=full']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
+ nav.append(brand,item('map'),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
+ document.body.prepend(nav);
+ const update=()=>{
+  if(!root.dataset.masthead)return;
+  adopt($('body>header #ui-lang'),lang);adopt($('body>header .ui-theme-toggle'),menu);
+  const value=($('#ui-lang',lang)?.value||root.lang||'en').slice(0,2).toUpperCase();
+  lang.hidden=!$('#ui-lang',lang);if(code.textContent!==value)code.textContent=value;
+ };
+ update();
+ const observer=new MutationObserver(update),header=$('body>header');
+ if(header)observer.observe(header,{childList:true,subtree:true});
+ observer.observe(root,{attributes:true,attributeFilter:['lang']});
+ nav.addEventListener('change',update);
+ document.addEventListener('click',e=>{if(!more.contains(e.target))more.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;toggle.focus()}});
+}
+
 function mount(){
+ if(!onMap){
+  root.dataset.rail='top';root.dataset.masthead='true';
+  if(!nav)masthead();else {adopt($('body>header #ui-lang'),$('.mast-language',nav));adopt($('body>header .ui-theme-toggle'),$('details div',nav));}
+  return;
+ }
  if(!nav)build();
  root.dataset.rail=wanted();adoptControls();counts();listCount();sync();
 }
-function unmount(){delete root.dataset.rail;restore();zoomHome();}
+function unmount(){delete root.dataset.masthead;delete root.dataset.rail;restore();zoomHome();}
 function refresh(){if(wide.matches)mount();else unmount();}
 
 function start(){
  refresh();
  wide.addEventListener('change',()=>{refresh();dispatchEvent(new Event('resize'));});
- addEventListener('resize',()=>{if(root.dataset.rail&&!store.get('atlas-rail')){const w=wanted();if(w!==root.dataset.rail){root.dataset.rail=w;sync();}}setTimeout(zoomHome,60);});
+ addEventListener('resize',()=>{if(onMap&&root.dataset.rail&&!store.get('atlas-rail')){const w=wanted();if(w!==root.dataset.rail){root.dataset.rail=w;sync();}}setTimeout(zoomHome,60);});
  /* controls the page adds or moves after load, and state the map changes without a new page */
- let raf=0;const later=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!root.dataset.rail)return;adoptControls();counts();listCount();sync();});};
+ let raf=0;const later=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!root.dataset.rail||!onMap)return;adoptControls();counts();listCount();sync();});};
  const mo=new MutationObserver(later);
  const header=$('body>header');if(header)mo.observe(header,{subtree:true,childList:true,characterData:true});
  ['.map-toolbar','.view-switch','#result-count'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']});});
