@@ -135,20 +135,113 @@ void main(){
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);src.width=0;
   const u={};for(const k of ['centre','camera','radius'])u[k]=gl.getUniformLocation(prog,k);
-  let lost=false;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
-  return (W,H,x,y,rr,lo,la,k)=>{
+  // Closer in, NASA's Blue Marble tiles (the imagery the Atlas already credits on Map sources)
+  // are laid over the picture, so the land stays sharp as far as the zoom goes.
+  const TILES='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/';
+  const tprog=gl.createProgram();
+  gl.attachShader(tprog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(tprog,sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform sampler2D raster;uniform sampler2D tile;uniform vec2 centre;uniform vec2 camera;uniform float radius;
+uniform vec3 box;uniform float blend;uniform vec4 grade;uniform float lift;
+const float PI=3.141592653589793;
+void main(){
+ vec2 xy=(gl_FragCoord.xy-centre)/radius;float rr=dot(xy,xy);
+ if(rr>1.0)discard;
+ float z=sqrt(1.0-rr),b=camera.y;
+ float lat=asin(clamp(xy.y*cos(b)+z*sin(b),-1.0,1.0));
+ float lon=camera.x+atan(xy.x,z*cos(b)-xy.y*sin(b));
+ float mx=fract(lon/(2.0*PI)+0.5);
+ float my=0.5-log(tan(PI/4.0+clamp(lat,-1.4835,1.4835)/2.0))/(2.0*PI);
+ vec2 uv=(vec2(mx,my)-box.xy)/box.z;
+ if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)discard;
+ float a=smoothstep(0.3,0.7,texture2D(raster,vec2(mx,clamp(0.5-lat/PI,0.0,1.0))).a)*blend;
+ vec3 c=texture2D(tile,uv).rgb;
+ c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,grade.w)*grade.rgb+lift;
+ c=mix(clamp(c,0.0,1.0),vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*0.55);
+ gl_FragColor=vec4(c*a,a);
+}`));
+  gl.bindAttribLocation(tprog,at,'a');gl.linkProgram(tprog);if(!gl.getProgramParameter(tprog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(tprog));
+  const tu={};for(const k of ['centre','camera','radius','box','blend','grade','lift','raster','tile'])tu[k]=gl.getUniformLocation(tprog,k);
+  gl.useProgram(tprog);gl.uniform1i(tu.raster,0);gl.uniform1i(tu.tile,1);gl.useProgram(prog);
+  const tiles=new Map(),look={grade:[1,1,1,1],lift:0};
+  let lost=false,notify=null;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
+  function request(key){
+   const img=new Image(),entry={state:'loading',tex:null};tiles.set(key,entry);
+   img.crossOrigin='anonymous';
+   img.onload=()=>{
+    if(lost)return;
+    const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);
+    for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);gl.activeTexture(gl.TEXTURE0);
+    entry.tex=tex;entry.state='ready';notify?.();
+   };
+   img.onerror=()=>{entry.state='failed'};
+   img.src=TILES+key+'.jpeg';
+  }
+  // The tiles of one level that cover the visible map, found by sampling the view.
+  function cover(W,H,x,y,rr,lo,la){
+   const z=Math.max(0,Math.min(8,Math.round(Math.log2(2*Math.PI*rr/256)))),n=2**z,keys=new Map();
+   const p=d3.geoOrthographic().rotate([-lo,-la]).translate([x,y]).scale(rr);
+   for(let py=0;py<H+48;py+=48)for(let px=0;px<W+48;px+=48){
+    const sx=Math.min(px,W),sy=Math.min(py,H);if(Math.hypot(sx-x,sy-y)>=rr)continue;
+    const q=p.invert([sx,sy]);if(!q||!Number.isFinite(q[0])||!Number.isFinite(q[1])||Math.abs(q[1])>85)continue;
+    const mx=(((q[0]+180)/360)%1+1)%1,my=.5-Math.log(Math.tan(Math.PI/4+q[1]*Math.PI/360))/(2*Math.PI);
+    const tx=Math.min(n-1,Math.floor(mx*n)),ty=Math.min(n-1,Math.max(0,Math.floor(my*n)));
+    const key=z+'/'+ty+'/'+tx,bb=keys.get(key);
+    if(bb){bb[0]=Math.min(bb[0],sx);bb[1]=Math.min(bb[1],sy);bb[2]=Math.max(bb[2],sx);bb[3]=Math.max(bb[3],sy)}
+    else keys.set(key,[sx,sy,sx,sy,z,tx,ty]);
+   }
+   return keys;
+  }
+  const paint=(W,H,x,y,rr,lo,la,k,fetch)=>{
    if(lost||gl.isContextLost())return false;
    const pw=Math.round(W*k),ph=Math.round(H*k);
    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
-   gl.viewport(0,0,pw,ph);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.viewport(0,0,pw,ph);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.useProgram(prog);
    gl.uniform2f(u.centre,x*k,(H-y)*k);gl.uniform1f(u.radius,rr*k);gl.uniform2f(u.camera,lo*Math.PI/180,la*Math.PI/180);
-   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+   const t=Math.max(0,Math.min(1,(rr-1000)/460)),blend=t*t*(3-2*t);
+   if(blend<=0)return true;
+   const keys=cover(W,H,x,y,rr,lo,la),order=new Map();
+   // Coarser tiles already in hand go down first, so a view is never left waiting on the finest.
+   for(const [key,bb] of keys){
+    const [,,,,z,tx,ty]=bb;
+    for(let up=Math.min(3,z);up>=0;up--){
+     const kk=(z-up)+'/'+(ty>>up)+'/'+(tx>>up),e=tiles.get(kk);
+     if(e?.state!=='ready')continue;
+     const o=order.get(kk);
+     if(o){o.bb[0]=Math.min(o.bb[0],bb[0]);o.bb[1]=Math.min(o.bb[1],bb[1]);o.bb[2]=Math.max(o.bb[2],bb[2]);o.bb[3]=Math.max(o.bb[3],bb[3])}
+     else order.set(kk,{e,z:z-up,tx:tx>>up,ty:ty>>up,bb:bb.slice(0,4)});
+     tiles.delete(kk);tiles.set(kk,e);
+    }
+    if(fetch&&!tiles.has(key))request(key);
+   }
+   if(order.size){
+    gl.useProgram(tprog);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);
+    gl.uniform2f(tu.centre,x*k,(H-y)*k);gl.uniform1f(tu.radius,rr*k);gl.uniform2f(tu.camera,lo*Math.PI/180,la*Math.PI/180);
+    gl.uniform1f(tu.blend,blend);gl.uniform4fv(tu.grade,look.grade);gl.uniform1f(tu.lift,look.lift);
+    gl.activeTexture(gl.TEXTURE1);
+    for(const o of [...order.values()].sort((p,q)=>p.z-q.z)){
+     const n=2**o.z,pad=52,x0=Math.max(0,o.bb[0]-pad),y0=Math.max(0,o.bb[1]-pad),x1=Math.min(W,o.bb[2]+pad),y1=Math.min(H,o.bb[3]+pad);
+     gl.scissor(Math.floor(x0*k),Math.floor((H-y1)*k),Math.ceil((x1-x0)*k),Math.ceil((y1-y0)*k));
+     gl.uniform3f(tu.box,o.tx/n,o.ty/n,1/n);gl.bindTexture(gl.TEXTURE_2D,o.e.tex);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    gl.activeTexture(gl.TEXTURE0);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);
+   }
+   // Keep the store of tiles bounded: the oldest unused go first.
+   if(tiles.size>260)for(const [kk,e] of tiles){if(tiles.size<=200)break;if(e.state==='loading')continue;if(e.tex)gl.deleteTexture(e.tex);tiles.delete(kk)}
+   return true;
   };
+  paint.onTile=fn=>{notify=fn};paint.look=look;
+  return paint;
  }
  const landCanvas=make('canvas');landCanvas.className='land';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
  let paintLand=null,mapW=920,mapH=804;
  try{paintLand=landPainter(landCanvas)}catch(error){console.warn('Atlas land painter unavailable',error)}
  if(!paintLand)landCanvas.remove();
+ let tileFrame=0;
+ paintLand?.onTile(()=>{if(tileFrame||tween||drag)return;tileFrame=requestAnimationFrame(()=>{tileFrame=0;if(!tween&&!drag)land()})});
  const points=new Map(AtlasGlobe.anchors.map(a=>[a.id,a.coordinate]));
  const editor=AtlasCollectionEditor,store=AtlasCollections,index=editor.globeCreditIndex();
  const byID=new Map(index.films.map(f=>[f.id,f]));
@@ -338,9 +431,9 @@ void main(){
   const deep=!!paintLand&&r>deepAt();sphere.classList.toggle('deep',deep);
   sphere.style.cssText=deep?'width:'+mapW+'px;height:'+mapH+'px;left:0;top:0':'width:'+2*r+'px;height:'+2*r+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
  }
- function land(){
+ function land(fetch=false){
   if(!paintLand)return false;
-  if(paintLand(mapW,mapH,cx,cy,r,lon,lat,Math.min(2,Math.max(1,devicePixelRatio*scale))))return true;
+  if(paintLand(mapW,mapH,cx,cy,r,lon,lat,Math.min(2,Math.max(1,devicePixelRatio*scale)),fetch))return true;
   paintLand=null;landCanvas.remove();return false;
  }
  function draw(moving=false){
@@ -351,7 +444,7 @@ void main(){
   frame.classList.toggle('close',r>470&&!full);
   proj.rotate([-lon,-lat]).translate([cx,cy]).scale(r);
   const canvas=ctx.canvas;
-  if(land()){if(canvas.width)canvas.width=canvas.height=0;layout();return}
+  if(land(!moving)){if(canvas.width)canvas.width=canvas.height=0;layout();return}
   placeSphere();
   if(moving){drawPreview();layout();return}
   canvas.width=canvas.height=n;
@@ -444,7 +537,7 @@ void main(){
    tween={goal:rad,start:r,base:parseFloat(sphere.style.width)/2,time:performance.now()-12,
     visible:places.filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
   }
-  tween.goal=Math.max(.65,Math.min(12,tween.goal*factor));
+  tween.goal=Math.max(.65,Math.min(24,tween.goal*factor));
   const d=Math.hypot(x-cx,y-cy),point=proj.invert([x,y]);
   // Near a pole the far meridian can project onto the near one.
   tween.anchor=d>1&&d<r*.98&&point&&Math.cos((point[0]-lon)*Math.PI/180)>0?
@@ -850,7 +943,7 @@ void main(){
  window.addEventListener('pageshow',e=>{if(e.persisted)route()});
  window.addEventListener('popstate',route);
  window.addEventListener('resize',()=>{cancelZoom();resize();move(true)});
- window.AtlasDesktop={state:()=>({menu:mode,featured:primary?{film:current()?.f.id,land:primary}:null}),camera,
+ window.AtlasDesktop={look:(g,l)=>{if(!paintLand)return null;if(g)paintLand.look.grade=g;if(l!=null)paintLand.look.lift=l;land();return paintLand.look},state:()=>({menu:mode,featured:primary?{film:current()?.f.id,land:primary}:null}),camera,
   thumbs:()=>all('.labels img').length,openFilm:id=>navigate(url('film',id)),openMenu:m=>{navigate(url('menu',m));return true}};
  route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
  document.fonts.ready.then(layout);
