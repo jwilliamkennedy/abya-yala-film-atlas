@@ -149,7 +149,7 @@ window.mountAtlasHome=async function(earth,shader){
  const drawer=$('.drawer'),article=$('article'),base=new URL('./',location.href);
  let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false;
  let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
- let tween=null;
+ let tween=null,citedGroups=new Map();
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -209,14 +209,14 @@ window.mountAtlasHome=async function(earth,shader){
    if(!fs?.length||d3.geoDistance([lon,lat],p.coord)>=Math.PI/2)continue;
    const [x,y]=proj(p.coord);
    if(x<7||x>2*cx-7||y<47||y>2*cy-7)continue;
-   const active=p.id===primary;
-   const f=active?current()?.f:(initial&&p.feature)||best(fs);
+   const active=p.id===primary,mine=connected?citedGroups.get(p.id):null;
+   const f=active?current()?.f:mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
    if(!f)continue;
-   const media=imageFor(f);
-   const priority=active?0:initial&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
-   list.push({p,x,y,active,f,media,priority});
+   const media=connected&&!mine?'':imageFor(f);
+   const priority=active||mine?0:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
+   list.push({p,x,y,active,f,media,priority,mine:!!mine});
   }
-  const maxPhotos=connected?28:Math.min(26,Math.floor((full?12:7)*Math.min(rad,2.3)));
+  const maxPhotos=connected?28:Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const fits=([l,t,h,b])=>l>3&&h<cx*2-3&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
@@ -224,16 +224,16 @@ window.mountAtlasHome=async function(earth,shader){
   else list.sort((a,b)=>Number(b.active)-Number(a.active));
   const photoMode=zoomed||connected||!!term||full||!!searchText;
   for(const point of list){
-   const {p,x,y,active}=point;
+   const {p,x,y,active,mine}=point,feat=initial&&!connected&&!!p.feature;
    let {f,media}=point;
-   if(!active&&photoMode&&media&&pictured.has(media)){
+   if(!active&&!mine&&photoMode&&media&&pictured.has(media)){
     const alternatives=groups.get(p.id).filter(other=>!pictured.has(imageFor(other)));
     f=best(alternatives)||f;media=imageFor(f);
     if(pictured.has(media))media='';
    }
    if(kept.size>=(full?78:44)*Math.min(rad,2.3))break;
    const large=active&&!!still.getAttribute('src');
-   const pin=active||(initial&&!!p.feature)||photoMode&&!!media&&count<maxPhotos;
+   const pin=active||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
    const el=p.el;if(!el.isConnected)labels.append(el);
    const w=p.caption.offsetWidth,h=p.caption.offsetHeight;
@@ -245,7 +245,7 @@ window.mountAtlasHome=async function(earth,shader){
    const px=Math.min(cx*2-wide-5,Math.max(wide+5,x));
    const box=[px-wide,top,px+wide,top+ph];
    if(photo&&(!fits(box)||collides(box)))photo=false;
-   const important=active||(initial&&p.feature&&!photoMode);
+   const important=active||mine||(feat&&!photoMode);
    if(!important&&!photo&&pin)plain(p);
    const node=p.el;
    if(!node.isConnected)labels.append(node);
@@ -285,6 +285,7 @@ window.mountAtlasHome=async function(earth,shader){
   const side=2*r,n=Math.min(2304,Math.round(side*Math.max(devicePixelRatio,1.65)));
   sphere.style.cssText='width:'+side+'px;height:'+side+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
   frame.classList.toggle('small',r<Math.hypot(cx-64,cy-37)||full);
+  frame.classList.toggle('close',r>470&&!full);
   proj.rotate([-lon,-lat]).translate([cx,cy]).scale(r);
   const canvas=ctx.canvas;
   if(moving){drawPreview();layout();return}
@@ -415,7 +416,12 @@ window.mountAtlasHome=async function(earth,shader){
   b.title=playing?'Pause':'Play';b.setAttribute('aria-pressed',playing);
   $('.player').hidden=films.length<2;
  }
+ function tally(){
+  const n=store.current().items.filter(x=>byID.has(x.id)).length;
+  $('.bar nav a[href="?menu=collection"]').textContent=t('Connect')+(n?' ('+n+')':'');
+ }
  function citation(){
+  tally();
   const i=current();if(!i)return;
   const cited=store.activeThread()?.items.includes(i.f.id);
   $('.cite').textContent=(cited?'✓ ':'＋ ')+t(cited?'Cited':'Cite');
@@ -463,7 +469,7 @@ window.mountAtlasHome=async function(earth,shader){
   if(!films.length)return;
   clearTimeout(timer);if(manual)stop();
   selected=(next+films.length)%films.length;
-  const i=current();primary=i.land;paintStill(i);fit(primary);
+  const i=current();primary=i.land;paintStill(i);if(!initial)fit(primary);
   render();layout();schedule();
   if(!initial){
    params.set('film',i.f.id);
@@ -602,17 +608,22 @@ window.mountAtlasHome=async function(earth,shader){
   const list=make('div');list.className='results';drawer.append(list);
   for(const f of items){
    const a=link('',filmURL(f,c.pins[f.id]||refs(f)[0]?.id));thumbnail(a,f);
-   const label=make('span',f.title);label.append(make('small',f.maker));a.append(label);list.append(a);
+   const label=make('span',f.title);label.append(make('small',[f.maker,landName(c.pins[f.id]||refs(f)[0]?.id)].filter(Boolean).join(' · ')));a.append(label);list.append(a);
   }
   const actions=make('div');actions.className='row';
-  actions.append(link('+ '+t('Search'),'?menu=find'),button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):'Could not save'}));
+  actions.append(link('+ '+t('Search'),'?menu=find'));
+  if(items.length)actions.append(button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):'Could not save'}));
   drawer.append(actions);
   if(items.length>1){
-   const form=make('form'),label=make('input');label.placeholder=t('Connection');label.required=true;label.maxLength=200;label.setAttribute('aria-label',t('Connection'));
+   const form=make('form'),label=make('input');label.placeholder=t('Connection');label.maxLength=200;label.setAttribute('aria-label',t('Connection'));
    const pick=i=>{const s=make('select');s.setAttribute('aria-label',t('Films')+' '+(i+1));for(const f of items)s.add(new Option(f.title,f.id));s.selectedIndex=i;return s};
    const a=pick(0),b=pick(1),save=make('button',t('Connect')+' →'),msg=make('small');
    form.append(a,b,label,save,msg);drawer.append(form);
-   form.onsubmit=e=>{e.preventDefault();if(!editor.globeConnect(a.value,b.value,label.value)){msg.textContent='Choose two different films and a new connection.';return}connections();layout()};
+   // A reason is not asked for at first: the themes two films share stand in for it.
+   const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?data(x).meta.t.filter(v=>data(y).meta.t.includes(v)):[]};
+   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):t('Connection')};
+   a.onchange=b.onchange=hint;hint();
+   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=a.value===b.value?'Choose two different films.':'Say how they meet.';return}connections();layout()};
   }
   for(const edge of c.links){
    const a=byID.get(edge.source),b=byID.get(edge.target);if(a&&b)drawer.append(make('p',a.title+' → '+b.title+' · '+edge.label));
@@ -646,6 +657,7 @@ window.mountAtlasHome=async function(earth,shader){
    const d=make('details');d.name='family';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(themeLink));families.append(d);
   }
   $('.filter span').textContent=term||t('All themes');
+  tally();
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){
@@ -685,10 +697,17 @@ window.mountAtlasHome=async function(earth,shader){
   }
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   if(pool!==index.films)groups=groupByLand(pool);
+  // Connect keeps every name on the globe. Only cited films carry a still.
+  citedGroups=new Map();
   if(mode==='collection'){
-   const items=store.current().items.map(i=>byID.get(i.id)).filter(Boolean);
-   if(items.length)groups=groupByLand(items);
+   const c=store.current();
+   for(const x of c.items){
+    const f=byID.get(x.id),id=f&&(c.pins[x.id]||refs(f)[0]?.id);if(!id)continue;
+    if(!citedGroups.has(id))citedGroups.set(id,[]);
+    citedGroups.get(id).push(f);
+   }
   }
+  frame.classList.toggle('connect',mode==='collection');
   initial=!term&&!scope&&!lid&&!mid&&!fid;
   if(initial)films=featured;
   else{

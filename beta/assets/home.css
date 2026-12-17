@@ -133,3 +133,14 @@ article.details h1{margin-top:10px}
 .all-films{text-decoration:underline;text-underline-offset:3px}
 .scope{align-items:baseline;gap:16px}
 .scope .return{min-width:120px}
+
+/* Connect greys the Earth. */
+.frame.connect .sphere{filter:grayscale(1) brightness(1.06) contrast(.94)}
+/* A close view fades at its sides instead of ending on a hard edge. */
+.frame.close .map{-webkit-mask-composite:source-in;mask-composite:intersect;mask-image:linear-gradient(transparent,#000 56px),linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+/* The film's light stays a tint on the water. */
+.water{opacity:.62}
+.water img{filter:blur(44px) saturate(1.15) brightness(.82)}
+/* The film column keeps its lines in place while the seven films play. */
+.ticks:not([hidden])~h1{min-height:86px;display:flex;align-items:flex-end}
+.ticks:not([hidden])~.themes{min-height:48px;align-content:flex-start}
