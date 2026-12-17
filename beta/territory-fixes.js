@@ -56,7 +56,7 @@ window.AtlasLandAliasRelays = [
  ['NAME-045','35970','Niitsitapi ᖹᐟᒧᐧᒣᑯ (Blackfoot)'],
  ['NAME-098','36553','Ayuukjä’äy (Mixe)'],
  ['NAME-075','36210','Kulhulmcilh (Nuxalk)'],
- ['NAME-077','35866','Kwakwaka’wakw A̱wi’nagwis'],
+ ['NAME-077','35866','Kwakwaka’wakw'],
  ['NAME-140','33514','Mundurukânia (Wuy jugu)'],
  ['NAME-156','33700','So’to (Yekuana)'],
  ['NAME-092','35926','Mam'],
@@ -67,5 +67,8 @@ window.AtlasLandAliasRelays = [
  ['SA50-COMMUNITY-fc2ea31de4','34123','A’i Cofán/Kofán'],
  ['SA50-COMMUNITY-6d728c70c1','34123','A’i Cofán/Kofán'],
  ['SA50-COMMUNITY-28d03658be','33648','Siekopai (Secoya)'],
- ['SA50-COMMUNITY-188341b6b5','33671','Pasto']
+ ['SA50-COMMUNITY-188341b6b5','33671','Pasto'],
+ ['NAME-037','36468','Chickasaw'],
+ ['NAME-076','35850','Haíɫzaqv (Heiltsuk)'],
+ ['NAME-136','33589','Weenhayek/Wichí']
 ];
