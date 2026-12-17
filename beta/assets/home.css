@@ -153,3 +153,17 @@ article.details h1{margin-top:10px}
 .sphere.deep{border-radius:0}
 .sphere.deep:after{display:none}
 .frame.connect .terra{filter:grayscale(1) brightness(2.2) contrast(.7)}
+
+/* Names stay legible over ice, sand and cloud. */
+.labels>*{text-shadow:0 0 2px rgba(8,14,28,.95),0 0 6px rgba(8,14,28,.8),0 1px 11px rgba(8,14,28,.5)}
+.frame.connect .labels>*{text-shadow:0 0 4px #f4f5f6,0 0 2px #f4f5f6}
+/* The map's controls sit in one pill at every zoom, a pair with the themes button. */
+.controls,.frame.small:not(.full) .controls,.full .controls{left:50px;padding:0 14px;color:#1c2940;background:#f4f5f6;border:1px solid #1c294026;box-shadow:0 5px 20px #1112;text-shadow:none;border-radius:24px}
+/* Film details keep the whole still, uncropped and unboxed. */
+article.details .picture,article.details .picture img{height:245px;object-fit:cover}
+/* A land's or a theme's films: a tighter column, so the last line stays on the page. */
+article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .picture img{height:228px}
+article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
+/* Search: an underlined field, with a heavier line in focus. */
+.drawer input[type=search]{padding:9px 1px}
+.drawer input:focus-visible{outline:0;box-shadow:0 1px 0 #1c2940}

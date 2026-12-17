@@ -184,8 +184,8 @@ void main(){
    img.src=TILES+key+'.jpeg';
   }
   // The tiles of one level that cover the visible map, found by sampling the view.
-  function cover(W,H,x,y,rr,lo,la){
-   const z=Math.max(0,Math.min(8,Math.round(Math.log2(2*Math.PI*rr/256)))),n=2**z,keys=new Map();
+  function cover(W,H,x,y,rr,lo,la,k){
+   const z=Math.max(0,Math.min(8,Math.round(Math.log2(2*Math.PI*rr*k/256)))),n=2**z,keys=new Map();
    const p=d3.geoOrthographic().rotate([-lo,-la]).translate([x,y]).scale(rr);
    for(let py=0;py<H+48;py+=48)for(let px=0;px<W+48;px+=48){
     const sx=Math.min(px,W),sy=Math.min(py,H);if(Math.hypot(sx-x,sy-y)>=rr)continue;
@@ -206,9 +206,9 @@ void main(){
    gl.useProgram(prog);
    gl.uniform2f(u.centre,x*k,(H-y)*k);gl.uniform1f(u.radius,rr*k);gl.uniform2f(u.camera,lo*Math.PI/180,la*Math.PI/180);
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-   const t=Math.max(0,Math.min(1,(rr-1000)/460)),blend=t*t*(3-2*t);
+   const t=Math.max(0,Math.min(1,(rr-640)/220)),blend=t*t*(3-2*t);
    if(blend<=0)return true;
-   const keys=cover(W,H,x,y,rr,lo,la),order=new Map();
+   const keys=cover(W,H,x,y,rr,lo,la,k),order=new Map();
    // Coarser tiles already in hand go down first, so a view is never left waiting on the finest.
    for(const [key,bb] of keys){
     const [,,,,z,tx,ty]=bb;
@@ -368,7 +368,8 @@ void main(){
   const maxPhotos=connected?28:Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
-  const fits=([l,t,h,b])=>l>3&&h<cx*2-3&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
+  const side=r>470&&!full?46:3;
+  const fits=([l,t,h,b])=>l>side&&h<cx*2-side&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority);
   else list.sort((a,b)=>Number(b.active)-Number(a.active));
   const photoMode=zoomed||connected||!!term||full||!!searchText;
@@ -391,7 +392,7 @@ void main(){
    const wide=large?70:39,ph=large?79:44;
    const above=y-ph-13>46;
    const top=above?y-ph-13-(low?h+10:0):y+h+15;
-   const px=Math.min(cx*2-wide-5,Math.max(wide+5,x));
+   const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
    const box=[px-wide,top,px+wide,top+ph];
    if(photo&&(!fits(box)||collides(box)))photo=false;
    const important=active||mine||(feat&&!photoMode);
@@ -401,7 +402,7 @@ void main(){
    const options=important||photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
    let placed=false;
    for(const [dx,dy] of options){
-    const left=Math.min(cx*2-w-5,Math.max(5,x+dx-w/2));
+    const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
     const ty=y+dy+(important||photo?(low?-h-10:6):-h/2);
     const rect=[left,ty,left+w,ty+h+2];
     if(!important&&(!fits(rect)||collides(rect)||(!photo&&Math.hypot(left+w/2-cx,ty-cy)>r-13)))continue;
@@ -703,7 +704,7 @@ void main(){
   if(playing&&upcoming&&imageFor(upcoming.f)){const img=new Image();img.src=imageFor(upcoming.f)}
  }
  function thumbnail(el,f){
-  const media=imageFor(f),alt=make('span',f.title.slice(0,1));alt.className='initial';
+  const media=imageFor(f),alt=make('span',(f.title.match(/[\p{L}\p{N}]/u)||[f.title.slice(0,1)])[0]);alt.className='initial';
   if(!media){el.append(alt);return}
   const img=make('img');img.alt='';img.loading='lazy';img.src=media;img.onerror=()=>{failed.add(media);img.replaceWith(alt)};el.append(img);
  }
@@ -720,7 +721,7 @@ void main(){
   drawer.replaceChildren();
   const top=make('div');top.className='drawerTop';
   top.append(make('h2',t('Search')),button('×',back,'close'));drawer.append(top);
-  const input=make('input');input.type='search';input.placeholder=t('Films')+', '+t('Filmmakers')+', '+t('Lands').toLowerCase();input.setAttribute('aria-label',t('Search'));input.value=searchText;drawer.append(input);
+  const input=make('input');input.type='search';input.placeholder=t('Films')+', '+t('Filmmakers').toLowerCase()+', '+t('Lands').toLowerCase();input.setAttribute('aria-label',t('Search'));input.value=searchText;drawer.append(input);
   const tabs=make('div'),results=make('div'),total=make('span');tabs.className='tabs';results.className='results';total.className='total';total.setAttribute('role','status');drawer.append(tabs,total,results);
   if(!searchIndex)searchIndex=index.films.map(f=>({f,key:fold([f.title,f.maker,f.year,f.community,...refs(f).map(a=>a.name),...data(f).meta.t,...data(f).meta.l].join(' '))}));
   function update(){
@@ -731,8 +732,8 @@ void main(){
     searchTab==='Filmmakers'?[...new Map(hits.map(f=>[f.record,[f.maker,f.community||'',url('maker',f.record),f]])).values()]:
     [...matched].map(([id,items])=>[landName(id),items.length+' · '+t('Films'),url('land',id),best(items)]);
    const key=fold(input.value.trim());
-   rows.sort((a,b)=>Number(fold(b[0]).startsWith(key))-Number(fold(a[0]).startsWith(key))||a[0].localeCompare(b[0]));
-   results.replaceChildren();total.textContent=rows.length?rows.length.toLocaleString()+' · '+t(searchTab):t('No matches');
+   rows.sort((a,b)=>Number(fold(b[0]).startsWith(key))-Number(fold(a[0]).startsWith(key))||a[0].localeCompare(b[0],undefined,{ignorePunctuation:true,sensitivity:'base'}));
+   results.replaceChildren();total.textContent=rows.length?rows.length.toLocaleString()+' '+t(searchTab).toLowerCase():t('No matches');
    for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.tab===searchTab);
    let start=0;
    function more(){
