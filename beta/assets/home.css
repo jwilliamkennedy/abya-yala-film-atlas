@@ -147,3 +147,9 @@ article.details h1{margin-top:10px}
 /* The film column keeps its lines in place while the seven films play. */
 .ticks:not([hidden])~h1{min-height:86px;display:flex;align-items:flex-end}
 .ticks:not([hidden])~.themes{min-height:48px;align-content:flex-start}
+
+/* The land, painted for the visible map. */
+.land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sphere.deep{border-radius:0}
+.sphere.deep:after{display:none}
+.frame.connect .land{filter:grayscale(1) brightness(2.2) contrast(.7)}

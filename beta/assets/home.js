@@ -98,6 +98,57 @@ window.mountAtlasHome=async function(earth,shader){
  try{drawTexture=shader(texture)}catch{drawTexture=software(texture)}
  const ctx=$('canvas').getContext('2d'),proj=d3.geoOrthographic().clipAngle(90).precision(.4);
  const map=$('.map'),frame=$('.frame'),sphere=$('.sphere'),labels=$('.labels');
+ // The land is painted for the visible map alone, by one shader, on every frame.
+ // Moving and resting use the same picture, and its size does not grow with the zoom.
+ function landPainter(canvas){
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+  if(!gl)return null;
+  const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform sampler2D raster;uniform vec2 centre;uniform vec2 camera;uniform float radius;
+const float PI=3.141592653589793;
+void main(){
+ vec2 xy=(gl_FragCoord.xy-centre)/radius;float rr=dot(xy,xy);
+ if(rr>1.0){gl_FragColor=vec4(0.0);return;}
+ float z=sqrt(1.0-rr),b=camera.y;
+ float lat=asin(clamp(xy.y*cos(b)+z*sin(b),-1.0,1.0));
+ float lon=camera.x+atan(xy.x,z*cos(b)-xy.y*sin(b));
+ vec4 t=texture2D(raster,vec2(fract(lon/(2.0*PI)+0.5),clamp(0.5-lat/PI,0.0,1.0)));
+ float a=smoothstep(0.3,0.7,t.a);
+ vec3 c=t.a>0.0?t.rgb/t.a:vec3(0.0);
+ // The same darkening towards the limb that the water has.
+ c=mix(c,vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*0.55);
+ gl_FragColor=vec4(c*a,a);
+}`));
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const at=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  // The coastline travels in the picture's alpha, so no frame clips a polygon.
+  const w=4096,h=2048,src=make('canvas');src.width=w;src.height=h;const sc=src.getContext('2d');
+  const flat=d3.geoEquirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]);
+  sc.beginPath();d3.geoPath(flat,sc)(earth);sc.clip();sc.drawImage(texture,0,0,w,h);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);src.width=0;
+  const u={};for(const k of ['centre','camera','radius'])u[k]=gl.getUniformLocation(prog,k);
+  let lost=false;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
+  return (W,H,x,y,rr,lo,la,k)=>{
+   if(lost||gl.isContextLost())return false;
+   const pw=Math.round(W*k),ph=Math.round(H*k);
+   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+   gl.viewport(0,0,pw,ph);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.uniform2f(u.centre,x*k,(H-y)*k);gl.uniform1f(u.radius,rr*k);gl.uniform2f(u.camera,lo*Math.PI/180,la*Math.PI/180);
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;
+  };
+ }
+ const landCanvas=make('canvas');landCanvas.className='land';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
+ let paintLand=null,mapW=920,mapH=804;
+ try{paintLand=landPainter(landCanvas)}catch(error){console.warn('Atlas land painter unavailable',error)}
+ if(!paintLand)landCanvas.remove();
  const points=new Map(AtlasGlobe.anchors.map(a=>[a.id,a.coordinate]));
  const editor=AtlasCollectionEditor,store=AtlasCollections,index=editor.globeCreditIndex();
  const byID=new Map(index.films.map(f=>[f.id,f]));
@@ -280,14 +331,28 @@ window.mountAtlasHome=async function(earth,shader){
   }
  }
  const radius=()=> (full?Math.min(614,cy-12):458)*rad;
+ // Past this radius the whole map lies well inside the disc, and the sphere's
+ // element (water, wash) is held to the map's box so that it stops growing.
+ const deepAt=()=>Math.hypot(cx,cy)/.58;
+ function placeSphere(){
+  const deep=!!paintLand&&r>deepAt();sphere.classList.toggle('deep',deep);
+  sphere.style.cssText=deep?'width:'+mapW+'px;height:'+mapH+'px;left:0;top:0':'width:'+2*r+'px;height:'+2*r+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
+ }
+ function land(){
+  if(!paintLand)return false;
+  if(paintLand(mapW,mapH,cx,cy,r,lon,lat,Math.min(2,Math.max(1,devicePixelRatio*scale))))return true;
+  paintLand=null;landCanvas.remove();return false;
+ }
  function draw(moving=false){
   r=radius();
   const side=2*r,n=Math.min(2304,Math.round(side*Math.max(devicePixelRatio,1.65)));
-  sphere.style.cssText='width:'+side+'px;height:'+side+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
+  placeSphere();
   frame.classList.toggle('small',r<Math.hypot(cx-64,cy-37)||full);
   frame.classList.toggle('close',r>470&&!full);
   proj.rotate([-lon,-lat]).translate([cx,cy]).scale(r);
   const canvas=ctx.canvas;
+  if(land()){if(canvas.width)canvas.width=canvas.height=0;layout();return}
+  placeSphere();
   if(moving){drawPreview();layout();return}
   canvas.width=canvas.height=n;
   const local=d3.geoOrthographic().rotate(proj.rotate()).translate([n/2,n/2]).scale(n/2).precision(.45);
@@ -315,6 +380,7 @@ window.mountAtlasHome=async function(earth,shader){
   $('.expand').setAttribute('aria-label',full?t('Close'):t('Full map'));
   $('.expand').title=full?t('Close'):t('Full map');
   $('.expand').setAttribute('aria-pressed',full);
+  mapW=map.clientWidth;mapH=map.clientHeight;
  }
  const camera=()=>({center:[lon,lat],zoom:rad,projection:'globe',renderer:'atlas'});
  const remember=()=>history.replaceState({...history.state,camera:camera(),credit:current()?.f.id,search:searchText,tab:searchTab},'',location.href);
@@ -352,13 +418,19 @@ window.mountAtlasHome=async function(earth,shader){
    }
   }
   if(done){cancelZoom();draw();remember();return}
+  const gpu=!!paintLand;
   if(z.anchor){
-   proj.rotate([-lon,-lat]);drawPreview();ties.style.visibility='hidden';
+   proj.rotate([-lon,-lat]);if(!gpu)drawPreview();ties.style.visibility='hidden';
   }else{
    ties.style.transform='scale('+r/z.start+')';
   }
   proj.scale(r);
-  sphere.style.transform='scale('+r/z.base+')';
+  if(gpu){
+   const deep=r>deepAt();
+   if(deep!==sphere.classList.contains('deep')){placeSphere();z.base=r}
+   if(!deep)sphere.style.transform='scale('+r/z.base+')';
+   if(!land())drawPreview();
+  }else sphere.style.transform='scale('+r/z.base+')';
   for(const p of z.visible){
    const [x,y]=proj(p.coord);
    p.el.style.left=x+'px';p.el.style.top=y+'px';
@@ -372,7 +444,7 @@ window.mountAtlasHome=async function(earth,shader){
    tween={goal:rad,start:r,base:parseFloat(sphere.style.width)/2,time:performance.now()-12,
     visible:places.filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
   }
-  tween.goal=Math.max(.65,Math.min(6,tween.goal*factor));
+  tween.goal=Math.max(.65,Math.min(12,tween.goal*factor));
   const d=Math.hypot(x-cx,y-cy),point=proj.invert([x,y]);
   // Near a pole the far meridian can project onto the near one.
   tween.anchor=d>1&&d<r*.98&&point&&Math.cos((point[0]-lon)*Math.PI/180)>0?
