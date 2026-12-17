@@ -1,4 +1,4 @@
-@import url("masthead.css?v=1");
+@import url("masthead.css?v=2");
 :host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:#f4f5f6;color:#1c2940;font:400 16px/1.3 "Atlas Sans",sans-serif;--serif:"Atlas Serif",Georgia,serif;--grey:#515b70}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -167,3 +167,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 /* Search: an underlined field, with a heavier line in focus. */
 .drawer input[type=search]{padding:9px 1px}
 .drawer input:focus-visible{outline:0;box-shadow:0 1px 0 #1c2940}
+
+/* Stills on the land, large enough to read. */
+.labels img.preview{width:112px;height:63px}
+.labels button:is(:hover,:focus-visible) img.preview{transform:scale(1.25)}

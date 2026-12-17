@@ -389,7 +389,7 @@ void main(){
    const w=p.caption.offsetWidth,h=p.caption.offsetHeight;
    let photo=!!(pin&&media&&!large&&photoMode&&count<maxPhotos);
    const low=y+h+13>cy*2-4;
-   const wide=large?70:39,ph=large?79:44;
+   const wide=large?70:56,ph=large?79:63;
    const above=y-ph-13>46;
    const top=above?y-ph-13-(low?h+10:0):y+h+15;
    const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
