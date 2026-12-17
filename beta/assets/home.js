@@ -609,7 +609,8 @@ void main(){
  }
  function tally(){
   const n=store.current().items.filter(x=>byID.has(x.id)).length;
-  $('.bar nav a[href="?menu=collection"]').textContent=t('Connect')+(n?' ('+n+')':'');
+  const a=$('.bar nav a[href="?menu=collection"]');a.textContent=t('Connect');
+  if(n){const s=make('small',' ('+n+')');a.append(s)}
  }
  function citation(){
   tally();
@@ -867,7 +868,7 @@ void main(){
     if(d<near){near=d;along=run+u*len}
     run+=len;
    }
-   if(near<=28)hits.push({id:p.id,along,at:0,out:false,films:[...fs].sort((a,b)=>Number(!!imageFor(b))-Number(!!imageFor(a)))});
+   if(near<=16)hits.push({id:p.id,along,at:0,out:false,films:[...fs].sort((a,b)=>Number(!!imageFor(b))-Number(!!imageFor(a)))});
   }
   crossed=hits.sort((a,b)=>a.along-b.along).slice(0,120);task='result';connections();layout();
  }
