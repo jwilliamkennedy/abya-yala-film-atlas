@@ -26,5 +26,5 @@ jobs:
           cd out
           git init -q -b ci-health
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add . && git commit -q -m "Atlas health $(date -u +%F)"
+          git add report.md broken.csv missing-images.csv && git commit -q -m "Atlas health $(date -u +%F)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-health
