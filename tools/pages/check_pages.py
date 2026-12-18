@@ -65,7 +65,7 @@ async def main(base, chrome=None):
                         problems.append(f'{w}px {page}: Atlas menu outside viewport')
                     if page=='flat.html':
                         continue  # Explicit legacy workspace keeps its own rail.
-                    if not got['publicBar'] or 'Atlas|Watch|Connect|About' not in got['railItems']:
+                    if not got['publicBar'] or 'Atlas|Index|Watch|Connect|About' not in got['railItems']:
                         problems.append(f'{w}px {page}: missing desktop navigation')
                 if ref is None:
                     ref = (page, got); continue

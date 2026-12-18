@@ -312,6 +312,8 @@ function headerNav(tries=0){
  if(!about&&tries<40)return setTimeout(()=>headerNav(tries+1),250);
  if(about&&nav.firstElementChild!==about)nav.prepend(about);
  if(!nav.querySelector('.watch-link')){const w=el('a',{href:'watch.html',class:'watch-link'},'Watch');nav.append(w);}
+ /* Index (17 Dec 2026): after Atlas, before Watch, as on every page. */
+ if(!nav.querySelector('.index-link')){const ix=el('a',{href:'indexes.html',class:'index-link'},'Index');nav.insertBefore(ix,nav.querySelector('.watch-link'));}
  const hh=()=>root.style.setProperty('--header-h',Math.round($('header')?.getBoundingClientRect().height||140)+'px');hh();addEventListener('resize',hh);if(window.ResizeObserver)new ResizeObserver(hh).observe($('header'));
  {const m=nav.querySelector('.more-menu');if(m&&!m.dataset.wired){m.dataset.wired='1';}}
  if(!nav.querySelector('.more-menu')){const m=el('details',{class:'more-menu'},'<summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Screening list</a><span class="more-sep"></span><a href="data.html">Data, Reuse, and CARE</a><a href="resources.html">Resources</a><a href="corrections.html">Suggest a correction</a></div>');nav.append(m);
