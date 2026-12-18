@@ -44,8 +44,18 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 RAIL_EARLY = '''<script id="rail-early">(function(){var d=document.documentElement;if(!matchMedia('(min-width:901px)').matches)return;d.setAttribute('data-rail','top');d.setAttribute('data-masthead','true')})()</script>'''
 
 # The faces the bar and the titles use, fetched with the page rather than when first drawn, so nothing reflows.
-FONTS = ''.join(f'<link rel="preload" href="{{up}}assets/fonts72/{f}" as="font" type="font/woff2" crossorigin>' for f in
-                ('karla-latin-400-normal.woff2', 'bodoni-moda-latin-500-normal.woff2', 'bodoni-moda-latin-500-italic.woff2'))
+# 18 Dec 2026: the title face (Bodoni 400, "AtlasTitle") and each page's text faces were not in the list, so every
+# title and most body text was drawn in a stand-in face and redrawn a moment later. Each page now names what its first screen uses.
+def _font(f): return f'<link rel="preload" href="{{up}}assets/{f}" as="font" type="font/woff2" crossorigin>'
+K5, K6, K7 = 'fonts72/karla-latin-500-normal.woff2', 'fonts72/karla-latin-600-normal.woff2', 'fonts72/karla-latin-700-normal.woff2'
+NS, NSI = 'fonts-noto-serif/noto-serif-latin-400-normal.woff2', 'fonts-noto-serif/noto-serif-latin-400-italic.woff2'
+FONTS_BAR = ('fonts72/karla-latin-400-normal.woff2', 'fonts72/bodoni-moda-latin-500-normal.woff2', 'fonts72/bodoni-moda-latin-500-italic.woff2',
+             'fonts72/bodoni-moda-latin-400-normal.woff2')
+FONTS_PAGE = {'about.html': (NS, K6, K5), 'watch.html': (NS, K6, K5), 'resources.html': (NS, K6), 'timeline.html': (NS,),
+              'themes.html': (NSI, K5, K6), 'languages.html': (NSI, K5, K6), 'data.html': (K7,), 'indexes.html': (K5,), 'maker': (NS, K6)}
+def fonts(rel):
+    key = 'maker' if rel.parts[0] == 'maker' and rel.name != 'index.html' else str(rel)
+    return ''.join(_font(f) for f in FONTS_BAR + FONTS_PAGE.get(key, ()))
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'
 BAR_ITEMS = [('map', 'Atlas', './'), ('index', 'Index', 'indexes.html'), ('watch', 'Watch', 'watch.html'), ('connect', 'Connect', '?menu=collection'), ('about', 'About', 'about.html')]
@@ -119,8 +129,8 @@ def main(root):
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
         new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)
         new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel)), new, count=1)
-        new = re.sub(r'<link rel="preload" href="(?:\.\./)*assets/fonts72/[^"]*" as="font"[^>]*>', '', new)
-        new = new.replace('</head>', FONTS.replace('{up}', up) + '</head>', 1)
+        new = re.sub(r'<link rel="preload" href="(?:\.\./)*assets/fonts[^"/]*/[^"]*" as="font"[^>]*>', '', new)
+        new = new.replace('</head>', fonts(rel).replace('{up}', up) + '</head>', 1)
         if new != t:
             f.write_text(new, encoding='utf-8'); n += 1
     print('header menu written on', n, 'pages')

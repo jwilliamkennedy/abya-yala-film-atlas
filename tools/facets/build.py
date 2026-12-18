@@ -188,8 +188,14 @@ def histogram(counts, undated, lo):
 def facet_row(anchor, name, fl, lo):
     """An index entry: name, count and decade strip."""
     return f'<li><a href="#{anchor}"><span class="nm">{esc(name)}</span><span class="n">{len(fl)}</span>{strip(decades(fl, lo)[0])}</a></li>'
-FACET_HEAD = '<link rel="stylesheet" href="assets/facets-20261123.css">'
-FACET_JS = '<script defer src="assets/facets-20261123.js"></script>'
+# 18 Dec 2026: the page takes its one-entry-at-a-time state before first paint (it used to show every list, then jump when the
+# script arrived at the end of a long page), and the row of controls has its place in the page (FACET_BAR) so the index does not move.
+# If the script never arrives, the lists are shown again once the page has loaded.
+FACET_HEAD = ('<link rel="stylesheet" href="assets/facets-20261123.css?v=2">'
+              "<script>(function(){var d=document.documentElement;d.classList.add('facets-js');"
+              "addEventListener('load',function(){if(!document.querySelector('.facet-bar .all'))d.classList.remove('facets-js')})})()</script>")
+FACET_JS = '<script defer src="assets/facets-20261123.js?v=2"></script>'
+FACET_BAR = '<div class="facet-bar" data-early></div>'
 by_lang = collections.defaultdict(list)
 for fid, e in films.items():
     for x in e['languages']: by_lang[x['label']].append((fid, e))
@@ -222,7 +228,7 @@ page('languages.html', 'Languages', f'Films on the Indigenous Cinema Atlas by th
      f'<h1>Languages</h1>'
      f'<p class="who">{len(ind)} Indigenous languages across {n_lang_films:,} films with a recorded language, of {WORKS:,} films on the public map. Each language links to its Glottolog entry; where a credit names a language group rather than one variety, the group is linked. Languages are recorded only as a film’s credits or synopsis state them. Updated {TODAY}.</p>'
      # the index: Indigenous languages by region, then the other languages in the films; each with its count and decade strip
-     + f'<div class="facet-index" data-choose="Choose a language" data-all="All languages" data-prev="Previous language" data-next="Next language">'
+     + FACET_BAR + f'<div class="facet-index" data-choose="Choose a language" data-all="All languages" data-prev="Previous language" data-next="Next language">'
      + strip_key(LANG_LO)
      + ''.join(f'<section><h2>{esc(g)}</h2><ul>' + ''.join(facet_row(esc(key(l).replace(" ", "-")), l, by_lang[l], LANG_LO) for l in ind if lang_region(l) == g) + '</ul></section>'
                for g in REGIONS + ['Region not recorded'] if any(lang_region(l) == g for l in ind))
@@ -249,7 +255,7 @@ page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 31
      f'<h1>Themes</h1>'
      f'<p class="who">There are {n_th:,} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
      # the index: the five families, each theme with its count and decade strip (facets-20261123.js turns it into one theme at a time)
-     + '<div class="facet-index" data-choose="Choose a theme" data-all="All themes" data-prev="Previous theme" data-next="Next theme">' + strip_key(THEME_LO) + ''.join(
+     + FACET_BAR + '<div class="facet-index" data-choose="Choose a theme" data-all="All themes" data-prev="Previous theme" data-next="Next theme">' + strip_key(THEME_LO) + ''.join(
          f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(key(t).replace(" ", "-")), t, by_theme[t], THEME_LO) for t in tags if by_theme.get(t)) + '</ul></section>'
          for fam, tags in T['families'].items()) + '</div>'
      + ''.join(secs) + '<p class="who"><a href="data.html">About the data</a></p>'

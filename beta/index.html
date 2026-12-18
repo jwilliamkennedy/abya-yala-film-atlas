@@ -36,8 +36,17 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 </style>
 <link rel="stylesheet" href="assets/fonts72.css"><link rel="stylesheet" href="assets/masthead.css?v=13">
 <link rel="preload" href="assets/fonts72/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts72/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts72/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 18 Dec 2026: the faces the home draws its film title, land names and labels in, so they are in hand when it mounts -->
+<link rel="preload" href="assets/fonts72/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts72/bodoni-moda-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts72/bodoni-moda-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts72/karla-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts-noto-serif/noto-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* 17 Dec 2026: the top bar stands while the globe loads (the home's own bar takes its place once mounted). */
 html:not([data-atlas-home=pending]) #mast-early{display:none!important}
+/* 18 Dec 2026: the stand-in is in the page, where links are underlined and atlas.css's old .search rule applies; the home's own bar has neither, so the bar flashed when the home mounted. */
+#mast-early a{text-decoration:none}
+#mast-early .search{border:0;padding:0}
 @media(max-width:900px){#mast-early{display:none!important}}
 html[data-atlas-home=pending] body.atlas-page::before{top:var(--mast-size,96px)}</style>
 <script id="opening-early">(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>

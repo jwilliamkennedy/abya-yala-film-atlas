@@ -22,8 +22,19 @@ h = h.replace('</head>', f'<link rel="stylesheet" href="assets/index-page.css?v=
               f'<script defer src="data/index-data.js?v={ver("data/index-data.js")}"></script>'
               f'<script defer src="assets/index-page.js?v={ver("assets/index-page.js")}"></script></head>', 1)
 foot = foot.replace('href="../', 'href="').replace('src="../', 'src="')
-body = ('<div id="ix-app"><noscript><h1>Index</h1><p>The Index needs JavaScript. '
+# 18 Dec 2026: the title, tabs and List / Images stand in the page itself (as assets/index-page.js draws them), so the
+# first paint is the Index's own head and not an empty page that fills when the data arrives.
+SHELL = ('<div class="ix-top"><h1>Index</h1>'
+         '<button class="ix-filtertoggle" type="button" aria-expanded="false">Filters <span aria-hidden="true">+</span></button>'
+         '<nav class="ix-tabs" aria-label="Index"><a href="#films">Films</a><a href="#filmmakers">Filmmakers</a><a href="#languages">Languages</a></nav>'
+         '<div class="ix-views"><button type="button" data-view="list">List</button><span>/</span><button type="button" data-view="images">Images</button></div></div>')
+body = ('<div id="ix-app" class="ix">' + SHELL + '<noscript><h1>Index</h1><p>The Index needs JavaScript. '
         '<a href="maker/index.html">Filmmakers A–Z</a> · <a href="languages.html">Languages</a> · '
-        '<a href="themes.html">Themes</a> · <a href="timeline.html">Timeline</a></p></noscript></div>')
+        '<a href="themes.html">Themes</a> · <a href="timeline.html">Timeline</a></p></noscript></div>'
+        # the current tab and view, marked before the script runs (it marks them again from the address)
+        "<script>(function(){var a=document.getElementById('ix-app'),h=location.hash.slice(1),t=/^(filmmakers|languages)$/.test(h)?h:'films',"
+        "v=/[?&]view=images/.test(location.search)?'images':'list';"
+        "a.querySelectorAll('.ix-tabs a').forEach(function(x){x.toggleAttribute('aria-current',x.getAttribute('href')==='#'+t)});"
+        "a.querySelectorAll('.ix-views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v)})})()</script>")
 (BETA / 'indexes.html').write_text(h + '<main class="ix-main">' + body + foot, encoding='utf-8')
 print('indexes.html written')

@@ -18,7 +18,9 @@
   });
 
   // the bar: one menu (grouped, with counts), previous and next, and All
-  var bar = document.createElement('div');
+  // 18 Dec 2026: the page holds the bar's place from first paint (.facet-bar[data-early]); older pages get one made here
+  var bar = document.querySelector('.facet-bar[data-early]') || document.createElement('div');
+  bar.removeAttribute('data-early');
   bar.className = 'facet-bar';
   var pick = document.createElement('details');
   pick.className = 'facet-pick';
@@ -52,7 +54,7 @@
   var all = document.createElement('button');
   all.type = 'button'; all.className = 'all'; all.textContent = L.all;
   [pick, prev, next, all].forEach(function (x) { bar.appendChild(x); });
-  idx.parentNode.insertBefore(bar, idx);
+  if (!bar.parentNode) idx.parentNode.insertBefore(bar, idx);
   // Where the bar rests in the page: once the sticky bar is stuck at the top its own position is 0, so a chosen theme is
   // scrolled to from this marker instead (13 Dec 2026: a theme chosen low on the page opened deep inside its list).
   var rest = document.createElement('div'); rest.setAttribute('aria-hidden', 'true'); bar.parentNode.insertBefore(rest, bar);

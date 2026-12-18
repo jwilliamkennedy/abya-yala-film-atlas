@@ -21,6 +21,7 @@
 .facet-bar{display:none}
 html.facets-js .facet-bar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:30;margin:22px 0 0;padding:10px 0;
   background:color-mix(in srgb,var(--ui-paper,#f4f5f6) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html.facets-js .facet-bar[data-early]{min-height:56px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}  /* its place before the script fills it (18 Dec 2026) */
 html.facets-js.facet-open .facet-bar{border-bottom:1px solid var(--th-line);margin-bottom:18px}
 .facet-bar button,.facet-pick>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--th-line);border-radius:999px;
   background:var(--th-surface);color:var(--th-ink);font:500 14px/1 var(--th-sans);cursor:pointer;box-shadow:none}
