@@ -119,7 +119,7 @@ for(const el of document.body.children){if(el!==box&&!el.inert&&el.tagName!=='SC
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(closed||!slots.length)return;
  for(const s of slots){if(s.film){shown.delete(s.film.film);ready.unshift(s.film);}s.wrap.remove();}
  slots=layout().map(makeSlot);fillEmpty();},300);});
-function finish(){root.classList.remove('ao-hold-stills');delete root.dataset.opening;box.remove();const home=document.getElementById('atlas-home');if(home)home.inert=false;try{window.AtlasGlobe&&window.AtlasGlobe.drift&&window.AtlasGlobe.drift()}catch(e){}}
+function finish(){root.classList.remove('ao-hold-stills');delete root.dataset.opening;box.remove();const home=document.getElementById('atlas-home');if(home)home.inert=false;try{window.AtlasDesktop&&window.AtlasDesktop.seatDone&&window.AtlasDesktop.seatDone()}catch(e){}try{window.AtlasGlobe&&window.AtlasGlobe.drift&&window.AtlasGlobe.drift()}catch(e){}}
 /* The stills travel to the globe. Each one the globe has seated moves to its place and takes its shape; the globe's own still then shows beneath it and the travelling one fades. */
 /* The new home (17 Dec 2026), once it stands on the page, takes the stills in place of the old globe. */
 function home(){return root.dataset.atlasHome==='ready'&&window.AtlasDesktop&&window.AtlasDesktop.seat?window.AtlasDesktop:null}

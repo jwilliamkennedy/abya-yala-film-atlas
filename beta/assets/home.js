@@ -689,7 +689,8 @@ void main(){
  };
  function schedule(){
   clearTimeout(timer);
-  if(playing&&films.length>1&&!mode&&!document.hidden&&!drag&&!$('.popup:not([hidden])'))
+  // The seven wait while the opening screen is up, so the first is still showing when Enter is pressed.
+  if(playing&&films.length>1&&!mode&&!document.hidden&&!drag&&!$('.popup:not([hidden])')&&doc.dataset.opening!=='on')
    timer=setTimeout(()=>select(selected+1),5600);
  }
  function status(){
@@ -1288,6 +1289,8 @@ void main(){
   // as a small still over its name, and the answer says where on the page it stands. The rest fade where they are.
   seat:list=>{
    const box=map.getBoundingClientRect(),taken=[];
+   // The playing film's own still keeps its place.
+   if(still.isConnected){const q=still.getBoundingClientRect();if(q.width)taken.push([q.left-8,q.top-8,q.width+16,q.height+16]);}
    return list.flatMap((s,i)=>{
     const c=points.get(s.land);if(!c||d3.geoDistance([lon,lat],c)>=Math.PI/2*.94)return [];
     const [x,y]=proj(c);
@@ -1299,7 +1302,7 @@ void main(){
     return [{i,x:left,y:top,w,h}];
    });
   },
-  seatDone:()=>{host.inert=false},
+  seatDone:()=>{host.inert=false;schedule()},
   thumbs:()=>all('.labels img').length,openFilm:id=>navigate(url('film',id)),openMenu:m=>{navigate(url('menu',m));return true}};
  route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
  document.fonts.ready.then(layout);
