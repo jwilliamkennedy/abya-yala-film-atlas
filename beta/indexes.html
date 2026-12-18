@@ -71,7 +71,7 @@ var tabs=[].slice.call(document.querySelectorAll('.ix-tabs a')),secs=[].slice.ca
 function show(){var h=location.hash.slice(1),sec=document.getElementById(h),own=sec&&sec.classList.contains('ix')?sec:sec&&sec.closest('.ix');
  if(!own)own=secs[0];secs.forEach(function(s){s.classList.toggle('on',s===own)});
  tabs.forEach(function(a){if(a.getAttribute('href')==='#'+own.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(sec&&sec!==own)sec.scrollIntoView();}
+ if(sec&&sec!==own)sec.scrollIntoView();else if(sec===own)scrollTo(0,0);}
 addEventListener('hashchange',show);show();
 tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));show();scrollTo(0,0);});});
 [].slice.call(document.querySelectorAll('.ix-q')).forEach(function(q){var s=q.closest('.ix'),items=[].slice.call(s.querySelectorAll('ul.dir li'));
