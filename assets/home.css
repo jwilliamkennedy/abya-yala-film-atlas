@@ -246,3 +246,85 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.connect .water{display:none}
 .frame.connect .terra{filter:grayscale(1) brightness(1.5) contrast(.78)}
 .frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 78%,rgba(28,41,64,.1))}
+
+/* Connect keeps the Atlas's own water and mutes the land, so the cited films, their names and the lines carry the colour. */
+.frame.connect .sphere{background:#1b2c47;filter:none}
+.frame.connect .sphere:after{background:radial-gradient(circle closest-side,transparent 58.82%,rgba(5,10,22,.55) 100%)}
+.frame.connect .terra{filter:saturate(.42) brightness(1.05) contrast(.96)}
+.frame.connect .labels{color:#f6f0e1}
+.frame.connect .labels>*{text-shadow:0 0 2px rgba(8,14,28,.95),0 0 6px rgba(8,14,28,.8),0 1px 11px rgba(8,14,28,.5)}
+.frame.connect .ties{stroke:#e0a23a;stroke-width:1.8}
+.frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 62%,rgba(5,10,22,.5))}
+.ties .trail,.frame.connect .ties .trail{stroke:#f6f0e1}
+/* Connect's own field for a title or a name. */
+.drawer>input[type=search]{font-size:18px;margin:2px 0 6px}
+.results .hit{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;width:100%;padding:10px 0;border-bottom:1px solid #ccd1d8;font:500 18px/1.25 var(--serif);text-align:left}
+.results .hit:enabled:hover{text-decoration:none;background:#1c29400a}
+.results:has(.hit){margin:0 0 14px}
+
+/* The themes menu: five families in the Atlas's serif, each opening to its themes; no stock disclosure triangles. */
+#families summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:9px 0;font:500 19px/1.3 var(--serif)}
+#families summary::-webkit-details-marker{display:none}
+#families summary:after{content:"";flex:none;width:7px;height:7px;margin:0 4px 4px 14px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg)}
+#families details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+#families details+details{border-top:1px solid #1c294026}
+#families details[open]{padding-bottom:9px}
+#families details a{margin-left:0;padding:5px 0;font-size:15px}
+#families>a{padding:4px 0 10px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Phone and narrow windows: the bar, the round Earth, then the film beneath it. ---- */
+.popup a.phone{display:none}
+@media(max-width:900px){
+ :host{--mast-size:58px}
+ .bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:16px;height:58px;padding:0 16px;background:#f4f5f6;border-bottom:1px solid #1c294014}
+ .bar .wordmark{margin-right:auto;font:500 21px/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+ .bar nav{display:none}
+ .bar .search svg{width:21px;height:21px}
+ .bar .lang{position:relative;font-size:14px}
+ .bar .lang select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+ .bar .menu{display:flex;align-items:center;height:44px}
+ .bar .menu svg{width:30px;height:19px}
+ #pages{position:fixed;inset:62px 10px auto auto;left:auto;z-index:7;display:flex;flex-direction:column;width:min(290px,calc(100vw - 20px));max-height:calc(100vh - 76px);padding:10px 20px;overflow:auto}
+ #pages a{display:block;padding:8px 0}
+ #pages a.phone{order:-1}
+ #pages a.phone:last-of-type{margin-bottom:9px;padding-bottom:16px;border-bottom:1px solid #1c294026}
+ #pages a[href="?map=full"]{display:none}
+ #pages a:is(:nth-of-type(4),:nth-of-type(8)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
+}
+.frame.narrow{width:auto;height:auto;margin:0;overflow:visible}
+.frame.narrow .map{position:relative;inset:auto;width:100%;height:min(104vw,560px);-webkit-mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-over;mask-composite:add}
+.frame.narrow .filter{left:12px;top:10px;height:40px;font-size:14px}
+.frame.narrow #families{left:12px;top:56px;width:min(320px,calc(100% - 24px));max-height:70vh}
+.frame.narrow .controls,.frame.narrow.small:not(.full) .controls{left:12px;top:calc(var(--mh,400px) - 50px);bottom:auto;gap:16px;font-size:14px;padding:0 12px}
+.frame.narrow .controls button{height:38px}
+.frame.narrow .expand{display:none}
+.frame.narrow :is(article,.drawer){position:static;width:auto;margin:14px 18px 48px;padding:0;overflow:visible}
+.frame.narrow .picture,.frame.narrow .picture img,.frame.narrow article:has(.scope:not([hidden])) .picture,.frame.narrow article:has(.scope:not([hidden])) .picture img,.frame.narrow .shot img,.frame.narrow .shot .initial{height:auto;aspect-ratio:16/9}
+.frame.narrow h1{font-size:clamp(32px,9.6vw,46px)!important;margin-bottom:10px}
+.frame.narrow .ticks:not([hidden])~h1,.frame.narrow .ticks:not([hidden])~.themes{min-height:0}
+.frame.narrow .maker{font-size:18px}
+.frame.narrow .land{font-size:23px}
+.frame.narrow .reel,.frame.narrow .tabs{overflow-x:auto;scrollbar-width:none}
+.frame.narrow .reel button{flex:none}
+.frame.narrow .drawer h2{font-size:38px}
+.frame.narrow .drawer h2.film{font-size:32px}
+.frame.narrow .labels img{width:104px;height:58px}
+.frame.narrow .labels img.preview{width:80px;height:45px}
+.frame.narrow .labels>*{font-size:12px}
+.frame.narrow .pin[aria-pressed=true] span{font-size:15px;padding-bottom:4px}
+.frame.narrow .crossed{grid-template-columns:repeat(2,1fr)}
+.frame.narrow .crossed img,.frame.narrow .crossed .initial{height:auto;aspect-ratio:16/9}
+
+/* Without WebGL the land is drawn in the sphere's own canvas; Connect mutes it there too. */
+.frame.connect .sphere>canvas{filter:saturate(.42) brightness(1.05) contrast(.96)}
+
+@media(min-width:901px){#pages a.phone{display:none!important}}
+
+/* Small things, 17 Dec. */
+.strip .have{opacity:.45}
+.filter{max-width:min(370px,calc(100% - 24px))}
+.filter span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(hover:none){.labels button:is(:hover,:focus-visible) img.preview{transform:none}}
+.frame.narrow .ticks{gap:6px;margin:6px 0 8px}
+.frame.narrow .ticks button{width:32px;height:30px}
+@media(max-width:900px){.bar .lang:after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;vertical-align:3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}}

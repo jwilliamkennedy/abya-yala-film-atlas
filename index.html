@@ -8,11 +8,11 @@
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
 <script>
 // Ordinary desktop catalogue URLs share a single globe and navigation.
-if(window.AtlasRoute?.globe && matchMedia('(min-width:901px)').matches &&
+if(window.AtlasRoute?.globe &&
  !/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search) &&
  !location.hash.startsWith('#weave=')) {
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=16','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=23','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 }
@@ -20,6 +20,9 @@ if(window.AtlasRoute?.globe && matchMedia('(min-width:901px)').matches &&
 <style>
 html[data-atlas-home] body.atlas-page> :is(header,#atlas-rail,#atlas-globe-stage,.skip){visibility:hidden!important}
 html[data-atlas-home=pending] body.atlas-page{cursor:progress}
+html[data-atlas-home=pending] body.atlas-page::before{content:"";position:fixed;z-index:5;left:0;top:0;width:28%;height:2px;background:#1c2940;animation:atlas-arriving 1.5s ease-in-out infinite}
+@keyframes atlas-arriving{from{transform:translateX(-100%)}to{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){html[data-atlas-home=pending] body.atlas-page::before{animation:none;width:100%;opacity:.25}}
 html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
@@ -113,7 +116,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=18"></script>
+<script defer src="assets/home.js?v=23"></script>
 <script defer src="assets/globe.js?v=139-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=4-flight"></script>
@@ -129,7 +132,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=16">
+ <link rel="stylesheet" href="assets/home.css?v=23">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
@@ -153,6 +156,9 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <a href="resources.html" data-text="Resources">Resources</a>
    <a href="data.html" data-text="Data and CARE">Data and CARE</a>
    <a href="corrections.html" data-text="Suggest a correction">Suggest a correction</a>
+   <a class="phone" href="watch.html" data-text="Watch">Watch</a>
+   <a class="phone" href="?menu=collection" data-text="Connect">Connect</a>
+   <a class="phone" href="about.html" data-text="About">About</a>
   </div>
  <div class="frame">
   <div class="map" role="region" aria-label="Atlas">
