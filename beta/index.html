@@ -19,7 +19,7 @@
  if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
  if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=38-gallery','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=39-program','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 })();
@@ -138,7 +138,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=38-gallery"></script>
+<script defer src="assets/home.js?v=39-program"></script>
 <script defer src="assets/globe.js?v=142-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=6-home"></script>
@@ -167,7 +167,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=38-gallery">
+ <link rel="stylesheet" href="assets/home.css?v=39-program">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
    <nav aria-label="Atlas">
