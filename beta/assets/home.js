@@ -477,7 +477,6 @@ void main(){
   const side=2*r,n=Math.min(2304,Math.round(side*Math.max(devicePixelRatio,1.65)));
   placeSphere();
   frame.classList.toggle('small',r<Math.hypot(cx-64,cy-37)||full);
-  frame.classList.toggle('close',r>470&&!full);
   proj.rotate([-lon,-lat]).translate([cx,cy]).scale(r);
   const canvas=ctx.canvas;
   if(land(!moving)){if(canvas.width)canvas.width=canvas.height=0;layout();return}
