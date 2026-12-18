@@ -1029,7 +1029,7 @@ void main(){
    if(!rows.length)found.append(make('p',t('No matches')));
   };
   find.oninput=()=>{seek=find.value;clearTimeout(debounce);debounce=setTimeout(hits,140)};
-  find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debounce);hits();found.querySelector('.hit:enabled')?.click()}};
+  find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debounce);hits();const hit=found.querySelector('.hit:enabled');if(hit){seek='';hit.click()}}};
   drawer.append(find,found);hits();
   row(button(t('Choose by theme'),()=>{task='theme';connections()}),button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
