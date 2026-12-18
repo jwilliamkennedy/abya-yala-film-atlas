@@ -314,3 +314,6 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.narrow .pin[aria-pressed=true] span{font-size:15px;padding-bottom:4px}
 .frame.narrow .crossed{grid-template-columns:repeat(2,1fr)}
 .frame.narrow .crossed img,.frame.narrow .crossed .initial{height:auto;aspect-ratio:16/9}
+
+/* Without WebGL the land is drawn in the sphere's own canvas; Connect mutes it there too. */
+.frame.connect .sphere>canvas{filter:saturate(.42) brightness(1.05) contrast(.96)}
