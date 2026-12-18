@@ -3,7 +3,7 @@
 @media(min-width:901px){
 :is(.bar,html[data-masthead] #atlas-rail).atlas-mast{
  --mast-size:clamp(72px,6.667vw,110px);
- display:grid;grid-template-columns:minmax(0,1fr) max(62px,5.83vw) max(70px,6.53vw) max(84px,7.5vw) max(82px,8.82vw) 5.69vw 6.11vw 32px;
+ display:grid;grid-template-columns:minmax(0,1fr) max(62px,5.83vw) max(64px,6.04vw) max(70px,6.53vw) max(84px,7.5vw) max(82px,8.82vw) 5.69vw 6.11vw 32px;
  align-items:center;justify-items:start;gap:0;box-sizing:border-box;
  position:fixed;inset:0 auto auto 0;width:100vw;height:var(--mast-size);padding:0 5vw 0 4.4444vw;
  z-index:900;overflow:visible;white-space:nowrap;text-align:left;

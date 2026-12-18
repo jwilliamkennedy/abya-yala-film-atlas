@@ -1,4 +1,4 @@
-@import url("masthead.css?v=6");
+@import url("masthead.css?v=7");
 :host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:#f4f5f6;color:#1c2940;font:400 16px/1.3 "Atlas Sans",sans-serif;--serif:"Atlas Serif",Georgia,serif;--grey:#515b70}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
