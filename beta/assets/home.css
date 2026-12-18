@@ -319,3 +319,12 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.connect .sphere>canvas{filter:saturate(.42) brightness(1.05) contrast(.96)}
 
 @media(min-width:901px){#pages a.phone{display:none!important}}
+
+/* Small things, 17 Dec. */
+.strip .have{opacity:.45}
+.filter{max-width:min(370px,calc(100% - 24px))}
+.filter span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(hover:none){.labels button:is(:hover,:focus-visible) img.preview{transform:none}}
+.frame.narrow .ticks{gap:6px;margin:6px 0 8px}
+.frame.narrow .ticks button{width:32px;height:30px}
+@media(max-width:900px){.bar .lang:after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;vertical-align:3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}}

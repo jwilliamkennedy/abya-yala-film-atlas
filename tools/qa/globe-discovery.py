@@ -23,6 +23,15 @@ async def check(browser,name,viewport):
     page.on("pageerror",lambda e: errors.append(str(e)))
     await page.goto(BASE,wait_until="domcontentloaded",timeout=90000)
     assert await page.evaluate("window.AtlasRoute?.globe && new URL(window.AtlasRoute.canonical).search==='' && new URL(window.AtlasRoute.canonical).hash===''"), "Clean beta entry did not select globe"
+    if viewport["width"] < 901:
+        # Since 17 Dec 2026 a phone opens on the same home as the desktop. Check that it mounts with the
+        # seven featured films, then test the native map through its explicit route, as the desktop does.
+        phone_home=page.locator("#atlas-home")
+        await phone_home.wait_for(state="visible",timeout=60000)
+        assert await phone_home.locator(".labels button").count()==7
+        assert await phone_home.locator(".ticks button").count()==7
+        await page.goto(BASE+"?globe=1",wait_until="domcontentloaded",timeout=90000)
+        assert await phone_home.count()==0
     if viewport["width"] >= 901:
         # The clean desktop route opens on the featured films. Verify that
         # composition and zoom before testing the explicit native map route.
