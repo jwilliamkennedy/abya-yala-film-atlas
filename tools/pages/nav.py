@@ -68,12 +68,15 @@ PAGE_KEY = {'indexes.html': 'index', 'watch.html': 'watch', 'about.html': 'about
 def bar(depth, rel):
     """The top bar as assets/rail-20261121.js would build it (masthead()), written into the page so it is there at first paint."""
     up = '../' * depth
+    # Bare query strings reload the current catalogue page. Target the Atlas entry.
+    home = up or './'
     cur = 'map' if rel.startswith('maker/') else PAGE_KEY.get(rel, '')
-    item = lambda k, t, h: f'<a class="rail-item" data-rail="{k}" href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}><span class="full">{t}</span></a>'
+    target = lambda h: (home if h.startswith('?') else up) + h
+    item = lambda k, t, h: f'<a class="rail-item" data-rail="{k}" href="{target(h)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}><span class="full">{t}</span></a>'
     return ('<!--mast--><nav id="atlas-rail" class="atlas-mast" aria-label="Atlas">'
             f'<a href="{up}./" class="mast-title">{MARK}<span>Indigenous Cinema <em>Atlas</em></span></a>'
             + ''.join(item(*x) for x in BAR_ITEMS)
-            + f'<a href="{up}?menu=find" aria-label="Search" class="mast-search">{SEARCH_SVG}</a>'
+            + f'<a href="{home}?menu=find" aria-label="Search" class="mast-search">{SEARCH_SVG}</a>'
             + '<label class="mast-language" data-static="1"><span>EN</span></label>'
             + '<details><summary aria-label="Menu"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></summary><div>'
             + ''.join(item(*x) for x in MENU_ITEMS) + '</div></details></nav><!--/mast-->')

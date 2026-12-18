@@ -6,7 +6,7 @@ usage: python3 tools/pages/check_pages.py http://127.0.0.1:8765/beta/ [chromium 
 import sys, asyncio
 from playwright.async_api import async_playwright
 
-PAGES = ['flat.html', 'about.html', 'resources.html', 'watch.html', 'languages.html', 'themes.html', 'timeline.html', 'screening.html',
+PAGES = ['flat.html', 'indexes.html', 'about.html', 'resources.html', 'watch.html', 'languages.html', 'themes.html', 'timeline.html', 'screening.html',
          'data.html', 'corrections.html', 'maker/index.html', 'maker/DIR-0059.html']
 WIDTHS = [(1440, 900), (1000, 800), (390, 844)]
 TOLERANCE = 4  # px
@@ -37,6 +37,7 @@ async def main(base, chrome=None):
                 await pg.goto(base + page)
                 await pg.wait_for_timeout(2500 if page == 'flat.html' else 700)
                 got = await pg.evaluate(JS)
+                routes = await pg.locator("#atlas-rail a").evaluate_all("links => links.map(a=>a.href)")
                 # A missing Watch loader is silent on the map: the globe simply loses
                 # playable encounters. Check the actual generated payload before publishing.
                 if page in ('flat.html', 'watch.html'):
@@ -65,6 +66,9 @@ async def main(base, chrome=None):
                         problems.append(f'{w}px {page}: Atlas menu outside viewport')
                     if page=='flat.html':
                         continue  # Explicit legacy workspace keeps its own rail.
+                    for query in ('?menu=collection', '?menu=find', '?menu=more', '?map=full'):
+                        if base + query not in routes:
+                            problems.append(f'{w}px {page}: wrong Atlas destination for {query}')
                     if not got['publicBar'] or 'Atlas|Index|Watch|Connect|About' not in got['railItems']:
                         problems.append(f'{w}px {page}: missing desktop navigation')
                 if ref is None:

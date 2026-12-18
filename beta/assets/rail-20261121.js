@@ -185,6 +185,21 @@ function unmount(){delete root.dataset.masthead;delete root.dataset.rail;restore
 function refresh(){if(wide.matches)mount();else unmount();}
 
 function start(){
+ // The compact header has its own menu. Resolve its links from the script
+ // location so nested filmmaker pages and GitHub project paths work too.
+ if(!onMap){
+  const links=$('body>header nav.primary details.more-menu>div');
+  if(links&&!links.querySelector('[data-compact-connect]')){
+   const fragment=document.createDocumentFragment();
+   for(const [text,key] of [['Connect','collection'],['Search','find'],['Filters','more']]){
+    const a=document.createElement('a');
+    a.href=HOME+'?menu='+key;a.textContent=text;
+    if(key==='collection')a.dataset.compactConnect='';
+    fragment.append(a);
+   }
+   links.prepend(fragment);
+  }
+ }
  refresh();
  wide.addEventListener('change',()=>{refresh();dispatchEvent(new Event('resize'));});
  addEventListener('resize',()=>{if(onMap&&root.dataset.rail&&!store.get('atlas-rail')){const w=wanted();if(w!==root.dataset.rail){root.dataset.rail=w;sync();}}setTimeout(zoomHome,60);});
