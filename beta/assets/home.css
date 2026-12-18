@@ -239,3 +239,10 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 /* A land's view: its filmmakers and the source of its name. */
 .landnote{margin:-6px 0 12px;font-size:14px;color:var(--grey)}
 .landnote a{text-decoration:underline;text-underline-offset:2px}
+
+/* Connect's Earth is matte: flat pale water, land in mid grey, no sheen at the rim. */
+.frame.connect .sphere{background:#d6d9dd;filter:none}
+.frame.connect .sphere:after{background:radial-gradient(circle closest-side,transparent 78%,rgba(28,41,64,.09) 100%)}
+.frame.connect .water{display:none}
+.frame.connect .terra{filter:grayscale(1) brightness(1.5) contrast(.78)}
+.frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 78%,rgba(28,41,64,.1))}

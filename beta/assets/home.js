@@ -123,7 +123,7 @@ window.mountAtlasHome=async function(earth,shader){
   const prog=gl.createProgram();
   gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;
-uniform sampler2D raster;uniform vec2 centre;uniform vec2 camera;uniform float radius;
+uniform sampler2D raster;uniform vec2 centre;uniform vec2 camera;uniform float radius;uniform float shade;
 const float PI=3.141592653589793;
 void main(){
  vec2 xy=(gl_FragCoord.xy-centre)/radius;float rr=dot(xy,xy);
@@ -135,7 +135,7 @@ void main(){
  float a=smoothstep(0.3,0.7,t.a);
  vec3 c=t.a>0.0?t.rgb/t.a:vec3(0.0);
  // The same darkening towards the limb that the water has.
- c=mix(c,vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*0.55);
+ c=mix(c,vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*shade);
  gl_FragColor=vec4(c*a,a);
 }`));
   gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
@@ -150,7 +150,7 @@ void main(){
   for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);src.width=0;
-  const u={};for(const k of ['centre','camera','radius'])u[k]=gl.getUniformLocation(prog,k);
+  const u={};for(const k of ['centre','camera','radius','shade'])u[k]=gl.getUniformLocation(prog,k);
   // Closer in, NASA's Blue Marble tiles (the imagery the Atlas already credits on Map sources)
   // are laid over the picture, so the land stays sharp as far as the zoom goes.
   const TILES='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/';
@@ -158,7 +158,7 @@ void main(){
   gl.attachShader(tprog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   gl.attachShader(tprog,sh(gl.FRAGMENT_SHADER,`precision highp float;
 uniform sampler2D raster;uniform sampler2D tile;uniform vec2 centre;uniform vec2 camera;uniform float radius;
-uniform vec3 box;uniform vec4 grade;uniform float lift;
+uniform vec3 box;uniform vec4 grade;uniform float lift;uniform float shade;
 const float PI=3.141592653589793;
 void main(){
  vec2 xy=(gl_FragCoord.xy-centre)/radius;float rr=dot(xy,xy);
@@ -178,13 +178,13 @@ void main(){
  // Near the shore the tile's own water draws the coastline, finer than the picture's edge.
  float a=mix(near*(1.0-smoothstep(0.03,0.1,c.b-c.r)),1.0,inland);
  c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,grade.w)*grade.rgb+lift;
- c=mix(clamp(c,0.0,1.0),vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*0.55);
+ c=mix(clamp(c,0.0,1.0),vec3(0.02,0.04,0.086),clamp((sqrt(rr)-0.5882)/0.4118,0.0,1.0)*shade);
  gl_FragColor=vec4(c*a,a);
 }`));
   gl.bindAttribLocation(tprog,at,'a');gl.linkProgram(tprog);if(!gl.getProgramParameter(tprog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(tprog));
-  const tu={};for(const k of ['centre','camera','radius','box','grade','lift','raster','tile'])tu[k]=gl.getUniformLocation(tprog,k);
+  const tu={};for(const k of ['centre','camera','radius','box','grade','lift','shade','raster','tile'])tu[k]=gl.getUniformLocation(tprog,k);
   gl.useProgram(tprog);gl.uniform1i(tu.raster,0);gl.uniform1i(tu.tile,1);gl.useProgram(prog);
-  const tiles=new Map(),look={grade:[.9,.88,.84,.92],lift:.2};
+  const tiles=new Map(),look={grade:[.9,.88,.84,.92],lift:.2,shade:.55};
   let lost=false,notify=null;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
   function request(key){
    const img=new Image(),entry={state:'loading',tex:null};tiles.set(key,entry);
@@ -220,7 +220,7 @@ void main(){
    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
    gl.viewport(0,0,pw,ph);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
    gl.useProgram(prog);
-   gl.uniform2f(u.centre,x*k,(H-y)*k);gl.uniform1f(u.radius,rr*k);gl.uniform2f(u.camera,lo*Math.PI/180,la*Math.PI/180);
+   gl.uniform2f(u.centre,x*k,(H-y)*k);gl.uniform1f(u.shade,look.shade);gl.uniform1f(u.radius,rr*k);gl.uniform2f(u.camera,lo*Math.PI/180,la*Math.PI/180);
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    const t=Math.max(0,Math.min(1,(rr-640)/220)),blend=t*t*(3-2*t);
    if(blend<=0)return true;
@@ -241,7 +241,7 @@ void main(){
    if(order.size){
     gl.useProgram(tprog);gl.enable(gl.BLEND);gl.blendColor(0,0,0,blend);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);gl.enable(gl.SCISSOR_TEST);
     gl.uniform2f(tu.centre,x*k,(H-y)*k);gl.uniform1f(tu.radius,rr*k);gl.uniform2f(tu.camera,lo*Math.PI/180,la*Math.PI/180);
-    gl.uniform4fv(tu.grade,look.grade);gl.uniform1f(tu.lift,look.lift);
+    gl.uniform1f(tu.shade,look.shade);gl.uniform4fv(tu.grade,look.grade);gl.uniform1f(tu.lift,look.lift);
     gl.activeTexture(gl.TEXTURE1);
     for(const o of [...order.values()].sort((p,q)=>p.z-q.z)){
      const n=2**o.z,pad=52,x0=Math.max(0,o.bb[0]-pad),y0=Math.max(0,o.bb[1]-pad),x1=Math.min(W,o.bb[2]+pad),y1=Math.min(H,o.bb[3]+pad);
@@ -1090,7 +1090,7 @@ void main(){
   // Connect keeps every name on the globe. Only cited films carry a still.
   task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';webKey=null;
   gatherCited();
-  frame.classList.toggle('connect',mode==='collection');
+  frame.classList.toggle('connect',mode==='collection');if(paintLand)paintLand.look.shade=mode==='collection'?.08:.55;
   initial=!term&&!scope&&!lid&&!mid&&!fid;
   if(initial)films=featured;
   else{
