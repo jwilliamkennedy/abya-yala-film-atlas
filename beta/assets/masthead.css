@@ -15,7 +15,7 @@
 }
 /* The atlas mark beside the name (17 Dec 2026, John: "Logo"). */
 .atlas-mast :is(.mast-title,.wordmark){display:inline-flex!important;align-items:center;gap:.4em}
-.atlas-mast :is(.mast-title,.wordmark)>svg{width:1.02em;height:1.02em;flex:none;margin-top:-.04em}
+.atlas-mast :is(.mast-title,.wordmark)>svg{width:1.3em;height:1.3em;flex:none;margin-top:-.06em}
 html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
 .atlas-mast :is(.mast-title,.wordmark) em{font:italic 500 1em/1 "Atlas Serif",Georgia,serif;color:inherit}
 :is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a){
