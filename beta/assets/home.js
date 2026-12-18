@@ -29,7 +29,7 @@ const ui={
  'No still available':['Sin imagen','Sem imagem','Image indisponible'],
  'No mapped affiliation':['Sin afiliación cartografiada','Sem afiliação mapeada','Aucune affiliation cartographiée'],
  'Full map':['Mapa completo','Mapa completo','Carte complète'],
- Watch:['Ver','Assistir','Voir'],Connect:['Conectar','Conectar','Relier'],About:['Acerca de','Sobre','À propos'],
+ Watch:['Ver','Assistir','Voir'],Connect:['Conectar','Conectar','Connecter'],About:['Acerca de','Sobre','À propos'],
  Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
  Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
@@ -39,7 +39,23 @@ const ui={
  Cite:['Citar','Citar','Citer'],Cited:['Citada','Citado','Cité'],Playing:['En curso','Em exibição','En cours'],
  Paused:['En pausa','Em pausa','En pause'],of:['de','de','sur'],Land:['Tierra','Terra','Terre'],
  Sovereignty:['Soberanía','Soberania','Souveraineté'],Knowledge:['Conocimiento','Conhecimento','Savoirs'],
- Relationality:['Relacionalidad','Relacionalidade','Relationnalité'],Expressiveness:['Expresividad','Expressividade','Expression']
+ Relationality:['Relacionalidad','Relacionalidade','Relationnalité'],Expressiveness:['Expresividad','Expressividade','Expression'],
+ 'How can films encounter each other?':['¿Cómo pueden encontrarse las películas?','Como os filmes podem se encontrar?','Comment les films peuvent-ils se rencontrer ?'],
+ 'Add a film':['Añadir una película','Adicionar um filme','Ajouter un film'],
+ 'Add a second film.':['Añade una segunda película.','Adicione um segundo filme.','Ajoutez un second film.'],
+ 'Choose by theme':['Elegir por tema','Escolher por tema','Choisir par thème'],Draw:['Trazar','Traçar','Tracer'],
+ Play:['Reproducir','Reproduzir','Lecture'],Clear:['Borrar','Limpar','Effacer'],Done:['Listo','Pronto','Terminé'],
+ Cancel:['Cancelar','Cancelar','Annuler'],End:['Terminar','Encerrar','Terminer'],No:['No','Não','Non'],
+ 'Yes, clear':['Sí, borrar','Sim, limpar','Oui, effacer'],
+ 'Clear every film and connection?':['¿Borrar todas las películas y conexiones?','Limpar todos os filmes e conexões?','Effacer tous les films et tous les liens ?'],
+ 'Press a film to choose it.':['Pulsa una película para elegirla.','Toque em um filme para escolhê-lo.','Appuyez sur un film pour le choisir.'],
+ 'Draw across the globe.':['Traza una línea sobre el globo.','Trace uma linha sobre o globo.','Tracez une ligne sur le globe.'],
+ 'Move the globe':['Mover el globo','Mover o globo','Déplacer le globe'],
+ 'Draw again':['Trazar de nuevo','Traçar de novo','Tracer à nouveau'],
+ 'Your line crossed no films.':['Tu línea no cruzó ninguna película.','Sua linha não cruzou nenhum filme.','Votre ligne n’a croisé aucun film.'],
+ 'Say how they meet':['Di cómo se encuentran','Diga como se encontram','Dites comment ils se rencontrent'],
+ 'Cite and connect in this order':['Citar y conectar en este orden','Citar e conectar nesta ordem','Citer et connecter dans cet ordre'],
+ Remove:['Quitar','Remover','Retirer'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
 };
 const t=s=>ui[s]?.[['es','pt','fr'].indexOf(AtlasI18n.get())]||s;
 const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node};
@@ -328,7 +344,7 @@ void main(){
   if(img&&img.getAttribute('src')===src)return;
   img?.remove();img=make('img');img.className='preview';img.alt='';img.draggable=false;
   img.onerror=()=>{failed.add(src);img.remove();clearTimeout(photoTimer);photoTimer=setTimeout(layout,65)};
-  img.src=src;p.el.append(img);
+  img.onload=()=>img.classList.add('ready');img.src=src;p.el.append(img);
  }
  const hover=make('div');hover.className='hover';hover.hidden=true;map.append(hover);
  function preview(el){
@@ -427,6 +443,10 @@ void main(){
   }
   for(const node of [...labels.children])if(!kept.has(node))node.remove();
   const ties=$('.ties');ties.replaceChildren();
+  if(!connected&&term){
+   const d=d3.geoPath(proj)({type:'MultiLineString',coordinates:themeWeb()});
+   if(d){const web=document.createElementNS('http://www.w3.org/2000/svg','path');web.setAttribute('class','web');web.setAttribute('d',d);ties.append(web)}
+  }
   if(connected){
    for(const edge of store.current().links){
     const coord=id=>anchor.get(store.current().pins[id]||refs(byID.get(id)||{})[0]?.id);
@@ -703,6 +723,14 @@ void main(){
     thumbnail(b,other);reel.append(b);
    });
   }
+  let about=$('.landnote');if(!about){about=make('p');about.className='landnote';area.after(about)}
+  const place=!initial&&params.has('land')?AtlasCatalogue.landById(params.get('land')):null;
+  about.hidden=!place;about.replaceChildren();
+  if(place){
+   const makers=new Set((groups.get(place.id)||[]).map(f=>f.record)).size,from=safe(place.groups?.[0]?.features?.[0]?.properties?.url);
+   about.append(makers+' '+t('Filmmakers').toLowerCase());
+   if(from)about.append(' · '+t('Source')+': ',external(from.hostname.replace(/^www\./,''),from.href));
+  }
   all('.ticks button').forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
   const facts=$('.facts');facts.hidden=!detail;facts.replaceChildren();
   if(detail){
@@ -794,6 +822,20 @@ void main(){
   }
   more();
  }
+ let webKey=null,webLines=[];
+ function themeWeb(){
+  if(webKey===term)return webLines;
+  webKey=term;webLines=[];
+  const lands=places.filter(p=>groups.get(p.id)?.length),n=lands.length;
+  if(!term||n<2)return webLines;
+  const inTree=new Array(n).fill(false),near=new Array(n).fill(Infinity),from=new Array(n).fill(-1);near[0]=0;
+  for(let k=0;k<n;k++){
+   let u=-1;for(let i=0;i<n;i++)if(!inTree[i]&&(u<0||near[i]<near[u]))u=i;
+   inTree[u]=true;if(from[u]>=0)webLines.push([lands[from[u]].coord,lands[u].coord]);
+   for(let i=0;i<n;i++)if(!inTree[i]){const d=d3.geoDistance(lands[u].coord,lands[i].coord);if(d<near[i]){near[i]=d;from[i]=u}}
+  }
+  return webLines;
+ }
  function gatherCited(){
   citedGroups=new Map();
   if(mode!=='collection')return;
@@ -814,7 +856,7 @@ void main(){
  const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
  // Choose by theme: rows of stills under each theme's name, and a tray of the films chosen.
  function themeRows(){
-  head('Choose by theme','Done',leave);
+  head(t('Choose by theme'),t('Done'),leave);
   const fams=ATLAS_THEMES_1103.families;if(!fams[family])family=Object.keys(fams)[0];
   const box=make('div');drawer.append(box);
   const mark=f=>{for(const b of drawer.querySelectorAll('.strip button'))if(b.dataset.id===f.id)b.setAttribute('aria-pressed',picked.includes(f))};
@@ -829,12 +871,12 @@ void main(){
    box.replaceChildren();
    if(picked.length){const tr=make('div');tr.className='tray';for(const f of picked){const b=shot(button('',()=>toggle(f)),f);b.setAttribute('aria-label','Leave out '+f.title);tr.append(b)}box.append(tr)}
    const s=picked.length>1?data(picked[0]).meta.t.filter(v=>picked.every(f=>data(f).meta.t.includes(v))):[];
-   box.append(make('p',!picked.length?'Press a film to choose it.':picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?(picked.length===2?'Both share ':'All '+number(picked.length)+' share ')+s.join(' · ')+'.':'These '+number(picked.length)+' share no one theme.'));
+   box.append(make('p',!picked.length?t('Press a film to choose it.'):picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?(picked.length===2?'Both share ':'All '+number(picked.length)+' share ')+s.join(' · ')+'.':'These '+number(picked.length)+' share no one theme.'));
    if(!picked.length)return;
    const d=make('div');d.className='ways';
    d.append(button(picked.length===1?'Cite this film':'Cite '+picked.length+' films',()=>cite(false)));
-   if(picked.length>1)d.append(button('Cite and connect in this order',()=>cite(true)));
-   d.append(button('Clear',()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
+   if(picked.length>1)d.append(button(t('Cite and connect in this order'),()=>cite(true)));
+   d.append(button(t('Clear'),()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
   }
   tray();
   const tabs=make('div');tabs.className='tabs';
@@ -876,15 +918,15 @@ void main(){
   crossed=hits.sort((a,b)=>a.along-b.along).slice(0,120);task='result';connections();layout();
  }
  function lineTask(){
-  head('Draw','×',leave);
+  head(t('Draw'),'×',leave);
   const again=()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()};
   if(task==='draw'){
-   drawer.append(make('p','Draw across the globe.'));
-   const mv=button('Move the globe',()=>{roam=!roam;connections()});mv.setAttribute('aria-pressed',roam);
-   row(mv,button('Cancel',leave));return;
+   drawer.append(make('p',t('Draw across the globe.')));
+   const mv=button(t('Move the globe'),()=>{roam=!roam;connections()});mv.setAttribute('aria-pressed',roam);
+   row(mv,button(t('Cancel'),leave));return;
   }
   const kept=crossed.filter(h=>!h.out),total=new Set(kept.flatMap(h=>h.films.map(f=>f.id))).size;
-  drawer.append(make('p',kept.length?'Your line crossed at least '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':'Your line crossed no films.'));
+  drawer.append(make('p',kept.length?'Your line crossed at least '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':t('Your line crossed no films.')));
   if(kept.length){
    const grid=make('div');grid.className='crossed';
    for(const h of kept){
@@ -904,7 +946,7 @@ void main(){
    const d=row(first);
    if(total>kept.length&&total<=80)d.append(button('Add all '+total+' films, not connected',()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
   }
-  row(button('Draw again',again),button('Cancel',leave));
+  row(button(t('Draw again'),again),button(t('Cancel'),leave));
  }
  // Play: the program's films one at a time, each on its land.
  function program(){
@@ -915,7 +957,7 @@ void main(){
   playFilm=f;primary=id;
   const step=n=>{playAt+=n;connections();layout()};
   const top=make('div');top.className='playing';
-  top.append(make('span',t('Playing')+' · '+(playAt+1)+' '+t('of')+' '+list.length),button('End',leave));drawer.append(top);
+  top.append(make('span',t('Playing')+' · '+(playAt+1)+' '+t('of')+' '+list.length),button(t('End'),leave));drawer.append(top);
   const pic=make('div');pic.className='shot';thumbnail(pic,f);drawer.append(pic);
   const h=make('h2',f.title);h.className='film';drawer.append(h);
   drawer.append(make('p',[f.maker,description].filter(Boolean).join(' · ')));
@@ -925,7 +967,7 @@ void main(){
    const other=edge.source===f.id?edge.target:edge.target===f.id?edge.source:'',o=byID.get(other);
    if(o)drawer.append(Object.assign(make('p',(edge.source===f.id?'→ ':'← ')+o.title+' · '+edge.label),{className:'tie'}));
   }
-  const prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next');prev.setAttribute('aria-label','Previous film');next.setAttribute('aria-label','Next film');
+  const prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next');prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));
   const bar=row(prev,next);bar.classList.add('steps');
   if(watch){const w=external(watch.title.replace(/^Watch/,t('Watch')),watch.url);bar.prepend(w)}
   if(id)fit(id);
@@ -939,9 +981,9 @@ void main(){
   if(task==='play'){program();return}
   head(t('Connect'),'×',back);
   const c=store.current(),items=c.items.map(x=>byID.get(x.id)).filter(Boolean);
-  if(items.length<2)drawer.append(Object.assign(make('p',items.length?'Add a second film.':'How can films encounter each other?'),{className:'lede'}));
-  drawer.append(Object.assign(make('p','Add a film'),{className:'label'}));
-  row(link(t('Search'),'?menu=find'),button('Choose by theme',()=>{task='theme';connections()}),button('Draw',()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
+  if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
+  drawer.append(Object.assign(make('p',t('Add a film')),{className:'label'}));
+  row(link(t('Search'),'?menu=find'),button(t('Choose by theme'),()=>{task='theme';connections()}),button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
   if(items.length){
    drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
@@ -950,14 +992,14 @@ void main(){
     const id=c.pins[f.id]||refs(f)[0]?.id,line=make('div');line.className='cited';
     const a=link('',filmURL(f,id));thumbnail(a,f);
     const label=make('span',f.title);label.append(make('small',[f.maker,landName(id)].filter(Boolean).join(' · ')));a.append(label);
-    const x=button('×',()=>{store.remove(f.id);note='';armed=false;refresh()},'remove');x.setAttribute('aria-label','Remove '+f.title);x.title='Remove';
+    const x=button('×',()=>{store.remove(f.id);note='';armed=false;refresh()},'remove');x.setAttribute('aria-label','Remove '+f.title);x.title=t('Remove');
     line.append(a,x);list.append(line);
    }
    const tools=row();
-   if(items.length>1)tools.append(button('Play',()=>{task='play';playAt=0;connections();layout()}));
+   if(items.length>1)tools.append(button(t('Play'),()=>{task='play';playAt=0;connections();layout()}));
    tools.append(button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):'Could not save'}));
-   if(armed)tools.append(make('span','Clear every film and connection?'),button('Yes, clear',()=>{armed=false;note='';store.clear();refresh()}),button('No',()=>{armed=false;connections()}));
-   else tools.append(button('Clear',()=>{armed=true;connections()}));
+   if(armed)tools.append(make('span',t('Clear every film and connection?')),button(t('Yes, clear'),()=>{armed=false;note='';store.clear();refresh()}),button(t('No'),()=>{armed=false;connections()}));
+   else tools.append(button(t('Clear'),()=>{armed=true;connections()}));
   }
   if(items.length>1){
    const form=make('form'),label=make('input');label.placeholder=t('Connection');label.maxLength=200;label.setAttribute('aria-label',t('Connection'));
@@ -966,14 +1008,14 @@ void main(){
    form.append(a,b,label,save,msg);drawer.append(form);
    // A reason is not asked for at first: the themes two films share stand in for it.
    const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?shares(x,y):[]};
-   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):'Say how they meet'};
+   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):t('Say how they meet')};
    a.onchange=b.onchange=hint;hint();
    form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=a.value===b.value?'Choose two different films.':'Say how they meet.';return}note='';refresh()};
   }
   for(const edge of c.links){
    const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b)continue;
    const p=make('p',a.title+' → '+b.title+' · '+edge.label);p.className='tie';
-   const x=button('×',()=>{store.removeLink(edge.id);refresh()},'remove');x.setAttribute('aria-label','Remove this connection');x.title='Remove';p.append(x);drawer.append(p);
+   const x=button('×',()=>{store.removeLink(edge.id);refresh()},'remove');x.setAttribute('aria-label','Remove this connection');x.title=t('Remove');p.append(x);drawer.append(p);
   }
   drawer.scrollTop=keep;
  }
@@ -1046,7 +1088,7 @@ void main(){
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';
+  task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';webKey=null;
   gatherCited();
   frame.classList.toggle('connect',mode==='collection');
   initial=!term&&!scope&&!lid&&!mid&&!fid;

@@ -231,3 +231,11 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .drawer .tabs{flex-wrap:wrap;gap:2px 20px;margin:14px 0 6px}
 .drawer .tabs button{white-space:nowrap;overflow-wrap:normal}
 .bar nav a small{font-size:.68em;letter-spacing:.01em}
+
+/* A still appears on the land once it has loaded, never as an empty frame. */
+.labels img.preview:not(.ready){visibility:hidden}
+/* A chosen theme's web. */
+.ties .web{stroke:#f6f0e1;stroke-width:1;opacity:.55}
+/* A land's view: its filmmakers and the source of its name. */
+.landnote{margin:-6px 0 12px;font-size:14px;color:var(--grey)}
+.landnote a{text-decoration:underline;text-underline-offset:2px}
