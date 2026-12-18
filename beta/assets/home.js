@@ -20,6 +20,7 @@ const lookup={
  'jornal.usp.br':'Jornal da USP','americanindian.si.edu':'Smithsonian NMAI','lanzaverde.cl':'Lanza Verde'
 };
 const ui={
+ 'Could not create link':['No se pudo crear el enlace','Não foi possível criar o link','Impossible de créer le lien'],
  Filters:['Filtros','Filtros','Filtres'],Form:['Forma','Forma','Forme'],Length:['Duración','Duração','Durée'],
  Films:['Películas','Filmes','Films'],Filmmakers:['Cineastas','Cineastas','Cinéastes'],Lands:['Tierras','Terras','Terres'],
  Close:['Cerrar','Fechar','Fermer'],Back:['Volver','Voltar','Retour'],More:['Más','Mais','Plus'],Save:['Guardar','Salvar','Enregistrer'],
@@ -1091,7 +1092,7 @@ void main(){
    }));
    if(items.length>1)tools.append(button(t('Share'),async e=>{const b=e.target;let url='';try{url=await (editor.shareURLAsync?editor.shareURLAsync('globe'):editor.shareURL('globe'))}catch{}
     // The receiving editor rejects payloads above 100,000 characters.
-    if(!url||new URL(url).hash.length>100007){b.textContent=t('Could not save');return}
+    if(!url||new URL(url).hash.length>100007){b.textContent=t('Could not create link');return}
     try{await navigator.clipboard.writeText(url);b.textContent='✓ '+t('Link copied')}
     catch{
      const box=drawer.querySelector('input[readonly]')||make('input');
