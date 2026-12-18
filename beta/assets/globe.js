@@ -2512,6 +2512,8 @@ function drawEncounter(){
   clearTimeout(prewarmTimer);featured=null;themeRoutes=[];panel.append(el('p','globe-empty',primary.count?'None of the '+primary.count+(primary.count===1?' film':' films')+' here match the filters that are on.':'No linked films in the Atlas yet.'));
   const other=otherLands(chosen,primary);
   if(primary.count)panel.append(button('Clear film filters',clearDiscoveryFilters,'globe-more'));else if(points.some(p=>matchingFilms(p.id).length))panel.append(button('Show a film at random',surprise,'globe-more'));
+  // A filter can hide the film a visitor arrived at; the way back to the previous encounter stays.
+  if(journey.length){const back=button('‹ Previous encounter',journeyBack,'globe-related');back.id='globe-journey-back';panel.append(back);}
   const d=el('details','globe-credit-details');d.append(encounterSummary('Land sources'),landSources(null,primary));encounterDisclosures(panel,[filmmakerPicker(films,primary.id),other,d]);
  }
  status.textContent=primary.name+' · '+films.length+' matching film credits';restorePanel();placeEmergent();updateThemeMap();renderSoon();
