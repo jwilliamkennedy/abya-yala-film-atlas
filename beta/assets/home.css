@@ -276,11 +276,11 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .popup a.phone{display:none}
 @media(max-width:900px){
  :host{--mast-size:58px}
- .bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:16px;height:58px;padding:0 16px;background:#f4f5f6;border-bottom:1px solid #1c294014}
- .bar .wordmark{margin-right:auto;font:500 21px/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+ .bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:clamp(9px,10vw - 23px,16px);height:58px;padding:0 clamp(10px,8vw - 15px,16px);background:#f4f5f6;border-bottom:1px solid #1c294014}
+ .bar .wordmark{margin-right:auto;font:500 clamp(16px,5.15vw,21px)/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
  .bar nav{display:none}
  .bar .search svg{width:21px;height:21px}
- .bar .lang{position:relative;font-size:14px}
+ .bar .lang{position:relative;flex:0 0 32px;white-space:nowrap;font-size:14px}
  .bar .lang select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
  .bar .menu{display:flex;align-items:center;height:44px}
  .bar .menu svg{width:30px;height:19px}
@@ -314,9 +314,6 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.narrow .pin[aria-pressed=true] span{font-size:15px;padding-bottom:4px}
 .frame.narrow .crossed{grid-template-columns:repeat(2,1fr)}
 .frame.narrow .crossed img,.frame.narrow .crossed .initial{height:auto;aspect-ratio:16/9}
-
-/* Without WebGL the land is drawn in the sphere's own canvas; Connect mutes it there too. */
-.frame.connect .sphere>canvas{filter:saturate(.42) brightness(1.05) contrast(.96)}
 
 @media(min-width:901px){#pages a.phone{display:none!important}}
 
