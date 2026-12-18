@@ -61,8 +61,10 @@ function thumb(f){return f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt=""
 /* A still that will not load gives way to the title's first letter. */
 app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const s=document.createElement('span');s.className='ix-thumb none';s.setAttribute('aria-hidden','true');s.textContent=img.dataset.i||'·';img.replaceWith(s);},true);
 const byline=f=>f.makers.map(m=>makers[m].name).join(', ');
-const len=f=>f.min?f.min+' min':'—';
-function filmRow(f){return `<a class="ix-row" href="${esc(filmURL(f))}">${thumb(f)}<span class="ix-t">${esc(f.title)}</span><span class="ix-m">${esc(byline(f))}</span><span class="ix-n yr" data-len="${f.min?'  /  '+f.min+' min':''}">${f.year||'—'}</span><span class="ix-n len">${len(f)}</span><span class="ix-go" aria-hidden="true">→</span></a>`}
+/* Running times in whole minutes, as on every film card. */
+const mins=f=>f.min?Math.max(1,Math.round(+f.min)):0;
+const len=f=>mins(f)?mins(f)+' min':'—';
+function filmRow(f){return `<a class="ix-row" href="${esc(filmURL(f))}">${thumb(f)}<span class="ix-t">${esc(f.title)}</span><span class="ix-m">${esc(byline(f))}</span><span class="ix-n yr" data-len="${mins(f)?'  /  '+mins(f)+' min':''}">${f.year||'—'}</span><span class="ix-n len">${len(f)}</span><span class="ix-go" aria-hidden="true">→</span></a>`}
 function filmCard(f){return `<a class="ix-card" href="${esc(filmURL(f))}">${thumb(f)}<span class="ix-t">${esc(f.title)}</span><small>${esc([byline(f),f.year].filter(Boolean).join(' · '))}</small></a>`}
 
 let pending=[],paint=null,io=null;
