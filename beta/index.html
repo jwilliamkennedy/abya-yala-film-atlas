@@ -19,7 +19,7 @@
  if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
  if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=29','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=30','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 })();
@@ -139,7 +139,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=29">
+ <link rel="stylesheet" href="assets/home.css?v=30">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
