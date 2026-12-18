@@ -317,3 +317,5 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 
 /* Without WebGL the land is drawn in the sphere's own canvas; Connect mutes it there too. */
 .frame.connect .sphere>canvas{filter:saturate(.42) brightness(1.05) contrast(.96)}
+
+@media(min-width:901px){#pages a.phone{display:none!important}}
