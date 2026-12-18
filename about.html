@@ -92,7 +92,7 @@ h3{margin:28px 0 8px}
 @media(max-width:560px){.person{grid-template-columns:72px 1fr;column-gap:16px;padding:16px}.portrait{width:72px}.person .bio,.person .more{grid-column:1/-1}.person .portrait{grid-row:auto}}
 /* the page's sections stay one click away: the contents bar holds at the top while reading */
 :root[data-rail] .contents-wrap{position:sticky;top:0;z-index:5;background:var(--ui-paper,var(--bg));box-shadow:0 1px 0 var(--line)}
-h2,h3{scroll-margin-top:72px}
+h2,h3{scroll-margin-top:var(--contents-height,72px)}
 :root main nav.contents a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
 /* 7 Dec: a reading measure for the text; type no smaller than 12px; room around the photograph; phone targets */
 /* the column and its place are in assets/site-menu.css, shared with Data and Resources; text and photograph share one right edge */
@@ -136,7 +136,7 @@ main strong{font-weight:600}
  .contents-wrap{margin-bottom:36px}
  .contents{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
  .contents::-webkit-scrollbar{display:none}
- .contents a{flex:none}
+ .contents a{flex:none}.contents a:last-child{padding-right:16vw!important}
  :root main nav.contents a{font-size:15px;padding:15px 0}
  .person .more{min-height:44px}
  .land-band{aspect-ratio:auto;overflow:visible;background:none;margin:8px 0 22px;border-radius:0}
@@ -169,12 +169,12 @@ main a:not([href^="http"]):not(.primary):not(.btn){color:var(--ink);border-botto
 main a:not([href^="http"]):not(.primary):not(.btn):hover{border-bottom-color:var(--ink)}
 main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>
-<link rel="stylesheet" href="assets/site-menu.css?v=9a1e2011"><script defer src="assets/site-menu.js?v=e8fe8e4f"></script><script defer src="i18n-20261107.js?v=c5c7db0d"></script>
+<link rel="stylesheet" href="assets/site-menu.css?v=9a1e2011"><script defer src="assets/site-menu.js?v=e8fe8e4f"></script><script defer src="i18n-20261107.js?v=dee9c880"></script>
 <link rel="stylesheet" href="assets/ui-20261109.css?v=d429d3eb"><script defer src="assets/ui-20261109.js?v=df265c79"></script>
-<script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=1217c"><script defer src="assets/rail-20261121.js?v=13df9d5e"></script>
+<script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script><link rel="stylesheet" href="assets/rail-20261121.css?v=8996a100"><script defer src="assets/rail-20261121.js?v=19bcd27c"></script>
 </head>
 <body>
-<header><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a><nav class="primary" aria-label="Explore the atlas"><a href="about.html" aria-current="page">About</a><a href="./">Atlas</a><a href="watch.html">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Saved</a><span class="more-sep"></span><a href="corrections.html">Suggest a correction</a></div></details></nav></header>
+<header><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a><nav class="primary" aria-label="Explore the atlas"><a href="about.html" aria-current="page">About</a><a href="./">Atlas</a><a href="indexes.html">Index</a><a href="watch.html">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Saved</a><span class="more-sep"></span><a href="corrections.html">Suggest a correction</a></div></details></nav></header>
 <main>
 <nav class="eyebrow pair" aria-label="About pages"><a href="about.html" aria-current="page">About the atlas</a><a href="resources.html">Resources</a></nav>
 <h1>Grounding Indigenous Cinema through land and relation</h1>
@@ -297,13 +297,16 @@ document.querySelectorAll('.person').forEach(p=>{const b=p.querySelector('.bio')
  const close=()=>tr.forEach(a=>{a.setAttribute('aria-expanded','false');document.getElementById(a.getAttribute('aria-controls')).hidden=true;});
  tr.forEach(a=>{a.setAttribute('role','button');a.addEventListener('click',e=>{e.preventDefault();const p=document.getElementById(a.getAttribute('aria-controls')),was=!p.hidden;close();if(was)return;
    a.setAttribute('aria-expanded','true');p.hidden=false;const w=wrap.getBoundingClientRect(),r=a.getBoundingClientRect();p.style.left=Math.max(0,Math.min(r.left-w.left-12,w.width-p.offsetWidth))+'px';});});
- wrap.querySelectorAll('.drop a').forEach(l=>l.addEventListener('click',()=>{const d=document.querySelector(l.getAttribute('href'));const f=d&&d.closest('details');if(f)f.open=true;close();}));
+ wrap.querySelectorAll('.drop a, a[href="#works-cited"]').forEach(l=>l.addEventListener('click',()=>{const d=document.querySelector(l.getAttribute('href'));const f=d&&d.closest('details');if(f)f.open=true;close();}));
  addEventListener('click',e=>{if(!wrap.contains(e.target))close();});addEventListener('keydown',e=>{if(e.key==='Escape')close();});
  // an address that points inside a fold opens it
  const openFor=()=>{const d=location.hash&&document.querySelector(location.hash);const f=d&&d.closest('details');if(f)f.open=true;};openFor();addEventListener('hashchange',openFor);})();
 // The contents bar marks the section being read.
 (()=>{const links=[...document.querySelectorAll('nav.contents a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- const mark=()=>{let cur=null;for(const h of secs){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));
+ const bar=document.querySelector('.contents-wrap');
+ const measure=()=>document.documentElement.style.setProperty('--contents-height',(bar.offsetHeight+12)+'px');
+ measure();new ResizeObserver(measure).observe(bar);
+ const mark=()=>{let cur=null;const edge=bar.getBoundingClientRect().bottom+18;for(const h of secs){if(h.getBoundingClientRect().top<edge)cur=h;}links.forEach(a=>a.toggleAttribute('aria-current',!!cur&&a.getAttribute('href')==='#'+cur.id));
   const w=document.querySelector('.contents-wrap'),d=document.documentElement;if(w)w.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,d.scrollHeight-innerHeight))).toFixed(4));};
  addEventListener('scroll',mark,{passive:true});mark();})();
 </script>

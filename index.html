@@ -7,15 +7,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/assets/og-atlas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/icon-1107.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/maplibre/maplibre-gl.css"><link rel="stylesheet" href="atlas.css?v=16">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
 <script>
-// Ordinary desktop catalogue URLs share a single globe and navigation.
-if(window.AtlasRoute?.globe &&
- !/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search) &&
- !location.hash.startsWith('#weave=')) {
+// Keep a deliberate globe choice through reloads and consecutive film visits
+// in this tab. Ordinary catalogue links and shared programs start on the home.
+(()=>{
+ const q=new URLSearchParams(location.search),nav=window.navigation;
+ let explicit=q.get('globe')==='1'||history.state?.explicitGlobe;
+ if(!explicit&&!location.hash&&q.size===2&&q.get('film')&&q.get('land')&&nav?.currentEntry){
+  const previous=nav.entries()[nav.currentEntry.index-1];
+  explicit=previous?.getState()?.atlasGlobePath===location.pathname;
+ }
+ if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
+ if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=23','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=30','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
-}
+})();
 </script>
 <style>
 html[data-atlas-home] body.atlas-page> :is(header,#atlas-rail,#atlas-globe-stage,.skip){visibility:hidden!important}
@@ -27,13 +34,13 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
 </style>
-<script id="opening-early">if(!document.documentElement.dataset.atlasHome)(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>
+<script id="opening-early">(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>
 <script id="theme-early">(function(){var t=null;try{t=localStorage.getItem('atlas-reading-theme')}catch(e){}document.documentElement.setAttribute('data-reading-theme',t==='night'?'night':'paper')})()</script>
 <link rel="stylesheet" href="assets/site-menu.css?v=21">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=42">
 <link rel="stylesheet" href="assets/constellate.css?v=92">
-<link rel="stylesheet" href="assets/rail-20261121.css?v=13">
-<link rel="stylesheet" href="assets/globe.css?v=7-fit">
+<link rel="stylesheet" href="assets/rail-20261121.css?v=15-top">
+<link rel="stylesheet" href="assets/globe.css?v=8-fit">
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
 html[data-globe-entry]{background:#f4f5f6}
@@ -101,25 +108,25 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/topojson-client.min.js"></script>
 <script defer src="atlas-data.js"></script>
 <script defer src="land-points-data.js?v=14-aliases"></script>
-<script defer src="territory-fixes.js?v=12-pairs"></script>
+<script defer src="territory-fixes.js?v=13-pairs"></script>
 <script defer src="patches-catalog.js?v=6-ids"></script>
-<script defer src="assets/catalogue.js?v=10-aliases"></script>
+<script defer src="assets/catalogue.js?v=11-aliases"></script>
 <script defer src="assets/geo-integrity.js?v=1"></script>
 <script defer src="assets/collection-store.js"></script>
-<script defer src="assets/collection-editor.js?v=8-minutes"></script>
-<script defer src="i18n-20261107.js?v=56-new"></script>
+<script defer src="assets/collection-editor.js?v=9"></script>
+<script defer src="i18n-20261107.js?v=58-index"></script>
 <script defer src="assets/ui-20261109.js?v=14-k"></script>
 <script defer src="assets/site-menu.js?v=4"></script>
-<script defer src="assets/rail-20261121.js?v=globe-routing-8"></script>
+<script defer src="assets/rail-20261121.js?v=globe-routing-10-top"></script>
 <script defer src="assets/screening.js"></script>
 <script defer src="assets/counter.js"></script>
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=23"></script>
-<script defer src="assets/globe.js?v=139-atlas"></script>
+<script defer src="assets/home.js?v=32"></script>
+<script defer src="assets/globe.js?v=142-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
-<script defer src="assets/opening.js?v=4-flight"></script>
+<script defer src="assets/opening.js?v=6-home"></script>
 <script defer src="assets/atlas-new.js?v=1"></script>
 <script defer src="assets/globe-locator.js?v=1"></script>
 </head>
@@ -132,11 +139,12 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=23">
+ <link rel="stylesheet" href="assets/home.css?v=30">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
     <a aria-current="page" href="./">Atlas</a>
+    <a href="indexes.html" data-text="Index">Index</a>
     <a href="watch.html" data-text="Watch">Watch</a>
     <a href="?menu=collection" data-text="Connect">Connect</a>
     <a href="about.html" data-text="About">About</a>
@@ -156,6 +164,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <a href="resources.html" data-text="Resources">Resources</a>
    <a href="data.html" data-text="Data and CARE">Data and CARE</a>
    <a href="corrections.html" data-text="Suggest a correction">Suggest a correction</a>
+   <a class="phone" href="indexes.html" data-text="Index">Index</a>
    <a class="phone" href="watch.html" data-text="Watch">Watch</a>
    <a class="phone" href="?menu=collection" data-text="Connect">Connect</a>
    <a class="phone" href="about.html" data-text="About">About</a>
@@ -164,7 +173,6 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
   <div class="map" role="region" aria-label="Atlas">
    <div class="sphere" aria-hidden="true">
     <div class="water"></div>
-    <canvas></canvas>
    </div>
    <svg class="ties" aria-hidden="true"></svg>
    <div class="labels"></div>
@@ -190,6 +198,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <div class="themes"><span data-text="Themes">Themes</span></div>
    <div class="affiliation" data-text="Filmmaker affiliation">Filmmaker affiliation</div>
    <a class="land"></a>
+   <div class="mapped-place" hidden><span data-text="Mapped place">Mapped place</span> · <a></a></div>
    <div class="source"><span data-text="Source">Source</span>: <a target="_blank" rel="noopener"></a></div>
    <div class="row actions"><a class="watch" target="_blank" rel="noopener"></a><button class="cite"></button></div>
    <div class="player"><button class="prev" aria-label="Previous film"></button><button class="play"></button><button class="next" aria-label="Next film"></button></div>

@@ -12,7 +12,7 @@ const publicMap=()=>!root.dataset.legacyWorkspace;
 const findURL=()=>{const u=new URL(HOME);u.searchParams.set('menu','find');return u.href;};
 const rel=location.href.split(/[?#]/)[0].replace(HOME,'');
 const onMap=rel===''||rel==='index.html'||rel==='flat.html';
-const PAGE={'watch.html':'watch','themes.html':'themes','languages.html':'languages','timeline.html':'timeline','screening.html':'screening',
+const PAGE={'indexes.html':'index','watch.html':'watch','themes.html':'themes','languages.html':'languages','timeline.html':'timeline','screening.html':'screening',
  'about.html':'about','resources.html':'resources','data.html':'data','corrections.html':'correct'};
 
 /* key, words, short word for the collapsed rail, address */
@@ -149,7 +149,7 @@ function masthead(){
  const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
  toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
  menu.append(row(['full','Full map','','?map=full']),row(['search','Search','','?menu=find']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
- nav.append(brand,item('map'),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
+ nav.append(brand,item('map'),row(['index','Index','','indexes.html']),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
  document.body.prepend(nav);
  const update=()=>{
   if(!root.dataset.masthead)return;

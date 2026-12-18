@@ -521,6 +521,7 @@ html[data-globe-entry] #atlas-globe-stage>#constellate-popup .constellate-headin
 #globe-collection-panel .globe-authored-relation strong{font-size:12px}
 #globe-collection-panel .globe-authored-relation button{justify-self:start;font-size:11px;min-height:30px}
 #globe-collection-panel .globe-thread-item .globe-buttons{flex-wrap:wrap}
+#globe-collection-panel .globe-thread-item .globe-buttons button:first-child{margin-inline-end:auto}
 #globe-encounter #globe-connect-featured{font-size:11px;text-align:left}
 
 /* Community encounter: exact credits remain accessible; artwork highlights are a
