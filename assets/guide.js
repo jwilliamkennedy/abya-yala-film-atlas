@@ -67,7 +67,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&card&&!card.hidden){e
 let first=true;
 function tick(){
  if(!addOpener())return;
- if(first&&document.documentElement.dataset.globeEntry==='ready'&&!document.documentElement.dataset.opening){first=false;/* automated browsers (the site's checks) start without the card */if(forced||(!get(SEEN)&&!navigator.webdriver))open(false);}
+ if(first&&!document.documentElement.dataset.atlasHome&&document.documentElement.dataset.globeEntry==='ready'&&!document.documentElement.dataset.opening){first=false;/* automated browsers (the site's checks) start without the card */if(forced||(!get(SEEN)&&!navigator.webdriver))open(false);}
 }
 const mo=new MutationObserver(tick);
 function start(){tick();mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-globe-entry','data-opening']});}

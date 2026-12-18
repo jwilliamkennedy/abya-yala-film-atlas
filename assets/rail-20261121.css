@@ -1,3 +1,5 @@
+@import url("masthead.css?v=4");
+@import url("fonts72.css");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
    already draws round a chosen land: the knot on the rail's thread, the Constellations star, the dot by a land's name.
@@ -203,3 +205,18 @@ html[data-rail] #weave-notice{bottom:52px!important}
 :root:not(#_):not(#__)[data-rail] #index .index-command-bar{column-gap:6px!important}
 :root:not(#_):not(#__)[data-rail] #index .index-control-row{gap:0!important}
 :root:not(#_):not(#__)[data-rail] #index .index-control-row #toggle-filters{padding-left:10px!important;padding-right:10px!important}
+
+/* Public desktop masthead */
+@font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@media(min-width:901px){
+html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(72px,6.667vw,110px);scroll-padding-top:var(--mast-size)}
+html[data-masthead]:not([data-reading-theme=night]){--ui-paper:#f4f5f6;--ui-ink:#1c2940;--ui-muted:#515b70;--bg:var(--ui-paper);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:#c8d0d2;--link:#1c2940;color-scheme:light}
+html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",sans-serif}
+html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
+html[data-masthead] body>main h1{font-size:clamp(40px,4.6vw,76px)!important;line-height:1.13!important}
+html[data-masthead] body>main :is(.card,.pic,.artwork){border-radius:0!important}
+html[data-masthead] body{padding-top:var(--mast-size)!important}
+html:root[data-masthead][data-rail] main :is(.contents-wrap,.tools){top:var(--mast-size)}
+html[data-masthead][data-reading-theme=night] #atlas-rail{--mast-paper:var(--ui-paper);--mast-ink:var(--ui-ink)}
+}

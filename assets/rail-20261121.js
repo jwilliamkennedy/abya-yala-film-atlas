@@ -24,7 +24,7 @@ const MENU=[
  ['screening','Saved','Saved','screening.html'],['about','About','About','about.html'],['data','Data and CARE','Data','data.html'],['resources','Resources','Resources','resources.html']
 ];
 const ICON={
- search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+ search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
  lands:'<path d="M3.5 9.5 9 4.5l6 2 .8 5-4.3 3.6-6.2-1z"/><path d="M12 13.5l4.6-2.3 4 3-1 4.6-4.8 1.7-3.6-2.8z"/>',
  constellate:'<circle cx="5" cy="17" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6 15.3 10.9 7.7M13.6 7.3l4.2 6M7 17l10-1.6"/>',
@@ -130,19 +130,60 @@ function sync(){
 
 function setT(sel,v){const e=nav&&$(sel,nav);if(e&&e.textContent!==String(v))e.textContent=v;}
 
+/* Secondary desktop pages use the same masthead as the public Atlas.
+   Keep the page-specific content, language control and phone header. */
+function masthead(){
+ root.dataset.masthead='true';
+ nav=document.createElement('nav');nav.id='atlas-rail';nav.className='atlas-mast';nav.setAttribute('aria-label','Atlas');
+ const row=([k,title,,href])=>{
+  const a=document.createElement('a');a.className='rail-item';a.dataset.rail=k;a.href=HOME+href;
+  const label=document.createElement('span');label.className='full';label.textContent=title;a.append(label);
+  if(k===current())a.setAttribute('aria-current','page');
+  return a;
+ };
+ const item=k=>row(MENU.find(m=>m[0]===k));
+ const brand=document.createElement('a');brand.href=HOME;brand.className='mast-title';brand.innerHTML='Indigenous Cinema <em>Atlas</em>';
+ const search=document.createElement('a');search.href=findURL();search.setAttribute('aria-label','Search');search.innerHTML=svg('search');search.className='mast-search';
+ const lang=document.createElement('label');lang.className='mast-language';
+ const code=document.createElement('span');lang.append(code);
+ const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
+ toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
+ menu.append(row(['full','Full map','','?map=full']),row(['search','Search','','?menu=find']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
+ nav.append(brand,item('map'),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
+ document.body.prepend(nav);
+ const update=()=>{
+  if(!root.dataset.masthead)return;
+  adopt($('body>header #ui-lang'),lang);adopt($('body>header .ui-theme-toggle'),menu);
+  const value=($('#ui-lang',lang)?.value||root.lang||'en').slice(0,2).toUpperCase();
+  lang.hidden=!$('#ui-lang',lang);if(code.textContent!==value)code.textContent=value;
+ };
+ update();
+ const observer=new MutationObserver(update),header=$('body>header');
+ if(header)observer.observe(header,{childList:true,subtree:true});
+ observer.observe(root,{attributes:true,attributeFilter:['lang']});
+ nav.addEventListener('change',update);
+ document.addEventListener('click',e=>{if(!more.contains(e.target))more.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;toggle.focus()}});
+}
+
 function mount(){
+ if(!onMap){
+  root.dataset.rail='top';root.dataset.masthead='true';
+  if(!nav)masthead();else {adopt($('body>header #ui-lang'),$('.mast-language',nav));adopt($('body>header .ui-theme-toggle'),$('details div',nav));}
+  return;
+ }
  if(!nav)build();
  root.dataset.rail=wanted();adoptControls();counts();listCount();sync();
 }
-function unmount(){delete root.dataset.rail;restore();zoomHome();}
+function unmount(){delete root.dataset.masthead;delete root.dataset.rail;restore();zoomHome();}
 function refresh(){if(wide.matches)mount();else unmount();}
 
 function start(){
  refresh();
  wide.addEventListener('change',()=>{refresh();dispatchEvent(new Event('resize'));});
- addEventListener('resize',()=>{if(root.dataset.rail&&!store.get('atlas-rail')){const w=wanted();if(w!==root.dataset.rail){root.dataset.rail=w;sync();}}setTimeout(zoomHome,60);});
+ addEventListener('resize',()=>{if(onMap&&root.dataset.rail&&!store.get('atlas-rail')){const w=wanted();if(w!==root.dataset.rail){root.dataset.rail=w;sync();}}setTimeout(zoomHome,60);});
  /* controls the page adds or moves after load, and state the map changes without a new page */
- let raf=0;const later=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!root.dataset.rail)return;adoptControls();counts();listCount();sync();});};
+ let raf=0;const later=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!root.dataset.rail||!onMap)return;adoptControls();counts();listCount();sync();});};
  const mo=new MutationObserver(later);
  const header=$('body>header');if(header)mo.observe(header,{subtree:true,childList:true,characterData:true});
  ['.map-toolbar','.view-switch','#result-count'].forEach(s=>{const e=$(s);if(e)mo.observe(e,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']});});
