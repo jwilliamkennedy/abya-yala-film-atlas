@@ -13,6 +13,13 @@
 :is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){
  font:500 clamp(21px,2.014vw,34px)/1 "Atlas Serif",Georgia,serif;letter-spacing:-.038em;color:inherit;
 }
+/* Marks of the current place on the pages in the top bar's ink, not the old gold (17 Dec 2026). */
+html[data-masthead] body:not(.atlas-page){--atlas-select:#1c2940}
+html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-select:#e9edf4}
+/* The atlas mark beside the name (17 Dec 2026, John: "Logo"). */
+.atlas-mast :is(.mast-title,.wordmark){display:inline-flex!important;align-items:center;gap:.4em}
+:is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>svg{width:1.3em;height:1.3em;flex:none;margin-top:-.06em;stroke:none}
+html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
 .atlas-mast :is(.mast-title,.wordmark) em{font:italic 500 1em/1 "Atlas Serif",Georgia,serif;color:inherit}
 :is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a){
  display:block;font:inherit;color:inherit;min-height:0;width:auto;padding:11px 0;border:0;border-radius:0;background:none;
@@ -41,8 +48,8 @@
 
 @media(min-width:901px){
 /* The menu's three groups, parted by a thin rule: the map, ways to browse, the project. */
-#atlas-rail.atlas-mast details .rail-item:is(:nth-of-type(4),:nth-of-type(8)),
-.atlas-mast+#pages a:is(:nth-of-type(4),:nth-of-type(8)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
+#atlas-rail.atlas-mast details .rail-item:is(:nth-of-type(3),:nth-of-type(7)),
+.atlas-mast+#pages a:is(:nth-of-type(3),:nth-of-type(7)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
 /* Under the top bar every page's column sits centred, as Watch does. */
 html[data-masthead] body:not(.atlas-page)>main{margin-left:auto!important;margin-right:auto!important}
 }
@@ -58,3 +65,5 @@ html[data-reading-theme=night] #atlas-rail.atlas-mast details .ui-theme-toggle .
 /* Square corners on the pages, as on the Atlas. */
 html[data-masthead] body>main :is(.land-band,.land-band img,.portrait,.portrait img,.team>li,.tl-stills a){border-radius:0!important}
 }
+/* About: air around the Atitlán band, so title, picture and text read as three parts (17 Dec 2026). */
+html[data-masthead] main figure.land-band{margin-top:30px!important;margin-bottom:36px!important}

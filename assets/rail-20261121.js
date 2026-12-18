@@ -142,13 +142,13 @@ function masthead(){
   return a;
  };
  const item=k=>row(MENU.find(m=>m[0]===k));
- const brand=document.createElement('a');brand.href=HOME;brand.className='mast-title';brand.innerHTML='Indigenous Cinema <em>Atlas</em>';
+ const brand=document.createElement('a');brand.href=HOME;brand.className='mast-title';brand.innerHTML='<svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span>';
  const search=document.createElement('a');search.href=findURL();search.setAttribute('aria-label','Search');search.innerHTML=svg('search');search.className='mast-search';
  const lang=document.createElement('label');lang.className='mast-language';
  const code=document.createElement('span');lang.append(code);
  const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
  toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
- menu.append(row(['full','Full map','','?map=full']),row(['search','Search','','?menu=find']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
+ menu.append(row(['full','Full map','','?map=full']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
  nav.append(brand,item('map'),row(['index','Index','','indexes.html']),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
  document.body.prepend(nav);
  const update=()=>{
