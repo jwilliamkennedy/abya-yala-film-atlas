@@ -23,6 +23,8 @@
  };
  W.AtlasHawaiiRelay=Object.freeze(relays);
  const existing=idx.edges||[];
+ // Keep the published links intact for credit metadata. The relays below are for map navigation.
+ idx.publishedEdges=existing;
  // The old crossindex linked Puhipau's collective Nā Maka o ka ʻĀina to the
  // unrelated Maká people of South America by a substring. Remove only that edge.
  const edges=existing.filter(e=>!(e.record==='DIR-1805'&&e.land==='LAND-33208'&&e.match==='maka'))

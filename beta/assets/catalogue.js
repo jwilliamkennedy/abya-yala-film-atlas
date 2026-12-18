@@ -86,7 +86,14 @@ function viewingRoutes(f){
  return items.filter(l=>{const url=safe(l.url);if(!url||seen.has(url))return false;seen.add(url);return true;});
 }
 
-function recordLandReferences(id){return (edgesByRecord.get(id)||[]).map(e=>({id:e.land,name:landDisplayName(landById(e.land)),status:e.status,basis:e.basis,source:e.source||'',mapped:!!landById(e.land)?.groups.length})).filter(e=>e.name).sort((a,b)=>Number(b.status==='sourced')-Number(a.status==='sourced')||Number(/wallmapu/i.test(b.name))-Number(/wallmapu/i.test(a.name)));}
+// A people can have a published link but no coordinates. Keep the recorded
+// name available without assigning the filmmaker's city to the people.
+function referenceName(record,land){
+ const name=landDisplayName(landById(land));
+ if(!name&&land==='LAND-ICA-WUKSACHI'&&byRecord.get(record)?.nation==='Wuksachi Indian Tribe')return byRecord.get(record).nation;
+ return name;
+}
+function recordLandReferences(id){return (edgesByRecord.get(id)||[]).map(e=>({id:e.land,name:referenceName(id,e.land),status:e.status,basis:e.basis,source:e.source||'',mapped:!!landById(e.land)?.groups.length})).filter(e=>e.name).sort((a,b)=>Number(b.status==='sourced')-Number(a.status==='sourced')||Number(/wallmapu/i.test(b.name))-Number(/wallmapu/i.test(a.name)));}
 
 const records=window.ATLAS_FLAT?.records||[],byRecord=new Map(records.map(r=>[r.id,r]));
 for(const l of lands){const f=l.groups[0]?.features?.[0]?.properties||{};l.usage=l.supplied?.usage||f.usage||'';l.people=f.people||'';}
@@ -120,5 +127,5 @@ function landPeoples(id){const l=landById(id);if(!l||landKind(l)!=='Land'||!/^LA
 // On the map a name's closing list of three or more places is left off ("Nahua (Morelos, Puebla, … Oaxaca)" reads "Nahua");
 // the full name stays on the card, in lists and under the pointer.
 const landMapLabel=name=>String(name||'').replace(/\s*\([^()]*,[^()]*,[^()]*\)\s*$/,'')||name;
-return {landPeoples,landMapLabel,landKin,umbrellaOf,landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
+return {landPeoples,landMapLabel,landKin,umbrellaOf,landKind,territories,byFeature,groupToLand,mayaMemberIds,mayaMembers,lands,canonicalLandId,landById,landDisplayName,edgesByRecord,edgesByLand,landLinks,referenceName,recordLandReferences,mediaForFilm,viewingRoutes,allRecords:()=>records,recordById:id=>byRecord.get(id)};
 })();

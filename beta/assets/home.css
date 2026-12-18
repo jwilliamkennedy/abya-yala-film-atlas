@@ -29,7 +29,7 @@ svg{display:block;width:21px;fill:none;stroke:currentColor;stroke-width:1.55}
 :host{--mast-size:clamp(72px,6.667vw,110px)}
 .controls{position:absolute;bottom:17px;left:64px;gap:23px;color:#f4f5f6;font-size:15px;text-shadow:0 1px 4px #111}
 .controls button{text-shadow:inherit;height:42px}
-.controls a,.source a,.themes a{text-decoration:underline;text-underline-offset:2px}
+.controls a,.source a,.mapped-place a,.themes a{text-decoration:underline;text-underline-offset:2px}
 .controls .plus,.controls .minus{width:40px;font-size:21px}
 article{position:absolute;top:132px;left:940px;width:436px}
 .picture,.picture img{display:block;width:100%;height:245px;object-fit:cover}
@@ -41,10 +41,10 @@ article{position:absolute;top:132px;left:940px;width:436px}
 h1{font:400 72px/1.12 HomeTitle,Georgia,serif;margin:0 0 12px;letter-spacing:-.031em;text-wrap:balance}
 .row{justify-content:space-between;flex-wrap:wrap;gap:5px 12px;align-items:baseline}
 .maker{font-size:19px}
-.meta,.themes span,.source,.affiliation,.player{color:var(--grey)}
+.meta,.themes span,.source,.mapped-place,.affiliation,.player{color:var(--grey)}
 .meta{font-size:15px}
 .themes{font-size:16px;gap:5px 15px;flex-wrap:wrap;margin:12px 0 13px}
-.source,.affiliation,.themes span,.player{font-size:14px}.source a{margin-left:2px}
+.source,.mapped-place,.affiliation,.themes span,.player{font-size:14px}.source a{margin-left:2px}
 .affiliation{border-top:1px solid #1c2940;padding-top:13px}
 .land{font:500 26px/1.25 var(--serif);display:inline-block;margin:6px 0}
 .land em{font-size:.87em}

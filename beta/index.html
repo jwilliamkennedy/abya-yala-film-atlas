@@ -7,14 +7,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta/assets/og-atlas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/icon-1107.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/maplibre/maplibre-gl.css"><link rel="stylesheet" href="atlas.css?v=16">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
 <script>
-// Ordinary desktop catalogue URLs share a single globe and navigation.
-if(window.AtlasRoute?.globe &&
- !/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search)) {
+// Keep a deliberate globe choice through reloads and consecutive film visits
+// in this tab. Ordinary catalogue links and shared programs start on the home.
+(()=>{
+ const q=new URLSearchParams(location.search),nav=window.navigation;
+ let explicit=q.get('globe')==='1'||history.state?.explicitGlobe;
+ if(!explicit&&!location.hash&&q.size===2&&q.get('film')&&q.get('land')&&nav?.currentEntry){
+  const previous=nav.entries()[nav.currentEntry.index-1];
+  explicit=previous?.getState()?.atlasGlobePath===location.pathname;
+ }
+ if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
+ if(!window.AtlasRoute?.globe||explicit||/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=25','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=26','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
-}
+})();
 </script>
 <style>
 html[data-atlas-home] body.atlas-page> :is(header,#atlas-rail,#atlas-globe-stage,.skip){visibility:hidden!important}
@@ -32,7 +40,7 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 <link rel="stylesheet" href="assets/ui-20261109.css?v=42">
 <link rel="stylesheet" href="assets/constellate.css?v=92">
 <link rel="stylesheet" href="assets/rail-20261121.css?v=13">
-<link rel="stylesheet" href="assets/globe.css?v=7-fit">
+<link rel="stylesheet" href="assets/globe.css?v=8-fit">
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
 html[data-globe-entry]{background:#f4f5f6}
@@ -100,9 +108,9 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/topojson-client.min.js"></script>
 <script defer src="atlas-data.js"></script>
 <script defer src="land-points-data.js?v=14-aliases"></script>
-<script defer src="territory-fixes.js?v=12-pairs"></script>
+<script defer src="territory-fixes.js?v=13-pairs"></script>
 <script defer src="patches-catalog.js?v=6-ids"></script>
-<script defer src="assets/catalogue.js?v=10-aliases"></script>
+<script defer src="assets/catalogue.js?v=11-aliases"></script>
 <script defer src="assets/geo-integrity.js?v=1"></script>
 <script defer src="assets/collection-store.js"></script>
 <script defer src="assets/collection-editor.js?v=9"></script>
@@ -115,8 +123,8 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=28"></script>
-<script defer src="assets/globe.js?v=140-atlas"></script>
+<script defer src="assets/home.js?v=29"></script>
+<script defer src="assets/globe.js?v=141-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=4-flight"></script>
 <script defer src="assets/atlas-new.js?v=1"></script>
@@ -131,7 +139,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=25">
+ <link rel="stylesheet" href="assets/home.css?v=26">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
@@ -188,6 +196,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <div class="themes"><span data-text="Themes">Themes</span></div>
    <div class="affiliation" data-text="Filmmaker affiliation">Filmmaker affiliation</div>
    <a class="land"></a>
+   <div class="mapped-place" hidden><span data-text="Mapped place">Mapped place</span> · <a></a></div>
    <div class="source"><span data-text="Source">Source</span>: <a target="_blank" rel="noopener"></a></div>
    <div class="row actions"><a class="watch" target="_blank" rel="noopener"></a><button class="cite"></button></div>
    <div class="player"><button class="prev" aria-label="Previous film"></button><button class="play"></button><button class="next" aria-label="Next film"></button></div>

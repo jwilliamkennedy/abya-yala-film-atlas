@@ -36,6 +36,7 @@ const ui={
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
  'Map sources':['Fuentes del mapa','Fontes do mapa','Sources de la carte'],Reset:['Restablecer','Redefinir','Réinitialiser'],
  'All themes':['Todos los temas','Todos os temas','Tous les thèmes'],Source:['Fuente','Fonte','Source'],
+ 'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
  'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du cinéaste'],
  Cite:['Citar','Citar','Citer'],Cited:['Citada','Citado','Cité'],Playing:['En curso','Em exibição','En cours'],
  Paused:['En pausa','Em pausa','En pause'],of:['de','de','sur'],Land:['Tierra','Terra','Terre'],
@@ -767,8 +768,15 @@ void main(){
   $('h1').style.fontSize=(f.title.length<12?72:f.title.length<20?60:f.title.length<34?46:38)+'px';
   $('.maker').href=url('maker',f.record);$('.maker').textContent=f.maker;$('.meta').textContent=description;
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(themeLink));$('.themes').hidden=!meta.t.length;
-  name($('.land'),landName(land)||f.community||t('No mapped affiliation'));
-  if(land)$('.land').href=url('land',land);else $('.land').removeAttribute('href');
+  // An unmapped affiliation belongs to the maker. A separate mapped place
+  // can still take visitors to the correct location on the globe.
+  const affiliation=AtlasCatalogue.recordLandReferences(f.record).find(a=>!a.mapped&&a.name===meta.row.nation);
+  const mapPlace=$('.mapped-place');
+  mapPlace.hidden=!affiliation||!land;
+  if(!mapPlace.hidden){const a=mapPlace.querySelector('a');a.textContent=landName(land);a.href=url('land',land)}
+  name($('.land'),affiliation?.name||landName(land)||f.community||t('No mapped affiliation'));
+  if(affiliation)$('.land').href=url('maker',f.record);
+  else if(land)$('.land').href=url('land',land);else $('.land').removeAttribute('href');
   const a=$('.source a');$('.source').hidden=!source;
   if(source){const domain=source.hostname.replace(/^www\./,'');a.href=source.href;a.textContent=lookup[domain]||domain}
   $('.watch').hidden=!watch;
