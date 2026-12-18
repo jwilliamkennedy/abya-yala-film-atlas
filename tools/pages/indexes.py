@@ -134,7 +134,8 @@ CSS = '''<style id="ix-css">
 .ix-tabs a{border:0!important;padding:10px 0;font-size:16px;color:var(--muted)!important;box-shadow:none}
 .ix-tabs a[aria-current]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)}
 .ix>h2{font:400 28px/1.15 var(--serif);margin:28px 0 6px}
-.ix-lead{color:var(--muted);font-size:15px;margin:0 0 6px}.ix-none{color:var(--muted);font-size:13px;margin:8px 0 0}
+.ix-lead{color:var(--muted);font-size:15px;margin:0 0 6px}
+.ix-q{display:block;width:100%;font:inherit;font-size:17px;padding:10px 0;margin:8px 0 12px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);outline:0}.ix-q:focus{border-bottom-width:2px;padding-bottom:9px}.ix-none{color:var(--muted);font-size:13px;margin:8px 0 0}
 .ix h3{font:400 22px/1.2 var(--serif);margin:26px 0 4px;scroll-margin-top:110px}
 .ix ul.dir cite{font:400 17px/1.3 var(--serif);font-style:normal}
 .ix .facet-index>section>h2{font:400 19px/1.2 var(--serif);margin:24px 0 4px}
