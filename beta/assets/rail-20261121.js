@@ -148,7 +148,7 @@ function masthead(){
  const code=document.createElement('span');lang.append(code);
  const more=document.createElement('details'),toggle=document.createElement('summary'),menu=document.createElement('div');
  toggle.setAttribute('aria-label','Menu');toggle.innerHTML='<svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg>';more.append(toggle,menu);
- menu.append(row(['full','Full map','','?map=full']),row(['search','Search','','?menu=find']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
+ menu.append(row(['full','Full map','','?map=full']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
  nav.append(brand,item('map'),row(['index','Index','','indexes.html']),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
  document.body.prepend(nav);
  const update=()=>{

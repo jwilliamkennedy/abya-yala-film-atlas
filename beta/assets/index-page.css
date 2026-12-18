@@ -28,7 +28,7 @@ html[data-reading-theme=night] .ix .ix-chip{color:#101826}
 .ix-select.on select{font-weight:500}
 .ix-clear{margin-left:auto;background:none;border:0;padding:8px 0;font-size:17px;cursor:pointer}
 .ix-clear[hidden]{display:none}
-.ix-count{margin:14px 0 0;color:var(--muted);font-size:14px}
+.ix-count{margin:16px 0 0;color:var(--muted);font-size:17px;letter-spacing:.01em}
 .ix-head,.ix-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.62fr) 110px 110px 44px;gap:0 22px;align-items:center}
 .ix-head{margin-top:14px;padding:0 0 10px;border-bottom:1.5px solid var(--ink);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .ix-head span:first-child{grid-column:1/3}
