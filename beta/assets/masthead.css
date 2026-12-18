@@ -41,8 +41,8 @@
 
 @media(min-width:901px){
 /* The menu's three groups, parted by a thin rule: the map, ways to browse, the project. */
-#atlas-rail.atlas-mast details .rail-item:is(:nth-of-type(4),:nth-of-type(9)),
-.atlas-mast+#pages a:is(:nth-of-type(4),:nth-of-type(9)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
+#atlas-rail.atlas-mast details .rail-item:is(:nth-of-type(4),:nth-of-type(8)),
+.atlas-mast+#pages a:is(:nth-of-type(4),:nth-of-type(8)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
 /* Under the top bar every page's column sits centred, as Watch does. */
 html[data-masthead] body:not(.atlas-page)>main{margin-left:auto!important;margin-right:auto!important}
 }

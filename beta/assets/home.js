@@ -34,6 +34,7 @@ const ui={
  Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
  Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
+ 'View index':['Ver índice','Ver índice','Voir l’index'],
  'Map sources':['Fuentes del mapa','Fontes do mapa','Sources de la carte'],Reset:['Restablecer','Redefinir','Réinitialiser'],
  'All themes':['Todos los temas','Todos os temas','Tous les thèmes'],Source:['Fuente','Fonte','Source'],
  'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
@@ -792,6 +793,9 @@ void main(){
    if(films.length>1)area.append(button(t('Films')+' ('+films.length+')',()=>{
     const q=new URLSearchParams(params);q.set('menu','films');navigate(q,true);
    },'all-films'));
+   // A land's or a theme's films, as a table on the Index page.
+   const lidNow=params.get('land')&&(AtlasCatalogue.landById(params.get('land'))?.id||params.get('land'));
+   if(lidNow||filter.length===1){const v=link(t('View index'),'indexes.html?'+new URLSearchParams(lidNow?{land:lidNow}:{theme:filter[0]})+'#films');v.className='view-index';area.append(v)}
    area.append(button(detail?'×':t('Film details'),()=>navigate(target,true)));
    reel.replaceChildren();
    const start=Math.max(0,Math.min(selected-2,films.length-5));

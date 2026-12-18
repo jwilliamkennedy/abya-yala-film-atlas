@@ -19,7 +19,7 @@
  if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
  if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=27','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=28','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 })();
@@ -39,7 +39,7 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 <link rel="stylesheet" href="assets/site-menu.css?v=21">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=42">
 <link rel="stylesheet" href="assets/constellate.css?v=92">
-<link rel="stylesheet" href="assets/rail-20261121.css?v=14-index">
+<link rel="stylesheet" href="assets/rail-20261121.css?v=15-top">
 <link rel="stylesheet" href="assets/globe.css?v=8-fit">
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
@@ -114,16 +114,16 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/geo-integrity.js?v=1"></script>
 <script defer src="assets/collection-store.js"></script>
 <script defer src="assets/collection-editor.js?v=9"></script>
-<script defer src="i18n-20261107.js?v=57-index"></script>
+<script defer src="i18n-20261107.js?v=58-index"></script>
 <script defer src="assets/ui-20261109.js?v=14-k"></script>
 <script defer src="assets/site-menu.js?v=4"></script>
-<script defer src="assets/rail-20261121.js?v=globe-routing-9-index"></script>
+<script defer src="assets/rail-20261121.js?v=globe-routing-10-top"></script>
 <script defer src="assets/screening.js"></script>
 <script defer src="assets/counter.js"></script>
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=31"></script>
+<script defer src="assets/home.js?v=32"></script>
 <script defer src="assets/globe.js?v=142-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=6-home"></script>
@@ -139,11 +139,12 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=27">
+ <link rel="stylesheet" href="assets/home.css?v=28">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
     <a aria-current="page" href="./">Atlas</a>
+    <a href="indexes.html" data-text="Index">Index</a>
     <a href="watch.html" data-text="Watch">Watch</a>
     <a href="?menu=collection" data-text="Connect">Connect</a>
     <a href="about.html" data-text="About">About</a>
@@ -156,7 +157,6 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <a href="?map=full" data-text="Full map">Full map</a>
    <a href="?menu=find" data-text="Search">Search</a>
    <a href="?menu=more" data-text="Filters">Filters</a>
-   <a href="indexes.html" data-text="Index">Index</a>
    <a href="languages.html" data-text="Languages">Languages</a>
    <a href="themes.html" data-text="Themes">Themes</a>
    <a href="timeline.html" data-text="Timeline">Timeline</a>
@@ -164,6 +164,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <a href="resources.html" data-text="Resources">Resources</a>
    <a href="data.html" data-text="Data and CARE">Data and CARE</a>
    <a href="corrections.html" data-text="Suggest a correction">Suggest a correction</a>
+   <a class="phone" href="indexes.html" data-text="Index">Index</a>
    <a class="phone" href="watch.html" data-text="Watch">Watch</a>
    <a class="phone" href="?menu=collection" data-text="Connect">Connect</a>
    <a class="phone" href="about.html" data-text="About">About</a>

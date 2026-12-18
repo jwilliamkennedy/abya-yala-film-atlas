@@ -8,8 +8,8 @@ and for the rail to draw on. The current page is marked. Safe to run again.
 usage: python3 tools/pages/nav.py beta"""
 import sys, re, pathlib
 
-TOP = [('About', 'about.html'), ('Atlas', './'), ('Watch', 'watch.html')]
-MORE = [[('Index', 'indexes.html'), ('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')],
+TOP = [('About', 'about.html'), ('Atlas', './'), ('Index', 'indexes.html'), ('Watch', 'watch.html')]
+MORE = [[('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')],
         [('Saved', 'screening.html')],
         [('Suggest a correction', 'corrections.html')]]   # Data and CARE, and Resources, are tabs at the top of About
 # the atlas mark (lens and meridian, 2026-11-15), drawn in the page's ink (the same icon on every page, in light and night themes)

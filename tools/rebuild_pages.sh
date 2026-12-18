@@ -20,7 +20,8 @@ python3 tools/pages/extra.py "$PUB" beta
 python3 tools/pages/data.py "$PUB" beta "$BASE"
 cp tools/pages/templates/*.html beta/   # hand-written pages (Watch): edit them in tools/pages/templates
 python3 tools/pages/watch_links.py beta
-python3 tools/pages/indexes.py beta    # the Index page, from the pages and data just built
+node tools/pages/index-data.cjs beta   # the Index page's data: the Atlas's own films, filmmakers and land links
+python3 tools/pages/indexes.py beta    # the Index page's shell
 python3 tools/pages/counter_tag.py beta
 python3 tools/pages/nav.py beta
 python3 tools/pages/check_pages.py "$(dirname "$3")/" ${4:-}   # stops if a page errors or the header moves
