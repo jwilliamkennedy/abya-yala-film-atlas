@@ -40,7 +40,33 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 </style>'''
 
 # sets html[data-rail] before first paint, so pages do not jump when the rail takes the header's place
-RAIL_EARLY = '''<script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>'''
+# 17 Dec 2026: the pages wear the top bar from the first paint (no rail, no shift): the head sets the bar's state at once.
+RAIL_EARLY = '''<script id="rail-early">(function(){var d=document.documentElement;if(!matchMedia('(min-width:901px)').matches)return;d.setAttribute('data-rail','top');d.setAttribute('data-masthead','true')})()</script>'''
+
+# The faces the bar and the titles use, fetched with the page rather than when first drawn, so nothing reflows.
+FONTS = ''.join(f'<link rel="preload" href="{{up}}assets/fonts72/{f}" as="font" type="font/woff2" crossorigin>' for f in
+                ('karla-latin-400-normal.woff2', 'bodoni-moda-latin-500-normal.woff2', 'bodoni-moda-latin-500-italic.woff2'))
+
+SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'
+BAR_ITEMS = [('map', 'Atlas', './'), ('index', 'Index', 'indexes.html'), ('watch', 'Watch', 'watch.html'), ('connect', 'Connect', '?menu=collection'), ('about', 'About', 'about.html')]
+MENU_ITEMS = [('full', 'Full map', '?map=full'), ('filters', 'Filters', '?menu=more'), ('languages', 'Languages', 'languages.html'), ('themes', 'Themes', 'themes.html'),
+              ('timeline', 'Timeline', 'timeline.html'), ('screening', 'Saved', 'screening.html'), ('resources', 'Resources', 'resources.html'),
+              ('data', 'Data and CARE', 'data.html'), ('correct', 'Suggest a correction', 'corrections.html')]
+PAGE_KEY = {'indexes.html': 'index', 'watch.html': 'watch', 'about.html': 'about', 'languages.html': 'languages', 'themes.html': 'themes',
+            'timeline.html': 'timeline', 'screening.html': 'screening', 'resources.html': 'resources', 'data.html': 'data', 'corrections.html': 'correct'}
+
+def bar(depth, rel):
+    """The top bar as assets/rail-20261121.js would build it (masthead()), written into the page so it is there at first paint."""
+    up = '../' * depth
+    cur = 'map' if rel.startswith('maker/') else PAGE_KEY.get(rel, '')
+    item = lambda k, t, h: f'<a class="rail-item" data-rail="{k}" href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}><span class="full">{t}</span></a>'
+    return ('<!--mast--><nav id="atlas-rail" class="atlas-mast" aria-label="Atlas">'
+            f'<a href="{up}./" class="mast-title">{MARK}<span>Indigenous Cinema <em>Atlas</em></span></a>'
+            + ''.join(item(*x) for x in BAR_ITEMS)
+            + f'<a href="{up}?menu=find" aria-label="Search" class="mast-search">{SEARCH_SVG}</a>'
+            + '<label class="mast-language" data-static="1"><span>EN</span></label>'
+            + '<details><summary aria-label="Menu"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></summary><div>'
+            + ''.join(item(*x) for x in MENU_ITEMS) + '</div></details></nav><!--/mast-->')
 
 JS = '''<script id="site-nav-js">document.addEventListener('click',function(e){document.querySelectorAll('details.more-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.more-menu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus();});});</script>'''
@@ -91,6 +117,10 @@ def main(root):
         new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/site-menu.css?v={V["site-menu.css"]}"><script defer src="{up}assets/site-menu.js?v={V["site-menu.js"]}"></script><script defer src="{up}i18n-20261107.js?v={I18N}"></script>\n</head>', 1)
         new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/ui-20261109.css?v={V["ui-20261109.css"]}"><script defer src="{up}assets/ui-20261109.js?v={V["ui-20261109.js"]}"></script>\n</head>', 1)
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
+        new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)
+        new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel)), new, count=1)
+        new = re.sub(r'<link rel="preload" href="(?:\.\./)*assets/fonts72/[^"]*" as="font"[^>]*>', '', new)
+        new = new.replace('</head>', FONTS.replace('{up}', up) + '</head>', 1)
         if new != t:
             f.write_text(new, encoding='utf-8'); n += 1
     print('header menu written on', n, 'pages')

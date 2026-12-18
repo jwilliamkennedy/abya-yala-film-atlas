@@ -134,6 +134,9 @@ function setT(sel,v){const e=nav&&$(sel,nav);if(e&&e.textContent!==String(v))e.t
    Keep the page-specific content, language control and phone header. */
 function masthead(){
  root.dataset.masthead='true';
+ /* 17 Dec 2026: pages carry the bar in their HTML (tools/pages/nav.py), so it stands from the first paint; it is wired here, not built. */
+ const ready=document.querySelector('body>nav#atlas-rail.atlas-mast');
+ if(ready){nav=ready;wire($('.mast-language',nav),$('.mast-language>span',nav),$('details',nav),$('details>summary',nav),$('details>div',nav));return;}
  nav=document.createElement('nav');nav.id='atlas-rail';nav.className='atlas-mast';nav.setAttribute('aria-label','Atlas');
  const row=([k,title,,href])=>{
   const a=document.createElement('a');a.className='rail-item';a.dataset.rail=k;a.href=HOME+href;
@@ -151,11 +154,14 @@ function masthead(){
  menu.append(row(['full','Full map','','?map=full']),row(['filters','Filters','','?menu=more']),item('languages'),item('themes'),item('timeline'),item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
  nav.append(brand,item('map'),row(['index','Index','','indexes.html']),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,more);
  document.body.prepend(nav);
+ wire(lang,code,more,toggle,menu);
+}
+function wire(lang,code,more,toggle,menu){
  const update=()=>{
   if(!root.dataset.masthead)return;
   adopt($('body>header #ui-lang'),lang);adopt($('body>header .ui-theme-toggle'),menu);
   const value=($('#ui-lang',lang)?.value||root.lang||'en').slice(0,2).toUpperCase();
-  lang.hidden=!$('#ui-lang',lang);if(code.textContent!==value)code.textContent=value;
+  lang.hidden=!$('#ui-lang',lang)&&!lang.dataset.static;if(code.textContent!==value)code.textContent=value;
  };
  update();
  const observer=new MutationObserver(update),header=$('body>header');
