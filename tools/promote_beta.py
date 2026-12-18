@@ -11,7 +11,7 @@ Without --apply it prints the plan. With --apply:
 The beta stays where it is, as the preview for the next round."""
 import os, sys, shutil, subprocess, pathlib, re
 
-KEEP = {'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html', 'LICENSE', 'robots.txt'}
+KEEP = {'.assetsignore', '_redirects', 'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html', 'LICENSE', 'robots.txt'}
 KEEP_DIRS = ('.github/', 'tools/', 'beta/', 'docs/')
 TEXT = re.compile(r'\.(html|xml|js|css|json|txt|md|csv)$')
 
