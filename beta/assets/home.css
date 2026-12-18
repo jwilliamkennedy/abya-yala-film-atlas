@@ -173,7 +173,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .labels button:is(:hover,:focus-visible) img.preview{transform:scale(1.25)}
 
 /* The Earth keeps its round outline at every zoom: closer in, the land grows inside the same circle. */
-.frame .map,.frame.close .map{-webkit-mask-image:linear-gradient(transparent,#000 56px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(transparent,#000 56px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.frame .map,.frame.close .map{-webkit-mask-image:linear-gradient(transparent,#000 16px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(transparent,#000 16px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .frame.full .map{-webkit-mask-image:linear-gradient(transparent,#000 28px),radial-gradient(circle var(--gr,614px) at var(--gx,720px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(transparent,#000 28px),radial-gradient(circle var(--gr,614px) at var(--gx,720px) var(--gy,402px),#000 calc(100% - 1.5px),transparent)}
 .lens{position:absolute;inset:0;pointer-events:none;opacity:var(--lens,0);background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 62%,rgba(5,10,22,.5))}
 .frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 62%,rgba(40,44,52,.3))}
