@@ -441,7 +441,7 @@ void main(){
    const node=p.el;
    if(!node.isConnected)labels.append(node);
    // A cited or chosen land's name looks for clear ground first, and takes its own place if there is none.
-   const options=important?[[0,0],[0,20],[0,-20],[0,40],[48,12],[-48,12],[0,0]]:photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   const options=important?[[0,0],[0,22],[0,-22],[0,46],[0,-46],[0,68],[0,-68],[84,12],[-84,12],[0,0]]:photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
    let placed=false;
    for(const [turn,[dx,dy]] of options.entries()){
     const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
