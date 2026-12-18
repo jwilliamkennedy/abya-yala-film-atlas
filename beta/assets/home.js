@@ -411,7 +411,7 @@ void main(){
  let narrow=false,lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
- let seek='',task='',picked=[],family='',trail=null,crossed=[],roam=false,armed=false,inking=null,playAt=0,playFilm=null,note='';
+ let seek='',task='',picked=[],batchTheme='',trail=null,crossed=[],roam=false,inking=null,playAt=0,playFilm=null,note='';
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -430,6 +430,27 @@ void main(){
  // The filmstrip and comparison stay available in every Connect view.
  const dock=make('section'),strip=make('div'),summary=make('button'),composer=make('section'),feedback=make('div');
  const programButton=button('',returnToProgram,'program-link');
+ const clearButton=button('',askClear,'clear-program'),confirmClear=make('dialog');
+ const question=make('p'),cancelClear=button('',()=>confirmClear.close()),yesClear=button('',clearProgram,'filled');
+ const choices=make('div');
+ question.id='clear-question';choices.className='ways';cancelClear.autofocus=true;
+ confirmClear.className='clear-dialog';confirmClear.setAttribute('aria-labelledby',question.id);
+ choices.append(cancelClear,yesClear);confirmClear.append(question,choices);root.append(confirmClear);
+ function askClear(){
+  closeEditor();
+  question.textContent=t('Clear every film and connection?');
+  cancelClear.textContent=t('Cancel');yesClear.textContent=t('Yes, clear');
+  confirmClear.showModal();
+ }
+ function clearProgram(){
+  confirmClear.close();
+  const draft=editing,batch=picked,hadProgram=store.current().items.length>0;
+  if(hadProgram)store.clear();
+  removal={draft,batch,hadProgram};
+  task='';playFilm=null;primary='';picked=[];trail=null;crossed=[];roam=false;
+  seek='';editing=null;note='';clearTimeout(debounce);
+  refresh();undoButton.focus({preventScroll:true});
+ }
  const undoButton=button('',undoRemoval,'undo-film');
  const hint=make('small'),programInfo=make('div'),panelBar=make('div'),panelName=make('strong');
  let removal=null,editing=null,formSeat=null,markCards=null,orderDrag=null;
@@ -439,7 +460,9 @@ void main(){
  feedback.setAttribute('role','status');
  dock.hidden=composer.hidden=true;
  panelBar.append(panelName,button('×',()=>closeEditor(true),'close'));
- composer.append(panelBar);programInfo.append(programButton,hint,undoButton);
+ composer.append(panelBar);
+ const actions=make('div');actions.className='program-actions';actions.append(clearButton,undoButton);
+ programInfo.append(programButton,hint,actions);
  dock.append(programInfo,strip,summary);root.append(dock,feedback);
  function announce(text,quiet=false){
   feedback.classList.toggle('quiet',quiet);feedback.textContent=text;
@@ -463,7 +486,7 @@ void main(){
  };
  function returnToProgram(){
   closeEditor();
-  if(full){full=false;resize();draw()}
+  if(full){cancelZoom();full=false;resize();draw()}
   if(task)leave();
   closeGallery();drawer.scrollTop=0;
  }
@@ -479,14 +502,16 @@ void main(){
  store.subscribe(()=>{removal=null;undoButton.hidden=true});
  function removeFilm(f){
   const draft=editing;
-  store.remove(f.id);removal={f,draft};note='';armed=false;refresh();
+  store.remove(f.id);removal={f,draft};note='';refresh();
   announce(t('Removed')+' · '+f.title);
  }
  function undoRemoval(){
   if(!removal)return;
-  const {f,draft}=removal;
-  editor.undo();removal=null;editing=draft;refresh();
-  announce(t('Restored')+' · '+f.title);
+  const {f,draft,batch,hadProgram}=removal;
+  if(f||hadProgram)editor.undo();
+  if(batch?.length){picked=batch;task='theme'}
+  removal=null;editing=draft;refresh();
+  announce(t('Restored')+' · '+(f?f.title:t('Program')));
  }
  function moveFilm(id,target){
   const thread=store.activeThread(),from=thread.items.indexOf(id),to=thread.items.indexOf(target);
@@ -533,13 +558,14 @@ void main(){
   };
  }
  function renderStrip(items,thread){
-  const show=!!items.length||!!removal,changed=dock.hidden===show;
-  dock.hidden=!show;if(show)host.setAttribute('program',items.length<2?'single':'multiple');else host.removeAttribute('program');
+  const changed=dock.hidden;
+  dock.hidden=false;host.setAttribute('program',items.length<2?'single':'multiple');
+  clearButton.textContent=t('Clear');clearButton.disabled=!store.current().items.length&&!picked.length;
   dock.setAttribute('aria-label',t('Program'));
   programButton.textContent=t('Program')+' ('+items.length+')';
   hint.textContent=t('Drag to reorder');hint.hidden=items.length<2||!!removal;
   undoButton.hidden=!removal;undoButton.textContent='↶ '+t('Undo');
-  if(removal)undoButton.title=t('Undo')+' · '+removal.f.title;
+  if(removal)undoButton.title=t('Undo')+' · '+(removal.f?.title||t('Program'));
   summary.hidden=items.length<2;panelName.textContent=t('Connect');
   const previous=strip.scrollLeft,grew=items.length>strip.childElementCount;
   const members=new Set(thread?.items);
@@ -558,6 +584,7 @@ void main(){
    remove.title=t('Remove')+' · '+f.title;remove.setAttribute('aria-label',remove.title);
    tile.append(grip,name,remove);strip.append(tile);
   }
+  if(!items.length)strip.append(make('span',t('Choose a name on the globe to add films.')));
   strip.scrollLeft=grew?strip.scrollWidth:previous;
   if(changed){resize();draw()}
  }
@@ -568,15 +595,29 @@ void main(){
   summary.replaceChildren(caption,names,action);
   summary.title=items[a.selectedIndex].title+' + '+items[b.selectedIndex].title+' · '+names.textContent;
  }
- function openGallery(id){
-  const films=groups.get(id);
+ const rank=f=>{const src=imageFor(f);return !src?0:/^https?:/i.test(src)?1:2};
+ function themeMenu(value,change){
+  const select=make('select');select.className='theme-select';
+  select.setAttribute('aria-label',t('Choose by theme'));
+  if(!value)select.add(new Option(t('Choose by theme'),''));
+  for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
+   const opt=make('optgroup');opt.label=t(AtlasI18n.family(group));
+   for(const theme of themes)if(index.byTheme.get(theme)?.some(f=>refs(f).length))opt.append(new Option(theme,theme));
+   if(opt.children.length)select.append(opt);
+  }
+  if(value)select.value=value;
+  select.onchange=()=>{if(select.value)change(select.value)};
+  return select;
+ }
+ function openGallery(id,theme=''){
+  const films=theme?(index.byTheme.get(theme)||[]).map(f=>byID.get(f.id)).filter(f=>f&&refs(f).length)
+   :groups.get(id)||citedGroups.get(id);
   if(!films?.length)return;
   if(task==='play')leave();
   closeEditor();preview(null);popup();
-  if(full){full=false;resize();draw()}
+  if(full){cancelZoom();full=false;resize();draw()}
   galleryLand=id;markGallery();
   const works=new Map();
-  const rank=f=>{const src=imageFor(f);return !src?0:/^https?:/i.test(src)?1:2};
   for(const f of films){
    const key=galleryKey(f);
    if(!works.has(key))works.set(key,{f,makers:new Set()});
@@ -586,10 +627,11 @@ void main(){
   }
   const list=[...works.values()].sort((a,b)=>rank(b.f)-rank(a.f));
   drawer.hidden=true;drawer.after(gallery);gallery.replaceChildren();gallery.scrollTop=0;
-  const header=make('div'),title=make('h2');
+  const header=make('div'),title=theme?themeMenu(theme,next=>openGallery('',next)):make('h2');
   header.className='gallery-head';
   header.append(button('↑ '+t('Globe'),()=>{host.scrollTop=0},'gallery-globe'),button('← '+t('Program'),returnToProgram,'gallery-program'));
-  title.tabIndex=-1;name(title,landName(id));gallery.setAttribute('aria-label',landName(id));
+  if(!theme){title.tabIndex=-1;name(title,landName(id))}
+  gallery.setAttribute('aria-label',theme||landName(id));
   const grid=make('div'),count=make('p');
   grid.className='land-grid';count.className='note';
   gallery.append(header,title,count);
@@ -608,7 +650,7 @@ void main(){
   let matches=[],n=0;
   function appendBatch(){
    const start=n;
-   for(const {f,makers} of matches.slice(start,start+24)){
+   for(const {f,makers} of matches.slice(start,start+(theme?6:24))){
     const card=button('',add,'land-film'),art=make('span'),badge=make('span');
     art.className='land-art';badge.className='land-badge';badge.setAttribute('aria-hidden','true');
     thumbnail(art,f);art.append(badge);
@@ -623,8 +665,8 @@ void main(){
     function add(){
      const existing=selected.get(galleryKey(f));
      if(existing){removeFilm(existing);return}
-     if(!editor.globeCollect(f,id)){announce(t('Could not cite'));return}
-     seek='';armed=false;note='';clearTimeout(debounce);refresh();
+     if(!editor.globeCollect(f,id||refs(f)[0]?.id)){announce(t('Could not cite'));return}
+     seek='';note='';clearTimeout(debounce);refresh();
      announce(t('Cited')+' · '+f.title,true);
     }
     cards.set(card,mark);mark();grid.append(card);n++;
@@ -689,13 +731,83 @@ void main(){
  labels.addEventListener('pointerout',e=>{if(!e.target.closest('[data-land]')?.contains(e.relatedTarget))preview(null)});
  labels.addEventListener('focusin',e=>preview(e.target.closest('[data-land]')));
  labels.addEventListener('focusout',()=>{hover.hidden=true});
+ // A program follows film IDs, even when several credits share a land.
+ // Build this once per edit, independently of the visible captions and filters.
+ let programRoutes=[];
+ const routePath=d3.geoPath(proj);
+ function collectRoutes(c,locations){
+  const linked=new Set(),routes=new Map();
+  const pair=(a,b)=>JSON.stringify(a<b?[a,b]:[b,a]);
+  function include(from,to,explicit){
+   const a=locations.get(from),b=locations.get(to);
+   if(!a||!b||from===to)return;
+   if(explicit)linked.add(pair(from,to));
+   else if(linked.has(pair(from,to)))return;
+   const key=pair(a,b);
+   if(!routes.has(key))routes.set(key,{coordinates:[points.get(a),points.get(b)],type:'LineString'});
+   routes.get(key)[explicit?'solid':'dashed']=true;
+  }
+  for(const edge of c.links)include(edge.source,edge.target,true);
+  const items=programItems(c,store.activeThread());
+  for(let i=1;i<items.length;i++)include(items[i-1].id,items[i].id,false);
+  programRoutes=[...routes.values()];
+ }
+ function paintRoutes(){
+  const paths=document.createDocumentFragment(),center=[lon,lat];
+  const append=(cls,d)=>{
+   if(!d)return;
+   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+   line.setAttribute('class',cls);line.setAttribute('d',d);paths.append(line);
+  };
+  for(const route of programRoutes){
+   const [a,b]=route.coordinates;
+   const front=d3.geoDistance(center,a)<Math.PI/2&&d3.geoDistance(center,b)<Math.PI/2;
+   // The geographic projection clips the arc at the horizon. The map clips
+   // the viewport, so losing an offscreen label never erases the visible leg.
+   const arc=routePath(route);
+   if(!front&&!arc)continue;
+   const [x,y]=proj(a),[u,v]=proj(b),dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+   function path(second){
+    if(!front)return arc;
+    // A short loop is legible at one pin without inventing a second location.
+    if(len<2){
+     const w=(x<cx?1:-1)*(second?-1:1)*(narrow?32:43);
+     return 'M'+x+','+y+'c'+w+',-20 '+w+',20 0,0';
+    }
+    // Bow short legs out from under pins. Separate an explicit link from
+    // another film pair following the same route.
+    const bend=Math.max(0,1-len/100)*(narrow?40:58);
+    if(!second&&!bend)return arc;
+    const offset=second?-bend-20:bend;
+    return 'M'+x+','+y+'Q'+((x+u)/2-dy*offset/len)+','+((y+v)/2+dx*offset/len)+' '+u+','+v;
+   }
+   if(route.solid)append('connection-line',path(false));
+   if(route.dashed)append('sequence-line',path(route.solid));
+  }
+  ties.replaceChildren(paths);
+  paintTrail();
+ }
  function layout(){
   if(tween)return;
   hover.replaceChildren();hover.hidden=true;
-  const bounds=[],kept=new Set(),pictured=new Set(),anchor=new Map(),zoomed=rad>1.10,connected=mode==='collection';
+  const bounds=[],kept=new Set(),pictured=new Set(),zoomed=rad>1.10,connected=mode==='collection';
+  // Keep film stills off the routes. Sample actual projected curves only
+  // on the label layout pass, never on each animation frame of a zoom.
+  const avoid=[];
+  if(connected){
+   paintRoutes();
+   for(const path of ties.children){
+    const length=path.getTotalLength();
+    if(avoid.length>=2000)break;
+    for(let d=0;d<length;d+=Math.max(10,length/96)){
+     const {x,y}=path.getPointAtLength(d);
+     if(x>=0&&x<=mapW&&y>=0&&y<=mapH)avoid.push([x,y]);
+    }
+   }
+  }
   const list=[];
   for(const p of places){
-   const fs=groups.get(p.id);
+   const fs=groups.get(p.id)||citedGroups.get(p.id);
    if(!fs?.length||d3.geoDistance([lon,lat],p.coord)>=Math.PI/2)continue;
    const [x,y]=proj(p.coord);
    if(x<7||x>2*cx-7||y<(narrow?7:47)||y>2*cy-7)continue;
@@ -705,7 +817,6 @@ void main(){
    if(!f)continue;
    const media=connected&&!mine?'':imageFor(f);
    const priority=active||mine?0:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
-   if(mine)anchor.set(p.id,[x,y]);
    list.push({p,x,y,active,f,media,priority,mine:!!mine});
   }
   const crowd=connected&&citedGroups.size>12;
@@ -728,7 +839,7 @@ void main(){
    }
    if(kept.size>=(full?78:narrow?18:44)*Math.min(rad,2.3))break;
    const large=active&&!!still.getAttribute('src');
-   const pin=active||feat||photoMode&&!!media&&count<maxPhotos;
+   const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
    const el=p.el;if(!el.isConnected)labels.append(el);
    const w=p.caption.offsetWidth,h=p.caption.offsetHeight;
@@ -736,10 +847,19 @@ void main(){
    const low=y+h+13>cy*2-4;
    const wide=large?(narrow?52:70):(narrow?40:56),ph=large?(narrow?58:79):(narrow?45:63);
    const above=y-ph-13>(narrow?6:46);
-   const top=above?y-ph-13-(low?h+10:0):y+h+15;
+   let top=above?y-ph-13-(low?h+10:0):y+h+15;
    const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
    const box=[px-wide,top,px+wide,top+ph];
-   if(photo&&(!fits(box)||collides(box)))photo=false;
+   if(photo&&mine&&avoid.length){
+    // Try the other side of the pin before falling back to hover preview.
+    const choices=[top,above?y+h+15:y-ph-13-h-10];
+    const bestTop=choices.find(t=>{
+     const rect=[px-wide,t,px+wide,t+ph];
+     return fits(rect)&&!collides(rect)&&!avoid.some(([x,y])=>x>rect[0]-2&&x<rect[2]+2&&y>t-2&&y<t+ph+2);
+    });
+    if(bestTop==null)photo=false;
+    else{top=bestTop;box[1]=top;box[3]=top+ph}
+   }else if(photo&&(!fits(box)||collides(box)))photo=false;
    const important=active||mine&&!crowd||(feat&&!photoMode);
    if(!important&&!photo&&pin)plain(p);
    const node=p.el;
@@ -755,7 +875,7 @@ void main(){
     if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
     if(photo){addPhoto(p,f);count++}else node.querySelector('.preview')?.remove();
-    bounds.push(rect);kept.add(node);placed=true;anchor.set(p.id,[x,y]);
+    bounds.push(rect);kept.add(node);placed=true;
     node.classList.toggle('browsing',galleryLand===p.id);node.classList.toggle('in-program',mine);
     node.style.left=x+'px';node.style.top=y+'px';
     p.caption.style.left=left-x+'px';p.caption.style.top=ty-y+'px';
@@ -767,29 +887,12 @@ void main(){
    if(!placed)node.remove();
   }
   for(const node of [...labels.children])if(!kept.has(node))node.remove();
-  const ties=$('.ties');ties.replaceChildren();
-  if(!connected&&term){
+  if(connected)return;
+  ties.replaceChildren();
+  if(term){
    const d=d3.geoPath(proj)({type:'MultiLineString',coordinates:themeWeb()});
    if(d){const web=document.createElementNS('http://www.w3.org/2000/svg','path');web.setAttribute('class','web');web.setAttribute('d',d);ties.append(web)}
   }
-  if(connected){
-   // Dashed paths show viewing order. Only explicit links get a solid arc.
-   const c=store.current(),paths=new Set();
-   const locationOf=id=>c.pins[id]||refs(byID.get(id)||{})[0]?.id;
-   const connect=(from,to,explicit)=>{
-    const start=locationOf(from),end=locationOf(to),a=anchor.get(start),b=anchor.get(end);
-    if(!a||!b||start===end)return;
-    const key=[start,end].sort().join('|');if(paths.has(key))return;
-    paths.add(key);
-    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-    const rise=Math.min(64,Math.hypot(b[0]-a[0],b[1]-a[1])*.24);
-    line.setAttribute('class',explicit?'connection-line':'sequence-line');
-    line.setAttribute('d','M'+a+' Q'+(a[0]+b[0])/2+','+((a[1]+b[1])/2-rise)+' '+b);ties.append(line);
-   };
-   for(const edge of c.links)connect(edge.source,edge.target,true);
-   const items=programItems(c,store.activeThread());
-   for(let i=1;i<items.length;i++)connect(items[i-1].id,items[i].id,false);
-  }  paintTrail();
  }
  // The Earth's outline at rest. Closer in, the land grows inside this same circle.
  const rest=()=>narrow?Math.min(cx,cy)-6:full?Math.min(614,cy-12):Math.min(458,cy-22);
@@ -872,12 +975,11 @@ void main(){
    }
   }
   if(done){cancelZoom();draw();remember();return}
-  if(z.anchor){
-   proj.rotate([-lon,-lat]);ties.style.visibility='hidden';
-  }else{
-   ties.style.transform='scale('+r/z.start+')';
-  }
+  if(z.anchor)proj.rotate([-lon,-lat]);
   proj.scale(r);
+  if(mode==='collection')paintRoutes();
+  else if(z.anchor)ties.style.visibility='hidden';
+  else ties.style.transform='scale('+r/z.start+')';
   const deep=r>deepAt();
   if(deep!==sphere.classList.contains('deep')){placeSphere();z.base=r}
   if(!deep)sphere.style.transform='scale('+r/z.base+')';
@@ -909,7 +1011,7 @@ void main(){
  $('.plus').onclick=()=>zoom(1.22);$('.minus').onclick=()=>zoom(1/1.22);
  $('.reset').onclick=()=>{if(!mode){navigate('');return}cancelZoom();lon=-92;lat=13;rad=1;draw();remember()};
  $('.expand').onclick=()=>{
-  if(mode==='collection'){full=!full;resize();draw();return}
+  if(mode==='collection'){cancelZoom();full=!full;resize();draw();return}
   const q=new URLSearchParams(params);if(full)q.delete('map');else q.set('map','full');navigate(q,true)};
  map.addEventListener('wheel',e=>{
   e.preventDefault();
@@ -1183,14 +1285,17 @@ void main(){
   if(mode)drawer.setAttribute('aria-label',part);
  }
  function gatherCited(){
-  citedGroups=new Map();
+  citedGroups=new Map();programRoutes=[];
   if(mode!=='collection')return;
-  const c=store.current();
+  const c=store.current(),locations=new Map();
   for(const x of c.items){
-   const f=byID.get(x.id),id=f&&(c.pins[x.id]||refs(f)[0]?.id);if(!id)continue;
+   const f=byID.get(x.id);if(!f)continue;
+   const id=points.has(c.pins[x.id])?c.pins[x.id]:refs(f)[0]?.id;if(!id)continue;
+   locations.set(x.id,id);
    if(!citedGroups.has(id))citedGroups.set(id,[]);
    citedGroups.get(id).push(f);
   }
+  collectRoutes(c,locations);
  }
  const refresh=()=>{gatherCited();tally();connections();markCards?.();layout()};
  const leave=()=>{task='';trail=null;crossed=[];roam=false;playFilm=null;primary='';connections();layout()};
@@ -1198,13 +1303,14 @@ void main(){
  const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
  const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
  const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
- // Choose by theme: rows of stills under each theme's name, and a tray of the films chosen.
+ // Start a batch under one theme at a time.
  function themeRows(){
   head(t('Choose by theme'),t('Done'),leave);
-  const fams=ATLAS_THEMES_1103.families;if(!fams[family])family=Object.keys(fams)[0];
+  const choose=themeMenu(batchTheme,theme=>{batchTheme=theme;connections()});
+  drawer.append(choose);
   const box=make('div'),have=new Set(store.current().items.map(x=>x.id));drawer.append(box);
   const mark=f=>{for(const b of drawer.querySelectorAll('.strip button'))if(b.dataset.id===f.id)b.setAttribute('aria-pressed',picked.includes(f))};
-  const toggle=f=>{picked=picked.includes(f)?picked.filter(x=>x!==f):[...picked,f];mark(f);tray()};
+  const toggle=f=>{removal=null;undoButton.hidden=true;picked=picked.includes(f)?picked.filter(x=>x!==f):[...picked,f];mark(f);tray()};
   const cite=join=>{
    const had=store.current().items.length,was=store.current().links.length,done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));
    if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length)editor.globeConnect(done[i-1].id,done[i].id,'shares '+s.join(' · '))}
@@ -1213,6 +1319,7 @@ void main(){
    note=say('cited',plural(got,'film'),got)+(join?', '+plural(ties,'connection'):'')+'.'+(apart>0?' '+say('apart',apart):'');picked=[];task='';refresh();
   };
   function tray(){
+   clearButton.disabled=!store.current().items.length&&!picked.length;
    box.replaceChildren();
    if(picked.length){const tr=make('div');tr.className='tray';for(const f of picked){const b=shot(button('',()=>toggle(f)),f);b.setAttribute('aria-label',t('Remove')+' · '+f.title);tr.append(b)}box.append(tr)}
    const s=picked.length>1?data(picked[0]).meta.t.filter(v=>picked.every(f=>data(f).meta.t.includes(v))):[];
@@ -1221,21 +1328,32 @@ void main(){
    const d=make('div');d.className='ways';
    d.append(button(say('cite',picked.length),()=>cite(false)));
    if(picked.length>1)d.append(button(t('Cite and connect in this order'),()=>cite(true)));
-   d.append(button(t('Clear'),()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
+   d.append(button(t('Cancel'),()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
   }
   tray();
-  const tabs=make('div');tabs.className='tabs';
-  for(const g of Object.keys(fams)){const b=button(t(AtlasI18n.family(g)),()=>{family=g;connections()});b.setAttribute('aria-pressed',g===family);tabs.append(b)}
-  drawer.append(tabs);
-  for(const theme of fams[family]){
-   const pool=(index.byTheme.get(theme)||[]).map(f=>byID.get(f.id)).filter(f=>f&&refs(f).length&&imageFor(f));
-   if(!pool.length)continue;
-   const own=pool.filter(f=>!/^https?:/i.test(imageFor(f))),shown=[...own,...pool.filter(f=>!own.includes(f))].slice(0,12);
-   const h=make('h3',theme);h.append(make('small',String(pool.length)));drawer.append(h);
-   const strip=make('div');strip.className='strip';
-   for(const f of shown){const b=shot(button('',()=>toggle(f)),f);b.dataset.id=f.id;b.classList.toggle('have',have.has(f.id));b.setAttribute('aria-label',f.title+' · '+f.maker);b.setAttribute('aria-pressed',picked.includes(f));strip.append(b)}
-   drawer.append(strip);
+  if(!batchTheme)return;
+  const theme=batchTheme;
+  const works=new Map();
+  for(const row of index.byTheme.get(theme)||[]){
+   const f=byID.get(row.id);if(!f||!refs(f).length)continue;
+   const key=galleryKey(f);
+   if(!works.has(key)||rank(f)>rank(works.get(key)))works.set(key,f);
   }
+  const shown=[...works.values()].sort((a,b)=>rank(b)-rank(a));
+  const grid=make('div');grid.className='strip theme-grid';drawer.append(grid);
+  const more=button(t('More')+' ↓',append,'more');drawer.append(more);
+  let n=0;
+  function append(){
+   const start=n;
+   for(const f of shown.slice(start,start+6)){
+    const b=shot(button('',()=>toggle(f)),f);b.dataset.id=f.id;b.classList.toggle('have',have.has(f.id));
+    b.setAttribute('aria-label',f.title+' · '+f.maker);b.setAttribute('aria-pressed',picked.includes(f));
+    b.append(make('span',f.title));grid.append(b);n++;
+   }
+   more.hidden=n>=shown.length;
+   if(start)grid.children[start]?.focus({preventScroll:true});
+  }
+  append();
  }
  // Draw: a line across the globe gathers the lands it crosses, in the line's order.
  function paintTrail(){
@@ -1381,7 +1499,7 @@ void main(){
   if(task==='draw'||task==='result'){lineTask();drawer.scrollTop=keep;return}
   if(task==='play'){program();return}
   head(t('Connect'),'×',back);
-  drawer.append(Object.assign(make('p',t('Choose a name on the globe to add films.')),{className:'land-hint'}));
+  if(store.current().items.length)drawer.append(Object.assign(make('p',t('Choose a name on the globe to add films.')),{className:'land-hint'}));
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
   drawer.append(Object.assign(make('p',t('Add a film')),{className:'label'}));
   const find=make('input'),found=make('div');find.type='search';find.placeholder=t('Films')+', '+t('Filmmakers').toLowerCase();find.setAttribute('aria-label',t('Add a film'));find.value=seek;found.className='results';
@@ -1405,7 +1523,11 @@ void main(){
   find.oninput=()=>{seek=find.value;clearTimeout(debounce);debounce=setTimeout(hits,140)};
   find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debounce);hits();const hit=found.querySelector('.hit');if(hit&&hit.getAttribute('aria-pressed')!=='true'){seek='';hit.click()}}};
   drawer.append(find,found);hits();
-  row(button(t('Choose by theme'),()=>{task='theme';connections()}),button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
+  // An existing program has its own filmstrip. Add directly to it without
+  // opening a second selection tray. Keep batch creation for a fresh program.
+  const choose=items.length?themeMenu('',theme=>{choose.value='';openGallery('',theme)})
+   :button(t('Choose by theme'),()=>{task='theme';connections()});
+  row(choose,button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
   if(items.length){
    drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
@@ -1435,8 +1557,6 @@ void main(){
      box.readOnly=true;box.value=url;box.setAttribute('aria-label',t('Share'));tools.after(box);box.select();
     }
    }));
-   if(armed)tools.append(make('span',t('Clear every film and connection?')),button(t('Yes, clear'),()=>{armed=false;note='';store.clear();refresh()}),button(t('No'),()=>{armed=false;connections()}));
-   else tools.append(button(t('Clear'),()=>{armed=true;connections()}));
   }
   if(items.length>1){
    formSeat=make('div');formSeat.hidden=true;drawer.append(formSeat,composer.querySelector('form'));
@@ -1496,6 +1616,7 @@ void main(){
  }
  function back(){if(history.state?.atlasStep)history.back();else navigate('')}
  function route(){
+  if(confirmClear.open)confirmClear.close();
   galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();closeEditor();
   dock.hidden=true;host.removeAttribute('program');feedback.textContent='';
   cancelZoom();clearTimeout(photoTimer);
@@ -1529,7 +1650,7 @@ void main(){
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  seek='';task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';webKey=null;
+  seek='';task='';picked=[];trail=null;crossed=[];roam=false;inking=null;playFilm=null;note='';webKey=null;
   gatherCited();
   frame.classList.toggle('connect',mode==='collection');if(paintLand)paintLand.look.shade=.55;
   initial=!term&&!scope&&!lid&&!mid&&!fid;
@@ -1586,6 +1707,7 @@ void main(){
   if(toggle||$('.popup:not([hidden])'))popup(toggle);
  });
  function keys(e){
+  if(confirmClear.open)return;
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape'){
    e.stopImmediatePropagation();const b=$('[aria-expanded=true]'),field=root.activeElement;
@@ -1593,7 +1715,7 @@ void main(){
    if(!composer.hidden)closeEditor(true);
    else if(b){popup();b.focus()}
    else if(mode==='collection'&&full){full=false;resize();draw()}
-   else if(galleryLand)closeGallery();
+   else if(gallery.isConnected)closeGallery();
    else if(mode==='collection'&&task)leave();else if(mode||detail||full)back();return;
   }
   if(['INPUT','SELECT','TEXTAREA'].includes(root.activeElement?.tagName))return;

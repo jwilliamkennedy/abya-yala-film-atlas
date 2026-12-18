@@ -10,6 +10,34 @@ READY = """window.AtlasGlobe?.active && document.documentElement.dataset.globeEn
 && AtlasGlobe.discovery.publication==='ready' && AtlasGlobe.focus.settled"""
 STALE = "?constellate=1&globe=1&weave=61b22ae4-4801-4379-a456-62c23b984561#view=filmmakers&browse=1"
 
+async def check_connect(home):
+    """Cover the same-land case, a second pin, and the always available Clear control."""
+    clear = home.locator(".clear-program")
+    assert await clear.is_visible() and await clear.is_disabled()
+    # Two distinct films at the Tsotsil pin still have a viewing order.
+    await home.locator('.labels [data-land="LAND-36628"] span').click()
+    cards = home.locator(".land-film")
+    await cards.nth(0).click()
+    await cards.nth(1).click()
+    paths = home.locator(".sequence-line")
+    assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
+    await home.locator('.labels [data-land="LAND-35947"] span').click()
+    await home.locator('.land-film[aria-pressed="false"]').first.click()
+    assert await paths.count() == 2
+    await home.locator(".program-link").click()
+    await home.locator(".ways .theme-select").select_option(index=1)
+    assert 0 < await cards.count() <= 6
+    assert await home.locator(".tray").count() == 0
+    await clear.click()
+    await home.locator(".clear-dialog button").first.click()
+    assert await paths.count() == 2
+    await clear.click()
+    await home.locator(".clear-dialog .filled").click()
+    assert await clear.is_disabled() and await paths.count() == 0
+    await home.locator(".undo-film").click()
+    assert await paths.count() == 2 and await home.locator(".program-tile").count() == 3
+    print("CONNECT_ROUTES", flush=True)
+
 async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
@@ -55,6 +83,7 @@ async def main():
                 await home.locator('nav a[href="?menu=collection"]').click()
                 assert await home.locator(".drawer").is_visible()
                 assert await page.locator("#atlas-rotational-globe").count()==0
+                await check_connect(home)
                 # Also retain the original check for the detailed globe's own
                 # search control and canonical address.
                 await page.goto(BASE+"?globe=1",wait_until="domcontentloaded",timeout=90000)

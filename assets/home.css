@@ -372,7 +372,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 /* The same program remains in reach above and below the mobile breakpoint. */
 :host{--dock-height:104px}
 :host([program]){bottom:var(--dock-height)}
-.frame.connect .ties .sequence-line{stroke:#f3c678;stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round;opacity:.78}
+.frame.connect .ties .sequence-line{stroke:#ffda93;stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #182135)}
 .frame.connect .ties .connection-line{stroke:#edac45;stroke-width:2.2}
 .frame.connect .labels .in-program span{color:#ffe2aa}
 .frame.connect .labels .in-program:before{background:#efb553}
@@ -430,3 +430,25 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
  .pair-summary span:last-child{font-size:15px;padding:7px 12px}
  .drawer.pair-editor{inset:auto 10px calc(var(--dock-height) + 4px);width:auto;max-height:calc(100dvh - var(--dock-height) - 72px);padding:12px 16px}
 }
+
+.program-actions{display:flex;align-items:center;gap:12px}
+.clear-program{font-size:15px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.program-strip>span{align-self:center;color:var(--grey);font-size:15px}
+.clear-dialog{width:min(370px,90vw);padding:22px;color:#1c2940;background:#f4f5f6;border:1px solid #1c29402b;box-shadow:0 8px 36px #1225442b}
+.clear-dialog::backdrop{background:#12254452}
+.clear-dialog p{font:500 23px/1.2 var(--serif);margin:0 0 22px}
+.clear-dialog .ways{justify-content:flex-end;align-items:center;margin:0}
+.clear-dialog button{min-height:40px}
+@media(max-width:900px){
+ .program-actions{gap:10px}
+ .program-actions button{font-size:14px;min-height:34px}
+ .program-link{padding:3px 0}
+ .program-strip>span{font-size:13px}
+}
+
+.drawer .theme-select{width:100%;max-width:100%;font-size:18px;min-height:44px;margin:0 0 14px;overflow:hidden;text-overflow:ellipsis}
+.ways .theme-select{width:auto;min-width:0;max-width:72%;font-size:16px;margin:0;flex:0 1 auto}
+.drawer .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible}
+.theme-grid button{text-align:left;min-width:0;overflow-wrap:anywhere;align-self:start}
+.theme-grid img,.theme-grid .initial{width:100%;height:auto;aspect-ratio:16/9;margin-bottom:6px}
+.theme-grid button[aria-pressed=true] span:before{content:"✓ "}
