@@ -624,7 +624,8 @@ async def run(browser,name,viewport):
         # Exercise the direct discovery-to-authorship path using a fresh draft.
         if MODE=="discovery" and name=="desktop" and 'previous' in locals() and previous:
             await page.evaluate("()=>{AtlasCollections.create('Discovery QA');AtlasGlobe.sync();}")
-            await page.goto(BASE+"?film="+previous["film"]+"&land="+previous["land"],wait_until="domcontentloaded",timeout=90000)
+            # Plain catalogue addresses open the new home (17 Dec 2026); this step tests the old globe, so it asks for it.
+            await page.goto(BASE+"?globe=1&film="+previous["film"]+"&land="+previous["land"],wait_until="domcontentloaded",timeout=90000)
             await page.wait_for_function("AtlasGlobe?.discovery.publication==='ready' && AtlasGlobe.focus.settled && !!document.querySelector('.globe-retain-related')",timeout=90000)
             await page.evaluate("()=>{AtlasCollections.create('Direct connection QA');AtlasGlobe.sync();}")
             await page.locator(".globe-related-details summary").click()
