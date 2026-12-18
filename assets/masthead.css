@@ -67,3 +67,5 @@ html[data-masthead] body>main :is(.land-band,.land-band img,.portrait,.portrait 
 }
 /* About: air around the Atitlán band, so title, picture and text read as three parts (17 Dec 2026). */
 html[data-masthead] main figure.land-band{margin-top:30px!important;margin-bottom:36px!important}
+/* The bar written into each page is for windows 901px and wider; phones keep the page's own header. */
+@media(max-width:900px){body>nav#atlas-rail.atlas-mast{display:none!important}}

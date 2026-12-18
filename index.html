@@ -2,7 +2,7 @@
 <html lang="en" data-atlas-entry="globe" data-globe-entry="pending" data-reading-theme="paper">
 <head>
 <meta charset="utf-8">
-<script src="ids-data.js?v=1"></script>
+<script defer src="ids-data.js?v=1"></script>
 <script src="assets/atlas-route.js?v=6"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/assets/og-atlas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/icon-1107.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/maplibre/maplibre-gl.css"><link rel="stylesheet" href="atlas.css?v=16">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
@@ -19,7 +19,7 @@
  if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
  if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=34','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=34-mast','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 })();
@@ -34,12 +34,21 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
 </style>
+<link rel="preload" href="assets/fonts72/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts72/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts72/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* 17 Dec 2026: the top bar stands while the globe loads (the home's own bar takes its place once mounted). */
+html:not([data-atlas-home=pending]) #mast-early{display:none!important}
+/* 18 Dec 2026: the stand-in is in the page, where links are underlined and atlas.css's old .search rule applies; the home's own bar has neither, so the bar flashed when the home mounted. */
+#mast-early a{text-decoration:none}
+#mast-early .search{border:0;padding:0}
+@media(max-width:900px){#mast-early{display:none!important}}
+html[data-atlas-home=pending] body.atlas-page::before{top:var(--mast-size,96px)}</style>
+<link rel="stylesheet" href="assets/fonts72.css"><link rel="stylesheet" href="assets/masthead.css?v=13">
 <script id="opening-early">(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>
 <script id="theme-early">(function(){var t=null;try{t=localStorage.getItem('atlas-reading-theme')}catch(e){}document.documentElement.setAttribute('data-reading-theme',t==='night'?'night':'paper')})()</script>
 <link rel="stylesheet" href="assets/site-menu.css?v=21">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=42">
 <link rel="stylesheet" href="assets/constellate.css?v=92">
-<link rel="stylesheet" href="assets/rail-20261121.css?v=19-menu">
+<link rel="stylesheet" href="assets/rail-20261121.css?v=20-early">
 <link rel="stylesheet" href="assets/globe.css?v=8-fit">
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
@@ -117,7 +126,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="i18n-20261107.js?v=58-index"></script>
 <script defer src="assets/ui-20261109.js?v=14-k"></script>
 <script defer src="assets/site-menu.js?v=4"></script>
-<script defer src="assets/rail-20261121.js?v=globe-routing-12-menu"></script>
+<script defer src="assets/rail-20261121.js?v=globe-routing-13-early"></script>
 <script defer src="assets/screening.js"></script>
 <script defer src="assets/counter.js"></script>
 <script defer src="watch-data.js"></script>
@@ -132,6 +141,19 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </head>
 <body class="atlas-page">
 <div id="atlas-opening" role="dialog" aria-modal="true" aria-labelledby="atlas-opening-title"><div class="ao-field"></div><div class="ao-center"><h1 id="atlas-opening-title">Indigenous Cinema <em>Atlas</em></h1><p class="ao-counts" hidden><span><b data-ao-n="films"></b><span>films</span></span><span><b data-ao-n="makers"></b><span>filmmakers</span></span></p><button class="ao-enter" type="button">Enter</button></div></div>
+<div class="bar atlas-mast" id="mast-early">
+   <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
+   <nav aria-label="Atlas">
+    <a aria-current="page" href="./">Atlas</a>
+    <a href="indexes.html" data-text="Index">Index</a>
+    <a href="watch.html" data-text="Watch">Watch</a>
+    <a href="?menu=collection" data-text="Connect">Connect</a>
+    <a href="about.html" data-text="About">About</a>
+   </nav>
+   <a class="search" href="?menu=find" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></a>
+   <label class="lang"><span>EN</span><select disabled aria-label="Interface language"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option></select></label>
+   <button disabled class="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></button>
+</div>
 <a class="skip" href="#atlas-globe-stage">Skip to globe</a>
 <header><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span class="brand-title">Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a><nav class="primary" aria-label="Explore the atlas"><a href="about.html" class="about-link">About</a><a href="./" class="map-link" aria-current="page">Atlas</a><a href="watch.html" class="watch-link">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Saved</a><span class="more-sep"></span><a href="corrections.html">Suggest a correction</a></div></details></nav><nav class="atlas-utilities" aria-label="Atlas utilities"><button id="close-menus" hidden title="Close open menus without clearing your selection">Close menus ×</button></nav></header>
 <section id="atlas-globe-stage" tabindex="-1" role="main" aria-label="Cinema globe">
@@ -139,7 +161,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=34">
+ <link rel="stylesheet" href="assets/home.css?v=34-mast">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
    <nav aria-label="Atlas">
