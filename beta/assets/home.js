@@ -55,9 +55,27 @@ const ui={
  'Your line crossed no films.':['Tu línea no cruzó ninguna película.','Sua linha não cruzou nenhum filme.','Votre ligne n’a croisé aucun film.'],
  'Say how they meet':['Di cómo se encuentran','Diga como se encontram','Dites comment ils se rencontrent'],
  'Cite and connect in this order':['Citar y conectar en este orden','Citar e conectar nesta ordem','Citer et connecter dans cet ordre'],
+ 'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
+ 'Say how they meet.':['Di cómo se encuentran.','Diga como se encontram.','Dites comment ils se rencontrent.'],
  Remove:['Quitar','Remover','Retirer'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
 };
 const t=s=>ui[s]?.[['es','pt','fr'].indexOf(AtlasI18n.get())]||s;
+const tongue=()=>['es','pt','fr'].indexOf(AtlasI18n.get())+1;
+const nouns={film:['film|films','película|películas','filme|filmes','film|films'],land:['land|lands','tierra|tierras','terra|terras','terre|terres'],
+ connection:['connection|connections','conexión|conexiones','conexão|conexões','lien|liens']};
+const plural=(n,word)=>n+' '+nouns[word][tongue()].split('|')[n===1?0:1];
+const lines={
+ crossed:[(l,f)=>`Your line crossed at least ${l} and ${f}.`,(l,f)=>`Tu línea cruzó al menos ${l} y ${f}.`,(l,f)=>`Sua linha cruzou pelo menos ${l} e ${f}.`,(l,f)=>`Votre ligne a croisé au moins ${l} et ${f}.`],
+ addLine:[n=>n===1?'Add this film':`Add these ${n} films, connected in the order of your line`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas, conectadas en el orden de tu línea`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes, conectados na ordem da sua linha`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films, connectés dans l’ordre de votre ligne`],
+ addAll:[n=>`Add all ${n} films, not connected`,n=>`Añadir las ${n} películas, sin conectar`,n=>`Adicionar todos os ${n} filmes, sem conectar`,n=>`Ajouter les ${n} films, sans les connecter`],
+ cite:[n=>n===1?'Cite this film':`Cite ${n} films`,n=>n===1?'Citar esta película':`Citar ${n} películas`,n=>n===1?'Citar este filme':`Citar ${n} filmes`,n=>n===1?'Citer ce film':`Citer ${n} films`],
+ added:[(f,n)=>`${f} added`,(f,n)=>`${f} añadida${n===1?'':'s'}`,(f,n)=>`${f} adicionado${n===1?'':'s'}`,(f,n)=>`${f} ajouté${n===1?'':'s'}`],
+ cited:[(f,n)=>`${f} cited`,(f,n)=>`${f} citada${n===1?'':'s'}`,(f,n)=>`${f} citado${n===1?'':'s'}`,(f,n)=>`${f} cité${n===1?'':'s'}`],
+ apart:[n=>n===1?'One pair shares no theme and was left unconnected.':`${n} pairs share no theme and were left unconnected.`,n=>n===1?'Un par no comparte tema y quedó sin conectar.':`${n} pares no comparten tema y quedaron sin conectar.`,n=>n===1?'Um par não compartilha tema e ficou sem conexão.':`${n} pares não compartilham tema e ficaram sem conexão.`,n=>n===1?'Une paire ne partage aucun thème et n’a pas été connectée.':`${n} paires ne partagent aucun thème et n’ont pas été connectées.`],
+ share:[(n,x)=>(n===2?'Both share ':`All ${['','','','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||n} share `)+x+'.',(n,x)=>`Las ${n===2?'dos':n} comparten ${x}.`,(n,x)=>`Os ${n===2?'dois':n} compartilham ${x}.`,(n,x)=>`Les ${n===2?'deux':n} partagent ${x}.`],
+ noShare:[n=>`These ${['','','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||n} share no one theme.`,n=>`Estas ${n} no comparten ningún tema.`,n=>`Estes ${n} não compartilham nenhum tema.`,n=>`Ces ${n} ne partagent aucun thème.`]
+};
+const say=(key,...a)=>lines[key][tongue()](...a);
 const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node};
 const url=(key,id)=>'?'+new URLSearchParams({[key]:id});
 const themeLink=term=>{const a=make('a',term);a.href=url('themes',JSON.stringify([term]));return a};
@@ -317,7 +335,7 @@ void main(){
  let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
- let task='',picked=[],family='',trail=null,crossed=[],roam=false,armed=false,inking=null,playAt=0,playFilm=null,note='';
+ let seek='',task='',picked=[],family='',trail=null,crossed=[],roam=false,armed=false,inking=null,playAt=0,playFilm=null,note='';
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -850,8 +868,6 @@ void main(){
  const head=(title,label,fn)=>{const top=make('div');top.className='drawerTop';top.append(make('h2',title),button(label,fn,label==='×'?'close':'done'));drawer.append(top)};
  const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
  const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
- const number=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||String(n);
- const plural=(n,word)=>n+' '+word+(n===1?'':'s');
  const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
  // Choose by theme: rows of stills under each theme's name, and a tray of the films chosen.
  function themeRows(){
@@ -864,16 +880,17 @@ void main(){
    const had=store.current().items.length,was=store.current().links.length,done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));
    if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length)editor.globeConnect(done[i-1].id,done[i].id,'shares '+s.join(' · '))}
    const ties=store.current().links.length-was,apart=join?done.length-1-ties:0;
-   note=plural(store.current().items.length-had,'film')+' cited'+(join?', '+plural(ties,'connection'):'')+'.'+(apart>0?' '+(apart===1?'One pair shares':number(apart)[0].toUpperCase()+number(apart).slice(1)+' pairs share')+' no theme and '+(apart===1?'was':'were')+' left unconnected.':'');picked=[];task='';refresh();
+   const got=store.current().items.length-had;
+   note=say('cited',plural(got,'film'),got)+(join?', '+plural(ties,'connection'):'')+'.'+(apart>0?' '+say('apart',apart):'');picked=[];task='';refresh();
   };
   function tray(){
    box.replaceChildren();
    if(picked.length){const tr=make('div');tr.className='tray';for(const f of picked){const b=shot(button('',()=>toggle(f)),f);b.setAttribute('aria-label','Leave out '+f.title);tr.append(b)}box.append(tr)}
    const s=picked.length>1?data(picked[0]).meta.t.filter(v=>picked.every(f=>data(f).meta.t.includes(v))):[];
-   box.append(make('p',!picked.length?t('Press a film to choose it.'):picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?(picked.length===2?'Both share ':'All '+number(picked.length)+' share ')+s.join(' · ')+'.':'These '+number(picked.length)+' share no one theme.'));
+   box.append(make('p',!picked.length?t('Press a film to choose it.'):picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?say('share',picked.length,s.join(' · ')):say('noShare',picked.length)));
    if(!picked.length)return;
    const d=make('div');d.className='ways';
-   d.append(button(picked.length===1?'Cite this film':'Cite '+picked.length+' films',()=>cite(false)));
+   d.append(button(say('cite',picked.length),()=>cite(false)));
    if(picked.length>1)d.append(button(t('Cite and connect in this order'),()=>cite(true)));
    d.append(button(t('Clear'),()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
   }
@@ -925,7 +942,7 @@ void main(){
    row(mv,button(t('Cancel'),leave));return;
   }
   const kept=crossed.filter(h=>!h.out),total=new Set(kept.flatMap(h=>h.films.map(f=>f.id))).size;
-  drawer.append(make('p',kept.length?'Your line crossed at least '+plural(kept.length,'land')+' and '+plural(total,'film')+'.':t('Your line crossed no films.')));
+  drawer.append(make('p',kept.length?say('crossed',plural(kept.length,'land'),plural(total,'film')):t('Your line crossed no films.')));
   if(kept.length){
    const grid=make('div');grid.className='crossed';
    for(const h of kept){
@@ -939,11 +956,12 @@ void main(){
     const had=store.current().items.length,was=store.current().links.length,done=take.filter(([f,id])=>editor.globeCollect(f,id)).map(([f])=>f);
     if(join)for(let i=1;i<done.length;i++)editor.globeConnect(done[i-1].id,done[i].id,'along a line');
     const ties=store.current().links.length-was;
-    note=plural(store.current().items.length-had,'film')+' added'+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();
+    const got=store.current().items.length-had;
+    note=say('added',plural(got,'film'),got)+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();
    };
-   const first=button(kept.length===1?'Add this film':'Add these '+kept.length+' films, connected in the order of your line',()=>{const seen=new Set(),take=[];for(const h of kept){const f=[h.films[h.at],...h.films].find(x=>!seen.has(x.id));if(f){seen.add(f.id);take.push([f,h.id])}}add(take,true)},'filled');
+   const first=button(say('addLine',kept.length),()=>{const seen=new Set(),take=[];for(const h of kept){const f=[h.films[h.at],...h.films].find(x=>!seen.has(x.id));if(f){seen.add(f.id);take.push([f,h.id])}}add(take,true)},'filled');
    const d=row(first);
-   if(total>kept.length&&total<=80)d.append(button('Add all '+total+' films, not connected',()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
+   if(total>kept.length&&total<=80)d.append(button(say('addAll',total),()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
   }
   row(button(t('Draw again'),again),button(t('Cancel'),leave));
  }
@@ -982,7 +1000,20 @@ void main(){
   const c=store.current(),items=c.items.map(x=>byID.get(x.id)).filter(Boolean);
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
   drawer.append(Object.assign(make('p',t('Add a film')),{className:'label'}));
-  row(link(t('Search'),'?menu=find'),button(t('Choose by theme'),()=>{task='theme';connections()}),button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
+  const find=make('input'),found=make('div');find.type='search';find.placeholder=t('Films')+', '+t('Filmmakers').toLowerCase();find.setAttribute('aria-label',t('Add a film'));find.value=seek;found.className='results';
+  const hits=()=>{
+   found.replaceChildren();const q=fold(seek.trim());if(q.length<2)return;
+   const have=new Set(store.current().items.map(x=>x.id));
+   const rows=index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q))).sort((a,b)=>Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
+   for(const f of rows){
+    const b=button('',()=>{if(editor.globeCollect(f,refs(f)[0].id)){note='';refresh();drawer.querySelector('input[type=search]')?.focus()}},'hit');thumbnail(b,f);
+    const label=make('span',(have.has(f.id)?'✓ ':'＋ ')+f.title);label.append(make('small',[f.maker,landName(refs(f)[0].id)].filter(Boolean).join(' · ')));b.append(label);b.disabled=have.has(f.id);found.append(b);
+   }
+   if(!rows.length)found.append(make('p',t('No matches')));
+  };
+  find.oninput=()=>{seek=find.value;clearTimeout(debounce);debounce=setTimeout(hits,140)};
+  drawer.append(find,found);hits();
+  row(button(t('Choose by theme'),()=>{task='theme';connections()}),button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
   if(items.length){
    drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
@@ -1009,7 +1040,7 @@ void main(){
    const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?shares(x,y):[]};
    const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):t('Say how they meet')};
    a.onchange=b.onchange=hint;hint();
-   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=a.value===b.value?'Choose two different films.':'Say how they meet.';return}note='';refresh()};
+   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=t(a.value===b.value?'Choose two different films.':'Say how they meet.');return}note='';refresh()};
   }
   for(const edge of c.links){
    const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b)continue;
@@ -1087,9 +1118,9 @@ void main(){
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';webKey=null;
+  seek='';task='';picked=[];trail=null;crossed=[];roam=armed=false;inking=null;playFilm=null;note='';webKey=null;
   gatherCited();
-  frame.classList.toggle('connect',mode==='collection');if(paintLand)paintLand.look.shade=mode==='collection'?.08:.55;
+  frame.classList.toggle('connect',mode==='collection');if(paintLand)paintLand.look.shade=.55;
   initial=!term&&!scope&&!lid&&!mid&&!fid;
   if(initial)films=featured;
   else{

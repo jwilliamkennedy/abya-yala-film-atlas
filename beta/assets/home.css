@@ -246,3 +246,18 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.connect .water{display:none}
 .frame.connect .terra{filter:grayscale(1) brightness(1.5) contrast(.78)}
 .frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 78%,rgba(28,41,64,.1))}
+
+/* Connect keeps the Atlas's own water and mutes the land, so the cited films, their names and the lines carry the colour. */
+.frame.connect .sphere{background:#1b2c47;filter:none}
+.frame.connect .sphere:after{background:radial-gradient(circle closest-side,transparent 58.82%,rgba(5,10,22,.55) 100%)}
+.frame.connect .terra{filter:saturate(.3) brightness(1.06) contrast(.95)}
+.frame.connect .labels{color:#f6f0e1}
+.frame.connect .labels>*{text-shadow:0 0 2px rgba(8,14,28,.95),0 0 6px rgba(8,14,28,.8),0 1px 11px rgba(8,14,28,.5)}
+.frame.connect .ties{stroke:#e0a23a;stroke-width:1.8}
+.frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 62%,rgba(5,10,22,.5))}
+.ties .trail,.frame.connect .ties .trail{stroke:#f6f0e1}
+/* Connect's own field for a title or a name. */
+.drawer>input[type=search]{font-size:18px;margin:2px 0 6px}
+.results .hit{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;width:100%;padding:10px 0;border-bottom:1px solid #ccd1d8;font:500 18px/1.25 var(--serif);text-align:left}
+.results .hit:enabled:hover{text-decoration:none;background:#1c29400a}
+.results:has(.hit){margin:0 0 14px}
