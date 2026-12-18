@@ -57,7 +57,7 @@ const ui={
  'Cite and connect in this order':['Citar y conectar en este orden','Citar e conectar nesta ordem','Citer et connecter dans cet ordre'],
  'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
  'Say how they meet.':['Di cómo se encuentran.','Diga como se encontram.','Dites comment ils se rencontrent.'],
- Remove:['Quitar','Remover','Retirer'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
+ Remove:['Quitar','Remover','Retirer'],Credit:['Crédito','Crédito','Crédit'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
 };
 const t=s=>ui[s]?.[['es','pt','fr'].indexOf(AtlasI18n.get())]||s;
 const tongue=()=>['es','pt','fr'].indexOf(AtlasI18n.get())+1;
@@ -440,13 +440,15 @@ void main(){
    if(!important&&!photo&&pin)plain(p);
    const node=p.el;
    if(!node.isConnected)labels.append(node);
-   const options=important||photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   // A cited or chosen land's name looks for clear ground first, and takes its own place if there is none.
+   const options=important?[[0,0],[0,20],[0,-20],[0,40],[48,12],[-48,12],[0,0]]:photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
    let placed=false;
-   for(const [dx,dy] of options){
+   for(const [turn,[dx,dy]] of options.entries()){
     const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
     const ty=y+dy+(important||photo?(low?-h-10:6):-h/2);
     const rect=[left,ty,left+w,ty+h+2];
-    if(!important&&(!fits(rect)||collides(rect)||(!photo&&Math.hypot(left+w/2-cx,ty-cy)>r-13)))continue;
+    const blocked=!fits(rect)||collides(rect)||(!photo&&Math.hypot(left+w/2-cx,ty-cy)>r-13);
+    if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
     if(photo){addPhoto(p,f);count++}else node.querySelector('.preview')?.remove();
     bounds.push(rect);kept.add(node);placed=true;anchor.set(p.id,[x,y]);
@@ -760,8 +762,8 @@ void main(){
     render();
    }));
    if(meta.l.length)facts.append(make('p',t('Languages')+' · '+meta.l.join(', ')));
-   if(meta.row.credit)facts.append(make('p',meta.row.credit));
-   if(meta.row.image_credit)facts.append(make('p',meta.row.image_credit));
+   if(meta.row.credit)facts.append(make('p',t('Credit')+' · '+meta.row.credit));
+   if(meta.row.image_credit)facts.append(make('p',t('Image')+' · '+meta.row.image_credit));
    for(const route of routes)if(route!==watch)facts.append(external(route.title+' ↗',route.url));
    if(safe(meta.creditSource))facts.append(external(t('Film details')+' ↗',meta.creditSource));
    for(const a of refs(f))if(a.id!==land)facts.append(link(landName(a.id),url('land',a.id)));
@@ -1004,7 +1006,7 @@ void main(){
   const hits=()=>{
    found.replaceChildren();const q=fold(seek.trim());if(q.length<2)return;
    const have=new Set(store.current().items.map(x=>x.id));
-   const rows=index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q))).sort((a,b)=>Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
+   const rows=index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q))).sort((a,b)=>Number(fold(b.title)===q)-Number(fold(a.title)===q)||Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
    for(const f of rows){
     const b=button('',()=>{if(editor.globeCollect(f,refs(f)[0].id)){note='';refresh();drawer.querySelector('input[type=search]')?.focus()}},'hit');thumbnail(b,f);
     const label=make('span',(have.has(f.id)?'✓ ':'＋ ')+f.title);label.append(make('small',[f.maker,landName(refs(f)[0].id)].filter(Boolean).join(' · ')));b.append(label);b.disabled=have.has(f.id);found.append(b);

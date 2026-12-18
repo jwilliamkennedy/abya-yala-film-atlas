@@ -250,7 +250,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 /* Connect keeps the Atlas's own water and mutes the land, so the cited films, their names and the lines carry the colour. */
 .frame.connect .sphere{background:#1b2c47;filter:none}
 .frame.connect .sphere:after{background:radial-gradient(circle closest-side,transparent 58.82%,rgba(5,10,22,.55) 100%)}
-.frame.connect .terra{filter:saturate(.3) brightness(1.06) contrast(.95)}
+.frame.connect .terra{filter:saturate(.42) brightness(1.05) contrast(.96)}
 .frame.connect .labels{color:#f6f0e1}
 .frame.connect .labels>*{text-shadow:0 0 2px rgba(8,14,28,.95),0 0 6px rgba(8,14,28,.8),0 1px 11px rgba(8,14,28,.5)}
 .frame.connect .ties{stroke:#e0a23a;stroke-width:1.8}
