@@ -1121,6 +1121,8 @@ void main(){
   params=new URLSearchParams(location.search);
   for(const [key,val] of new URLSearchParams(location.hash.slice(1)))if(['maker','film','land'].includes(key)&&!params.has(key))params.set(key,val);
   for(const key of [...params.keys()])if(!['menu','film','land','maker','theme','themes','q','by','map','open','language','period','form','length'].includes(key))params.delete(key);
+  // A shared program arrives in the address's hash; the editor has read it by now, so open Connect on it.
+  if(location.hash.startsWith('#weave=')&&!params.has('menu'))params.set('menu','collection');
   if(location.href!==base.href+(params.size?'?'+params:''))history.replaceState(history.state,'',base.href+(params.size?'?'+params:''));
   mode=params.get('menu')||(params.has('q')?'find':'');
   narrow=host.clientWidth<=900;
