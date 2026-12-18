@@ -339,8 +339,13 @@ void main(){
  if(!paintLand)useSoftware();else paintLand.onTile(tileReady);
  const points=new Map(AtlasGlobe.anchors.map(a=>[a.id,a.coordinate]));
  const editor=AtlasCollectionEditor,store=AtlasCollections,index=editor.globeCreditIndex();
- // Counts are of films, not credits: a co-directed film is one film.
- const workOf=f=>f.film||f.id,nWorks=list=>new Set(list.map(i=>workOf(i.f||i))).size;
+ // Counts are of films, not credits, by the Atlas's one rule (patches-catalog.js; the Index and the pages use it too):
+ // a co-directed film is one film, and Search leaves out labelled collaborators and films credited only to them.
+ const outside=new Set(AtlasCatalogue.allRecords().filter(r=>/^collaborator/i.test(r.entity||'')).map(r=>r.id));
+ const filmKeys=AtlasArtwork.workGroupKeys(AtlasCatalogue.allRecords().filter(r=>!outside.has(r.id)).flatMap(r=>(r.films||[]).map(f=>({r,f}))));
+ const workOf=f=>filmKeys.get(f.film)||f.film||f.id,nWorks=list=>new Set(list.map(i=>workOf(i.f||i))).size;
+ // One row for each film, with every filmmaker credited.
+ const oneEach=list=>[...list.reduce((m,f)=>{const w=workOf(f),r=m.get(w);if(r){if(f.maker&&!r.makers.includes(f.maker))r.makers.push(f.maker)}else m.set(w,{f,makers:f.maker?[f.maker]:[]});return m},new Map()).values()];
  // Only a deliberate Save can set this history entry's program. New visits
  // still start with a fresh draft, and incoming shares take precedence.
  const savedProgram=history.state?.savedProgram;
@@ -862,8 +867,8 @@ void main(){
    const words=fold(input.value.trim()).split(/\s+/);searchText=input.value;
    const hits=searchIndex.filter(v=>words.every(w=>v.key.includes(w))).map(v=>v.f);
    const matched=groupByLand(hits);groups=searchText?matched:allGroups;
-   const rows=searchTab==='Films'?[...hits.reduce((m,f)=>{const w=workOf(f),r=m.get(w);if(r){if(f.maker&&!r.makers.includes(f.maker))r.makers.push(f.maker)}else m.set(w,{f,makers:f.maker?[f.maker]:[]});return m},new Map()).values()].map(({f,makers})=>[f.title,[makers.join(', '),f.year].filter(Boolean).join(' · '),filmURL(f,refs(f)[0]?.id),f]):
-    searchTab==='Filmmakers'?[...new Map(hits.map(f=>[f.record,[f.maker,f.community||'',url('maker',f.record),f]])).values()]:
+   const rows=searchTab==='Films'?oneEach(hits.filter(f=>filmKeys.has(f.film))).map(({f,makers})=>[f.title,[makers.join(', '),f.year].filter(Boolean).join(' · '),filmURL(f,refs(f)[0]?.id),f]):
+    searchTab==='Filmmakers'?[...new Map(hits.filter(f=>!outside.has(f.record)).map(f=>[f.record,[f.maker,f.community||'',url('maker',f.record),f]])).values()]:
     [...matched].map(([id,items])=>[landName(id),nWorks(items)+' · '+t('Films'),url('land',id),best(items)]);
    const key=fold(input.value.trim());
    rows.sort((a,b)=>Number(fold(b[0]).startsWith(key))-Number(fold(a[0]).startsWith(key))||a[0].localeCompare(b[0],undefined,{ignorePunctuation:true,sensitivity:'base'}));
@@ -892,16 +897,17 @@ void main(){
  function filmList(){
   const top=make('div');top.className='drawerTop';top.append(make('h2',t('Films')),button('×',back,'close'));
   const list=make('div');list.className='results';
-  drawer.append(top,make('p',scope+' · '+nWorks(films)),list);
+  const rows=oneEach(films.map(i=>i.f));
+  drawer.append(top,make('p',scope+' · '+rows.length),list);
   let start=0;
   function more(){
    list.querySelector('.more')?.remove();
-   for(const {f} of films.slice(start,start+40)){
+   for(const {f,makers} of rows.slice(start,start+40)){
     const dest=new URLSearchParams(params);dest.delete('menu');dest.set('film',f.id);
     const a=link('','?'+dest);thumbnail(a,f);
-    const label=make('span',f.title);label.append(make('small',[f.maker,f.year].filter(Boolean).join(' · ')));a.append(label);list.append(a);
+    const label=make('span',f.title);label.append(make('small',[makers.join(', '),f.year].filter(Boolean).join(' · ')));a.append(label);list.append(a);
    }
-   start+=40;if(start<films.length)list.append(button(t('More')+' ↓',more,'more'));
+   start+=40;if(start<rows.length)list.append(button(t('More')+' ↓',more,'more'));
   }
   more();
  }

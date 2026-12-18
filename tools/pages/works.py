@@ -1,7 +1,8 @@
 """One definition of "a film" for every page: the map's own (beta/patches-catalog.js, AtlasArtwork.groupCredits).
 Credits are grouped by film id (with the reviewed work groups listed in patches-catalog.js), then credits with the same
 title and year are joined, as are same-title credits where one has no year (titles of 10+ characters) and credits whose
-main title (before " / " or ": ") and year agree. The rail on the map counts these groups, leaving out the credits of
+main title (before " / ", a translation) and year agree; a subtitle after ": " does not join two films (17 Dec 2026:
+it had folded the episodes of a series into one). The rail on the map counts these groups, leaving out the credits of
 labeled non-Indigenous collaborators; the Timeline, Themes and Languages pages use this module so they give the same total.
 check_pages.py compares the two, so a change to the JavaScript rule that is not carried here stops the build.
 
@@ -23,7 +24,7 @@ ALIASES = _aliases()
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
 from schema import search_key as norm  # noqa: E402
-def main_title(t): return norm(re.split(r'\s+/\s+|:\s', str(t or ''))[0])
+def main_title(t): return norm(re.split(r'\s+/\s+', str(t or ''))[0])
 def is_collab(r): return str(r.get('entity') or '').lower().startswith('collaborator')
 
 def group_credits(items):
