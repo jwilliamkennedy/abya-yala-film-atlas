@@ -57,7 +57,7 @@ const ui={
  'Cite and connect in this order':['Citar y conectar en este orden','Citar e conectar nesta ordem','Citer et connecter dans cet ordre'],
  'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
  'Say how they meet.':['Di cómo se encuentran.','Diga como se encontram.','Dites comment ils se rencontrent.'],
- Remove:['Quitar','Remover','Retirer'],Pause:['Pausar','Pausar','Pause'],'Could not cite':['No se pudo citar','Não foi possível citar','Impossible de citer'],'Could not save':['No se pudo guardar','Não foi possível salvar','Impossible d’enregistrer'],Credit:['Crédito','Crédito','Crédit'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
+ Remove:['Quitar','Remover','Retirer'],'Move up':['Subir','Subir','Monter'],Share:['Compartir','Compartilhar','Partager'],'Link copied':['Enlace copiado','Link copiado','Lien copié'],Pause:['Pausar','Pausar','Pause'],'Could not cite':['No se pudo citar','Não foi possível citar','Impossible de citer'],'Could not save':['No se pudo guardar','Não foi possível salvar','Impossible d’enregistrer'],Credit:['Crédito','Crédito','Crédit'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant']
 };
 const t=s=>ui[s]?.[['es','pt','fr'].indexOf(AtlasI18n.get())]||s;
 const tongue=()=>['es','pt','fr'].indexOf(AtlasI18n.get())+1;
@@ -1014,7 +1014,7 @@ void main(){
   if(task==='draw'||task==='result'){lineTask();drawer.scrollTop=keep;return}
   if(task==='play'){program();return}
   head(t('Connect'),'×',back);
-  const c=store.current(),items=c.items.map(x=>byID.get(x.id)).filter(Boolean);
+  const c=store.current(),thread=store.activeThread(),order=[...new Set([...(thread?.items||[]),...c.items.map(x=>x.id)])],items=order.filter(id=>c.items.some(x=>x.id===id)).map(id=>byID.get(id)).filter(Boolean);
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
   drawer.append(Object.assign(make('p',t('Add a film')),{className:'label'}));
   const find=make('input'),found=make('div');find.type='search';find.placeholder=t('Films')+', '+t('Filmmakers').toLowerCase();find.setAttribute('aria-label',t('Add a film'));find.value=seek;found.className='results';
@@ -1041,11 +1041,15 @@ void main(){
     const a=link('',filmURL(f,id));thumbnail(a,f);
     const label=make('span',f.title);label.append(make('small',[f.maker,landName(id)].filter(Boolean).join(' · ')));a.append(label);
     const x=button('×',()=>{store.remove(f.id);note='';armed=false;refresh()},'remove');x.setAttribute('aria-label',t('Remove')+' · '+f.title);x.title=t('Remove');
-    line.append(a,x);list.append(line);
+    const at=thread?thread.items.indexOf(f.id):-1,up=button('↑',()=>{store.reorderThread(thread.id,at,at-1);refresh()},'remove');up.setAttribute('aria-label',t('Move up')+' · '+f.title);up.title=t('Move up');up.hidden=at<1;
+    line.append(a,up,x);list.append(line);
    }
    const tools=row();
    if(items.length>1)tools.append(button(t('Play'),()=>{task='play';playAt=0;connections();layout()}));
    tools.append(button(t('Save'),e=>{e.target.textContent=store.persist()?'✓ '+t('Save'):t('Could not save')}));
+   if(items.length>1)tools.append(button(t('Share'),async e=>{const b=e.target;let url='';try{url=await (editor.shareURLAsync?editor.shareURLAsync('globe'):editor.shareURL('globe'))}catch{}
+    if(!url){b.textContent=t('Could not save');return}
+    try{await navigator.clipboard.writeText(url);b.textContent='✓ '+t('Link copied')}catch{const box=make('input');box.readOnly=true;box.value=url;box.setAttribute('aria-label',t('Share'));tools.after(box);box.select()}}));
    if(armed)tools.append(make('span',t('Clear every film and connection?')),button(t('Yes, clear'),()=>{armed=false;note='';store.clear();refresh()}),button(t('No'),()=>{armed=false;connections()}));
    else tools.append(button(t('Clear'),()=>{armed=true;connections()}));
   }

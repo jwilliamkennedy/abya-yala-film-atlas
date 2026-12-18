@@ -11,7 +11,8 @@ const $=s=>document.querySelector(s),C=()=>window.AtlasCollectionEditor,A=()=>wi
 const nativeModule=document.documentElement.dataset.atlasHome?null:import(new URL('assets/maplibre/maplibre-gl.mjs',document.baseURI).href).then(value=>({value}),error=>({error}));
 const worldRequest=fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
 // The sea's own outline (Natural Earth, 1:50m), so the wash that lifts the water does not wait on map tiles while the globe is zoomed. Without it the wash falls back to the tiled coast at every scale.
-const oceanRequest=fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
+// The home draws its own water, so the ocean outline is fetched only for the native map.
+const oceanRequest=document.documentElement.dataset.atlasHome?Promise.resolve(null):fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
 // The hosted checks draw the globe in software on small machines. The full scene (the Earth filling the frame, imagery three deep, the local sea wash, stills at rest) is too slow there and their timed waits ran out (29 Nov, two pushes),
 // so under automation the globe keeps its lighter scene: the whole Earth in view, one imagery layer, the tiled wash, no stills. ?scene=full asks for the full scene anyway.
 const fullScene=!navigator.webdriver||new URLSearchParams(location.search).get('scene')==='full';

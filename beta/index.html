@@ -12,7 +12,7 @@ if(window.AtlasRoute?.globe &&
  !/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search) &&
  !location.hash.startsWith('#weave=')) {
  document.documentElement.dataset.atlasHome='pending';
- for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=23','style']]){
+ for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=24','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
  }
 }
@@ -116,8 +116,8 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=23"></script>
-<script defer src="assets/globe.js?v=139-atlas"></script>
+<script defer src="assets/home.js?v=24"></script>
+<script defer src="assets/globe.js?v=140-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=4-flight"></script>
 <script defer src="assets/atlas-new.js?v=1"></script>
@@ -132,7 +132,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=23">
+ <link rel="stylesheet" href="assets/home.css?v=24">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./">Indigenous Cinema <em>Atlas</em></a>
    <nav aria-label="Atlas">
