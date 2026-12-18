@@ -148,6 +148,8 @@ window.mountAtlasHome=async function(earth){
  root.append(document.querySelector('#atlas-home-template').content.cloneNode(true));
  const $=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const styles=new Promise((ok,fail)=>{$('link').onload=ok;$('link').onerror=fail});
+ // While the opening screen is up, the home beneath it takes no focus or keys.
+ if(doc.dataset.opening==='on')host.inert=true;
  document.body.append(host);
  const texture=new Image();texture.src='assets/home-earth.webp';
  await Promise.all([styles,texture.decode(),document.fonts.load('600 13px "Atlas Serif"'),document.fonts.load('400 72px HomeTitle'),
@@ -1282,6 +1284,22 @@ void main(){
  window.addEventListener('popstate',route);
  window.addEventListener('resize',()=>{cancelZoom();resize();move(true)});
  window.AtlasDesktop={look:(g,l)=>{if(!paintLand)return null;if(g)paintLand.look.grade=g;if(l!=null)paintLand.look.lift=l;land();return paintLand.look},state:()=>({menu:mode,featured:primary?{film:current()?.f.id,land:primary}:null}),camera,
+  // The opening screen hands its stills to the Earth: each film asked for lands on its own land where that land is in view,
+  // as a small still over its name, and the answer says where on the page it stands. The rest fade where they are.
+  seat:list=>{
+   const box=map.getBoundingClientRect(),taken=[];
+   return list.flatMap((s,i)=>{
+    const c=points.get(s.land);if(!c||d3.geoDistance([lon,lat],c)>=Math.PI/2*.94)return [];
+    const [x,y]=proj(c);
+    if(x<20||x>2*cx-20||y<(narrow?60:120)||y>2*cy-20||Math.hypot(x-cx,y-cy)>rest()-24)return [];
+    const ratio=s.w&&s.h?s.w/s.h:16/9,w=Math.round(Math.min(112,84*ratio)*scale),h=Math.round(w/ratio);
+    const left=box.left+x*scale-w/2,top=box.top+y*scale-h-10*scale;
+    if(taken.some(q=>q[0]<left+w&&left<q[0]+q[2]&&q[1]<top+h&&top<q[1]+q[3]))return [];
+    taken.push([left,top,w,h]);
+    return [{i,x:left,y:top,w,h}];
+   });
+  },
+  seatDone:()=>{host.inert=false},
   thumbs:()=>all('.labels img').length,openFilm:id=>navigate(url('film',id)),openMenu:m=>{navigate(url('menu',m));return true}};
  route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
  document.fonts.ready.then(layout);

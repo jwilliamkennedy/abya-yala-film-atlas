@@ -17,7 +17,7 @@
   explicit=previous?.getState()?.atlasGlobePath===location.pathname;
  }
  if(explicit&&!history.state?.explicitGlobe)history.replaceState({...history.state,explicitGlobe:true},'');
- if(!window.AtlasRoute?.globe||explicit||/[?&](opening|guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
+ if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
  for(const [href,as] of [['assets/home-earth.webp','image'],['assets/home.css?v=26','style']]){
   const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link);
@@ -34,7 +34,7 @@ html[data-atlas-home] body.atlas-page{background:#f4f5f6!important}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:HomeTitle;src:url(assets/fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
 </style>
-<script id="opening-early">if(!document.documentElement.dataset.atlasHome)(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>
+<script id="opening-early">(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q),s=null;if(!f){if(/[?&](film|land|maker|at|menu|open|q|themes?|trace|period)=/.test(q)||location.hash.length>1||navigator.webdriver)return;try{s=localStorage.getItem('atlas-opening-seen')}catch(e){}if(s)return;}d.setAttribute('data-opening','on');})();</script>
 <script id="theme-early">(function(){var t=null;try{t=localStorage.getItem('atlas-reading-theme')}catch(e){}document.documentElement.setAttribute('data-reading-theme',t==='night'?'night':'paper')})()</script>
 <link rel="stylesheet" href="assets/site-menu.css?v=21">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=42">
@@ -123,10 +123,10 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=29"></script>
+<script defer src="assets/home.js?v=30"></script>
 <script defer src="assets/globe.js?v=142-atlas"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
-<script defer src="assets/opening.js?v=4-flight"></script>
+<script defer src="assets/opening.js?v=5-home"></script>
 <script defer src="assets/atlas-new.js?v=1"></script>
 <script defer src="assets/globe-locator.js?v=1"></script>
 </head>
