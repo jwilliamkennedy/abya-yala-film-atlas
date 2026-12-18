@@ -329,3 +329,11 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .cited{grid-template-columns:1fr auto auto}
 .cited .remove[hidden]+.remove{grid-column:3}
 .scope .view-index{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.drawer form .shared-themes{margin:4px 0 0;padding:0;border:0;min-width:0}
+.drawer form .shared-themes legend,.drawer form .own-link{padding:0;font-size:15px;color:var(--grey)}
+.drawer form .own-link input{display:block;font-size:17px;color:#1c2940}
+.drawer form .shared-themes button{margin:6px 6px 0 0;padding:7px 11px;border:1px solid #1c294060;border-radius:3px;font-size:16px;min-height:40px;max-width:100%;overflow-wrap:anywhere}
+.drawer form .shared-themes button[aria-pressed=true]{color:#fff;background:#1c2940}
+.drawer form .shared-themes button[aria-pressed=true]::before{content:"✓ "}
+.drawer form .shared-themes button:focus-visible{outline:2px solid #94600b;outline-offset:2px}

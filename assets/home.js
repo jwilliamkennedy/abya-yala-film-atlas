@@ -56,6 +56,12 @@ const ui={
  'Move the globe':['Mover el globo','Mover o globo','Déplacer le globe'],
  'Draw again':['Trazar de nuevo','Traçar de novo','Tracer à nouveau'],
  'Your line crossed no films.':['Tu línea no cruzó ninguna película.','Sua linha não cruzou nenhum filme.','Votre ligne n’a croisé aucun film.'],
+ 'Shared themes':['Temas en común','Temas em comum','Thèmes communs'],
+ 'Your connection':['Tu conexión','Sua conexão','Votre lien'],
+ 'No shared themes listed.':['No hay temas en común registrados.','Não há temas em comum registrados.','Aucun thème commun répertorié.'],
+ 'Choose a theme or describe the connection.':['Elige un tema o describe la conexión.','Escolha um tema ou descreva a conexão.','Choisissez un thème ou décrivez le lien.'],
+ 'Shorten the connection to 180 characters.':['Reduce la conexión a 180 caracteres.','Reduza a conexão a 180 caracteres.','Limitez le lien à 180 caractères.'],
+ 'Could not add connection.':['No se pudo añadir la conexión.','Não foi possível adicionar a conexão.','Impossible d’ajouter le lien.'],
  'Say how they meet':['Di cómo se encuentran','Diga como se encontram','Dites comment ils se rencontrent'],
  'Cite and connect in this order':['Citar y conectar en este orden','Citar e conectar nesta ordem','Citer et connecter dans cet ordre'],
  'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
@@ -1121,12 +1127,40 @@ void main(){
    const form=make('form'),label=make('input');label.placeholder=t('Connection');label.maxLength=200;label.setAttribute('aria-label',t('Connection'));
    const pick=i=>{const s=make('select');s.setAttribute('aria-label',t('Films')+' '+(i+1));for(const f of items)s.add(new Option(f.title,f.id));s.selectedIndex=i;return s};
    const a=pick(items.length-2),b=pick(items.length-1),save=make('button',t('Connect')+' →'),msg=make('small');
-   form.append(a,b,label,save,msg);drawer.append(form);
-   // A reason is not asked for at first: the themes two films share stand in for it.
-   const shared=()=>{const x=byID.get(a.value),y=byID.get(b.value);return x&&y&&x!==y?shares(x,y):[]};
-   const hint=()=>{const s=shared();label.placeholder=s.length?'shares '+s.join(' · '):t('Say how they meet')};
-   a.onchange=b.onchange=hint;hint();
-   form.onsubmit=e=>{e.preventDefault();const s=shared(),reason=label.value.trim()||(s.length?'shares '+s.join(' · '):'');if(!reason||!editor.globeConnect(a.value,b.value,reason)){msg.textContent=t(a.value===b.value?'Choose two different films.':'Say how they meet.');return}note='';refresh()};
+   const group=make('fieldset'),own=make('label',t('Your connection'));
+   group.className='shared-themes';own.className='own-link';
+   label.placeholder=t('Say how they meet');label.removeAttribute('aria-label');own.append(label);
+   msg.setAttribute('role','status');
+   form.append(a,b,group,own,save,msg);drawer.append(form);
+   const chosen=new Set();
+   function updateThemes(){
+    chosen.clear();msg.textContent='';group.replaceChildren();
+    const x=byID.get(a.value),y=byID.get(b.value);
+    group.hidden=!x||!y||x===y;
+    if(group.hidden){msg.textContent=t('Choose two different films.');return}
+    const themes=[...new Set(shares(x,y))];
+    group.append(make('legend',t(themes.length?'Shared themes':'No shared themes listed.')));
+    for(const theme of themes){
+     const chip=button(theme,()=>{
+      if(chosen.has(theme))chosen.delete(theme);else chosen.add(theme);
+      chip.setAttribute('aria-pressed',String(chosen.has(theme)));msg.textContent='';
+     });
+     chip.setAttribute('aria-pressed','false');group.append(chip);
+    }
+   }
+   a.onchange=b.onchange=updateThemes;updateThemes();
+   label.oninput=()=>{msg.textContent=''};
+   form.onsubmit=e=>{
+    e.preventDefault();
+    if(a.value===b.value){msg.textContent=t('Choose two different films.');return}
+    const tags=chosen.size?t('Shared themes')+' · '+[...chosen].join(' · '):'';
+    const reason=[tags,label.value.trim()].filter(Boolean).join(' — ');
+    if(!reason){msg.textContent=t(group.querySelector('button')?'Choose a theme or describe the connection.':'Say how they meet.');label.focus();return}
+    // Match the collection store's limit before it can truncate a visitor's words.
+    if(reason.length>180){msg.textContent=t('Shorten the connection to 180 characters.');return}
+    if(!editor.globeConnect(a.value,b.value,reason)){msg.textContent=t('Could not add connection.');return}
+    note='';refresh();
+   };
   }
   for(const edge of c.links){
    const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b)continue;
