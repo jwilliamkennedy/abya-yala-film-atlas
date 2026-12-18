@@ -218,7 +218,7 @@ const T=[
 ['Native Land Digital / MapMaker references, not definitive boundaries.','Referencias de Native Land Digital / MapMaker, no límites definitivos.','Referências de Native Land Digital / MapMaker, não limites definitivos.','Références de Native Land Digital / MapMaker, et non des frontières définitives.'],
 ['Native Land overlay','Capa de Native Land','Camada Native Land','Superposition Native Land'],['Basemap','Mapa base','Mapa base','Fond de carte'],
 ['Outline every territory','Delinear todos los territorios','Contornar todos os territórios','Tracer tous les territoires'],
-['Index ↓','Índice ↓','Índice ↓','Index ↓'],['Whole world','Todo el mundo','Mundo inteiro','Monde entier'],['Map key','Leyenda','Legenda','Légende'],
+['Index ↓','Índice ↓','Índice ↓','Index ↓'],['Index','Índice','Índice','Index'],['Genres','Géneros','Gêneros','Genres'],['Whole world','Todo el mundo','Mundo inteiro','Monde entier'],['Map key','Leyenda','Legenda','Légende'],
 ['Land names.','Nombres de tierras.','Nomes das terras.','Noms des territoires.'],
 ['Larger names have more linked filmmakers. Indigenous scripts are kept. Point to preview; select to open.','Los nombres más grandes tienen más cineastas vinculados. Se conservan las escrituras indígenas. Apunta para ver una vista previa; selecciona para abrir.','Nomes maiores têm mais cineastas vinculados. As escritas indígenas são mantidas. Aponte para pré-visualizar; selecione para abrir.','Les noms plus grands ont plus de cinéastes liés. Les écritures autochtones sont conservées. Survolez pour un aperçu; sélectionnez pour ouvrir.'],
 ['Territory.','Territorio.','Território.','Territoire.'],
