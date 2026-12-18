@@ -125,7 +125,7 @@ body = (
     f'<div class="facet-index">{strip_key}<section><h2>Form</h2><ul>{FORMS}</ul><p class="ix-none">{fmt(NO_FORM)} films have no form recorded yet.</p></section>'
     f'<section><h2>Length</h2><ul>{LENGTHS}</ul><p class="ix-none">{fmt(NO_LENGTH)} films have no length recorded yet.</p></section></div></section>'
     f'<section class="ix" id="timeline"><h2>Timeline</h2><p class="ix-lead">Films by decade. Each opens that decade on <a href="timeline.html">the Timeline page</a>.</p>'
-    f'<div class="facet-index"><section><ul>{DECADES}</ul>'
+    f'<div class="facet-index"><section><h2>Decades</h2><ul>{DECADES}</ul>'
     + (f'<p class="ix-none">{undated.group(1)} films have no year recorded yet.</p>' if undated else '') + '</section></div></section>'
 )
 
