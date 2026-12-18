@@ -332,7 +332,7 @@ void main(){
  });
  const drawer=$('.drawer'),article=$('article'),base=new URL('./',location.href);
  let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false;
- let lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
+ let narrow=false,lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
  let seek='',task='',picked=[],family='',trail=null,crossed=[],roam=false,armed=false,inking=null,playAt=0,playFilm=null,note='';
@@ -394,7 +394,7 @@ void main(){
    const fs=groups.get(p.id);
    if(!fs?.length||d3.geoDistance([lon,lat],p.coord)>=Math.PI/2)continue;
    const [x,y]=proj(p.coord);
-   if(x<7||x>2*cx-7||y<47||y>2*cy-7)continue;
+   if(x<7||x>2*cx-7||y<(narrow?7:47)||y>2*cy-7)continue;
    if(r>rest()*1.02&&Math.hypot(x-cx,y-cy)>rest()-12)continue;
    const active=p.id===primary,mine=connected?citedGroups.get(p.id):null;
    const f=active?(task==='play'&&playFilm?playFilm:current()?.f):mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
@@ -405,12 +405,12 @@ void main(){
    list.push({p,x,y,active,f,media,priority,mine:!!mine});
   }
   const crowd=connected&&citedGroups.size>12;
-  const maxPhotos=connected?(crowd?8:28):Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
+  const maxPhotos=narrow?(connected?6:Math.min(4,Math.floor(2*Math.min(rad,2.3)))):connected?(crowd?8:28):Math.min(full?14:8,Math.floor((full?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
-  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>44&&b<cy*2-5&&!(l<253&&t<76)&&!(l<413&&b>cy*2-72);
+  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow?4:44)&&b<cy*2-5&&!(narrow?l<178&&t<58:l<253&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<413&&b>cy*2-72);
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority);
   else list.sort((a,b)=>Number(b.active)-Number(a.active));
   const photoMode=zoomed||connected||!!term||full||!!searchText;
@@ -422,7 +422,7 @@ void main(){
     f=best(alternatives)||f;media=imageFor(f);
     if(pictured.has(media))media='';
    }
-   if(kept.size>=(full?78:44)*Math.min(rad,2.3))break;
+   if(kept.size>=(full?78:narrow?18:44)*Math.min(rad,2.3))break;
    const large=active&&!!still.getAttribute('src');
    const pin=active||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
@@ -430,8 +430,8 @@ void main(){
    const w=p.caption.offsetWidth,h=p.caption.offsetHeight;
    let photo=!!(pin&&media&&!large&&photoMode&&count<maxPhotos);
    const low=y+h+13>cy*2-4;
-   const wide=large?70:56,ph=large?79:63;
-   const above=y-ph-13>46;
+   const wide=large?(narrow?52:70):(narrow?40:56),ph=large?(narrow?58:79):(narrow?45:63);
+   const above=y-ph-13>(narrow?6:46);
    const top=above?y-ph-13-(low?h+10:0):y+h+15;
    const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
    const box=[px-wide,top,px+wide,top+ph];
@@ -477,7 +477,7 @@ void main(){
   }  paintTrail();
  }
  // The Earth's outline at rest. Closer in, the land grows inside this same circle.
- const rest=()=>full?Math.min(614,cy-12):458;
+ const rest=()=>narrow?Math.min(cx,cy)-6:full?Math.min(614,cy-12):458;
  const radius=()=>rest()*rad;
  // Past this radius the whole map lies well inside the disc, and the sphere's
  // element (water, wash) is held to the map's box so that it stops growing.
@@ -518,6 +518,14 @@ void main(){
   ctx.globalCompositeOperation='source-over';
  }
  function resize(){
+  narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);
+  if(narrow){
+   full=false;scale=1;frame.style.zoom='';frame.style.marginTop='';frame.style.height='';frame.style.removeProperty('--extra');frame.classList.remove('full');
+   mapW=map.clientWidth;mapH=map.clientHeight;cx=mapW/2;cy=mapH/2;
+   frame.style.setProperty('--mh',mapH+'px');
+   map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',rest()+'px');
+   return;
+  }
   const top=$('.bar').getBoundingClientRect().height;
   scale=Math.min(host.clientWidth/1440,Math.max(.78,(host.clientHeight-top)/804));
   frame.style.zoom=scale;
@@ -674,7 +682,7 @@ void main(){
  function fit(id,force=false){
   const point=points.get(id);if(!point)return;
   const [x,y]=proj(point);
-  if(force||d3.geoDistance([lon,lat],point)>1.52||x<95||x>cx*2-95||y<140||y>cy*2-66){
+  if(force||d3.geoDistance([lon,lat],point)>1.52||x<(narrow?56:95)||x>cx*2-(narrow?56:95)||y<(narrow?86:140)||y>cy*2-(narrow?52:66)){
    [lon,lat]=point;
    if(force)rad=Math.max(1.42,rad);
    draw();
@@ -1102,7 +1110,8 @@ void main(){
   for(const key of [...params.keys()])if(!['menu','film','land','maker','theme','themes','q','by','map','open','language','period','form','length'].includes(key))params.delete(key);
   if(location.href!==base.href+(params.size?'?'+params:''))history.replaceState(history.state,'',base.href+(params.size?'?'+params:''));
   mode=params.get('menu')||(params.has('q')?'find':'');
-  full=params.get('map')==='full'&&!mode;
+  narrow=host.clientWidth<=900;
+  full=params.get('map')==='full'&&!mode&&!narrow;
   searchTab=['Films','Filmmakers','Lands'].includes(params.get('by'))?params.get('by'):'Films';
   searchText=params.get('q')||'';detail=params.get('open')==='film'||params.get('open')==='play';
   const fid=params.get('film'),mid=params.get('maker'),rawLand=params.get('land'),lid=AtlasCatalogue.landById(rawLand)?.id||rawLand;
@@ -1157,6 +1166,7 @@ void main(){
    else drawer.append(make('h2',t('No matches')),button('← Atlas',()=>navigate('')));
   }
   layout();schedule();
+  if(narrow&&mode)host.scrollTo({top:Math.max(0,mapH*.55)});
 
   remember();
  }
