@@ -21,6 +21,7 @@ const lookup={
 };
 const ui={
  Undo:['Deshacer','Desfazer','Annuler'],Removed:['Se quitó','Removido','Retiré'],Restored:['Se restauró','Restaurado','Rétabli'],
+ 'Swipe to browse. Hold and drag to reorder.':['Desliza para explorar. Mantén pulsado y arrastra para reordenar.','Deslize para explorar. Pressione e arraste para reordenar.','Balayez pour parcourir. Maintenez et faites glisser pour réorganiser.'],
  'Drag to reorder':['Arrastra para reordenar','Arraste para reordenar','Faire glisser pour réorganiser'],
  Program:['Programa','Programa','Programme'],Globe:['Globo','Globo','Globe'],
  'Choose a name on the globe to add films.':['Elige un nombre en el globo para añadir películas.','Escolha um nome no globo para adicionar filmes.','Choisissez un nom sur le globe pour ajouter des films.'],
@@ -506,6 +507,17 @@ void main(){
   composer.scrollTop=0;panelName.focus({preventScroll:true});
  }
  summary.onclick=()=>composer.hidden?openEditor(true):exitEditor();
+ // The first tap after a touch reorder can end without a browser-generated click.
+ // Activate once on a stationary tap. Leave panning, zooming and keyboard clicks alone.
+ let ribbonTouch=null;
+ summary.ontouchstart=e=>{ribbonTouch=e.touches.length===1?e.touches[0]:null};
+ summary.ontouchcancel=()=>{ribbonTouch=null};
+ summary.addEventListener('touchend',e=>{
+  const start=ribbonTouch,end=e.changedTouches[0];ribbonTouch=null;
+  if(!start||!end||start.identifier!==end.identifier||e.touches.length||!e.cancelable||summary.disabled)return;
+  if(Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>8)return;
+  e.preventDefault();summary.click();
+ },{passive:false});
  function followHistory(){
   if(originPage&&mode==='collection'){
    if(location.href===originPage){
@@ -567,12 +579,22 @@ void main(){
   grip.onpointerdown=e=>{
    if(e.button!==0||orderDrag)return;
    e.preventDefault();grip.setPointerCapture(e.pointerId);
-   orderDrag={pointer:e.pointerId,start:e.clientX,offset:strip.scrollLeft,tile};
+   // A swipe through a long program must never change its viewing order.
+   const swipe=e.pointerType==='touch';
+   const d=orderDrag={pointer:e.pointerId,start:e.clientX,offset:strip.scrollLeft,tile,swipe};
+   if(swipe)d.hold=setTimeout(()=>{
+    if(orderDrag!==d||d.browsing)return;
+    d.swipe=false;tile.classList.add('held');
+   },320);
   };
   grip.onpointermove=e=>{
    const d=orderDrag;
    if(!d||d.pointer!==e.pointerId||d.tile!==tile)return;
-   if(!d.active&&Math.abs(e.clientX-d.start)<5)return;
+   if(!d.active&&!d.browsing&&Math.abs(e.clientX-d.start)<5)return;
+   if(d.swipe){
+    clearTimeout(d.hold);d.browsing=true;
+    strip.scrollLeft=d.offset+d.start-e.clientX;return;
+   }
    d.active=true;tile.classList.add('moving');
    const rect=strip.getBoundingClientRect();
    if(e.clientX<rect.left+22)strip.scrollLeft-=14;
@@ -589,7 +611,7 @@ void main(){
   grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{
    const d=orderDrag;
    if(!d||d.pointer!==e.pointerId||d.tile!==tile)return;
-   orderDrag=null;tile.style.transform='';tile.classList.remove('moving');d.target?.classList.remove('drop');
+   clearTimeout(d.hold);orderDrag=null;tile.style.transform='';tile.classList.remove('moving','held');d.target?.classList.remove('drop');
    if(e.type==='pointerup'&&d.active)moveFilm(id,d.target?.dataset.id);
   };
  }
@@ -617,7 +639,7 @@ void main(){
    tile.className='program-tile';tile.dataset.id=f.id;
    art.className='tile-art';name.className='tile-title';grip.className='reorder';grip.type='button';
    thumbnail(art,f);art.append(make('small',String(i+1)));
-   grip.title=f.title+' · '+t('Drag to reorder');
+   grip.title=f.title+' · '+t(narrow?'Swipe to browse. Hold and drag to reorder.':'Drag to reorder');
    grip.setAttribute('aria-label',grip.title);grip.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
    grip.append(art);
    if(items.length>1&&members.has(f.id))reorderControls(tile,grip,f.id);
@@ -1588,6 +1610,7 @@ void main(){
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
   if(items.length){
    drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
+   if(items.length>1)drawer.append(Object.assign(make('p',t('Swipe to browse. Hold and drag to reorder.')),{className:'note phone-hint'}));
    const list=make('div');list.className='results';drawer.append(list);
    for(const f of items){
     const id=c.pins[f.id]||refs(f)[0]?.id,line=make('div');line.className='cited';

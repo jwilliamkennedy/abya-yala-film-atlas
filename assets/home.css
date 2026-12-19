@@ -392,10 +392,11 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .undo-film{padding:4px 0;color:#82520e}
 .program-strip{position:relative;flex:1;min-width:0;display:flex;gap:12px;padding:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#1c294045 transparent}
 .program-tile{position:relative;width:105px;flex:none;user-select:none}
+.program-tile.held .tile-art{outline:2px solid #b9770e;outline-offset:1px}
 .program-tile.moving{z-index:2;opacity:.85}
 .program-tile.drop .tile-art{outline:2px solid #b9770e}
 .reorder,.tile-art{width:100%;display:block;position:relative}
-.reorder{touch-action:none;cursor:grab}
+.reorder{touch-action:none;-webkit-touch-callout:none;cursor:grab}
 .reorder:active{cursor:grabbing}
 .reorder:disabled{opacity:1}
 .reorder:focus-visible{outline-offset:1px}
@@ -448,7 +449,9 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
  .program-tile{width:82px}
  .tile-art{height:40px}
  .tile-title{font-size:12px;margin-top:2px}
- .tile-remove{height:32px;width:32px}
+ .tile-remove{height:34px;width:34px}
+ .program-dock button:not(.reorder),.land-film,.pair-editor button{touch-action:manipulation}
+ .clear-program,.program-link{min-width:44px;text-align:left}
  .pair-summary,.pair-summary:disabled{width:44px;height:44px;display:grid;place-items:center;grid-template-columns:1fr;gap:0;padding:0;border:0}
  .pair-summary :is(span:first-child,strong){display:none}
  .pair-summary .ribbon-action{grid-area:1/1}
@@ -464,7 +467,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
  :host([program=empty]) .program-dock{grid-area:1/2;align-self:center;display:block;padding:0;border:0;box-shadow:none}
  :host([program=empty]) :is(.program-strip,.pair-summary,.program-link){display:none}
  :host([program=empty]) .program-actions{flex-direction:column;gap:0}
- :host([program=empty]) .program-actions button{min-height:28px}
+ :host([program=empty]) .program-actions button{min-height:28px;text-align:center;min-width:0}
  :host([program=empty]) .program-feedback{grid-column:1/-1}
  .pair-body{width:min(100% - 36px,600px);padding:12px 0 24px}
  .pair-head{margin:10px 0 18px;gap:10px}
