@@ -275,23 +275,25 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 /* ---- Phone and narrow windows: the bar, the round Earth, then the film beneath it. ---- */
 .popup a.phone{display:none}
 @media(max-width:900px){
- :host{--mast-size:58px}
- .bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:clamp(9px,10vw - 23px,16px);height:58px;padding:0 clamp(10px,8vw - 15px,16px);background:#f4f5f6;border-bottom:1px solid #1c294014}
- .bar .wordmark{margin-right:auto;font:500 clamp(16px,5.15vw,21px)/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+ /* The header and filmstrip stay in the viewport. Only the middle row scrolls. */
+ :host,:host([program]){--mast-size:58px;display:grid;grid-template:var(--mast-size) minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden;bottom:auto;height:100%;height:100dvh}
+ .bar{position:relative;grid-area:1/1;z-index:6;display:flex;align-items:center;gap:clamp(9px,10vw - 23px,16px);height:58px;padding:0 clamp(10px,8vw - 15px,16px);background:#f4f5f6;border-bottom:1px solid #1c294014}
+ .bar .wordmark{display:flex;align-items:center;gap:6px;margin-right:auto;font:500 clamp(16px,4.85vw,21px)/1 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+ .bar .brand-mark{flex:none}
  .bar nav{display:none}
  .bar .search svg{width:21px;height:21px}
  .bar .lang{position:relative;flex:0 0 32px;white-space:nowrap;font-size:14px}
  .bar .lang select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
  .bar .menu{display:flex;align-items:center;height:44px}
  .bar .menu svg{width:30px;height:19px}
- #pages{position:fixed;inset:62px 10px auto auto;left:auto;z-index:7;display:flex;flex-direction:column;width:min(290px,calc(100vw - 20px));max-height:calc(100vh - 76px);padding:10px 20px;overflow:auto}
+ #pages{position:fixed;inset:62px 10px auto auto;left:auto;z-index:7;display:flex;flex-direction:column;width:min(290px,calc(100vw - 20px));max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);padding:10px 20px;overflow:auto}
  #pages a{display:block;padding:8px 0}
  #pages a.phone{order:-1}
  #pages a.phone:last-of-type{margin-bottom:9px;padding-bottom:16px;border-bottom:1px solid #1c294026}
  #pages a[href="?map=full"]{display:none}
  #pages a:is(:nth-of-type(3),:nth-of-type(7)){margin-top:9px;padding-top:16px;border-top:1px solid #1c294026}
 }
-.frame.narrow{width:auto;height:auto;margin:0;overflow:visible}
+.frame.narrow{grid-area:2/1;min-width:0;min-height:0;width:auto;height:auto;margin:0;overflow:auto;overscroll-behavior-y:contain}
 .frame.narrow .map{position:relative;inset:auto;width:100%;height:min(104vw,560px);-webkit-mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-over;mask-composite:add}
 .frame.narrow .filter{left:12px;top:10px;height:40px;font-size:14px}
 .frame.narrow #families{left:12px;top:56px;width:min(320px,calc(100% - 24px));max-height:70vh}
@@ -364,14 +366,19 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .land-grid .land-film:hover{text-decoration:none}
 .land-film[aria-pressed=false]:hover strong{text-decoration:underline;text-underline-offset:3px}
 .frame.narrow .gallery-globe{display:block}
-.frame.narrow .gallery-head{top:58px}
+.phone-hint{display:none}
+.frame.narrow .phone-hint{display:block;margin:0 0 10px}
+@media(max-height:520px){
+ .frame.narrow .map{height:min(104vw,clamp(180px,54dvh,280px));clip-path:circle(var(--gr,100px) at 50% 50%)}
+ .frame.narrow .controls,.frame.narrow.small:not(.full) .controls{gap:10px}
+}
 .frame.narrow .land-gallery{overscroll-behavior:auto}
 .frame.narrow .land-film strong{font-size:18px}
-.frame.narrow .land-film{scroll-margin-top:110px}
+.frame.narrow .land-film{scroll-margin-top:50px}
 
 /* The same program remains in reach above and below the mobile breakpoint. */
 :host{--dock-height:104px}
-:host([program]){bottom:var(--dock-height)}
+@media(min-width:901px){:host([program]){bottom:var(--dock-height)}}
 .frame.connect .ties .sequence-line{stroke:#ffda93;stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #182135)}
 .frame.connect .ties .connection-line{stroke:#edac45;stroke-width:2.2}
 .frame.connect .labels .in-program span{color:#ffe2aa}
@@ -432,22 +439,33 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .program-feedback:empty{display:none}
 .program-feedback.quiet{clip-path:inset(50%);height:1px;width:1px;padding:0}
 @media(max-width:900px){
- :host{--dock-height:calc(118px + env(safe-area-inset-bottom))}
- .program-dock{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:66px 42px;align-content:center;gap:0 10px;padding:4px 12px calc(4px + env(safe-area-inset-bottom))}
- :host([program=single]){--dock-height:calc(76px + env(safe-area-inset-bottom))}
+ .drawer.pair-editor{position:relative;grid-area:2/1;inset:auto;min-width:0;min-height:0}
+ .program-feedback{position:relative;grid-area:2/1;align-self:end;justify-self:start;inset:auto;margin:8px 12px}
+ .program-dock{position:relative;grid-area:3/1;inset:auto;min-width:0;height:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:8px;padding:3px 10px calc(3px + env(safe-area-inset-bottom))}
  .program-strip{gap:8px;scrollbar-width:none}
  .program-info small{display:none}
  .program-link{font-size:16px}
- .program-tile{width:85px}
- .tile-art{height:42px}
+ .program-tile{width:82px}
+ .tile-art{height:40px}
  .tile-title{font-size:12px;margin-top:2px}
- .tile-remove{height:29px;width:29px}
- .pair-summary{grid-column:1 / -1;width:100%;padding:3px 0 0;border:0;border-top:1px solid #1c294024;row-gap:0}
- .pair-summary span:first-child{font-size:12px}
- .pair-summary strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
- .pair-summary:disabled{grid-column:3;grid-row:1}
- .program-dock:has(.pair-summary:disabled){grid-template-columns:auto minmax(0,1fr) 40px;grid-template-rows:66px}
- .pair-summary .ribbon-action{width:42px;height:40px}
+ .tile-remove{height:32px;width:32px}
+ .pair-summary,.pair-summary:disabled{width:44px;height:44px;display:grid;place-items:center;grid-template-columns:1fr;gap:0;padding:0;border:0}
+ .pair-summary :is(span:first-child,strong){display:none}
+ .pair-summary .ribbon-action{grid-area:1/1}
+ /* In an empty program the existing header fits the actions, with no overlay on the map or gallery. */
+ :host([program=empty]){grid-template-columns:minmax(0,1fr) repeat(4,auto);column-gap:clamp(8px,2.5vw,16px)}
+ :host([program=empty]) .bar{display:contents}
+ :host([program=empty]) .bar .wordmark{grid-area:1/1;margin-left:12px;font-size:clamp(16px,4.1vw,21px)}
+ :host([program=empty]) .bar .search{grid-area:1/3}
+ :host([program=empty]) .bar .lang{grid-area:1/4}
+ :host([program=empty]) .bar .menu{grid-area:1/5;margin-right:12px}
+ :host([program=empty]) .bar>*{align-self:center}
+ :host([program=empty]) .frame{grid-column:1/-1;border-top:1px solid #1c294014}
+ :host([program=empty]) .program-dock{grid-area:1/2;align-self:center;display:block;padding:0;border:0;box-shadow:none}
+ :host([program=empty]) :is(.program-strip,.pair-summary,.program-link){display:none}
+ :host([program=empty]) .program-actions{flex-direction:column;gap:0}
+ :host([program=empty]) .program-actions button{min-height:28px}
+ :host([program=empty]) .program-feedback{grid-column:1/-1}
  .pair-body{width:min(100% - 36px,600px);padding:12px 0 24px}
  .pair-head{margin:10px 0 18px;gap:10px}
  .pair-head h1{font-size:clamp(28px,7vw,38px)}

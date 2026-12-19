@@ -10,17 +10,42 @@ READY = """window.AtlasGlobe?.active && document.documentElement.dataset.globeEn
 && AtlasGlobe.discovery.publication==='ready' && AtlasGlobe.focus.settled"""
 STALE = "?constellate=1&globe=1&weave=61b22ae4-4801-4379-a456-62c23b984561#view=filmmakers&browse=1"
 
+async def check_phone(home, *, empty=False, editor=False):
+    """Keep the header and filmstrip in the viewport, even after rotation."""
+    for width, height in ((320,568),(844,390),(390,844)):
+        await home.page.set_viewport_size({"width":width,"height":height})
+        await home.locator(".frame.narrow").wait_for(state="attached")
+        boxes = await home.evaluate("""host => {
+            const box = s => host.shadowRoot.querySelector(s).getBoundingClientRect().toJSON()
+            return [host.getBoundingClientRect().toJSON(),box('.bar .menu'),
+                    box(host.hasAttribute('connecting') ? '.pair-editor' : '.frame'),
+                    box('.program-dock'),box('.clear-program')]
+        }""")
+        root, menu, content, dock, clear = boxes
+        assert root["bottom"] == height and content["top"] >= menu["bottom"], boxes
+        assert 0 <= clear["left"] < clear["right"] <= width and 0 <= clear["top"] < clear["bottom"] <= height, boxes
+        if empty:
+            assert content["bottom"] == height and dock["bottom"] <= content["top"], boxes
+        else:
+            assert content["bottom"] == dock["top"] and dock["bottom"] == height, boxes
+            assert dock["height"] <= 80 and await home.locator(".pair-summary").is_visible()
+        assert (await home.locator(".pair-editor").is_visible()) == editor
+    await home.page.set_viewport_size({"width":1440,"height":900})
+    await home.locator(".frame.narrow").wait_for(state="detached")
+
 async def check_connect(home):
     """Cover the same-land case, a second pin, and the always available Clear control."""
     clear = home.locator(".clear-program")
     assert await clear.is_visible() and await clear.is_disabled()
     ribbon = home.locator(".pair-summary")
     assert await ribbon.is_disabled()
+    await check_phone(home, empty=True)
     # Two distinct films at the Tsotsil pin still have a viewing order.
     await home.locator('.labels [data-land="LAND-36628"] span').click()
     cards = home.locator(".land-film")
     await cards.nth(0).click()
     await cards.nth(1).click()
+    await check_phone(home)
     paths = home.locator(".sequence-line")
     assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
     await home.locator('.labels [data-land="LAND-35947"] span').click()
@@ -34,6 +59,7 @@ async def check_connect(home):
     assert await home.locator(".drawer form").count() == 0
     await ribbon.click()
     editor = home.locator(".pair-editor")
+    await check_phone(home, editor=True)
     await editor.locator("textarea").fill("Test connection")
     await editor.locator(".pair-back").click()
     await home.page.wait_for_url(BASE+"?menu=collection")

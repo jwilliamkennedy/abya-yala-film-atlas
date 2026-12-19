@@ -170,7 +170,9 @@ window.mountAtlasHome=async function(earth){
  // Both renderers paint the visible map alone, on every frame.
  // Moving and resting use the same picture, and its size does not grow with the zoom.
  function landPainter(canvas,cpu=false){
-  const gl=!cpu&&canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+  // WebKit can clear the phone's land layer between a draw and compositing the map.
+  const gl=!cpu&&canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,
+   preserveDrawingBuffer:matchMedia('(max-width:900px)').matches});
   if(!gl&&!cpu)return null;
   // The coastline travels in the picture's alpha, so no frame clips a polygon.
   const w=4096,h=2048,src=make('canvas');src.width=w;src.height=h;const sc=src.getContext('2d');
@@ -536,7 +538,7 @@ void main(){
   markGallery();
   const heading=drawer.querySelector('h2')||drawer;
   heading.tabIndex=-1;heading.focus({preventScroll:true});
-  if(narrow)host.scrollTop=Math.max(0,mapH-40);
+  if(narrow)frame.scrollTop=Math.max(0,mapH-40);
  }
  // Only the immediately preceding removal can be undone. The editor records
  // the whole transaction, including notes, thread order, pins and links.
@@ -600,7 +602,7 @@ void main(){
  }
  function renderStrip(items,thread){
   const changed=dock.hidden;
-  dock.hidden=false;host.setAttribute('program',items.length<2?'single':'multiple');
+  dock.hidden=false;host.setAttribute('program',items.length===0?'empty':items.length===1?'single':'multiple');
   clearButton.textContent=t('Clear');clearButton.disabled=!store.current().items.length&&!picked.length;
   dock.setAttribute('aria-label',t('Program'));
   programButton.textContent=t('Program')+' ('+items.length+')';
@@ -682,7 +684,7 @@ void main(){
   drawer.hidden=true;drawer.after(gallery);gallery.replaceChildren();gallery.scrollTop=0;
   const header=make('div'),title=theme?themeMenu(theme,next=>openGallery('',next)):make('h2');
   header.className='gallery-head';
-  header.append(button('↑ '+t('Globe'),()=>{host.scrollTop=0},'gallery-globe'),button('← '+t('Program'),returnToProgram,'gallery-program'));
+  header.append(button('↑ '+t('Globe'),()=>{frame.scrollTop=0},'gallery-globe'),button('← '+t('Program'),returnToProgram,'gallery-program'));
   if(!theme){title.tabIndex=-1;name(title,landName(id))}
   gallery.setAttribute('aria-label',theme||landName(id));
   const grid=make('div'),count=make('p');
@@ -734,7 +736,7 @@ void main(){
    n=0;cards.clear();grid.replaceChildren();appendBatch();
   }
   search.oninput=filterList;filterList();title.focus({preventScroll:true});
-  if(narrow)host.scrollTop=Math.max(0,mapH-Math.min(170,host.clientHeight*.19));
+  if(narrow)frame.scrollTop=Math.max(0,mapH-Math.min(160,frame.clientHeight*.19));
  }
  function marker(p,f,large){
   const el=p.el;
@@ -1562,7 +1564,7 @@ void main(){
   if(task==='draw'||task==='result'){lineTask();drawer.scrollTop=keep;return}
   if(task==='play'){program();return}
   head(t('Connect'),'×',back);
-  if(store.current().items.length)drawer.append(Object.assign(make('p',t('Choose a name on the globe to add films.')),{className:'land-hint'}));
+  drawer.append(Object.assign(make('p',t('Choose a name on the globe to add films.')),{className:store.current().items.length?'land-hint':'land-hint phone-hint'}));
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
   drawer.append(Object.assign(make('p',t('Add a film')),{className:'label'}));
   const find=make('input'),found=make('div');find.type='search';find.placeholder=t('Films')+', '+t('Filmmakers').toLowerCase();find.setAttribute('aria-label',t('Add a film'));find.value=seek;found.className='results';
@@ -1733,7 +1735,7 @@ void main(){
   $(mode==='collection'?'.bar nav a[href="?menu=collection"]':'.bar nav a[href="./"]').setAttribute('aria-current','page');
   const cam=history.state?.camera;[lon,lat]=cam?.center||[-92,13];rad=cam?.zoom||1;
   still.remove();still.removeAttribute('src');article.hidden=!!mode||full||!films.length;drawer.hidden=!mode&&!!films.length;
-  drawer.replaceChildren();drawer.scrollTop=article.scrollTop=host.scrollTop=0;
+  drawer.replaceChildren();drawer.scrollTop=article.scrollTop=frame.scrollTop=host.scrollTop=0;
   localize();popup();resize();draw();
   if(!mode&&current()){
    if(!initial&&primary)fit(primary,!cam||!!lid&&rad<1.15);
@@ -1754,7 +1756,7 @@ void main(){
     history.replaceState({...history.state,connectionPage:false},'',url);
    }
   }
-  if(narrow&&mode&&mode!=='collection')host.scrollTo({top:Math.max(0,mapH*.55)});
+  if(narrow&&mode&&mode!=='collection')frame.scrollTo({top:Math.max(0,mapH*.55)});
 
   remember();
  }
