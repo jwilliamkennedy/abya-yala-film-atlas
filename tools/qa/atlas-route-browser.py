@@ -14,6 +14,8 @@ async def check_connect(home):
     """Cover the same-land case, a second pin, and the always available Clear control."""
     clear = home.locator(".clear-program")
     assert await clear.is_visible() and await clear.is_disabled()
+    ribbon = home.locator(".pair-summary")
+    assert await ribbon.is_disabled()
     # Two distinct films at the Tsotsil pin still have a viewing order.
     await home.locator('.labels [data-land="LAND-36628"] span').click()
     cards = home.locator(".land-film")
@@ -28,6 +30,25 @@ async def check_connect(home):
     await home.locator(".ways .theme-select").select_option(index=1)
     assert 0 < await cards.count() <= 6
     assert await home.locator(".tray").count() == 0
+    # The bookmark page must leave this gallery intact and keep its draft.
+    assert await home.locator(".drawer form").count() == 0
+    await ribbon.click()
+    editor = home.locator(".pair-editor")
+    await editor.locator("textarea").fill("Test connection")
+    await editor.locator(".pair-back").click()
+    await home.page.wait_for_url(BASE+"?menu=collection")
+    assert await cards.first.is_visible()
+    await ribbon.click()
+    assert await editor.locator("textarea").input_value() == "Test connection"
+    await editor.locator(".pair-actions button").click()
+    await home.page.wait_for_url(BASE+"?menu=collection")
+    assert await home.locator(".pair-summary.linked").count() == 1
+    await ribbon.click()
+    assert "Test connection" in await editor.locator(".pair-recorded").inner_text()
+    await editor.locator(".pair-back").click()
+    await home.page.wait_for_url(BASE+"?menu=collection")
+    await home.locator(".program-link").click()
+    await home.locator(".tie .remove").click()
     await clear.click()
     await home.locator(".clear-dialog button").first.click()
     assert await paths.count() == 2
