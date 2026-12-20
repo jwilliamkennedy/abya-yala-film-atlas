@@ -185,7 +185,7 @@ write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list
 <div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false">Map views<small id="n-views"></small></button></div>
 <section id="p-films" role="tabpanel" aria-labelledby="t-films"><p class="who">Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.</p>
 <div class="actions"><button type="button" class="primary" id="copy">Copy as syllabus</button><button type="button" id="csv">Download CSV</button><button type="button" id="clear">Clear list</button></div>
-<p id="empty" class="who">Nothing here yet. Use “＋ Screening list” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
+<p id="empty" class="who">Nothing here yet. Use “Save” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
 </section>
 <section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="views-empty" class="who">No saved map views yet. On the map, choose Save view to keep a selection with its filters and map position.</p><ol class="tl" id="views"></ol></section>
 <script>(()=>{const $=s=>document.querySelector(s),S=()=>window.AtlasScreening;const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

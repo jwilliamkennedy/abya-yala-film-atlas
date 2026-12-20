@@ -34,9 +34,9 @@ const listNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.le
 /* ---------- the player ---------- */
 const frame=$('#now-frame');frame.referrerPolicy='strict-origin-when-cross-origin';
 const withAutoplay=u=>u+(u.includes('?')?'&':'?')+'autoplay=1';
-function play(f,{scroll=false,quiet=false,auto=false}={}){
+function play(f,{scroll=false,quiet=false,auto=false,walk=false}={}){
  syncGlobeReturn();
- const embed=playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;
+ const embed=playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(!walk)trailAdd(f.fid);trailPaint();
  const box=frame.parentElement,outside=$('#now-external'),link=$('#now-external-link');
  // Keep a single permanent provider link and switch its visibility only after its target is set.
  if(embed){const u=auto?withAutoplay(embed.embed):embed.embed;
@@ -80,6 +80,18 @@ function renderQueue(f){const q=$('#queue'),items=related(f);q.hidden=!items.len
   +`<span class="q-pic">${picture(g,false)}</span><span class="q-text"><span class="t">${esc(g.t)}${g.y?`<small>${g.y}</small>`:''}</span>`
   +`<span class="by">${esc(g.makers.map(m=>m.name+(m.people?` (${m.people})`:'')).join(', '))}</span></span></button></li>`).join('');
  watchImages($('#queue-list'));requestAnimationFrame(fitQueue);}
+/* Back and Forward (19 Dec 2026): the films played in this tab, in order, so a viewer can return to one and come forward again.
+   Kept for the tab only (sessionStorage); playing a new film from the middle drops the films that were ahead, as a browser does. */
+const trail={list:[],at:-1};
+try{const t=JSON.parse(sessionStorage.getItem('atlas-watch-trail')||'null');
+ if(t&&Array.isArray(t.list)){trail.list=t.list.filter(id=>data.some(f=>f.fid===id)).slice(-200);trail.at=Math.max(-1,Math.min(trail.list.length-1,Number(t.at)||0));}}catch(e){}
+function trailAdd(fid){if(trail.list[trail.at]===fid)return;trail.list=trail.list.slice(0,trail.at+1);trail.list.push(fid);
+ if(trail.list.length>200)trail.list=trail.list.slice(-200);trail.at=trail.list.length-1;try{sessionStorage.setItem('atlas-watch-trail',JSON.stringify(trail));}catch(e){}}
+function trailPaint(){const b=$('#trail-back'),f=$('#trail-fwd');if(b)b.disabled=trail.at<=0;if(f)f.disabled=trail.at>=trail.list.length-1;}
+function trailStep(d){const at=trail.at+d;if(at<0||at>=trail.list.length)return;const f=data.find(g=>g.fid===trail.list[at]);if(!f)return;
+ trail.at=at;try{sessionStorage.setItem('atlas-watch-trail',JSON.stringify(trail));}catch(e){}play(f,{auto:true,walk:true});}
+$('#trail-back').onclick=()=>trailStep(-1);$('#trail-fwd').onclick=()=>trailStep(1);
+$('#now-ribbon').onclick=()=>$('#now-scr').click();
 $('#next').onclick=()=>{const p=visible().filter(f=>playable(f)&&f.fid!==state.now);const all=p.length?p:data.filter(f=>playable(f)&&f.fid!==state.now);
  if(all.length)play(all[Math.floor(Math.random()*all.length)],{auto:true});};
 
@@ -120,7 +132,7 @@ function card(f){const l=playable(f),out=f.links[0];
   :`<a class="pic" href="${esc(out.url)}" target="_blank" rel="noopener" aria-label="${esc(f.t)}: opens on ${esc(host(out.url))}">${face}</a>`;
  const on=isSaved(f.fid);
  return `<li class="card${f.fid===state.now?' now':''}" data-fid="${esc(f.fid)}">${pic}`
-  +`<button type="button" class="save" data-card-save aria-pressed="${on}" aria-label="${on?'On your screening list':'Add to screening list'}: ${esc(f.t)}" title="${on?'On your screening list':'Add to screening list'}">${on?'✓':'＋'}</button>`
+  +`<button type="button" class="save" data-card-save aria-pressed="${on}" aria-label="${on?'Saved':'Save'}: ${esc(f.t)}" title="${on?'Saved':'Save'}">${on?'✓':'＋'}</button>`
   +`<div class="meta"><p class="t">${esc(f.t)}${f.y?`<small>${f.y}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
 // images: the atlas's own image of the film, else the video's own thumbnail; a typographic tile shows until one loads
 document.addEventListener('load',e=>{if(e.target.matches?.('.card img,.q-pic img'))e.target.classList.add('on');},true);
@@ -222,7 +234,8 @@ document.addEventListener('click',e=>{
  const qi=e.target.closest('[data-queue]');if(qi){const f=data.find(x=>x.fid===qi.dataset.queue);if(f)play(f,{auto:true});return;}
  const pic=e.target.closest('button.pic');if(pic){const f=data.find(x=>x.fid===pic.closest('.card').dataset.fid);if(f)play(f,{scroll:true,auto:true});}});
 window.addEventListener('screening-change',()=>{for(const b of document.querySelectorAll('[data-card-save]')){const on=isSaved(b.closest('.card').dataset.fid);
- b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓':'＋';const t=(on?'On your screening list':'Add to screening list');b.title=t;}});
+ b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓':'＋';const t=(on?'Saved':'Save');b.title=t;}
+ const r=$('#now-ribbon'),on=!!state.now&&isSaved(state.now);if(r){r.setAttribute('aria-pressed',String(on));r.title=on?'Saved':'Save';r.setAttribute('aria-label',r.title);}});
 
 /* on phones only the jump strip stays in view; the controls above it scroll away */
 const stick=()=>{const row=$('.tools-row'),small=matchMedia('(max-width:760px)').matches,d=document.documentElement.style;

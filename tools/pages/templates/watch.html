@@ -35,6 +35,21 @@ h1{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);margin:0;letter-spacing:-.01
 #now{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 26px;padding:18px var(--pad) 22px}
 .frame{position:relative;aspect-ratio:16/9;background:#0d1013;border-radius:8px;overflow:hidden}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Save as the gold ribbon at the player's upper right, as on the Atlas's still (19 Dec 2026); Back and Forward walk the films played. */
+#now .ribbon{position:absolute;top:0;right:4%;z-index:2;width:44px;height:52px;display:grid;justify-items:center;padding:0;border:0;background:none;cursor:pointer}
+#now .ribbon svg{width:36px;height:43px;fill:none;stroke:#e9b949;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#now .ribbon .rb-flag{fill:rgba(14,20,31,.55)}
+#now .ribbon .rb-plus{stroke-width:1.8}
+#now .ribbon .rb-tick{display:none;stroke:#1c2940;stroke-width:2.2}
+#now .ribbon[aria-pressed=true] .rb-flag{fill:#e9b949}
+#now .ribbon[aria-pressed=true] .rb-plus{display:none}
+#now .ribbon[aria-pressed=true] .rb-tick{display:block}
+#now .ribbon:hover .rb-flag{fill:rgba(14,20,31,.8)}
+#now .ribbon[aria-pressed=true]:hover .rb-flag{fill:#f0c765}
+.now-acts .btn.step{min-width:36px;padding:0 11px;justify-content:center;font-size:16px}
+.now-acts .btn.step:disabled{opacity:.38;cursor:default}
+
+
 .now-cap{display:flex;flex-direction:column;gap:8px;min-width:0}
 .now-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
 #now-title{font:400 clamp(22px,2.1vw,28px)/1.2 var(--serif);margin:0;text-wrap:balance}
@@ -191,9 +206,9 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <nav class="primary" aria-label="Explore the atlas"><a href="about.html">About</a><a href="./#view=filmmakers">Filmmakers</a><a href="./#view=films">Films</a><a href="./#view=land">Land</a><a href="./?constellate=1">Constellate</a><a href="watch.html" aria-current="page">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Screening list</a><span class="more-sep"></span><a href="data.html">Data, Reuse, and CARE</a><a href="corrections.html">Suggest a correction</a></div></details></nav></header>
 <main class="w">
 <div class="w-head"><h1>Watch</h1><a class="btn" id="watch-return-globe" href="./">← Return to globe</a><p class="lede">More through <a href="resources.html#platforms">Indigenous cinema platforms and filmmakers’ networks</a>.</p></div>
-<section id="now" aria-label="Player"><div class="frame"><iframe id="now-frame" title="Player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><div id="now-external" class="now-external" hidden><strong id="now-external-title"></strong><p>This film is available at its source, rather than in the embedded player.</p><a id="now-external-link" class="btn" target="_blank" rel="noopener noreferrer">Watch at source</a></div></div>
+<section id="now" aria-label="Player"><div class="frame"><iframe id="now-frame" title="Player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><div id="now-external" class="now-external" hidden><strong id="now-external-title"></strong><p>This film is available at its source, rather than in the embedded player.</p><a id="now-external-link" class="btn" target="_blank" rel="noopener noreferrer">Watch at source</a></div><button type="button" class="ribbon" id="now-ribbon" aria-pressed="false" title="Save" aria-label="Save"><svg viewBox="0 0 44 52" aria-hidden="true"><path class="rb-flag" d="M6 0h32v48L22 38 6 48z"/><path class="rb-plus" d="M22 11v14M15 18h14"/><path class="rb-tick" d="M15 18.5l5 5 9-10"/></svg></button></div>
 <div class="now-cap"><h2 id="now-title"></h2>
-<div class="now-row"><p class="by" id="now-by"></p><div class="now-acts"><button type="button" class="btn" id="next" title="Play another film">Another film</button><a class="btn" id="now-map" href="./">On the map</a><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">＋ Screening list</button><button type="button" class="btn" id="now-share" title="Share this film">Share</button></div></div></div>
+<div class="now-row"><p class="by" id="now-by"></p><div class="now-acts"><button type="button" class="btn step" id="trail-back" title="Back to the film before" aria-label="Back to the film before" disabled>←</button><button type="button" class="btn step" id="trail-fwd" title="Forward to the next film you played" aria-label="Forward to the next film you played" disabled>→</button><button type="button" class="btn" id="next" title="Play another film">Play another</button><a class="btn" id="now-map" href="./">On the map</a><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">Save</button><button type="button" class="btn" id="now-share" title="Share this film">Share</button></div></div></div>
 <aside id="queue" aria-labelledby="queue-h" hidden><h2 id="queue-h">Related films</h2><ol id="queue-list"></ol></aside></section>
 <div class="tools" id="tools"><div class="tools-row">
 <div class="seg" role="group" aria-label="View"><button type="button" id="v-browse" aria-pressed="true">Browse</button><button type="button" id="v-az" aria-pressed="false">A–Z</button></div>
@@ -207,6 +222,6 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <p class="credit">Something wrong or missing? <a href="corrections.html">Suggest a correction</a>.</p>
 </main>
 <script src="watch-data.js?v=4"></script>
-<script src="watch-20261122.js?v=16"></script>
+<script src="watch-20261122.js?v=17"></script>
 <script src="assets/screening.js"></script>
 </body></html>
