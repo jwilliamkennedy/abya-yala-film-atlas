@@ -140,3 +140,6 @@ Requested by atlas owner: promote current beta/ to published root using tools/pr
 
 2026-12-19 (night: smaller bar and film title, weekly Programme)
 Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.
+
+2026-12-20 (Genre under the themes, under-construction notes, Watch controls, smaller bar text; the entry area stays on the beta)
+Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.

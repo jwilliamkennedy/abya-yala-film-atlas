@@ -13,6 +13,8 @@ import os, sys, shutil, subprocess, pathlib, re
 
 KEEP = {'.assetsignore', '_redirects', 'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html', 'LICENSE', 'robots.txt'}
 KEEP_DIRS = ('.github/', 'tools/', 'beta/', 'docs/')
+# On the beta only, never copied to the root: the entry area for administrators (owner's word, 20 Dec 2026).
+BETA_ONLY = ('beta/entry/',)
 TEXT = re.compile(r'\.(html|xml|js|css|json|txt|md|csv)$')
 
 def git_files():
@@ -20,7 +22,7 @@ def git_files():
 
 def main(archive, apply):
     files = git_files()
-    beta = [f for f in files if f.startswith('beta/')]
+    beta = [f for f in files if f.startswith('beta/') and not f.startswith(BETA_ONLY)]
     targets = {f[len('beta/'):] for f in beta}
     old_root = [f for f in files if not f.startswith(KEEP_DIRS) and f not in KEEP and f not in targets]
     replaced = [f for f in files if not f.startswith(KEEP_DIRS) and f in targets]
