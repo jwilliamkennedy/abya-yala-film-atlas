@@ -1,0 +1,85 @@
+/* The Index page (17 Dec 2026), after the reference studies John shared: a large italic title, three indexes
+   (Films, Filmmakers, Languages), a list or a wall of stills, a row of filters, and a table of film, filmmaker, year and length. */
+@import url("fonts72.css");
+.ix{--ink:#1c2940;--muted:#5b6575;--rule:rgba(28,41,64,.16);--tint:rgba(28,41,64,.055);--ochre:#b9853f;
+ max-width:1440px;margin:0 auto;padding:32px clamp(18px,2.9vw,44px) 80px;color:var(--ink);font:400 17px/1.45 'Atlas Sans',system-ui,sans-serif}
+html[data-reading-theme=night] .ix{--ink:#e9edf4;--muted:#a9b3c4;--rule:rgba(233,237,244,.18);--tint:rgba(233,237,244,.07)}
+.ix a{color:inherit;text-decoration:none;border:0}
+main.ix-main{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+.ix button,.ix select{font:inherit;color:inherit}
+.ix-top{display:flex;align-items:flex-end;gap:12px 56px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:1.5px solid var(--ink)}
+.ix-top h1{margin:0 8px 0 0;font:italic 400 clamp(64px,7.2vw,112px)/.86 'Atlas Serif',Georgia,serif;letter-spacing:-.025em}
+.ix-tabs{display:flex;gap:6px 44px;flex-wrap:wrap;margin-bottom:6px}
+.ix-tabs a{font-size:clamp(20px,1.9vw,27px);color:var(--muted);padding:4px 0}
+.ix-tabs a[aria-current]{color:var(--ink);font-weight:500}
+/* Themes and Timeline are pages of their own, reached from here since the menu was shortened (19 Dec 2026). */
+.ix-tabs a.ix-out:after{content:" \2192";font-size:.7em;vertical-align:.12em}
+.ix-views{margin-left:auto;margin-bottom:12px;display:flex;align-items:center;gap:14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ix-views button{background:none;border:0;padding:6px 0;cursor:pointer;letter-spacing:inherit;text-transform:inherit;color:var(--muted)}
+.ix-views button[aria-pressed=true]{color:var(--ink)}
+.ix-views span{opacity:.6}
+.ix-filtertoggle{display:none}
+.ix-filters{display:flex;align-items:center;gap:10px 30px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ix-label{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ix .ix-chip{display:inline-flex;align-items:center;gap:14px;padding:10px 16px 10px 20px;background:var(--ink);color:#f4f5f6;font-size:18px;cursor:pointer;border:0}
+html[data-reading-theme=night] .ix .ix-chip{color:#101826}
+.ix-chip b{font-weight:400;opacity:.8}
+.ix-select{position:relative;display:inline-flex;align-items:center}
+.ix-select select{appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:8px 26px 8px 0;font-size:18px;cursor:pointer;max-width:190px;text-overflow:ellipsis}
+.ix-select::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ix-select.on select{font-weight:500}
+.ix-clear{margin-left:auto;background:none;border:0;padding:8px 0;font-size:17px;cursor:pointer}
+.ix-clear[hidden]{display:none}
+.ix-count{margin:16px 0 0;color:var(--muted);font-size:17px;letter-spacing:.01em}
+.ix-head,.ix-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.62fr) 110px 110px 44px;gap:0 22px;align-items:center}
+.ix-head{margin-top:14px;padding:0 0 10px;border-bottom:1.5px solid var(--ink);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ix-head span:first-child{grid-column:1/3}
+.ix-row{padding:10px 0;border-bottom:1px solid var(--rule);transition:background-color .15s}
+.ix-row:hover,.ix-row:focus-visible{background:var(--tint);outline:0}
+.ix-row:hover .ix-t,.ix-row:focus-visible .ix-t{font-style:italic}
+.ix-thumb{width:132px;height:74px;object-fit:cover;display:block;background:var(--tint)}
+.ix-thumb.none{display:flex;align-items:center;justify-content:center;font:italic 400 30px/1 'Atlas Serif',Georgia,serif;color:var(--muted)}
+.ix-t{font:400 clamp(22px,2.1vw,30px)/1.15 'Atlas Serif',Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ix-m{font-size:19px;overflow-wrap:anywhere}
+.ix-n{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ix-go{font-size:26px;line-height:1;text-align:right}
+.ix-row.maker,.ix-head.maker{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 110px 44px}
+.ix-head.maker span:first-child,.ix-head.lang span:first-child{grid-column:auto}
+.ix-row.maker{padding:16px 0}
+.ix-row.lang,.ix-head.lang{grid-template-columns:minmax(0,1fr) 110px 44px}
+.ix-row.lang{padding:16px 0}
+.ix-sub{margin:34px 0 0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px;margin-top:22px}
+.ix-card{display:flex;flex-direction:column;gap:6px}
+.ix-card .ix-thumb{width:100%;height:auto;aspect-ratio:16/9}
+.ix-card:hover .ix-t{font-style:italic}
+.ix-card .ix-t{font-size:22px}
+.ix-card small{color:var(--muted);font-size:14px}
+.ix-empty{padding:40px 0;color:var(--muted)}
+.ix-more{height:1px}
+.ix-trail{display:none}
+@media(max-width:760px){
+ .ix{padding:0 18px 60px}
+ .ix-top{align-items:center;gap:8px 16px;padding:16px 0 12px}
+ .ix-top h1{font-size:64px}
+ .ix-filtertoggle{display:inline-flex;margin-left:auto;background:none;border:0;font-size:19px;font-weight:500;gap:8px;cursor:pointer;padding:8px 0}
+ .ix-tabs{order:5;width:100%;gap:4px 26px;margin:6px 0 0}
+ .ix-tabs a{font-size:18px}
+ .ix-views{order:6;margin:0 0 0 auto}
+ .ix-filters{display:none;gap:4px 18px}
+ .ix.filters-open .ix-filters{display:flex}
+ .ix-clear{margin-left:0}
+ .ix-trail{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:19px}
+ .ix-trail button{background:none;border:0;padding:0;cursor:pointer;font-size:19px}
+ .ix-head{display:none}
+ .ix-row{grid-template-columns:116px minmax(0,1fr);gap:4px 16px;padding:14px 0;align-items:start}
+ .ix-row .ix-thumb{width:116px;height:80px;grid-row:span 3}
+ .ix-row .ix-t{font-size:21px}
+ .ix-row .ix-m{font-size:16px}
+ .ix-row .ix-n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+ .ix-row .ix-go,.ix-row .ix-n.len{display:none}
+ .ix-row .ix-n.yr::after{content:attr(data-len)}
+ .ix-row.maker,.ix-row.lang{grid-template-columns:minmax(0,1fr) auto}
+ .ix-row.maker .ix-m{grid-column:1}
+ .ix-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+}

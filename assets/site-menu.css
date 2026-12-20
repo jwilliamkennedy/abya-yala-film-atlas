@@ -1,0 +1,176 @@
+/* One menu for every page of the atlas (the map and all other pages load this same file).
+   Same icon, same items, same More menu: it opens under its own word, closes on a second press,
+   on a press anywhere else, on Escape and when you choose an item. */
+:root:not(#_) header .brand .brand-mark{display:block;width:30px;height:30px;flex:none;color:var(--reading-ink,var(--ink,#1c2730))}
+:root:not(#_) header .brand .brand-mark .star{fill:var(--reading-accent,var(--accent,#3f5466))}
+:root[data-reading-theme=night]:not(#_) header .brand .brand-mark{color:#e9d9ad}
+:root[data-reading-theme=night]:not(#_) header .brand .brand-mark .star{fill:#ebc867}
+@media (prefers-color-scheme:dark){:root:not([data-reading-theme]):not(#_) header .brand .brand-mark .star{fill:#ebc867}}
+
+:root:not(#_) header nav.primary .more-menu{position:relative;display:flex;align-items:center}
+:root:not(#_) header nav.primary .more-menu>summary{list-style:none;cursor:pointer;user-select:none}
+:root:not(#_) header nav.primary .more-menu>summary::-webkit-details-marker{display:none}
+:root:not(#_) header nav.primary .more-menu>summary::after{content:'\25BE';margin-left:5px;font-size:11px;opacity:.65;display:inline-block;transition:transform .15s}
+:root:not(#_) header nav.primary .more-menu[open]>summary::after{transform:rotate(180deg)}
+:root:not(#_) header nav.primary .more-menu.here>summary{box-shadow:inset 0 -2px 0 var(--reading-accent,var(--accent,#3f5466))}
+:root:not(#_) header nav.primary .more-menu:not([open])>div{display:none!important}
+:root:not(#_) header nav.primary .more-menu>div{
+ position:absolute!important;top:calc(100% + 4px)!important;left:-12px!important;right:auto!important;bottom:auto!important;z-index:80;
+ display:flex!important;flex-direction:column;min-width:0;width:240px;box-sizing:border-box;padding:6px!important;margin:0;
+ background:var(--reading-paper,var(--bg,#f0f1f2))!important;border:1px solid color-mix(in srgb,currentColor 18%,transparent)!important;
+ border-radius:8px!important;box-shadow:0 12px 32px rgba(20,28,36,.16)!important;color:var(--reading-ink,var(--ink,#1c2730))}
+:root:not(#_) header nav.primary .more-menu>div a{
+ display:block;padding:9px 12px!important;border:0!important;border-radius:5px;box-shadow:none!important;white-space:nowrap;
+ font:400 15px/1.25 var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif)!important;letter-spacing:normal!important;
+ color:inherit!important;text-decoration:none!important;height:auto!important}
+:root:not(#_) header nav.primary .more-menu>div a:hover,:root:not(#_) header nav.primary .more-menu>div a:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)!important}
+:root:not(#_) header nav.primary .more-menu>div a[aria-current]{font-weight:600!important}
+:root:not(#_) header nav.primary .more-menu .more-sep{display:block;height:1px;margin:5px 8px;background:color-mix(in srgb,currentColor 15%,transparent)}
+:root:not(#_) header nav.primary .more-menu .more-group{display:none!important}
+:root[data-reading-theme=night]:not(#_) header nav.primary .more-menu>div{background:#0e1729!important;color:#efe6d2}
+/* phones: the list opens straight under the menu, the width of the screen, never off screen */
+@media (max-width:760px){
+ :root:not(#_) header nav.primary{position:relative!important}
+ :root:not(#_) header nav.primary .more-menu{position:static!important}
+ :root:not(#_) header nav.primary .more-menu>div{position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto;min-width:0}
+ :root:not(#_) header nav.primary .more-menu>div a{padding:12px 12px!important;font-size:16px!important}
+}
+
+/* the map's language and Theme controls: one chevron, drawn the same way and centred in its control */
+:root:not(#_) header .ui-lang{position:relative;display:inline-flex;align-items:center}
+:root:not(#_) header .ui-lang select{-webkit-appearance:none;appearance:none;height:32px;min-height:32px;padding:0 30px 0 13px!important;font-size:13px;line-height:30px;background:transparent;border-radius:999px}
+:root:not(#_) header .ui-lang::after,:root:not(#_) header .palette-choice>summary::after{content:'';display:block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;pointer-events:none}
+:root:not(#_) header .ui-lang::after{position:absolute;right:13px;top:50%;margin-top:-4px;transform:rotate(45deg)}
+:root:not(#_) header .palette-choice>summary{gap:8px}
+:root:not(#_) header .palette-choice[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+/* language and theme, at the foot of More (they never take a place in the header) */
+:root:not(#_) header .palette-choice{display:none!important}
+/* the language selector: top right of the header, on every page */
+:root:not(#_) header>.ui-lang{display:inline-flex!important;margin-left:auto!important;order:9;flex:none}
+@media (min-width:1440px){:root:not(#_) header>.atlas-ledger~.ui-lang{margin-left:28px!important}}
+@media (max-width:1000px) and (min-width:761px){:root:not(#_) header>.ui-lang{position:absolute!important;top:24px!important;right:28px!important;margin:0!important}}
+:root:not(#_) header{position:relative}
+@media (max-width:760px){
+ :root:not(#_) header>.ui-lang{position:absolute!important;top:14px!important;right:16px!important;margin:0!important}
+ :root:not(#_) header>.ui-lang select{height:34px;min-height:34px;padding:0 26px 0 11px!important;font-size:14px}
+ :root:not(#_) header>.ui-lang::after{right:11px}
+ :root:not(#_) header .brand{padding-right:72px!important}
+ :root:not(#_) header .brand small{white-space:nowrap}
+ :root:not(#_) header #atlas-browse{display:none!important}
+}
+:root:not(#_) header .more-settings{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;padding:6px 12px 6px}
+:root:not(#_) header .more-settings .more-setting-label{font:400 13px/1.2 var(--sans,system-ui,sans-serif);color:var(--reading-muted,var(--muted,#5c6770));position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:nowrap}
+:root:not(#_) header .more-settings .ui-lang{display:contents}
+:root:not(#_) header .more-settings .ui-lang::after{display:none}
+:root:not(#_) header .more-settings select{width:100%;min-width:0;box-sizing:border-box;height:34px;padding:0 10px!important;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:6px;background:transparent;color:inherit;font:400 14px/1 var(--sans,system-ui,sans-serif);-webkit-appearance:auto;appearance:auto}
+:root:not(#_) header .more-settings .palette-options{position:static!important;display:flex!important;flex-direction:column;align-items:stretch;gap:2px;width:auto;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+:root:not(#_) header .more-settings .palette-options button{min-height:34px;padding:4px 8px 4px 4px;gap:8px;font:400 13px/1.2 var(--sans,system-ui,sans-serif);border-radius:6px;white-space:nowrap;color:inherit}
+:root:not(#_) header .more-settings .palette-options i{width:28px;height:24px;font-size:12px}
+/* the map's utilities row takes no room until it has something to show */
+@media (max-width:760px){:root:not(#_) header nav.atlas-utilities{display:contents!important}}
+:root:not(#_) header nav.primary .more-menu>summary{color:var(--ui-ink,var(--reading-ink,var(--ink,#1c2730)))!important;opacity:1}
+:root:not(#_) header .ui-lang .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;padding:0!important;margin:-1px!important;border:0!important}
+/* laptop widths (761–1000px): brand and language on the first row, the menu on its own row below, on every page */
+@media (max-width:1000px) and (min-width:761px){
+ :root:not(#_) header{flex-wrap:wrap!important;row-gap:0!important;align-content:flex-start!important;align-items:center!important}
+ :root:not(#_) header nav.primary{order:5;width:100%;flex-basis:100%}
+}
+/* keyboard focus: always visible, on every page */
+:root:not(#_) :is(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}
+/* About | Data and CARE | Resources: one About, three tabs (22 Nov 2026); words, not pills (7 Dec) */
+main .about-tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 22px}
+main .about-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--ui-muted,#5a646d);font:400 14px/1 var(--ui-sans,system-ui,sans-serif);text-decoration:none;background:transparent}
+main .about-tabs a:hover{color:var(--ui-ink,#14181c)}
+main .about-tabs a[aria-current=page]{color:var(--ui-ink,#14181c);box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
+
+/* ---------- Phones (760px and narrower), 23 Nov 2026 ----------
+   One slim header row on every page (mark, name, Menu); Menu opens a full-width list of the pages with the
+   language and day/night choices at its foot. On the map: the four map tools share one line, the floating
+   controls sit in one row above the sheet, the closed sheet shows only its handle, and the open sheet reads
+   from the top down: Filmmakers | Films | Land, search, its tools, A–Z, the list.
+   Selectors carry three :not(#…) so they outrank the earlier layers' !important rules. */
+.phone-menu-btn{display:none}
+@media (max-width:760px){
+ html:not(#_):not(#__):not(#___) body>header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:0 6px 0 14px!important;position:relative!important;z-index:1001!important}
+ html:not(#_):not(#__):not(#___) body>header .brand{order:0!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:9px!important;margin:0!important}
+ html:not(#_):not(#__):not(#___) body>header .brand svg{flex:none!important;width:26px!important;height:26px!important}
+ html:not(#_):not(#__):not(#___) body>header .brand>span{display:block!important;min-width:0!important;font-size:19px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html:not(#_):not(#__):not(#___) body>header .brand small{display:none!important}
+ html:not(#_):not(#__):not(#___) body>header>nav.primary,
+ html:not(#_):not(#__):not(#___) body>header>.ui-header-tools,
+ html:not(#_):not(#__):not(#___) body>header>.atlas-utilities{display:none!important}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn{display:inline-flex!important;order:10!important;flex:none!important;align-items:center!important;gap:8px!important;height:44px!important;min-height:44px!important;margin:0 0 0 auto!important;padding:0 12px!important;border:0!important;border-radius:22px!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font:500 15px/1 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;cursor:pointer}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn .t{line-height:1!important}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn .bars{position:relative;width:18px;height:2px;background:currentColor;border-radius:1px;transition:background .15s}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn .bars::before,html:not(#_):not(#__):not(#___) .phone-menu-btn .bars::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:1px;transition:transform .2s}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn .bars::before{top:-6px}html:not(#_):not(#__):not(#___) .phone-menu-btn .bars::after{top:6px}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] .phone-menu-btn .bars{background:transparent}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] .phone-menu-btn .bars::before{transform:translateY(6px) rotate(45deg)}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] .phone-menu-btn .bars::after{transform:translateY(-6px) rotate(-45deg)}
+ html:not(#_):not(#__):not(#___) .phone-menu-btn:focus-visible{outline:2px solid var(--atlas-select,#ad884e);outline-offset:2px}
+ /* the open menu */
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body{overflow:hidden!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;position:fixed!important;top:56px!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;margin:0!important;padding:6px 22px calc(24px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;background:var(--ui-paper,#f4f5f6)!important;border-top:1px solid var(--ui-line,#e2e4e7)!important;width:auto!important;height:auto!important;max-width:none!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary>a,
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-menu>div>a{display:block!important;padding:13px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--ui-line,#e2e4e7)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:400 22px/1.25 var(--ui-serif,"Atlas Serif",Georgia,serif)!important;color:var(--ui-ink,#14181c)!important;text-decoration:none!important;height:auto!important;white-space:normal!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-menu>div>a{font-size:17px!important;padding:11px 0!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary a[aria-current=page]{box-shadow:inset 3px 0 0 var(--atlas-select,#ad884e)!important;padding-left:12px!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-menu{display:block!important;position:static!important;margin:14px 0 0!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-menu>summary{display:none!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-menu>div{display:block!important;position:static!important;inset:auto!important;transform:none!important;width:auto!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;opacity:1!important;visibility:visible!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-sep{display:block!important;height:14px!important;border:0!important;margin:0!important;background:none!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary .more-settings{display:none!important}
+ html:not(#_):not(#__):not(#___)[data-phone-menu=open] body>header>nav.primary>.ui-header-tools{display:flex!important;align-items:center!important;gap:12px!important;height:auto!important;margin:22px 0 0!important;padding:0!important;order:9!important}
+ html:not(#_):not(#__):not(#___)[data-reading-theme=night][data-phone-menu=open] body>header>nav.primary{background:#0e1729!important;border-top-color:#25324a!important}
+ html:not(#_):not(#__):not(#___)[data-reading-theme=night][data-phone-menu=open] body>header>nav.primary a{color:#e8ecf2!important;border-bottom-color:#25324a!important}
+
+ /* map: the four tools on one line, equal and centred */
+ html:not(#_):not(#__):not(#___) .map-toolbar .map-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important;align-items:center!important;margin:0!important;width:100%!important}
+ /* the map key opens from Layers; keep it out of the four-column bar */
+ html:not(#_):not(#__):not(#___) .map-toolbar .map-actions>#map-info{position:absolute!important;width:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
+ html:not(#_):not(#__):not(#___) .map-toolbar .map-actions>#map-info[open]>div{position:fixed!important;left:12px!important;right:12px!important;top:120px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 200px)!important;overflow:auto!important;z-index:60!important}
+ html:not(#_):not(#__):not(#___) .map-toolbar .map-actions>:is(#country-drawer,#layers)>summary,
+ html:not(#_):not(#__):not(#___) body:not(.is-constellating) .map-toolbar .map-actions>:is(#map-draw-line,#td-toggle){display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 4px!important;line-height:1!important;font-size:14px!important;vertical-align:middle!important;box-sizing:border-box!important}
+
+ /* map: the floating controls in one row just above the closed sheet */
+ html:not(#_):not(#__):not(#___)[data-sheet=peek] #index{height:58px!important;overflow:hidden!important}
+ html:not(#_):not(#__):not(#___)[data-sheet=peek] #index>:not(#sheet-handle){visibility:hidden!important}
+ html:not(#_):not(#__):not(#___)[data-sheet] .map-panel .zoom{left:auto!important;right:16px!important;bottom:calc(58px + 12px)!important;top:auto!important}
+ html:not(#_):not(#__):not(#___)[data-sheet] #featured-weave{left:16px!important;right:auto!important;bottom:calc(58px + 12px)!important;width:auto!important;max-width:calc(100% - 32px)!important}
+ html:not(#_):not(#__):not(#___)[data-sheet] #featured-weave:not(.is-collapsed){bottom:calc(58px + 12px + 52px)!important}
+
+ /* map: the open sheet reads from the top down */
+ html:not(#_):not(#__):not(#___) #index .index-command-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important;row-gap:10px!important;grid-template-columns:none!important;grid-template-rows:none!important;padding:6px 18px 8px!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>*{flex:0 0 100%!important;min-width:0!important;order:6!important;grid-column:auto!important;grid-row:auto!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>.view-switch{order:1!important;margin:0!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>.search-row{order:2!important;margin:0!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>.view-history{order:3!important;flex:0 0 auto!important;display:flex!important;gap:2px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>.index-control-row{order:3!important;flex:1 1 auto!important;display:flex!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;min-height:0!important}
+ html:not(#_):not(#__):not(#___) #index .index-command-bar>:is(#maker-browser,#film-browser){order:4!important;margin:0!important}
+ html:not(#_):not(#__):not(#___) #index .view-history:not(:has(button:not(:disabled))){display:none!important}
+ /* the whole alphabet in three rows instead of a strip that stops at I */
+ html:not(#_):not(#__):not(#___) #index .ui-alpha-shell{display:block!important;overflow:visible!important}
+ html:not(#_):not(#__):not(#___) #index .ui-alpha-shell .ui-alpha-arrow{display:none!important}
+ html:not(#_):not(#__):not(#___) #index :is(#maker-alphabet,#film-alphabet){display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:2px!important;overflow:visible!important;flex-wrap:wrap!important;width:100%!important;min-height:0!important;padding:2px 0!important;mask-image:none!important;-webkit-mask-image:none!important}
+ html:not(#_):not(#__):not(#___) #index :is(#maker-alphabet,#film-alphabet) button{min-width:0!important;width:auto!important;height:36px!important;min-height:36px!important;padding:0!important;font-size:15px!important}
+ html:not(#_):not(#__):not(#___) #index .view-history button:disabled{display:none!important}
+}
+
+/* About, Data and CARE, and Resources share one column in one place, so the tabs and titles do not move between them (23 Nov 2026) */
+/* Every page with a text column (Themes, Languages, Timeline, Screening, the filmmaker pages, Corrections) starts at the
+   same left edge and runs to the same width as About, Data and CARE, and Resources (John, 7 Dec 2026). */
+body:not(.atlas-page)>main:not(.w){box-sizing:border-box;max-width:60rem;padding-top:clamp(28px,4vw,44px);padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
+html[data-rail] body:not(.atlas-page)>main:not(.w){margin-left:max(0px,min(calc((100% - 60rem) / 2),5vw));margin-right:auto}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){box-sizing:border-box;max-width:60rem;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 88px;font-size:17px;line-height:1.6}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h1{font:400 clamp(30px,22px + 2.1vw,42px)/1.12 var(--ui-serif,Georgia,serif);margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > nav.eyebrow.pair{min-height:38px;margin:0 0 26px}
+/* beside the rail, less empty space on the left: the column widens a little and its left gap is capped (23 Nov 2026) */
+html[data-rail] main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)){max-width:60rem;margin:0 auto 0 max(0px,min(calc((100% - 60rem) / 2),5vw))} /* 7 Dec: 60rem, between the Themes page's column and the 64rem this had */
+/* 7 Dec: on the three pages the text runs the full width of the column, to the same right edge as the photograph on About */
+/* 7 Dec: type at the sizes of the Themes, Timeline and Languages pages: title 42px (30px on phones), text 17px; one size each for ledes and section headings */
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) .lede{font-size:clamp(18px,16.5px + .3vw,20px)}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) h2{font-size:clamp(23px,19px + .8vw,28px)}
+main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) > h3{font-size:clamp(19px,17px + .4vw,21px)}
+
+/* The globe is the public beta Map. Keep the old Constellate navigation only in explicitly opened legacy workspaces. */
+html:not(#_):not(#__):not(#___):not([data-legacy-workspace]) body>header nav.primary>a[href$='?constellate=1']{display:none!important}

@@ -1,0 +1,63 @@
+{
+ "format": "Indigenous Cinema Atlas published constellation",
+ "version": 1,
+ "slug": "one-theme-water",
+ "published": "2026-11-16",
+ "updated": "2026-11-16",
+ "weave": {
+  "name": "One theme: Water",
+  "author": "Indigenous Cinema Atlas",
+  "note": "Made with Start from a theme: films tagged Water from their published synopses.",
+  "items": [
+   {
+    "type": "film",
+    "record": "DIR-1737",
+    "film": "FILM-4206"
+   },
+   {
+    "type": "film",
+    "record": "DIR-1685",
+    "film": "FILM-4152"
+   },
+   {
+    "type": "film",
+    "record": "LEAD-20261008-004",
+    "film": "REVIEWFILM-20261008-004-02"
+   },
+   {
+    "type": "film",
+    "record": "DIR-0451",
+    "film": "FILM-0292"
+   },
+   {
+    "type": "film",
+    "record": "DIR-0444",
+    "film": "FILM-0288"
+   },
+   {
+    "type": "film",
+    "record": "DIR-1806",
+    "film": "FILM-4281"
+   }
+  ],
+  "threads": [
+   {
+    "id": "thread-first",
+    "name": "Water",
+    "description": "Films tagged Water from their published synopses.",
+    "color": "star-bluewhite",
+    "items": [
+     "film:DIR-1737:FILM-4206",
+     "film:DIR-1685:FILM-4152",
+     "film:LEAD-20261008-004:REVIEWFILM-20261008-004-02",
+     "film:DIR-0451:FILM-0292",
+     "film:DIR-0444:FILM-0288",
+     "film:DIR-1806:FILM-4281"
+    ],
+    "notes": {}
+   }
+  ],
+  "links": [],
+  "pins": {}
+ }
+}

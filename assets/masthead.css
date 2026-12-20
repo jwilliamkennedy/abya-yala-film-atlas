@@ -1,0 +1,77 @@
+/* 19 Dec 2026 (John: "I'd make the font and top bar ever so slightly smaller"; of the mock-ups, "A is good"): the bar, its name,
+   its links, its columns and its marks are eleven-twelfths of what they were (88, 27 and 16 px at a 1440 px window).
+   Shared by the desktop globe's shadow root and the catalogue pages.
+   Anchor the controls to viewport columns, independent of map zoom or page scroll. */
+@media(min-width:901px){
+:is(.bar,html[data-masthead] #atlas-rail).atlas-mast{
+ --mast-size:clamp(66px,6.111vw,101px);
+ display:grid;grid-template-columns:minmax(0,1fr) max(49px,4.78vw) max(51px,4.97vw) max(55px,5.28vw) max(65px,6.11vw) max(56px,5.47vw) max(37px,2.81vw) max(50px,3.69vw) max(37px,2.81vw) 30px;
+ align-items:center;justify-items:start;gap:0;box-sizing:border-box;
+ position:fixed;inset:0 auto auto 0;width:100vw;height:var(--mast-size);padding:0 4.4444vw;
+ z-index:900;overflow:visible;white-space:nowrap;text-align:left;
+ color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);font:400 clamp(14px,1.111vw,18.5px)/1.3 "Atlas Sans",sans-serif;letter-spacing:normal;
+}
+.atlas-mast>nav{display:contents}
+:is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){
+ font:500 clamp(20px,1.875vw,31px)/1 "Atlas Serif",Georgia,serif;letter-spacing:-.038em;color:inherit;
+}
+/* Marks of the current place on the pages in the top bar's ink, not the old gold (17 Dec 2026). */
+html[data-masthead] body:not(.atlas-page){--atlas-select:#1c2940}
+html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-select:#e9edf4}
+/* The atlas mark beside the name (17 Dec 2026, John: "Logo"). */
+.atlas-mast :is(.mast-title,.wordmark){display:inline-flex!important;align-items:center;gap:.4em}
+:is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>svg{width:1.3em;height:1.3em;flex:none;margin-top:-.06em;stroke:none}
+html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
+.atlas-mast :is(.mast-title,.wordmark) em{font:italic 500 1em/1 "Atlas Serif",Georgia,serif;color:inherit}
+:is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a){
+ display:block;font:inherit;color:inherit;min-height:0;width:auto;padding:11px 0;border:0;border-radius:0;background:none;
+}
+:is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a)::before,
+:is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a)::after{display:none}
+.atlas-mast>a[aria-current],.atlas-mast nav>a[aria-current]{box-shadow:inset 0 -1px currentColor}
+.atlas-mast :is(.mast-search,.search){grid-column:7;display:block}
+:is(.bar,#atlas-rail).atlas-mast svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55}
+.atlas-mast :is(details,.menu){grid-column:10}
+.atlas-mast :is(summary,.menu){display:flex;align-items:center;cursor:pointer;list-style:none;width:30px;height:42px;padding:0;margin:0}
+.atlas-mast summary::-webkit-details-marker{display:none}
+:is(.bar,#atlas-rail).atlas-mast :is(summary,.menu) svg{width:30px;height:19px}
+:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language){grid-column:8;position:relative;font:400 14px/1.3 "Atlas Sans",sans-serif;padding:8px 0;margin:0;width:34px;height:34px}
+:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):after{display:inline-block;content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin-left:6px;vertical-align:3px}
+:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):focus-within{outline:2px solid}
+.atlas-mast select{position:absolute!important;inset:0;opacity:0;display:block!important;width:100%!important;height:100%!important;cursor:pointer}
+.atlas-mast details>div,.atlas-mast+#pages{
+ position:fixed;inset:calc(var(--mast-size) / 2 + 30px) 4.4444vw auto auto;
+ z-index:901;box-sizing:border-box;width:236px;padding:8px 20px 10px;max-height:calc(100vh - var(--mast-size));overflow:auto;
+ background:var(--mast-paper,#f4f5f6);border:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 34%,transparent);border-radius:0;box-shadow:none;
+ font:400 16px/1.3 "Atlas Sans",sans-serif;white-space:normal;
+}
+#atlas-rail.atlas-mast details .rail-item,.atlas-mast+#pages a{display:block;padding:9px 0}
+}
+
+@media(min-width:901px){
+/* The menu (19 Dec 2026): what you saved, then the project's pages, parted by one thin rule. */
+#atlas-rail.atlas-mast details .rail-item:nth-of-type(2),
+.atlas-mast+#pages a:nth-of-type(2){margin-top:7px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 18%,transparent)}
+/* Under the top bar every page's column sits centred, as Watch does. */
+html[data-masthead] body:not(.atlas-page)>main{margin-left:auto!important;margin-right:auto!important}
+}
+
+@media(min-width:901px){
+/* The lights (19 Dec 2026): a moon in the bar, beside the language. A crescent by day, a gold disc once the lights are down. */
+:is(.bar,#atlas-rail).atlas-mast .mast-moon{grid-column:9;position:relative;display:grid;place-items:center;width:20px!important;height:42px!important;min-height:0;margin:0!important;padding:0!important;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;cursor:pointer}
+.atlas-mast .mast-moon:after{content:"";position:absolute;inset:0 -11px}
+:is(.bar,#atlas-rail).atlas-mast .mast-moon svg{width:20px;height:20px;stroke-linejoin:round}
+.atlas-mast .mast-moon .disc{display:none}
+.atlas-mast .mast-moon[aria-pressed=true] .crescent{display:none}
+.atlas-mast .mast-moon[aria-pressed=true] .disc{display:block;fill:#e9b949;stroke:none}
+.atlas-mast .mast-moon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* The page's older night button stays in the phone header only. */
+html[data-masthead] #atlas-rail .ui-theme-toggle{display:none!important}
+#atlas-rail.atlas-mast .mast-language{display:block;white-space:nowrap}
+/* Square corners on the pages, as on the Atlas. */
+html[data-masthead] body>main :is(.land-band,.land-band img,.portrait,.portrait img,.team>li,.tl-stills a){border-radius:0!important}
+}
+/* About: air around the Atitlán band, so title, picture and text read as three parts (17 Dec 2026). */
+html[data-masthead] main figure.land-band{margin-top:30px!important;margin-bottom:36px!important}
+/* The bar written into each page is for windows 901px and wider; phones keep the page's own header. */
+@media(max-width:900px){body>nav#atlas-rail.atlas-mast{display:none!important}}

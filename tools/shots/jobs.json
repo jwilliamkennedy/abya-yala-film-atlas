@@ -1,0 +1,130 @@
+[
+ {
+  "name": "mn_home",
+  "url": "https://www.miradanativa.org/",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "full": true,
+  "settle": 7000,
+  "links": true
+ },
+ {
+  "name": "mn_home_fold",
+  "url": "https://www.miradanativa.org/",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 7000
+ },
+ {
+  "name": "mn_catalogo",
+  "url": "https://www.miradanativa.org/catalogo/",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "full": true,
+  "settle": 7000,
+  "links": true
+ },
+ {
+  "name": "mn_catalogo_fold",
+  "url": "https://www.miradanativa.org/catalogo/",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 7000
+ },
+ {
+  "name": "mn_home_desktop",
+  "url": "https://www.miradanativa.org/",
+  "viewport": [
+   1440,
+   900
+  ],
+  "settle": 7000
+ },
+ {
+  "name": "atlas_map",
+  "path": "index.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 9000
+ },
+ {
+  "name": "atlas_map_sheet",
+  "path": "index.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 9000,
+  "steps": [
+   {
+    "eval": "(()=>{const s=[...document.querySelectorAll('*')].find(e=>/sheet|handle|grabber/i.test(e.className&&e.className.baseVal===undefined?e.className:'')&&e.getBoundingClientRect().top>600);if(s){s.click();return s.className}return 'no handle'})()",
+    "as": "handle",
+    "wait": 1500
+   }
+  ]
+ },
+ {
+  "name": "atlas_watch",
+  "path": "watch.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "full": true,
+  "settle": 6000
+ },
+ {
+  "name": "atlas_maker",
+  "path": "maker/DIR-0014.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "full": true,
+  "settle": 5000
+ },
+ {
+  "name": "atlas_about",
+  "path": "about.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 4000
+ },
+ {
+  "name": "atlas_menu",
+  "path": "index.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "mobile": true,
+  "settle": 8000,
+  "steps": [
+   {
+    "click": "text=More",
+    "wait": 1200
+   }
+  ]
+ }
+]

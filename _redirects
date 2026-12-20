@@ -1,0 +1,6 @@
+# The review site remains on GitHub Pages. Keep the production domain separate.
+/beta / 302
+/beta/* / 302
+/tools/* / 302
+/docs/* / 302
+/.github/* / 302

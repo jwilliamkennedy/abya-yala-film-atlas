@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Rebuild everything the beta serves from the atlas (CSV files), in order:
+#   atlas/master (Published) -> beta/atlas-data.js + film tags + Languages / Themes pages   (tools/atlas/build.py)
+#   -> land points for the globe (tools/atlas/bake-land-points.cjs)
+#   -> public.json from the loaded beta (a working file outside the repository) -> filmmaker pages + sitemap
+#   -> timeline + screening list -> data page and the names download
+# usage: tools/rebuild_pages.sh <atlas folder> <snapshot.json> <beta url served locally, e.g. http://127.0.0.1:8765/beta/index.html> [chrome path]
+# (the atlas folder and the snapshot live in the private research repository, under atlas/)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+BASE=https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta
+# public.json is a working file of the build, not published (13 Dec 2026): it holds every record with its sources.
+PUB="${ATLAS_PUBLIC_JSON:-$(mktemp -d)/public.json}"
+python3 tools/atlas/build.py "$1" "$2"
+node tools/atlas/bake-land-points.cjs     # the globe's land points, with each land's kind, from the files just built
+python3 tools/atlas/first_seen.py beta   # when each film first appeared: the map's New marks
+python3 tools/pages/dump.py "$3" "$PUB" ${4:-}
+python3 tools/pages/build.py "$PUB" beta "$BASE"
+python3 tools/pages/extra.py "$PUB" beta
+python3 tools/pages/data.py "$PUB" beta "$BASE"
+cp tools/pages/templates/*.html beta/   # hand-written pages (Watch): edit them in tools/pages/templates
+python3 tools/pages/watch_links.py beta
+node tools/pages/index-data.cjs beta   # the Index page's data: the Atlas's own films, filmmakers and land links
+python3 tools/pages/indexes.py beta    # the Index page's shell
+python3 tools/pages/counter_tag.py beta
+python3 tools/pages/nav.py beta
+python3 tools/pages/check_pages.py "$(dirname "$3")/" ${4:-}   # stops if a page errors or the header moves

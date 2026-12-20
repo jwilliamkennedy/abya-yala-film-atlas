@@ -1,0 +1,30 @@
+name: Film image candidates
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/thumbs/missing_*.csv', 'tools/thumbs/candidates.py']
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - name: Find images on each film's credit page
+        id: run
+        run: |
+          shopt -s nullglob
+          files=(tools/thumbs/missing_*.csv)
+          if [ ${#files[@]} -eq 0 ]; then echo "No tools/thumbs/missing_*.csv to check; nothing to do."; echo "none=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for f in "${files[@]}"; do
+            n=$(basename "$f" .csv); python3 tools/thumbs/candidates.py "$f" "out/$n"
+          done
+      - name: Publish the results to the ci-thumbs branch (not deployed)
+        if: steps.run.outputs.none != 'yes'
+        run: |
+          cd out
+          git init -q -b ci-thumbs
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Film image candidates ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-thumbs

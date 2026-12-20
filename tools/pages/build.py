@@ -1,0 +1,205 @@
+"""Generate permanent pages: <out>/maker/<record id>.html for every filmmaker on the public map, <out>/maker/index.html (A–Z),
+and <out>/sitemap.xml. usage: build.py public.json <beta dir> <site base url>"""
+import json, sys, html, re, os, unicodedata, datetime
+from urllib.parse import urlparse, quote
+data = json.load(open(sys.argv[1])); out = sys.argv[2]; BASE = sys.argv[3].rstrip('/')
+os.makedirs(os.path.join(out, 'maker'), exist_ok=True)
+esc = lambda s: html.escape(str(s or ''), quote=True)
+TODAY = datetime.date.today()
+SITE = 'Indigenous Cinema Atlas: Abya Yala and Turtle Island'
+
+def sortkey(s):
+    return re.sub(r'^[^a-z0-9]+', '', unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower())
+
+CSS = '''
+:root{--ink:#1c2730;--muted:#56636d;--accent:#3f5466;--line:rgba(28,39,48,.15);--bg:#eceef0;--card:#e4e5e6;--serif:var(--ui-serif,Georgia,serif);--sans:var(--ui-sans,system-ui,sans-serif)}
+@media (prefers-color-scheme:dark){:root{--ink:#efe6d2;--muted:#a9b3c8;--accent:#e9d9ad;--line:rgba(233,217,173,.22);--bg:#0e1729;--card:#15213a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font:400 16px/1.6 var(--sans)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}a:hover,a:focus-visible{border-color:var(--accent)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:400 24px/1.1 var(--serif);color:var(--ink);border:0}.brand img{width:28px;height:28px}
+.brand small{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+nav.primary{display:flex;flex-wrap:wrap;gap:4px 20px}nav.primary a{color:var(--ink);border:0;font-size:15px;padding:6px 0}
+main{max-width:860px;margin:0 auto;padding:30px clamp(16px,4vw,32px) 64px}
+.crumb{font-size:13px;color:var(--muted);margin:0}h1{font:400 clamp(30px,4vw,42px)/1.12 var(--serif);margin:6px 0 6px}
+.who{font-size:17px;margin:0}.lands{color:var(--muted);font-size:14px;margin:4px 0 0}.aka{color:var(--muted);font-size:14px;margin:2px 0 0}.unverified{font-size:14px;margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--muted);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.actions a,.actions button{font:inherit;font-size:14px;min-height:34px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.actions .primary{background:var(--ui-accent,#3d6178);color:var(--ui-accent-ink,#fff);border-color:var(--ui-accent,#3d6178)}
+h2{font:400 22px/1.2 var(--serif);margin:32px 0 8px}h2 small{font:13px var(--sans);color:var(--muted)}
+ol.films{list-style:none;margin:0;padding:0}ol.films li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+ol.films li:target{background:var(--card)}.thumb{width:120px;aspect-ratio:16/10;object-fit:cover;background:var(--card);border-radius:3px;display:block}
+.noimg{width:120px;aspect-ratio:16/10;background:var(--card);border-radius:3px;display:flex;align-items:center;justify-content:center;font:28px var(--serif);color:var(--muted)}
+.ft{font:400 19px/1.3 var(--serif);margin:0}.ft small{font:13px var(--sans);color:var(--muted);margin-left:8px}.tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}.tags span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}.thumbln{border:0;display:block}.fm{font-size:14px;color:var(--muted);margin:2px 0 0}.fl{font-size:13px;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.scr{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:1px 10px;cursor:pointer}.scr[aria-pressed=true]{background:var(--ui-accent,#3d6178);color:var(--ui-accent-ink,#fff)}
+ul.src{padding-left:18px;font-size:14px}ul.src li{margin:4px 0}
+.cite{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font-size:14px}.cite p{margin:6px 0}.cite b{font-weight:600}
+.cite button{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;margin-left:6px}
+.note{color:var(--muted);font-size:13px;margin-top:28px}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}.az a{min-width:30px;text-align:center;padding:4px 6px;border:1px solid var(--line);border-radius:4px;font-size:14px}
+ul.dir{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:28px}ul.dir li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}ul.dir small{display:block;color:var(--muted);font-size:13px}
+#q{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);margin:10px 0}
+.collab{display:inline-block;margin:0 0 4px;padding:1px 7px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 11px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+main.is-collaborator .who{border-left:4px solid #d9a25a;padding-left:10px}ul.dir li.is-collaborator{border-left:4px solid #d9a25a;padding-left:8px}ul.dir small .collab{font-size:10px;margin:0 6px 0 0;padding:0 5px}
+@media (max-width:560px){ol.films li{grid-template-columns:88px 1fr}.thumb,.noimg{width:88px}}
+'''
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+from schema import INTERNAL_WORDS_PAGE as INTERNAL  # noqa: E402
+def public_credit(c):
+    """what a visitor reads: the credit's role, plus a collaborator's name when the detail gives one; never the review wording"""
+    c = str(c or '')
+    if ' — ' not in c: return c
+    role, d = c.split(' — ', 1)
+    return role if INTERNAL.search(d) else role + (' ' + d if d.lower().startswith('with ') else ' · ' + d)
+
+def header(depth):
+    up = '../' * depth
+    return (f'<header><a class="brand" href="{up}./"><img src="{up}assets/icon-1107.svg" alt=""><span>Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a>'
+            f'<nav class="primary" aria-label="Explore the atlas"><a href="{up}about.html">About</a><a href="{up}./">Map</a>'
+            f'<a href="{up}watch.html">Watch</a><a href="{up}screening.html" data-screen-count>Saved</a></nav></header>')
+
+def page(title, desc, body, depth, extra_head=''):
+    up = '../' * depth
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="{up}assets/icon-1107.svg" type="image/svg+xml">'
+            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{extra_head}<style>{CSS}</style></head><body>{header(depth)}<main>{body}</main></body></html>')
+
+CITE_JS = '''<script>(()=>{const u=location.href.split('#')[0],d=new Date(),M=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+for(const e of document.querySelectorAll('[data-url]'))e.textContent=u.replace(/^https?:\\/\\//,'');for(const e of document.querySelectorAll('[data-urlfull]'))e.textContent=u;
+for(const e of document.querySelectorAll('[data-acc]'))e.textContent=d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).innerText.trim();try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch{b.textContent='Select to copy';}};
+const ris=document.getElementById('ris');if(ris){ris.onclick=()=>{const t=ris.dataset.ris.replace('{URL}',u).replace('{Y}',d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/x-research-info-systems'}));a.download=ris.dataset.name+'.ris';a.click();};}})();</script>'''
+
+# A non-Indigenous director credited with a named Indigenous community (John, 1 Dec 2026): listed with a label, never counted as an Indigenous filmmaker.
+COLLAB = 'Collaborator (Non-Indigenous)'
+def is_collab(r): return str(r.get('entity') or '').lower().startswith('collaborator')
+def works_with(r): return ' · '.join(dict.fromkeys(x.strip() for x in [r.get('nation') or '', r.get('community') or ''] if x.strip()))
+
+pages = []
+for r in data:
+    films = sorted(r['films'], key=lambda f: (f['year'] or 9999, sortkey(f['title'])))
+    nm = r['name']
+    collab = is_collab(r)
+    who = ' · '.join(x for x in [('Works with ' + works_with(r)) if collab and works_with(r) else '' if collab else r['nation'], r['country']] if x)
+    items = []
+    for f in films:
+        thumb = f['image'].replace('assets/film-images/', 'assets/film-thumbs/') if f['image'] else ''
+        if thumb and not re.match(r'https?:|/', thumb):
+            thumb = '../' + thumb  # these pages sit in maker/
+        img = (f'<img class="thumb" src="{esc(thumb)}" alt="{esc(f["title"])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{{className:\'noimg\',textContent:\'{esc((sortkey(f["title"])[:1] or "#").upper())}\'}}))">'
+               if f['image'] else f'<div class="noimg" aria-hidden="true">{esc((sortkey(f["title"])[:1] or "#").upper())}</div>')
+        if f['image'] and f['imagePage']:  # the image links to the page it comes from (its credit)
+            img = f'<a class="thumbln" href="{esc(f["imagePage"])}" target="_blank" rel="noopener" title="Image: {esc(urlparse(f["imagePage"]).netloc.replace("www.", ""))}">{img}</a>'
+        links, used = [], set()
+        host = lambda u: urlparse(u).netloc.replace('www.', '')
+        for w in f['watch'][:2]:
+            if w not in used: used.add(w); links.append(f'<a href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>')
+        same = f['image'] and f['imagePage'] and f['imagePage'] == f['source']
+        if f['source'] and f['source'] not in used: used.add(f['source']); links.append(f'<a href="{esc(f["source"])}" target="_blank" rel="noopener">{"Credit and image source" if same else "Credit source"} · {esc(host(f["source"]))} ↗</a>')
+        if f['image'] and f['imagePage'] and f['imagePage'] not in used: used.add(f['imagePage']); links.append(f'<a href="{esc(f["imagePage"])}" target="_blank" rel="noopener">Image · {esc(host(f["imagePage"]))} ↗</a>')
+        links.append(f'<a href="../?maker={esc(r["id"])}&amp;film={esc(f["id"])}">On the map</a>')
+        request_url = f'../corrections.html?about={quote(f["title"] + " — " + nm)}&maker={quote(r["id"])}&film={quote(f["id"])}&page={quote(BASE + "/maker/" + r["id"] + ".html#" + f["id"])}'
+        links.append(f'<a href="{esc(request_url)}">Request a correction or withdrawal</a>')
+        links.append(f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{esc(f["year"] or "")}" data-maker="{esc(nm)}" data-page="{esc(r["id"])}.html#{esc(f["id"])}" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button>')
+        # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
+        langs = ', '.join(f['languageLabels']) if isinstance(f.get('languageLabels'), list) else (f['languages'] or '')
+        facts = ' · '.join(x for x in [f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else ''), f.get('length') or '', langs] if x)
+        role = public_credit(f['credit'])
+        themes = ''.join(f'<span>{esc(t)}</span>' for t in f.get('themes') or [])
+        items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft">{esc(f["title"])}{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
+                     f'<p class="fm">{esc(" · ".join(x for x in [role, facts] if x))}</p>{f"<p class=tags>{themes}</p>" if themes else ""}<p class="fl">{"".join(links)}</p></div></li>')
+    shown_quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
+    srcs = ''.join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(urlparse(s["url"]).netloc.replace("www.",""))}</a>'
+                   f'{" · " + esc(s["type"]) if s["type"] and not INTERNAL.search(s["type"]) and not re.search("credit", s["type"], re.I) else ""}'
+                   f'{" — “" + esc(shown_quote(s["evidence"])[:200]) + "”" if shown_quote(s["evidence"]) else ""}</li>'
+                   for s in r['sources'] if not re.search('discovery', s['type'] or '', re.I))
+    mla = f'“{esc(nm)}.” <i>{SITE}</i>, created by John Kennedy Godoy, University of Colorado Boulder, 2026, <span data-url>{esc(BASE)}/maker/{esc(r["id"])}.html</span>. Accessed <span data-acc></span>.'
+    chi = f'Godoy, John Kennedy. “{esc(nm)}.” <i>{SITE}</i>. University of Colorado Boulder, 2026. <span data-urlfull>{esc(BASE)}/maker/{esc(r["id"])}.html</span>.'
+    ris = f'TY  - ELEC\nTI  - {nm}\nT2  - {SITE}\nAU  - Godoy, John Kennedy\nPB  - University of Colorado Boulder\nPY  - 2026\nUR  - {{URL}}\nY2  - {{Y}}\nER  - \n'
+    correct = f'../corrections.html?about={quote(nm)}&record={quote(r["id"])}&page={quote(BASE + "/maker/" + r["id"] + ".html")}'
+    ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': nm, 'alternateName': r['aliases'] or None, 'url': f'{BASE}/maker/{r["id"]}.html',
+          'subjectOf': {'@type': 'WebSite', 'name': SITE},
+          'sameAs': [s['url'] for s in r['sources'] if 'wikipedia.org/wiki/Category' not in s['url']][:6] or None}
+    ld = {k: v for k, v in ld.items() if v}
+    movies = [{'@context': 'https://schema.org', '@type': 'Movie', 'name': f['title'], 'dateCreated': str(f['year']) if f['year'] else None, 'director': {'@type': 'Person', 'name': nm}} for f in films]
+    movies = [{k: v for k, v in m.items() if v} for m in movies]
+    body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p>' + (f'<p class="collab">{COLLAB}</p>' if collab else '') + f'<h1>{esc(nm)}</h1>'
+            + (f'<p class="who">{esc(who)}</p>' if who else '')
+            + ('<p class="unverified">Ancestral affiliation unverified: the only sources describe ancestry in third-party words. Not shown on the map by default.</p>' if r.get('unverified') else '')
+            + (f'<p class="lands">Names on the atlas: {esc(", ".join(r["lands"]))}</p>' if r['lands'] else '')
+            + (f'<p class="aka">Also credited as {esc(", ".join(r["aliases"]))}</p>' if r['aliases'] else '')
+            + f'<div class="actions"><a class="primary" href="../?maker={esc(r["id"])}">Open on the map</a><a href="{esc(correct)}">Suggest a correction</a></div>'
+            + f'<h2>Films <small>{len(films)}</small></h2><ol class="films">{"".join(items)}</ol>'
+            + (f'<h2>Sources</h2><ul class="src">{srcs}</ul>' if srcs else '')
+            + f'<h2 id="cite">Cite this page</h2><div class="cite"><p><b>MLA</b><button type="button" data-copy="mla-{esc(r["id"])}">Copy</button></p><p id="mla-{esc(r["id"])}">{mla}</p>'
+            + f'<p><b>Chicago</b><button type="button" data-copy="chi-{esc(r["id"])}">Copy</button></p><p id="chi-{esc(r["id"])}">{chi}</p>'
+            + f'<p><button type="button" id="ris" data-name="{esc(r["id"])}" data-ris="{esc(ris)}">Download for Zotero (RIS)</button></p></div>'
+            + ('<p class="note">A non-Indigenous filmmaker credited with the community named above. Listed as a collaborator; not counted among the atlas’s Indigenous filmmakers. Images remain with their rights holders.</p>' if collab else
+               '<p class="note">Identity is recorded only from the filmmaker’s own words or an explicit biographical source; it is never inferred from a film’s subject, language or setting. Images remain with their rights holders.</p>')
+            + CITE_JS + '<script src="../assets/screening.js"></script>')
+    head = '<script type="application/ld+json">' + json.dumps([ld] + movies, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    desc = f'{nm}{(", " + COLLAB + (", works with " + works_with(r) if works_with(r) else "")) if collab else (" (" + r["nation"] + ")" if r["nation"] else "")}: {len(films)} film{"s" if len(films) != 1 else ""} on the Indigenous Cinema Atlas.'
+    open(os.path.join(out, 'maker', r['id'] + '.html'), 'w', encoding='utf-8').write(page(f'{nm} · Indigenous Cinema Atlas', desc, body, 1, head).replace('<main>', '<main class="is-collaborator">' if collab else '<main>', 1))
+    pages.append(r)
+
+# A–Z directory
+pages.sort(key=lambda r: sortkey(r['name']))
+letters = {}
+for r in pages:
+    L = (sortkey(r['name'])[:1] or '#').upper()
+    letters.setdefault(L if L.isalpha() else '#', []).append(r)
+order = sorted(k for k in letters if k != '#') + (['#'] if '#' in letters else [])
+az = ''.join(f'<a href="#L-{k}">{k}</a>' for k in order)
+blocks = ''.join(f'<h2 id="L-{k}">{k}</h2><ul class="dir">' + ''.join(
+    f'<li{" class=is-collaborator" if is_collab(r) else ""} data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"]) + (" collaborator" if is_collab(r) else "")).lower())}"><a href="{esc(r["id"])}.html">{esc(r["name"])}</a><small>{f"<span class=collab>{COLLAB}</span>Works with {esc(works_with(r) or r['country'])}" if is_collab(r) else esc(r["nation"] or r["country"])} · {len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</small></li>'
+    for r in letters[k]) + '</ul>' for k in order)
+makers_n = sum(1 for r in pages if not is_collab(r)); collab_n = len(pages) - makers_n
+body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n:,} filmmakers on the public map, each with a permanent page you can cite.'
+        + (f' {collab_n} {COLLAB if collab_n == 1 else "Collaborators (Non-Indigenous)"} {"is" if collab_n == 1 else "are"} also listed, labeled, and not counted.' if collab_n else '') + '</p>'
+        f'<input id="q" type="search" placeholder="Find a filmmaker or people" aria-label="Find a filmmaker or people"><nav class="az" aria-label="Jump to letter">{az}</nav>{blocks}'
+        '<script>(()=>{const q=document.getElementById("q");q.oninput=()=>{const t=q.value.trim().toLowerCase();for(const li of document.querySelectorAll("ul.dir li"))li.hidden=!!t&&!li.dataset.q.includes(t);'
+        'for(const h of document.querySelectorAll("main h2")){const ul=h.nextElementSibling;const any=[...ul.children].some(li=>!li.hidden);h.hidden=ul.hidden=!any;}};})();</script>')
+open(os.path.join(out, 'maker', 'index.html'), 'w', encoding='utf-8').write(page('Filmmakers A–Z · Indigenous Cinema Atlas', f'{makers_n} Indigenous filmmakers on the atlas, A to Z.', body, 1))
+urls = [f'{BASE}/', f'{BASE}/about.html', f'{BASE}/resources.html', f'{BASE}/watch.html', f'{BASE}/indexes.html', f'{BASE}/maker/'] + [f'{BASE}/maker/{r["id"]}.html' for r in pages]
+open(os.path.join(out, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{esc(u)}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls) + '</urlset>\n')
+# Old addresses (13 Dec 2026): a filmmaker page that was published under a former id (<out>/ids-data.js, written by
+# tools/atlas/build.py from the research repository's atlas/master/ids.csv) becomes a small page that sends readers on
+# to the permanent one, film anchors (#film id) included. Not indexed, not in the sitemap.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
+import ids as IDS
+former = IDS.read_js(os.path.join(out, 'ids-data.js'))
+live = {r['id']: r for r in pages}
+back = {}
+for a in former:
+    back.setdefault(former[a], []).append(a)
+moved = 0
+for old, new in sorted(former.items()):
+    p = os.path.join(out, 'maker', old + '.html')
+    if IDS.kind_of(new) != 'filmmaker' or not os.path.exists(p):
+        continue
+    target = f'{new}.html' if new in live else 'index.html'
+    films = {f2: f['id'] for f in (live.get(new) or {}).get('films', []) for f2 in back.get(f['id'], [])}
+    url = f'{BASE}/maker/{target}'
+    open(p, 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        f'<title>Moved · Indigenous Cinema Atlas</title><link rel="canonical" href="{esc(url)}">'
+        f'<meta http-equiv="refresh" content="0; url={esc(target)}">'
+        f'<script>(()=>{{const f={json.dumps(films, separators=(",", ":"))},h=decodeURIComponent(location.hash.slice(1));'
+        f'location.replace({json.dumps(target)}+(h?"#"+encodeURIComponent(f[h]||h):""));}})();</script></head>'
+        f'<body><p>This page has moved: <a href="{esc(target)}">{esc((live.get(new) or {}).get("name") or "Filmmakers A–Z")}</a>.</p></body></html>\n')
+    moved += 1
+# A filmmaker no longer on the public map (13 Dec 2026: removed records, e.g. returned to the Queue for verification) keeps
+# no public page: the page at its address says only that the filmmaker is not on the atlas at present and leads to the
+# A–Z list. Nothing about the record stays on it, and the file is kept (not deleted) so the address does not break.
+gone = 0
+for fn in sorted(os.listdir(os.path.join(out, 'maker'))):
+    rid = fn[:-5] if fn.endswith('.html') else ''
+    if not re.fullmatch(r'DIR-\d+', rid) or rid in live or rid in former:
+        continue
+    open(os.path.join(out, 'maker', fn), 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Not on the atlas · Indigenous Cinema Atlas</title>'
+        '<link rel="canonical" href="' + esc(BASE) + '/maker/index.html"></head>'
+        '<body style="font:16px/1.5 Georgia,serif;max-width:36rem;margin:12vh auto;padding:0 1.2rem;color:#1d2a30">'
+        '<p>This filmmaker is not on the atlas at present.</p>'
+        '<p><a href="index.html">Filmmakers A–Z</a> · <a href="../">Open the atlas</a></p></body></html>\n')
+    gone += 1
+print('pages', len(pages), '+ index + sitemap', f'+ {moved} pages at former addresses' if moved else '', f'+ {gone} addresses of filmmakers not on the atlas' if gone else '')
