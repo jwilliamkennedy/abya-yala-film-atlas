@@ -50,7 +50,9 @@ def api(base, method, path, body=None):
     origin = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlsplit(base))
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(base.rstrip('/') + path, data=data, method=method, headers={
-        'Authorization': f'Bearer {oidc_token(origin)}', 'Content-Type': 'application/json', 'Accept': 'application/json'})
+        'Authorization': f'Bearer {oidc_token(origin)}', 'Content-Type': 'application/json', 'Accept': 'application/json',
+        # Cloudflare turns away Python's default signature before the request reaches the Worker (error 1010)
+        'User-Agent': 'atlas-entry-apply/1 (+https://indigenouscinemaatlas.org)'})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
