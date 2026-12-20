@@ -149,3 +149,6 @@ Requested by atlas owner: promote current beta/ to published root using tools/pr
 
 2026-12-20 (smaller top bar)
 Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.
+
+2026-12-20 (About: date corrected)
+Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.
