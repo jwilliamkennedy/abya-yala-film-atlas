@@ -1,4 +1,4 @@
-@import url("masthead.css?v=16-text");
+@import url("masthead.css?v=17-bar");
 @import url("fonts72.css");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
@@ -210,7 +210,7 @@ html[data-rail] #weave-notice{bottom:52px!important}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
 @media(min-width:901px){
-html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(66px,6.111vw,101px);scroll-padding-top:var(--mast-size)}
+html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(64px,5vw,72px);scroll-padding-top:var(--mast-size)}
 html[data-masthead]:not([data-reading-theme=night]){--ui-paper:#f4f5f6;--ui-ink:#1c2940;--ui-muted:#515b70;--bg:var(--ui-paper);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:#c8d0d2;--link:#1c2940;color-scheme:light}
 html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",sans-serif}
 html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
