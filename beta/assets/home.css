@@ -623,3 +623,8 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 
 /* More filters, at the foot of the themes list. */
 #families>a.more-filters{display:block;margin-top:2px;padding:13px 0 4px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+/* Parts of the world the Atlas has not reached yet: a quiet note on the globe, never a control. */
+.labels>.soon{margin:0;pointer-events:none;transform:translate(-50%,-50%);font:500 16px/1.25 var(--serif);letter-spacing:.02em;opacity:.86}
+.labels>.soon b{display:block;font-weight:500}
+.labels>.soon em{font-size:.8em;font-style:italic;opacity:.9}
+#families .genre a[aria-current]{text-decoration:underline;text-underline-offset:3px}
