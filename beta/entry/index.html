@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Entry area · Indigenous Cinema Atlas</title>
+<link rel="icon" href="../assets/icon-1107.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts72.css">
+<link rel="stylesheet" href="../assets/masthead.css">
+<link rel="stylesheet" href="entry.css">
+<script src="config.js"></script>
+<script type="module" src="entry.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the entry area</a>
+<nav class="bar atlas-mast" aria-label="Atlas">
+ <a href="../" class="mast-title"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
+ <a class="rail-item" href="../">Atlas</a>
+ <a class="rail-item" href="../indexes.html">Index</a>
+ <a class="rail-item" href="../watch.html">Watch</a>
+ <span class="rail-item mast-where" aria-current="page">Entry area</span>
+ <span class="mast-who" id="who" hidden></span>
+</nav>
+<header class="phone-head">
+ <a href="../" class="phone-title">Indigenous Cinema <em>Atlas</em></a>
+ <span class="phone-where">Entry area</span>
+</header>
+
+<main id="main" tabindex="-1">
+ <p id="not-connected" class="plain" hidden>Sign-in is not connected yet.</p>
+
+ <section id="signin" hidden aria-labelledby="signin-h">
+  <h1 id="signin-h">Entry area</h1>
+  <p class="lede">For the atlas's administrators: add and correct records, and share the work. Sign in with the Google account on the list of administrators.</p>
+  <div id="gsi-button" class="gsi"></div>
+  <p id="signin-msg" class="msg" role="status" aria-live="polite"></p>
+ </section>
+
+ <div id="app" hidden>
+  <nav id="menu" class="menu" aria-label="Entry area"></nav>
+  <div id="flash" class="msg" role="status" aria-live="polite"></div>
+
+  <section id="view-tasks" class="view" aria-labelledby="tasks-h" hidden>
+   <div class="tasks-layout">
+    <div class="tasks-main">
+     <h1 id="tasks-h">Tasks</h1>
+     <p id="task-counts" class="counts" aria-live="polite">&nbsp;</p>
+     <div class="seg" role="group" aria-label="Which tasks to show" id="task-filter">
+      <button type="button" data-view="all" aria-pressed="true">Everyone's</button>
+      <button type="button" data-view="mine" aria-pressed="false">Mine</button>
+      <button type="button" data-view="open" aria-pressed="false">Open</button>
+      <button type="button" data-view="done" aria-pressed="false">Done</button>
+     </div>
+     <div class="field sort-phone"><label for="task-sort">Sort by</label>
+      <select id="task-sort"><option value="updated descending">Latest change first</option><option value="title ascending">Task</option>
+       <option value="record ascending">Record</option><option value="who ascending">Who</option><option value="status ascending">Status</option></select></div>
+     <div class="table-wrap">
+      <table id="task-table" class="tasks">
+       <caption>Tasks shared by everyone in the entry area.<span class="sort-hint"> Choose a column heading to sort.</span></caption>
+       <thead><tr>
+        <th scope="col" aria-sort="none"><button type="button" data-sort="title">Task</button></th>
+        <th scope="col" aria-sort="none"><button type="button" data-sort="record">Record</button></th>
+        <th scope="col" aria-sort="none"><button type="button" data-sort="who">Who</button></th>
+        <th scope="col" aria-sort="none"><button type="button" data-sort="status">Status</button></th>
+        <th scope="col" aria-sort="descending"><button type="button" data-sort="updated">Updated</button></th>
+       </tr></thead>
+       <tbody></tbody>
+      </table>
+     </div>
+     <p id="task-empty" class="plain" hidden>No tasks here yet.</p>
+     <div id="task-more"></div>
+     <form id="task-add" class="inline-form" novalidate>
+      <h2>Add a task</h2>
+      <div class="field"><label for="task-title">What needs doing</label>
+       <input id="task-title" name="title" type="text" maxlength="200" autocomplete="off" placeholder="For example: Check the Morelia 2026 line-up"></div>
+      <div class="field" id="task-assign-wrap" hidden><label for="task-assign">Give it to</label>
+       <select id="task-assign"><option value="">Nobody yet</option></select></div>
+      <button type="submit" class="primary">Add the task</button>
+     </form>
+    </div>
+    <aside class="find-work" aria-labelledby="work-h">
+     <h2 id="work-h">Find work</h2>
+     <p class="small">Gaps in the atlas. "Take 10" gives you ten records nobody has yet.</p>
+     <ul id="work-lists" class="work-lists"></ul>
+     <p id="work-built" class="small"></p>
+    </aside>
+   </div>
+  </section>
+
+  <section id="view-form" class="view" aria-labelledby="form-h" hidden>
+   <h1 id="form-h">Add</h1>
+   <div id="kind-choice" class="seg kinds" role="group" aria-label="What to do"></div>
+   <p id="kind-lede" class="lede-2"></p>
+   <div id="finder" class="finder" hidden>
+    <label for="find-input" id="find-label">Find a record</label>
+    <input id="find-input" type="search" autocomplete="off" aria-describedby="find-help" aria-controls="find-results">
+    <p id="find-help" class="small">Type part of a name or title.</p>
+    <ul id="find-results" class="find-results"></ul>
+   </div>
+   <form id="entry-form" class="entry-form" novalidate hidden>
+    <p id="form-target" class="target"></p>
+    <div id="form-fields"></div>
+    <div class="field"><label for="f-note">Note for the record</label>
+     <textarea id="f-note" rows="2" maxlength="1000" aria-describedby="f-note-help"></textarea>
+     <p id="f-note-help" class="help">Optional. Kept with the entry in the Queue.</p></div>
+    <p id="hold-notice" class="notice" hidden></p>
+    <div id="form-errors" class="errors" role="alert" hidden></div>
+    <div class="actions"><button type="submit" class="primary" id="send">Send</button> <button type="button" id="cancel">Start again</button></div>
+   </form>
+  </section>
+
+  <section id="view-entries" class="view" aria-labelledby="entries-h" hidden>
+   <h1 id="entries-h">Entries</h1>
+   <p class="small">What was sent, and what happened to it. Entries are written to the Queue about once an hour.</p>
+   <div class="seg" role="group" aria-label="Whose entries" id="entries-filter" hidden>
+    <button type="button" data-all="0" aria-pressed="true">Mine</button>
+    <button type="button" data-all="1" aria-pressed="false">Everyone's</button>
+   </div>
+   <div class="table-wrap"><table class="tasks" id="entries-table">
+    <caption>Entries, newest first.</caption>
+    <thead><tr><th scope="col">Entry</th><th scope="col">Record</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col">Sent</th></tr></thead>
+    <tbody></tbody></table></div>
+  </section>
+
+  <section id="view-admins" class="view" aria-labelledby="admins-h" hidden>
+   <h1 id="admins-h">Administrators</h1>
+   <p class="small">People who may sign in. An owner can also take records off, change lands and push the beta to the main site.</p>
+   <form id="admins-form" novalidate>
+    <div class="table-wrap"><table class="tasks" id="admins-table">
+     <caption>Administrators</caption>
+     <thead><tr><th scope="col">Name</th><th scope="col">Google address</th><th scope="col">Role</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+     <tbody></tbody></table></div>
+    <p class="actions"><button type="button" id="admin-add">Add a person</button> <button type="submit" class="primary">Save the list</button></p>
+    <p id="admins-always" class="small"></p>
+   </form>
+  </section>
+
+  <section id="view-push" class="view" aria-labelledby="push-h" hidden>
+   <h1 id="push-h">Push the beta to the main site</h1>
+   <p id="push-last" class="plain"></p>
+   <p><button type="button" class="primary" id="push-ask">Push the beta to the main site</button></p>
+   <div id="push-confirm" class="confirm" hidden role="group" aria-labelledby="push-sentence">
+    <p id="push-sentence"></p>
+    <p><button type="button" class="primary" id="push-yes">Yes, push it</button> <button type="button" id="push-no">Cancel</button></p>
+   </div>
+  </section>
+ </div>
+</main>
+</body>
+</html>

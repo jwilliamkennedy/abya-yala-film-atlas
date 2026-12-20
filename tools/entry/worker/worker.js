@@ -1,0 +1,478 @@
+// The entry area's API: one Cloudflare Worker, no dependencies, no secrets.
+// Administrators sign in with Google on the entry page; the page sends the Google ID token with every call and this
+// Worker checks it itself against Google's published keys. The research repository's apply step calls /pending and
+// /result with a GitHub Actions OIDC token, checked the same way against GitHub's keys.
+//
+// Storage: one D1 database bound as DB (tables in schema.sql: admins, entries, pushes, tasks, task_notes, documents).
+// Every query is a prepared statement with bound values; each request makes a handful of queries (D1's free plan allows
+// 50 per invocation). Taking a task is one conditional UPDATE, and a unique index keeps one live task per record.
+// Variables: GOOGLE_CLIENT_ID, OWNER_EMAIL, ALLOWED_ORIGINS (comma-separated), GITHUB_REPOSITORY_ALLOWED, and
+// optionally GITHUB_REPOSITORY_ID (the repository's number, which survives a rename).
+// E-mail addresses never leave this Worker except to an owner (GET /admins, GET /submissions?all=1, GET /push) and to
+// the person they belong to (GET /me, their own entries).
+import { validateEntry } from '../../../beta/entry/validate.js';
+
+const GOOGLE_CERTS = 'https://www.googleapis.com/oauth2/v3/certs';
+const GOOGLE_ISS = ['accounts.google.com', 'https://accounts.google.com'];
+const GITHUB_JWKS = 'https://token.actions.githubusercontent.com/.well-known/jwks';
+const GITHUB_ISS = 'https://token.actions.githubusercontent.com';
+const MAX_BODY = 100 * 1024;
+const MAX_WORKLISTS = 8 * 1024 * 1024;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+function b64urlBytes(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+const b64urlJson = (s) => JSON.parse(new TextDecoder().decode(b64urlBytes(s)));
+
+function stamp(t) {
+  return new Date(t).toISOString().replace(/[-:T]/g, '').slice(0, 14);
+}
+function randomHex(n) {
+  const a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return [...a].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+export function makeWorker(schema, opts = {}) {
+  const now = opts.now || (() => Date.now());
+  const keySets = new Map();   // url -> {keys: Map(kid -> CryptoKey), until, fetched}
+
+  async function loadKeys(url, force) {
+    const have = keySets.get(url);
+    if (have && !force && have.until > now()) return have;
+    const res = await fetch(url);
+    if (!res.ok) throw new HttpError(503, 'Could not read the signing keys.');
+    const body = await res.json();
+    const keys = new Map();
+    for (const jwk of body.keys || []) {
+      if (jwk.kty !== 'RSA' || !jwk.kid) continue;
+      const key = await crypto.subtle.importKey('jwk', {kty: 'RSA', n: jwk.n, e: jwk.e, alg: 'RS256', ext: true},
+        {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['verify']);
+      keys.set(jwk.kid, key);
+    }
+    const age = /max-age=(\d+)/.exec(res.headers.get('cache-control') || '');
+    const set = {keys, until: now() + 1000 * Math.min(age ? Number(age[1]) : 3600, 6 * 3600), fetched: now()};
+    keySets.set(url, set);
+    return set;
+  }
+
+  async function verifyJwt(token, url) {
+    const parts = String(token || '').split('.');
+    if (parts.length !== 3) throw new HttpError(401, 'Sign in again.');
+    let header, payload;
+    try { header = b64urlJson(parts[0]); payload = b64urlJson(parts[1]); } catch { throw new HttpError(401, 'Sign in again.'); }
+    if (header.alg !== 'RS256' || !header.kid) throw new HttpError(401, 'Sign in again.');
+    let set = await loadKeys(url, false);
+    if (!set.keys.has(header.kid) && now() - set.fetched > 60 * 1000) set = await loadKeys(url, true);
+    const key = set.keys.get(header.kid);
+    if (!key) throw new HttpError(401, 'Sign in again.');
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64urlBytes(parts[2]),
+      new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    if (!ok) throw new HttpError(401, 'Sign in again.');
+    const t = now() / 1000;
+    if (typeof payload.exp !== 'number' || payload.exp <= t) throw new HttpError(401, 'Your sign-in has expired. Sign in again.');
+    if (typeof payload.nbf === 'number' && payload.nbf > t + 60) throw new HttpError(401, 'Sign in again.');
+    return payload;
+  }
+
+  const LIVE = ['open', 'in_hand', 'sent', 'held'];
+  const LIVE_SQL = "('open','in_hand','sent','held')";
+  const iso = () => new Date(now()).toISOString();
+  const all = async (stmt) => (await stmt.all()).results || [];
+
+  async function googleUser(request, env) {
+    const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!token) throw new HttpError(401, 'Sign in first.');
+    const p = await verifyJwt(token, GOOGLE_CERTS);
+    if (!GOOGLE_ISS.includes(p.iss)) throw new HttpError(401, 'Sign in again.');
+    if (!env.GOOGLE_CLIENT_ID || p.aud !== env.GOOGLE_CLIENT_ID) throw new HttpError(401, 'Sign in again.');
+    if (!(p.email_verified === true || p.email_verified === 'true') || !p.email) throw new HttpError(403, 'This Google account has no verified address.');
+    const email = String(p.email).toLowerCase();
+    const listed = await env.DB.prepare('SELECT name, role FROM admins WHERE email = ?').bind(email).first();
+    const owner = String(env.OWNER_EMAIL || '').toLowerCase();
+    if (email === owner) return {email, name: listed?.name || p.name || 'Atlas owner', role: 'owner'};
+    if (!listed) throw new HttpError(403, 'This address is not on the list of administrators.');
+    return {email, name: listed.name || p.name || email.split('@')[0], role: listed.role === 'owner' ? 'owner' : 'editor'};
+  }
+
+  async function githubCaller(request, env) {
+    const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!token) throw new HttpError(401, 'No token.');
+    const p = await verifyJwt(token, GITHUB_JWKS);
+    const origin = new URL(request.url).origin;
+    const repo = env.GITHUB_REPOSITORY_ALLOWED;
+    if (p.iss !== GITHUB_ISS) throw new HttpError(401, 'Wrong issuer.');
+    if (p.aud !== origin) throw new HttpError(401, 'Wrong audience.');
+    if (!repo || p.repository !== repo) throw new HttpError(403, 'Wrong repository.');
+    if (p.ref !== 'refs/heads/main') throw new HttpError(403, 'Wrong branch.');
+    if (!String(p.workflow_ref || '').startsWith(`${repo}/.github/workflows/entry-apply.yml@refs/heads/main`)) throw new HttpError(403, 'Wrong workflow.');
+    if (env.GITHUB_REPOSITORY_ID && String(p.repository_id) !== String(env.GITHUB_REPOSITORY_ID)) throw new HttpError(403, 'Wrong repository id.');
+    return p;
+  }
+
+  async function readBody(request, limit = MAX_BODY) {
+    const text = await request.text();
+    if (text.length > limit) throw new HttpError(413, 'The entry is too large.');
+    try { return JSON.parse(text || '{}'); } catch { throw new HttpError(400, 'The entry could not be read.'); }
+  }
+
+  const entryOut = (r, withEmail) => {
+    const b = JSON.parse(r.body || '{}');
+    return {id: r.id, kind: r.kind, target: r.target, fields: b.fields || {}, note: b.note || '', status: r.status, message: r.message,
+      commit: r.commit_sha, entered_by: withEmail ? {name: r.entered_name, email: r.entered_email} : {name: r.entered_name},
+      role: r.role, entered_at: r.entered_at, result_at: r.result_at || ''};
+  };
+  const pushOut = (r, withEmail) => ({id: r.id, kind: 'push', status: r.status, message: r.message, commit: r.commit_sha,
+    requested_by: withEmail ? {name: r.requested_name, email: r.requested_email} : {name: r.requested_name}, role: r.role,
+    requested_at: r.requested_at, result_at: r.result_at || ''});
+
+  async function route(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const m = request.method;
+    const DB = env.DB;
+
+    // ---------------- the apply step (GitHub Actions OIDC) ----------------
+    if (path === '/pending' && m === 'GET') {
+      await githubCaller(request, env);
+      const [e, p] = await DB.batch([
+        DB.prepare("SELECT * FROM entries WHERE status = 'pending' ORDER BY entered_at LIMIT 200"),
+        DB.prepare("SELECT * FROM pushes WHERE status = 'pending' ORDER BY requested_at"),
+      ]);
+      const entries = e.results.map((r) => { const o = entryOut(r, false); delete o.status; delete o.message; delete o.commit; delete o.result_at; return o; });
+      const pushes = p.results.map((r) => ({id: r.id, kind: 'push', requested_by: {name: r.requested_name}, role: r.role, requested_at: r.requested_at}));
+      return {entries, pushes};
+    }
+    if (path === '/result' && m === 'POST') {
+      await githubCaller(request, env);
+      const b = await readBody(request);
+      const id = String(b.id || '');
+      const isEntry = /^S\d{14}-[0-9a-f]{6,}$/.test(id), isPush = /^P\d{14}-[0-9a-f]{6,}$/.test(id);
+      if (!isEntry && !isPush) throw new HttpError(400, 'Unknown id.');
+      if (!['applied', 'refused', 'held'].includes(b.status)) throw new HttpError(400, 'status must be applied, held or refused.');
+      if (b.status === 'held' && isPush) throw new HttpError(400, 'A push is applied or refused.');
+      const at = iso(), msg = String(b.message || '').slice(0, 4000);
+      const commit = /^[0-9a-f]{7,40}$/.test(String(b.commit || '')) ? b.commit : '';
+      const table = isEntry ? 'entries' : 'pushes';
+      const r = await DB.prepare(`UPDATE ${table} SET status = ?, message = ?, commit_sha = ?, result_at = ? WHERE id = ? AND (status = 'pending' OR status = ?)`)
+        .bind(b.status, msg, commit, at, id, b.status).run();
+      if (!r.meta.changes) {
+        const row = await DB.prepare(`SELECT status FROM ${table} WHERE id = ?`).bind(id).first();
+        throw new HttpError(row ? 409 : 404, row ? 'Already decided.' : 'Unknown id.');
+      }
+      if (isEntry) {                      // the task that waited on this entry follows it
+        const st = b.status === 'applied' ? 'done' : b.status === 'held' ? 'held' : 'in_hand';
+        await DB.prepare(`UPDATE tasks SET status = ?, reason = ?, entry_id = CASE WHEN ? = 'in_hand' THEN NULL ELSE entry_id END,
+            updated = ?, updated_name = 'Entry area' WHERE entry_id = ?`).bind(st, st === 'done' ? '' : msg, st, at, id).run();
+      }
+      return {ok: true};
+    }
+    if (path === '/worklists/hash' && m === 'GET') {
+      await githubCaller(request, env);
+      const rows = await all(DB.prepare("SELECT name, hash FROM documents WHERE name LIKE 'worklist%'"));
+      return {hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash]))};
+    }
+    if (path === '/worklists' && m === 'PUT') {
+      await githubCaller(request, env);
+      const b = await readBody(request, MAX_WORKLISTS);
+      const keys = new Set((schema.worklists || []).map((w) => w.key));
+      const ids = /^(DIR|FILM)-\d{4,}$/;
+      if (!b.meta || typeof b.meta !== 'object' || typeof (b.lists || {}) !== 'object') throw new HttpError(400, 'Send {meta, lists, hashes}.');
+      const at = iso(), stmts = [];
+      for (const [k, v] of Object.entries(b.lists || {})) {
+        if (!keys.has(k) || !Array.isArray(v) || v.some((x) => !Array.isArray(x) || !ids.test(x[0]) || typeof x[1] !== 'string')) throw new HttpError(400, `Bad list ${k}.`);
+        const body = JSON.stringify(v);
+        if (body.length > 1.5e6) throw new HttpError(413, `List ${k} is too large for one row.`);
+        stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`worklist:${k}`, body, String(b.hashes?.[k] || ''), at));
+      }
+      stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)')
+        .bind('worklists:meta', JSON.stringify({built: String(b.meta.built || ''), totals: b.meta.totals || {}, counts: b.meta.counts || {}}), String(b.hashes?.meta || ''), at));
+      await DB.batch(stmts);
+      return {ok: true, stored: stmts.length};
+    }
+
+    // ---------------- administrators (Google ID token) ----------------
+    const me = await googleUser(request, env);
+    const owner = me.role === 'owner';
+    if (path === '/me' && m === 'GET') return {email: me.email, name: me.name, role: me.role};
+    if (path === '/worklists' && m === 'GET') {
+      const r = await DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first();
+      return r ? JSON.parse(r.body) : {built: '', totals: {}, counts: {}};
+    }
+
+    if (path === '/submissions' && m === 'POST') {
+      const body = await readBody(request);
+      const v = validateEntry(schema, body, me.role);
+      if (!v.ok) throw new HttpError(422, v.errors.join(' '));
+      const at = iso(), id = `S${stamp(now())}-${randomHex(4)}`;
+      const gaps = (schema.worklists || []).filter((w) => w.kind === v.entry.kind).map((w) => w.key);
+      await DB.batch([
+        DB.prepare('INSERT INTO entries (id, kind, target, body, entered_name, entered_email, role, entered_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, v.entry.kind, v.entry.target, JSON.stringify({fields: v.entry.fields, note: v.entry.note}), me.name, me.email, me.role, at),
+        // a task this person holds for the same record (and the same kind of form) moves to "Sent"
+        DB.prepare(`UPDATE tasks SET status = 'sent', entry_id = ?, reason = '', updated = ?, updated_name = ?
+            WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ?
+              AND (gap = '' OR gap IN (SELECT value FROM json_each(?)))`).bind(id, at, me.name, me.email, v.entry.target, JSON.stringify(gaps)),
+      ]);
+      return {id, status: 201};
+    }
+    if (path === '/submissions' && m === 'GET') {
+      const everyone = url.searchParams.get('all') === '1';
+      if (everyone && !owner) throw new HttpError(403, 'Only an owner can see every entry.');
+      const rows = everyone
+        ? await all(DB.prepare('SELECT * FROM entries ORDER BY entered_at DESC LIMIT 300'))
+        : await all(DB.prepare('SELECT * FROM entries WHERE entered_email = ? ORDER BY entered_at DESC LIMIT 300').bind(me.email));
+      return {submissions: rows.map((r) => entryOut(r, everyone || r.entered_email === me.email))};
+    }
+    if (path === '/admins' && (m === 'GET' || m === 'PUT')) {
+      if (!owner) throw new HttpError(403, 'Only an owner can see or change the list.');
+      if (m === 'PUT') {
+        const b = await readBody(request);
+        if (!Array.isArray(b.admins)) throw new HttpError(400, 'Send {admins: [...]}.');
+        const seen = new Set(), list = [];
+        for (const a of b.admins) {
+          const email = String(a?.email || '').trim().toLowerCase(), name = String(a?.name || '').trim();
+          if (!EMAIL.test(email)) throw new HttpError(422, `Not an e-mail address: ${email || '(empty)'}.`);
+          if (!name || name.length > 100) throw new HttpError(422, `Give a name for ${email}.`);
+          if (!['owner', 'editor'].includes(a.role)) throw new HttpError(422, `Role for ${email}: owner or editor.`);
+          if (seen.has(email)) continue;
+          seen.add(email); list.push({email, name, role: a.role});
+        }
+        await DB.batch([DB.prepare('DELETE FROM admins'),
+          DB.prepare("INSERT INTO admins (email, name, role) SELECT json_extract(value, '$.email'), json_extract(value, '$.name'), json_extract(value, '$.role') FROM json_each(?)")
+            .bind(JSON.stringify(list))]);
+      }
+      return {admins: await all(DB.prepare('SELECT email, name, role FROM admins ORDER BY name')), always_owner: String(env.OWNER_EMAIL || '').toLowerCase()};
+    }
+    if (path === '/tasks' || path.startsWith('/tasks/')) return tasks(request, env, me, url, path, m);
+    if (path === '/push' && (m === 'GET' || m === 'POST')) {
+      if (!owner) throw new HttpError(403, 'Only an owner can push the beta to the main site.');
+      if (m === 'POST') {
+        const id = `P${stamp(now())}-${randomHex(4)}`;
+        try {
+          await DB.prepare('INSERT INTO pushes (id, requested_name, requested_email, role, requested_at) VALUES (?, ?, ?, ?, ?)')
+            .bind(id, me.name, me.email, me.role, iso()).run();
+        } catch (e) {
+          if (/UNIQUE|constraint/i.test(String(e?.message))) throw new HttpError(409, 'A push is already waiting to be sent.');
+          throw e;
+        }
+        return {id, status: 201};
+      }
+      const last = await DB.prepare('SELECT * FROM pushes ORDER BY requested_at DESC LIMIT 1').first();
+      return {last: last ? pushOut(last, true) : null};
+    }
+    throw new HttpError(404, 'Not found.');
+  }
+
+  // ---------------- Tasks: shared by every administrator ----------------
+  const TASK_COLS = 'id, title, record_kind, record_id, record_name, gap, status, assigned_email, assigned_name, created_name, created, updated, updated_name, note, reason, entry_id';
+  const taskOut = (t, me, notes = []) => ({
+    id: t.id, title: t.title, mine: !!me && t.assigned_email === me.email,
+    record: t.record_id ? {kind: t.record_kind, id: t.record_id, name: t.record_name || t.record_id} : null,
+    gap: t.gap || '', status: t.status, assigned_to: t.assigned_email ? {name: t.assigned_name} : null,
+    created_by: {name: t.created_name}, created: t.created, updated: t.updated, updated_by: {name: t.updated_name},
+    note: t.note || '', notes, reason: t.reason || '', entry_id: t.entry_id || '',
+  });
+  const RECORD = /^(DIR|FILM)-\d{4,}$/;
+
+  async function withNotes(DB, rows, me) {
+    if (!rows.length) return [];
+    const notes = await all(DB.prepare('SELECT task_id, by_name, at, text FROM task_notes WHERE task_id IN (SELECT value FROM json_each(?)) ORDER BY at')
+      .bind(JSON.stringify(rows.map((t) => t.id))));
+    const by = new Map();
+    for (const n of notes) { if (!by.has(n.task_id)) by.set(n.task_id, []); by.get(n.task_id).push({by: n.by_name, at: n.at, text: n.text}); }
+    return rows.map((t) => taskOut(t, me, by.get(t.id) || []));
+  }
+  async function oneTask(DB, id, me) {
+    const t = await DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE id = ?`).bind(id).first();
+    return t ? (await withNotes(DB, [t], me))[0] : null;
+  }
+
+  async function tasks(request, env, me, url, path, m) {
+    const DB = env.DB, at = iso(), owner = me.role === 'owner';
+    const newId = () => `T${stamp(now())}-${randomHex(4)}`;
+    const wl = Object.fromEntries((schema.worklists || []).map((w) => [w.key, w]));
+    if (path === '/tasks' && m === 'GET') {
+      const before = url.searchParams.get('before') || null;
+      const week = new Date(now() - 7 * 864e5).toISOString();
+      const [counts, live, done] = await DB.batch([
+        DB.prepare(`SELECT SUM(status = 'open') AS open, SUM(status = 'in_hand') AS in_hand, SUM(status IN ${LIVE_SQL}) AS live,
+            SUM(status = 'done' AND updated >= ?) AS done_week, SUM(status = 'done') AS done, SUM(assigned_email = ? AND status IN ${LIVE_SQL}) AS mine FROM tasks`).bind(week, me.email),
+        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} ORDER BY updated DESC LIMIT 501`),
+        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status = 'done' AND (? IS NULL OR updated < ?) ORDER BY updated DESC LIMIT 101`).bind(before, before),
+      ]);
+      const c = counts.results[0] || {};
+      const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
+      const list = await withNotes(DB, [...liveRows, ...doneRows], me);
+      return {tasks: list, me: {name: me.name, role: me.role},
+        counts: {open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0},
+        more_live: live.results.length > 500, more_done: done.results.length > 100, next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ''};
+    }
+    if (path === '/tasks' && m === 'POST') {
+      const b = await readBody(request);
+      const title = String(b.title || '').trim();
+      if (!title || title.length > 200 || /[\r\n]/.test(title)) throw new HttpError(422, 'Write the task in one line (up to 200 characters).');
+      let rec = [null, null, null];
+      if (b.record) {
+        const id = String(b.record.id || '');
+        if (!RECORD.test(id)) throw new HttpError(422, 'The record is not one on the atlas.');
+        rec = [id.startsWith('DIR') ? 'filmmaker' : 'film', id, String(b.record.name || '').slice(0, 200)];
+      }
+      const gap = String(b.gap || '');
+      if (gap && !wl[gap]) throw new HttpError(422, 'Unknown work list.');
+      let assigned = [null, null];
+      if (b.assign_to) {
+        if (!owner) throw new HttpError(403, 'Only an owner can give a task to someone.');
+        const a = await adminByEmail(env, b.assign_to);
+        assigned = [a.email, a.name];
+      }
+      const id = newId();
+      try {
+        await DB.prepare(`INSERT INTO tasks (id, title, record_kind, record_id, record_name, gap, status, assigned_email, assigned_name,
+            created_email, created_name, created, updated, updated_name, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          .bind(id, title, ...rec, gap, assigned[0] ? 'in_hand' : 'open', ...assigned, me.email, me.name, at, at, me.name, String(b.note || '').slice(0, 1000)).run();
+      } catch (e) {
+        if (/UNIQUE|constraint/i.test(String(e?.message))) throw new HttpError(409, 'That record already has a task.');
+        throw e;
+      }
+      return {task: await oneTask(DB, id, me), status: 201};
+    }
+    if (path === '/tasks/take' && m === 'POST') {
+      const b = await readBody(request);
+      const w = wl[b.list];
+      if (!w) throw new HttpError(422, 'Unknown work list.');
+      const want = Math.max(1, Math.min(10, Number(b.count) || 10));
+      const [doc, liveRows] = await DB.batch([
+        DB.prepare('SELECT body FROM documents WHERE name = ?').bind(`worklist:${w.key}`),
+        DB.prepare(`SELECT record_id FROM tasks WHERE record_id IS NOT NULL AND status IN ${LIVE_SQL}`),
+      ]);
+      const list = doc.results[0] ? JSON.parse(doc.results[0].body) : [];
+      let live = new Set(liveRows.results.map((r) => r.record_id));
+      const tried = new Set(), made = [];
+      // top up until enough are made or the list is exhausted; the unique index on live tasks drops a record someone
+      // else took in the meantime (OR IGNORE), and RETURNING says which rows went in
+      for (let round = 0, fresh = true; round < 9 && made.length < want; round++) {
+        const free = list.filter(([rid]) => !live.has(rid) && !tried.has(rid));
+        if (!free.length) {
+          if (fresh) break;
+          live = new Set((await all(DB.prepare(`SELECT record_id FROM tasks WHERE record_id IS NOT NULL AND status IN ${LIVE_SQL}`))).map((r) => r.record_id));
+          fresh = true;
+          continue;
+        }
+        fresh = false;
+        const need = want - made.length;
+        const tryRows = free.slice(0, need).map(([rid, name], n) => [`${newId()}${n}`, rid, name]);
+        tryRows.forEach((x) => tried.add(x[1]));
+        const got = await all(DB.prepare(`INSERT OR IGNORE INTO tasks (id, title, record_kind, record_id, record_name, gap, status, assigned_email, assigned_name,
+              created_email, created_name, created, updated, updated_name)
+            SELECT json_extract(value, '$[0]'), ?, ?, json_extract(value, '$[1]'), json_extract(value, '$[2]'), ?, 'in_hand', ?, ?, ?, ?, ?, ?, ?
+            FROM json_each(?) ORDER BY key LIMIT ? RETURNING ${TASK_COLS}`)
+          .bind(w.task, w.of, w.key, me.email, me.name, me.email, me.name, at, at, me.name, JSON.stringify(tryRows), need));
+        const order = new Map(tryRows.map((x, n) => [x[0], n]));
+        made.push(...got.sort((x, y) => order.get(x.id) - order.get(y.id)));
+      }
+      return {tasks: made.slice(0, want).map((t) => taskOut(t, me))};
+    }
+    const mm = /^\/tasks\/(T\d{14}-[0-9a-f]{6,}[0-9]*)$/.exec(path);
+    if (mm && m === 'PATCH') {
+      const id = mm[1];
+      const b = await readBody(request);
+      const isOwner = owner ? 1 : 0;
+      const set = 'updated = ?, updated_name = ?';
+      let r;
+      switch (b.action) {
+        case 'take':
+          r = await DB.prepare(`UPDATE tasks SET assigned_email = ?, assigned_name = ?, status = CASE WHEN status = 'open' THEN 'in_hand' ELSE status END, ${set}
+              WHERE id = ? AND (assigned_email IS NULL OR assigned_email = ?) AND status <> 'done'`).bind(me.email, me.name, at, me.name, id, me.email).run();
+          break;
+        case 'release':
+          r = await DB.prepare(`UPDATE tasks SET assigned_email = NULL, assigned_name = NULL, status = CASE WHEN status = 'in_hand' THEN 'open' ELSE status END, ${set}
+              WHERE id = ? AND status <> 'done' AND assigned_email IS NOT NULL AND (assigned_email = ? OR ? = 1)`).bind(at, me.name, id, me.email, isOwner).run();
+          break;
+        case 'note': {
+          const text = String(b.note || '').trim();
+          if (!text || text.length > 1000) throw new HttpError(422, 'Write the note (up to 1,000 characters).');
+          const [u] = await DB.batch([
+            DB.prepare(`UPDATE tasks SET note = ?, ${set} WHERE id = ?`).bind(text, at, me.name, id),
+            DB.prepare('INSERT INTO task_notes (task_id, by_name, at, text) SELECT id, ?, ?, ? FROM tasks WHERE id = ?').bind(me.name, at, text, id),
+          ]);
+          r = u;
+          break;
+        }
+        case 'done':
+          r = await DB.prepare(`UPDATE tasks SET status = 'done', ${set} WHERE id = ? AND record_id IS NULL AND status <> 'done' AND (assigned_email = ? OR ? = 1)`)
+            .bind(at, me.name, id, me.email, isOwner).run();
+          break;
+        case 'assign': {
+          if (!owner) throw new HttpError(403, 'Only an owner can give a task to someone.');
+          const a = await adminByEmail(env, b.to);
+          r = await DB.prepare(`UPDATE tasks SET assigned_email = ?, assigned_name = ?, status = CASE WHEN status = 'open' THEN 'in_hand' ELSE status END, ${set}
+              WHERE id = ? AND status <> 'done'`).bind(a.email, a.name, at, me.name, id).run();
+          break;
+        }
+        default:
+          throw new HttpError(400, 'Unknown action.');
+      }
+      if (!r.meta.changes) {
+        const t = await DB.prepare('SELECT status, assigned_email, assigned_name, record_id FROM tasks WHERE id = ?').bind(id).first();
+        if (!t) throw new HttpError(404, 'No such task.');
+        if (t.status === 'done') throw new HttpError(409, 'This task is done.');
+        if (b.action === 'take') throw new HttpError(409, `${t.assigned_name} has this task.`);
+        if (b.action === 'done' && t.record_id) throw new HttpError(409, 'A task on a record is done when its entry is on the beta.');
+        if (b.action === 'release' && !t.assigned_email) throw new HttpError(409, 'Nobody has this task.');
+        throw new HttpError(403, b.action === 'release' ? 'Only the person who has it, or an owner, can give it back.' : 'Take the task first.');
+      }
+      return {task: await oneTask(DB, id, me)};
+    }
+    throw new HttpError(404, 'Not found.');
+  }
+
+  async function adminByEmail(env, email) {
+    const e = String(email || '').trim().toLowerCase();
+    const a = await env.DB.prepare('SELECT email, name FROM admins WHERE email = ?').bind(e).first();
+    if (a) return a;
+    if (e && e === String(env.OWNER_EMAIL || '').toLowerCase()) return {name: 'Atlas owner', email: e};
+    throw new HttpError(422, 'That person is not on the list of administrators.');
+  }
+
+  function cors(request, env) {
+    const origin = request.headers.get('origin');
+    if (!origin) return {ok: true, headers: {}};
+    const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!allowed.includes(origin)) return {ok: false, headers: {Vary: 'Origin'}};
+    return {ok: true, headers: {
+      'Access-Control-Allow-Origin': origin, Vary: 'Origin',
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, OPTIONS', 'Access-Control-Max-Age': '600',
+    }};
+  }
+
+  return {
+    async fetch(request, env) {
+      const c = cors(request, env);
+      const json = (status, body) => new Response(JSON.stringify(body), {status,
+        headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...c.headers}});
+      if (!c.ok) return json(403, {error: 'This address may not use the entry area.'});
+      if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: c.headers});
+      try {
+        const out = await route(request, env);
+        const status = out.status || 200;
+        delete out.status;
+        return json(status, out);
+      } catch (e) {
+        if (e instanceof HttpError) return json(e.status, {error: e.message});
+        return json(500, {error: 'Something went wrong. Try again.'});
+      }
+    },
+  };
+}

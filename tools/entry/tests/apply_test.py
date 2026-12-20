@@ -1,0 +1,244 @@
+"""Test of the apply step against a scratch copy of the research repository (its origin is a local bare repository;
+nothing is pushed anywhere else). A small local server stands in for the Worker and for the Actions OIDC endpoint.
+
+usage: python3 tests/apply_test.py <scratch research repo> <scratch site clone> <site tools dir>"""
+import json, os, re, shutil, subprocess, sys, tempfile, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+APPLY = os.path.join(HERE, '..', 'entry_apply.py')
+SCHEMA = os.path.join(HERE, '..', '..', '..', 'beta', 'entry', 'schema.json')
+REPO, SITE, TOOLS = map(os.path.abspath, sys.argv[1:4])
+BANNED = re.compile(r'claude|anthropic|chatgpt|openai|copilot|gemini|assistant|generated with|co-authored', re.I)
+
+STATE = {'entries': [], 'pushes': [], 'results': {}, 'token_calls': 0, 'worklists': None}
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, code, body):
+        b = json.dumps(body).encode()
+        self.send_response(code); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+    def do_GET(self):
+        if self.path.startswith('/token'):
+            assert self.headers.get('Authorization') == 'Bearer request-token'
+            assert 'audience=http%3A%2F%2F127.0.0.1' in self.path, self.path
+            STATE['token_calls'] += 1
+            return self.send(200, {'value': 'oidc-token'})
+        assert self.headers.get('Authorization') == 'Bearer oidc-token'
+        if self.path == '/worklists/hash':
+            W = STATE['worklists'] or {}
+            return self.send(200, {'hashes': {**{f'worklist:{k}': v for k, v in W.get('hashes', {}).items() if k != 'meta'},
+                                              **({'worklists:meta': W['hashes']['meta']} if W.get('hashes', {}).get('meta') else {})}})
+        if self.path == '/pending':
+            pend = lambda xs: [x for x in xs if x['id'] not in STATE['results']]
+            return self.send(200, {'entries': pend(STATE['entries']), 'pushes': pend(STATE['pushes'])})
+        self.send(404, {'error': 'no'})
+    def do_POST(self):
+        assert self.headers.get('Authorization') == 'Bearer oidc-token'
+        body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if self.path == '/result':
+            STATE['results'][body['id']] = body
+            return self.send(200, {'ok': True})
+        self.send(404, {'error': 'no'})
+    def do_PUT(self):
+        assert self.headers.get('Authorization') == 'Bearer oidc-token'
+        body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if self.path == '/worklists':
+            W = STATE['worklists'] or {'lists': {}, 'hashes': {}}
+            W['lists'].update(body['lists']); W['hashes'].update(body['hashes']); W['meta'] = body['meta']
+            STATE['worklists'] = W; STATE['worklist_puts'] = STATE.get('worklist_puts', 0) + 1
+            STATE['last_put_lists'] = len(body['lists'])
+            return self.send(200, {'ok': True})
+        self.send(404, {'error': 'no'})
+
+srv = ThreadingHTTPServer(('127.0.0.1', 0), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+API = f'http://127.0.0.1:{srv.server_port}'
+ENV = dict(os.environ, ACTIONS_ID_TOKEN_REQUEST_URL=f'{API}/token?api-version=2.0', ACTIONS_ID_TOKEN_REQUEST_TOKEN='request-token')
+ENV.pop('GITHUB_OUTPUT', None)
+
+def run(*args):
+    p = subprocess.run([sys.executable, APPLY, *args], capture_output=True, text=True, env=ENV)
+    print(p.stdout.strip()); print(p.stderr.strip()[-2000:]) if p.returncode else None
+    return p
+
+def git(repo, *a):
+    return subprocess.run(['git', '-C', repo, *a], capture_output=True, text=True, check=True).stdout.strip()
+
+results = []
+def check(name, cond, detail=''):
+    results.append((name, bool(cond)))
+    print(('PASS ' if cond else 'FAIL ') + name + (f' — {detail}' if detail and not cond else ''))
+
+def entry(i, kind, target, fields, who='Student Editor', role='editor', note=''):
+    return {'id': f'S20261220010{i:03d}-a1b2c3d{i}', 'kind': kind, 'target': target, 'fields': fields, 'note': note,
+            'entered_by': {'name': who}, 'role': role, 'entered_at': f'2026-12-20T01:0{i}:00Z'}
+
+E = [
+    entry(1, 'add_filmmaker', '', {
+        'name': 'Testa Example-Person', 'entity': 'Person', 'nation': 'Example Nation', 'affiliation_basis': 'Own words',
+        'source_1_url': 'https://example.org/testa/bio', 'source_1_quote': 'I am an Example Nation filmmaker.',
+        'source_1_detail': 'Filmmaker biography | A | 2026-12-20', 'title': 'An Example Short', 'year': '2024',
+        'credit': 'Director', 'film_source': 'https://example.org/festival/an-example-short', 'form': 'Documentary',
+        'length': 'Short', 'themes': ['Linguistic Preservation'], 'primary_theme': 'Linguistic Preservation',
+        'theme_source': 'https://example.org/festival/an-example-short'}),
+    entry(2, 'add_film', 'DIR-0058', {'title': 'An Example Feature For Testing', 'year': '2025', 'credit': 'Director',
+                                      'film_source': 'https://example.org/films/example-feature'}),
+    entry(3, 'correct_filmmaker', 'DIR-0058', {'community': 'Cree / Métis (test correction)',
+                                               'evidence_url': 'https://example.org/agj/bio'}),
+    entry(4, 'correct_film', 'FILM-0061', {'year': '2016', 'evidence_url': 'https://example.org/fire-song'}),
+    entry(5, 'remove', 'FILM-1810', {'credit_of': 'DIR-0058', 'reason': 'Test removal: duplicate credit.'},
+          who='Atlas Owner', role='owner'),
+    # refused: a theme not in the list
+    entry(6, 'add_film', 'DIR-0058', {'title': 'Bad Themes', 'credit': 'Director', 'film_source': 'https://example.org/x',
+                                      'themes': ['Not A Theme']}),
+    # refused: a duplicate of a published filmmaker
+    entry(7, 'add_filmmaker', '', {
+        'name': 'Adam Garnet Jones', 'entity': 'Person', 'nation': 'Cree', 'affiliation_basis': 'Own words',
+        'source_1_url': 'https://example.org/a', 'source_1_quote': 'Cree filmmaker.', 'source_1_detail': 'Biography | A | 2026-12-20',
+        'title': 'Another', 'credit': 'Director', 'film_source': 'https://example.org/b'}),
+    # refused by the Queue check itself: a land id that is not in lands.csv
+    entry(8, 'correct_filmmaker', 'DIR-0058', {'lands': 'Nowhere Land [LAND-99999999]',
+                                               'evidence_url': 'https://example.org/c'}, who='Atlas Owner', role='owner'),
+    # refused: an editor taking a record off
+    entry(9, 'remove', 'DIR-0058', {'reason': 'Should not work.'}),
+    entry(10, 'lead', '', {'name': 'Lead Example-Person', 'title': 'A Lead Film', 'evidence_url': 'https://example.org/programme'}),
+    entry(11, 'correct_credit', 'FILM-0061', {'credit_of': 'DIR-0058', 'credit_note': 'Credited as writer and director (test).',
+                                             'evidence_url': 'https://example.org/fire-song/credits'}),
+    entry(12, 'correct_media', 'FILM-3867', {'watch_1_note': 'Free to stream (test).', 'evidence_url': 'https://example.org/watch'}),
+    entry(13, 'correct_land', 'LAND-35833', {'people': 'Cree (test)', 'evidence_url': 'https://example.org/cree'}, who='Atlas Owner', role='owner'),
+    entry(14, 'add_land', '', {'land_id': 'LAND-ICA-TESTPLACE', 'name': 'Test Place', 'kind': 'Land', 'place': 'Test Place, Somewhere',
+                               'lat': '45.5', 'lon': '-73.5', 'location_source': 'https://example.org/gazetteer'}, who='Atlas Owner', role='owner'),
+    # held for John: heritage wording; a possible minor
+    entry(15, 'add_filmmaker', '', {
+        'name': 'Heritage Example-Person', 'entity': 'Person', 'nation': 'Example Nation', 'affiliation_basis': 'Biography or programme',
+        'source_1_url': 'https://example.org/h', 'source_1_quote': 'She is of Example Nation descent.', 'source_1_detail': 'Programme | B | 2026-12-20',
+        'title': 'Heritage Film', 'credit': 'Director', 'film_source': 'https://example.org/h/film'}),
+    entry(16, 'lead', '', {'name': 'Young Example-Person', 'evidence_url': 'https://example.org/school', 'may_be_minor': 'yes',
+                           'for_john': 'The page says the maker is in school.'}),
+    # refused: lands are for owners only
+    entry(17, 'correct_land', 'LAND-35833', {'people': 'No', 'evidence_url': 'https://example.org/x'}),
+]
+# held, and the entrant is not told why: a name once taken off the atlas (read from the scratch history at run time)
+import csv as _csv, glob as _glob, unicodedata as _u
+_f = lambda t: ''.join(c for c in _u.normalize('NFKD', t or '').casefold() if c.isalnum())
+_pub = set()
+for _p in _glob.glob(os.path.join(REPO, 'atlas', 'master', 'filmmakers-*.csv')):
+    _pub |= {_f(r['name']) for r in _csv.DictReader(open(_p, encoding='utf-8'))}
+REMOVED_NAME = next(r['name'] for _p in sorted(_glob.glob(os.path.join(REPO, 'atlas', 'history', 'history-removed-*.csv')))
+                    for r in _csv.DictReader(open(_p, encoding='utf-8')) if (r.get('name') or '').strip() and _f(r['name']) not in _pub)
+E.append(entry(18, 'lead', '', {'name': REMOVED_NAME, 'evidence_url': 'https://example.org/again'}))
+STATE['entries'] = E
+STATE['pushes'] = [{'id': 'P20261220010000-0a0b0c0d', 'kind': 'push', 'requested_by': {'name': 'Atlas Owner'}, 'role': 'owner',
+                    'requested_at': '2026-12-20T01:10:00Z'}]
+
+head0 = git(REPO, 'rev-parse', 'HEAD')
+site0 = git(SITE, 'rev-parse', 'HEAD')
+tmp = tempfile.mkdtemp()
+st = os.path.join(tmp, 'state.json')
+
+print('--- run 1: entries')
+p = run('entries', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API, '--state', st)
+check('entries step exits cleanly', p.returncode == 0, p.stderr[-500:])
+R = STATE['results']
+for i in (1, 2, 3, 4, 5, 10, 11, 12, 13, 14):
+    rid = E[i - 1]['id']
+    check(f'entry {i} ({E[i-1]["kind"]}) applied', R.get(rid, {}).get('status') == 'applied', json.dumps(R.get(rid))[:300])
+for i in (15, 16, 18):
+    rid = E[i - 1]['id']
+    check(f'entry {i} held for John', R.get(rid, {}).get('status') == 'held', json.dumps(R.get(rid))[:300])
+    print('     message:', R.get(rid, {}).get('message', '')[:220])
+for i, why in ((6, 'not in the list'), (7, 'already on the atlas'), (8, 'Queue check refused'), (9, 'owner'), (17, 'owner')):
+    rid = E[i - 1]['id']
+    check(f'entry {i} refused ({why})', R.get(rid, {}).get('status') == 'refused' and why in R[rid]['message'], json.dumps(R.get(rid))[:400])
+    print('     message:', R.get(rid, {}).get('message', '')[:220])
+
+head1 = git(REPO, 'rev-parse', 'HEAD')
+check('one new commit', git(REPO, 'rev-list', '--count', f'{head0}..{head1}') == '1')
+check('the commit was pushed to the (local) origin', git(os.path.join(os.path.dirname(SITE), 'research-remote.git'), 'rev-parse', 'main') == head1)
+an, cn, msg = git(REPO, 'log', '-1', '--format=%an'), git(REPO, 'log', '-1', '--format=%cn'), git(REPO, 'log', '-1', '--format=%B')
+check('author is John Kennedy', an == 'John Kennedy', an)
+check('committer is John Kennedy', cn == 'John Kennedy', cn)
+diff = git(REPO, 'show', '--format=', head1)
+check('no tool or assistant named in the commit message', not BANNED.search(msg), msg)
+check('no tool or assistant named in the added rows', not BANNED.search('\n'.join(l for l in diff.splitlines() if l.startswith('+'))))
+check('no trailer in the commit message', not re.search(r'^(co-authored-by|signed-off-by|claude-session|generated)', msg, re.I | re.M))
+check('a hold for someone once taken off tells the entrant only that it is held',
+      R[E[17]['id']]['message'] == json.load(open(SCHEMA))['hold']['why'], R[E[17]['id']]['message'])
+check('no message sent back mentions anyone taken off', not any(re.search(r'taken off|removed', r.get('message', ''), re.I) for r in R.values()))
+check('the real reason stays in the Queue row (private)', any(E[17]['id'] in l and 'once taken off the atlas' in l for l in git(REPO, 'show', '--format=', 'HEAD').splitlines()))
+changed = git(REPO, 'show', '--name-only', '--format=', head1).split()
+check('only Queue files changed (proposals, leads, lands proposals)', all(re.match(r'atlas/queue/(proposals|leads)[a-z-]*\.csv$|atlas/queue/lands-proposals\.csv$', f) for f in changed), changed)
+added = [l for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')]
+check('one row per written entry (13)', len(added) == 13, len(added))
+held_rows = [l for l in added if 'For John: held on entry' in l]
+check('held rows are "needs more" with a For John note', len(held_rows) == 3 and all(',needs more,' in l for l in held_rows))
+check('the lead is written as a new lead', any(',lead,,new,Student Editor,' in l for l in added))
+check('the land rows are accepted in lands-proposals.csv', sum(1 for l in added if (',correct land,accepted,' in l or ',add land,accepted,' in l)) == 2)
+for i in (6, 7, 8, 9, 17):
+    check(f'refused entry {i} left nothing in the Queue', E[i - 1]['id'] not in diff)
+check('every other row is accepted with the entrant as proposed_by',
+      all(re.search(r',(accepted|needs more|new),(Student Editor|Atlas Owner),', l) for l in added))
+
+c = subprocess.run([sys.executable, os.path.join(TOOLS, 'atlas', 'check.py'), os.path.join(REPO, 'atlas')], capture_output=True, text=True)
+summary = [l for l in c.stdout.splitlines() if '| ' in l and 'errors' in l]
+check("the repository's own check passes after the entries", c.returncode == 0 and ' 0 errors ' in (summary or [''])[0], summary)
+print('     check:', summary[0] if summary else c.stdout[-300:])
+
+with tempfile.TemporaryDirectory() as t2:
+    shutil.copytree(os.path.join(REPO, 'atlas'), os.path.join(t2, 'atlas'))
+    m = subprocess.run([sys.executable, os.path.join(TOOLS, 'atlas', 'merge.py'), os.path.join(t2, 'atlas')], capture_output=True, text=True)
+    last = m.stdout.strip().splitlines()[-1] if m.stdout.strip() else m.stderr[-300:]
+    check('the publish merge takes them (on a copy)', m.returncode == 0 and "'added': 2, 'corrected': 4, 'removed': 1, 'lands': 2" in last, last)
+    print('     merge:', last)
+
+W = STATE['worklists'] or {}
+check('worklists sent: [id, title or name] pairs only', W.get('lists') and all(len(x) == 2 and re.fullmatch(r'(DIR|FILM)-\d{4,}', x[0]) and isinstance(x[1], str)
+      for v in W['lists'].values() for x in v) and set(W['meta']) == {'built', 'totals', 'counts'})
+print('     worklists:', W.get('meta', {}).get('counts'))
+
+print('--- run 1: push')
+p = run('push', '--state', st, '--site', SITE, '--schema', SCHEMA, '--api', API, '--publish', 'ok')
+check('push step exits cleanly', p.returncode == 0, p.stderr[-400:])
+check('push reported applied', R.get('P20261220010000-0a0b0c0d', {}).get('status') == 'applied')
+sd = git(SITE, 'show', '--format=', 'HEAD')
+plus = [l[1:] for l in sd.splitlines() if l.startswith('+') and not l.startswith('+++')]
+minus = [l for l in sd.splitlines() if l.startswith('-') and not l.startswith('---')]
+import datetime
+today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+fixed = json.load(open(SCHEMA))['push']['fixed_line']
+check('the push adds exactly the date line and the fixed line, and nothing else',
+      plus == [f'{today} (entry area)', fixed] and not minus and git(SITE, 'show', '--name-only', '--format=', 'HEAD') == '.github/atlas/promote-request.txt', plus)
+print('     added:', plus)
+check('site commit author and committer are John Kennedy', git(SITE, 'log', '-1', '--format=%an|%cn') == 'John Kennedy|John Kennedy')
+check('site commit message names no tool', not BANNED.search(git(SITE, 'log', '-1', '--format=%B')))
+check('site commit pushed to the (local) origin', git(os.path.join(os.path.dirname(SITE), 'site-remote.git'), 'rev-parse', 'HEAD') == git(SITE, 'rev-parse', 'HEAD'))
+
+print('--- run 2: the same entries again (results lost) are not written twice')
+lost = {E[0]['id']: R.pop(E[0]['id'])}
+p = run('entries', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API, '--state', st)
+check('no second commit', git(REPO, 'rev-parse', 'HEAD') == head1)
+check('unchanged work lists are not sent again (hash)', STATE.get('worklist_puts') == 1, STATE.get('worklist_puts'))
+check('reported as already applied', R.get(E[0]['id'], {}).get('message') == 'Already in the Queue.')
+
+print('--- run 3: an editor\'s push is refused; a push waits while an entry is unsettled; a failed publish stops it')
+STATE['entries'] = []
+STATE['pushes'] = [{'id': 'P20261220020000-1a1b1c1d', 'kind': 'push', 'requested_by': {'name': 'Student Editor'}, 'role': 'editor',
+                    'requested_at': '2026-12-20T02:00:00Z'}]
+before = git(SITE, 'rev-parse', 'HEAD')
+json.dump({'entries': [], 'pushes': STATE['pushes'], 'outcome': {}}, open(st, 'w'))
+run('push', '--state', st, '--site', SITE, '--schema', SCHEMA, '--api', API, '--publish', 'none')
+check("an editor's push is refused and nothing is written", R.get('P20261220020000-1a1b1c1d', {}).get('status') == 'refused' and git(SITE, 'rev-parse', 'HEAD') == before)
+owner_push = {'id': 'P20261220030000-2a2b2c2d', 'kind': 'push', 'requested_by': {'name': 'Atlas Owner'}, 'role': 'owner', 'requested_at': '2026-12-20T03:00:00Z'}
+json.dump({'entries': [E[0]], 'pushes': [owner_push], 'outcome': {E[0]['id']: 'waiting'}}, open(st, 'w'))
+run('push', '--state', st, '--site', SITE, '--schema', SCHEMA, '--api', API, '--publish', 'none')
+check('a push is held while an entry of the same pull is unsettled', owner_push['id'] not in R and git(SITE, 'rev-parse', 'HEAD') == before)
+json.dump({'entries': [E[0]], 'pushes': [owner_push], 'outcome': {E[0]['id']: 'applied'}}, open(st, 'w'))
+run('push', '--state', st, '--site', SITE, '--schema', SCHEMA, '--api', API, '--publish', 'failed')
+check('a push is refused when the publish run failed', R.get(owner_push['id'], {}).get('status') == 'refused' and git(SITE, 'rev-parse', 'HEAD') == before)
+check('OIDC token requested for every call', STATE['token_calls'] >= len(R))
+
+srv.shutdown()
+n = sum(ok for _, ok in results)
+print(f'\n{n}/{len(results)} passed')
+sys.exit(0 if n == len(results) else 1)

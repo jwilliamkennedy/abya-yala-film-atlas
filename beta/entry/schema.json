@@ -1,0 +1,1519 @@
+{
+ "version": 2,
+ "about": "The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py.",
+ "limits": {
+  "text": 600,
+  "textarea": 5000,
+  "note": 1000
+ },
+ "patterns": {
+  "url": "^https?://\\S+$",
+  "year": "^\\d{4}$",
+  "minutes": "^\\d{1,4}$",
+  "detail": "^[^|]+ \\| [ABCD] \\| \\d{4}-\\d{2}-\\d{2}$",
+  "land_entry": "^[^\\[\\]]+ \\[(LAND-\\d+|LAND-ICA-[A-Z0-9-]+|NAME-\\d{3}|SA50-COMMUNITY-[0-9a-f]+|SAB2-COMMUNITY-[0-9a-f]+|REFERENCE-\\d{8}-[A-Z0-9-]+)\\]$",
+  "filmmaker_id": "^DIR-\\d{4,}$",
+  "film_id": "^FILM-\\d{4,}$",
+  "coordinate": "^-?\\d{1,3}(\\.\\d{1,7})?$",
+  "land_new_id": "^LAND-ICA-[A-Z0-9]+(-[A-Z0-9]+)*$",
+  "land_id": "^(LAND-\\d+|LAND-ICA-[A-Z0-9-]+|NAME-\\d{3}|SA50-COMMUNITY-[0-9a-f]+|SAB2-COMMUNITY-[0-9a-f]+|REFERENCE-\\d{8}-[A-Z0-9-]+)$"
+ },
+ "clear": "[clear]",
+ "no_clear": [
+  "name",
+  "title",
+  "land_id",
+  "kind"
+ ],
+ "hold": {
+  "why": "Held for John: the Queue keeps it as \"needs more\" with a note for him, and nothing goes on the beta until he decides.",
+  "minor_field": "may_be_minor",
+  "bases": [
+   "Heritage or descent"
+  ],
+  "words": "descent|descend|ancestr|heritage|roots|ascendencia|descendiente|ra[ií]ces|herencia|antepasad|ancestral",
+  "word_fields": [
+   "nation",
+   "community",
+   "source_1_quote",
+   "source_2_quote",
+   "affiliation_basis"
+  ]
+ },
+ "menu": [
+  {
+   "key": "tasks",
+   "label": "Tasks"
+  },
+  {
+   "key": "add",
+   "label": "Add",
+   "items": [
+    "lead",
+    "add_filmmaker",
+    "add_film"
+   ]
+  },
+  {
+   "key": "correct",
+   "label": "Correct",
+   "items": [
+    "correct_filmmaker",
+    "correct_film",
+    "correct_credit",
+    "correct_media"
+   ]
+  },
+  {
+   "key": "lands",
+   "label": "Lands",
+   "owners_only": true,
+   "items": [
+    "correct_land",
+    "add_land"
+   ]
+  },
+  {
+   "key": "remove",
+   "label": "Take off",
+   "owners_only": true,
+   "items": [
+    "remove"
+   ]
+  },
+  {
+   "key": "entries",
+   "label": "Entries"
+  },
+  {
+   "key": "admins",
+   "label": "Administrators",
+   "owners_only": true
+  },
+  {
+   "key": "push",
+   "label": "Push the beta to the main site",
+   "owners_only": true
+  }
+ ],
+ "worklists": [
+  {
+   "key": "film_no_language",
+   "label": "Films with no language",
+   "of": "film",
+   "kind": "correct_film",
+   "field": "languages",
+   "empty": [
+    "languages"
+   ],
+   "task": "Add the languages"
+  },
+  {
+   "key": "film_no_watch",
+   "label": "Films with no place to watch",
+   "of": "film",
+   "kind": "correct_media",
+   "field": "watch_1_url",
+   "empty": [
+    "watch_1_url",
+    "watch_2_url"
+   ],
+   "task": "Find a place to watch it"
+  },
+  {
+   "key": "film_no_length",
+   "label": "Films with no length in minutes",
+   "of": "film",
+   "kind": "correct_film",
+   "field": "runtime_min",
+   "empty": [
+    "runtime_min"
+   ],
+   "task": "Add its length in minutes"
+  },
+  {
+   "key": "film_no_themes",
+   "label": "Films with no themes",
+   "of": "film",
+   "kind": "correct_film",
+   "field": "themes",
+   "empty": [
+    "themes"
+   ],
+   "task": "Add themes from a synopsis"
+  },
+  {
+   "key": "film_no_form",
+   "label": "Films with no form",
+   "of": "film",
+   "kind": "correct_film",
+   "field": "form",
+   "empty": [
+    "form"
+   ],
+   "task": "Add its form"
+  },
+  {
+   "key": "film_no_image",
+   "label": "Films with no image",
+   "of": "film",
+   "kind": "correct_media",
+   "field": "image_url",
+   "empty": [
+    "image_url"
+   ],
+   "task": "Find an image of the film"
+  },
+  {
+   "key": "film_no_year",
+   "label": "Films with no year",
+   "of": "film",
+   "kind": "correct_film",
+   "field": "year",
+   "empty": [
+    "year"
+   ],
+   "task": "Add the year"
+  },
+  {
+   "key": "maker_no_community",
+   "label": "Filmmakers with no community",
+   "of": "filmmaker",
+   "kind": "correct_filmmaker",
+   "field": "community",
+   "empty": [
+    "community"
+   ],
+   "task": "Add their community"
+  },
+  {
+   "key": "maker_one_source",
+   "label": "Filmmakers with one source only",
+   "of": "filmmaker",
+   "kind": "correct_filmmaker",
+   "field": "source_2_url",
+   "sources_at_most": 1,
+   "task": "Find a second source"
+  },
+  {
+   "key": "maker_open_question",
+   "label": "Filmmakers with an open question",
+   "of": "filmmaker",
+   "kind": "correct_filmmaker",
+   "field": "for_john",
+   "nonempty": [
+    "open_questions"
+   ],
+   "task": "Look into the open question"
+  }
+ ],
+ "kinds": {
+  "lead": {
+   "label": "Add a lead",
+   "lede": "A name worth looking into, when there is no page yet that names their people. It stays in the Queue, off the atlas, until someone finds that page.",
+   "action": "lead",
+   "target": null,
+   "owners_only": false,
+   "correction": false,
+   "file": "leads",
+   "status": "new",
+   "evidence_default": [],
+   "fields": [
+    {
+     "name": "name",
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "group": "The lead"
+    },
+    {
+     "name": "title",
+     "label": "A film of theirs",
+     "type": "text",
+     "group": "The lead"
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "type": "year",
+     "group": "The lead"
+    },
+    {
+     "name": "evidence_url",
+     "label": "The page where you found them",
+     "type": "url",
+     "required": true,
+     "group": "The lead"
+    },
+    {
+     "name": "may_be_minor",
+     "label": "The person may be under 18",
+     "type": "yes",
+     "virtual": true,
+     "help": "Tick it if anything suggests so. The entry is then held for John.",
+     "group": "The lead"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ]
+  },
+  "add_filmmaker": {
+   "label": "Add a filmmaker",
+   "lede": "Someone who is not on the atlas yet, with their first film. You need a page that names their people in its own words, and a page that credits them as director.",
+   "action": "add filmmaker",
+   "target": null,
+   "owners_only": false,
+   "correction": false,
+   "evidence_default": [
+    "source_1_url",
+    "film_source"
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "label": "Name",
+     "help": "The name they use as filmmaker.",
+     "type": "text",
+     "required": true,
+     "group": "Who they are"
+    },
+    {
+     "name": "aliases",
+     "label": "Other names or spellings",
+     "help": "Separate them with a semicolon.",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "entity",
+     "label": "A person or a collective",
+     "type": "select",
+     "list": "entity",
+     "required": true,
+     "group": "Who they are"
+    },
+    {
+     "name": "nation",
+     "label": "Their people, as the source names them",
+     "help": "Copy the source's word for their people. Do not translate or guess.",
+     "type": "text",
+     "required": true,
+     "group": "Who they are"
+    },
+    {
+     "name": "community",
+     "label": "Their community, as the source names it",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "affiliation_basis",
+     "label": "How the source says it",
+     "type": "select",
+     "list": "affiliation_basis",
+     "required": true,
+     "group": "Who they are"
+    },
+    {
+     "name": "country_codes",
+     "label": "Countries",
+     "help": "Only what a page states.",
+     "type": "multi",
+     "list": "country_code",
+     "group": "Who they are"
+    },
+    {
+     "name": "country_basis",
+     "label": "Why those countries",
+     "type": "select",
+     "list": "country_basis",
+     "with": [
+      "country_codes"
+     ],
+     "group": "Who they are"
+    },
+    {
+     "name": "lands",
+     "label": "Land on the atlas",
+     "help": "Optional. Pick from the atlas's lands. Leave it empty if unsure.",
+     "type": "lands",
+     "group": "Who they are"
+    },
+    {
+     "name": "may_be_minor",
+     "label": "The person may be under 18",
+     "type": "yes",
+     "virtual": true,
+     "help": "Tick it if anything suggests so. The entry is then held for John.",
+     "group": "Who they are"
+    },
+    {
+     "name": "source_1_url",
+     "label": "Page that names their people",
+     "type": "url",
+     "required": true,
+     "group": "Source for who they are"
+    },
+    {
+     "name": "source_1_quote",
+     "label": "The exact words on that page",
+     "help": "Copy the sentence that names their people, word for word. A summary in your own words is not enough.",
+     "type": "textarea",
+     "required": true,
+     "group": "Source for who they are"
+    },
+    {
+     "name": "source_1_detail",
+     "label": "What kind of page it is",
+     "help": "For example: Filmmaker biography. Then how close it is to them: A their own words, B a festival or institution, C press, D a database.",
+     "type": "detail",
+     "required": true,
+     "group": "Source for who they are"
+    },
+    {
+     "name": "title",
+     "label": "Film title, as credited",
+     "type": "text",
+     "required": true,
+     "group": "Their first film"
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "help": "Leave it empty for a film still in progress.",
+     "type": "year",
+     "group": "Their first film"
+    },
+    {
+     "name": "credit",
+     "label": "Their role on the film",
+     "type": "select",
+     "list": "directing_credit",
+     "required": true,
+     "group": "Their first film"
+    },
+    {
+     "name": "film_source",
+     "label": "Page that credits them as director",
+     "type": "url",
+     "required": true,
+     "group": "Their first film"
+    },
+    {
+     "name": "medium",
+     "label": "How the source describes the film",
+     "help": "For example: Short documentary.",
+     "type": "text",
+     "group": "Their first film"
+    },
+    {
+     "name": "runtime_min",
+     "label": "Length in minutes",
+     "type": "minutes",
+     "group": "Their first film"
+    },
+    {
+     "name": "form",
+     "label": "Form",
+     "type": "select",
+     "list": "form",
+     "group": "Their first film"
+    },
+    {
+     "name": "length",
+     "label": "Short or feature",
+     "type": "select",
+     "list": "length",
+     "group": "Their first film"
+    },
+    {
+     "name": "languages",
+     "label": "Languages spoken in the film",
+     "help": "Indigenous languages first. A language not in the list goes in the note below.",
+     "type": "multi",
+     "list": "language",
+     "group": "Their first film"
+    },
+    {
+     "name": "language_source",
+     "label": "Page that gives the languages",
+     "type": "url",
+     "with": [
+      "languages"
+     ],
+     "group": "Their first film"
+    },
+    {
+     "name": "themes",
+     "label": "Themes",
+     "help": "Only themes a published synopsis supports.",
+     "type": "multi",
+     "list": "theme",
+     "group": "Their first film"
+    },
+    {
+     "name": "primary_theme",
+     "label": "Main theme",
+     "type": "select",
+     "list": "theme",
+     "within": "themes",
+     "group": "Their first film"
+    },
+    {
+     "name": "theme_source",
+     "label": "Page with the synopsis",
+     "type": "url",
+     "with": [
+      "themes",
+      "primary_theme"
+     ],
+     "group": "Their first film"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows this entry",
+     "help": "Left empty, the page that names their people is used.",
+     "type": "url",
+     "group": "Their first film"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "add_film": {
+   "label": "Add a film to a filmmaker",
+   "lede": "A film or credit for someone already on the atlas. You need a page that credits them on this film.",
+   "action": "add film",
+   "target": "filmmaker",
+   "owners_only": false,
+   "correction": false,
+   "evidence_default": [
+    "film_source"
+   ],
+   "fields": [
+    {
+     "name": "title",
+     "label": "Film title, as credited",
+     "type": "text",
+     "required": true,
+     "group": "The film"
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "help": "Leave it empty for a film still in progress.",
+     "type": "year",
+     "group": "The film"
+    },
+    {
+     "name": "credit",
+     "label": "Their role on the film",
+     "type": "select",
+     "list": "directing_credit",
+     "required": true,
+     "group": "The film"
+    },
+    {
+     "name": "credit_note",
+     "label": "How the page credits them",
+     "help": "Optional. For example: Credited as co-director with the community.",
+     "type": "text",
+     "group": "The film"
+    },
+    {
+     "name": "film_source",
+     "label": "Page that credits them on this film",
+     "type": "url",
+     "required": true,
+     "group": "The film"
+    },
+    {
+     "name": "medium",
+     "label": "How the source describes the film",
+     "type": "text",
+     "group": "The film"
+    },
+    {
+     "name": "runtime_min",
+     "label": "Length in minutes",
+     "type": "minutes",
+     "group": "The film"
+    },
+    {
+     "name": "form",
+     "label": "Form",
+     "type": "select",
+     "list": "form",
+     "group": "The film"
+    },
+    {
+     "name": "length",
+     "label": "Short or feature",
+     "type": "select",
+     "list": "length",
+     "group": "The film"
+    },
+    {
+     "name": "languages",
+     "label": "Languages spoken in the film",
+     "help": "Indigenous languages first.",
+     "type": "multi",
+     "list": "language",
+     "group": "The film"
+    },
+    {
+     "name": "language_source",
+     "label": "Page that gives the languages",
+     "type": "url",
+     "with": [
+      "languages"
+     ],
+     "group": "The film"
+    },
+    {
+     "name": "themes",
+     "label": "Themes",
+     "help": "Only themes a published synopsis supports.",
+     "type": "multi",
+     "list": "theme",
+     "group": "The film"
+    },
+    {
+     "name": "primary_theme",
+     "label": "Main theme",
+     "type": "select",
+     "list": "theme",
+     "within": "themes",
+     "group": "The film"
+    },
+    {
+     "name": "theme_source",
+     "label": "Page with the synopsis",
+     "type": "url",
+     "with": [
+      "themes",
+      "primary_theme"
+     ],
+     "group": "The film"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows this entry",
+     "help": "Left empty, the credit page is used.",
+     "type": "url",
+     "group": "The film"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "correct_filmmaker": {
+   "label": "Correct a filmmaker",
+   "lede": "Change only what is wrong. What you leave as it is stays as it is. To empty a box, delete its text.",
+   "action": "correct",
+   "target": "filmmaker",
+   "owners_only": false,
+   "correction": true,
+   "evidence_default": [],
+   "fields": [
+    {
+     "name": "name",
+     "label": "Name",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "aliases",
+     "label": "Other names or spellings",
+     "help": "Separate them with a semicolon.",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "nation",
+     "label": "Their people, as the source names them",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "community",
+     "label": "Their community, as the source names it",
+     "type": "text",
+     "group": "Who they are"
+    },
+    {
+     "name": "affiliation_basis",
+     "label": "How the source says it",
+     "type": "select",
+     "list": "affiliation_basis",
+     "group": "Who they are"
+    },
+    {
+     "name": "lands",
+     "label": "Land on the atlas",
+     "type": "lands",
+     "group": "Who they are"
+    },
+    {
+     "name": "source_1_url",
+     "label": "Page that names their people",
+     "type": "url",
+     "group": "Sources"
+    },
+    {
+     "name": "source_1_quote",
+     "label": "The exact words on that page",
+     "type": "textarea",
+     "group": "Sources"
+    },
+    {
+     "name": "source_1_detail",
+     "label": "What kind of page it is",
+     "type": "detail",
+     "group": "Sources"
+    },
+    {
+     "name": "source_2_url",
+     "label": "A second page",
+     "type": "url",
+     "group": "Sources"
+    },
+    {
+     "name": "source_2_quote",
+     "label": "Its words",
+     "type": "textarea",
+     "group": "Sources"
+    },
+    {
+     "name": "source_2_detail",
+     "label": "What kind of page it is",
+     "type": "detail",
+     "group": "Sources"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the correction",
+     "type": "url",
+     "required": true,
+     "group": "Your source"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "correct_film": {
+   "label": "Correct a film",
+   "lede": "Change only what is wrong. What you leave as it is stays as it is. To empty a box, delete its text.",
+   "action": "correct",
+   "target": "film",
+   "owners_only": false,
+   "correction": true,
+   "evidence_default": [],
+   "fields": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "group": "The film"
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "type": "year",
+     "group": "The film"
+    },
+    {
+     "name": "form",
+     "label": "Form",
+     "type": "select",
+     "list": "form",
+     "group": "The film"
+    },
+    {
+     "name": "length",
+     "label": "Short or feature",
+     "type": "select",
+     "list": "length",
+     "group": "The film"
+    },
+    {
+     "name": "runtime_min",
+     "label": "Length in minutes",
+     "type": "minutes",
+     "group": "The film"
+    },
+    {
+     "name": "themes",
+     "label": "Themes",
+     "type": "multi",
+     "list": "theme",
+     "group": "Themes and languages"
+    },
+    {
+     "name": "primary_theme",
+     "label": "Main theme",
+     "type": "select",
+     "list": "theme",
+     "within": "themes",
+     "group": "Themes and languages"
+    },
+    {
+     "name": "theme_source",
+     "label": "Page with the synopsis",
+     "help": "Needed when you change the themes.",
+     "type": "url",
+     "with": [
+      "themes",
+      "primary_theme"
+     ],
+     "group": "Themes and languages"
+    },
+    {
+     "name": "languages",
+     "label": "Languages spoken in the film",
+     "type": "multi",
+     "list": "language",
+     "group": "Themes and languages"
+    },
+    {
+     "name": "language_source",
+     "label": "Page that gives the languages",
+     "help": "Needed when you change the languages.",
+     "type": "url",
+     "with": [
+      "languages"
+     ],
+     "group": "Themes and languages"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the correction",
+     "type": "url",
+     "required": true,
+     "group": "Your source"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "correct_credit": {
+   "label": "Correct a credit",
+   "lede": "One filmmaker's credit on one film: their role, how the page credits them, who else directed it, and the page for the credit.",
+   "action": "correct",
+   "target": "film",
+   "owners_only": false,
+   "correction": true,
+   "evidence_default": [],
+   "fields": [
+    {
+     "name": "credit_of",
+     "label": "Whose credit",
+     "type": "filmmaker_id",
+     "virtual": true,
+     "required": true,
+     "group": "The credit"
+    },
+    {
+     "name": "credit",
+     "label": "Their role on the film",
+     "type": "select",
+     "list": "credit",
+     "group": "The credit"
+    },
+    {
+     "name": "credit_note",
+     "label": "How the page credits them",
+     "type": "text",
+     "group": "The credit"
+    },
+    {
+     "name": "co_directed_with",
+     "label": "Who directed it with them",
+     "type": "filmmaker_ids",
+     "help": "Only when a page says each of them directed it.",
+     "group": "The credit"
+    },
+    {
+     "name": "film_source",
+     "label": "Page that credits them on this film",
+     "type": "url",
+     "group": "The credit"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the change",
+     "type": "url",
+     "required": true,
+     "group": "Your source"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "correct_media": {
+   "label": "Images and where to watch",
+   "lede": "An image of the film from a page about the film, and a page where the whole film can be watched.",
+   "action": "correct",
+   "target": "film",
+   "owners_only": false,
+   "correction": true,
+   "evidence_default": [
+    "image_page",
+    "watch_1_url"
+   ],
+   "fields": [
+    {
+     "name": "watch_1_label",
+     "label": "Watch link: its words",
+     "help": "For example: Watch at the NFB.",
+     "type": "text",
+     "with": [
+      "watch_1_url"
+     ],
+     "group": "Where to watch"
+    },
+    {
+     "name": "watch_1_url",
+     "label": "Watch link: address",
+     "help": "Only a page where the whole film can be watched.",
+     "type": "url",
+     "group": "Where to watch"
+    },
+    {
+     "name": "watch_1_note",
+     "label": "Watch link: note",
+     "help": "For example: Free to stream in Canada.",
+     "type": "text",
+     "group": "Where to watch"
+    },
+    {
+     "name": "image_url",
+     "label": "Image address",
+     "help": "An image of this film, from a page about this film.",
+     "type": "url",
+     "group": "Image"
+    },
+    {
+     "name": "image_page",
+     "label": "Page where the image is",
+     "type": "url",
+     "with": [
+      "image_url"
+     ],
+     "group": "Image"
+    },
+    {
+     "name": "image_credit",
+     "label": "Image credit",
+     "type": "text",
+     "with": [
+      "image_url"
+     ],
+     "group": "Image"
+    },
+    {
+     "name": "image_kind",
+     "label": "What the image is",
+     "type": "text",
+     "suggest": "image_kind",
+     "help": "For example: Film still, Film poster, Video thumbnail.",
+     "group": "Image"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the change",
+     "type": "url",
+     "required": true,
+     "group": "Your source"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  },
+  "correct_land": {
+   "label": "Correct a land",
+   "lede": "The name the atlas shows, other names, what the name names, or its point. Only what the sources state (Atlas Lands rule).",
+   "action": "correct land",
+   "target": "land",
+   "owners_only": true,
+   "correction": true,
+   "file": "lands",
+   "status": "accepted",
+   "evidence_default": [
+    "name_source_url",
+    "location_source"
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "label": "Name the atlas shows",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "aliases",
+     "label": "Other names",
+     "type": "text",
+     "help": "Separate them with a semicolon.",
+     "group": "The land"
+    },
+    {
+     "name": "kind",
+     "label": "What the name names",
+     "type": "select",
+     "list": "land_kind",
+     "group": "The land"
+    },
+    {
+     "name": "people",
+     "label": "Its people",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "name_source",
+     "label": "Where the name comes from",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "name_source_url",
+     "label": "Page for the name",
+     "type": "url",
+     "group": "The land"
+    },
+    {
+     "name": "place",
+     "label": "Place of the point",
+     "type": "text",
+     "group": "The point"
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "type": "coordinate",
+     "group": "The point",
+     "with": [
+      "lon"
+     ]
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "type": "coordinate",
+     "group": "The point",
+     "with": [
+      "lat"
+     ]
+    },
+    {
+     "name": "location_source",
+     "label": "Gazetteer or page for the point",
+     "type": "url",
+     "group": "The point"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the change",
+     "type": "url",
+     "group": "Your source",
+     "required": true,
+     "help": "Left empty, the page for the name or the point is used."
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ]
+  },
+  "add_land": {
+   "label": "Add a land or community point",
+   "lede": "A new entry in the Atlas Lands table, resting on its own sources. A community point takes an id of the form LAND-ICA-NAME.",
+   "action": "add land",
+   "target": null,
+   "owners_only": true,
+   "correction": false,
+   "file": "lands",
+   "status": "accepted",
+   "evidence_default": [
+    "name_source_url",
+    "location_source"
+   ],
+   "fields": [
+    {
+     "name": "land_id",
+     "label": "Its id",
+     "type": "land_new_id",
+     "required": true,
+     "help": "For example LAND-ICA-SUMPANGO: capital letters, digits and hyphens.",
+     "group": "The land"
+    },
+    {
+     "name": "name",
+     "label": "Name the atlas shows",
+     "type": "text",
+     "required": true,
+     "group": "The land"
+    },
+    {
+     "name": "kind",
+     "label": "What the name names",
+     "type": "select",
+     "list": "land_kind",
+     "required": true,
+     "group": "The land"
+    },
+    {
+     "name": "people",
+     "label": "Its people",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "aliases",
+     "label": "Other names",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "name_source",
+     "label": "Where the name comes from",
+     "type": "text",
+     "group": "The land"
+    },
+    {
+     "name": "name_source_url",
+     "label": "Page for the name",
+     "type": "url",
+     "group": "The land"
+    },
+    {
+     "name": "place",
+     "label": "Place of the point",
+     "type": "text",
+     "group": "The point"
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "type": "coordinate",
+     "with": [
+      "lon"
+     ],
+     "group": "The point"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "type": "coordinate",
+     "with": [
+      "lat"
+     ],
+     "group": "The point"
+    },
+    {
+     "name": "location_source",
+     "label": "Gazetteer or page for the point",
+     "type": "url",
+     "with": [
+      "lat"
+     ],
+     "group": "The point"
+    },
+    {
+     "name": "evidence_url",
+     "label": "Page that shows the land",
+     "type": "url",
+     "group": "Your source",
+     "required": true,
+     "help": "Left empty, the page for the name or the point is used."
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ]
+  },
+  "remove": {
+   "label": "Take a record off",
+   "lede": "Takes a filmmaker, or one film credit, off the beta. Nothing is deleted: the record goes back to the Queue. Say why in plain words; do not write about the person's people or identity.",
+   "action": "remove",
+   "target": "any",
+   "owners_only": true,
+   "correction": false,
+   "evidence_default": [],
+   "fields": [
+    {
+     "name": "credit_of",
+     "virtual": true,
+     "label": "Whose credit",
+     "help": "For a film: the filmmaker whose credit comes off. Left empty, every credit on the film comes off.",
+     "type": "filmmaker_id",
+     "group": "Why"
+    },
+    {
+     "name": "reason",
+     "virtual": true,
+     "label": "Why it comes off",
+     "type": "textarea",
+     "required": true,
+     "group": "Why"
+    },
+    {
+     "name": "for_john",
+     "label": "Note for John",
+     "type": "textarea",
+     "virtual": true,
+     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "group": "Note for John"
+    }
+   ],
+   "file": "proposals",
+   "status": "accepted"
+  }
+ },
+ "push": {
+  "label": "Push the beta to the main site",
+  "sentence": "This copies the beta, as it is now, to the public main site; the beta and the private Queue stay as they are.",
+  "date_label": "(entry area)",
+  "fixed_line": "Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue."
+ },
+ "lists": {
+  "entity": [
+   "Person",
+   "Collective",
+   "Collaborator (Non-Indigenous)"
+  ],
+  "affiliation_basis": [
+   "Own words",
+   "Biography or programme",
+   "Heritage or descent",
+   "Membership or citizenship",
+   "Collective",
+   "Needs review"
+  ],
+  "country_basis": [
+   "Home community or residence",
+   "Catalogue or programme country",
+   "Film production country",
+   "Unassigned"
+  ],
+  "credit": [
+   "Director",
+   "Co-director",
+   "Collective direction",
+   "Director and writer",
+   "Director and producer",
+   "Director, writer and producer",
+   "Segment director",
+   "Filmmaker",
+   "Producer",
+   "Writer",
+   "Crew",
+   "Other role"
+  ],
+  "directing_credit": [
+   "Director",
+   "Co-director",
+   "Collective direction",
+   "Director and writer",
+   "Director and producer",
+   "Director, writer and producer",
+   "Segment director"
+  ],
+  "form": [
+   "Animation",
+   "Documentary",
+   "Experimental",
+   "Fiction",
+   "Hybrid",
+   "Music Video"
+  ],
+  "length": [
+   "Feature",
+   "Short"
+  ],
+  "theme": [
+   "Land Defense",
+   "Water",
+   "Extractivism",
+   "Environmental Change",
+   "More-than-Human Relations",
+   "Food Sovereignty",
+   "Sovereignty and Self-Determination",
+   "Resistance Movements",
+   "Borders",
+   "Displacement and Migration",
+   "Transborder Indigeneity",
+   "State Violence and Genocide",
+   "Justice, Truth and Reconciliation",
+   "MMIWG2S",
+   "Linguistic Preservation",
+   "Memory and Oral History",
+   "Elders and Knowledge",
+   "Cosmology and Origin Stories",
+   "Residential and Boarding Schools",
+   "Archives, Museums and Repatriation",
+   "Kinship",
+   "Youth",
+   "Women and Gender",
+   "LGBTQIA2S",
+   "Health and Healing",
+   "Urban Indigeneity",
+   "Music and Performance",
+   "Art, Craft and Making",
+   "Non-Conformity / Punk Film",
+   "Self-Representation and Countering Stereotypes",
+   "Collective and Community Media"
+  ],
+  "language": [
+   "Anishinaabemowin (Ojibwe)",
+   "Atikamekw",
+   "Ayuujk (Mixe)",
+   "Blackfoot",
+   "Cherokee",
+   "Cree",
+   "Plains Cree",
+   "Denaakk’e (Koyukon)",
+   "Dene",
+   "Diné (Navajo)",
+   "Garifuna",
+   "Haida",
+   "Hän",
+   "Inuktitut",
+   "Iñupiaq",
+   "Kalaallisut",
+   "Kichwa",
+   "Lakota",
+   "Mohawk",
+   "Nlakapamuxcheen",
+   "Payómkawichum Chaamteela",
+   "Q’eqchi’",
+   "Secwépemctsín",
+   "Taíno",
+   "Tewa",
+   "Tupí",
+   "English",
+   "Spanish",
+   "Portuguese",
+   "French",
+   "Vietnamese",
+   "Aymara",
+   "Mapudungun",
+   "Ika (Arhuaco)",
+   "Me'phaa (Tlapanec)",
+   "Tsotsil (Tzotzil)",
+   "Wayuunaiki",
+   "Chinuk Wawa",
+   "Shuar",
+   "Siekopai",
+   "Waorani",
+   "Damana (Wiwa)",
+   "Huave",
+   "Innu-aimun",
+   "Quechua",
+   "German"
+  ],
+  "language_also": {
+   "Anishinaabemowin (Ojibwe)": "Ojibwe; Ojibway; Anishinaabemowin",
+   "Atikamekw": "Nehirowimowin",
+   "Ayuujk (Mixe)": "Ayuujk / Mixe; Ayuujk; Mixe",
+   "Blackfoot": "Siksikai’powahsin",
+   "Plains Cree": "Nehiyawewin; nēhiyawēwin",
+   "Denaakk’e (Koyukon)": "Denaakk’e; Koyukon",
+   "Diné (Navajo)": "Diné; Navajo; Diné Bizaad",
+   "Iñupiaq": "Inupiaq",
+   "Kalaallisut": "Kalaallisut (Greenlandic); Greenlandic",
+   "Mohawk": "Kanien’kéha",
+   "Payómkawichum Chaamteela": "Luiseño",
+   "Secwépemctsín": "Secwepemctsín; Secwepemctsin; Shuswap",
+   "Taíno": "Taíno dialect of Island Arawak Wahiyani",
+   "Spanish": "Español",
+   "Portuguese": "Português",
+   "French": "Français",
+   "Aymara": "Aimara; Aymara",
+   "Mapudungun": "Mapuche language; la lengua del pueblo mapuche",
+   "Ika (Arhuaco)": "Arhuaco; Ika; Iku",
+   "Me'phaa (Tlapanec)": "Me’phaa; Me' phaa (Tlapaneco); Tlapanec; Tlapaneco",
+   "Tsotsil (Tzotzil)": "Tzotzil; Tsotsil; Bats’i K’op",
+   "Wayuunaiki": "Wayuu",
+   "Chinuk Wawa": "Chinook Jargon; chinuk wawa",
+   "Shuar": "Shuar Chicham",
+   "Siekopai": "Secoya; Siekopai; Paikoka",
+   "Waorani": "Huaorani; Wao Tededo",
+   "Damana (Wiwa)": "Damana; Wiwa; Malayo",
+   "Huave": "Ikoots; huave; Ombeayiüts; Ombeayüjts; Umbeyats; Umbeayuiits",
+   "Innu-aimun": "Innu; Montagnais",
+   "German": "Deutsch"
+  },
+  "country_code": [
+   "ATG",
+   "ARG",
+   "BHS",
+   "BRB",
+   "BLZ",
+   "BOL",
+   "BRA",
+   "CAN",
+   "CHL",
+   "COL",
+   "CRI",
+   "CUB",
+   "DMA",
+   "DOM",
+   "ECU",
+   "SLV",
+   "GRD",
+   "GTM",
+   "GUY",
+   "HTI",
+   "HND",
+   "JAM",
+   "MEX",
+   "NIC",
+   "PAN",
+   "PRY",
+   "PER",
+   "KNA",
+   "LCA",
+   "VCT",
+   "SUR",
+   "TTO",
+   "USA",
+   "URY",
+   "VEN",
+   "PRI",
+   "GRL",
+   "GUF"
+  ],
+  "country_name": {
+   "ATG": "Antigua and Barbuda",
+   "ARG": "Argentina",
+   "BHS": "Bahamas",
+   "BRB": "Barbados",
+   "BLZ": "Belize",
+   "BOL": "Bolivia",
+   "BRA": "Brazil",
+   "CAN": "Canada",
+   "CHL": "Chile",
+   "COL": "Colombia",
+   "CRI": "Costa Rica",
+   "CUB": "Cuba",
+   "DMA": "Dominica",
+   "DOM": "Dominican Republic",
+   "ECU": "Ecuador",
+   "SLV": "El Salvador",
+   "GRD": "Grenada",
+   "GTM": "Guatemala",
+   "GUY": "Guyana",
+   "HTI": "Haiti",
+   "HND": "Honduras",
+   "JAM": "Jamaica",
+   "MEX": "Mexico",
+   "NIC": "Nicaragua",
+   "PAN": "Panama",
+   "PRY": "Paraguay",
+   "PER": "Peru",
+   "KNA": "Saint Kitts and Nevis",
+   "LCA": "Saint Lucia",
+   "VCT": "Saint Vincent and the Grenadines",
+   "SUR": "Suriname",
+   "TTO": "Trinidad and Tobago",
+   "USA": "United States",
+   "URY": "Uruguay",
+   "VEN": "Venezuela",
+   "PRI": "Puerto Rico",
+   "GRL": "Kalaallit Nunaat / Greenland",
+   "GUF": "French Guiana"
+  },
+  "authority": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "land_kind": [
+   "Land",
+   "People",
+   "Language"
+  ],
+  "image_kind": [
+   "Film still",
+   "Video thumbnail",
+   "Film still or poster",
+   "Film poster",
+   "Film publicity image",
+   "Film image",
+   "Poster"
+  ]
+ },
+ "task_statuses": {
+  "open": "Open",
+  "in_hand": "In hand",
+  "sent": "Sent",
+  "done": "Done",
+  "held": "Held for John"
+ }
+}

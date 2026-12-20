@@ -1,0 +1,16 @@
+# Copy to wrangler.toml and fill in the values marked below. No secret goes here: every value is public.
+name = "atlas-entry"
+main = "main.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atlas-entry"
+database_id = "REPLACE-with-the-D1-database-id"   # wrangler d1 create atlas-entry
+
+[vars]
+GOOGLE_CLIENT_ID = "REPLACE-with-the-OAuth-web-client-id.apps.googleusercontent.com"
+OWNER_EMAIL = "owner@example.org"           # always an owner, so the list of administrators can be started
+ALLOWED_ORIGINS = "https://example.github.io" # the site's origin(s), comma-separated, no path
+GITHUB_REPOSITORY_ALLOWED = "owner/research-repository"  # the only repository whose Actions may call the apply endpoints
+GITHUB_REPOSITORY_ID = ""                    # optional: that repository's number (Settings, or the API); survives a rename
