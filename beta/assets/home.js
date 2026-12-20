@@ -1795,16 +1795,30 @@ void main(){
   const opts=[
    ['period',t('Timeline'),new Set(index.films.map(f=>f.year&&Math.floor(Number(f.year)/20)*20).filter(y=>y>1800))],
    ['language',t('Languages'),new Set(index.films.flatMap(f=>data(f).meta.l))],
-   ['form',t('Form'),new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))],
+   ['form',t('Genre'),new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))],
    ['length',t('Length'),new Set(index.films.map(f=>data(f).meta.n).filter(Boolean))],
    ['theme',t('Themes'),new Set(index.byTheme.keys())]
   ];
+  // Each choice changes the globe at once (John, 20 Dec 2026): the drawer stays open, the camera stays where it is, and
+  // the address is replaced, not added to, so Back leaves the filters in one step. Nothing waits for a button.
+  const apply=focus=>{
+   const q=new URLSearchParams({menu:'more'});for(const [key,val] of new FormData(form))if(val)q.set(key,val);
+   remember();history.replaceState({...history.state,camera:camera()},'','?'+q);route();
+   (focus?drawer.querySelector('select[name="'+focus+'"]'):drawer.querySelector('select'))?.focus();
+  };
+  let chosen=0;
   for(const [key,title,values] of opts){
-   const el=make('select');el.name=key;el.setAttribute('aria-label',title);el.add(new Option(title,''));
+   const wrap=make('label'),el=make('select');el.name=key;el.setAttribute('aria-label',title);el.add(new Option(title,''));
    for(const val of [...values].sort())el.add(new Option(key==='period'?val+'–'+(val+19):val,val));
-   el.value=params.get(key)||'';form.append(el);
+   el.value=params.get(key)||'';el.onchange=()=>apply(key);
+   // once a value is chosen the box shows only the value, so its name sits above it
+   if(el.value){wrap.className='on';chosen++}
+   wrap.append(make('span',title),el);form.append(wrap);
   }
-  const submit=make('button',t('Films')+' →');form.append(submit);
+  const n=initial?new Set(filmKeys.values()).size:nWorks(films);
+  const submit=make('button',n.toLocaleString('en-US')+' '+nouns.film[tongue()].split('|')[n===1?0:1]+' →');submit.disabled=!n;
+  if(chosen){const clear=button(t('Clear'),()=>{form.reset();for(const el of form.querySelectorAll('select'))el.value='';apply('')},'clear-filters');clear.type='button';form.append(clear)}
+  form.append(submit);
   form.onsubmit=e=>{e.preventDefault();const q=new URLSearchParams();for(const [key,val] of new FormData(form))if(val)q.set(key,val);navigate(q)};
   drawer.append(form);
  }
