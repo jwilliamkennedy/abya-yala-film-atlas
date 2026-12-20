@@ -26,6 +26,9 @@ const ui={
  Program:['Programa','Programa','Programme'],Globe:['Globo','Globo','Globe'],
  'Choose a name on the globe to add films.':['Elige un nombre en el globo para añadir películas.','Escolha um nome no globo para adicionar filmes.','Choisissez un nom sur le globe pour ajouter des films.'],
  'Could not create link':['No se pudo crear el enlace','Não foi possível criar o link','Impossible de créer le lien'],
+ Genre:['Género','Gênero','Genre'],'All genres':['Todos los géneros','Todos os gêneros','Tous les genres'],
+ Asia:['Asia','Ásia','Asie'],Africa:['África','África','Afrique'],Australia:['Australia','Austrália','Australie'],Europe:['Europa','Europa','Europe'],
+ 'Under construction':['En construcción','Em construção','En construction'],
  Filters:['Filtros','Filtros','Filtres'],Form:['Forma','Forma','Forme'],Length:['Duración','Duração','Durée'],
  Films:['Películas','Filmes','Films'],Filmmakers:['Cineastas','Cineastas','Cinéastes'],Lands:['Tierras','Terras','Terres'],
  Close:['Cerrar','Fechar','Fermer'],Back:['Volver','Voltar','Retour'],More:['Más','Mais','Plus'],Save:['Guardar','Salvar','Enregistrer'],
@@ -476,6 +479,10 @@ void main(){
   return groups;
  };
  const allGroups=groupByLand(index.films);
+ // Parts of the world the Atlas has not reached yet, each named once at its middle.
+ const soon=[['Asia',[92,40]],['Africa',[20,5]],['Australia',[134,-25]],['Europe',[16,50]]].map(([name,coord])=>{
+  const el=make('p');el.className='soon';el.append(make('b',name),make('em','Under construction'));return {name,coord,el};
+ });
  const places=[...new Set([...featured.map(i=>i.land),...preferred,...points.keys()])].filter(id=>points.has(id)&&landName(id)).map(id=>{
   const title=landName(id),el=make('a');el.href=url('land',id);el.dataset.land=id;
   const caption=make('span');name(caption,title);el.append(caption);
@@ -1037,6 +1044,15 @@ void main(){
    }
    if(!placed)node.remove();
   }
+  // Asia, Africa, Australia and Europe are under construction (John, 19 Dec 2026): a quiet note on each, seen only when the
+  // globe is turned to it and kept clear of the rim. Not a control, and no film or land hangs from it.
+  for(const n of soon){
+   if(d3.geoDistance([lon,lat],n.coord)>=1.2)continue;
+   const [x,y]=proj(n.coord);
+   if(x<70||x>2*cx-70||y<(narrow?40:80)||y>2*cy-40)continue;
+   if(!n.el.isConnected)labels.append(n.el);
+   n.el.style.left=x+'px';n.el.style.top=y+'px';kept.add(n.el);
+  }
   for(const node of [...labels.children])if(!kept.has(node))node.remove();
   if(connected)return;
   ties.replaceChildren();
@@ -1153,7 +1169,7 @@ void main(){
   if(!tween){
    stop();cancelAnimationFrame(raf);clearTimeout(moveTimer);preview(null);
    tween={goal:rad,start:r,base:parseFloat(sphere.style.width)/2,time:performance.now()-12,
-    visible:places.filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
+    visible:[...places,...soon].filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
   }
   tween.goal=Math.max(.65,Math.min(24,tween.goal*factor));
   const d=Math.hypot(x-cx,y-cy),point=proj.invert([x,y]);
@@ -1800,16 +1816,29 @@ void main(){
   $('.count').textContent=new Set(filmKeys.values()).size.toLocaleString('en-US')+' '+nouns.film[tongue()].split('|')[1];
   lights();southLabel();$('.help').title=t('How the map works');$('.help').setAttribute('aria-label',$('.help').title);
   const families=$('#families');families.replaceChildren();
-  if(term)families.append(link(t('All themes')+' ×','./'));
+  const genre=params.get('form')||'';
+  if(term||genre)families.append(link(t(term?'All themes':'All genres')+' ×','./'));
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
    const d=make('details');d.name='family';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(themeLink));families.append(d);
   }
+  // Genre (John, 19 Dec 2026): the forms films are filed under, as one more group under the themes. A genre keeps the theme
+  // already chosen, so "Land · Documentary" is two presses; films with no form recorded are in no genre.
+  {const forms=[...new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))].sort();
+   if(forms.length){
+    const d=make('details');d.name='family';d.className='genre';d.append(make('summary',t('Genre')));
+    for(const v of forms){
+     const q=new URLSearchParams();if(term)q.set('themes',JSON.stringify(filter));q.set('form',v);
+     const a=link(v,'?'+q);if(v===genre)a.setAttribute('aria-current','true');d.append(a);
+    }
+    families.append(d);
+   }}
   if(mode==='collection')for(const a of families.querySelectorAll('a')){
    const dest=new URL(a.href);dest.searchParams.set('menu','collection');a.href=dest.href;
   }
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const more=link(t('More filters')+' →','?menu=more');more.className='more-filters';families.append(more)}
-  $('.filter span').textContent=term||t('All themes');
+  $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('All themes');
+  for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   tally();
  }
  function popup(b){
