@@ -19,7 +19,8 @@ ALLOWED = {
     'atlas/legacy': {'published-json.csv', 'queue-json.csv', 'snapshot-2026-11-08.json', 'README.md'},
     '.github': {'workflows', 'atlas'},
     # site-backup.yml: a weekly copy of the public site repository, history and all, kept as a private release file (19 Dec 2026)
-    '.github/workflows': {'queue-check.yml', 'publish-beta.yml', 'leads-verify.yml', 'pages-fetch.yml', 'queue-push.yml', 'site-backup.yml'},
+    # entry-apply.yml: writes the entry area's entries into the Queue and starts the beta's publish run (19 Dec 2026)
+    '.github/workflows': {'queue-check.yml', 'publish-beta.yml', 'leads-verify.yml', 'pages-fetch.yml', 'queue-push.yml', 'site-backup.yml', 'entry-apply.yml'},
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
