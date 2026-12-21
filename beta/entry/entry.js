@@ -694,7 +694,7 @@ function drawForm(where, k, target, only) {
 
 function control(fd, value) {
   const id = `f-${fd.name}`, helpId = `${id}-help`;
-  const help = fd.help ? el('p', {class: 'help', id: helpId, text: fd.help}) : '';
+  const help = fd.help && !(S.only && fd.name === 'evidence_url') ? el('p', {class: 'help', id: helpId, text: fd.help}) : '';
   const standIn = fd.name === 'evidence_url' && (schema.kinds[S.kind].evidence_default || []).length && !S.only;
   const req = fd.required && !standIn ? el('span', {class: 'needed', text: ' (needed)'}) : '';
   const wrap = el('div', {class: 'field', 'data-field': fd.name});
@@ -867,19 +867,23 @@ async function save(where, only) {
   const body = collect();
   const v = validateEntry(schema, body, me?.role || 'editor');
   const gap = schema.worklists.find((w) => w.key === S.gap && w.kind === body.kind);
-  if (only && gap && (!body.fields[gap.field] || body.fields[gap.field] === schema.clear)) {
+  if (!practice && only && gap && (!body.fields[gap.field] || body.fields[gap.field] === schema.clear)) {
     v.ok = false;
     v.errors.unshift('Complete the assigned field, or return to Tasks and add a note about what you checked.');
   }
-  if (practice && v.ok && (v.entry.fields.runtime_min !== '43' || v.entry.fields.evidence_url !== 'https://example.org/film')) {
-    v.ok = false;
-    v.errors.push('Check the number of minutes and copy the programme address exactly as shown.');
+  if (practice) {
+    if (body.fields.runtime_min !== '43') v.errors.push('Length in minutes must match the programme listing.');
+    if (body.fields.evidence_url && body.fields.evidence_url !== 'https://example.org/film') {
+      v.errors.push('Page that shows it must match the programme address.');
+    }
+    v.errors = v.errors.filter(message => message !== 'Nothing was changed.');
+    v.ok = !v.errors.length;
   }
   const box = $('#form-errors');
   for (const c of Object.values(S.controls)) c.wrap.classList.remove('has-error');
   if (!v.ok) {
     box.hidden = false;
-    box.replaceChildren(el('p', {text: 'Before this can be saved:'}), el('ul', {}, ...v.errors.map((x) => el('li', {text: x}))));
+    box.replaceChildren(el('p', {text: practice ? 'Check the sample entry' : 'Before this can be saved:'}), el('ul', {}, ...v.errors.map((x) => el('li', {text: x}))));
     for (const c of Object.values(S.controls)) if (v.errors.some((x) => x.startsWith(c.field.label))) { c.wrap.classList.add('has-error'); const d = c.wrap.closest('details'); if (d) d.open = true; }
     box.setAttribute('tabindex', '-1'); box.focus();
     return;
