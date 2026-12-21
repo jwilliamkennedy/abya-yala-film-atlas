@@ -94,7 +94,7 @@ E = [
         'source_1_detail': 'Filmmaker biography | A | 2026-12-20', 'title': 'An Example Short', 'year': '2024',
         'credit': 'Director', 'film_source': 'https://example.org/festival/an-example-short', 'form': 'Documentary',
         'length': 'Short', 'themes': ['Linguistic Preservation'], 'primary_theme': 'Linguistic Preservation',
-        'theme_source': 'https://example.org/festival/an-example-short'}),
+        'theme_source': 'https://example.org/festival/an-example-short'}, who='Atlas Owner', role='owner'),
     entry(2, 'add_film', 'DIR-0058', {'title': 'An Example Feature For Testing', 'year': '2025', 'credit': 'Director',
                                       'film_source': 'https://example.org/films/example-feature'}),
     entry(3, 'correct_filmmaker', 'DIR-0058', {'community': 'Cree / Métis (test correction)',
@@ -109,7 +109,7 @@ E = [
     entry(7, 'add_filmmaker', '', {
         'name': 'Adam Garnet Jones', 'entity': 'Person', 'nation': 'Cree', 'affiliation_basis': 'Own words',
         'source_1_url': 'https://example.org/a', 'source_1_quote': 'Cree filmmaker.', 'source_1_detail': 'Biography | A | 2026-12-20',
-        'title': 'Another', 'credit': 'Director', 'film_source': 'https://example.org/b'}),
+        'title': 'Another', 'credit': 'Director', 'film_source': 'https://example.org/b'}, who='Atlas Owner', role='owner'),
     # refused by the Queue check itself: a land id that is not in lands.csv
     entry(8, 'correct_filmmaker', 'DIR-0058', {'lands': 'Nowhere Land [LAND-99999999]',
                                                'evidence_url': 'https://example.org/c'}, who='Atlas Owner', role='owner'),
@@ -126,7 +126,7 @@ E = [
     entry(15, 'add_filmmaker', '', {
         'name': 'Heritage Example-Person', 'entity': 'Person', 'nation': 'Example Nation', 'affiliation_basis': 'Biography or programme',
         'source_1_url': 'https://example.org/h', 'source_1_quote': 'She is of Example Nation descent.', 'source_1_detail': 'Programme | B | 2026-12-20',
-        'title': 'Heritage Film', 'credit': 'Director', 'film_source': 'https://example.org/h/film'}),
+        'title': 'Heritage Film', 'credit': 'Director', 'film_source': 'https://example.org/h/film'}, who='Atlas Owner', role='owner'),
     entry(16, 'lead', '', {'name': 'Young Example-Person', 'evidence_url': 'https://example.org/school', 'may_be_minor': 'yes',
                            'for_john': 'The page says the maker is in school.'}),
     # refused: lands are for owners only
@@ -152,6 +152,15 @@ E2 = [
                                              'evidence_url': 'https://example.org/n2'}, who='Atlas Owner', role='owner'),
     # refused: an address with no real host
     entry(26, 'correct_film', 'FILM-0061', {'year': '2014', 'evidence_url': 'https://.www.test.com'}),
+    # refused: a new filmmaker is an owner's to add (a student suggests a lead)
+    entry(27, 'add_filmmaker', '', {
+        'name': 'Student Example-Person', 'entity': 'Person', 'nation': 'Example Nation', 'affiliation_basis': 'Own words',
+        'source_1_url': 'https://example.org/s/bio', 'source_1_quote': 'I am an Example Nation filmmaker.', 'source_1_detail': 'Biography | A | 2026-12-21',
+        'title': 'A Student Film', 'credit': 'Director', 'film_source': 'https://example.org/s/film'}),
+    # refused: the Worker stores whatever has the shape of an entry; this step is the judge of what it says
+    entry(28, 'no_such_kind', 'FILM-0061', {'year': '2014'}),
+    entry(29, 'correct_film', 'FILM-0061', {'no_such_box': 'x', 'evidence_url': 'https://example.org/z'}),
+    entry(30, 'correct_film', 'FILM-0061', {'form': 'Not A Form', 'evidence_url': 'https://example.org/z'}),
 ]
 # held, and the entrant is not told why: a name once taken off the atlas (read from the scratch history at run time)
 import csv as _csv, glob as _glob, unicodedata as _u
@@ -163,6 +172,7 @@ REMOVED_NAME = next(r['name'] for _p in sorted(_glob.glob(os.path.join(REPO, 'at
                     for r in _csv.DictReader(open(_p, encoding='utf-8')) if (r.get('name') or '').strip() and _f(r['name']) not in _pub)
 E.append(entry(18, 'lead', '', {'name': REMOVED_NAME, 'evidence_url': 'https://example.org/again'}))
 E += E2
+_CREDITS = [r for _p in _glob.glob(os.path.join(REPO, 'atlas', 'master', 'credits-*.csv')) for r in _csv.DictReader(open(_p, encoding='utf-8'))]
 STATE['entries'] = E
 STATE['pushes'] = [{'id': 'P20261220010000-0a0b0c0d', 'kind': 'push', 'requested_by': {'name': 'Atlas Owner'}, 'role': 'owner',
                     'requested_at': '2026-12-20T01:10:00Z'}]
@@ -184,7 +194,7 @@ for i in (15, 16, 18):
     check(f'entry {i} held for John', R.get(rid, {}).get('status') == 'held', json.dumps(R.get(rid))[:300])
     print('     message:', R.get(rid, {}).get('message', '')[:220])
 for i, why in ((6, 'not in the list'), (7, 'already on the atlas'), (8, 'Queue check refused'), (9, 'owner'), (17, 'owner'),
-               (23, 'only an owner'), (26, 'not in the right form')):
+               (23, 'only an owner'), (26, 'not in the right form'), (27, 'owner'), (28, 'Unknown kind'), (29, 'Unknown box'), (30, 'one of the words offered')):
     rid = E[i - 1]['id']
     check(f'entry {i} refused ({why})', R.get(rid, {}).get('status') == 'refused' and why in R[rid]['message'], json.dumps(R.get(rid))[:400])
     print('     message:', R.get(rid, {}).get('message', '')[:220])
@@ -231,13 +241,41 @@ with tempfile.TemporaryDirectory() as t2:
 
 W = STATE['worklists'] or {}
 check('worklists sent: [id, title or name] pairs only', W.get('lists') and all(len(x) == 2 and re.fullmatch(r'(DIR|FILM)-\d{4,}', x[0]) and isinstance(x[1], str)
-      for v in W['lists'].values() for x in v) and set(W['meta']) == {'built', 'totals', 'counts'})
+      for v in W['lists'].values() for x in v) and set(W['meta']) == {'built', 'totals', 'counts', 'defs'}
+      and {'key': 'film_no_language', 'kind': 'correct_film', 'of': 'film', 'task': 'Add the languages'} in W['meta']['defs'])
+_fl = [x[0] for x in W['lists']['film_no_language']]
+_first = lambda f: sorted(r['filmmaker_id'] for r in _CREDITS if r['film_id'] == f)[0]
+check("a work list keeps a filmmaker's films together, and does not run A to Z", _first(_fl[0]) == _first(_fl[1]) or _first(_fl[1]) == _first(_fl[2]) or _first(_fl[2]) == _first(_fl[3]),
+      [x[1] for x in W['lists']['film_no_language'][:5]])
 print('     worklists:', W.get('meta', {}).get('counts'))
 
 # the records as the CSV files hold them, for the entry area's record sheets
 RC, RM = STATE['records'], STATE['records_meta'] or {}
 check('records sent in parts, a few at a time, then the time the CSV files were read', len(RC) > 60 and max(STATE['record_puts']) <= 20 and STATE['record_puts'][-1] == 0
       and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', RM.get('built', '')), (len(RC), STATE['record_puts'][-3:], RM))
+# nothing about the data is kept twice: the lists are read from the CSV folder and travel with the records
+_schema = json.load(open(SCHEMA, encoding='utf-8'))
+_lists = {os.path.basename(f) for f in _glob.glob(os.path.join(REPO, 'atlas', 'master', 'lists', '*.csv'))}
+check('schema.json holds no copy of a CSV list: only the form\'s own three', set(_schema['lists']) == {'authority', 'land_kind', 'land_shown'}, sorted(_schema['lists']))
+check('the lists sent are the CSV folder\'s own words', RM.get('lists', {}).get('theme') == [r['theme'] for r in _csv.DictReader(open(os.path.join(REPO, 'atlas', 'master', 'lists', 'themes.csv'), encoding='utf-8-sig')) if r['theme'].strip()]
+      and RM['lists']['entity'] == [r['value'] for r in _csv.DictReader(open(os.path.join(REPO, 'atlas', 'master', 'lists', 'entities.csv'), encoding='utf-8-sig')) if r['value'].strip()]
+      and RM['lists']['country_name'].get('CAN') == 'Canada' and len(RM['lists']['language']) > 30, str(RM.get('lists'))[:200])
+check('the columns only an owner is sent are named with the records', RM.get('owner_columns') == _schema['owner_columns'])
+sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, os.path.join(TOOLS, 'atlas'))
+import entry_apply as _EA
+_A = _EA.Atlas(REPO, TOOLS)
+def _stops(change):
+    d = json.load(open(SCHEMA, encoding='utf-8')); change(d)
+    f = os.path.join(tempfile.mkdtemp(), 's.json'); json.dump(d, open(f, 'w'))
+    try: _EA.load_schema(f, _A); return ''
+    except SystemExit as x: return str(x)
+check('a box named for a column the CSV files do not have stops the run', 'correct_film.no_such_column' in _stops(lambda d: d['kinds']['correct_film']['fields'].append({'name': 'no_such_column', 'type': 'text', 'label': 'X', 'group': 'The film'})))
+check('a box that asks for a list nobody provides stops the run', 'list no_such_list' in _stops(lambda d: d['kinds']['correct_film']['fields'][3].update({'list': 'no_such_list'})))
+check('a copy of a CSV list in schema.json stops the run', 'its own copy of a list' in _stops(lambda d: d['lists'].update({'theme': ['Youth']})))
+check('every column people write is reachable from a form (or is one the tools fill in)', not (set(_A.S.MAKER_COLS + _A.S.FILM_COLS) - {f['name'] for v in _schema['kinds'].values() for f in v['fields']}
+      - {'filmmaker_id', 'film_id', 'status', 'review_status', 'maker_evidence', 'audit_note', 'open_questions', 'more_sources', 'language_codes', 'film_checked',
+         'image_original', 'image_basis', 'image_rights', 'image_checked'}),
+      sorted(set(_A.S.MAKER_COLS + _A.S.FILM_COLS) - {f['name'] for v in _schema['kinds'].values() for f in v['fields']}))
 check('every part is small enough for one database row', max(len(json.dumps(v, ensure_ascii=False)) for v in RC.values()) < 1_000_000)
 _m, _f2 = RC['m:00']['DIR-0058'], RC['f:00']['FILM-0061']
 check('a filmmaker is sent as the CSV row and their films', _m['row']['name'] == 'Adam Garnet Jones' and 'source_1_url' in _m['row'] and ['FILM-0061', 'Fire Song', '2015', 'Director'] in _m['films'], str(_m)[:300])

@@ -12,7 +12,8 @@ Run by the research repository's "Entry area" workflow (entry-apply.yml). Both s
 GitHub Actions OIDC token (ACTIONS_ID_TOKEN_REQUEST_URL / _TOKEN; audience = the Worker's origin); no other credential.
 
 entries  For each pending entry, in the order entered:
-           1. the same rules as the page and the Worker (schema.json), and the owner-only kinds again by role;
+           1. the rules of the forms (schema.json, with the lists read from atlas/master/lists): this step is the judge of
+            an entry, the Worker only stores it; and the owner-only kinds and boxes by role;
            2. the record it aims at is on the atlas; a new filmmaker's name or alias is not already published; a new
               film is not already on that filmmaker; an editor's new land link must be named by the row's own words
               (tools/atlas/lands.py: such links are never accepted without a second reader);
@@ -105,6 +106,8 @@ def validate(schema, e):
     if t == 'land' and not rx('land_id').search(target):
         errors.append('Choose the land this is about.')
     given = e.get('fields') or {}
+    if not isinstance(given, dict):
+        return ['The entry has no boxes.'], {}
     by_name = {f['name']: f for f in kind['fields']}
     for k in given:
         if k not in by_name:
@@ -180,6 +183,56 @@ def validate(schema, e):
     if len(str(e.get('note') or '')) > lim['note']:
         errors.append('The note is too long.')
     return errors, fields
+
+def csv_lists(atlas):
+    """The words of every list the forms offer, read from atlas/master/lists (and, for image_kind, a suggestion list,
+    from the films table). Nothing is kept anywhere else: the page gets these from the Worker, which gets them here."""
+    import collections, glob
+    d = os.path.join(atlas, 'master', 'lists')
+    def col(name, c):
+        with open(os.path.join(d, name), encoding='utf-8-sig', newline='') as fh:
+            return [r[c].strip() for r in csv.DictReader(fh) if (r.get(c) or '').strip()]
+    def rows(name):
+        with open(os.path.join(d, name), encoding='utf-8-sig', newline='') as fh:
+            return list(csv.DictReader(fh))
+    roles = col('credit-roles.csv', 'value')
+    countries = [[r['code'], r['name']] for r in rows('countries.csv') if r.get('code')]
+    langs = [[r['label'], (r.get('also_credited_as') or '').strip()] for r in rows('languages.csv') if r.get('label')]
+    kinds = collections.Counter()
+    for f in glob.glob(os.path.join(atlas, 'master', 'films-*.csv')):
+        with open(f, encoding='utf-8', newline='') as fh:
+            kinds.update((r.get('image_kind') or '').strip() for r in csv.DictReader(fh))
+    return {
+        'entity': col('entities.csv', 'value'), 'affiliation_basis': col('affiliation-bases.csv', 'value'),
+        'country_basis': col('country-bases.csv', 'value'), 'credit': roles,
+        'directing_credit': [r for r in roles if r.startswith(('Director', 'Co-director', 'Collective direction', 'Segment director'))],
+        'form': col('forms.csv', 'value'), 'length': col('lengths.csv', 'value'), 'theme': col('themes.csv', 'theme'),
+        'language': [l for l, _ in langs], 'language_also': {l: a for l, a in langs if a},
+        'country_code': [c for c, _ in countries], 'country_name': {c: n for c, n in countries},
+        'image_kind': [k for k, n in kinds.most_common() if k and n >= 50 and '(' not in k],
+    }
+
+
+def load_schema(path, A):
+    """schema.json (how the forms are drawn) with the lists of the CSV folder laid in. Stops if a box names a column the
+    CSV files do not have, or a list nobody provides: the form description must follow the data, never lead it."""
+    schema = json.load(open(path, encoding='utf-8'))
+    data = csv_lists(A.atlas)
+    clash = set(data) & set(schema.get('lists', {}))
+    if clash:
+        raise SystemExit(f'schema.json keeps its own copy of a list the CSV folder has: {", ".join(sorted(clash))}')
+    schema['lists'] = {**schema.get('lists', {}), **data}
+    real = set(A.S.QCOLS) | set(A.LANDS.COLS) | set(schema.get('virtual', []))
+    bad = sorted({f'{k}.{f["name"]}' for k, v in schema['kinds'].items() for f in v['fields'] if f['name'] not in real})
+    bad += sorted({f'{k}.{f["name"]} (list {f.get("list") or f.get("suggest")})' for k, v in schema['kinds'].items() for f in v['fields']
+                   if (f.get('list') or f.get('suggest')) and (f.get('list') or f.get('suggest')) not in schema['lists']})
+    bad += sorted({f'work list {w["key"]}: {c}' for w in schema.get('worklists', []) for c in w.get('empty', []) + w.get('nonempty', []) + w.get('show', [])
+                   if c not in real})
+    if bad:
+        raise SystemExit('schema.json names what the CSV files do not have: ' + '; '.join(bad))
+    schema['csv_lists'] = data
+    return schema
+
 
 REMOVED_REASON = 'someone of this name was once taken off the atlas'   # kept in the private Queue note only
 
@@ -444,9 +497,15 @@ def build_worklists(A, schema):
                 ok = sources(r) <= w['sources_at_most']
             if ok:
                 hit.append([i, ((r.get('title') if w['of'] == 'film' else r.get('name')) or i).strip()])
-        lists[w['key']] = sorted(hit, key=lambda x: (A.S.fold(x[1]), x[0]))
+        # not A to Z (everyone would start at the same odd titles): a filmmaker's films stay together, so one
+        # filmography page answers several tasks, and the filmmakers come in an order fixed by their ids
+        first = (lambda i: sorted(m for m in A.credits.get(i, []) if m in makers)[0]) if w['of'] == 'film' else (lambda i: i)
+        mix = lambda i: hashlib.sha256(i.encode()).hexdigest()
+        lists[w['key']] = sorted(hit, key=lambda x: (mix(first(x[0])), A.S.fold(x[1]), x[0]))
     meta = {'built': datetime.date.today().isoformat(), 'totals': {'film': len(films), 'filmmaker': len(makers)},
-            'counts': {k: len(v) for k, v in lists.items()}}
+            'counts': {k: len(v) for k, v in lists.items()},
+            # what each list is, for the Worker (which holds no description of the data of its own)
+            'defs': [{'key': w['key'], 'kind': w['kind'], 'of': w['of'], 'task': w['task']} for w in schema.get('worklists', [])]}
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     hashes = {k: h(v) for k, v in lists.items()}
     hashes['meta'] = h({k: v for k, v in meta.items() if k != 'built'})
@@ -496,7 +555,8 @@ def build_records(A, schema):
         shards.setdefault(f'l:{sum(map(ord, i)) % 12}', {})[i] = {'row': slim(r, A.LANDS.COLS)}
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'counts': {'filmmaker': len(makers), 'film': len(facts), 'land': sum(len(v) for k, v in shards.items() if k[0] == 'l')}}
+            'counts': {'filmmaker': len(makers), 'film': len(facts), 'land': sum(len(v) for k, v in shards.items() if k[0] == 'l')},
+            'lists': schema.get('csv_lists') or csv_lists(A.atlas), 'owner_columns': schema.get('owner_columns', [])}
     return {'meta': meta, 'shards': shards, 'hashes': {k: h(v) for k, v in shards.items()}}
 
 
@@ -557,11 +617,11 @@ def commit_as_john(repo, paths, message):
 
 # ------------------------------------------------------------------ the two steps
 def step_entries(a):
-    schema = json.load(open(a.schema, encoding='utf-8'))
     pending = api(a.api, 'GET', '/pending')
     state = {'entries': pending.get('entries', []), 'pushes': pending.get('pushes', []), 'outcome': {}, 'commit': ''}
     entries = state['entries']
     A = Atlas(a.repo, a.tools)
+    schema = load_schema(a.schema, A)
     wl = build_worklists(A, schema)
     sent = send_worklists(a.api, wl)
     print(f'worklists ({sent} sent): ' + ', '.join(f'{k} {n}' for k, n in wl['meta']['counts'].items()))
@@ -670,8 +730,8 @@ def step_entries(a):
 
 
 def step_records(a):
-    schema = json.load(open(a.schema, encoding='utf-8'))
     A = Atlas(a.repo, a.tools)
+    schema = load_schema(a.schema, A)
     wl = build_worklists(A, schema)
     print(f'worklists ({send_worklists(a.api, wl)} sent)')
     rec = build_records(A, schema)

@@ -1,6 +1,7 @@
 // The entry area. No framework, no build step. Talks to the entry area's Worker with the Google ID token.
-// A record's sheet is read from the Worker, which holds the rows of the master CSV files as the apply step last read
-// them, with what has been saved in the entry area since laid on top; so a saved change shows at once and stays shown.
+// Everything about the atlas's data comes from the CSV files, through the Worker: a record's row, the words of every
+// list, the work lists. schema.json says only how the forms are drawn. A record's sheet is its CSV row with what has
+// been saved in the entry area since laid on top, so a saved change shows at once and stays shown.
 // The public index (../data/index-data.js) is used only to find a record by name and to label task rows.
 import { validateEntry, holdReasons, splitList } from './validate.js';
 
@@ -38,10 +39,10 @@ function when(iso, who) {
   return el('span', {}, t, el('span', {class: 'sr', text: ` (${full}${who ? `, by ${who}` : ''})`}));
 }
 
-let schema, token = null, me = null;
+let schema, FORM_LISTS = null, token = null, me = null;
 const S = {view: 'tasks', tasks: [], counts: null, taskFilter: 'all', sort: {key: 'updated', dir: 'descending'}, worklists: null,
-  admins: [], writes: 'hourly', worker: 3, open: new Set(), closed: new Set(), entriesAll: false,
-  rec: null, section: '', focusField: '', fromTask: null,          // the record sheet
+  admins: [], writes: 'hourly', open: new Set(), closed: new Set(), entriesAll: false,
+  rec: null, section: '', gap: '', focusField: '', fromTask: null,  // the record sheet (gap: the task's work list, when opened from a task)
   kind: null, target: '', present: {}, saved: {}, controls: {}};    // the form on screen
 
 // ------------------------------------------------------------------ what is kept between reloads (this tab only)
@@ -54,7 +55,7 @@ function tokenExpiry(t) {
 }
 
 // ------------------------------------------------------------------ start
-const schemaReady = fetch('schema.json?v=3').then((r) => r.json()).then((s) => (schema = s));
+const schemaReady = fetch('schema.json?v=4').then((r) => r.json()).then((s) => (schema = s));
 
 function start() {
   if (!cfg.clientId || !cfg.api) { $('#not-connected').hidden = false; return; }
@@ -91,7 +92,7 @@ async function onCredential(resp) {
   $('#signin-msg').textContent = 'Signing in…';
   let st;
   try {
-    [st] = await Promise.all([startCall(), schemaReady]);
+    [st] = await Promise.all([api('GET', '/start'), schemaReady]);
   } catch (e) {
     token = null;
     $('#signin-msg').textContent = e.status === 403 ? 'This Google account is not on the list of administrators. Ask an owner of the Atlas to add it.' : e.message;
@@ -111,38 +112,32 @@ async function enter(cached, fresh) {
     el('button', {type: 'button', class: 'linkish', onclick: signOut, text: 'Sign out'}));
   $('.phone-where').replaceChildren(`${me.name} · `, el('button', {type: 'button', class: 'linkish', onclick: signOut, text: 'Sign out'}));
   buildMenu();
+  if (me.role !== 'owner') { S.taskFilter = 'mine'; syncFilter(); }      // a student opens on their own work
   if (fresh || cached) takeStart(fresh || cached);
   else { $('#task-counts').textContent = 'Loading the tasks…'; }
   route();
   whenIdle(loadIndex);
   if (!fresh) {
-    try { takeStart(await startCall()); if (S.view === 'tasks') drawTasks(); }
+    try { takeStart(await api('GET', '/start')); if (S.view === 'tasks') drawTasks(); }
     catch (e) {
       if (e.status === 403) signOut('This Google account is no longer on the list of administrators.');
       else if (!S.expired) flash(e.message);
     }
   }
 }
-// The opening view in one call. A Worker from before 21 Dec 2026 has no /start: then three calls, as before, and the
-// page keeps to what that Worker knows (S.worker = 2: no record rows, none of the boxes added since).
-async function startCall() {
-  try { const st = await api('GET', '/start'); return {...st, worker: 3}; }
-  catch (e) {
-    if (e.status !== 404) throw e;
-    const [who, t, w] = await Promise.all([api('GET', '/me'), api('GET', '/tasks'), api('GET', '/worklists')]);
-    const admins = who.role === 'owner' ? (await api('GET', '/admins').catch(() => ({}))).admins : undefined;
-    return {...t, me: who, worklists: w, records: null, admins, writes: 'hourly', worker: 2};
-  }
-}
 function takeStart(st) {
   if (st.me) { me = st.me; keep({me}); }
   S.tasks = st.tasks; S.counts = st.counts; S.moreDone = st.more_done ? st.next_before : ''; S.moreLive = st.more_live;
-  S.worklists = st.worklists || S.worklists; S.writes = st.writes || 'hourly'; S.csvBuilt = st.records?.built || ''; S.worker = st.worker || 3;
+  S.worklists = st.worklists || S.worklists; S.writes = st.writes || 'hourly'; S.csvBuilt = st.records?.built || '';
+  // the words of every list come from the CSV files, with the records; schema.json keeps only the form's own three
+  FORM_LISTS = FORM_LISTS || schema.lists;
+  S.haveLists = !!st.lists;
+  schema.lists = {...FORM_LISTS, ...(st.lists || {})};
   if (st.admins) S.admins = st.admins;
   S.tasksAt = Date.now();
   // names only are kept in the tab; the list of addresses never is
   keep({start: {tasks: st.tasks, counts: st.counts, more_done: st.more_done, next_before: st.next_before, more_live: st.more_live,
-    worklists: st.worklists, writes: st.writes, records: st.records, worker: st.worker}});
+    worklists: st.worklists, writes: st.writes, records: st.records, lists: st.lists}});
 }
 const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout: 1500}) : setTimeout(fn, 200));
 
@@ -186,12 +181,13 @@ async function api(method, path, body, retried) {
 }
 
 function flash(text, more) {
+  S.flashAt = Date.now();
   const f = $('#flash'); f.replaceChildren();
   requestAnimationFrame(() => { f.replaceChildren(text, ...(more ? [' ', more] : [])); });
 }
 
 // ------------------------------------------------------------------ the public index: names, for finding a record
-const D = {ready: null, full: null, makers: new Map(), films: new Map(), lands: []};
+const D = {ready: null, makers: new Map(), films: new Map(), lands: []};
 function loadScript(src) {
   return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.append(s); });
 }
@@ -210,19 +206,6 @@ function loadIndex() {
     if (S.view === 'tasks' && me) drawTasks();       // film rows gain their filmmaker's name
   });
   return D.ready;
-}
-// The whole public catalogue (9 MB): only when the Worker has no records yet, to fill a form with what the atlas shows.
-function loadFull() {
-  D.full = D.full || Promise.all([loadScript('../atlas-data.js'), loadScript('../watch-data.js').catch(() => null)]).then(() => {
-    const recs = new Map(), films = new Map();
-    for (const r of window.ATLAS_FLAT?.records || []) {
-      recs.set(r.id, r);
-      for (const f of r.films || []) { if (!films.has(f.id)) films.set(f.id, f); films.set(`${r.id}|${f.id}`, f); }
-    }
-    const watch = new Map((window.ATLAS_WATCH?.films || []).map((w) => [w.fid, w.links || []]));
-    return {recs, films, watch, media: window.ATLAS_PROFILE_MEDIA || {}};
-  });
-  return D.full;
 }
 const makerLine = (m) => m ? `${m.name}${m.people ? ` · ${m.people}` : ''}` : '';
 const filmLine = (f) => f ? `${f.title}${f.year ? ` (${f.year})` : ''}` : '';
@@ -248,7 +231,7 @@ function buildMenu() {
 function go(hash) { if (location.hash.slice(1) === hash) route(); else location.hash = hash; }
 function route() {
   if (!me || !schema) return;
-  const [view = 'tasks', a, b] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const [view = 'tasks', a, b, c] = decodeURIComponent(location.hash.slice(1)).split('/');
   const item = schema.menu.find((m) => m.key === view && (!m.owners_only || me.role === 'owner'));
   const key = item ? item.key : 'tasks';
   S.view = key;
@@ -260,10 +243,13 @@ function route() {
   if (key !== 'records') { $('#record').replaceChildren(); S.rec = null; }
   if (key !== 'add') $('#add-form').replaceChildren();
   const place = location.hash;
-  if (S.place !== undefined && S.place !== place) window.scrollTo(0, 0);
+  if (S.place !== undefined && S.place !== place) {
+    window.scrollTo(0, 0);
+    if (Date.now() - (S.flashAt || 0) > 1500) $('#flash').replaceChildren();      // a message belongs to the place it was given in
+  }
   S.place = place;
   if (key === 'tasks') { drawTasks(); refreshTasks(); }
-  else if (key === 'records') { if (a) openRecord(a, b); else showFinder(); }
+  else if (key === 'records') { if (a) openRecord(a, b, c); else showFinder(); }
   else if (key === 'add') openAdd(a);
   else ({entries: loadEntries, admins: loadAdmins, push: loadPush})[key]?.();
 }
@@ -307,11 +293,11 @@ function recordLabel(r) {
   return who ? `${r.name} · ${who}` : r.name;
 }
 function sortValue(t, key) {
-  if (key === 'record') return t.record ? fold(recordLabel(t.record)) : '\uffff';
+  if (key === 'record') return fold(t.record ? recordLabel(t.record) : t.title);
   if (key === 'who') return fold(t.assigned_to?.name || '~');
   if (key === 'status') return Object.keys(STATUS()).indexOf(t.status);
   if (key === 'updated') return t.updated;
-  return fold(t.title);
+  return fold(t.record ? t.title : '');
 }
 function renderTasks() {
   taskCounts();
@@ -323,7 +309,7 @@ function renderTasks() {
   const ps = $('#task-sort'); if ([...ps.options].some((o) => o.value === `${key} ${dir}`)) ps.value = `${key} ${dir}`;
   $('#task-table tbody').replaceChildren(...list.flatMap(taskRows));
   $('#task-empty').hidden = list.length > 0;
-  $('#task-empty').textContent = f === 'mine' ? 'Nothing in your name. “Take 10” beside this table gives you ten records.' : 'No tasks here yet.';
+  $('#task-empty').textContent = f === 'mine' ? 'Nothing in your name yet. To start, press “Take 10” on one of the lists under Find work.' : 'No tasks here yet.';
 }
 // One line per task. The one thing most people do next sits in the row (open its form, or take it); the rest is in a
 // slim line under the row, opened with the row's "More" button, and open already when the task carries a reason.
@@ -332,17 +318,18 @@ function taskRows(t) {
   const live = t.status !== 'done';
   const canOpen = t.record && live && (t.mine || !t.assigned_to || owner);
   const isOpen = S.open.has(t.id) || (!!t.reason && live && !S.closed.has(t.id));
-  const title = canOpen ? el('button', {type: 'button', class: 'task-title linkish', title: 'Open this record', onclick: () => openFromTask(t), text: t.title}) : el('span', {class: 'task-title', text: t.title});
-  const label = t.record ? recordLabel(t.record) : '';
-  const rec = t.record ? el('span', {class: 'rec', text: label}) : el('span', {class: 'rec none', text: 'No record'});
+  // what tells one row from the next comes first and is the way in: the record (for a task with none, its own words)
+  const label = t.record ? recordLabel(t.record) : t.title;
+  const title = canOpen ? el('button', {type: 'button', class: 'task-title linkish', title: 'Open this task', onclick: () => openFromTask(t), text: label}) : el('span', {class: 'task-title', text: label});
+  const rec = el('span', {class: 'rec', text: t.record ? t.title : ''});
   const who = t.assigned_to ? el('span', {text: t.assigned_to.name})
     : live ? el('button', {type: 'button', class: 'linkish take', onclick: () => patchTask(t, {action: 'take'}, 'The task is now in your name.'), text: 'Take it'}) : el('span', {class: 'none', text: 'Nobody'});
   const more = el('button', {type: 'button', class: 'more-btn', 'aria-expanded': String(isOpen), 'aria-controls': isOpen ? `more-${t.id}` : null, 'data-more': t.id, 'aria-label': `More about “${t.title}”`,
     onclick: () => { if (isOpen) { S.open.delete(t.id); S.closed.add(t.id); } else { S.open.add(t.id); S.closed.delete(t.id); } renderTasks(); $(`[data-more="${t.id}"]`)?.focus(); }}, el('span', {'aria-hidden': 'true', text: '⋯'}));
   const cell = (cls, lab, ...kids) => el('td', {class: cls, 'data-label': lab}, ...kids);
   const row = el('tr', {class: `task${isOpen ? ' is-open' : ''}`},
-    cell('c-task', 'Task', title),
-    cell('c-record', 'Record', rec),
+    cell('c-task', 'Record', title),
+    cell('c-record', 'To do', rec),
     cell('c-who', 'Who', who),
     cell('c-status', 'Status', el('span', {class: `status ${t.status}`, text: STATUS()[t.status] || t.status})),
     cell('c-updated', 'Updated', when(t.updated, t.updated_by?.name)),
@@ -412,7 +399,7 @@ $('#task-add').addEventListener('submit', async (e) => {
 function openFromTask(t) {
   const w = (schema.worklists || []).find((x) => x.key === t.gap);
   S.fromTask = t; S.focusField = w?.field || '';
-  go(`records/${t.record.id}${w ? `/${w.kind}` : ''}`);
+  go(`records/${t.record.id}${w ? `/${w.kind}/${w.key}` : ''}`);
 }
 
 // ------------------------------------------------------------------ Records: find one
@@ -451,7 +438,7 @@ $('#rec-input').addEventListener('input', async () => {
 
 // ------------------------------------------------------------------ Records: one record's sheet
 // S.rec = {id, kind, title, sub, built, row, films, credits, changes, fallback}
-async function openRecord(id, section) {
+async function openRecord(id, section, gap) {
   $('#records-find').hidden = true;
   const box = $('#record');
   box.hidden = false;
@@ -470,19 +457,17 @@ async function openRecord(id, section) {
   }
   const sections = sectionsOf(S.rec);
   S.section = sections.some((s) => s.key === section) ? section : sections[0].key;
+  // opened from a task: only that task's boxes
+  S.gap = (schema.worklists || []).some((w) => w.key === gap && w.kind === S.section) ? gap : '';
   drawRecord();
 }
 async function readRecord(id) {
   const kind = kindOfId(id);
   let r;
-  try {
-    if (S.worker < 3) throw Object.assign(new Error('Not found.'), {status: 404});
-    r = await api('GET', `/record/${encodeURIComponent(id)}`);
-  } catch (e) {
-    // the Worker has no records yet (503), or is the one from before it kept any (its plain 404): the public catalogue
-    if (!(e.status === 503 || (e.status === 404 && e.message === 'Not found.'))) throw e;
-    r = await recordFromPublic(id);
-    r.changes = await savedHere(id);
+  try { r = await api('GET', `/record/${encodeURIComponent(id)}`); }
+  catch (e) {
+    if (e.status === 503) e.message = 'The records have not been read from the CSV files yet. That happens at the next run; try again in a few minutes.';
+    throw e;
   }
   const row = r.row || {};
   const rec = {...r, kind, changes: (r.changes || []).slice().reverse()};     // oldest first
@@ -490,44 +475,6 @@ async function readRecord(id) {
   else if (kind === 'film') { rec.title = `${row.title || id}${row.year ? ` (${row.year})` : ''}`; rec.sub = (r.credits || []).map((c) => c.name).filter(Boolean).join(', '); rec.kindWord = `Film · ${rec.sub}`; }
   else { rec.title = row.name || id; rec.sub = [row.kind, row.people].filter(Boolean).join(' · '); rec.kindWord = 'Land on the atlas'; }
   return rec;
-}
-// What this person (an owner: anyone) saved about a record that is not written yet: for the sheet filled from the
-// public catalogue, where the Worker cannot say.
-async function savedHere(id) {
-  try {
-    const r = await api('GET', `/submissions${me.role === 'owner' ? '?all=1' : ''}`);
-    return r.submissions.filter((s) => s.target === id && (s.status === 'pending' || s.status === 'held'))
-      .map((s) => ({id: s.id, kind: s.kind, fields: s.fields || {}, status: s.status, message: s.message || '', by: s.entered_by?.name || '', at: s.entered_at, waiting: s.status === 'pending'}));
-  } catch { return []; }
-}
-// Before the Worker holds the CSV rows (its first run), the sheet is filled from the public catalogue instead.
-async function recordFromPublic(id) {
-  await loadIndex();
-  if (kindOfId(id) === 'land') return {id, built: '', fallback: true, row: {land_id: id, name: recordName(id)}, changes: []};
-  const F = await loadFull();
-  if (/^DIR-/.test(id)) {
-    const r = F.recs.get(id), m = D.makers.get(id);
-    if (!r && !m) { const e = new Error('This record is not on the beta.'); e.status = 404; throw e; }
-    const src = ((r || {}).sources || []).filter((s) => s.url);
-    const det = (s) => s && /^[ABCD]$/.test(s.authority || '') && s.type ? `${s.type} | ${s.authority} | ${s.checkedOn || today()}` : '';
-    const row = {filmmaker_id: id, name: r?.name || m?.name || '', aliases: (r?.aliases || []).map((a) => typeof a === 'string' ? a : a.name).filter(Boolean).join('; '),
-      entity: r?.entity || '', nation: r?.nation || '', community: r?.community || '', affiliation_basis: r?.affiliation || '',
-      country_codes: (r?.countryCodes || []).join('; '), country_basis: r?.countryBasis || '', country_source: r?.countrySource || '',
-      lands: (m?.lands || []).map(([lid, name]) => `${name.replace(/[[\]]/g, '')} [${lid}]`).join('; ')};
-    src.slice(0, 3).forEach((s, i) => { row[`source_${i + 1}_url`] = s.url; row[`source_${i + 1}_quote`] = s.evidence || ''; row[`source_${i + 1}_detail`] = det(s); });
-    return {id, built: '', fallback: true, row, films: (r?.films || []).map((f) => [f.id, f.title, String(f.year || ''), f.credit || '']), changes: []};
-  }
-  const f = F.films.get(id), idx = D.films.get(id);
-  if (!f && !idx) { const e = new Error('This record is not on the beta.'); e.status = 404; throw e; }
-  const media = F.media[id] || {}, w = F.watch.get(id) || [];
-  const row = {film_id: id, title: f?.title || idx?.title || '', year: String(f?.year || idx?.year || ''), medium: f?.medium || '', form: f?.weaveForm || idx?.form || '',
-    length: ({S: 'Short', F: 'Feature'})[f?.weaveLength] || f?.weaveLength || '', runtime_min: String(f?.runtimeMinutes || idx?.minutes || '').replace(/^0$/, ''),
-    themes: (f?.themes || []).map((t) => t.term).join('; '), primary_theme: f?.primaryTheme || '', theme_source: f?.themeSource || '',
-    languages: (f?.languageLabels || idx?.langs || []).join('; '), language_source: f?.languageSource || '',
-    watch_1_label: w[0]?.label || '', watch_1_url: w[0]?.url || '', watch_1_note: w[0]?.note || '', watch_2_label: w[1]?.label || '', watch_2_url: w[1]?.url || '', watch_2_note: w[1]?.note || '',
-    image_url: media.image || idx?.img || '', image_page: media.sourceURL || '', image_credit: media.publisher || '', image_kind: media.kind || ''};
-  const credits = (idx?.makers || []).map((mid) => { const c = F.films.get(`${mid}|${id}`) || {}; return {filmmaker_id: mid, name: D.makers.get(mid)?.name || mid, credit: c.credit || '', credit_note: c.creditNote || '', film_source: c.sourceURL || ''}; });
-  return {id, built: '', fallback: true, row, credits, changes: []};
 }
 function sectionsOf(rec) {
   const out = [];
@@ -562,29 +509,46 @@ function presentOf(rec, k, creditOf) {
   }
   return {present, saved};
 }
+// The pages the CSV files already hold for this record: where the missing thing is most often found.
+function knownPages(rec) {
+  const out = [], seen = new Set();
+  const add = (label, url) => { if (/^https?:\/\//.test(url || '') && !seen.has(url)) { seen.add(url); out.push([label, url]); } };
+  if (rec.kind === 'film') {
+    for (const c of rec.credits || []) add(`Credit page${rec.credits.length > 1 ? ` (${c.name})` : ''}`, c.film_source);
+    add('Synopsis page', rec.row.theme_source); add('Languages page', rec.row.language_source); add('Image page', rec.row.image_page);
+    add('Where to watch', rec.row.watch_1_url); add('Where to watch (second)', rec.row.watch_2_url);
+  } else if (rec.kind === 'filmmaker') {
+    add('Page that names their people', rec.row.source_1_url); add('Second page', rec.row.source_2_url); add('Third page', rec.row.source_3_url);
+  } else { add('Page for the name', rec.row.name_source_url); add('Page for the point', rec.row.location_source); }
+  if (!out.length) return null;
+  return el('p', {class: 'known-pages'}, el('span', {class: 'kp-lead', text: 'Pages the Atlas already has: '}),
+    ...out.flatMap(([label, url], n) => [n ? ' · ' : '', el('a', {href: url, target: '_blank', rel: 'noopener noreferrer', text: label})]));
+}
 function drawRecord() {
   const rec = S.rec, box = $('#record');
   const sections = sectionsOf(rec);
   const waiting = rec.changes.filter((c) => c.waiting).length;
   const held = rec.changes.filter((c) => c.status === 'held').length;
+  const task = S.gap ? schema.worklists.find((w) => w.key === S.gap) : null;
   const seg = el('div', {class: 'seg sections', role: 'group', 'aria-label': 'Part of the record'},
     ...sections.map((s) => el('button', {type: 'button', 'aria-pressed': String(s.key === S.section), onclick: () => go(`records/${rec.id}/${s.key}`), text: s.label})));
-  const csv = rec.fallback ? 'Shown as the beta has it.'
-    : `As the CSV files hold it${rec.built ? ` (read ${whenWords(rec.built, true).replace(/^Today, /, 'today at ').replace(/^Yesterday, /, 'yesterday at ')})` : ''}.`;
-  const state = el('p', {class: 'csv-line'}, csv,
-    rec.kind === 'filmmaker' ? [' ', el('a', {href: `../maker/${rec.id}.html`, target: '_blank', rel: 'noopener', text: 'See the page on the beta'})] : null);
+  const read = rec.built ? ` (read ${whenWords(rec.built, true).replace(/^Today, /, 'today at ').replace(/^Yesterday, /, 'yesterday at ')})` : '';
+  const state = el('p', {class: 'csv-line'}, `From the CSV files${read}.`,
+    rec.kind === 'filmmaker' ? [' ', el('a', {href: `../maker/${rec.id}.html`, target: '_blank', rel: 'noopener', text: 'See their page on the beta'})] : null);
   const body = el('div', {class: 'sheet-body'});
   box.replaceChildren(...kids(
     el('p', {class: 'back'}, el('button', {type: 'button', class: 'linkish', onclick: () => go(S.fromTask ? 'tasks' : 'records'), text: S.fromTask ? '← Back to the tasks' : '← All records'})),
-    el('p', {class: 'eyebrow', text: `${rec.kind === 'filmmaker' ? 'Filmmaker' : rec.kind === 'film' ? 'Film' : 'Land'} · ${rec.id}`}),
+    el('p', {class: 'eyebrow', text: task ? `Task · ${task.task}` : `${rec.kind === 'filmmaker' ? 'Filmmaker' : rec.kind === 'film' ? 'Film' : 'Land'} · ${rec.id}`}),
     el('h2', {class: 'rec-title', id: 'rec-title', tabindex: '-1', text: rec.title}),
     rec.sub ? el('p', {class: 'rec-sub', text: rec.sub}) : null,
-    state,
-    waiting ? el('p', {class: 'notice saved-note', text: `${waiting === 1 ? 'One change' : `${waiting} changes`} saved here ${waiting === 1 ? 'is' : 'are'} on the way to the CSV files. The boxes below already show ${waiting === 1 ? 'it' : 'them'}.`}) : null,
+    task ? null : state,
+    knownPages(rec),
+    waiting ? el('p', {class: 'notice saved-note', text: `${waiting === 1 ? 'One change' : `${waiting} changes`} saved here ${waiting === 1 ? 'is' : 'are'} on the way into the CSV files. The boxes below already show ${waiting === 1 ? 'it' : 'them'}.`}) : null,
     held ? el('p', {class: 'notice', text: `${held === 1 ? 'One entry about this record is' : `${held} entries about this record are`} held for John; nothing of ${held === 1 ? 'it' : 'them'} is shown below.`}) : null,
-    seg, body, changesList(rec)));
+    task ? null : seg, body,
+    task ? el('p', {class: 'whole'}, el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${rec.id}/${S.section}`), text: 'Open the whole record'})) : changesList(rec)));
   if (S.section === 'films') drawFilms(body, rec);
-  else drawForm(body, S.section, rec.id);
+  else drawForm(body, S.section, rec.id, task ? task.show : null);
 }
 function drawFilms(body, rec) {
   const films = rec.films || [];
@@ -601,7 +565,7 @@ function summary(kind, fields) {
 }
 function changesList(rec) {
   if (!rec.changes.length) return null;
-  const word = (c) => c.status === 'held' ? 'Held for John' : c.waiting ? (c.status === 'pending' ? 'Saved; waiting to be written' : 'Written to the Queue; the CSV files take it with the next publish') : 'In the CSV files';
+  const word = (c) => c.status === 'held' ? 'Held for John' : c.waiting ? (c.status === 'pending' ? 'Saved' : 'Written') : 'In the CSV files';
   return el('section', {class: 'changes', 'aria-labelledby': 'changes-h'}, el('h3', {id: 'changes-h', text: 'Saved in the entry area'}),
     el('ul', {}, ...rec.changes.slice().reverse().map((c) => {
       return el('li', {}, el('span', {class: 'ch-what', text: (c.kind === 'remove' ? 'Taken off. ' : c.kind === 'add_film' ? 'Film added. ' : '') + (summary(c.kind, c.fields) || schema.kinds[c.kind]?.label || c.kind)}),
@@ -634,36 +598,44 @@ $('#find-input').addEventListener('input', async () => {
 });
 
 // ------------------------------------------------------------------ the form of one kind of entry
-function drawForm(where, k, target) {
+// only: the boxes a task opens with (a work list's "show"); without it, every box of the kind
+function drawForm(where, k, target, only) {
   const kind = schema.kinds[k];
-  S.kind = k; S.target = target; S.controls = {};
+  S.kind = k; S.target = target; S.controls = {}; S.only = only || null;
   const owner = me.role === 'owner';
   const {present, saved} = S.rec ? presentOf(S.rec, k, '') : {present: {}, saved: {}};
   S.present = present; S.saved = saved;
-  const form = el('form', {class: 'entry-form', id: 'entry-form', novalidate: true});
+  const form = el('form', {class: `entry-form${only ? ' short' : ''}`, id: 'entry-form', novalidate: true});
   if (S.rec && kind.lede && k !== 'correct_filmmaker' && k !== 'correct_film') form.append(el('p', {class: 'lede-2', text: kind.lede}));
   const box = el('div', {id: 'form-fields'});
+  if (!S.haveLists) box.append(el('p', {class: 'notice', text: 'The lists (themes, languages and the rest) have not been read from the CSV files yet. That happens at the next run; the menus are empty until then.'}));
   const groups = new Map();
+  // a task's own page is enough as the source when one of its boxes is that page
+  const ownSource = only && (kind.evidence_default || []).some((n) => only.includes(n));
+  const folded = !kind.correction && k !== 'remove' && k !== 'lead';      // on a new record, the boxes that may stay empty are folded away
   for (const fd of kind.fields) {
     if (fd.owners_only && !owner) continue;
-    if (fd.since && fd.since > S.worker) continue;
     if (k === 'remove' && fd.name === 'credit_of' && S.rec?.kind !== 'film') continue;      // a credit is taken off a film
+    if (only && !only.includes(fd.name) && !(fd.name === 'evidence_url' && !ownSource) && fd.name !== 'for_john') continue;
     if (!groups.has(fd.group)) {
       const fs = el('fieldset', {class: 'group'}, el('legend', {text: fd.group}));
       groups.set(fd.group, fs); box.append(fs);
     }
-    groups.get(fd.group).append(control(fd, present[fd.name] ?? ''));
+    const g = groups.get(fd.group), c = control(fd, present[fd.name] ?? '');
+    if (folded && !fd.required && fd.type !== 'yes' && fd.name !== 'for_john') {
+      let more = g.querySelector(':scope > details.more');
+      if (!more) { more = el('details', {class: 'more'}, el('summary', {text: 'More boxes (none needed)'})); g.append(more); }
+      more.append(c);
+    } else if (g.querySelector(':scope > details.more')) g.insertBefore(c, g.querySelector(':scope > details.more'));      // the fold stays last
+    else g.append(c);
   }
   // what the record carries that is not typed here: shown, so a task about it can be read
   if (k === 'correct_filmmaker' && S.rec?.row.open_questions) groups.get('Note for John')?.prepend(el('p', {class: 'readonly'}, el('b', {text: 'Open question on this record: '}), S.rec.row.open_questions));
-  const note = el('textarea', {id: 'f-note', rows: 2, maxlength: 1000, 'aria-describedby': 'f-note-help'});
   const hold = el('p', {id: 'hold-notice', class: 'notice', hidden: true});
   const errors = el('div', {id: 'form-errors', class: 'errors', role: 'alert', hidden: true});
-  const send = el('button', {type: 'submit', class: 'primary', id: 'send', text: kind.correction ? 'Save the changes' : k === 'remove' ? 'Take it off' : 'Save'});
-  form.append(box,
-    el('div', {class: 'field'}, el('label', {for: 'f-note', text: 'Note for the record'}), note, el('p', {id: 'f-note-help', class: 'help', text: 'Optional. Kept with the entry in the Queue.'})),
-    hold, errors,
-    el('div', {class: 'actions'}, send, ' ', el('button', {type: 'button', id: 'cancel', onclick: () => drawForm(where, k, target), text: kind.correction ? 'Undo what I typed' : 'Start again'})));
+  const send = el('button', {type: 'submit', class: 'primary', id: 'send', text: only ? 'Save and go on' : kind.correction ? 'Save the changes' : k === 'remove' ? 'Take it off' : 'Save'});
+  form.append(box, hold, errors,
+    el('div', {class: 'actions'}, send, ' ', el('button', {type: 'button', id: 'cancel', onclick: () => drawForm(where, k, target, only), text: kind.correction ? 'Undo what I typed' : 'Start again'})));
   where.replaceChildren(form);
   if (!kind.target && (k === 'add_filmmaker' || k === 'lead')) watchDuplicates();
   if (k === 'add_film' && S.rec) showFilmsOf(S.rec);
@@ -676,17 +648,21 @@ function drawForm(where, k, target) {
   box.addEventListener('input', updateHold);
   box.addEventListener('change', updateHold);
   updateHold();
-  form.addEventListener('submit', (e) => { e.preventDefault(); save(where); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); save(where, only); });
   if (S.focusField) { const c = S.controls[S.focusField]; S.focusField = ''; setTimeout(() => (c?.focusEl || $('#form-fields input, #form-fields select, #form-fields textarea'))?.focus(), 0); }
 }
 
 function control(fd, value) {
   const id = `f-${fd.name}`, helpId = `${id}-help`;
   const help = fd.help ? el('p', {class: 'help', id: helpId, text: fd.help}) : '';
-  const req = fd.required ? el('span', {class: 'needed', text: ' (needed)'}) : '';
+  const standIn = fd.name === 'evidence_url' && (schema.kinds[S.kind].evidence_default || []).length && !S.only;
+  const req = fd.required && !standIn ? el('span', {class: 'needed', text: ' (needed)'}) : '';
   const wrap = el('div', {class: 'field', 'data-field': fd.name});
   const set = (get, focusEl) => { S.controls[fd.name] = {get, focusEl, field: fd, wrap}; };
-  const list = fd.list ? schema.lists[fd.list] : null;
+  let list = fd.list ? (schema.lists[fd.list] || []) : null;
+  const shown = (v) => (fd.list === 'country_code' ? schema.lists.country_name?.[v] : '') || v;
+  // A to Z where the list is long and has no order of its own (languages, countries); themes keep theirs
+  if (list && ['language', 'country_code'].includes(fd.list)) list = list.slice().sort((a, b) => fold(shown(a)).localeCompare(fold(shown(b))));
   const label = () => el('label', {for: id}, fd.label, req);
   const desc = help ? helpId : null;
   switch (fd.type) {
@@ -705,7 +681,7 @@ function control(fd, value) {
     }
     case 'multi': {
       const picked = splitList(value);
-      const names = fd.list === 'country_code' ? schema.lists.country_name : {};
+      const names = fd.list === 'country_code' ? (schema.lists.country_name || {}) : {};
       const checks = el('div', {class: 'checks'});
       const extra = picked.filter((v) => !list.includes(v));          // words in the CSV that the list does not have: kept unless unticked
       const chosen = el('p', {class: 'chosen'});
@@ -783,7 +759,7 @@ function control(fd, value) {
     }
   }
   const sv = S.saved[fd.name];
-  if (sv) wrap.append(el('p', {class: 'saved-mark'}, `Saved by ${sv.by}, ${whenWords(sv.at).toLowerCase()}; on its way to the CSV files, which still read: `, el('span', {class: 'was', text: sv.csv === '' ? '(empty)' : sv.csv}), '.'));
+  if (sv) wrap.append(el('p', {class: 'saved-mark'}, `Saved by ${sv.by}, ${whenWords(sv.at).toLowerCase()}. The CSV files still read: `, el('span', {class: 'was', text: sv.csv === '' ? '(empty)' : sv.csv}), '.'));
   return wrap;
 }
 
@@ -800,7 +776,7 @@ function collect() {
     }
     if (v !== '') fields[name] = v;
   }
-  return {kind: S.kind, target: S.target, fields, note: $('#f-note')?.value.trim() || ''};
+  return {kind: S.kind, target: S.target, fields, note: ''};
 }
 function watchDuplicates() {
   const c = S.controls.name; if (!c) return;
@@ -826,7 +802,7 @@ function showFilmsOf(rec) {
   });
 }
 const nextRun = () => (S.writes === 'prompt' ? 'within about ten minutes' : 'at the next run');
-async function save(where) {
+async function save(where, only) {
   const body = collect();
   const v = validateEntry(schema, body, me.role);
   const box = $('#form-errors');
@@ -834,29 +810,34 @@ async function save(where) {
   if (!v.ok) {
     box.hidden = false;
     box.replaceChildren(el('p', {text: 'Before this can be saved:'}), el('ul', {}, ...v.errors.map((x) => el('li', {text: x}))));
-    for (const c of Object.values(S.controls)) if (v.errors.some((x) => x.startsWith(c.field.label))) c.wrap.classList.add('has-error');
+    for (const c of Object.values(S.controls)) if (v.errors.some((x) => x.startsWith(c.field.label))) { c.wrap.classList.add('has-error'); const d = c.wrap.closest('details'); if (d) d.open = true; }
     box.setAttribute('tabindex', '-1'); box.focus();
     return;
   }
   const held = holdReasons(schema, body);
   $('#send').disabled = true;
   try {
-    const r = await api('POST', '/submissions', body);
+    const r = await api('POST', '/submissions', {...body, fields: v.entry.fields});      // as checked: lists as text, the source filled in
     S.writes = r.writes || S.writes;
     const kind = schema.kinds[S.kind];
     const what = S.target ? recordName(S.target) : (body.fields.name || body.fields.title || kind.label);
     const entries = el('button', {type: 'button', class: 'linkish', onclick: () => go('entries'), text: 'Follow it under Entries.'});
-    if (held.length) flash(`Saved, and held for John: ${what}. Nothing goes on the beta until he decides.`, entries);
-    else if (kind.status === 'new') flash(`Saved as a lead: ${what}. It is written to the Queue ${nextRun()} and stays off the atlas until a page names their people.`, entries);
-    else flash(`Saved: ${what}. It is written to the CSV files ${nextRun()}, and the beta follows a few minutes after that.`, entries);
+    if (held.length) flash(`Saved, and held for John: ${what}. Nothing goes on the atlas until he decides.`, entries);
+    else if (kind.status === 'new') flash(`Saved: ${what} is suggested. It stays off the atlas until a page names their people.`, entries);
+    else flash(`Saved: ${what}. It goes into the CSV files ${nextRun()}, and onto the beta a few minutes after that.`, entries);
     const wasTask = S.fromTask; S.fromTask = null; S.tasksAt = 0;
     if (S.rec && S.rec.id === S.target) {
       // lay the change on the record at once: it is shown from here on, whatever the CSV files hold
       S.rec.changes.push({id: r.id, kind: S.kind, fields: v.entry.fields, status: 'pending', message: '', by: me.name, at: r.at || new Date().toISOString(), waiting: !held.length});
       if (held.length) S.rec.changes[S.rec.changes.length - 1].status = 'held';
     }
-    if (wasTask) go('tasks');
-    else if (S.rec) drawRecord();
+    if (wasTask) {
+      // on to the next record in this person's hands, if there is one; otherwise back to the list
+      const next = S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status) && t.gap === wasTask.gap)
+        || S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status));
+      wasTask.status = 'sent';
+      if (next) openFromTask(next); else go('tasks');
+    } else if (S.rec) drawRecord();
     else drawForm(where, S.kind, S.target);
     window.scrollTo(0, 0);
   } catch (x) {
@@ -867,7 +848,9 @@ async function save(where) {
 // ------------------------------------------------------------------ Entries
 const ENTRY_WORD = {lead: 'Lead', add_filmmaker: 'New filmmaker', add_film: 'New film', correct_filmmaker: 'Filmmaker corrected', correct_film: 'Film corrected',
   correct_credit: 'Credit corrected', correct_media: 'Image or watch link', correct_land: 'Land corrected', add_land: 'New land', remove: 'Taken off'};
-const ENTRY_STATUS = {pending: 'Saved; waiting to be written', applied: 'Written', held: 'Held for John', refused: 'Not written'};
+const ENTRY_STATUS = {pending: 'Saved', applied: 'Written', held: 'Held for John', refused: 'Not written'};
+// what each state means, in one line; the apply step's own words are shown only where they give a reason
+const ENTRY_MEANS = {pending: 'Kept here; it goes into the CSV files at the next run.', applied: 'In the Queue as accepted; the CSV files and the beta take it at the next update.'};
 async function loadEntries() {
   $('#entries-filter').hidden = me.role !== 'owner';
   const body = $('#entries-table tbody');
@@ -880,7 +863,7 @@ async function loadEntries() {
       el('td', {'data-label': 'Record'}, s.target ? el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${s.target}`), text: recordName(s.target)}) : (s.fields?.name || s.fields?.title || '')),
       el('td', {'data-label': 'Who'}, s.entered_by?.name || ''),
       el('td', {'data-label': 'Status'}, el('span', {class: `status ${s.status === 'applied' ? 'done' : s.status === 'pending' ? 'sent' : s.status}`, text: ENTRY_STATUS[s.status] || s.status}),
-        s.message ? el('p', {class: s.status === 'refused' ? 'reason' : 'note-line', text: s.message}) : null),
+        el('p', {class: s.status === 'refused' ? 'reason' : 'note-line', text: ENTRY_MEANS[s.status] || s.message || ''})),
       el('td', {'data-label': 'Saved'}, when(s.entered_at)))));
     if (!r.submissions.length) body.replaceChildren(el('tr', {}, el('td', {colspan: 5, class: 'quiet', text: 'Nothing saved yet.'})));
   } catch (e) { flash(e.message); }

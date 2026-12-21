@@ -1,6 +1,6 @@
 {
- "version": 3,
- "about": "The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py. \"records\" names the sections of a record's sheet by kind; a field marked owners_only is shown to and taken from owners only; \"owner_columns\" are CSV columns the Worker gives to owners only. \"since\": the schema version a box first appeared in (the page leaves it out while the Worker is older).",
+ "version": 4,
+ "about": "How the entry area's forms are drawn: the kinds of entry, their boxes (each box's name is a column of the CSV files, except those under \"virtual\"), the tasks' work lists and the rules for holding an entry. Written by hand; read by the page and by the apply step (tools/entry/entry_apply.py). It holds no data: the words of every list (themes, languages, forms, roles, countries and the rest) are read from atlas/master/lists by the apply step, sent to the Worker with the records, and reach the page from there. \"lists\" below are only the three short lists that are the form's own. A work list's \"show\" names the boxes its tasks open with; a box marked owners_only is shown to and taken from owners only; \"owner_columns\" are columns the Worker gives to owners only.",
  "limits": {
   "text": 600,
   "textarea": 5000,
@@ -86,7 +86,12 @@
    "empty": [
     "languages"
    ],
-   "task": "Add the languages"
+   "task": "Add the languages",
+   "show": [
+    "languages",
+    "language_source",
+    "language_note"
+   ]
   },
   {
    "key": "film_no_watch",
@@ -98,7 +103,12 @@
     "watch_1_url",
     "watch_2_url"
    ],
-   "task": "Find a place to watch it"
+   "task": "Find a place to watch it",
+   "show": [
+    "watch_1_label",
+    "watch_1_url",
+    "watch_1_note"
+   ]
   },
   {
    "key": "film_no_length",
@@ -109,7 +119,10 @@
    "empty": [
     "runtime_min"
    ],
-   "task": "Add its length in minutes"
+   "task": "Add its length in minutes",
+   "show": [
+    "runtime_min"
+   ]
   },
   {
    "key": "film_no_themes",
@@ -120,7 +133,12 @@
    "empty": [
     "themes"
    ],
-   "task": "Add themes from a synopsis"
+   "task": "Add themes from a synopsis",
+   "show": [
+    "themes",
+    "primary_theme",
+    "theme_source"
+   ]
   },
   {
    "key": "film_no_form",
@@ -131,7 +149,10 @@
    "empty": [
     "form"
    ],
-   "task": "Add its form"
+   "task": "Add its form",
+   "show": [
+    "form"
+   ]
   },
   {
    "key": "film_no_image",
@@ -142,7 +163,13 @@
    "empty": [
     "image_url"
    ],
-   "task": "Find an image of the film"
+   "task": "Find an image of the film",
+   "show": [
+    "image_url",
+    "image_page",
+    "image_credit",
+    "image_kind"
+   ]
   },
   {
    "key": "film_no_year",
@@ -153,7 +180,10 @@
    "empty": [
     "year"
    ],
-   "task": "Add the year"
+   "task": "Add the year",
+   "show": [
+    "year"
+   ]
   },
   {
    "key": "maker_no_community",
@@ -164,7 +194,10 @@
    "empty": [
     "community"
    ],
-   "task": "Add their community"
+   "task": "Add their community",
+   "show": [
+    "community"
+   ]
   },
   {
    "key": "maker_one_source",
@@ -173,7 +206,12 @@
    "kind": "correct_filmmaker",
    "field": "source_2_url",
    "sources_at_most": 1,
-   "task": "Find a second source"
+   "task": "Find a second source",
+   "show": [
+    "source_2_url",
+    "source_2_quote",
+    "source_2_detail"
+   ]
   },
   {
    "key": "maker_open_question",
@@ -184,13 +222,14 @@
    "nonempty": [
     "open_questions"
    ],
-   "task": "Look into the open question"
+   "task": "Look into the open question",
+   "show": []
   }
  ],
  "kinds": {
   "lead": {
-   "label": "A lead",
-   "lede": "A name worth looking into, when there is no page yet that names their people. It stays in the Queue, off the atlas, until someone finds that page.",
+   "label": "Suggest someone",
+   "lede": "A name worth looking into. Give the page where you found them; John or an owner takes it from there. Nothing goes on the atlas from a suggestion alone.",
    "action": "lead",
    "target": null,
    "owners_only": false,
@@ -220,7 +259,7 @@
     },
     {
      "name": "evidence_url",
-     "label": "The page where you found them",
+     "label": "Page that shows it",
      "type": "url",
      "required": true,
      "group": "The lead"
@@ -238,17 +277,18 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
-   ]
+   ],
+   "section": "Suggest someone"
   },
   "add_filmmaker": {
    "label": "A filmmaker",
    "lede": "Someone who is not on the atlas yet, with their first film. You need a page that names their people in its own words, and a page that credits them as director.",
    "action": "add filmmaker",
    "target": null,
-   "owners_only": false,
+   "owners_only": true,
    "correction": false,
    "evidence_default": [
     "source_1_url",
@@ -415,7 +455,7 @@
     {
      "name": "languages",
      "label": "Languages spoken in the film",
-     "help": "Indigenous languages first. A language not in the list goes in the note below.",
+     "help": "Tick each language spoken in the film. If one is not in the list, name it in the note on the languages.",
      "type": "multi",
      "list": "language",
      "group": "Their first film"
@@ -457,8 +497,8 @@
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows this entry",
-     "help": "Left empty, the page that names their people is used.",
+     "label": "Page that shows it",
+     "help": "Leave it empty when the page is one you gave above.",
      "type": "url",
      "group": "Their first film"
     },
@@ -467,7 +507,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -550,7 +590,7 @@
     {
      "name": "languages",
      "label": "Languages spoken in the film",
-     "help": "Indigenous languages first.",
+     "help": "Tick each language spoken in the film. If one is not in the list, name it in the note on the languages.",
      "type": "multi",
      "list": "language",
      "group": "The film"
@@ -592,8 +632,8 @@
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows this entry",
-     "help": "Left empty, the credit page is used.",
+     "label": "Page that shows it",
+     "help": "Leave it empty when the page is one you gave above.",
      "type": "url",
      "group": "The film"
     },
@@ -602,7 +642,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -617,7 +657,12 @@
    "target": "filmmaker",
    "owners_only": false,
    "correction": true,
-   "evidence_default": [],
+   "evidence_default": [
+    "source_1_url",
+    "source_2_url",
+    "source_3_url",
+    "country_source"
+   ],
    "fields": [
     {
      "name": "name",
@@ -637,8 +682,7 @@
      "type": "select",
      "label": "A person or a collective",
      "group": "Who they are",
-     "list": "entity",
-     "since": 3
+     "list": "entity"
     },
     {
      "name": "nation",
@@ -665,23 +709,20 @@
      "label": "Countries",
      "group": "Who they are",
      "list": "country_code",
-     "help": "Only what a page states.",
-     "since": 3
+     "help": "Only what a page states."
     },
     {
      "name": "country_basis",
      "type": "select",
      "label": "Why those countries",
      "group": "Who they are",
-     "list": "country_basis",
-     "since": 3
+     "list": "country_basis"
     },
     {
      "name": "country_source",
      "type": "url",
      "label": "Page that gives the countries",
-     "group": "Who they are",
-     "since": 3
+     "group": "Who they are"
     },
     {
      "name": "lands",
@@ -729,22 +770,19 @@
      "name": "source_3_url",
      "type": "url",
      "label": "A third page",
-     "group": "Sources",
-     "since": 3
+     "group": "Sources"
     },
     {
      "name": "source_3_quote",
      "type": "textarea",
      "label": "Its words",
-     "group": "Sources",
-     "since": 3
+     "group": "Sources"
     },
     {
      "name": "source_3_detail",
      "type": "detail",
      "label": "What kind of page it is",
-     "group": "Sources",
-     "since": 3
+     "group": "Sources"
     },
     {
      "name": "maker_notes",
@@ -752,22 +790,22 @@
      "label": "Working note on this filmmaker",
      "group": "Notes",
      "owners_only": true,
-     "help": "Kept in the CSV; not shown on the site.",
-     "since": 3
+     "help": "Kept in the CSV; not shown on the site."
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the correction",
+     "label": "Page that shows it",
      "type": "url",
      "required": true,
-     "group": "Your source"
+     "group": "Your source",
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -782,7 +820,10 @@
    "target": "film",
    "owners_only": false,
    "correction": true,
-   "evidence_default": [],
+   "evidence_default": [
+    "language_source",
+    "theme_source"
+   ],
    "fields": [
     {
      "name": "title",
@@ -801,8 +842,7 @@
      "type": "text",
      "label": "How the source describes the film",
      "group": "The film",
-     "help": "For example: Short documentary.",
-     "since": 3
+     "help": "For example: Short documentary."
     },
     {
      "name": "form",
@@ -855,7 +895,8 @@
      "label": "Languages spoken in the film",
      "type": "multi",
      "list": "language",
-     "group": "Themes and languages"
+     "group": "Themes and languages",
+     "help": "Tick each language spoken in the film. If one is not in the list, name it in the note on the languages."
     },
     {
      "name": "language_source",
@@ -872,22 +913,22 @@
      "type": "text",
      "label": "Note on the languages",
      "group": "Themes and languages",
-     "help": "For example: a language that is not in the list.",
-     "since": 3
+     "help": "For example: a language that is not in the list."
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the correction",
+     "label": "Page that shows it",
      "type": "url",
      "required": true,
-     "group": "Your source"
+     "group": "Your source",
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -902,7 +943,9 @@
    "target": "film",
    "owners_only": false,
    "correction": true,
-   "evidence_default": [],
+   "evidence_default": [
+    "film_source"
+   ],
    "fields": [
     {
      "name": "credit_of",
@@ -944,22 +987,22 @@
      "label": "Working note on this credit",
      "group": "The credit",
      "owners_only": true,
-     "help": "Kept in the CSV; not shown on the site.",
-     "since": 3
+     "help": "Kept in the CSV; not shown on the site."
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the change",
+     "label": "Page that shows it",
      "type": "url",
      "required": true,
-     "group": "Your source"
+     "group": "Your source",
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -976,7 +1019,8 @@
    "correction": true,
    "evidence_default": [
     "image_page",
-    "watch_1_url"
+    "watch_1_url",
+    "watch_2_url"
    ],
    "fields": [
     {
@@ -1007,22 +1051,19 @@
      "name": "watch_2_label",
      "type": "text",
      "label": "Second watch link: its words",
-     "group": "Where to watch",
-     "since": 3
+     "group": "Where to watch"
     },
     {
      "name": "watch_2_url",
      "type": "url",
      "label": "Second watch link: address",
-     "group": "Where to watch",
-     "since": 3
+     "group": "Where to watch"
     },
     {
      "name": "watch_2_note",
      "type": "text",
      "label": "Second watch link: note",
-     "group": "Where to watch",
-     "since": 3
+     "group": "Where to watch"
     },
     {
      "name": "image_url",
@@ -1059,17 +1100,18 @@
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the change",
+     "label": "Page that shows it",
      "type": "url",
      "required": true,
-     "group": "Your source"
+     "group": "Your source",
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -1133,8 +1175,7 @@
      "name": "name_note",
      "type": "text",
      "label": "Note on the name",
-     "group": "The land",
-     "since": 3
+     "group": "The land"
     },
     {
      "name": "place",
@@ -1170,16 +1211,14 @@
      "name": "location_note",
      "type": "text",
      "label": "Note on the point",
-     "group": "The point",
-     "since": 3
+     "group": "The point"
     },
     {
      "name": "country_codes",
      "type": "multi",
      "label": "Countries",
      "group": "The point",
-     "list": "country_code",
-     "since": 3
+     "list": "country_code"
     },
     {
      "name": "shown",
@@ -1187,23 +1226,22 @@
      "label": "Shown on the atlas",
      "group": "The point",
      "list": "land_shown",
-     "help": "\"held\" keeps its links to filmmakers off the site.",
-     "since": 3
+     "help": "\"held\" keeps its links to filmmakers off the site."
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the change",
+     "label": "Page that shows it",
      "type": "url",
      "group": "Your source",
      "required": true,
-     "help": "Left empty, the page for the name or the point is used."
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -1305,18 +1343,18 @@
     },
     {
      "name": "evidence_url",
-     "label": "Page that shows the land",
+     "label": "Page that shows it",
      "type": "url",
      "group": "Your source",
      "required": true,
-     "help": "Left empty, the page for the name or the point is used."
+     "help": "Leave it empty when the page is one you gave above."
     },
     {
      "name": "for_john",
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ]
@@ -1351,7 +1389,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. Anything John should decide or know. It is kept with the entry.",
+     "help": "Optional. A question, or anything he should know.",
      "group": "Note for John"
     }
    ],
@@ -1367,253 +1405,6 @@
   "fixed_line": "Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue."
  },
  "lists": {
-  "entity": [
-   "Person",
-   "Collective",
-   "Collaborator (Non-Indigenous)"
-  ],
-  "affiliation_basis": [
-   "Own words",
-   "Biography or programme",
-   "Heritage or descent",
-   "Membership or citizenship",
-   "Collective",
-   "Needs review"
-  ],
-  "country_basis": [
-   "Home community or residence",
-   "Catalogue or programme country",
-   "Film production country",
-   "Unassigned"
-  ],
-  "credit": [
-   "Director",
-   "Co-director",
-   "Collective direction",
-   "Director and writer",
-   "Director and producer",
-   "Director, writer and producer",
-   "Segment director",
-   "Filmmaker",
-   "Producer",
-   "Writer",
-   "Crew",
-   "Other role"
-  ],
-  "directing_credit": [
-   "Director",
-   "Co-director",
-   "Collective direction",
-   "Director and writer",
-   "Director and producer",
-   "Director, writer and producer",
-   "Segment director"
-  ],
-  "form": [
-   "Animation",
-   "Documentary",
-   "Experimental",
-   "Fiction",
-   "Hybrid",
-   "Music Video"
-  ],
-  "length": [
-   "Feature",
-   "Short"
-  ],
-  "theme": [
-   "Land Defense",
-   "Water",
-   "Extractivism",
-   "Environmental Change",
-   "More-than-Human Relations",
-   "Food Sovereignty",
-   "Sovereignty and Self-Determination",
-   "Resistance Movements",
-   "Borders",
-   "Displacement and Migration",
-   "Transborder Indigeneity",
-   "State Violence and Genocide",
-   "Justice, Truth and Reconciliation",
-   "MMIWG2S",
-   "Linguistic Preservation",
-   "Memory and Oral History",
-   "Elders and Knowledge",
-   "Cosmology and Origin Stories",
-   "Residential and Boarding Schools",
-   "Archives, Museums and Repatriation",
-   "Kinship",
-   "Youth",
-   "Women and Gender",
-   "LGBTQIA2S",
-   "Health and Healing",
-   "Urban Indigeneity",
-   "Music and Performance",
-   "Art, Craft and Making",
-   "Non-Conformity / Punk Film",
-   "Self-Representation and Countering Stereotypes",
-   "Collective and Community Media"
-  ],
-  "language": [
-   "Anishinaabemowin (Ojibwe)",
-   "Atikamekw",
-   "Ayuujk (Mixe)",
-   "Blackfoot",
-   "Cherokee",
-   "Cree",
-   "Plains Cree",
-   "Denaakk’e (Koyukon)",
-   "Dene",
-   "Diné (Navajo)",
-   "Garifuna",
-   "Haida",
-   "Hän",
-   "Inuktitut",
-   "Iñupiaq",
-   "Kalaallisut",
-   "Kichwa",
-   "Lakota",
-   "Mohawk",
-   "Nlakapamuxcheen",
-   "Payómkawichum Chaamteela",
-   "Q’eqchi’",
-   "Secwépemctsín",
-   "Taíno",
-   "Tewa",
-   "Tupí",
-   "English",
-   "Spanish",
-   "Portuguese",
-   "French",
-   "Vietnamese",
-   "Aymara",
-   "Mapudungun",
-   "Ika (Arhuaco)",
-   "Me'phaa (Tlapanec)",
-   "Tsotsil (Tzotzil)",
-   "Wayuunaiki",
-   "Chinuk Wawa",
-   "Shuar",
-   "Siekopai",
-   "Waorani",
-   "Damana (Wiwa)",
-   "Huave",
-   "Innu-aimun",
-   "Quechua",
-   "German"
-  ],
-  "language_also": {
-   "Anishinaabemowin (Ojibwe)": "Ojibwe; Ojibway; Anishinaabemowin",
-   "Atikamekw": "Nehirowimowin",
-   "Ayuujk (Mixe)": "Ayuujk / Mixe; Ayuujk; Mixe",
-   "Blackfoot": "Siksikai’powahsin",
-   "Plains Cree": "Nehiyawewin; nēhiyawēwin",
-   "Denaakk’e (Koyukon)": "Denaakk’e; Koyukon",
-   "Diné (Navajo)": "Diné; Navajo; Diné Bizaad",
-   "Iñupiaq": "Inupiaq",
-   "Kalaallisut": "Kalaallisut (Greenlandic); Greenlandic",
-   "Mohawk": "Kanien’kéha",
-   "Payómkawichum Chaamteela": "Luiseño",
-   "Secwépemctsín": "Secwepemctsín; Secwepemctsin; Shuswap",
-   "Taíno": "Taíno dialect of Island Arawak Wahiyani",
-   "Spanish": "Español",
-   "Portuguese": "Português",
-   "French": "Français",
-   "Aymara": "Aimara; Aymara",
-   "Mapudungun": "Mapuche language; la lengua del pueblo mapuche",
-   "Ika (Arhuaco)": "Arhuaco; Ika; Iku",
-   "Me'phaa (Tlapanec)": "Me’phaa; Me' phaa (Tlapaneco); Tlapanec; Tlapaneco",
-   "Tsotsil (Tzotzil)": "Tzotzil; Tsotsil; Bats’i K’op",
-   "Wayuunaiki": "Wayuu",
-   "Chinuk Wawa": "Chinook Jargon; chinuk wawa",
-   "Shuar": "Shuar Chicham",
-   "Siekopai": "Secoya; Siekopai; Paikoka",
-   "Waorani": "Huaorani; Wao Tededo",
-   "Damana (Wiwa)": "Damana; Wiwa; Malayo",
-   "Huave": "Ikoots; huave; Ombeayiüts; Ombeayüjts; Umbeyats; Umbeayuiits",
-   "Innu-aimun": "Innu; Montagnais",
-   "German": "Deutsch"
-  },
-  "country_code": [
-   "ATG",
-   "ARG",
-   "BHS",
-   "BRB",
-   "BLZ",
-   "BOL",
-   "BRA",
-   "CAN",
-   "CHL",
-   "COL",
-   "CRI",
-   "CUB",
-   "DMA",
-   "DOM",
-   "ECU",
-   "SLV",
-   "GRD",
-   "GTM",
-   "GUY",
-   "HTI",
-   "HND",
-   "JAM",
-   "MEX",
-   "NIC",
-   "PAN",
-   "PRY",
-   "PER",
-   "KNA",
-   "LCA",
-   "VCT",
-   "SUR",
-   "TTO",
-   "USA",
-   "URY",
-   "VEN",
-   "PRI",
-   "GRL",
-   "GUF"
-  ],
-  "country_name": {
-   "ATG": "Antigua and Barbuda",
-   "ARG": "Argentina",
-   "BHS": "Bahamas",
-   "BRB": "Barbados",
-   "BLZ": "Belize",
-   "BOL": "Bolivia",
-   "BRA": "Brazil",
-   "CAN": "Canada",
-   "CHL": "Chile",
-   "COL": "Colombia",
-   "CRI": "Costa Rica",
-   "CUB": "Cuba",
-   "DMA": "Dominica",
-   "DOM": "Dominican Republic",
-   "ECU": "Ecuador",
-   "SLV": "El Salvador",
-   "GRD": "Grenada",
-   "GTM": "Guatemala",
-   "GUY": "Guyana",
-   "HTI": "Haiti",
-   "HND": "Honduras",
-   "JAM": "Jamaica",
-   "MEX": "Mexico",
-   "NIC": "Nicaragua",
-   "PAN": "Panama",
-   "PRY": "Paraguay",
-   "PER": "Peru",
-   "KNA": "Saint Kitts and Nevis",
-   "LCA": "Saint Lucia",
-   "VCT": "Saint Vincent and the Grenadines",
-   "SUR": "Suriname",
-   "TTO": "Trinidad and Tobago",
-   "USA": "United States",
-   "URY": "Uruguay",
-   "VEN": "Venezuela",
-   "PRI": "Puerto Rico",
-   "GRL": "Kalaallit Nunaat / Greenland",
-   "GUF": "French Guiana"
-  },
   "authority": [
    "A",
    "B",
@@ -1624,15 +1415,6 @@
    "Land",
    "People",
    "Language"
-  ],
-  "image_kind": [
-   "Film still",
-   "Video thumbnail",
-   "Film still or poster",
-   "Film poster",
-   "Film publicity image",
-   "Film image",
-   "Poster"
   ],
   "land_shown": [
    "yes",
@@ -1646,6 +1428,17 @@
   "done": "Done",
   "held": "Held for John"
  },
+ "owner_columns": [
+  "maker_notes",
+  "film_notes",
+  "audit_note"
+ ],
+ "virtual": [
+  "credit_of",
+  "for_john",
+  "may_be_minor",
+  "reason"
+ ],
  "records": {
   "filmmaker": [
    "correct_filmmaker",
@@ -1661,10 +1454,5 @@
   "land": [
    "correct_land"
   ]
- },
- "owner_columns": [
-  "maker_notes",
-  "film_notes",
-  "audit_note"
- ]
+ }
 }

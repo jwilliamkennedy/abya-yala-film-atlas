@@ -1,18 +1,17 @@
 // Local server for the page test: the site's beta from a scratch clone, the entry page from entry/, and the real Worker
 // at /api with an in-memory KV. A generated RSA key stands in for Google's, so the faked sign-in yields a token the
 // Worker really checks. Nothing here talks to the network.
-// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected|norecords|oldworker] [records.json]
+// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected|norecords] [records.json]
 import http from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { makeWorker } from '../worker/worker.js';
+import worker from '../worker/worker.js';
 import { D1 } from './d1.mjs';
 
 const [site, worklists, portArg, mode, recordsFile] = process.argv.slice(2);
 const port = Number(portArg || 8787);
 const ORIGIN = `http://127.0.0.1:${port}`;
 const ENTRY = new URL('../../../beta/entry/', import.meta.url).pathname;
-const schema = JSON.parse(readFileSync(path.join(ENTRY, 'schema.json')));
 
 const env = {DB: new D1(readFileSync(new URL('../worker/schema.sql', import.meta.url), 'utf8')), GOOGLE_CLIENT_ID: 'test-client',
   OWNER_EMAIL: 'owner@example.org', ALLOWED_ORIGINS: ORIGIN, GITHUB_REPOSITORY_ALLOWED: 'owner/research'};
@@ -24,7 +23,7 @@ await env.DB.batch([...Object.entries(WL.lists).map(([k, v]) => env.DB.prepare('
   env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind('worklists:meta', JSON.stringify(WL.meta), WL.hashes.meta, 'x')]);
 
 // the records as the apply step stores them (one document per part, and the time the CSV files were read)
-if (recordsFile && mode !== 'norecords' && mode !== 'oldworker') {
+if (recordsFile && mode !== 'norecords') {
   const REC = JSON.parse(readFileSync(recordsFile, 'utf8'));
   const names = Object.keys(REC.shards);
   for (let i = 0; i < names.length; i += 20) await env.DB.batch(names.slice(i, i + 20).map((k) => env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`rec:${k}`, JSON.stringify(REC.shards[k]), REC.hashes[k], 'x')));
@@ -46,7 +45,6 @@ async function token(email, name, ttl = 3600) {
   return `${h}.${p}.${b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(`${h}.${p}`)))}`;
 }
 // a few tasks from others, so the table has something to show
-const worker = makeWorker(schema);
 async function as(email, method, p, body) {
   const r = await worker.fetch(new Request(ORIGIN + p, {method, headers: {authorization: `Bearer ${await token(email, '')}`, 'content-type': 'application/json'}, body: body ? JSON.stringify(body) : undefined}), env);
   return r.json();
@@ -66,11 +64,6 @@ http.createServer(async (req, res) => {
   if (u.pathname === '/test/token') {
     res.writeHead(200, {'content-type': 'text/plain'});
     return res.end(await token(u.searchParams.get('email') || 'student.one@example.org', 'Test', Number(u.searchParams.get('ttl')) || 3600));
-  }
-  // "oldworker": the Worker as it was before 21 Dec 2026 (no /start, no records)
-  if (mode === 'oldworker' && /^\/api\/(start|record|records)(\/|$)/.test(u.pathname)) {
-    res.writeHead(404, {'content-type': 'application/json'});
-    return res.end(JSON.stringify({error: 'Not found.'}));
   }
   if (u.pathname.startsWith('/api/')) {
     const body = ['GET', 'HEAD'].includes(req.method) ? undefined : await new Promise((ok) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => ok(b)); });
