@@ -29,6 +29,8 @@ class H(BaseHTTPRequestHandler):
             W = STATE['worklists'] or {}
             return self.send(200, {'hashes': {**{f'worklist:{k}': v for k, v in W.get('hashes', {}).items() if k != 'meta'},
                                               **({'worklists:meta': W['hashes']['meta']} if W.get('hashes', {}).get('meta') else {})}})
+        if self.path == '/records/hash' and STATE.get('old_worker'):
+            return self.send(401, {'error': 'Sign in again.'})
         if self.path == '/records/hash':
             return self.send(200, {'hashes': {f'rec:{k}': v for k, v in STATE['record_hashes'].items()}})
         if self.path == '/pending':
@@ -288,6 +290,12 @@ check('the filmmaker row carries countries, third source and note', _m3['row'].g
 _w = next(rec for part in STATE['records'].values() for i, rec in part.items() if i == 'FILM-3867')
 check('the second watch link is in the film row', _w['row'].get('watch_2_url') == 'https://example.org/watch/2' and _w['row'].get('watch_1_note') == 'Free to stream (test).', str(_w['row'])[-300:])
 git(REPO, 'checkout', '-q', '--', 'atlas'); git(REPO, 'clean', '-qfd', 'atlas')
+
+print('--- a Worker from before 21 Dec 2026 (it answers 401 to the records address): the run goes on without records')
+STATE['old_worker'] = True; _puts = len(STATE['record_puts'])
+p = run('records', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API)
+check('the records step exits cleanly and sends nothing', p.returncode == 0 and 'does not take records yet' in p.stdout and len(STATE['record_puts']) == _puts, p.stderr[-300:])
+STATE['old_worker'] = False
 check('reported as already applied', R.get(E[0]['id'], {}).get('message') == 'Already in the Queue.')
 
 print('--- run 3: an editor\'s push is refused; a push waits while an entry is unsettled; a failed publish stops it')

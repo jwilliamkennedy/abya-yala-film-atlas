@@ -507,7 +507,9 @@ def send_records(base, rec):
     try:
         have = api(base, 'GET', '/records/hash').get('hashes', {})
     except SystemExit as x:
-        if ': 404 ' in str(x):
+        # a Worker from before 21 Dec 2026 does not know this address: it answers 404, or 401 because it takes the call
+        # for an administrator's (the run's own token was accepted a moment ago, at /pending or /worklists/hash)
+        if re.search(r': (401|403|404) ', str(x)):
             print('records: this Worker does not take records yet; nothing sent')
             return -1
         raise
