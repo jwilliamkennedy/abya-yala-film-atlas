@@ -30,7 +30,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, {'hashes': {**{f'worklist:{k}': v for k, v in W.get('hashes', {}).items() if k != 'meta'},
                                               **({'worklists:meta': W['hashes']['meta']} if W.get('hashes', {}).get('meta') else {})}})
         if self.path == '/records/hash':
-            return self.send(200, {'hashes': {f'rec:{k}': v for k, v in STATE['record_hashes'].items()}})
+            return self.send(200, {'waiting': [], 'hashes': {f'rec:{k}': v for k, v in STATE['record_hashes'].items()}})
         if self.path == '/pending':
             pend = lambda xs: [x for x in xs if x['id'] not in STATE['results']]
             return self.send(200, {'entries': pend(STATE['entries']), 'pushes': pend(STATE['pushes'])})

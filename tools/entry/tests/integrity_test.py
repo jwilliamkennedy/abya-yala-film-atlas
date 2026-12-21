@@ -50,6 +50,40 @@ def base(tmp):
 
 
 class EntryIntegrity(unittest.TestCase):
+    def test_receipt_follows_merge_on_older_service(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, GITHUB_OUTPUT=''):
+            a = base(tmp)
+            cfg = SimpleNamespace(api='offline', repo=tmp, tools=T, schema=F, state=Path(tmp) / 'state')
+            sid = 'S20261221120000-00000100'
+            pending = [dict(id=sid, role='editor', entered_by={'name': 'Test'}, target='FILM-0001',
+                            kind='correct_film', fields=dict(runtime_min='43', evidence_url='https://example.org/film'))]
+            receipts = []
+
+            def legacy(url, method, path, body=None):
+                if path == '/pending':
+                    return {'entries': pending}
+                if path == '/result':
+                    receipts.append((body['id'], body['status'], body['message']))
+                return {}
+
+            with patch.object(E, 'api', legacy), patch.object(E, 'commit_as_john', return_value='local') as commit:
+                E.step_entries(cfg)
+                E.step_records(cfg)
+                E.step_entries(cfg)
+                commit.assert_called_once()
+                self.assertFalse(receipts, 'Queue acceptance and retries must not complete the task')
+                subprocess.run([sys.executable, str(T / 'atlas/merge.py'), str(a)], check=True)
+                atlas = E.Atlas(tmp, T)
+                self.assertEqual(atlas.films['FILM-0001']['runtime_min'], '43')
+                self.assertFalse(E.build_worklists(atlas, E.load_schema(F, atlas))['lists']['film_no_length'])
+                E.step_records(cfg)
+                self.assertEqual(receipts, [(sid, 'applied', 'Merged into the Atlas.')])
+                # Simulate losing the final receipt. A later job repairs it.
+                receipts.clear()
+                E.step_entries(cfg)
+                self.assertEqual(receipts, [(sid, 'applied', 'Merged into the Atlas.')])
+                commit.assert_called_once()
+
     def test_batch_and_retry(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, GITHUB_OUTPUT=''):
             a = base(tmp)
@@ -80,11 +114,13 @@ class EntryIntegrity(unittest.TestCase):
                 add(result, 'add_land', '', role='owner', land_id='LAND-ICA-EXAMPLE', name='Example',
                     kind='People', lat=lat, lon='12', location_source=source)
 
+            add('refused', 'correct_filmmaker', 'DIR-0002', source_1_url=source,
+                source_2_url=source + '/#bio', evidence_url=source)
             add('held', 'correct_filmmaker', 'DIR-0002', evidence_url=source)
             submissions[-1]['note'] = 'Private question for review'
 
             def local(url, method, path, body=None):
-                return {'entries': submissions} if path == '/pending' else {}
+                return {'entries': submissions} if path == '/pending' else {'waiting': []} if path == '/records/hash' else {}
 
             cfg = SimpleNamespace(api='offline', repo=tmp, tools=T, schema=F, state=Path(tmp) / 'state')
             with patch.object(E, 'api', local), patch.object(E, 'commit_as_john', return_value='local') as commit, \

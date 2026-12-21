@@ -114,6 +114,7 @@ try:
         hs = pg.eval_on_selector_all('#task-table tbody tr.task', 'rs=>rs.map(r=>Math.round(r.getBoundingClientRect().height))')
         check('every task is one line at laptop width', hs and max(hs) <= 52, hs)
         pg.wait_for_selector('#work-lists li button')
+        check('a student can start with the same field as practice', 'Take one film' in pg.inner_text('#my-next'))
         check('a student can take just one task', pg.locator('button[aria-label="Take 1: Films with no language"]').count() == 1)
         pg.click('button[aria-label="Take 10: Films with no language"]')
         pg.wait_for_function("document.querySelectorAll('#task-table tbody tr.task').length >= 10 && document.querySelector('#task-filter [data-view=mine]').getAttribute('aria-pressed') === 'true'")
@@ -159,6 +160,7 @@ try:
         url1 = pg.url
         check('a task opens its record with Languages in focus', foc == 'languages' and '#records/FILM-' in url1 and url1.endswith('/correct_film/film_no_language'), (foc, url1))
         boxes = pg.eval_on_selector_all('#form-fields .field', 'x=>x.map(f=>f.dataset.field)')
+        check('students can skip a record without submitting it', pg.locator('.task-follow button', has_text='Skip for now').count() == 1)
         check('only the task\'s own boxes are shown, with one note box', boxes == ['languages', 'language_source', 'language_note', 'for_john', 'request_review'], boxes)
         check('the task and the film head the form, with the pages the Atlas already has', pg.inner_text('#record .eyebrow').lower() == 'task · add the languages'
               and 'Pages the Atlas already has' in pg.inner_text('#record') and pg.locator('.known-pages a[target=_blank]').count() >= 1)
@@ -265,6 +267,20 @@ try:
         ctx, pg, errs, off = page_for(b, 8790, 1440, 900, 'student.two@example.org')
         sign_in(pg, U + '#records/FILM-0061', '#f-year')
         check("an editor sees only their own pending changes", pg.input_value('#f-year') == '2015' and pg.locator('[data-field=year] .saved-mark').count() == 0 and 'Ana Student' not in pg.inner_text('#record'))
+        ctx.close()
+
+        # A single click opens a real short assignment, and coming back resumes it.
+        ctx, pg, errs, off = page_for(b, 8790, 390, 844, 'student.two@example.org')
+        sign_in(pg)
+        pg.click('button[aria-label="Take 1: Films with no length in minutes"]')
+        pg.wait_for_selector('#f-runtime_min')
+        first_url = pg.url
+        check('one task opens immediately with a citation field', first_url.endswith('/correct_film/film_no_length')
+              and pg.is_visible('#f-evidence_url') and pg.is_visible('#f-runtime_min'))
+        pg.click('#record .back button')
+        pg.locator('#my-next button', has_text='Continue this task').click()
+        pg.wait_for_selector('#f-runtime_min')
+        check('resume returns to the same record', pg.url == first_url)
         ctx.close()
 
         # a student adds by suggesting: one short form; a duplicate and a hold are seen before saving

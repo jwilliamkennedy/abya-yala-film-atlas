@@ -466,6 +466,12 @@ def build_rows(A, schema, e, fields, today):
     if e['kind'] == 'correct_filmmaker':
         if target not in A.makers:
             raise ValueError(f'{e["target"]} is not a filmmaker on the atlas.')
+        if fields.get('source_2_url') and fields['source_2_url'] != schema['clear']:
+            def page(value):
+                return (value or '').strip().split('#')[0].rstrip('/')
+            if any(page(fields['source_2_url']) == page(fields.get(n, A.makers[target].get(n)))
+                   for n in ('source_1_url', 'source_3_url')):
+                raise ValueError('The second source must be a different page from the sources already cited.')
         return [{**base, **cols, 'filmmaker_id': target}], held
     if e['kind'] in ('correct_film', 'correct_media'):
         if target not in A.credits:
@@ -621,7 +627,13 @@ def send_records(base, rec):
     decisions = rec['meta'].get('decisions', {})
     meta = dict(rec['meta'], decisions={i: decisions[i] for i in inventory.get('waiting', []) if i in decisions})
     api(base, 'PUT', '/records', {'meta': meta, 'keep': sorted(rec['shards'])})
-    return len(changed)
+    # Older deployments close the task immediately on an applied receipt. They
+    # have no waiting list and cannot reconcile a provisional receipt later.
+    return len(changed), 'waiting' in inventory
+
+
+def confirm_merged(base, sid):
+    report(base, sid, 'applied', 'Merged into the Atlas.')
 
 
 def git(repo, *args, env=None, check=True):
@@ -660,7 +672,9 @@ def step_entries(a):
     sent = send_worklists(a.api, wl)
     print(f'worklists ({sent} sent): ' + ', '.join(f'{k} {n}' for k, n in wl['meta']['counts'].items()))
     rec = build_records(A, schema)
-    print(f'records ({send_records(a.api, rec)} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
+    parts_sent, reconciles = send_records(a.api, rec)
+    print(f'records ({parts_sent} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
+    print('receipts:', 'Queue and merge' if reconciles else 'after merge')
     awaiting = sum(status == 'accepted' for status in A.outcomes.values())
     state['needs_publish'] = bool(awaiting)
     if not entries:
@@ -757,8 +771,9 @@ def step_entries(a):
                    'names their people.', state['commit'])
         else:
             state['outcome'][e['id']] = 'applied'
-            report(a.api, e['id'], 'applied', f'Written to the Queue as accepted ({n}); the beta shows it after the publish '
-                   'run.' + (' Land link noted for review: ' + ' '.join(lp) if lp else ''), state['commit'])
+            if reconciles:
+                report(a.api, e['id'], 'applied', f'Accepted into the Queue ({n}). Waiting for merge.'
+                       + (' Land link noted for review: ' + ' '.join(lp) if lp else ''), state['commit'])
     for e in entries:
         sid = e['id']
         if state['outcome'].get(sid) == 'already':
@@ -769,8 +784,16 @@ def step_entries(a):
             elif status == 'rejected':
                 state['outcome'][sid] = 'refused'
                 report(a.api, sid, 'refused', 'The reviewer declined this submission.')
+            elif status == 'merged':
+                confirm_merged(a.api, sid)
+            elif status == 'accepted':
+                if reconciles:
+                    report(a.api, sid, 'applied', 'Already in the Queue.')
+            elif status == 'new':
+                report(a.api, sid, 'applied', 'Saved as a suggestion for review.')
             else:
-                report(a.api, sid, 'applied', 'Already in the Queue.' if status != 'new' else 'Saved as a suggestion for review.')
+                state['outcome'][sid] = 'held'
+                report(a.api, sid, 'held', schema['hold']['why'])
         elif sid in refused:
             state['outcome'][sid] = 'refused'
             report(a.api, sid, 'refused', refused[sid])
@@ -789,7 +812,17 @@ def step_records(a):
     wl = build_worklists(A, schema)
     print(f'worklists ({send_worklists(a.api, wl)} sent)')
     rec = build_records(A, schema)
-    print(f'records ({send_records(a.api, rec)} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
+    parts_sent, reconciles = send_records(a.api, rec)
+    print(f'records ({parts_sent} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
+
+    if not reconciles:
+        # Only acknowledge entries whose IDs are in merged history, after the
+        # refreshed records were delivered. A failed publish leaves them pending.
+        # A retry also handles this in step_entries without appending any rows.
+        for entry in api(a.api, 'GET', '/pending').get('entries', []):
+            sid = entry['id']
+            if A.outcomes.get(sid) == 'merged':
+                confirm_merged(a.api, sid)
 
 
 def step_push(a):

@@ -75,6 +75,15 @@ button.primary,.actions button.primary{background:var(--ink);color:var(--paper)}
 button:disabled{opacity:.55;cursor:not-allowed}
 
 /* tasks */
+.my-next{padding:0 0 22px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.my-next h3{font:400 clamp(24px,3vw,32px)/1.16 "Atlas Serif",Georgia,serif;letter-spacing:-.01em;text-transform:none;color:var(--ink);overflow-wrap:anywhere}
+.my-next p{margin:0 0 12px;max-width:58ch}
+.my-next button{min-height:44px}
+.my-next .textbtn{margin-left:16px}
+.task-hint{max-width:65ch;margin:6px 0 14px}
+.task-follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.task-follow button{min-height:44px}
+#form-fields .service-note{font-size:14px;max-width:68ch;color:var(--muted);margin:0 0 14px}
 .tasks-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
 @media(max-width:1000px){.tasks-layout{grid-template-columns:1fr}}
 .tasks-top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:0 0 10px}

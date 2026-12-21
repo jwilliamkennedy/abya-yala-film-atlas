@@ -292,13 +292,44 @@ function renderAssign() {
   $('#task-assign-wrap').hidden = me.role !== 'owner';
   $('#task-assign').replaceChildren(el('option', {value: '', text: 'Nobody yet'}), ...S.admins.map((a) => el('option', {value: a.email, text: a.name})));
 }
+function nextAssignment(tasks, current) {
+  const i = current ? tasks.findIndex(t => t.id === current.id) : -1;
+  const ordered = i < 0 ? tasks : [...tasks.slice(i + 1), ...tasks.slice(0, i)];
+  const ready = ordered.filter(t => t.mine && t.record && t.status === 'in_hand');
+  return (current && ready.find(t => t.gap === current.gap)) || ready[0];
+}
+function myNext() {
+  const box = $('#my-next');
+  box.replaceChildren();
+  box.hidden = me.role === 'owner' || S.taskFilter !== 'mine';
+  if (box.hidden) return;
+  const next = nextAssignment(S.tasks);
+  const starter = schema.worklists.find(w => w.key === 'film_no_length' && S.worklists?.counts?.[w.key]);
+  const button = (label, fn) => el('button', {type:'button', class:'primary', text:label, onclick:fn});
+  if (next) {
+    box.append(el('h3', {text:recordLabel(next.record)}), el('p', {text:next.title}),
+      button('Continue this task', () => openFromTask(next)));
+  } else if (starter) {
+    box.append(el('h3', {text:'Add a film’s running time'}),
+      el('p', {text:'Take one real film. Look up its running time and cite the page that gives it.'}),
+      button('Take one film', () => takeWork(starter, 1)));
+  } else { box.hidden = true; return; }
+  box.append(el('button', {type:'button', class:'textbtn', text:'Choose another list',
+    onclick:() => $('#work-lists button:not(:disabled)')?.focus()}));
+}
 function taskCounts() {
-  const c = S.counts || {};
-  $('#task-counts').replaceChildren(el('b', {text: c.open || 0}), ' open', el('span', {class: 'dot', text: '·'}), el('b', {text: c.in_hand || 0}), ' in hand',
-    el('span', {class: 'dot', text: '·'}), el('b', {text: c.done_this_week || 0}), ' done this week');
+  if (S.taskFilter === 'mine') {
+    const mine = S.tasks.filter(t => t.mine);
+    const count = status => mine.filter(t => t.status === status).length;
+    $('#task-counts').textContent = [count('in_hand') + ' in hand', count('sent') + ' submitted', count('held') + ' in review'].join(' · ');
+  } else {
+    const c = S.counts || {};
+    $('#task-counts').replaceChildren(el('b', {text: c.open || 0}), ' open', el('span', {class: 'dot', text: '·'}), el('b', {text: c.in_hand || 0}), ' in hand',
+      el('span', {class: 'dot', text: '·'}), el('b', {text: c.done_this_week || 0}), ' done this week');
+  }
   const more = $('#task-more');
   more.replaceChildren();
-  if (S.moreLive) more.append(el('p', {class: 'small', text: 'Showing the 500 most recently changed open tasks.'}));
+  if (S.moreLive) more.append(el('p', {class:'small', text:'The team list shows the 500 most recent active tasks.'}));
   if (S.moreDone && (S.taskFilter === 'done' || S.taskFilter === 'all')) more.append(el('button', {type: 'button', class: 'textbtn', onclick: olderDone, text: 'Show older done tasks'}));
 }
 async function olderDone() {
@@ -323,15 +354,16 @@ function sortValue(t, key) {
   return fold(t.record ? t.title : '');
 }
 function renderTasks() {
+  myNext();
   taskCounts();
   const f = S.taskFilter;
-  let list = S.tasks.filter((t) => f === 'all' || (f === 'mine' ? t.mine : f === 'open' ? t.status !== 'done' : t.status === 'done'));
+  let list = S.tasks.filter((t) => f === 'all' || (f === 'mine' ? t.mine && t.status !== 'done' : f === 'open' ? t.status === 'open' : t.status === 'done'));
   const {key, dir} = S.sort;
   list = list.slice().sort((a, b) => { const x = sortValue(a, key), y = sortValue(b, key); return (x < y ? -1 : x > y ? 1 : 0) * (dir === 'ascending' ? 1 : -1); });
   for (const th of document.querySelectorAll('#task-table th')) { const b = th.querySelector('button'); if (b) th.setAttribute('aria-sort', b.dataset.sort === key ? dir : 'none'); }
   const ps = $('#task-sort'); if ([...ps.options].some((o) => o.value === `${key} ${dir}`)) ps.value = `${key} ${dir}`;
   $('#task-table tbody').replaceChildren(...list.flatMap(taskRows));
-  $('#task-empty').hidden = list.length > 0;
+  $('#task-empty').hidden = list.length > 0 || !$('#my-next').hidden;
   $('#task-empty').textContent = f === 'mine' ? 'Nothing in your name yet. To start, press “Take 1” on one of the lists under Find work.' : 'No tasks here yet.';
 }
 // One line per task. The one thing most people do next sits in the row (open its form, or take it); the rest is in a
@@ -340,7 +372,8 @@ function taskRows(t) {
   const owner = me.role === 'owner';
   const live = t.status !== 'done';
   const canOpen = t.record && ['in_hand','open'].includes(t.status) && (t.mine || owner);
-  const isOpen = S.open.has(t.id) || (!!t.reason && live && !S.closed.has(t.id));
+  const reason = owner || t.mine ? t.reason : '';
+  const isOpen = S.open.has(t.id) || (!!reason && live && !S.closed.has(t.id));
   // what tells one row from the next comes first and is the way in: the record (for a task with none, its own words)
   const label = t.record ? recordLabel(t.record) : t.title;
   const title = canOpen ? el('button', {type: 'button', class: 'task-title linkish', title: 'Open this task', onclick: () => openFromTask(t), text: label}) : el('span', {class: 'task-title', text: label});
@@ -370,7 +403,7 @@ function taskRows(t) {
     acts.append(sel);
   }
   const detail = el('tr', {class: 'task-more', id: `more-${t.id}`}, el('td', {colspan: 6},
-    t.reason ? el('p', {class: 'reason', text: t.reason}) : null,
+    reason ? el('p', {class: 'reason', text: reason}) : null,
     ...(t.notes?.length ? t.notes.map((n) => el('p', {class: 'note-line', text: `${n.by} · ${n.text}`}))
       : t.note ? [el('p', {class: 'note-line', text: t.note})] : []), acts));
   return [row, detail];
@@ -382,7 +415,7 @@ function noteForm(t, where) {
   if (where.querySelector('form')) return;
   const ta = el('textarea', {rows: 2, maxlength: 1000, id: `note-${t.id}`});
   const f = el('form', {class: 'note-form'},
-    el('div', {class: 'field'}, el('label', {for: ta.id, text: 'Note'}), ta), el('button', {type: 'submit', class: 'quiet-btn', text: 'Save the note'}));
+    el('div', {class: 'field'}, el('label', {for: ta.id, text: 'Task note · visible to the whole team'}), ta), el('button', {type: 'submit', class: 'quiet-btn', text: 'Save the note'}));
   f.addEventListener('submit', (e) => { e.preventDefault(); patchTask(t, {action: 'note', note: ta.value}, 'Note saved.'); });
   where.append(f); ta.focus();
 }
@@ -401,6 +434,15 @@ async function takeWork(w, count) {
   S.taking = true;
   try {
     const r = await api('POST', '/tasks/take', {list: w.key, count});
+    if (S.view !== 'tasks') { S.tasksAt = 0; return; }
+    if (count === 1 && r.tasks.length === 1) {
+      const task = r.tasks[0];
+      S.tasks = [task, ...S.tasks.filter(t => t.id !== task.id)];
+      S.tasksAt = 0;
+      S.taskFilter = 'mine'; syncFilter();
+      openFromTask(task);
+      return;
+    }
     flash(r.tasks.length === 1 ? 'One task is now in your name.' : r.tasks.length ? `${r.tasks.length} tasks are now in your name.` : 'Every record on this list is already in someone\'s hands.');
     S.taskFilter = 'mine'; syncFilter(); await reloadTasks();
   } catch (e) { flash(e.message); } finally { S.taking = false; }
@@ -499,7 +541,22 @@ async function readRecord(id) {
     throw e;
   }
   const row = r.row || {};
-  const changes = me.role === 'owner' || S.version >= 5 ? r.changes || [] : [];
+  let changes = r.changes || [];
+  if (S.version < 5 && changes.length) {
+    if (me.role !== 'owner') {
+      // The earlier service mixes contributors. Reconstruct the editor's view
+      // from their authenticated submission list, never by matching names.
+      changes = [];
+      try {
+        const own = await api('GET', '/submissions');
+        changes = own.submissions.filter(s => s.target === id && ['pending', 'held'].includes(s.status))
+          .map(s => ({id:s.id, kind:s.kind, fields:s.fields, status:s.status, by:s.entered_by.name,
+            at:s.entered_at, waiting:s.status === 'pending'}));
+      } catch { /* the master row still works with no draft overlay */ }
+    } else {
+      changes = changes.map(c => ({...c, merged:isMerged(c), waiting:c.waiting && !isMerged(c)}));
+    }
+  }
   const rec = {...r, kind, changes: changes.slice().reverse()};     // oldest first
   if (kind === 'filmmaker') { rec.title = row.name || id; rec.sub = [row.nation, row.community && row.community !== row.nation ? row.community : ''].filter(Boolean).join(' · '); rec.kindWord = 'Filmmaker'; }
   else if (kind === 'film') { rec.title = `${row.title || id}${row.year ? ` (${row.year})` : ''}`; rec.sub = (r.credits || []).map((c) => c.name).filter(Boolean).join(', '); rec.kindWord = `Film · ${rec.sub}`; }
@@ -554,6 +611,30 @@ function knownPages(rec) {
   return el('p', {class: 'known-pages'}, el('span', {class: 'kp-lead', text: 'Pages the Atlas already has: '}),
     ...out.flatMap(([label, url], n) => [n ? ' · ' : '', el('a', {href: url, target: '_blank', rel: 'noopener noreferrer', text: label})]));
 }
+// Short tasks open with only the relevant fields and a way back if evidence is missing.
+function taskGuidance(task) {
+  if (task.key === 'maker_open_question') return 'Read the question below. Put your findings in Note for John and cite the page you checked.';
+  if (task.key === 'maker_no_community') return 'Use a self-description or a biography that names the community. John will review the change.';
+  if (task.key === 'maker_one_source') return 'Find a different source that names the filmmaker’s people. Copy the exact words and cite the page.';
+  if (task.key === 'film_no_language') return 'Use a page that names the languages spoken in this film. Leave uncertain languages out.';
+  if (task.key === 'film_no_themes') return 'Choose themes supported by the published synopsis and cite that synopsis.';
+  if (task.key === 'film_no_length') return 'Enter the running time in minutes and the page that states it. Check that the title and year match.';
+  return 'Check the film details against a source and cite the page that supports your entry.';
+}
+function taskLinks(rec) {
+  const group = el('p', {class:'task-follow'});
+  const current = S.fromTask;
+  if (current?.mine && current.status === 'in_hand') {
+    const next = nextAssignment(S.tasks, current);
+    if (next) group.append(el('button', {type:'button', class:'textbtn', text:'Skip for now', onclick:() => {
+      if (!leaveForm()) return;
+      S.dirty = false;
+      openFromTask(next);
+    }}));
+  }
+  group.append(el('button', {type:'button', class:'textbtn', text:'Open the whole record', onclick:() => go(`records/${rec.id}/${S.section}`)}));
+  return group;
+}
 function drawRecord() {
   const rec = S.rec, box = $('#record');
   const sections = sectionsOf(rec);
@@ -571,12 +652,12 @@ function drawRecord() {
     el('p', {class: 'eyebrow', text: task ? `Task · ${task.task}` : `${rec.kind === 'filmmaker' ? 'Filmmaker' : rec.kind === 'film' ? 'Film' : 'Land'} · ${rec.id}`}),
     el('h2', {class: 'rec-title', id: 'rec-title', tabindex: '-1', text: rec.title}),
     rec.sub ? el('p', {class: 'rec-sub', text: rec.sub}) : null,
-    task ? null : state,
+    task ? el('p', {class:'task-hint', text:taskGuidance(task)}) : state,
     knownPages(rec),
     waiting ? el('p', {class: 'notice saved-note', text: `${waiting === 1 ? 'One change' : `${waiting} changes`} awaiting checks or merge. Check Entries for updates.`}) : null,
     held ? el('p', {class: 'notice', text: `${held === 1 ? 'One entry about this record is' : `${held} entries about this record are`} held for John; nothing of ${held === 1 ? 'it' : 'them'} is shown below.`}) : null,
     task ? null : seg, body,
-    task ? el('p', {class: 'whole'}, el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${rec.id}/${S.section}`), text: 'Open the whole record'})) : changesList(rec)));
+    task ? taskLinks(rec) : changesList(rec)));
   if (S.section === 'films') drawFilms(body, rec);
   else drawForm(body, S.section, rec.id, task ? task.show : null);
 }
@@ -640,7 +721,7 @@ function drawForm(where, k, target, only) {
   if (S.rec && kind.lede && k !== 'correct_filmmaker' && k !== 'correct_film') form.append(el('p', {class: 'lede-2', text: kind.lede}));
   const box = el('div', {id: 'form-fields'});
   if (!practice && S.version < 5) {
-    box.append(el('p', {class: 'notice', text: 'The entry service is awaiting an update. Use only public source information. Other editors may see pending record fields. Use Note for John for private questions.'}));
+    box.append(el('p', {class:'service-note', text:'Use public sources. Other editors may see pending fields. Keep private questions in Note for John.'}));
   }
   if (!practice && !S.haveLists) box.append(el('p', {class: 'notice', text: 'The lists (themes, languages and the rest) have not been read from the CSV files yet. That happens at the next run; the menus are empty until then.'}));
   const groups = new Map();
@@ -867,6 +948,13 @@ async function save(where, only) {
   const body = collect();
   const v = validateEntry(schema, body, me?.role || 'editor');
   const gap = schema.worklists.find((w) => w.key === S.gap && w.kind === body.kind);
+  if (gap?.key === 'maker_one_source' && body.fields.source_2_url) {
+    const page = url => String(url || '').trim().split('#')[0].replace(/\/$/, '');
+    if (['source_1_url', 'source_3_url'].some(n => page(S.rec?.row[n]) === page(body.fields.source_2_url))) {
+      v.ok = false;
+      v.errors.push('A second page must be different from the page already cited.');
+    }
+  }
   if (!practice && only && gap && (!body.fields[gap.field] || body.fields[gap.field] === schema.clear)) {
     v.ok = false;
     v.errors.unshift('Complete the assigned field, or return to Tasks and add a note about what you checked.');
@@ -899,6 +987,7 @@ async function save(where, only) {
   const held = holdReasons(schema, body, me.role);
   const form = $('#entry-form');
   if ($('#send').disabled) return;
+  form.inert = true;
   $('#send').disabled = true;
   try {
     const assigned = S.tasks.find(t => t.mine && t.record?.id === body.target && t.gap && t.status === 'in_hand');
@@ -911,7 +1000,7 @@ async function save(where, only) {
     S.dirty = false;
     S.writes = r.writes || S.writes;
     const kind = schema.kinds[S.kind];
-    const what = S.target ? recordName(S.target) : (body.fields.name || body.fields.title || kind.label);
+    const what = S.target ? (S.rec?.title || recordName(S.target)) : (body.fields.name || body.fields.title || kind.label);
     const entries = el('button', {type: 'button', class: 'linkish', onclick: () => go('entries'), text: 'Follow it under Entries.'});
     if (held.length) flash(`Saved for review · ${what}. John will need to review it before publication.`, entries);
     else if (kind.status === 'new') flash(`Saved: ${what} is suggested. It stays off the atlas until a page names their people.`, entries);
@@ -932,8 +1021,7 @@ async function save(where, only) {
     }
     if (wasTask && r.task_sent && wasTask.record?.id === body.target) {
       // on to the next record in this person's hands, if there is one; otherwise back to the list
-      const next = S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status) && t.gap === wasTask.gap)
-        || S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status));
+      const next = nextAssignment(S.tasks, wasTask);
       wasTask.status = 'sent';
       if (next) openFromTask(next); else go('tasks');
     } else if (S.rec) drawRecord();
@@ -941,7 +1029,7 @@ async function save(where, only) {
     window.scrollTo(0, 0);
   } catch (x) {
     box.hidden = false; box.replaceChildren(el('p', {text: x.message}));
-  } finally { const b = form.querySelector('#send'); if (b) b.disabled = false; }
+  } finally { form.inert = false; const b = form.querySelector('#send'); if (b) b.disabled = false; }
 }
 
 // ------------------------------------------------------------------ Entries
@@ -949,8 +1037,11 @@ const ENTRY_WORD = {lead: 'Lead', add_filmmaker: 'New filmmaker', add_film: 'New
   correct_credit: 'Credit corrected', correct_media: 'Image or watch link', correct_land: 'Land corrected', add_land: 'New land', remove: 'Taken off'};
 const ENTRY_STATUS = {pending: 'Saved', applied: 'Queued', held: 'In review', refused: 'Needs attention'};
 // what each state means, in one line; the apply step's own words are shown only where they give a reason
+function isMerged(s) {
+  return s.merged || (s.status === 'applied' && s.message === 'Merged into the Atlas.');
+}
 function outcome(s) {
-  if (s.merged) return 'Merged into the Atlas.';
+  if (isMerged(s)) return 'Merged into the Atlas.';
   if (s.status === 'refused' || s.status === 'held') return s.message;
   if (s.kind === 'lead') return 'Suggestion only. It stays off the Atlas until reviewed.';
   return s.status === 'pending' ? 'Waiting for checks.' : 'Accepted into the Queue. Waiting for the merge.';
@@ -966,7 +1057,7 @@ async function loadEntries() {
         el('p', {class: 'note-line', text: summary(s.kind, s.fields)}), s.note ? el('p', {class: 'note-line', text: `Note: ${s.note}`}) : null),
       el('td', {'data-label': 'Record'}, s.target ? el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${s.target}`), text: recordName(s.target)}) : (s.fields?.name || s.fields?.title || '')),
       el('td', {'data-label': 'Who'}, s.entered_by?.name || ''),
-      el('td', {'data-label': 'Status'}, el('span', {class: `status ${s.status === 'applied' ? 'done' : s.status === 'pending' ? 'sent' : s.status}`, text: s.merged ? 'Merged' : ENTRY_STATUS[s.status] || s.status}),
+      el('td', {'data-label': 'Status'}, el('span', {class: `status ${isMerged(s) ? 'done' : s.status === 'pending' ? 'sent' : s.status}`, text: isMerged(s) ? 'Merged' : ENTRY_STATUS[s.status] || s.status}),
         el('p', {class: s.status === 'refused' ? 'reason' : 'note-line', text: outcome(s) || ''})),
       el('td', {'data-label': 'Saved'}, when(s.entered_at)))));
     if (!r.submissions.length) body.replaceChildren(el('tr', {}, el('td', {colspan: 5, class: 'quiet', text: 'Nothing saved yet.'})));

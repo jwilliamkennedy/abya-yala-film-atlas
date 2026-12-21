@@ -11,9 +11,9 @@
 <link rel="preload" href="schema.json?v=5" as="fetch" crossorigin>
 <link rel="modulepreload" href="validate.js?v=5">
 <script id="rail-early">(function(){var d=document.documentElement;try{if(localStorage.getItem('atlas-reading-theme')==='night')d.setAttribute('data-reading-theme','night')}catch(e){}if(!matchMedia('(min-width:901px)').matches)return;d.setAttribute('data-rail','top');d.setAttribute('data-masthead','true')})()</script><link rel="stylesheet" href="../assets/rail-20261121.css?v=f4ea395c"><script defer src="../assets/rail-20261121.js?v=95b945f1"></script>
-<link rel="stylesheet" href="entry.css?v=20261221d">
+<link rel="stylesheet" href="entry.css?v=20261221g">
 <script src="config.js"></script>
-<script type="module" src="entry.js?v=20261221f"></script>
+<script type="module" src="entry.js?v=20261221g"></script>
 <script defer src="../assets/counter.js"></script>
 </head>
 <body><a class="skip" href="#main">Skip to the entry area</a><!--mast--><nav id="atlas-rail" class="atlas-mast" aria-label="Atlas"><a href="../" class="mast-title"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a><a class="rail-item" data-rail="map" href="../"><span class="full">Atlas</span></a><a class="rail-item" data-rail="index" href="../indexes.html"><span class="full">Index</span></a><a class="rail-item" data-rail="watch" href="../watch.html"><span class="full">Watch</span></a><a class="rail-item" data-rail="connect" href="../?menu=collection"><span class="full">Connect</span></a><a class="rail-item" data-rail="about" href="../about.html"><span class="full">About</span></a><a href="../?menu=find" aria-label="Search" class="mast-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></a><label class="mast-language" data-static="1"><span>EN</span></label><button class="mast-moon" type="button" aria-pressed="false" aria-label="Switch to the night theme" title="Switch to the night theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crescent" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><circle class="disc" cx="12" cy="12" r="8.5"/></svg></button><details><summary aria-label="Menu"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></summary><div><a class="rail-item" data-rail="screening" href="../screening.html"><span class="full">Saved</span></a><a class="rail-item" data-rail="resources" href="../resources.html"><span class="full">Resources</span></a><a class="rail-item" data-rail="data" href="../data.html"><span class="full">Data and CARE</span></a><a class="rail-item" data-rail="correct" href="../corrections.html"><span class="full">Suggest a correction</span></a></div></details></nav><!--/mast-->
@@ -58,6 +58,7 @@
    <h2 id="tasks-h" class="sr">Tasks</h2>
    <div class="tasks-layout">
     <div class="tasks-main">
+     <div id="my-next" class="my-next" hidden></div>
      <div class="tasks-top">
       <p id="task-counts" class="counts" aria-live="polite">&nbsp;</p>
       <div class="seg" role="group" aria-label="Which tasks to show" id="task-filter">
@@ -89,7 +90,7 @@
     </div>
     <aside class="find-work" aria-labelledby="work-h">
      <h3 id="work-h">Find work</h3>
-     <p class="small">Choose a list and take one record or a batch of ten. Open the title under Mine to begin.</p>
+     <p class="small">Take 1 opens a record right away. Take 10 adds a batch to Mine.</p>
      <ul id="work-lists" class="work-lists"></ul>
      <p id="work-built" class="small"></p>
     </aside>
@@ -134,7 +135,7 @@
 
   <section id="view-entries" class="view" aria-labelledby="entries-h" hidden>
    <h2 id="entries-h">Entries</h2>
-   <p class="lede-2" id="entries-lede">Everything saved here, newest first. Each one goes from Saved, to Written, to the atlas itself.</p>
+   <p class="lede-2" id="entries-lede">Check your latest submissions here. If an entry needs attention, open its record to correct it.</p>
    <div class="seg" role="group" aria-label="Whose entries" id="entries-filter" hidden>
     <button type="button" data-all="0" aria-pressed="true">Mine</button>
     <button type="button" data-all="1" aria-pressed="false">Everyone's</button>
