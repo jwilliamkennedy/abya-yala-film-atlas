@@ -1,6 +1,6 @@
 # Copy to wrangler.toml and fill in the values marked below. No secret goes here: every value is public.
 name = "atlas-entry"
-main = "main.js"
+main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [[d1_databases]]

@@ -1,21 +1,18 @@
 # Entry area API (Cloudflare Worker + D1)
 
-One Worker, no dependencies at run time, no secrets. `worker.js` holds the logic; `main.js` is the entry point and
-bundles `../entry/schema.json` and `../entry/validate.js` (the page's own files). Storage is one D1 database bound as
-`DB`; its tables are in `schema.sql`.
+One Worker in one file, `worker.js`: no dependencies, nothing to build, no secrets. It stores and hands on, and holds no
+description of the atlas's data: the lists, the records and the work lists' definitions arrive from the apply step
+(`../entry_apply.py`), read from the CSV files. Storage is one D1 database bound as `DB`; its tables are in `schema.sql`.
 
 ## Set up, with the Cloudflare dashboard (no tools to install)
 
-1. On a computer with Node: `npm install` then `npm run bundle` in the folder above. This writes `worker/dist/worker.js`,
-   one file with the schema and the checks inside.
-2. Storage & Databases › D1 › Create: name it `atlas-entry`. Open its Console, paste the whole of `schema.sql`, run it.
-3. Workers & Pages › Create › Worker: name it `atlas-entry`, deploy the starter, then Edit code: replace everything
-   with `worker/dist/worker.js` and deploy.
-4. The Worker's Settings › Bindings › Add › D1 database: variable name `DB`, database `atlas-entry`.
-5. Settings › Variables and secrets › Add, each as Text: `GOOGLE_CLIENT_ID`, `OWNER_EMAIL`, `ALLOWED_ORIGINS`,
+1. Storage & Databases › D1 › Create: name it `atlas-entry`. Open its Console, paste the whole of `schema.sql`, run it.
+2. Workers & Pages › Create › Worker: name it `atlas-entry`, deploy the starter, then Edit code: replace everything
+   with `worker.js` as it is and deploy. To change the Worker later, do the same again.
+3. The Worker's Settings › Bindings › Add › D1 database: variable name `DB`, database `atlas-entry`.
+4. Settings › Variables and secrets › Add, each as Text: `GOOGLE_CLIENT_ID`, `OWNER_EMAIL`, `ALLOWED_ORIGINS`,
    `GITHUB_REPOSITORY_ALLOWED`, and if wanted `GITHUB_REPOSITORY_ID`.
-6. Copy the Worker's address (…workers.dev): it is `api` in `entry/config.js` and the research repository's variable
-   `ENTRY_API`.
+5. The Worker's address is `api` in `beta/entry/config.js` and the research repository's variable `ENTRY_API`.
 
 ## Or with wrangler
 
@@ -39,8 +36,8 @@ Sign in on the entry page as the owner and add the administrators under Administ
 
 ## Endpoints (JSON)
 
-With a Google ID token, listed administrators only: `GET /start` (who you are, the tasks, the counts and the work
-lists in one call: the opening view), `GET /record/<id>` (a filmmaker, film or land as the master CSV files hold it,
+With a Google ID token, listed administrators only: `GET /start` (who you are, the tasks, the counts, the work
+lists and the CSV files' lists in one call: the opening view), `GET /record/<id>` (a filmmaker, film or land as the master CSV files hold it,
 with the entries saved about it since; working notes and lands to owners only), `GET /me`, `POST /submissions`, `GET /submissions` (`?all=1`
 owners), `GET /worklists` (counts), `GET /tasks` (counts; live tasks, up to 500; done tasks newest 100, `?before=` for
 older), `POST /tasks`, `PATCH /tasks/<id>` (`take`, `release`, `note`, `done`, `assign`), `POST /tasks/take`
@@ -55,9 +52,14 @@ record. The work lists are stored as one row per list, sent again only when they
 
 Tests: `npm test` (real SQL through `node:sqlite`, in `tests/d1.mjs`).
 
-## Where the files go
+## Where things are
 
-The page (`entry/`, with `schema.json` and `validate.js`) in the site repository at `beta/entry/`; this folder and
-`entry_apply.py` under the site repository's `tools/entry/` (then the imports in `main.js` and `worker.js` read
-`../../../beta/entry/...`, and `npm run bundle` is run from there); `entry-apply.yml` in the research repository's
-`.github/workflows/`, after `tools/atlas/structure.py` lists it.
+| What | Where | Kept by |
+|---|---|---|
+| The data: rows and lists | research repository, `atlas/master/` (CSV) | the publish run's merge, from the Queue |
+| How the forms are drawn | site repository, `beta/entry/schema.json` | by hand; it names columns and lists, and holds none |
+| The page | site repository, `beta/entry/` (beta only; never promoted) | by hand |
+| This Worker | `tools/entry/worker/worker.js`, deployed as it is | by hand |
+| The judge and courier | `tools/entry/entry_apply.py`, run by the research repository's `.github/workflows/entry-apply.yml` | by hand |
+
+Nothing here is generated from something else and then committed, and no file is kept in two places.

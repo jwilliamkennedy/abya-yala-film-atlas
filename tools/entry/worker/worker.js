@@ -1,4 +1,8 @@
-// The entry area's API: one Cloudflare Worker, no dependencies, no secrets.
+// The entry area's API: one Cloudflare Worker in this one file. No dependencies, nothing to build: this file is what is
+// deployed. It keeps who may sign in, what has been saved and is on its way, and who has which task; it stores and hands
+// on, and holds no description of the atlas's data. What a box may contain is decided by the apply step
+// (tools/entry/entry_apply.py) and the repository's own check; the lists, the records and the work lists' definitions
+// arrive from that step, read from the CSV files.
 // Administrators sign in with Google on the entry page; the page sends the Google ID token with every call and this
 // Worker checks it itself against Google's published keys. The research repository's apply step calls /pending and
 // /result with a GitHub Actions OIDC token, checked the same way against GitHub's keys.
@@ -15,8 +19,6 @@
 // Trigger on this Worker (every ten minutes) then catches what was saved while a run was already under way.
 // E-mail addresses never leave this Worker except to an owner (GET /admins, GET /submissions?all=1, GET /push) and to
 // the person they belong to (GET /me, their own entries).
-import { validateEntry } from '../../../beta/entry/validate.js';
-
 const GOOGLE_CERTS = 'https://www.googleapis.com/oauth2/v3/certs';
 const GOOGLE_ISS = ['accounts.google.com', 'https://accounts.google.com'];
 const GITHUB_JWKS = 'https://token.actions.githubusercontent.com/.well-known/jwks';
@@ -49,7 +51,7 @@ function randomHex(n) {
   return [...a].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-export function makeWorker(schema, opts = {}) {
+function makeWorker(opts = {}) {
   const now = opts.now || (() => Date.now());
   const keySets = new Map();   // url -> {keys: Map(kid -> CryptoKey), until, fetched}
 
@@ -169,6 +171,41 @@ export function makeWorker(schema, opts = {}) {
     return w?.n ? nudge(env, 'cron') : 'nothing waiting';
   }
 
+  // An entry is stored as it was sent, once it has the shape of one: a kind, a record's id or none, boxes of text and a
+  // note. Whether the kind exists, the boxes are its own and their contents are allowed is for the apply step to say.
+  function entryShape(b) {
+    if (!b || typeof b !== 'object' || Array.isArray(b)) throw new HttpError(422, 'The entry is empty.');
+    for (const k of Object.keys(b)) {
+      if (k === 'publish') throw new HttpError(422, 'Entries go to the beta only; the main site is changed by the separate push.');
+      if (!['kind', 'target', 'fields', 'note'].includes(k)) throw new HttpError(422, `Unknown part of the entry: ${k}.`);
+    }
+    const kind = String(b.kind ?? ''), target = String(b.target ?? '').trim(), note = String(b.note ?? '').trim();
+    if (!/^[a-z][a-z_]{2,40}$/.test(kind)) throw new HttpError(422, 'Choose what kind of entry this is.');
+    if (target && !/^[A-Z][A-Z0-9]*-[A-Za-z0-9-]{1,76}$/.test(target)) throw new HttpError(422, 'The record is not one on the atlas.');
+    if (note.length > 1000) throw new HttpError(422, 'The note is too long.');
+    const given = b.fields ?? {};
+    if (typeof given !== 'object' || Array.isArray(given)) throw new HttpError(422, 'The entry has no boxes.');
+    const names = Object.keys(given);
+    if (!names.length) throw new HttpError(422, 'Nothing was changed.');
+    if (names.length > 80) throw new HttpError(422, 'Too many boxes.');
+    const fields = {};
+    for (const n of names) {
+      if (!/^[a-z][a-z0-9_]{0,40}$/.test(n)) throw new HttpError(422, `Unknown box: ${n}.`);
+      const v = given[n];
+      if (Array.isArray(v) && v.every((x) => typeof x === 'string')) fields[n] = v.map((x) => x.trim()).filter(Boolean).join('; ');
+      else if (typeof v === 'string') fields[n] = v.trim();
+      else throw new HttpError(422, `${n}: not text.`);
+    }
+    return {kind, target, fields, note};
+  }
+  const cleanDefs = (d) => (Array.isArray(d) ? d : []).filter((w) => w && /^[a-z][a-z0-9_]{2,40}$/.test(String(w.key)))
+    .map((w) => ({key: String(w.key), kind: String(w.kind || ''), of: w.of === 'filmmaker' ? 'filmmaker' : 'film', task: String(w.task || '').slice(0, 200)})).slice(0, 60);
+  // what each work list is (its kind of form, films or filmmakers, the words of its tasks): sent by the apply step
+  async function workDefs(DB) {
+    const r = await DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first();
+    return Object.fromEntries(((r ? JSON.parse(r.body).defs : null) || []).map((w) => [w.key, w]));
+  }
+
   async function route(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -218,18 +255,18 @@ export function makeWorker(schema, opts = {}) {
     if (path === '/worklists' && m === 'PUT') {
       await githubCaller(request, env);
       const b = await readBody(request, MAX_WORKLISTS);
-      const keys = new Set((schema.worklists || []).map((w) => w.key));
+      const key = /^[a-z][a-z0-9_]{2,40}$/;
       const ids = /^(DIR|FILM)-\d{4,}$/;
       if (!b.meta || typeof b.meta !== 'object' || typeof (b.lists || {}) !== 'object') throw new HttpError(400, 'Send {meta, lists, hashes}.');
       const at = iso(), stmts = [];
       for (const [k, v] of Object.entries(b.lists || {})) {
-        if (!keys.has(k) || !Array.isArray(v) || v.some((x) => !Array.isArray(x) || !ids.test(x[0]) || typeof x[1] !== 'string')) throw new HttpError(400, `Bad list ${k}.`);
+        if (!key.test(k) || !Array.isArray(v) || v.some((x) => !Array.isArray(x) || !ids.test(x[0]) || typeof x[1] !== 'string')) throw new HttpError(400, `Bad list ${k}.`);
         const body = JSON.stringify(v);
         if (body.length > 1.5e6) throw new HttpError(413, `List ${k} is too large for one row.`);
         stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`worklist:${k}`, body, String(b.hashes?.[k] || ''), at));
       }
       stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)')
-        .bind('worklists:meta', JSON.stringify({built: String(b.meta.built || ''), totals: b.meta.totals || {}, counts: b.meta.counts || {}}), String(b.hashes?.meta || ''), at));
+        .bind('worklists:meta', JSON.stringify({built: String(b.meta.built || ''), totals: b.meta.totals || {}, counts: b.meta.counts || {}, defs: cleanDefs(b.meta.defs)}), String(b.hashes?.meta || ''), at));
       await DB.batch(stmts);
       return {ok: true, stored: stmts.length};
     }
@@ -253,7 +290,8 @@ export function makeWorker(schema, opts = {}) {
         if (!Array.isArray(b.keep) || b.keep.some((k) => !part.test(k))) throw new HttpError(400, 'Send {meta, keep}.');
         stmts.push(DB.prepare("DELETE FROM documents WHERE name LIKE 'rec:_:%' AND name NOT IN (SELECT 'rec:' || value FROM json_each(?))").bind(JSON.stringify(b.keep)));
         stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)')
-          .bind('rec:meta', JSON.stringify({built: String(b.meta.built || at), counts: b.meta.counts || {}}), '', at));
+          .bind('rec:meta', JSON.stringify({built: String(b.meta.built || at), counts: b.meta.counts || {}, lists: b.meta.lists && typeof b.meta.lists === 'object' ? b.meta.lists : {},
+            owner_columns: Array.isArray(b.meta.owner_columns) ? b.meta.owner_columns.filter((c) => typeof c === 'string').slice(0, 50) : []}), '', at));
       }
       if (!stmts.length) throw new HttpError(400, 'Nothing to store.');
       if (stmts.length > 40) throw new HttpError(413, 'Send fewer parts at a time.');
@@ -273,8 +311,10 @@ export function makeWorker(schema, opts = {}) {
         DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'").first(),
         owner ? all(DB.prepare('SELECT email, name, role FROM admins ORDER BY name')) : null,
       ]);
+      const rec = r ? JSON.parse(r.body) : null;
       return {...t, me: {email: me.email, name: me.name, role: me.role}, worklists: w ? JSON.parse(w.body) : {built: '', totals: {}, counts: {}},
-        records: r ? JSON.parse(r.body) : null, admins: a || undefined, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly'};
+        records: rec ? {built: rec.built, counts: rec.counts} : null, lists: rec ? rec.lists || {} : null, admins: a || undefined,
+        writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly'};
     }
     // one record as the CSV files hold it, and what has been saved about it in the entry area since
     const rm = /^\/record\/([A-Za-z0-9-]{6,80})$/.exec(path);
@@ -284,7 +324,7 @@ export function makeWorker(schema, opts = {}) {
       let kind, part;
       if (/^DIR-\d{4,}$/.test(id)) { kind = 'filmmaker'; part = `m:${String(Math.floor(n / 100)).padStart(2, '0')}`; }
       else if (/^FILM-\d{4,}$/.test(id)) { kind = 'film'; part = `f:${String(Math.floor(n / 100)).padStart(2, '0')}`; }
-      else if (new RegExp(schema.patterns.land_id).test(id)) {
+      else if (/^[A-Z][A-Z0-9]*-[A-Za-z0-9-]+$/.test(id)) {        // any other id is a land's
         if (!owner) throw new HttpError(403, 'Only an owner can open a land.');
         kind = 'land'; part = `l:${[...id].reduce((x, c) => x + c.charCodeAt(0), 0) % 12}`;
       } else throw new HttpError(404, 'No such record.');
@@ -294,10 +334,11 @@ export function makeWorker(schema, opts = {}) {
         DB.prepare("SELECT * FROM entries WHERE target = ? AND status IN ('pending', 'applied', 'held') ORDER BY entered_at DESC LIMIT 40").bind(id),
       ]);
       if (!meta.results[0]) throw new HttpError(503, 'The records have not been read from the CSV files yet.');
-      const built = JSON.parse(meta.results[0].body).built || '';
+      const about = JSON.parse(meta.results[0].body);
+      const built = about.built || '';
       const rec = doc.results[0] ? JSON.parse(doc.results[0].body)[id] : null;
       if (!rec) throw new HttpError(404, 'This record is not in the CSV files the beta is made from.');
-      const hide = owner ? [] : (schema.owner_columns || []);
+      const hide = owner ? [] : (about.owner_columns || []);
       const strip = (o) => { for (const c of hide) delete o[c]; return o; };
       const changes = ent.results.map((r) => {
         const o = entryOut(r, false);
@@ -313,18 +354,16 @@ export function makeWorker(schema, opts = {}) {
     }
 
     if (path === '/submissions' && m === 'POST') {
-      const body = await readBody(request);
-      const v = validateEntry(schema, body, me.role);
-      if (!v.ok) throw new HttpError(422, v.errors.join(' '));
+      const entry = entryShape(await readBody(request));
       const at = iso(), id = `S${stamp(now())}-${randomHex(4)}`;
-      const gaps = (schema.worklists || []).filter((w) => w.kind === v.entry.kind).map((w) => w.key);
       await DB.batch([
         DB.prepare('INSERT INTO entries (id, kind, target, body, entered_name, entered_email, role, entered_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-          .bind(id, v.entry.kind, v.entry.target, JSON.stringify({fields: v.entry.fields, note: v.entry.note}), me.name, me.email, me.role, at),
-        // a task this person holds for the same record (and the same kind of form) moves to "Sent"
+          .bind(id, entry.kind, entry.target, JSON.stringify({fields: entry.fields, note: entry.note}), me.name, me.email, me.role, at),
+        // a task this person holds for the same record (and a work list of the same kind of form) moves to "Sent"
         DB.prepare(`UPDATE tasks SET status = 'sent', entry_id = ?, reason = '', updated = ?, updated_name = ?
-            WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ?
-              AND (gap = '' OR gap IN (SELECT value FROM json_each(?)))`).bind(id, at, me.name, me.email, v.entry.target, JSON.stringify(gaps)),
+            WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ? AND ? <> ''
+              AND (gap = '' OR gap IN (SELECT json_extract(value, '$.key') FROM json_each(COALESCE((SELECT json_extract(body, '$.defs') FROM documents WHERE name = 'worklists:meta'), '[]'))
+                                       WHERE json_extract(value, '$.kind') = ?))`).bind(id, at, me.name, me.email, entry.target, entry.target, entry.kind),
       ]);
       ctx?.waitUntil?.(nudge(env, 'entry').catch(() => {}));
       return {id, at, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly', status: 201};
@@ -422,7 +461,6 @@ export function makeWorker(schema, opts = {}) {
   async function tasks(request, env, me, url, path, m) {
     const DB = env.DB, at = iso(), owner = me.role === 'owner';
     const newId = () => `T${stamp(now())}-${randomHex(4)}`;
-    const wl = Object.fromEntries((schema.worklists || []).map((w) => [w.key, w]));
     if (path === '/tasks' && m === 'GET') return taskList(env, me, url.searchParams.get('before') || null);
     if (path === '/tasks' && m === 'POST') {
       const b = await readBody(request);
@@ -435,7 +473,7 @@ export function makeWorker(schema, opts = {}) {
         rec = [id.startsWith('DIR') ? 'filmmaker' : 'film', id, String(b.record.name || '').slice(0, 200)];
       }
       const gap = String(b.gap || '');
-      if (gap && !wl[gap]) throw new HttpError(422, 'Unknown work list.');
+      if (gap && !(await workDefs(DB))[gap]) throw new HttpError(422, 'Unknown work list.');
       let assigned = [null, null];
       if (b.assign_to) {
         if (!owner) throw new HttpError(403, 'Only an owner can give a task to someone.');
@@ -455,7 +493,7 @@ export function makeWorker(schema, opts = {}) {
     }
     if (path === '/tasks/take' && m === 'POST') {
       const b = await readBody(request);
-      const w = wl[b.list];
+      const w = (await workDefs(DB))[String(b.list || '')];
       if (!w) throw new HttpError(422, 'Unknown work list.');
       const want = Math.max(1, Math.min(10, Number(b.count) || 10));
       const [doc, liveRows] = await DB.batch([
@@ -584,3 +622,6 @@ export function makeWorker(schema, opts = {}) {
     },
   };
 }
+
+// Cloudflare runs this (wrangler.toml: main = "worker.js"; or paste this file into the Worker's editor).
+export default makeWorker();
