@@ -121,6 +121,13 @@ def fill_language_codes(wp, P, look):
 def main(path):
     import build, check, atlasio
     wbv = atlasio.load(path)
+    # Never replace a mismatched fingerprint with one computed from unreviewed edits.
+    from pathlib import Path
+    lock = Path(atlasio.fp_path(path))
+    if lock.exists():
+        expected = lock.read_text().strip()
+        if fingerprint(wbv['Published']) != expected and legacy_fingerprint(path, wbv['Published']) != expected:
+            raise SystemExit('not merged (atomic batch): Published changed outside the merge. Restore the reviewed master first.')
     pub_rows = build.read_sheet(wbv['Published'], PUBLISHED_COLS)
     q_rows = build.read_sheet(wbv['Queue'], QUEUE_COLS)
     table = IDS.load(path) if IDS.active(path) else None

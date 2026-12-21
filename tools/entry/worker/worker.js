@@ -137,7 +137,7 @@ function makeWorker(opts = {}) {
 
   const entryOut = (r, withEmail) => {
     const b = JSON.parse(r.body || '{}');
-    return {id: r.id, kind: r.kind, target: r.target, fields: b.fields || {}, note: b.note || '', status: r.status, message: r.message,
+    return {id: r.id, kind: r.kind, merged: b.merged === true || b.merged === 1, target: r.target, fields: b.fields || {}, note: b.note || '', status: r.status, message: r.message,
       commit: r.commit_sha, entered_by: withEmail ? {name: r.entered_name, email: r.entered_email} : {name: r.entered_name},
       role: r.role, entered_at: r.entered_at, result_at: r.result_at || ''};
   };
@@ -199,7 +199,7 @@ function makeWorker(opts = {}) {
     return {kind, target, fields, note};
   }
   const cleanDefs = (d) => (Array.isArray(d) ? d : []).filter((w) => w && /^[a-z][a-z0-9_]{2,40}$/.test(String(w.key)))
-    .map((w) => ({key: String(w.key), kind: String(w.kind || ''), of: w.of === 'filmmaker' ? 'filmmaker' : 'film', task: String(w.task || '').slice(0, 200)})).slice(0, 60);
+    .map((w) => ({key: String(w.key), field: String(w.field || ''), kind: String(w.kind || ''), of: w.of === 'filmmaker' ? 'filmmaker' : 'film', task: String(w.task || '').slice(0, 200)})).slice(0, 60);
   // what each work list is (its kind of form, films or filmmakers, the words of its tasks): sent by the apply step
   async function workDefs(DB) {
     const r = await DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first();
@@ -217,11 +217,11 @@ function makeWorker(opts = {}) {
       await githubCaller(request, env);
       const [e, p] = await DB.batch([
         DB.prepare("SELECT * FROM entries WHERE status = 'pending' ORDER BY entered_at LIMIT 200"),
-        DB.prepare("SELECT * FROM pushes WHERE status = 'pending' ORDER BY requested_at"),
+        DB.prepare("SELECT * FROM pushes WHERE status = 'pending' AND requested_email = ? ORDER BY requested_at").bind(String(env.OWNER_EMAIL || '').toLowerCase()),
       ]);
       const entries = e.results.map((r) => { const o = entryOut(r, false); delete o.status; delete o.message; delete o.commit; delete o.result_at; return o; });
       const pushes = p.results.map((r) => ({id: r.id, kind: 'push', requested_by: {name: r.requested_name}, role: r.role, requested_at: r.requested_at}));
-      return {entries, pushes};
+      return {entries, pushes: entries.length >= 200 ? [] : pushes};
     }
     if (path === '/result' && m === 'POST') {
       await githubCaller(request, env);
@@ -234,22 +234,30 @@ function makeWorker(opts = {}) {
       const at = iso(), msg = String(b.message || '').slice(0, 4000);
       const commit = /^[0-9a-f]{7,40}$/.test(String(b.commit || '')) ? b.commit : '';
       const table = isEntry ? 'entries' : 'pushes';
-      const r = await DB.prepare(`UPDATE ${table} SET status = ?, message = ?, commit_sha = ?, result_at = ? WHERE id = ? AND (status = 'pending' OR status = ?)`)
-        .bind(b.status, msg, commit, at, id, b.status).run();
+      const statements = [DB.prepare(`UPDATE ${table} SET status = ?, message = ?, commit_sha = ?, result_at = ? WHERE id = ? AND (status = 'pending' OR status = ?)`)
+        .bind(b.status, msg, commit, at, id, b.status)];
+      if (isEntry) {
+        // The Queue receipt is not proof of a merged record. Only a refreshed master can close a task.
+        const st = b.status === 'applied' ? 'sent' : b.status === 'held' ? 'held' : 'in_hand';
+        const reason = st === 'sent' ? '' : st === 'held' ? 'Waiting for review.' : 'Please check your entry under Entries.';
+        statements.push(DB.prepare(`UPDATE tasks SET status = ?, reason = ?, entry_id = CASE WHEN ? = 'in_hand' THEN NULL ELSE entry_id END,
+            updated = ?, updated_name = 'Entry area' WHERE entry_id = ? AND status IN ('sent','held')
+            AND EXISTS (SELECT 1 FROM entries WHERE id = ? AND status = ? AND result_at = ?)`).bind(st, reason, st, at, id, id, b.status, at));
+      }
+      const [r] = await DB.batch(statements);
       if (!r.meta.changes) {
         const row = await DB.prepare(`SELECT status FROM ${table} WHERE id = ?`).bind(id).first();
         throw new HttpError(row ? 409 : 404, row ? 'Already decided.' : 'Unknown id.');
-      }
-      if (isEntry) {                      // the task that waited on this entry follows it
-        const st = b.status === 'applied' ? 'done' : b.status === 'held' ? 'held' : 'in_hand';
-        await DB.prepare(`UPDATE tasks SET status = ?, reason = ?, entry_id = CASE WHEN ? = 'in_hand' THEN NULL ELSE entry_id END,
-            updated = ?, updated_name = 'Entry area' WHERE entry_id = ?`).bind(st, st === 'done' ? '' : msg, st, at, id).run();
       }
       return {ok: true};
     }
     if (path === '/worklists/hash' && m === 'GET') {
       await githubCaller(request, env);
-      const rows = await all(DB.prepare("SELECT name, hash FROM documents WHERE name LIKE 'worklist%'"));
+      // A previous deployment discarded field names but stored the sender's hash.
+      // Request the definitions again once if a sync crossed the deployment.
+      const rows = await all(DB.prepare(`SELECT name, hash FROM documents WHERE name LIKE 'worklist%'
+        AND (name <> 'worklists:meta' OR NOT EXISTS (
+          SELECT 1 FROM json_each(body, '$.defs') WHERE COALESCE(json_extract(value, '$.field'), '') = ''))`));
       return {hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash]))};
     }
     if (path === '/worklists' && m === 'PUT') {
@@ -274,7 +282,8 @@ function makeWorker(opts = {}) {
     if (path === '/records/hash' && m === 'GET') {
       await githubCaller(request, env);
       const rows = await all(DB.prepare("SELECT name, hash FROM documents WHERE name LIKE 'rec:%'"));
-      return {hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash]))};
+      const waiting = await all(DB.prepare("SELECT id FROM entries WHERE status IN ('applied','held') AND COALESCE(json_extract(body,'$.merged'),0)=0"));
+      return {waiting: waiting.map((x) => x.id), hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash]))};
     }
     if (path === '/records' && m === 'PUT') {
       await githubCaller(request, env);
@@ -291,7 +300,24 @@ function makeWorker(opts = {}) {
         stmts.push(DB.prepare("DELETE FROM documents WHERE name LIKE 'rec:_:%' AND name NOT IN (SELECT 'rec:' || value FROM json_each(?))").bind(JSON.stringify(b.keep)));
         stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)')
           .bind('rec:meta', JSON.stringify({built: String(b.meta.built || at), counts: b.meta.counts || {}, lists: b.meta.lists && typeof b.meta.lists === 'object' ? b.meta.lists : {},
-            owner_columns: Array.isArray(b.meta.owner_columns) ? b.meta.owner_columns.filter((c) => typeof c === 'string').slice(0, 50) : []}), '', at));
+            editor_fields: b.meta.editor_fields || null, owner_columns: Array.isArray(b.meta.owner_columns) ? b.meta.owner_columns.filter((c) => typeof c === 'string').slice(0, 50) : []}), '', at));
+      }
+      // The apply step sends only final decisions for outstanding submission IDs.
+      // Reconcile in the same transaction as the record manifest, after work lists were refreshed.
+      if (b.meta?.decisions && Object.keys(b.meta.decisions).length) {
+        const decisions = JSON.stringify(b.meta.decisions);
+        stmts.push(DB.prepare(`UPDATE entries SET status = 'applied', body = json_set(body,'$.merged',1),
+          message = 'Merged into the Atlas.', result_at = ? WHERE status IN ('applied','held')
+          AND id IN (SELECT key FROM json_each(?) WHERE value = 'merged')`).bind(at, decisions));
+        stmts.push(DB.prepare(`UPDATE entries SET status = 'refused', message = 'Declined in review.', result_at = ?
+          WHERE status IN ('applied','held') AND id IN (SELECT key FROM json_each(?) WHERE value = 'rejected')`).bind(at, decisions));
+        stmts.push(DB.prepare(`UPDATE tasks SET status = 'done', reason = '', updated = ?, updated_name = 'Entry area'
+          WHERE status IN ('sent','held') AND entry_id IN (SELECT key FROM json_each(?) WHERE value = 'merged')
+          AND (gap = '' OR EXISTS (SELECT 1 FROM documents d WHERE d.name = 'worklist:' || tasks.gap
+            AND NOT EXISTS (SELECT 1 FROM json_each(d.body) x WHERE json_extract(x.value,'$[0]') = tasks.record_id)))`).bind(at, decisions));
+        stmts.push(DB.prepare(`UPDATE tasks SET status = CASE WHEN assigned_email IS NULL THEN 'open' ELSE 'in_hand' END,
+          reason = 'This gap still needs attention. Check Entries for the outcome.', entry_id = NULL, updated = ?, updated_name = 'Entry area'
+          WHERE status IN ('sent','held') AND entry_id IN (SELECT key FROM json_each(?) WHERE value IN ('rejected','merged'))`).bind(at, decisions));
       }
       if (!stmts.length) throw new HttpError(400, 'Nothing to store.');
       if (stmts.length > 40) throw new HttpError(413, 'Send fewer parts at a time.');
@@ -302,8 +328,9 @@ function makeWorker(opts = {}) {
     // ---------------- administrators (Google ID token) ----------------
     const me = await googleUser(request, env);
     const owner = me.role === 'owner';
+    const canPush = owner && me.email === String(env.OWNER_EMAIL || '').toLowerCase();
     if (path === '/me' && m === 'GET') return {email: me.email, name: me.name, role: me.role};
-    // everything the opening view needs, in one call
+    // Opening view
     if (path === '/start' && m === 'GET') {
       const [t, w, r, a] = await Promise.all([
         taskList(env, me, null),
@@ -312,7 +339,7 @@ function makeWorker(opts = {}) {
         owner ? all(DB.prepare('SELECT email, name, role FROM admins ORDER BY name')) : null,
       ]);
       const rec = r ? JSON.parse(r.body) : null;
-      return {...t, me: {email: me.email, name: me.name, role: me.role}, worklists: w ? JSON.parse(w.body) : {built: '', totals: {}, counts: {}},
+      return {...t, me: {email: me.email, name: me.name, role: me.role, can_push: canPush}, entry_version: 5, worklists: w ? JSON.parse(w.body) : {built: '', totals: {}, counts: {}},
         records: rec ? {built: rec.built, counts: rec.counts} : null, lists: rec ? rec.lists || {} : null, admins: a || undefined,
         writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly'};
     }
@@ -331,20 +358,23 @@ function makeWorker(opts = {}) {
       const [doc, meta, ent] = await DB.batch([
         DB.prepare('SELECT body FROM documents WHERE name = ?').bind(`rec:${part}`),
         DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'"),
-        DB.prepare("SELECT * FROM entries WHERE target = ? AND status IN ('pending', 'applied', 'held') ORDER BY entered_at DESC LIMIT 40").bind(id),
+        DB.prepare(`SELECT * FROM entries WHERE target = ? AND status IN ('pending', 'applied', 'held')
+          AND (? OR entered_email = ?) ORDER BY entered_at DESC LIMIT 40`).bind(id, owner ? 1 : 0, me.email),
       ]);
       if (!meta.results[0]) throw new HttpError(503, 'The records have not been read from the CSV files yet.');
       const about = JSON.parse(meta.results[0].body);
       const built = about.built || '';
       const rec = doc.results[0] ? JSON.parse(doc.results[0].body)[id] : null;
       if (!rec) throw new HttpError(404, 'This record is not in the CSV files the beta is made from.');
-      const hide = owner ? [] : (about.owner_columns || []);
+      const hide = owner ? [] : [...(about.owner_columns || []), 'maker_notes', 'film_notes', 'audit_note', 'for_john', 'reason', 'request_review', 'may_be_minor'];
       const strip = (o) => { for (const c of hide) delete o[c]; return o; };
+      // Unreviewed work is visible to its author and owners only. Do not pass private
+      // review text or historical changes from a different researcher to an editor.
       const changes = ent.results.map((r) => {
         const o = entryOut(r, false);
-        // still to reach the CSV: not written yet, or written to the Queue after the CSV files were last read
-        return {id: o.id, kind: o.kind, fields: o.fields, status: o.status, message: o.message, by: o.entered_by.name, at: o.entered_at,
-          waiting: o.status === 'pending' || (o.status === 'applied' && (!built || o.result_at > built))};
+        // A Queue receipt is provisional until a merge is confirmed.
+        return {id: o.id, kind: o.kind, fields: strip(o.fields), status: o.status, merged: o.merged, by: o.entered_by.name, at: o.entered_at,
+          waiting: o.status === 'pending' || (o.status === 'applied' && !o.merged)};
       });
       return {id, kind, built, row: strip(rec.row || {}), films: rec.films, credits: rec.credits ? rec.credits.map(strip) : undefined, changes};
     }
@@ -355,18 +385,29 @@ function makeWorker(opts = {}) {
 
     if (path === '/submissions' && m === 'POST') {
       const entry = entryShape(await readBody(request));
+      if (!owner) {
+        const meta = await DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'").first();
+        const allowed = meta && JSON.parse(meta.body).editor_fields;
+        if (!allowed) throw new HttpError(503, 'Entry permissions are refreshing. Please try again after the next sync.');
+        const fields = Object.hasOwn(allowed, entry.kind) && allowed[entry.kind];
+        if (!Array.isArray(fields) || Object.keys(entry.fields).some((k) => !fields.includes(k))) {
+          throw new HttpError(403, 'This action or field requires an owner.');
+        }
+      }
       const at = iso(), id = `S${stamp(now())}-${randomHex(4)}`;
-      await DB.batch([
+      const [, task] = await DB.batch([
         DB.prepare('INSERT INTO entries (id, kind, target, body, entered_name, entered_email, role, entered_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
           .bind(id, entry.kind, entry.target, JSON.stringify({fields: entry.fields, note: entry.note}), me.name, me.email, me.role, at),
-        // a task this person holds for the same record (and a work list of the same kind of form) moves to "Sent"
+        // Match the assigned gap as well as the form. A year edit cannot satisfy a language task.
         DB.prepare(`UPDATE tasks SET status = 'sent', entry_id = ?, reason = '', updated = ?, updated_name = ?
             WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ? AND ? <> ''
               AND (gap = '' OR gap IN (SELECT json_extract(value, '$.key') FROM json_each(COALESCE((SELECT json_extract(body, '$.defs') FROM documents WHERE name = 'worklists:meta'), '[]'))
-                                       WHERE json_extract(value, '$.kind') = ?))`).bind(id, at, me.name, me.email, entry.target, entry.target, entry.kind),
+                                       WHERE json_extract(value, '$.kind') = ?
+                                        AND json_extract(value, '$.field') IN (SELECT key FROM json_each(?) WHERE trim(value) NOT IN ('', '[clear]'))))`)
+          .bind(id, at, me.name, me.email, entry.target, entry.target, entry.kind, JSON.stringify(entry.fields)),
       ]);
       ctx?.waitUntil?.(nudge(env, 'entry').catch(() => {}));
-      return {id, at, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly', status: 201};
+      return {id, at, task_sent: !!task.meta.changes, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly', status: 201};
     }
     if (path === '/submissions' && m === 'GET') {
       const everyone = url.searchParams.get('all') === '1';
@@ -398,7 +439,7 @@ function makeWorker(opts = {}) {
     }
     if (path === '/tasks' || path.startsWith('/tasks/')) return tasks(request, env, me, url, path, m);
     if (path === '/push' && (m === 'GET' || m === 'POST')) {
-      if (!owner) throw new HttpError(403, 'Only an owner can push the beta to the main site.');
+      if (!canPush) throw new HttpError(403, 'Only the designated Atlas owner can publish.');
       if (m === 'POST') {
         const id = `P${stamp(now())}-${randomHex(4)}`;
         try {
@@ -424,13 +465,13 @@ function makeWorker(opts = {}) {
     record: t.record_id ? {kind: t.record_kind, id: t.record_id, name: t.record_name || t.record_id} : null,
     gap: t.gap || '', status: t.status, assigned_to: t.assigned_email ? {name: t.assigned_name} : null,
     created_by: {name: t.created_name}, created: t.created, updated: t.updated, updated_by: {name: t.updated_name},
-    note: t.note || '', notes, reason: t.reason || '', entry_id: t.entry_id || '',
+    note: notes.at(-1)?.text || t.note || '', notes, reason: me.role === 'owner' || me.email === t.assigned_email ? t.reason || '' : '', entry_id: t.entry_id || '',
   });
   const RECORD = /^(DIR|FILM)-\d{4,}$/;
 
   async function withNotes(DB, rows, me) {
     if (!rows.length) return [];
-    const notes = await all(DB.prepare('SELECT task_id, by_name, at, text FROM task_notes WHERE task_id IN (SELECT value FROM json_each(?)) ORDER BY at')
+    const notes = await all(DB.prepare('SELECT task_id, by_name, at, text FROM task_notes WHERE task_id IN (SELECT value FROM json_each(?)) ORDER BY at, id')
       .bind(JSON.stringify(rows.map((t) => t.id))));
     const by = new Map();
     for (const n of notes) { if (!by.has(n.task_id)) by.set(n.task_id, []); by.get(n.task_id).push({by: n.by_name, at: n.at, text: n.text}); }
@@ -452,7 +493,10 @@ function makeWorker(opts = {}) {
     ]);
     const c = counts.results[0] || {};
     const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
-    const list = await withNotes(DB, [...liveRows, ...doneRows], me);
+    const mine = c.mine > liveRows.filter((t) => t.assigned_email === me.email).length
+      ? await all(DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} AND assigned_email = ? ORDER BY updated DESC`).bind(me.email)) : [];
+    const ids = new Set(liveRows.map((t) => t.id));
+    const list = await withNotes(DB, [...liveRows, ...mine.filter((t) => !ids.has(t.id)), ...doneRows], me);
     return {tasks: list, me: {name: me.name, role: me.role},
       counts: {open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0},
       more_live: live.results.length > 500, more_done: done.results.length > 100, next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ''};
@@ -541,13 +585,13 @@ function makeWorker(opts = {}) {
           break;
         case 'release':
           r = await DB.prepare(`UPDATE tasks SET assigned_email = NULL, assigned_name = NULL, status = CASE WHEN status = 'in_hand' THEN 'open' ELSE status END, ${set}
-              WHERE id = ? AND status <> 'done' AND assigned_email IS NOT NULL AND (assigned_email = ? OR ? = 1)`).bind(at, me.name, id, me.email, isOwner).run();
+              WHERE id = ? AND status IN ('open','in_hand') AND assigned_email IS NOT NULL AND (assigned_email = ? OR ? = 1)`).bind(at, me.name, id, me.email, isOwner).run();
           break;
         case 'note': {
           const text = String(b.note || '').trim();
           if (!text || text.length > 1000) throw new HttpError(422, 'Write the note (up to 1,000 characters).');
           const [u] = await DB.batch([
-            DB.prepare(`UPDATE tasks SET note = ?, ${set} WHERE id = ?`).bind(text, at, me.name, id),
+            DB.prepare(`UPDATE tasks SET ${set} WHERE id = ?`).bind(at, me.name, id),
             DB.prepare('INSERT INTO task_notes (task_id, by_name, at, text) SELECT id, ?, ?, ? FROM tasks WHERE id = ?').bind(me.name, at, text, id),
           ]);
           r = u;

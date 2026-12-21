@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "about": "How the entry area's forms are drawn: the kinds of entry, their boxes (each box's name is a column of the CSV files, except those under \"virtual\"), the tasks' work lists and the rules for holding an entry. Written by hand; read by the page and by the apply step (tools/entry/entry_apply.py). It holds no data: the words of every list (themes, languages, forms, roles, countries and the rest) are read from atlas/master/lists by the apply step, sent to the Worker with the records, and reach the page from there. \"lists\" below are only the three short lists that are the form's own. A work list's \"show\" names the boxes its tasks open with; a box marked owners_only is shown to and taken from owners only; \"owner_columns\" are columns the Worker gives to owners only.",
  "limits": {
   "text": 600,
@@ -25,7 +25,10 @@
   "land_id",
   "name",
   "shown",
-  "title"
+  "title",
+  "credit",
+  "evidence_url",
+  "credit_of"
  ],
  "hold": {
   "why": "Held for John: the Queue keeps it as \"needs more\" with a note for him, and nothing goes on the beta until he decides.",
@@ -39,8 +42,33 @@
    "community",
    "source_1_quote",
    "source_2_quote",
-   "affiliation_basis"
-  ]
+   "affiliation_basis",
+   "source_3_quote"
+  ],
+  "editor_review": {
+   "correct_filmmaker": [
+    "name",
+    "aliases",
+    "nation",
+    "community",
+    "entity",
+    "affiliation_basis",
+    "lands",
+    "country_codes",
+    "country_basis",
+    "country_source",
+    "source_1_url",
+    "source_1_quote",
+    "source_1_detail"
+   ],
+   "correct_credit": [
+    "credit",
+    "co_directed_with",
+    "film_source",
+    "credit_note"
+   ]
+  },
+  "review_field": "request_review"
  },
  "menu": [
   {
@@ -277,7 +305,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Optional. This suggestion stays off the Atlas until reviewed.",
      "group": "Note for John"
     }
    ],
@@ -507,7 +535,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
     }
    ],
@@ -642,8 +670,15 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
+    },
+    {
+     "name": "request_review",
+     "type": "yes",
+     "label": "Ask John to review before publishing",
+     "group": "Note for John",
+     "virtual": true
     }
    ],
    "file": "proposals",
@@ -793,6 +828,13 @@
      "help": "Kept in the CSV; not shown on the site."
     },
     {
+     "name": "may_be_minor",
+     "type": "yes",
+     "label": "This person may be under 18",
+     "group": "Note for John",
+     "virtual": true
+    },
+    {
      "name": "evidence_url",
      "label": "Page that shows it",
      "type": "url",
@@ -805,8 +847,15 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
+    },
+    {
+     "name": "request_review",
+     "type": "yes",
+     "label": "Ask John to review before publishing",
+     "group": "Note for John",
+     "virtual": true
     }
    ],
    "file": "proposals",
@@ -928,8 +977,15 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
+    },
+    {
+     "name": "request_review",
+     "type": "yes",
+     "label": "Ask John to review before publishing",
+     "group": "Note for John",
+     "virtual": true
     }
    ],
    "file": "proposals",
@@ -960,7 +1016,8 @@
      "label": "Their role on the film",
      "type": "select",
      "list": "credit",
-     "group": "The credit"
+     "group": "The credit",
+     "help": "Choose the role exactly as credited. Ask John to review uncertain credits."
     },
     {
      "name": "credit_note",
@@ -1002,8 +1059,15 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
+    },
+    {
+     "name": "request_review",
+     "type": "yes",
+     "label": "Ask John to review before publishing",
+     "group": "Note for John",
+     "virtual": true
     }
    ],
    "file": "proposals",
@@ -1111,8 +1175,15 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
+    },
+    {
+     "name": "request_review",
+     "type": "yes",
+     "label": "Ask John to review before publishing",
+     "group": "Note for John",
+     "virtual": true
     }
    ],
    "file": "proposals",
@@ -1241,7 +1312,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
     }
    ],
@@ -1354,7 +1425,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
     }
    ]
@@ -1389,7 +1460,7 @@
      "label": "Note for John",
      "type": "textarea",
      "virtual": true,
-     "help": "Optional. A question, or anything he should know.",
+     "help": "Only you and the owners can read this note. A note alone does not pause publication.",
      "group": "Note for John"
     }
    ],
@@ -1424,20 +1495,23 @@
  "task_statuses": {
   "open": "Open",
   "in_hand": "In hand",
-  "sent": "Sent",
+  "sent": "Submitted",
   "done": "Done",
-  "held": "Held for John"
+  "held": "In review"
  },
  "owner_columns": [
   "maker_notes",
   "film_notes",
-  "audit_note"
+  "audit_note",
+  "for_john",
+  "reason"
  ],
  "virtual": [
   "credit_of",
   "for_john",
   "may_be_minor",
-  "reason"
+  "reason",
+  "request_review"
  ],
  "records": {
   "filmmaker": [
@@ -1454,5 +1528,11 @@
   "land": [
    "correct_land"
   ]
+ },
+ "authority_labels": {
+  "A": "their own words or biography",
+  "B": "festival or institution",
+  "C": "press",
+  "D": "database"
  }
 }

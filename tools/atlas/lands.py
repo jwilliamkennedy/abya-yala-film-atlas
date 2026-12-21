@@ -562,7 +562,7 @@ def apply_territories(site_beta, table, globals_=None):
         f = feats.get(i[5:])
         if not f and i.startswith('LAND-ICA-') and r['lat'] and r['lon'] and r['shown'] != 'held':
             # a community point new to the table (13 Dec 2026): it gets its own feature, filled in below
-            lat, lon = json.loads(r['lat']), json.loads(r['lon'])
+            lat, lon = float(r['lat']), float(r['lon'])
             f = {'type': 'Feature', 'id': i[5:], 'properties': {'name': r['name'], 'sourceId': i[5:], 'atlasOwn': True,
                                                                 'lat': lat, 'lon': lon, 'usage': r['kind']},
                  'geometry': {'type': 'Polygon', 'coordinates': [[[lon, round(lat + .02, 6)], [round(lon + .021388, 6), round(lat - .01, 6)],
@@ -600,8 +600,8 @@ def apply_territories(site_beta, table, globals_=None):
                 if (pr.get(key) or '') != r[col]:
                     pr[key] = r[col]; n += 1
             for col in ('lat', 'lon'):
-                if r[col] and pr.get(col) != json.loads(r[col]):
-                    pr[col] = json.loads(r[col]); n += 1
+                if r[col] and pr.get(col) != float(r[col]):
+                    pr[col] = float(r[col]); n += 1
                     # the point's small marker (the atlas's own points have no shape): a triangle around it
                     lat, lon = pr['lat'], pr['lon']
                     f['geometry'] = {'type': 'Polygon', 'coordinates': [[[lon, round(lat + .02, 6)], [round(lon + .021388, 6), round(lat - .01, 6)],

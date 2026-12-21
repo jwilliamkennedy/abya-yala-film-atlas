@@ -342,7 +342,7 @@ ID_STATES = ('active', 'former', 'removed', 'unpublished collaborator', 'unresol
 ID_ALIAS_STATES = ('former', 'confirmed duplicate')
 QID = re.compile(r'Q(\d+)')                                         # Queue row: Q000000
 CLEAR = '[clear]'                                                    # in a correct row: empty this cell
-NO_CLEAR = ('filmmaker_id', 'film_id', 'name', 'title')
+NO_CLEAR = ('filmmaker_id', 'film_id', 'name', 'title', 'credit')
 # Land ids in the lands column ("Name [ID]"): a Native Land Digital feature, a point the atlas added, the atlas's own
 # land names, and community names kept from the October 2026 batches.
 LAND_ID = re.compile(r'LAND-\d+|LAND-ICA-[A-Z0-9-]+|NAME-\d{3}|SA50-COMMUNITY-[0-9a-f]+|SAB2-COMMUNITY-[0-9a-f]+|REFERENCE-\d{8}-[A-Z0-9-]+')

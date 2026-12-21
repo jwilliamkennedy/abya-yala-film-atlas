@@ -1,4 +1,4 @@
-"""Write the entry area's entries into the Queue as accepted rows, and send the owner's push requests on to the site.
+"""Write the entry area's entries into the Queue for merge or review, and send the owner's push requests on to the site.
 
 usage:
   python3 entry_apply.py entries --repo <research repository> --tools <site repository>/tools --schema <schema.json>
@@ -13,20 +13,20 @@ GitHub Actions OIDC token (ACTIONS_ID_TOKEN_REQUEST_URL / _TOKEN; audience = the
 
 entries  For each pending entry, in the order entered:
            1. the rules of the forms (schema.json, with the lists read from atlas/master/lists): this step is the judge of
-            an entry, the Worker only stores it; and the owner-only kinds and boxes by role;
+            an entry, the Worker also enforces editor permissions; and the owner-only kinds and boxes by role;
            2. the record it aims at is on the atlas; a new filmmaker's name or alias is not already published; a new
               film is not already on that filmmaker; an editor's new land link must be named by the row's own words
               (tools/atlas/lands.py: such links are never accepted without a second reader);
            3. its Queue row(s) are appended to atlas/queue/proposals*.csv in the Queue's own 69 columns, with
-              queue_status "accepted", proposed_by = the entrant's name and a review_note that records who entered and
-              accepted it ("Accepted on entry ... [entry <id>]");
+              queue_status "accepted", "new" or "needs more", proposed_by = the entrant's name and a review_note
+              that records the decision and the entry ID;
            4. the repository's own check (tools/atlas/check.py) must report no error it did not report before; then the
               merge (tools/atlas/merge.py) and the master check are tried on a throwaway copy of atlas/, so an entry can
               never stop the publish run for everyone.
          An entry refused at any step leaves no byte behind; its reason goes back through /result. The accepted rows
          are committed in one commit as John Kennedy (author and committer, his address read from this repository's
          history, as AGENTS.md says) and pushed; then each entry's result is sent. An entry already written (its
-         "[entry <id>]" mark is in the Queue or its history) is reported as applied and not written twice.
+         "[entry <id>]" mark is in the Queue or its history) keeps its decision and is not written twice.
 records  Sends the Worker the work lists and the records as the master CSVs hold them now (only the parts that
          changed). The entry area's record sheets are read from these rows, so what a person sees is the CSV, plus
          whatever has been saved in the entry area since. Run at the start of "entries", and again after the publish
@@ -39,7 +39,7 @@ import argparse, csv, datetime, io, json, os, re, shutil, subprocess, sys, tempf
 import urllib.error, urllib.parse, urllib.request
 
 csv.field_size_limit(10 ** 8)
-DIRECTING = None  # filled from schema lists
+ENTRY_MARK = re.compile(r'\[entry (S\d{14}-[0-9a-f]{6,})\]')
 
 # ------------------------------------------------------------------ the Worker
 def oidc_token(audience):
@@ -142,8 +142,15 @@ def validate(schema, e):
         elif ty == 'textarea':
             if len(value) > lim['textarea']: errors.append(f'{lab}: too long.')
         elif ty in ('url', 'year', 'minutes', 'detail', 'filmmaker_id', 'coordinate', 'land_new_id'):
-            if not rx(ty).search(value) or (ty == 'coordinate' and abs(float(value)) > 180):
+            if not rx(ty).fullmatch(value):
                 errors.append(f'{lab}: not in the right form.')
+                continue
+            if ty == 'coordinate':
+                if abs(float(value)) > (90 if f['name'] == 'lat' else 180):
+                    errors.append(f'{lab}: outside the permitted range.')
+                    continue
+                from decimal import Decimal
+                value = format(Decimal(value), 'f')
         elif ty == 'yes':
             if value != 'yes': errors.append(f'{lab}: tick it or leave it.')
         elif ty == 'filmmaker_ids':
@@ -174,10 +181,9 @@ def validate(schema, e):
             errors.append(f'{lab}: needed with what you entered.')
         if f.get('within') and has(f['name']) and has(f['within']) and fields[f['name']] not in split_list(fields[f['within']]):
             errors.append(f'{lab}: must be one of the themes chosen.')
-    if kind['correction'] and not any(n != 'evidence_url' for n in fields):
+    if kind['correction'] and not any(n not in ('evidence_url', 'credit_of', 'request_review') for n in fields):
         errors.append('Nothing was changed.')
-    if fields.get('lat') not in (None, CLEAR) and abs(float(fields['lat'])) > 90:
-        errors.append('Latitude: between -90 and 90.')
+
     if e.get('kind') == 'remove' and rx('filmmaker_id').search(target) and fields.get('credit_of'):
         errors.append('Whose credit: only for a film.')
     if len(str(e.get('note') or '')) > lim['note']:
@@ -280,12 +286,57 @@ class Atlas:
                 with open(os.path.join(h, f), encoding='utf-8', newline='') as fh:
                     for r in csv.DictReader(fh):
                         if (r.get('name') or '').strip():
-                            self.removed.add(S.fold(r['name']))
+                            self.removed.update(S.fold(n) for n in [r['name'], *re.split(r'[;|]', r.get('aliases') or '')] if n.strip())
         self.names = {}
         for mid, r in self.makers.items():
             for n in [r['name']] + re.split(r'[;|]', r.get('aliases') or ''):
                 if n.strip():
                     self.names[S.fold(n)] = mid
+
+        # Read the film table once. Reconstructed credit rows may contain per-credit exceptions.
+        self.films = {}
+        if S.master_layout(self.atlas) == 'split':
+            root = os.path.join(self.atlas, 'master')
+            for f in S.table_files(root, 'films'):
+                for row in self.io.read(os.path.join(root, f)):
+                    self.films[row['film_id']] = row
+        else:
+            for row in S.master_film_rows(self.atlas):
+                if row.get('film_id'):
+                    self.films.setdefault(row['film_id'], row)
+        self.outcomes = {}
+        self.reserved = {}
+        # Index existing work once, including rows committed before a lost acknowledgement.
+        files = [os.path.join(d, f) for d, f in S.queue_files(self.atlas)]
+        files += [self.LANDS.proposals_path(self.atlas)] + self.LANDS.history_paths(self.atlas)
+        for path in files:
+            if not os.path.isfile(path):
+                continue
+            with open(path, encoding='utf-8-sig', newline='') as fh:
+                for row in csv.DictReader(fh):
+                    status = row.get('queue_status') or row.get('land_status')
+                    marks = ENTRY_MARK.findall(row.get('review_note') or '')
+                    if marks:
+                        self.outcomes[marks[-1]] = status
+                    if status == 'accepted':
+                        self.reserved.update(self.keys(row))
+
+    def keys(self, row):
+        action = row.get('queue_action') or row.get('land_action')
+        target = self.resolve(row.get('queue_target') or row.get('land_id') or '')
+        if action == 'add filmmaker':
+            return {('person', self.S.fold(name)): True for name in
+                    [row['name'], *re.split(r'[;|]', row.get('aliases') or '')] if self.S.fold(name)}
+        if action == 'add film':
+            return {('film', target or row.get('filmmaker_id'), self.S.fold(row['title'])): True}
+        if action in ('correct', 'correct land'):
+            if action == 'correct land':
+                cols = self.LANDS.EDITABLE
+            else:
+                cols = self.S.MAKER_COLS if target in self.makers else self.S.FILM_FACT_COLS + self.S.CREDIT_COLS
+            return {(target, row.get('filmmaker_id') if col in self.S.CREDIT_COLS else '', col): row[col]
+                    for col in cols if col not in ('filmmaker_id', 'film_id') and row.get(col)}
+        return {}
 
     def queue_file(self, base, name):
         """The open Queue file of its kind (proposals or leads) whose name range takes this name."""
@@ -324,18 +375,6 @@ class Atlas:
                 return False, '\n'.join(l for l in c.stdout.splitlines() if l.startswith('ERROR'))[-1500:]
         return True, ''
 
-    def written(self, sid):
-        mark = f'[entry {sid}]'
-        for d in ('queue', 'history'):
-            p = os.path.join(self.atlas, d)
-            for f in os.listdir(p) if os.path.isdir(p) else []:
-                if f.endswith('.csv'):
-                    with open(os.path.join(p, f), encoding='utf-8') as fh:
-                        if mark in fh.read():
-                            return True
-        return False
-
-
 def append_rows(path, rows, cols):
     """Append rows with csv.DictWriter, leaving every existing byte as it is, then prove the file still parses and every
     earlier record is unchanged (atlas/queue/README.md, "Mandatory CSV syntax and integrity checks")."""
@@ -372,10 +411,19 @@ def build_rows(A, schema, e, fields, today):
     note = str(e.get('note') or '').strip()
     for_john = (fields.get('for_john') or '').strip()
     target = (res(e.get('target') or '') if kind['target'] != 'land' else e.get('target')) if e.get('target') else ''
-    held = hold_reasons(schema, fields) if e['kind'] in ('lead', 'add_filmmaker', 'correct_filmmaker') else []
-    if e['kind'] in ('lead', 'add_filmmaker') and S.fold(fields.get('name') or '') in A.removed and S.fold(fields['name']) not in A.names:
+    held = hold_reasons(schema, fields)
+    H = schema['hold']
+    if fields.get(H['review_field']) == 'yes':
+        held.append('the researcher requested review')
+    if role != 'owner':
+        if any(n in fields for n in H['editor_review'].get(e['kind'], [])):
+            held.append('an identity, territorial or credit change needs independent review')
+        if schema['clear'] in fields.values():
+            held.append('clearing established information needs independent review')
+    names = {S.fold(n) for n in [fields.get('name', ''), *re.split(r'[;|]', fields.get('aliases') or '')] if n.strip()}
+    if e['kind'] in ('lead', 'add_filmmaker', 'correct_filmmaker') and (names & A.removed) - A.names.keys():
         held.append(REMOVED_REASON)
-    if kind['correction'] and not [n for n in fields if n not in ('evidence_url', 'for_john')]:
+    if kind['correction'] and not [n for n in fields if n not in ('evidence_url', 'for_john', 'request_review', 'credit_of', 'may_be_minor')]:
         held.append('it asks a question and changes nothing')
     status = 'needs more' if held else kind['status']
     mark = f'[entry {sid}]'
@@ -403,7 +451,7 @@ def build_rows(A, schema, e, fields, today):
             raise ValueError(f'{A.makers[mid]["name"]} is already on the atlas ({mid}).')
         return [{**base, **cols, 'queue_target': '', 'filmmaker_id': '', 'film_id': ''}], held
     if e['kind'] == 'add_filmmaker':
-        dup = {S.fold(n) for n in [fields['name']] + split_list(fields.get('aliases'))} & set(A.names)
+        dup = names & set(A.names)
         if dup:
             mid = A.names[sorted(dup)[0]]
             raise ValueError(f'A filmmaker of this name is already on the atlas ({A.makers[mid]["name"]}, {mid}): '
@@ -468,19 +516,7 @@ def build_worklists(A, schema):
     import hashlib
     on_map = set(A.S.ON_MAP)
     makers = {i: r for i, r in A.makers.items() if r.get('status') in on_map}
-    films = {}
-    master = os.path.join(A.atlas, 'master')
-    if A.S.master_layout(A.atlas) == 'split':           # the films table: one row per film
-        for f in sorted(os.listdir(master)):
-            if re.match(r'^films(-[a-z]{1,2}-[a-z]{1,2})?\.csv$', f):
-                with open(os.path.join(master, f), encoding='utf-8', newline='') as fh:
-                    for r in csv.DictReader(fh):
-                        films[r['film_id']] = r
-    else:
-        for r in A.S.master_film_rows(A.atlas):
-            if r.get('film_id'):
-                films.setdefault(r['film_id'], r)
-    films = {i: r for i, r in films.items() if any(m in makers for m in A.credits.get(i, []))}
+    films = {i: r for i, r in A.films.items() if any(m in makers for m in A.credits.get(i, []))}
     def sources(r):                                      # the three source columns (more_sources not counted)
         return sum(1 for i in (1, 2, 3) if (r.get(f'source_{i}_url') or '').strip())
     lists = {}
@@ -505,7 +541,7 @@ def build_worklists(A, schema):
     meta = {'built': datetime.date.today().isoformat(), 'totals': {'film': len(films), 'filmmaker': len(makers)},
             'counts': {k: len(v) for k, v in lists.items()},
             # what each list is, for the Worker (which holds no description of the data of its own)
-            'defs': [{'key': w['key'], 'kind': w['kind'], 'of': w['of'], 'task': w['task']} for w in schema.get('worklists', [])]}
+            'defs': [{'key': w['key'], 'kind': w['kind'], 'of': w['of'], 'task': w['task'], 'field': w['field']} for w in schema.get('worklists', [])]}
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     hashes = {k: h(v) for k, v in lists.items()}
     hashes['meta'] = h({k: v for k, v in meta.items() if k != 'built'})
@@ -539,31 +575,36 @@ def build_records(A, schema):
     slim = lambda r, cols: {c: r[c] for c in cols if (r.get(c) or '').strip()}
     shards = {}
     credit_rows = [r for r in S.master_film_rows(A.atlas) if r.get('film_id') and r['filmmaker_id'] in makers]
-    by_maker, by_film, facts = {}, {}, {}
+    by_maker, by_film = {}, {}
     for r in credit_rows:
         by_maker.setdefault(r['filmmaker_id'], []).append([r['film_id'], r.get('title') or '', r.get('year') or '', r.get('credit') or ''])
         c = slim(r, ['filmmaker_id'] + [x for x in S.CREDIT_COLS if x != 'film_id'])
         c['name'] = makers[r['filmmaker_id']].get('name') or ''
         by_film.setdefault(r['film_id'], []).append(c)
-        facts.setdefault(r['film_id'], slim(r, ['film_id'] + S.FILM_FACT_COLS))
     for i, r in makers.items():
         shards.setdefault(f'm:{num(i) // 100:02d}', {})[i] = {'row': slim(r, S.MAKER_COLS), 'films': by_maker.get(i, [])}
-    for i, row in facts.items():
+    for i in by_film:
+        row = slim(A.films[i], ['film_id'] + S.FILM_FACT_COLS)
         shards.setdefault(f'f:{num(i) // 100:02d}', {})[i] = {'row': row, 'credits': by_film[i]}
     lands = A.LANDS.read(A.atlas)
     for i, r in (lands.items() if isinstance(lands, dict) else ((x['land_id'], x) for x in lands)):
         shards.setdefault(f'l:{sum(map(ord, i)) % 12}', {})[i] = {'row': slim(r, A.LANDS.COLS)}
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'counts': {'filmmaker': len(makers), 'film': len(facts), 'land': sum(len(v) for k, v in shards.items() if k[0] == 'l')},
+            'counts': {'filmmaker': len(makers), 'film': len(by_film), 'land': sum(len(v) for k, v in shards.items() if k[0] == 'l')},
             'lists': schema.get('csv_lists') or csv_lists(A.atlas), 'owner_columns': schema.get('owner_columns', [])}
+    meta['editor_fields'] = {k: [f['name'] for f in v['fields'] if not f.get('owners_only')]
+                             for k, v in schema['kinds'].items() if not v['owners_only']}
+    # IDs and decisions only. Never send private Queue notes, names or reasons.
+    meta['decisions'] = {sid: status for sid, status in A.outcomes.items() if status in ('merged', 'rejected')}
     return {'meta': meta, 'shards': shards, 'hashes': {k: h(v) for k, v in shards.items()}}
 
 
 def send_records(base, rec):
     """Send the parts whose hash differs from the one the Worker holds, a few at a time, then the list of every part's
     name (the Worker drops any it holds that is not on it), the time the CSVs were read, and with them the lists."""
-    have = api(base, 'GET', '/records/hash').get('hashes', {})
+    inventory = api(base, 'GET', '/records/hash')
+    have = inventory.get('hashes', {})
     changed = [k for k in sorted(rec['shards']) if have.get(f'rec:{k}') != rec['hashes'][k]]
     batch, size = [], 0
     def flush():
@@ -577,7 +618,9 @@ def send_records(base, rec):
             flush()
         batch.append(k); size += n
     flush()
-    api(base, 'PUT', '/records', {'meta': rec['meta'], 'keep': sorted(rec['shards'])})
+    decisions = rec['meta'].get('decisions', {})
+    meta = dict(rec['meta'], decisions={i: decisions[i] for i in inventory.get('waiting', []) if i in decisions})
+    api(base, 'PUT', '/records', {'meta': meta, 'keep': sorted(rec['shards'])})
     return len(changed)
 
 
@@ -618,7 +661,12 @@ def step_entries(a):
     print(f'worklists ({sent} sent): ' + ', '.join(f'{k} {n}' for k, n in wl['meta']['counts'].items()))
     rec = build_records(A, schema)
     print(f'records ({send_records(a.api, rec)} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
+    awaiting = sum(status == 'accepted' for status in A.outcomes.values())
+    state['needs_publish'] = bool(awaiting)
     if not entries:
+        if awaiting and os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                print('applied=' + str(awaiting), file=fh)
         json.dump(state, open(a.state, 'w'))
         print('entries: none pending')
         return
@@ -634,7 +682,7 @@ def step_entries(a):
     written, refused = [], {}          # written: [(entry, path, bytes before)]
     for e in entries:
         sid = e['id']
-        if A.written(sid):
+        if sid in A.outcomes:
             state['outcome'][sid] = 'already'
             continue
         errs, fields = validate(schema, e)
@@ -656,12 +704,18 @@ def step_entries(a):
         else:
             path = A.queue_file(kind['file'], rows[0].get('name') or (A.makers.get(rows[0].get('filmmaker_id'), {}).get('name')))
             cols = A.S.QCOLS
+        keys = {k: v for row in rows if (row.get('queue_status') or row.get('land_status')) == 'accepted'
+                for k, v in A.keys(row).items()}
+        if any(k in A.reserved and (k[0] in ('person', 'film') or A.reserved[k] != v) for k, v in keys.items()):
+            refused[sid] = 'Another submission already adds this record or changes the same field. Check the record before resubmitting.'
+            continue
         before = append_rows(path, rows, cols)
         new = A.check_errors() - baseline
         if new:
             open(path, 'w', encoding='utf-8', newline='').write(before)
             refused[sid] = 'Not written: the Queue check refused it: ' + ' | '.join(sorted(new))
             continue
+        A.reserved.update(keys)
         written.append((e, path, before, rows, lp + [f'HELD:{h}' for h in held]))
     if written:
         ok, msg = A.trial_merge()
@@ -708,12 +762,21 @@ def step_entries(a):
     for e in entries:
         sid = e['id']
         if state['outcome'].get(sid) == 'already':
-            report(a.api, sid, 'applied', 'Already in the Queue.', '')
+            status = A.outcomes[sid]
+            if status == 'needs more':
+                state['outcome'][sid] = 'held'
+                report(a.api, sid, 'held', schema['hold']['why'])
+            elif status == 'rejected':
+                state['outcome'][sid] = 'refused'
+                report(a.api, sid, 'refused', 'The reviewer declined this submission.')
+            else:
+                report(a.api, sid, 'applied', 'Already in the Queue.' if status != 'new' else 'Saved as a suggestion for review.')
         elif sid in refused:
             state['outcome'][sid] = 'refused'
             report(a.api, sid, 'refused', refused[sid])
+    applied = awaiting + (n_acc if written else 0)
+    state['needs_publish'] = bool(applied)
     json.dump(state, open(a.state, 'w'))
-    applied = sum(1 for v in state['outcome'].values() if v == 'applied')
     held = sum(1 for v in state['outcome'].values() if v == 'held')
     print(f'entries: {applied} applied, {held} held for John, {len(refused)} refused')
     if os.environ.get('GITHUB_OUTPUT'):
@@ -741,7 +804,7 @@ def step_push(a):
     if unsettled:
         print('push: held; entries of this pull are not settled yet: ' + ', '.join(unsettled))
         return
-    applied = any(o == 'applied' for o in state.get('outcome', {}).values())
+    applied = state.get('needs_publish', any(o == 'applied' for o in state.get('outcome', {}).values()))
     if applied and a.publish != 'ok':
         for p in pushes:
             report(a.api, p['id'], 'refused', 'Nothing was sent: the beta did not finish updating with the entries of '

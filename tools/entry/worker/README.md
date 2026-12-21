@@ -14,6 +14,22 @@ description of the atlas's data: the lists, the records and the work lists' defi
    `GITHUB_REPOSITORY_ALLOWED`, and if wanted `GITHUB_REPOSITORY_ID`.
 5. The Worker's address is `api` in `beta/entry/config.js` and the research repository's variable `ENTRY_API`.
 
+## Updating an existing entry area
+
+1. Check that the site repository has the matching beta forms and apply script. Deploy the updated
+   `worker.js` to the existing Worker. Preserve the D1 binding, configuration and secrets. No migration is required.
+2. Run **Entry area** on the research repository's main branch. This normal run also processes pending submissions.
+   Until it refreshes the role permissions, student saves return a temporary error. The following run will retry a missed sync.
+3. Confirm an editor can see their own assignments, open one record and see no other editor's pending changes.
+   Private review notes belong in the form. Notes on the shared task board are visible to the team.
+4. Test locally from the site repository root with `node --test tools/entry/tests/worker.test.mjs` and
+   `python3 tools/entry/tests/integrity_test.py`. The latter uses temporary CSV files and the real Queue check and merge.
+
+A submission reserves the task only when it addresses the assigned field. Accepted Queue rows stay submitted
+until the merge appears in history and the gap disappears from the refreshed work list. Held rows wait for review.
+Declined entries and unresolved gaps return to the assignee. Only the account configured in `OWNER_EMAIL` can
+request publication to the main site through the entry area.
+
 ## Or with wrangler
 
 `wrangler d1 create atlas-entry` (put the id in `wrangler.toml`, a copy of `wrangler.example.toml`),
@@ -38,10 +54,10 @@ Sign in on the entry page as the owner and add the administrators under Administ
 
 With a Google ID token, listed administrators only: `GET /start` (who you are, the tasks, the counts, the work
 lists and the CSV files' lists in one call: the opening view), `GET /record/<id>` (a filmmaker, film or land as the master CSV files hold it,
-with the entries saved about it since; working notes and lands to owners only), `GET /me`, `POST /submissions`, `GET /submissions` (`?all=1`
+with the editor's own changes or all changes for owners. Working notes and lands are restricted to owners), `GET /me`, `POST /submissions`, `GET /submissions` (`?all=1`
 owners), `GET /worklists` (counts), `GET /tasks` (counts; live tasks, up to 500; done tasks newest 100, `?before=` for
 older), `POST /tasks`, `PATCH /tasks/<id>` (`take`, `release`, `note`, `done`, `assign`), `POST /tasks/take`
-(`{list, count}`), and for owners `GET|PUT /admins`, `GET|POST /push`. With a GitHub Actions OIDC token from the
+(`{list, count}`), and for owners `GET|PUT /admins`. The designated owner has `GET|POST /push`. With a GitHub Actions OIDC token from the
 research repository's `entry-apply.yml` on `main` only: `GET /pending`, `POST /result`, `GET /worklists/hash`,
 `PUT /worklists`, `GET /records/hash`, `PUT /records` (the master's rows in small parts, see `build_records` in
 `entry_apply.py`). Names are shown, never addresses, except to owners (`/admins`, `?all=1`, `/push`).

@@ -75,7 +75,7 @@ try:
         # the sign-in view
         ctx, pg, errs, off = page_for(b, 8790, 1440, 900)
         pg.goto(U); pg.wait_for_selector('#fake-google')
-        check('sign-in: "For administrators", the title, one sentence, the button, the small line', pg.inner_text('#signin .eyebrow').lower() == 'for administrators'
+        check('sign-in: "For student researchers and administrators", the title, one sentence, the button, the small line', pg.inner_text('#signin .eyebrow').lower() == 'for student researchers and administrators'
               and pg.inner_text('#signin h1') == 'Entry area' and 'never sees a password' in pg.inner_text('#signin .fine'))
         check("the top bar is the site's own, with no page marked as the current one", pg.eval_on_selector('#atlas-rail', "n=>n.parentElement===document.body && !n.querySelector('[aria-current]') && !!n.querySelector('.mast-title')"))
         check('nothing on the page reads "null" or "undefined"', not re.search(r'\bnull\b|\bundefined\b', pg.inner_text('body')))
@@ -98,6 +98,7 @@ try:
         hs = pg.eval_on_selector_all('#task-table tbody tr.task', 'rs=>rs.map(r=>Math.round(r.getBoundingClientRect().height))')
         check('every task is one line at laptop width', hs and max(hs) <= 52, hs)
         pg.wait_for_selector('#work-lists li button')
+        check('a student can take just one task', pg.locator('button[aria-label="Take 1: Films with no language"]').count() == 1)
         pg.click('button[aria-label="Take 10: Films with no language"]')
         pg.wait_for_function("document.querySelectorAll('#task-table tbody tr.task').length >= 10 && document.querySelector('#task-filter [data-view=mine]').getAttribute('aria-pressed') === 'true'")
         mine = pg.eval_on_selector_all('#task-table tbody tr.task', "rs=>rs.filter(r=>r.cells[1].textContent.startsWith('Add the languages')).length")
@@ -142,7 +143,7 @@ try:
         url1 = pg.url
         check('a task opens its record with Languages in focus', foc == 'languages' and '#records/FILM-' in url1 and url1.endswith('/correct_film/film_no_language'), (foc, url1))
         boxes = pg.eval_on_selector_all('#form-fields .field', 'x=>x.map(f=>f.dataset.field)')
-        check('only the task\'s own boxes are shown, with one note box', boxes == ['languages', 'language_source', 'language_note', 'for_john'], boxes)
+        check('only the task\'s own boxes are shown, with one note box', boxes == ['languages', 'language_source', 'language_note', 'for_john', 'request_review'], boxes)
         check('the task and the film head the form, with the pages the Atlas already has', pg.inner_text('#record .eyebrow').lower() == 'task · add the languages'
               and 'Pages the Atlas already has' in pg.inner_text('#record') and pg.locator('.known-pages a[target=_blank]').count() >= 1)
         az = pg.eval_on_selector_all('[data-field=languages] .checks label', """x=>{const f=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
@@ -157,8 +158,8 @@ try:
         pg.wait_for_selector('#entry-form [data-field=languages] input[type=checkbox]')
         check('saving a task goes straight on to the next one in hand', pg.url.endswith('/correct_film/film_no_language') and pg.url != url1 and pg.inner_text('#flash').startswith('Saved'), pg.url)
         pg.click('#record .back button'); pg.wait_for_selector('#view-tasks:not([hidden])')
-        pg.wait_for_function("[...document.querySelectorAll('#task-table tbody tr.task')].some(r=>r.cells[3].textContent==='Sent')")
-        check('the task moves to Sent when its entry is saved', True)
+        pg.wait_for_function("[...document.querySelectorAll('#task-table tbody tr.task')].some(r=>r.cells[3].textContent==='Submitted')")
+        check('the task moves to Submitted when its entry is saved', True)
         sent = pg.evaluate("(async()=>{const t=JSON.parse(sessionStorage.getItem('atlas-entry')).token;const r=await (await fetch('/api/submissions',{headers:{Authorization:'Bearer '+t}})).json();return r.submissions[0].fields})()")
         check('the entry carries its source: the page given for the languages', sent.get('evidence_url') == 'https://example.org/credits' and sent.get('languages') == 'English', sent)
 
@@ -187,9 +188,9 @@ try:
         pg.fill('#f-evidence_url', 'https://example.org/fire-song')
         pg.click('#send')
         pg.wait_for_selector('.saved-note')
-        check('saving says what happens next, with a way to Entries', pg.inner_text('#flash').startswith('Saved: Fire Song') and 'CSV files' in pg.inner_text('#flash') and pg.locator('#flash button', has_text='Entries').count() == 1, pg.inner_text('#flash'))
+        check('saving says what happens next, with a way to Entries', pg.inner_text('#flash').startswith('Saved: Fire Song') and 'Waiting for checks' in pg.inner_text('#flash') and pg.locator('#flash button', has_text='Entries').count() == 1, pg.inner_text('#flash'))
         check('the saved value stays in its box, marked as on its way, with what the CSV still reads', pg.input_value('#f-year') == '2016'
-              and 'The CSV files still read: 2015' in pg.inner_text('[data-field=year] .saved-mark'), pg.inner_text('[data-field=year]'))
+              and 'Current Atlas value: 2015' in pg.inner_text('[data-field=year] .saved-mark'), pg.inner_text('[data-field=year]'))
         check('the record lists what was saved, by whom', 'Year: 2016' in pg.inner_text('.changes') and 'Ana Student' in pg.inner_text('.changes'))
         pg.screenshot(path=os.path.join(SHOTS, 'record-film-saved.png'))
         # a reload keeps the sign-in, the place and the saved value
@@ -202,6 +203,11 @@ try:
         pg.fill('#f-evidence_url', 'https://example.org/fire-song'); pg.click('#send')
         check('with nothing changed there is nothing to save', 'Nothing was changed' in pg.inner_text('#form-errors'))
         # the credits part fills from the credit row
+        pg.once('dialog', lambda dialog: dialog.dismiss())
+        pg.click('.seg.sections button:has-text("Credits")')
+        pg.wait_for_function("!location.hash.endsWith('/correct_credit')")
+        check('staying on the form preserves an unsaved source', pg.input_value('#f-evidence_url') == 'https://example.org/fire-song')
+        pg.once('dialog', lambda dialog: dialog.accept())
         pg.click('.seg.sections button:has-text("Credits")')
         pg.wait_for_function("document.querySelector('#f-credit') && document.querySelector('#f-credit').value === 'Director'")
         check("Credits: the filmmaker's credit row fills the boxes", pg.input_value('#f-credit_of') == 'DIR-0058' and pg.input_value('#f-film_source').startswith('http'))
@@ -239,10 +245,10 @@ try:
         check("the Worker refuses an editor's push (403)", st == 403, st)
         ctx.close()
 
-        # another editor opens the same film: the first editor's saved change is there
+        # another editor opens the same film: only the master value is there
         ctx, pg, errs, off = page_for(b, 8790, 1440, 900, 'student.two@example.org')
         sign_in(pg, U + '#records/FILM-0061', '#f-year')
-        check("someone else's saved change shows for everyone, under their name", pg.input_value('#f-year') == '2016' and 'Saved by Ana Student' in pg.inner_text('[data-field=year] .saved-mark'))
+        check("an editor sees only their own pending changes", pg.input_value('#f-year') == '2015' and pg.locator('[data-field=year] .saved-mark').count() == 0 and 'Ana Student' not in pg.inner_text('#record'))
         ctx.close()
 
         # a student adds by suggesting: one short form; a duplicate and a hold are seen before saving
@@ -262,6 +268,7 @@ try:
         check('a duplicate is visible before saving', 'Already on the atlas: Adam Garnet Jones' in pg.inner_text('.field[data-field=name]'))
         pg.check('#f-may_be_minor')
         check('a possible minor shows the held-for-John notice', 'held for John' in pg.inner_text('#hold-notice'))
+        pg.once('dialog', lambda dialog: dialog.accept())
         pg.goto(U + '#add/add_filmmaker'); pg.wait_for_selector('#f-name')
         check('the address of an owner\'s form gives a student the first form they may use', pg.locator('#f-entity').count() == 0 and pg.locator('#f-source_1_quote').count() == 0)
         pg.click('#kind-choice button:has-text("A film for a filmmaker")')
@@ -269,7 +276,7 @@ try:
         pg.wait_for_selector('#f-film_source')
         check('adding a film opens on the filmmaker\'s own sheet, with their films named', '#records/DIR-0058/add_film' in pg.url and 'Fire Song' in pg.inner_text('[data-field=title]'))
         vis = pg.eval_on_selector_all('#form-fields .field', "x=>x.filter(f=>!f.closest('details:not([open])')).map(f=>f.dataset.field)")
-        check('a new film shows the boxes that are needed; the rest are folded under one line', vis == ['title', 'credit', 'film_source', 'for_john'] and pg.locator('details.more').count() >= 1, vis)
+        check('a new film shows the boxes that are needed; the rest are folded under one line', vis == ['title', 'credit', 'film_source', 'for_john', 'request_review'] and pg.locator('details.more').count() >= 1, vis)
         ctx.close()
 
         # an owner: the fuller menu, notes, taking off, lands, the push
@@ -283,6 +290,7 @@ try:
         check('an owner adds a filmmaker; descent wording shows the held-for-John notice', 'held for John' in pg.inner_text('#hold-notice'))
         ents = pg.eval_on_selector_all('#f-entity option', 'x=>x.map(o=>o.value).filter(Boolean)')
         check('the menus hold the words of the CSV lists', ents == ['Person', 'Collective', 'Collaborator (Non-Indigenous)'], ents)
+        pg.once('dialog', lambda dialog: dialog.accept())
         pg.goto(U + '#records/DIR-0058'); pg.wait_for_selector('#f-maker_notes')
         parts = pg.eval_on_selector_all('.seg.sections button', 'x=>x.map(b=>b.textContent.replace(/\\d+/, "n"))')
         check("an owner's filmmaker sheet: the working note, and Take off", parts == ['Filmmaker', 'Films (n)', 'Add a film', 'Take off'], parts)

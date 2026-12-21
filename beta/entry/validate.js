@@ -1,5 +1,4 @@
-// Checks one entry against schema.json. Shared by the page (before sending) and the Worker (on receipt), so the two
-// cannot disagree; the apply step repeats the same rules in Python and then runs the atlas's own Queue check.
+// Check the form locally. The Worker enforces roles. Python validates again before the Queue check.
 // validateEntry(schema, body, role) -> {ok, errors: [plain sentences], entry: {kind, target, fields, note}}
 
 const TOP_KEYS = ['kind', 'target', 'fields', 'note'];
@@ -134,7 +133,7 @@ export function validateEntry(schema, body, role) {
       fail(`${labelOf(f)}: must be one of the themes chosen.`);
     }
   }
-  if (kind.correction && !Object.keys(fields).some((n) => n !== 'evidence_url')) fail('Nothing was changed.');
+  if (kind.correction && !Object.keys(fields).some((n) => !['credit_of', 'request_review', 'evidence_url'].includes(n))) fail('Nothing was changed.');
   if (fields.lat !== undefined && fields.lat !== CLEAR && Math.abs(Number(fields.lat)) > 90) fail('Latitude: between -90 and 90.');
   if (body.kind === 'remove' && re('filmmaker_id').test(target) && fields.credit_of) {
     fail('Whose credit: only for a film.');
@@ -147,8 +146,15 @@ export function validateEntry(schema, body, role) {
 
 // Why an entry would be held for John rather than accepted (shown by the page before sending; the apply step decides,
 // and also holds an entry about someone once taken off the atlas).
-export function holdReasons(schema, entry) {
+export function holdReasons(schema, entry, role) {
   const H = schema.hold, f = entry.fields || {}, out = [];
+  if (f[H.review_field] === 'yes') out.push('you requested review');
+  if (role === 'editor') {
+    if ((H.editor_review[entry.kind] || []).some((name) => f[name])) out.push('this change needs independent review');
+    if (Object.values(f).includes(schema.clear)) out.push('you are clearing existing information');
+  }
+  if (schema.kinds[entry.kind]?.correction && f.for_john &&
+      Object.keys(f).every((k) => ['for_john', 'evidence_url', 'request_review', 'credit_of'].includes(k))) out.push('you submitted a question');
   if (f[H.minor_field] === 'yes') out.push('the person may be under 18');
   if (H.bases.includes(f.affiliation_basis)) out.push('the source speaks of heritage or descent');
   else {

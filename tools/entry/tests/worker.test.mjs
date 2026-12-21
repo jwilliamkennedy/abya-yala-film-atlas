@@ -50,7 +50,11 @@ async function call(env, method, path, token, body, origin = 'https://site.examp
   assert.ok(used <= 15, `${method} ${path} made ${used} queries`);
   return {status: res.status, body: await res.json().catch(() => null), headers: res.headers, queries: used};
 }
-async function withAdmins(env) {
+const schema = JSON.parse(readFileSync(new URL('../../../beta/entry/schema.json', import.meta.url), 'utf8'));
+const editor_fields = Object.fromEntries(Object.entries(schema.kinds).filter(([, k]) => !k.owners_only)
+  .map(([k, v]) => [k, v.fields.filter((f) => !f.owners_only).map((f) => f.name)]));
+async function withAdmins(env, ready = true) {
+  if (ready) await env.DB.prepare("INSERT INTO documents(name,body,hash,updated) VALUES ('rec:meta',?,'','')").bind(JSON.stringify({editor_fields})).run();
   await env.DB.exec("INSERT INTO admins (email, name, role) VALUES ('editor@example.org', 'Student Editor', 'editor'), ('owner2@example.org', 'Second Owner', 'owner')");
   return env;
 }
@@ -126,7 +130,8 @@ test('an editor cannot push the beta to the main site, nor see the push', async 
 
 test('an owner can push once; a second push waits until the first is done', async () => {
   const env = await withAdmins(env0());
-  const a = await call(env, 'POST', '/push', await gtok('owner2@example.org'));
+  assert.equal((await call(env, 'POST', '/push', await gtok('owner2@example.org'))).status, 403);
+  const a = await call(env, 'POST', '/push', await gtok('owner@example.org'));
   assert.equal(a.status, 201);
   const b = await call(env, 'POST', '/push', await gtok('owner@example.org'));
   assert.equal(b.status, 409);
@@ -137,18 +142,19 @@ test('an owner can push once; a second push waits until the first is done', asyn
   assert.equal((await call(env, 'POST', '/push', await gtok('owner@example.org'))).status, 201);
 });
 
-test('the Worker stores an entry and its sender\'s role; whether it is allowed is for the apply step', async () => {
+test('the Worker enforces editor permissions before storage', async () => {
   const env = await withAdmins(env0());
-  // an editor's "take off" is stored like any entry, with the role the apply step will refuse it by (apply test, entry 9)
+  // Private actions and fields must never reach the pending queue from an editor.
   const r = await call(env, 'POST', '/submissions', await gtok('editor@example.org'), {kind: 'remove', target: 'DIR-0001', fields: {reason: 'Duplicate record.'}});
-  assert.equal(r.status, 201);
+  assert.equal(r.status, 403);
+  assert.equal((await call(env, 'POST', '/submissions', await gtok('editor@example.org'), {kind: 'correct_filmmaker', target: 'DIR-0058', fields: {maker_notes: 'private'}})).status, 403);
   const p = await call(env, 'GET', '/pending', await ghtok(), null, null);
-  assert.deepEqual([p.body.entries[0].kind, p.body.entries[0].role, p.body.entries[0].entered_by.name], ['remove', 'editor', 'Student Editor']);
+  assert.equal(p.body.entries.length, 0);
   // a list of words arrives as one cell of text, as the CSV files keep it
   const m = await call(env, 'POST', '/submissions', await gtok('editor@example.org'), {kind: 'correct_film', target: 'FILM-0061', fields: {themes: ['Youth', ' Water '], evidence_url: 'https://example.org/a'}});
   assert.equal(m.status, 201);
   const p2 = await call(env, 'GET', '/pending', await ghtok(), null, null);
-  assert.equal(p2.body.entries[1].fields.themes, 'Youth; Water');
+  assert.equal(p2.body.entries[0].fields.themes, 'Youth; Water');
 });
 
 test('what does not have the shape of an entry is refused at once', async () => {
@@ -219,7 +225,7 @@ test('CORS: an origin not listed is refused', async () => {
 });
 
 // ---------------- held entries, work lists and Tasks ----------------
-const DEFS = [{key: 'film_no_language', kind: 'correct_film', of: 'film', task: 'Add the languages'}, {key: 'maker_no_community', kind: 'correct_filmmaker', of: 'filmmaker', task: 'Add their community'}];
+const DEFS = [{key: 'film_no_language', field: 'languages', kind: 'correct_film', of: 'film', task: 'Add the languages'}, {key: 'maker_no_community', field: 'community', kind: 'correct_filmmaker', of: 'filmmaker', task: 'Add their community'}];
 const WL = {meta: {built: '2026-12-20', totals: {film: 5, filmmaker: 1}, counts: {film_no_language: 5, maker_no_community: 1}, defs: DEFS},
   lists: {film_no_language: [['FILM-0001', 'One'], ['FILM-0002', 'Two'], ['FILM-0003', 'Three'], ['FILM-0004', 'Four'], ['FILM-0005', 'Five']],
     maker_no_community: [['DIR-0001', 'A Person']]}, hashes: {film_no_language: 'h1', maker_no_community: 'h2', meta: 'h0'}};
@@ -305,9 +311,14 @@ test('a task follows its entry: Sent, then Done; and back to In hand on a refusa
   await call(env, 'POST', '/result', await ghtok(), {id: s1.body.id, status: 'applied', message: 'Written.', commit: 'abcdef1'}, null);
   await call(env, 'POST', '/result', await ghtok(), {id: s2.body.id, status: 'refused', message: 'Not written: the Queue check refused it.'}, null);
   now1 = await by();
-  assert.equal(now1['FILM-0001'].status, 'done');
+  assert.equal(now1['FILM-0001'].status, 'sent');
+  const refreshed = {...WL, lists: {film_no_language: WL.lists.film_no_language.slice(1)}};
+  await call(env, 'PUT', '/worklists', await ghtok(), refreshed, null);
+  const ack = await call(env, 'PUT', '/records', await ghtok(), {keep: [], meta: {editor_fields, decisions: {[s1.body.id]: 'merged'}}}, null);
+  assert.equal(ack.status, 200);
+  assert.equal((await by())['FILM-0001'].status, 'done');
   assert.equal(now1['FILM-0002'].status, 'in_hand');
-  assert.match(now1['FILM-0002'].reason, /refused/);
+  assert.match(now1['FILM-0002'].reason, /Entries/);
   assert.equal(now1['FILM-0002'].assigned_to.name, 'Student Editor');
   // an entry by someone else for the same record does not move another person's task
   const other = await call(env, 'POST', '/submissions', await gtok('owner2@example.org'), {kind: 'correct_film', target: 'FILM-0002',
@@ -382,17 +393,17 @@ async function withRecords(env, built = '2026-12-21T10:00:00Z') {
   const shards = {...PARTS, [landPart('LAND-35833')]: {'LAND-35833': {row: {land_id: 'LAND-35833', name: 'Cree', kind: 'People'}}}};
   const r1 = await call(env, 'PUT', '/records', await ghtok(), {shards, hashes: Object.fromEntries(Object.keys(shards).map((k) => [k, 'h-' + k]))}, null);
   assert.equal(r1.status, 200);
-  const r2 = await call(env, 'PUT', '/records', await ghtok(), {meta: {built, counts: {filmmaker: 1, film: 1, land: 1}, lists: {theme: ['Youth']}, owner_columns: ['maker_notes', 'film_notes', 'audit_note']}, keep: Object.keys(shards)}, null);
+  const r2 = await call(env, 'PUT', '/records', await ghtok(), {meta: {built, editor_fields, counts: {filmmaker: 1, film: 1, land: 1}, lists: {theme: ['Youth']}, owner_columns: ['maker_notes', 'film_notes', 'audit_note']}, keep: Object.keys(shards)}, null);
   assert.equal(r2.status, 200);
   return env;
 }
 
 test('/start gives the opening view in one call: who, tasks, counts, work lists', async () => {
-  const env = await withAdmins(env0());
+  const env = await withAdmins(env0(), false);
   await call(env, 'POST', '/tasks', await gtok('editor@example.org'), {title: 'Check a line-up'});
   const ed = await call(env, 'GET', '/start', await gtok('editor@example.org'));
   assert.equal(ed.status, 200);
-  assert.deepEqual(ed.body.me, {email: 'editor@example.org', name: 'Student Editor', role: 'editor'});
+  assert.deepEqual(ed.body.me, {email: 'editor@example.org', name: 'Student Editor', role: 'editor', can_push: false});
   assert.equal(ed.body.tasks.length, 1);
   assert.equal(ed.body.counts.open, 1);
   assert.equal(ed.body.admins, undefined, 'an editor is never sent the list of addresses');
@@ -429,7 +440,7 @@ test('records: put by the apply step only; a record is read as the CSV has it', 
 });
 
 test('records: a part left off the keep list is dropped; before any record is stored the page is told so', async () => {
-  const env = await withAdmins(env0());
+  const env = await withAdmins(env0(), false);
   assert.equal((await call(env, 'GET', '/record/FILM-0061', await gtok('editor@example.org'))).status, 503);
   await withRecords(env);
   await call(env, 'PUT', '/records', await ghtok(), {meta: {built: '2026-12-21T11:00:00Z', counts: {}}, keep: ['m:00']}, null);
@@ -449,8 +460,10 @@ test('a saved change shows on the record at once, and until the CSV files have i
   await call(env, 'POST', '/result', await ghtok(), {id: s.body.id, status: 'applied', message: 'Written.'}, null);
   f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
   assert.equal(f.body.changes[0].waiting, true);
-  // the CSV files are read again after the publish run: the change is in them now
-  await call(env, 'PUT', '/records', await ghtok(), {meta: {built: new Date(Date.now() + 5000).toISOString(), counts: {}}, keep: Object.keys(PARTS)}, null);
+  // A newer timestamp alone is not a receipt.
+  await call(env, 'PUT', '/records', await ghtok(), {meta: {editor_fields, built: new Date(Date.now() + 5000).toISOString()}, keep: Object.keys(PARTS)}, null);
+  assert.equal((await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'))).body.changes[0].waiting, true);
+  await call(env, 'PUT', '/records', await ghtok(), {meta: {editor_fields, decisions: {[s.body.id]: 'merged'}, built: new Date(Date.now() + 5000).toISOString(), counts: {}}, keep: Object.keys(PARTS)}, null);
   f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
   assert.equal(f.body.changes[0].waiting, false);
   // a refused entry is not among a record's changes
@@ -498,7 +511,7 @@ test('with the dispatch secret, a saved entry starts the apply step once; the ti
 test('work lists are whatever the apply step defines: an unknown list is refused, a new one works without new code', async () => {
   const env = await withAdmins(env0());
   assert.equal((await call(env, 'POST', '/tasks/take', await gtok('editor@example.org'), {list: 'film_no_language', count: 2})).status, 422, 'before any list is sent');
-  const more = {meta: {built: 'x', totals: {film: 2}, counts: {film_no_poster: 2}, defs: [...DEFS, {key: 'film_no_poster', kind: 'correct_media', of: 'film', task: 'Find its poster'}]},
+  const more = {meta: {built: 'x', totals: {film: 2}, counts: {film_no_poster: 2}, defs: [...DEFS, {key: 'film_no_poster', field: 'image_url', kind: 'correct_media', of: 'film', task: 'Find its poster'}]},
     lists: {film_no_poster: [['FILM-0007', 'Seven'], ['FILM-0008', 'Eight']]}, hashes: {}};
   assert.equal((await call(env, 'PUT', '/worklists', await ghtok(), more, null)).status, 200);
   const t = await call(env, 'POST', '/tasks/take', await gtok('editor@example.org'), {list: 'film_no_poster', count: 2});
@@ -513,7 +526,7 @@ test('work lists are whatever the apply step defines: an unknown list is refused
 });
 
 test('the lists of the CSV files reach the page through /start, with the records', async () => {
-  const env = await withAdmins(env0());
+  const env = await withAdmins(env0(), false);
   assert.equal((await call(env, 'GET', '/start', await gtok('editor@example.org'))).body.lists, null, 'before the first run there are none');
   await call(env, 'PUT', '/records', await ghtok(), {meta: {built: '2026-12-21T10:00:00Z', counts: {film: 1}, lists: {theme: ['Youth', 'Water'], country_name: {CAN: 'Canada'}}, owner_columns: ['maker_notes']}, keep: []}, null);
   const st = await call(env, 'GET', '/start', await gtok('editor@example.org'));
@@ -524,4 +537,62 @@ test('the lists of the CSV files reach the page through /start, with the records
 test('no request in this suite makes more than 15 queries', () => {
   assert.ok(MAX_QUERIES > 0 && MAX_QUERIES <= 15, String(MAX_QUERIES));
   console.log(`# most queries in one request: ${MAX_QUERIES}`);
+});
+
+test('editor history omits private notes and held submissions', async () => {
+  const env = await withRecords(await withAdmins(env0()));
+  const editor = await gtok('editor@example.org'), owner = await gtok('owner@example.org');
+  const note = {kind: 'correct_filmmaker', target: 'DIR-0058', fields: {maker_notes: 'PRIVATE', for_john: 'PRIVATE'}};
+  const saved = await call(env, 'POST', '/submissions', owner, note);
+  for (const status of ['pending', 'held']) {
+    if (status === 'held') await call(env, 'POST', '/result', await ghtok(), {id: saved.body.id, status}, null);
+    const r = await call(env, 'GET', '/record/DIR-0058', editor);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.changes.length, 0);
+    assert.doesNotMatch(JSON.stringify(r.body), /PRIVATE|private note/);
+    assert.equal((await call(env, 'GET', '/record/DIR-0058', owner)).body.changes[0].fields.maker_notes, 'PRIVATE');
+  }
+});
+
+test('only the assigned gap moves, and a rejected hold returns to its researcher', async () => {
+  const env = await withAdmins(env0()), ed = await gtok('editor@example.org'), job = await ghtok();
+  await call(env, 'PUT', '/worklists', job, WL, null);
+  const take = () => call(env, 'POST', '/tasks/take', ed, {list: 'film_no_language', count: 1});
+  const [t] = (await take()).body.tasks;
+  const status = async () => (await call(env, 'GET', '/tasks', ed)).body.tasks.find((x) => x.id === t.id).status;
+  const send = (fields) => call(env, 'POST', '/submissions', ed, {kind:'correct_film', target:t.record.id, fields});
+  assert.equal((await send(filmFix.fields)).body.task_sent, false);
+  assert.equal(await status(), 'in_hand');
+  const id = (await send({languages:'English', language_source:'https://example.org/film'})).body.id;
+  await call(env, 'POST', '/result', job, {id, status:'held'}, null);
+  assert.equal(await status(), 'held');
+  assert.notEqual((await take()).body.tasks[0].record.id, t.record.id);
+  assert.ok((await call(env, 'GET', '/records/hash', job, null, null)).body.waiting.includes(id));
+  await call(env,'PUT','/records',job,{keep:[],meta:{editor_fields,decisions:{[id]:'rejected'}}},null);
+  assert.equal(await status(),'in_hand');
+  const second = (await send({languages:'English', language_source:'https://example.org/film'})).body.id;
+  await call(env, 'POST', '/result', job, {id:second, status:'applied'}, null);
+  await call(env,'PUT','/records',job,{keep:[],meta:{editor_fields,decisions:{[second]:'merged'}}},null);
+  assert.equal(await status(),'in_hand', 'a still-open gap cannot be closed by a receipt alone');
+});
+
+test('all personal assignments survive the 500-task team window', async () => {
+  const env = await withAdmins(env0());
+  await env.DB.exec(`WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n<502)
+    INSERT INTO tasks (id,title,status,assigned_email,created_email,created_name,created,updated,updated_name)
+    SELECT printf('T%05d',n),'Test','in_hand',CASE WHEN n=1 THEN 'editor@example.org' ELSE 'owner@example.org' END,
+    'owner@example.org','Owner','2026',printf('%05d',n),'Owner' FROM seq;`);
+  const t = await call(env,'GET','/tasks',await gtok('editor@example.org'));
+  assert.equal(t.body.tasks.find((x) => x.mine).id,'T00001');
+});
+
+test('a definition stored before field support is requested again on the next sync', async () => {
+  const env = await withAdmins(env0()), job = await ghtok();
+  const legacy = structuredClone(WL);
+  delete legacy.meta.defs[0].field;
+  await call(env, 'PUT', '/worklists', job, legacy, null);
+  const hashes = async () => (await call(env, 'GET', '/worklists/hash', job, null, null)).body.hashes;
+  assert.equal((await hashes())['worklists:meta'], undefined);
+  await call(env, 'PUT', '/worklists', job, WL, null);
+  assert.equal((await hashes())['worklists:meta'], WL.hashes.meta);
 });

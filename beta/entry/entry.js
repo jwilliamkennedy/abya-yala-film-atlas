@@ -3,7 +3,7 @@
 // list, the work lists. schema.json says only how the forms are drawn. A record's sheet is its CSV row with what has
 // been saved in the entry area since laid on top, so a saved change shows at once and stays shown.
 // The public index (../data/index-data.js) is used only to find a record by name and to label task rows.
-import { validateEntry, holdReasons, splitList } from './validate.js';
+import { validateEntry, holdReasons, splitList } from './validate.js?v=5';
 
 const cfg = window.ATLAS_ENTRY || {};
 const $ = (s, root = document) => root.querySelector(s);
@@ -55,13 +55,14 @@ function tokenExpiry(t) {
 }
 
 // ------------------------------------------------------------------ start
-const schemaReady = fetch('schema.json?v=4').then((r) => r.json()).then((s) => (schema = s));
+const schemaReady = fetch('schema.json?v=5').then((r) => r.json()).then((s) => (schema = s));
 
 function start() {
   if (!cfg.clientId || !cfg.api) { $('#not-connected').hidden = false; return; }
   const k = kept();
-  // still signed in from before the reload: open at once from what was kept, and ask the Worker for the present state
-  if (k.token && tokenExpiry(k.token) - Date.now() > 60 * 1000 && k.me) { token = k.token; me = k.me; enter(k.start || null); }
+  // Restore only the credential. Ask for the current role before drawing any records or tasks.
+  forget();
+  if (k.token && tokenExpiry(k.token) - Date.now() > 60 * 1000) onCredential({credential: k.token});
   else $('#signin').hidden = false;
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';
@@ -79,10 +80,19 @@ function initGoogle() {
 }
 
 async function onCredential(resp) {
-  if (refreshing) { const r = refreshing; refreshing = null; token = resp.credential; keep({token}); r.resolve(token); return; }
+  if (refreshing) {
+    const r = refreshing; refreshing = null;
+    try {
+      const res = await fetch(cfg.api.replace(/\/$/, '') + '/me', {headers: {Authorization: `Bearer ${resp.credential}`}});
+      const who = res.ok && await res.json();
+      if (!me || who.email !== me.email || who.role !== me.role) { r.resolve(null); return; }
+      token = resp.credential; keep({token}); r.resolve(token);
+    } catch { r.resolve(null); }
+    return;
+  }
   if (S.expired && me) {                     // signed in again after the session ran out: nothing on the page is rebuilt
     token = resp.credential;
-    try { const who = await api('GET', '/me'); if (who.email !== me.email) { forget(); location.reload(); return; } } catch (e) { $('#signin-msg').textContent = e.message; return; }
+    try { const who = await api('GET', '/me'); if (who.email !== me.email || who.role !== me.role) { forget(); location.reload(); return; } } catch (e) { $('#signin-msg').textContent = e.message; return; }
     keep({token});
     S.expired = false; $('#signin').hidden = true; $('#app').hidden = false;
     flash('Signed in again. Nothing you typed was lost; save it again if it did not go.');
@@ -95,16 +105,16 @@ async function onCredential(resp) {
     [st] = await Promise.all([api('GET', '/start'), schemaReady]);
   } catch (e) {
     token = null;
+    $('#signin').hidden = false;
     $('#signin-msg').textContent = e.status === 403 ? 'This Google account is not on the list of administrators. Ask an owner of the Atlas to add it.' : e.message;
     return;
   }
   me = st.me;
-  keep({token, me});
-  enter(null, st);
+  keep({token});
+  enter(st);
 }
 
-// Open the area. With `cached` (the last state kept in this tab) it is drawn at once and then brought up to date.
-async function enter(cached, fresh) {
+async function enter(fresh) {
   await schemaReady;
   $('#signin').hidden = true;
   $('#app').hidden = false;
@@ -113,20 +123,13 @@ async function enter(cached, fresh) {
   $('.phone-where').replaceChildren(`${me.name} · `, el('button', {type: 'button', class: 'linkish', onclick: signOut, text: 'Sign out'}));
   buildMenu();
   if (me.role !== 'owner') { S.taskFilter = 'mine'; syncFilter(); }      // a student opens on their own work
-  if (fresh || cached) takeStart(fresh || cached);
-  else { $('#task-counts').textContent = 'Loading the tasks…'; }
+  takeStart(fresh);
   route();
   whenIdle(loadIndex);
-  if (!fresh) {
-    try { takeStart(await api('GET', '/start')); if (S.view === 'tasks') drawTasks(); }
-    catch (e) {
-      if (e.status === 403) signOut('This Google account is no longer on the list of administrators.');
-      else if (!S.expired) flash(e.message);
-    }
-  }
 }
 function takeStart(st) {
-  if (st.me) { me = st.me; keep({me}); }
+  if (st.me) { me = st.me; buildMenu(); }
+  S.version = st.entry_version || 0;
   S.tasks = st.tasks; S.counts = st.counts; S.moreDone = st.more_done ? st.next_before : ''; S.moreLive = st.more_live;
   S.worklists = st.worklists || S.worklists; S.writes = st.writes || 'hourly'; S.csvBuilt = st.records?.built || '';
   // the words of every list come from the CSV files, with the records; schema.json keeps only the form's own three
@@ -135,9 +138,6 @@ function takeStart(st) {
   schema.lists = {...FORM_LISTS, ...(st.lists || {})};
   if (st.admins) S.admins = st.admins;
   S.tasksAt = Date.now();
-  // names only are kept in the tab; the list of addresses never is
-  keep({start: {tasks: st.tasks, counts: st.counts, more_done: st.more_done, next_before: st.next_before, more_live: st.more_live,
-    worklists: st.worklists, writes: st.writes, records: st.records, lists: st.lists}});
 }
 const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout: 1500}) : setTimeout(fn, 200));
 
@@ -159,11 +159,17 @@ function sessionRanOut() {
   $('#signin-msg').textContent = 'Your sign-in ran out. Sign in again to carry on; what you typed is kept.';
 }
 function signOut(message) {
+  if (typeof message !== 'string' && !leaveForm()) return;
+  S.dirty = false;
   token = null; me = null; forget();
+  S.admins = []; S.entriesAll = false; S.rec = null; S.fromTask = null; S.controls = {}; S.tasks = []; S.expired = false;
+  for (const sel of ['#record', '#entries-table tbody', '#admins-table tbody', '#add-form', '#task-table tbody', '#flash', '#task-assign']) $(sel).replaceChildren();
+  $('#task-title').value = ''; $('#push-last').textContent = '';
   try { google.accounts.id.disableAutoSelect(); } catch { /* not loaded */ }
   $('#app').hidden = true;
   $('.phone-where').textContent = 'Entry area';
   $('#signin').hidden = false;
+  if (typeof message !== 'string') { location.reload(); return; }
   $('#signin-msg').textContent = typeof message === 'string' ? message : '';
 }
 
@@ -197,9 +203,8 @@ function loadIndex() {
     D.lands = I.lands;
     I.makers.forEach(([id, name, people, lands]) => D.makers.set(id, {id, name, people, lands: lands.map((i) => I.lands[i]), films: []}));
     const ids = I.makers.map((m) => m[0]);
-    for (const [title, who, year, minutes, form, langs, themes, img, fid] of I.films) {
-      const f = {id: fid, title, year, minutes, form: form >= 0 ? I.forms[form] : '', langs: langs.map((i) => I.langs[i][0]),
-        themes: themes.map((i) => I.themes[i]), img, makers: who.map((i) => ids[i])};
+    for (const [title, who, year, , , , , , fid] of I.films) {
+      const f = {id: fid, title, year, makers: who.map((i) => ids[i])};
       D.films.set(fid, f);
       for (const m of f.makers) D.makers.get(m)?.films.push(fid);
     }
@@ -223,16 +228,24 @@ function buildMenu() {
   const nav = $('#menu');
   nav.replaceChildren();
   for (const item of schema.menu) {
-    if (item.owners_only && me.role !== 'owner') continue;
+    if ((item.owners_only && me.role !== 'owner') || (item.key === 'push' && !me.can_push)) continue;
     nav.append(el('button', {type: 'button', 'data-key': item.key, class: item.key === 'push' ? 'push-item' : '', onclick: () => go(item.key), text: item.label}));
   }
 }
 // The address after # says where you are (#records/FILM-0256/correct_media), so a reload or the Back button keeps it.
 function go(hash) { if (location.hash.slice(1) === hash) route(); else location.hash = hash; }
+function leaveForm() {
+  return !S.dirty || window.confirm('Leave this form and discard your unsaved changes?');
+}
+window.addEventListener('beforeunload', (event) => {
+  if (S.dirty) { event.preventDefault(); event.returnValue = true; }
+});
 function route() {
-  if (!me || !schema) return;
+  if (!me || !schema || S.expired) return;
+  if (!leaveForm()) { history.replaceState(null, '', S.place || location.pathname + location.search); return; }
+  S.dirty = false;
   const [view = 'tasks', a, b, c] = decodeURIComponent(location.hash.slice(1)).split('/');
-  const item = schema.menu.find((m) => m.key === view && (!m.owners_only || me.role === 'owner'));
+  const item = schema.menu.find((m) => m.key === view && (!m.owners_only || me.role === 'owner') && (m.key !== 'push' || me.can_push));
   const key = item ? item.key : 'tasks';
   S.view = key;
   for (const btn of $('#menu').children) {
@@ -309,14 +322,14 @@ function renderTasks() {
   const ps = $('#task-sort'); if ([...ps.options].some((o) => o.value === `${key} ${dir}`)) ps.value = `${key} ${dir}`;
   $('#task-table tbody').replaceChildren(...list.flatMap(taskRows));
   $('#task-empty').hidden = list.length > 0;
-  $('#task-empty').textContent = f === 'mine' ? 'Nothing in your name yet. To start, press “Take 10” on one of the lists under Find work.' : 'No tasks here yet.';
+  $('#task-empty').textContent = f === 'mine' ? 'Nothing in your name yet. To start, press “Take 1” on one of the lists under Find work.' : 'No tasks here yet.';
 }
 // One line per task. The one thing most people do next sits in the row (open its form, or take it); the rest is in a
 // slim line under the row, opened with the row's "More" button, and open already when the task carries a reason.
 function taskRows(t) {
   const owner = me.role === 'owner';
   const live = t.status !== 'done';
-  const canOpen = t.record && live && (t.mine || !t.assigned_to || owner);
+  const canOpen = t.record && ['in_hand','open'].includes(t.status) && (t.mine || owner);
   const isOpen = S.open.has(t.id) || (!!t.reason && live && !S.closed.has(t.id));
   // what tells one row from the next comes first and is the way in: the record (for a task with none, its own words)
   const label = t.record ? recordLabel(t.record) : t.title;
@@ -348,7 +361,8 @@ function taskRows(t) {
   }
   const detail = el('tr', {class: 'task-more', id: `more-${t.id}`}, el('td', {colspan: 6},
     t.reason ? el('p', {class: 'reason', text: t.reason}) : null,
-    t.note ? el('p', {class: 'note-line', text: `Note: ${t.note}`}) : null, acts));
+    ...(t.notes?.length ? t.notes.map((n) => el('p', {class: 'note-line', text: `${n.by} · ${n.text}`}))
+      : t.note ? [el('p', {class: 'note-line', text: t.note})] : []), acts));
   return [row, detail];
 }
 async function patchTask(t, body, done) {
@@ -367,16 +381,19 @@ function renderWork() {
   $('#work-lists').replaceChildren(...(schema.worklists || []).map((w) => {
     const n = (W.counts || {})[w.key] || 0;
     return el('li', {}, el('span', {class: 'w-name', text: w.label}), el('span', {class: 'n', title: `of ${(W.totals?.[w.of] || 0).toLocaleString('en')} ${w.of === 'film' ? 'films' : 'filmmakers'}`, text: n.toLocaleString('en')}),
-      el('button', {type: 'button', class: 'quiet-btn', disabled: n ? null : true, 'aria-label': `Take 10: ${w.label}`, onclick: () => takeTen(w), text: 'Take 10'}));
+      el('div', {}, ...[1, 10].map((count) => el('button', {type: 'button', class: 'quiet-btn', disabled: n ? null : true,
+        'aria-label': `Take ${count}: ${w.label}`, onclick: () => takeWork(w, count), text: `Take ${count}`}))));
   }));
   $('#work-built').textContent = W.built ? `Counted from the CSV files ${W.built === today() ? 'today' : `on ${W.built}`}.` : 'The lists appear after the first run.';
 }
-async function takeTen(w) {
+async function takeWork(w, count) {
+  if (S.taking) return;
+  S.taking = true;
   try {
-    const r = await api('POST', '/tasks/take', {list: w.key, count: 10});
-    flash(r.tasks.length ? `${r.tasks.length} tasks are now in your name.` : 'Every record on this list is already in someone\'s hands.');
+    const r = await api('POST', '/tasks/take', {list: w.key, count});
+    flash(r.tasks.length === 1 ? 'One task is now in your name.' : r.tasks.length ? `${r.tasks.length} tasks are now in your name.` : 'Every record on this list is already in someone\'s hands.');
     S.taskFilter = 'mine'; syncFilter(); await reloadTasks();
-  } catch (e) { flash(e.message); }
+  } catch (e) { flash(e.message); } finally { S.taking = false; }
 }
 function syncFilter() { for (const b of $('#task-filter').children) b.setAttribute('aria-pressed', String(b.dataset.view === S.taskFilter)); }
 $('#task-filter').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.taskFilter = b.dataset.view; syncFilter(); renderTasks(); });
@@ -445,7 +462,7 @@ async function openRecord(id, section, gap) {
   if (S.rec?.id !== id) {
     S.rec = null;
     box.replaceChildren(el('p', {class: 'quiet', text: 'Opening the record…'}));
-    try { S.rec = await readRecord(id); }
+    try { const next = await readRecord(id); if (location.hash.split('/')[1] !== id) return; S.rec = next; }
     catch (e) {
       box.replaceChildren(el('p', {class: 'back'}, el('button', {type: 'button', class: 'linkish', onclick: () => go('records'), text: '← All records'})),
         el('p', {class: 'reason', text: e.message}));
@@ -459,6 +476,8 @@ async function openRecord(id, section, gap) {
   S.section = sections.some((s) => s.key === section) ? section : sections[0].key;
   // opened from a task: only that task's boxes
   S.gap = (schema.worklists || []).some((w) => w.key === gap && w.kind === S.section) ? gap : '';
+  if (S.gap) S.fromTask = S.tasks.find((t) => t.mine && t.record?.id === id && t.gap === S.gap) || null;
+  else if (S.fromTask?.record?.id !== id) S.fromTask = null;
   drawRecord();
 }
 async function readRecord(id) {
@@ -470,7 +489,8 @@ async function readRecord(id) {
     throw e;
   }
   const row = r.row || {};
-  const rec = {...r, kind, changes: (r.changes || []).slice().reverse()};     // oldest first
+  const changes = me.role === 'owner' || S.version >= 5 ? r.changes || [] : [];
+  const rec = {...r, kind, changes: changes.slice().reverse()};     // oldest first
   if (kind === 'filmmaker') { rec.title = row.name || id; rec.sub = [row.nation, row.community && row.community !== row.nation ? row.community : ''].filter(Boolean).join(' · '); rec.kindWord = 'Filmmaker'; }
   else if (kind === 'film') { rec.title = `${row.title || id}${row.year ? ` (${row.year})` : ''}`; rec.sub = (r.credits || []).map((c) => c.name).filter(Boolean).join(', '); rec.kindWord = `Film · ${rec.sub}`; }
   else { rec.title = row.name || id; rec.sub = [row.kind, row.people].filter(Boolean).join(' · '); rec.kindWord = 'Land on the atlas'; }
@@ -502,7 +522,7 @@ function presentOf(rec, k, creditOf) {
     if (!c.waiting || !sameRow.includes(c.kind)) continue;
     if (k === 'correct_credit' && c.fields.credit_of !== creditOf) continue;
     for (const [n, v] of Object.entries(c.fields)) {
-      if (!names.includes(n) || n === 'evidence_url' || n === 'for_john' || n === 'credit_of') continue;
+      if (!names.includes(n) || n === 'evidence_url' || schema.virtual.includes(n)) continue;
       saved[n] = {by: c.by, at: c.at, csv: saved[n] ? saved[n].csv : (base[n] ?? '')};
       present[n] = v === schema.clear ? '' : v;
     }
@@ -543,7 +563,7 @@ function drawRecord() {
     rec.sub ? el('p', {class: 'rec-sub', text: rec.sub}) : null,
     task ? null : state,
     knownPages(rec),
-    waiting ? el('p', {class: 'notice saved-note', text: `${waiting === 1 ? 'One change' : `${waiting} changes`} saved here ${waiting === 1 ? 'is' : 'are'} on the way into the CSV files. The boxes below already show ${waiting === 1 ? 'it' : 'them'}.`}) : null,
+    waiting ? el('p', {class: 'notice saved-note', text: `${waiting === 1 ? 'One change' : `${waiting} changes`} awaiting checks or merge. Check Entries for updates.`}) : null,
     held ? el('p', {class: 'notice', text: `${held === 1 ? 'One entry about this record is' : `${held} entries about this record are`} held for John; nothing of ${held === 1 ? 'it' : 'them'} is shown below.`}) : null,
     task ? null : seg, body,
     task ? el('p', {class: 'whole'}, el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${rec.id}/${S.section}`), text: 'Open the whole record'})) : changesList(rec)));
@@ -560,12 +580,12 @@ function drawFilms(body, rec) {
 const FIELD_LABEL = (k, n) => schema.kinds[k]?.fields.find((f) => f.name === n)?.label || n;
 // "Year: 2016 · Length in minutes: 96": what an entry changed, in the form's own words
 function summary(kind, fields) {
-  return Object.entries(fields || {}).filter(([n]) => !['evidence_url', 'for_john', 'credit_of'].includes(n))
+  return Object.entries(fields || {}).filter(([n]) => n !== 'evidence_url' && !schema.virtual.includes(n) && !schema.owner_columns.includes(n))
     .map(([n, v]) => `${FIELD_LABEL(kind, n)}: ${v === schema.clear ? '(emptied)' : String(v).length > 80 ? String(v).slice(0, 80) + '…' : v}`).join(' · ');
 }
 function changesList(rec) {
   if (!rec.changes.length) return null;
-  const word = (c) => c.status === 'held' ? 'Held for John' : c.waiting ? (c.status === 'pending' ? 'Saved' : 'Written') : 'In the CSV files';
+  const word = (c) => c.status === 'held' ? 'In review' : c.merged ? 'Merged' : c.status === 'pending' ? 'Saved' : 'Queued';
   return el('section', {class: 'changes', 'aria-labelledby': 'changes-h'}, el('h3', {id: 'changes-h', text: 'Saved in the entry area'}),
     el('ul', {}, ...rec.changes.slice().reverse().map((c) => {
       return el('li', {}, el('span', {class: 'ch-what', text: (c.kind === 'remove' ? 'Taken off. ' : c.kind === 'add_film' ? 'Film added. ' : '') + (summary(c.kind, c.fields) || schema.kinds[c.kind]?.label || c.kind)}),
@@ -616,7 +636,7 @@ function drawForm(where, k, target, only) {
   for (const fd of kind.fields) {
     if (fd.owners_only && !owner) continue;
     if (k === 'remove' && fd.name === 'credit_of' && S.rec?.kind !== 'film') continue;      // a credit is taken off a film
-    if (only && !only.includes(fd.name) && !(fd.name === 'evidence_url' && !ownSource) && fd.name !== 'for_john') continue;
+    if (only && !only.includes(fd.name) && !(fd.name === 'evidence_url' && !ownSource) && !['for_john', 'request_review'].includes(fd.name)) continue;
     if (!groups.has(fd.group)) {
       const fs = el('fieldset', {class: 'group'}, el('legend', {text: fd.group}));
       groups.set(fd.group, fs); box.append(fs);
@@ -636,11 +656,15 @@ function drawForm(where, k, target, only) {
   const send = el('button', {type: 'submit', class: 'primary', id: 'send', text: only ? 'Save and go on' : kind.correction ? 'Save the changes' : k === 'remove' ? 'Take it off' : 'Save'});
   form.append(box, hold, errors,
     el('div', {class: 'actions'}, send, ' ', el('button', {type: 'button', id: 'cancel', onclick: () => drawForm(where, k, target, only), text: kind.correction ? 'Undo what I typed' : 'Start again'})));
+  S.dirty = false;
   where.replaceChildren(form);
+  box.addEventListener('input', (event) => {
+    if (event.target.id !== 'f-credit_of' && event.target.type !== 'search') S.dirty = true;
+  });
   if (!kind.target && (k === 'add_filmmaker' || k === 'lead')) watchDuplicates();
   if (k === 'add_film' && S.rec) showFilmsOf(S.rec);
   const updateHold = () => {
-    const reasons = holdReasons(schema, collect());
+    const reasons = holdReasons(schema, collect(), me.role);
     hold.hidden = !reasons.length;
     hold.textContent = reasons.length ? `This entry will be held for John, because ${reasons.join(' and ')}. It is kept in the Queue, off the beta, until he decides.` : '';
   };
@@ -723,7 +747,7 @@ function control(fd, value) {
       const [kindWord, auth, date] = String(value || '').split('|').map((x) => x.trim());
       const a = el('input', {id, type: 'text', 'aria-describedby': desc}); a.value = kindWord || '';
       const b = el('select', {id: `${id}-a`, 'aria-label': `${fd.label}: how close the page is to them`}, el('option', {value: '', text: 'A–D'}),
-        ...[['A', 'A · their own words'], ['B', 'B · festival or institution'], ['C', 'C · press'], ['D', 'D · database']].map(([v, t]) => el('option', {value: v, text: t})));
+        ...schema.lists.authority.map((v) => el('option', {value: v, text: `${v} · ${schema.authority_labels[v]}`})));
       b.value = auth || '';
       const c = el('input', {id: `${id}-d`, type: 'date', 'aria-label': `${fd.label}: date checked`}); c.value = date || today();
       wrap.append(label(), el('div', {class: 'detail-row'}, a, b, c), help);
@@ -737,6 +761,9 @@ function control(fd, value) {
       s.append(el('option', {value: '', text: S.kind === 'remove' ? 'Every credit on this film' : 'Choose…'}));
       for (const c of credits) s.append(el('option', {value: c.filmmaker_id, text: `${c.name || c.filmmaker_id}${c.credit ? ` · ${c.credit}` : ''}`}));
       if (S.kind === 'correct_credit') s.addEventListener('change', () => {
+        if (!s.isConnected) return;
+        if (!leaveForm()) { s.value = S.present.credit_of || ''; return; }
+        S.dirty = false;
         const p = presentOf(S.rec, 'correct_credit', s.value);
         S.present = p.present; S.saved = p.saved;
         for (const [n, v] of Object.entries(p.present)) {
@@ -758,24 +785,30 @@ function control(fd, value) {
       set(() => i.value.trim(), i);
     }
   }
+  if (schema.kinds[S.kind].correction && value && schema.kinds[S.kind].evidence_default?.includes(fd.name)) {
+    const confirm = el('input', {type:'checkbox'});
+    wrap.append(el('label', {class:'check'}, confirm, ' I checked this page and it supports my changes.'));
+    S.controls[fd.name].confirm = confirm;
+  }
   const sv = S.saved[fd.name];
-  if (sv) wrap.append(el('p', {class: 'saved-mark'}, `Saved by ${sv.by}, ${whenWords(sv.at).toLowerCase()}. The CSV files still read: `, el('span', {class: 'was', text: sv.csv === '' ? '(empty)' : sv.csv}), '.'));
+  if (sv) wrap.append(el('p', {class: 'saved-mark'}, `Saved by ${sv.by}, ${whenWords(sv.at).toLowerCase()}. Current Atlas value: `, el('span', {class: 'was', text: sv.csv === '' ? '(empty)' : sv.csv}), '.'));
   return wrap;
 }
 
 function collect() {
-  const kind = schema.kinds[S.kind], fields = {};
+  const kind = schema.kinds[S.kind], fields = {}, checked = {};
   for (const [name, c] of Object.entries(S.controls)) {
     const v = c.get();
     if (kind.correction && name !== 'credit_of') {
       const was = splitList(S.present[name] ?? '').join('; '), now = splitList(v).join('; ');
       const plain = ['textarea', 'text', 'url', 'detail'].includes(c.field.type);
       const same = plain ? String(S.present[name] ?? '').trim() === v : was === now;
-      if (same) continue;
+      if (same) { if (c.confirm?.checked) checked[name] = v; continue; }
       if (v === '') { if (String(S.present[name] ?? '').trim()) fields[name] = schema.clear; continue; }
     }
     if (v !== '') fields[name] = v;
   }
+  if (Object.keys(fields).some(n => !['credit_of', 'request_review', 'evidence_url'].includes(n))) Object.assign(fields, checked);
   return {kind: S.kind, target: S.target, fields, note: ''};
 }
 function watchDuplicates() {
@@ -805,6 +838,11 @@ const nextRun = () => (S.writes === 'prompt' ? 'within about ten minutes' : 'at 
 async function save(where, only) {
   const body = collect();
   const v = validateEntry(schema, body, me.role);
+  const gap = schema.worklists.find((w) => w.key === S.gap && w.kind === body.kind);
+  if (only && gap && (!body.fields[gap.field] || body.fields[gap.field] === schema.clear)) {
+    v.ok = false;
+    v.errors.unshift('Complete the assigned field, or return to Tasks and add a note about what you checked.');
+  }
   const box = $('#form-errors');
   for (const c of Object.values(S.controls)) c.wrap.classList.remove('has-error');
   if (!v.ok) {
@@ -814,24 +852,28 @@ async function save(where, only) {
     box.setAttribute('tabindex', '-1'); box.focus();
     return;
   }
-  const held = holdReasons(schema, body);
+  const held = holdReasons(schema, body, me.role);
+  const form = $('#entry-form');
+  if ($('#send').disabled) return;
   $('#send').disabled = true;
   try {
     const r = await api('POST', '/submissions', {...body, fields: v.entry.fields});      // as checked: lists as text, the source filled in
+    if (!form.isConnected) return;
+    S.dirty = false;
     S.writes = r.writes || S.writes;
     const kind = schema.kinds[S.kind];
     const what = S.target ? recordName(S.target) : (body.fields.name || body.fields.title || kind.label);
     const entries = el('button', {type: 'button', class: 'linkish', onclick: () => go('entries'), text: 'Follow it under Entries.'});
-    if (held.length) flash(`Saved, and held for John: ${what}. Nothing goes on the atlas until he decides.`, entries);
+    if (held.length) flash(`Saved for review · ${what}. John will need to review it before publication.`, entries);
     else if (kind.status === 'new') flash(`Saved: ${what} is suggested. It stays off the atlas until a page names their people.`, entries);
-    else flash(`Saved: ${what}. It goes into the CSV files ${nextRun()}, and onto the beta a few minutes after that.`, entries);
+    else flash(`Saved: ${what}. Waiting for checks.`, entries);
     const wasTask = S.fromTask; S.fromTask = null; S.tasksAt = 0;
     if (S.rec && S.rec.id === S.target) {
       // lay the change on the record at once: it is shown from here on, whatever the CSV files hold
       S.rec.changes.push({id: r.id, kind: S.kind, fields: v.entry.fields, status: 'pending', message: '', by: me.name, at: r.at || new Date().toISOString(), waiting: !held.length});
       if (held.length) S.rec.changes[S.rec.changes.length - 1].status = 'held';
     }
-    if (wasTask) {
+    if (wasTask && r.task_sent && wasTask.record?.id === body.target) {
       // on to the next record in this person's hands, if there is one; otherwise back to the list
       const next = S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status) && t.gap === wasTask.gap)
         || S.tasks.find((t) => t.mine && t.record && t.id !== wasTask.id && ['in_hand', 'open'].includes(t.status));
@@ -842,15 +884,20 @@ async function save(where, only) {
     window.scrollTo(0, 0);
   } catch (x) {
     box.hidden = false; box.replaceChildren(el('p', {text: x.message}));
-  } finally { const b = $('#send'); if (b) b.disabled = false; }
+  } finally { const b = form.querySelector('#send'); if (b) b.disabled = false; }
 }
 
 // ------------------------------------------------------------------ Entries
 const ENTRY_WORD = {lead: 'Lead', add_filmmaker: 'New filmmaker', add_film: 'New film', correct_filmmaker: 'Filmmaker corrected', correct_film: 'Film corrected',
   correct_credit: 'Credit corrected', correct_media: 'Image or watch link', correct_land: 'Land corrected', add_land: 'New land', remove: 'Taken off'};
-const ENTRY_STATUS = {pending: 'Saved', applied: 'Written', held: 'Held for John', refused: 'Not written'};
+const ENTRY_STATUS = {pending: 'Saved', applied: 'Queued', held: 'In review', refused: 'Needs attention'};
 // what each state means, in one line; the apply step's own words are shown only where they give a reason
-const ENTRY_MEANS = {pending: 'Kept here; it goes into the CSV files at the next run.', applied: 'In the Queue as accepted; the CSV files and the beta take it at the next update.'};
+function outcome(s) {
+  if (s.merged) return 'Merged into the Atlas.';
+  if (s.status === 'refused' || s.status === 'held') return s.message;
+  if (s.kind === 'lead') return 'Suggestion only. It stays off the Atlas until reviewed.';
+  return s.status === 'pending' ? 'Waiting for checks.' : 'Accepted into the Queue. Waiting for the merge.';
+}
 async function loadEntries() {
   $('#entries-filter').hidden = me.role !== 'owner';
   const body = $('#entries-table tbody');
@@ -862,8 +909,8 @@ async function loadEntries() {
         el('p', {class: 'note-line', text: summary(s.kind, s.fields)}), s.note ? el('p', {class: 'note-line', text: `Note: ${s.note}`}) : null),
       el('td', {'data-label': 'Record'}, s.target ? el('button', {type: 'button', class: 'linkish', onclick: () => go(`records/${s.target}`), text: recordName(s.target)}) : (s.fields?.name || s.fields?.title || '')),
       el('td', {'data-label': 'Who'}, s.entered_by?.name || ''),
-      el('td', {'data-label': 'Status'}, el('span', {class: `status ${s.status === 'applied' ? 'done' : s.status === 'pending' ? 'sent' : s.status}`, text: ENTRY_STATUS[s.status] || s.status}),
-        el('p', {class: s.status === 'refused' ? 'reason' : 'note-line', text: ENTRY_MEANS[s.status] || s.message || ''})),
+      el('td', {'data-label': 'Status'}, el('span', {class: `status ${s.status === 'applied' ? 'done' : s.status === 'pending' ? 'sent' : s.status}`, text: s.merged ? 'Merged' : ENTRY_STATUS[s.status] || s.status}),
+        el('p', {class: s.status === 'refused' ? 'reason' : 'note-line', text: outcome(s) || ''})),
       el('td', {'data-label': 'Saved'}, when(s.entered_at)))));
     if (!r.submissions.length) body.replaceChildren(el('tr', {}, el('td', {colspan: 5, class: 'quiet', text: 'Nothing saved yet.'})));
   } catch (e) { flash(e.message); }
