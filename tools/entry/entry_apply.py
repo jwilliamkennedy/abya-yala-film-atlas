@@ -3,6 +3,8 @@
 usage:
   python3 entry_apply.py entries --repo <research repository> --tools <site repository>/tools --schema <schema.json>
                                  --api <Worker address> --state <state.json>
+  python3 entry_apply.py records --repo <research repository> --tools <site repository>/tools --schema <schema.json>
+                                 --api <Worker address>
   python3 entry_apply.py push    --state <state.json> --site <site repository clone> --api <Worker address>
                                  --publish <ok|failed|none>
 
@@ -24,6 +26,10 @@ entries  For each pending entry, in the order entered:
          are committed in one commit as John Kennedy (author and committer, his address read from this repository's
          history, as AGENTS.md says) and pushed; then each entry's result is sent. An entry already written (its
          "[entry <id>]" mark is in the Queue or its history) is reported as applied and not written twice.
+records  Sends the Worker the work lists and the records as the master CSVs hold them now (only the parts that
+         changed). The entry area's record sheets are read from these rows, so what a person sees is the CSV, plus
+         whatever has been saved in the entry area since. Run at the start of "entries", and again after the publish
+         run has merged the Queue into the master.
 push     After the publish run has carried this run's entries to the beta: appends the date line and the one fixed line
          to the site repository's .github/atlas/promote-request.txt, commits as John Kennedy and pushes. It is held
          (left pending) while any entry of the same pull is unapplied, refused if the publish run failed, and refused
@@ -109,6 +115,9 @@ def validate(schema, e):
         if raw is None:
             continue
         lab = f.get('label', f['name'])
+        if f.get('owners_only') and e.get('role') != 'owner':
+            errors.append(f'{lab}: only an owner of the atlas can change this.')
+            continue
         if not isinstance(raw, str) and not (f['type'] in ('multi', 'lands') and isinstance(raw, list)):
             errors.append(f'{lab}: not text.')
             continue
@@ -455,6 +464,70 @@ def send_worklists(base, wl):
     return len(changed)
 
 
+def build_records(A, schema):
+    """The records as the master CSVs hold them, cut into small parts the Worker can read one at a time:
+       m:NN  filmmakers DIR-NNxx: {id: {row: the filmmakers-*.csv row, films: [[film_id, title, year, credit], ...]}}
+       f:NN  films FILM-NNxx:     {id: {row: the films-*.csv row, credits: [the credits-*.csv row + the filmmaker's name]}}
+       l:N   lands:               {id: {row: the lands.csv row}}
+    Empty cells are left out. Only what the beta publishes leaves this repository (the same test as the work lists):
+    filmmakers whose status is a map status, and films with at least one such filmmaker's credit. Returns
+    {meta, shards, hashes}; a part's hash is the sha-256 of its JSON."""
+    import hashlib
+    S = A.S
+    on_map = set(S.ON_MAP)
+    makers = {i: r for i, r in A.makers.items() if r.get('status') in on_map}
+    num = lambda i: int(re.search(r'(\d+)$', i).group(1))
+    slim = lambda r, cols: {c: r[c] for c in cols if (r.get(c) or '').strip()}
+    shards = {}
+    credit_rows = [r for r in S.master_film_rows(A.atlas) if r.get('film_id') and r['filmmaker_id'] in makers]
+    by_maker, by_film, facts = {}, {}, {}
+    for r in credit_rows:
+        by_maker.setdefault(r['filmmaker_id'], []).append([r['film_id'], r.get('title') or '', r.get('year') or '', r.get('credit') or ''])
+        c = slim(r, ['filmmaker_id'] + [x for x in S.CREDIT_COLS if x != 'film_id'])
+        c['name'] = makers[r['filmmaker_id']].get('name') or ''
+        by_film.setdefault(r['film_id'], []).append(c)
+        facts.setdefault(r['film_id'], slim(r, ['film_id'] + S.FILM_FACT_COLS))
+    for i, r in makers.items():
+        shards.setdefault(f'm:{num(i) // 100:02d}', {})[i] = {'row': slim(r, S.MAKER_COLS), 'films': by_maker.get(i, [])}
+    for i, row in facts.items():
+        shards.setdefault(f'f:{num(i) // 100:02d}', {})[i] = {'row': row, 'credits': by_film[i]}
+    lands = A.LANDS.read(A.atlas)
+    for i, r in (lands.items() if isinstance(lands, dict) else ((x['land_id'], x) for x in lands)):
+        shards.setdefault(f'l:{sum(map(ord, i)) % 12}', {})[i] = {'row': slim(r, A.LANDS.COLS)}
+    h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'counts': {'filmmaker': len(makers), 'film': len(facts), 'land': sum(len(v) for k, v in shards.items() if k[0] == 'l')}}
+    return {'meta': meta, 'shards': shards, 'hashes': {k: h(v) for k, v in shards.items()}}
+
+
+def send_records(base, rec):
+    """Send the parts whose hash differs from the one the Worker holds, a few at a time, then the list of every part's
+    name (the Worker drops any it holds that is not on it) and the time the CSVs were read. A Worker that does not
+    know records yet (404) is left alone."""
+    try:
+        have = api(base, 'GET', '/records/hash').get('hashes', {})
+    except SystemExit as x:
+        if ': 404 ' in str(x):
+            print('records: this Worker does not take records yet; nothing sent')
+            return -1
+        raise
+    changed = [k for k in sorted(rec['shards']) if have.get(f'rec:{k}') != rec['hashes'][k]]
+    batch, size = [], 0
+    def flush():
+        nonlocal batch, size
+        if batch:
+            api(base, 'PUT', '/records', {'shards': {k: rec['shards'][k] for k in batch}, 'hashes': {k: rec['hashes'][k] for k in batch}})
+        batch, size = [], 0
+    for k in changed:
+        n = len(json.dumps(rec['shards'][k], ensure_ascii=False))
+        if batch and (len(batch) >= 20 or size + n > 2_500_000):
+            flush()
+        batch.append(k); size += n
+    flush()
+    api(base, 'PUT', '/records', {'meta': rec['meta'], 'keep': sorted(rec['shards'])})
+    return len(changed)
+
+
 def git(repo, *args, env=None, check=True):
     p = subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, env=env)
     if check and p.returncode:
@@ -490,6 +563,8 @@ def step_entries(a):
     wl = build_worklists(A, schema)
     sent = send_worklists(a.api, wl)
     print(f'worklists ({sent} sent): ' + ', '.join(f'{k} {n}' for k, n in wl['meta']['counts'].items()))
+    rec = build_records(A, schema)
+    print(f'records ({send_records(a.api, rec)} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
     if not entries:
         json.dump(state, open(a.state, 'w'))
         print('entries: none pending')
@@ -554,7 +629,11 @@ def step_entries(a):
     if written:
         lines = [f'{e["id"]}: {schema["kinds"][e["kind"]]["label"]}' + (f' ({e["target"]})' if e.get('target') else '')
                  for e, *_ in written]
-        msg = f'Queue: {len(written)} accepted on entry (entry area)\n\n' + '\n'.join(lines)
+        n_held = sum(1 for *_, notes in written if any(n.startswith('HELD:') for n in notes))
+        n_lead = sum(1 for e, *_, notes in written if schema['kinds'][e['kind']]['status'] == 'new' and not any(n.startswith('HELD:') for n in notes))
+        n_acc = len(written) - n_held - n_lead
+        parts = [f'{n} {w}' for n, w in ((n_acc, 'accepted on entry'), (n_lead, 'filed as a lead' if n_lead == 1 else 'filed as leads'), (n_held, 'held for John')) if n]
+        msg = f'Queue: {", ".join(parts)} (entry area)\n\n' + '\n'.join(lines)
         state['commit'] = commit_as_john(A.repo, sorted({os.path.relpath(p, A.repo) for _, p, *_ in written}), msg)
     for e, path, before, rows, notes in written:
         held = [n[5:] for n in notes if n.startswith('HELD:')]
@@ -586,6 +665,15 @@ def step_entries(a):
     print(f'entries: {applied} applied, {held} held for John, {len(refused)} refused')
     if os.environ.get('GITHUB_OUTPUT'):
         open(os.environ['GITHUB_OUTPUT'], 'a').write(f'applied={applied}\n')
+
+
+def step_records(a):
+    schema = json.load(open(a.schema, encoding='utf-8'))
+    A = Atlas(a.repo, a.tools)
+    wl = build_worklists(A, schema)
+    print(f'worklists ({send_worklists(a.api, wl)} sent)')
+    rec = build_records(A, schema)
+    print(f'records ({send_records(a.api, rec)} parts sent of {len(rec["shards"])}): ' + ', '.join(f'{k} {n}' for k, n in rec['meta']['counts'].items()))
 
 
 def step_push(a):
@@ -631,19 +719,25 @@ def step_push(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('step', choices=['entries', 'push'])
+    ap.add_argument('step', choices=['entries', 'records', 'push'])
     ap.add_argument('--repo', default='.')
     ap.add_argument('--tools')
     ap.add_argument('--schema')
     ap.add_argument('--api', required=True)
-    ap.add_argument('--state', required=True)
+    ap.add_argument('--state')
     ap.add_argument('--site')
     ap.add_argument('--publish', default='none', choices=['ok', 'failed', 'none'])
     a = ap.parse_args()
+    if a.step != 'records' and not a.state:
+        ap.error(f'{a.step} needs --state')
     if a.step == 'entries':
         if not a.tools or not a.schema:
             ap.error('entries needs --tools and --schema')
         step_entries(a)
+    elif a.step == 'records':
+        if not a.tools or not a.schema:
+            ap.error('records needs --tools and --schema')
+        step_records(a)
     else:
         if not a.site:
             ap.error('push needs --site')

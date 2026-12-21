@@ -351,6 +351,150 @@ test('Tasks: counts by SQL, done tasks in pages of 100', async () => {
   assert.equal(older.body.tasks.length, 30);
 });
 
+// ---------------------------------------------------------------- 21 Dec 2026: start, records, prompt writing
+const PARTS = {
+  'm:00': {'DIR-0058': {row: {filmmaker_id: 'DIR-0058', name: 'Adam Garnet Jones', nation: 'Cree / Métis', maker_notes: 'private note', audit_note: 'audit'},
+    films: [['FILM-0061', 'Fire Song', '2015', 'Director']]}},
+  'f:00': {'FILM-0061': {row: {film_id: 'FILM-0061', title: 'Fire Song', year: '2015'},
+    credits: [{filmmaker_id: 'DIR-0058', name: 'Adam Garnet Jones', credit: 'Director', film_notes: 'private credit note'}]}},
+};
+const landPart = (id) => `l:${[...id].reduce((x, c) => x + c.charCodeAt(0), 0) % 12}`;
+async function withRecords(env, built = '2026-12-21T10:00:00Z') {
+  const shards = {...PARTS, [landPart('LAND-35833')]: {'LAND-35833': {row: {land_id: 'LAND-35833', name: 'Cree', kind: 'People'}}}};
+  const r1 = await call(env, 'PUT', '/records', await ghtok(), {shards, hashes: Object.fromEntries(Object.keys(shards).map((k) => [k, 'h-' + k]))}, null);
+  assert.equal(r1.status, 200);
+  const r2 = await call(env, 'PUT', '/records', await ghtok(), {meta: {built, counts: {filmmaker: 1, film: 1, land: 1}}, keep: Object.keys(shards)}, null);
+  assert.equal(r2.status, 200);
+  return env;
+}
+
+test('/start gives the opening view in one call: who, tasks, counts, work lists', async () => {
+  const env = await withAdmins(env0());
+  await call(env, 'POST', '/tasks', await gtok('editor@example.org'), {title: 'Check a line-up'});
+  const ed = await call(env, 'GET', '/start', await gtok('editor@example.org'));
+  assert.equal(ed.status, 200);
+  assert.deepEqual(ed.body.me, {email: 'editor@example.org', name: 'Student Editor', role: 'editor'});
+  assert.equal(ed.body.tasks.length, 1);
+  assert.equal(ed.body.counts.open, 1);
+  assert.equal(ed.body.admins, undefined, 'an editor is never sent the list of addresses');
+  assert.equal(ed.body.writes, 'hourly');
+  assert.equal(ed.body.records, null);
+  const ow = await call(env, 'GET', '/start', await gtok('owner@example.org'));
+  assert.equal(ow.body.admins.length, 2);
+  assert.ok(ow.queries <= 8, `/start made ${ow.queries} queries`);
+});
+
+test('records: put by the apply step only; a record is read as the CSV has it', async () => {
+  const env = await withRecords(await withAdmins(env0()));
+  assert.equal((await call(env, 'PUT', '/records', await gtok('owner@example.org'), {shards: PARTS})).status, 401);
+  assert.equal((await call(env, 'PUT', '/records', await ghtok(), {shards: {'x:1': {}}}, null)).status, 400);
+  const h = await call(env, 'GET', '/records/hash', await ghtok(), undefined, null);
+  assert.equal(h.body.hashes['rec:m:00'], 'h-m:00');
+  const f = await call(env, 'GET', '/record/FILM-0061', await gtok('editor@example.org'));
+  assert.equal(f.status, 200);
+  assert.equal(f.body.kind, 'film');
+  assert.equal(f.body.row.title, 'Fire Song');
+  assert.equal(f.body.built, '2026-12-21T10:00:00Z');
+  assert.equal(f.body.credits[0].name, 'Adam Garnet Jones');
+  assert.equal(f.body.credits[0].film_notes, undefined, 'an editor is not sent the working notes');
+  const mk = await call(env, 'GET', '/record/DIR-0058', await gtok('editor@example.org'));
+  assert.equal(mk.body.row.maker_notes, undefined);
+  assert.equal(mk.body.row.audit_note, undefined);
+  assert.deepEqual(mk.body.films, [['FILM-0061', 'Fire Song', '2015', 'Director']]);
+  const own = await call(env, 'GET', '/record/DIR-0058', await gtok('owner@example.org'));
+  assert.equal(own.body.row.maker_notes, 'private note');
+  assert.equal((await call(env, 'GET', '/record/FILM-0099', await gtok('editor@example.org'))).status, 404);
+  assert.equal((await call(env, 'GET', '/record/LAND-35833', await gtok('editor@example.org'))).status, 403);
+  assert.equal((await call(env, 'GET', '/record/LAND-35833', await gtok('owner@example.org'))).body.row.name, 'Cree');
+  assert.equal((await call(env, 'GET', '/record/FILM-0061', 'not-a-token')).status, 401);
+});
+
+test('records: a part left off the keep list is dropped; before any record is stored the page is told so', async () => {
+  const env = await withAdmins(env0());
+  assert.equal((await call(env, 'GET', '/record/FILM-0061', await gtok('editor@example.org'))).status, 503);
+  await withRecords(env);
+  await call(env, 'PUT', '/records', await ghtok(), {meta: {built: '2026-12-21T11:00:00Z', counts: {}}, keep: ['m:00']}, null);
+  assert.equal((await call(env, 'GET', '/record/FILM-0061', await gtok('editor@example.org'))).status, 404);
+  assert.equal((await call(env, 'GET', '/record/DIR-0058', await gtok('editor@example.org'))).status, 200);
+});
+
+test('a saved change shows on the record at once, and until the CSV files have it', async () => {
+  const env = await withRecords(await withAdmins(env0()));
+  const s = await call(env, 'POST', '/submissions', await gtok('editor@example.org'), filmFix);
+  assert.equal(s.body.writes, 'hourly');
+  let f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
+  assert.equal(f.body.changes.length, 1);
+  assert.deepEqual([f.body.changes[0].fields.year, f.body.changes[0].waiting, f.body.changes[0].by], ['2013', true, 'Student Editor']);
+  assert.equal(f.body.row.year, '2015', 'the CSV row itself is given unchanged');
+  // written to the Queue: the CSV files as last read are older than that, so it still waits
+  await call(env, 'POST', '/result', await ghtok(), {id: s.body.id, status: 'applied', message: 'Written.'}, null);
+  f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
+  assert.equal(f.body.changes[0].waiting, true);
+  // the CSV files are read again after the publish run: the change is in them now
+  await call(env, 'PUT', '/records', await ghtok(), {meta: {built: new Date(Date.now() + 5000).toISOString(), counts: {}}, keep: Object.keys(PARTS)}, null);
+  f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
+  assert.equal(f.body.changes[0].waiting, false);
+  // a refused entry is not among a record's changes
+  const s2 = await call(env, 'POST', '/submissions', await gtok('editor@example.org'), filmFix);
+  await call(env, 'POST', '/result', await ghtok(), {id: s2.body.id, status: 'refused', message: 'No.'}, null);
+  f = await call(env, 'GET', '/record/FILM-0061', await gtok('owner@example.org'));
+  assert.equal(f.body.changes.length, 1);
+});
+
+test('a token made for another app (azp) is refused', async () => {
+  const env = await withAdmins(env0());
+  assert.equal((await call(env, 'GET', '/me', await gtok('editor@example.org', {azp: 'other-client'}))).status, 401);
+  assert.equal((await call(env, 'GET', '/me', await gtok('editor@example.org', {azp: CLIENT}))).status, 200);
+});
+
+test('with the dispatch secret, a saved entry starts the apply step once; the timer starts it for what waits', async () => {
+  const env = {...await withAdmins(env0()), GITHUB_DISPATCH_TOKEN: 'secret-token'};
+  const sent = [], real = globalThis.fetch, waits = [];
+  globalThis.fetch = async (url, o) => { if (String(url).startsWith('https://api.github.com/')) { sent.push([url, o]); return new Response(null, {status: 204}); } return real(url, o); };
+  const post = async (email) => {
+    const res = await worker.fetch(new Request(ORIGIN + '/submissions', {method: 'POST', headers: {authorization: `Bearer ${await gtok(email)}`, 'content-type': 'application/json'}, body: JSON.stringify(filmFix)}),
+      env, {waitUntil: (p) => waits.push(p)});
+    await Promise.all(waits);
+    return res.json();
+  };
+  try {
+    const a = await post('editor@example.org');
+    assert.equal(a.writes, 'prompt');
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0][0], `https://api.github.com/repos/${REPO}/actions/workflows/entry-apply.yml/dispatches`);
+    assert.equal(sent[0][1].headers.Authorization, 'Bearer secret-token');
+    assert.deepEqual(JSON.parse(sent[0][1].body), {ref: 'main'});
+    await post('editor@example.org');
+    assert.equal(sent.length, 1, 'a second entry within the gap starts nothing more');
+    assert.equal(await worker.runScheduled(env), 'recent');
+    await env.DB.exec("UPDATE documents SET updated = '2026-01-01T00:00:00.000Z' WHERE name = 'nudge:last'");
+    assert.equal(await worker.runScheduled(env), 'sent');
+    assert.equal(sent.length, 2);
+    await env.DB.exec("UPDATE entries SET status = 'applied'; UPDATE documents SET updated = '2026-01-01T00:00:00.000Z' WHERE name = 'nudge:last'");
+    assert.equal(await worker.runScheduled(env), 'nothing waiting');
+    assert.equal(await worker.runScheduled(await withAdmins(env0())), 'off');
+  } finally { globalThis.fetch = real; }
+});
+
+test('web addresses: a real host is needed', async () => {
+  const env = await withAdmins(env0());
+  const tok = await gtok('editor@example.org');
+  const send = (u) => call(env, 'POST', '/submissions', tok, {...filmFix, fields: {year: '2013', evidence_url: u}});
+  for (const bad of ['https://.www.test.com', 'https://test', 'https://-a.com/x', 'ftp://example.org/a', 'https://exa mple.org', 'example.org/film', 'https://example..org'])
+    assert.equal((await send(bad)).status, 422, bad);
+  for (const good of ['https://example.org', 'https://www.nfb.ca/film/x/?a=1#b', 'http://archive.example.co.uk/a_b', 'https://xn--mxico-bsa.example.mx/película', 'https://vimeo.com:443/1'])
+    assert.equal((await send(good)).status, 201, good);
+});
+
+test('a working note is an owner\'s to change', async () => {
+  const env = await withAdmins(env0());
+  const fix = {kind: 'correct_filmmaker', target: 'DIR-0058', fields: {maker_notes: 'A note.', evidence_url: 'https://example.org/a'}, note: ''};
+  const ed = await call(env, 'POST', '/submissions', await gtok('editor@example.org'), fix);
+  assert.equal(ed.status, 422);
+  assert.match(ed.body.error, /only an owner/);
+  assert.equal((await call(env, 'POST', '/submissions', await gtok('owner@example.org'), fix)).status, 201);
+});
+
 test('no request in this suite makes more than 15 queries', () => {
   assert.ok(MAX_QUERIES > 0 && MAX_QUERIES <= 15, String(MAX_QUERIES));
   console.log(`# most queries in one request: ${MAX_QUERIES}`);

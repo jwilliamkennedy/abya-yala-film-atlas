@@ -11,7 +11,7 @@ SCHEMA = os.path.join(HERE, '..', '..', '..', 'beta', 'entry', 'schema.json')
 REPO, SITE, TOOLS = map(os.path.abspath, sys.argv[1:4])
 BANNED = re.compile(r'claude|anthropic|chatgpt|openai|copilot|gemini|assistant|generated with|co-authored', re.I)
 
-STATE = {'entries': [], 'pushes': [], 'results': {}, 'token_calls': 0, 'worklists': None}
+STATE = {'entries': [], 'pushes': [], 'results': {}, 'token_calls': 0, 'worklists': None, 'records': {}, 'record_hashes': {}, 'record_puts': [], 'records_meta': None}
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -29,6 +29,8 @@ class H(BaseHTTPRequestHandler):
             W = STATE['worklists'] or {}
             return self.send(200, {'hashes': {**{f'worklist:{k}': v for k, v in W.get('hashes', {}).items() if k != 'meta'},
                                               **({'worklists:meta': W['hashes']['meta']} if W.get('hashes', {}).get('meta') else {})}})
+        if self.path == '/records/hash':
+            return self.send(200, {'hashes': {f'rec:{k}': v for k, v in STATE['record_hashes'].items()}})
         if self.path == '/pending':
             pend = lambda xs: [x for x in xs if x['id'] not in STATE['results']]
             return self.send(200, {'entries': pend(STATE['entries']), 'pushes': pend(STATE['pushes'])})
@@ -48,6 +50,15 @@ class H(BaseHTTPRequestHandler):
             W['lists'].update(body['lists']); W['hashes'].update(body['hashes']); W['meta'] = body['meta']
             STATE['worklists'] = W; STATE['worklist_puts'] = STATE.get('worklist_puts', 0) + 1
             STATE['last_put_lists'] = len(body['lists'])
+            return self.send(200, {'ok': True})
+        if self.path == '/records':
+            assert len(body.get('shards', {})) <= 20 and self.headers['Content-Length'] and int(self.headers['Content-Length']) < 8 * 1024 * 1024
+            STATE['records'].update(body.get('shards', {})); STATE['record_hashes'].update(body.get('hashes', {}))
+            STATE['record_puts'].append(len(body.get('shards', {})))
+            if 'meta' in body:
+                STATE['records_meta'] = body['meta']
+                for k in [k for k in STATE['records'] if k not in body['keep']]:
+                    del STATE['records'][k]; del STATE['record_hashes'][k]
             return self.send(200, {'ok': True})
         self.send(404, {'error': 'no'})
 
@@ -119,6 +130,27 @@ E = [
     # refused: lands are for owners only
     entry(17, 'correct_land', 'LAND-35833', {'people': 'No', 'evidence_url': 'https://example.org/x'}),
 ]
+# 21 Dec 2026: every writable column of the CSV files can be corrected (numbered from 19; 18 is added below)
+E2 = [
+    entry(19, 'correct_filmmaker', 'DIR-0058', {'country_codes': ['CAN', 'USA'], 'country_basis': 'Home community or residence',
+          'country_source': 'https://example.org/agj/where', 'source_3_url': 'https://example.org/agj/third',
+          'source_3_quote': 'A third page names him as a Cree and Métis filmmaker.', 'source_3_detail': 'Festival biography | B | 2026-12-21',
+          'evidence_url': 'https://example.org/agj/where'}),
+    entry(20, 'correct_film', 'FILM-0061', {'medium': 'Feature drama (test)', 'language_note': 'Some Cree is spoken (test).',
+                                            'evidence_url': 'https://example.org/fire-song/about'}),
+    entry(21, 'correct_media', 'FILM-3867', {'watch_2_label': 'Watch (test)', 'watch_2_url': 'https://example.org/watch/2',
+                                             'watch_2_note': 'Rental (test).', 'evidence_url': 'https://example.org/watch/2'}),
+    entry(22, 'correct_land', 'LAND-35833', {'name_note': 'A note on the name (test).', 'location_note': 'A note on the point (test).',
+                                             'evidence_url': 'https://example.org/cree/2'}, who='Atlas Owner', role='owner'),
+    # refused: a working note is an owner's to change
+    entry(23, 'correct_filmmaker', 'DIR-0058', {'maker_notes': 'No.', 'evidence_url': 'https://example.org/n'}),
+    entry(24, 'correct_filmmaker', 'DIR-0058', {'maker_notes': 'A working note (test).', 'evidence_url': 'https://example.org/n'},
+          who='Atlas Owner', role='owner'),
+    entry(25, 'correct_credit', 'FILM-0061', {'credit_of': 'DIR-0058', 'film_notes': 'A working note on the credit (test).',
+                                             'evidence_url': 'https://example.org/n2'}, who='Atlas Owner', role='owner'),
+    # refused: an address with no real host
+    entry(26, 'correct_film', 'FILM-0061', {'year': '2014', 'evidence_url': 'https://.www.test.com'}),
+]
 # held, and the entrant is not told why: a name once taken off the atlas (read from the scratch history at run time)
 import csv as _csv, glob as _glob, unicodedata as _u
 _f = lambda t: ''.join(c for c in _u.normalize('NFKD', t or '').casefold() if c.isalnum())
@@ -128,6 +160,7 @@ for _p in _glob.glob(os.path.join(REPO, 'atlas', 'master', 'filmmakers-*.csv')):
 REMOVED_NAME = next(r['name'] for _p in sorted(_glob.glob(os.path.join(REPO, 'atlas', 'history', 'history-removed-*.csv')))
                     for r in _csv.DictReader(open(_p, encoding='utf-8')) if (r.get('name') or '').strip() and _f(r['name']) not in _pub)
 E.append(entry(18, 'lead', '', {'name': REMOVED_NAME, 'evidence_url': 'https://example.org/again'}))
+E += E2
 STATE['entries'] = E
 STATE['pushes'] = [{'id': 'P20261220010000-0a0b0c0d', 'kind': 'push', 'requested_by': {'name': 'Atlas Owner'}, 'role': 'owner',
                     'requested_at': '2026-12-20T01:10:00Z'}]
@@ -141,14 +174,15 @@ print('--- run 1: entries')
 p = run('entries', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API, '--state', st)
 check('entries step exits cleanly', p.returncode == 0, p.stderr[-500:])
 R = STATE['results']
-for i in (1, 2, 3, 4, 5, 10, 11, 12, 13, 14):
+for i in (1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 19, 20, 21, 22, 24, 25):
     rid = E[i - 1]['id']
     check(f'entry {i} ({E[i-1]["kind"]}) applied', R.get(rid, {}).get('status') == 'applied', json.dumps(R.get(rid))[:300])
 for i in (15, 16, 18):
     rid = E[i - 1]['id']
     check(f'entry {i} held for John', R.get(rid, {}).get('status') == 'held', json.dumps(R.get(rid))[:300])
     print('     message:', R.get(rid, {}).get('message', '')[:220])
-for i, why in ((6, 'not in the list'), (7, 'already on the atlas'), (8, 'Queue check refused'), (9, 'owner'), (17, 'owner')):
+for i, why in ((6, 'not in the list'), (7, 'already on the atlas'), (8, 'Queue check refused'), (9, 'owner'), (17, 'owner'),
+               (23, 'only an owner'), (26, 'not in the right form')):
     rid = E[i - 1]['id']
     check(f'entry {i} refused ({why})', R.get(rid, {}).get('status') == 'refused' and why in R[rid]['message'], json.dumps(R.get(rid))[:400])
     print('     message:', R.get(rid, {}).get('message', '')[:220])
@@ -170,11 +204,12 @@ check('the real reason stays in the Queue row (private)', any(E[17]['id'] in l a
 changed = git(REPO, 'show', '--name-only', '--format=', head1).split()
 check('only Queue files changed (proposals, leads, lands proposals)', all(re.match(r'atlas/queue/(proposals|leads)[a-z-]*\.csv$|atlas/queue/lands-proposals\.csv$', f) for f in changed), changed)
 added = [l for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')]
-check('one row per written entry (13)', len(added) == 13, len(added))
+check('one row per written entry (19)', len(added) == 19, len(added))
+check('the commit message says what happened', re.match(r'Queue: 15 accepted on entry, 1 filed as a lead, 3 held for John \(entry area\)', msg), msg.splitlines()[0])
 held_rows = [l for l in added if 'For John: held on entry' in l]
 check('held rows are "needs more" with a For John note', len(held_rows) == 3 and all(',needs more,' in l for l in held_rows))
 check('the lead is written as a new lead', any(',lead,,new,Student Editor,' in l for l in added))
-check('the land rows are accepted in lands-proposals.csv', sum(1 for l in added if (',correct land,accepted,' in l or ',add land,accepted,' in l)) == 2)
+check('the land rows are accepted in lands-proposals.csv', sum(1 for l in added if (',correct land,accepted,' in l or ',add land,accepted,' in l)) == 3)
 for i in (6, 7, 8, 9, 17):
     check(f'refused entry {i} left nothing in the Queue', E[i - 1]['id'] not in diff)
 check('every other row is accepted with the entrant as proposed_by',
@@ -189,13 +224,30 @@ with tempfile.TemporaryDirectory() as t2:
     shutil.copytree(os.path.join(REPO, 'atlas'), os.path.join(t2, 'atlas'))
     m = subprocess.run([sys.executable, os.path.join(TOOLS, 'atlas', 'merge.py'), os.path.join(t2, 'atlas')], capture_output=True, text=True)
     last = m.stdout.strip().splitlines()[-1] if m.stdout.strip() else m.stderr[-300:]
-    check('the publish merge takes them (on a copy)', m.returncode == 0 and "'added': 2, 'corrected': 4, 'removed': 1, 'lands': 2" in last, last)
+    check('the publish merge takes them (on a copy)', m.returncode == 0 and "'added': 2, 'corrected': 9, 'removed': 1, 'lands': 3" in last, last)
     print('     merge:', last)
 
 W = STATE['worklists'] or {}
 check('worklists sent: [id, title or name] pairs only', W.get('lists') and all(len(x) == 2 and re.fullmatch(r'(DIR|FILM)-\d{4,}', x[0]) and isinstance(x[1], str)
       for v in W['lists'].values() for x in v) and set(W['meta']) == {'built', 'totals', 'counts'})
 print('     worklists:', W.get('meta', {}).get('counts'))
+
+# the records as the CSV files hold them, for the entry area's record sheets
+RC, RM = STATE['records'], STATE['records_meta'] or {}
+check('records sent in parts, a few at a time, then the time the CSV files were read', len(RC) > 60 and max(STATE['record_puts']) <= 20 and STATE['record_puts'][-1] == 0
+      and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', RM.get('built', '')), (len(RC), STATE['record_puts'][-3:], RM))
+check('every part is small enough for one database row', max(len(json.dumps(v, ensure_ascii=False)) for v in RC.values()) < 1_000_000)
+_m, _f2 = RC['m:00']['DIR-0058'], RC['f:00']['FILM-0061']
+check('a filmmaker is sent as the CSV row and their films', _m['row']['name'] == 'Adam Garnet Jones' and 'source_1_url' in _m['row'] and ['FILM-0061', 'Fire Song', '2015', 'Director'] in _m['films'], str(_m)[:300])
+check('a film is sent as the CSV row and its credits, with the filmmaker named', _f2['row']['title'] == 'Fire Song' and _f2['row']['year'] == '2015'
+      and _f2['credits'][0]['filmmaker_id'] == 'DIR-0058' and _f2['credits'][0]['name'] == 'Adam Garnet Jones', str(_f2)[:300])
+check('empty cells are left out', all(v != '' for part in RC.values() for rec in part.values() for v in rec['row'].values()))
+_ids = {i for k, part in RC.items() if k[0] == 'm' for i in part}
+check('only filmmakers the beta publishes are sent', _ids == {r['filmmaker_id'] for _p in _glob.glob(os.path.join(REPO, 'atlas', 'master', 'filmmakers-*.csv'))
+      for r in _csv.DictReader(open(_p, encoding='utf-8')) if r['status'] in ('Map Ready', 'Discovery · credit supported', 'Discovery · directing credit sourced')})
+check('a land is sent as its row', any('LAND-35833' in part and part['LAND-35833']['row']['name'] for k, part in RC.items() if k[0] == 'l'))
+check('the records were read before this run wrote anything (the corrections are not in them)', _f2['row'].get('medium') != 'Feature drama (test)')
+_puts = len(STATE['record_puts'])
 
 print('--- run 1: push')
 p = run('push', '--state', st, '--site', SITE, '--schema', SCHEMA, '--api', API, '--publish', 'ok')
@@ -219,6 +271,23 @@ lost = {E[0]['id']: R.pop(E[0]['id'])}
 p = run('entries', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API, '--state', st)
 check('no second commit', git(REPO, 'rev-parse', 'HEAD') == head1)
 check('unchanged work lists are not sent again (hash)', STATE.get('worklist_puts') == 1, STATE.get('worklist_puts'))
+check('unchanged records are not sent again: only the time is', STATE['record_puts'][_puts:] == [0], STATE['record_puts'][_puts:])
+
+print('--- records step: after a merge, only the parts that changed are sent')
+_puts = len(STATE['record_puts'])
+m = subprocess.run([sys.executable, os.path.join(TOOLS, 'atlas', 'merge.py'), os.path.join(REPO, 'atlas')], capture_output=True, text=True)
+p = run('records', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API)
+check('records step exits cleanly', m.returncode == 0 and p.returncode == 0, (m.stderr + p.stderr)[-400:])
+_new = STATE['record_puts'][_puts:]
+check('a handful of parts sent, not all', 0 < sum(_new) < 12, _new)
+_f3, _m3 = STATE['records']['f:00']['FILM-0061'], STATE['records']['m:00']['DIR-0058']
+check('the film row now carries the corrections', _f3['row'].get('medium') == 'Feature drama (test)' and _f3['row'].get('language_note') == 'Some Cree is spoken (test).' and _f3['row']['year'] == '2016', str(_f3['row'])[:300])
+check('the credit row carries its note', any(c.get('film_notes') == 'A working note on the credit (test).' and 'writer and director' in c.get('credit_note', '') for c in _f3['credits']))
+check('the filmmaker row carries countries, third source and note', _m3['row'].get('country_codes') == 'CAN; USA' and _m3['row'].get('source_3_url') == 'https://example.org/agj/third'
+      and _m3['row'].get('maker_notes') == 'A working note (test).' and _m3['row'].get('country_basis') == 'Home community or residence', str(_m3['row'])[:500])
+_w = next(rec for part in STATE['records'].values() for i, rec in part.items() if i == 'FILM-3867')
+check('the second watch link is in the film row', _w['row'].get('watch_2_url') == 'https://example.org/watch/2' and _w['row'].get('watch_1_note') == 'Free to stream (test).', str(_w['row'])[-300:])
+git(REPO, 'checkout', '-q', '--', 'atlas'); git(REPO, 'clean', '-qfd', 'atlas')
 check('reported as already applied', R.get(E[0]['id'], {}).get('message') == 'Already in the Queue.')
 
 print('--- run 3: an editor\'s push is refused; a push waits while an entry is unsettled; a failed publish stops it')

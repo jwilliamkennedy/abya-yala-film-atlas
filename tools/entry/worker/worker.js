@@ -4,10 +4,15 @@
 // /result with a GitHub Actions OIDC token, checked the same way against GitHub's keys.
 //
 // Storage: one D1 database bound as DB (tables in schema.sql: admins, entries, pushes, tasks, task_notes, documents).
+// The documents table also holds the records as the master CSV files have them ("rec:m:NN", "rec:f:NN", "rec:l:N",
+// sent by the apply step): a record's sheet in the entry area is read from there, with what was saved since on top.
 // Every query is a prepared statement with bound values; each request makes a handful of queries (D1's free plan allows
 // 50 per invocation). Taking a task is one conditional UPDATE, and a unique index keeps one live task per record.
 // Variables: GOOGLE_CLIENT_ID, OWNER_EMAIL, ALLOWED_ORIGINS (comma-separated), GITHUB_REPOSITORY_ALLOWED, and
 // optionally GITHUB_REPOSITORY_ID (the repository's number, which survives a rename).
+// Optional secret GITHUB_DISPATCH_TOKEN (a fine-grained token: the research repository only, Actions read and write):
+// with it, a saved entry starts the apply step at once instead of waiting for the hourly run (see nudge below); a Cron
+// Trigger on this Worker (every ten minutes) then catches what was saved while a run was already under way.
 // E-mail addresses never leave this Worker except to an owner (GET /admins, GET /submissions?all=1, GET /push) and to
 // the person they belong to (GET /me, their own entries).
 import { validateEntry } from '../../../beta/entry/validate.js';
@@ -18,6 +23,7 @@ const GITHUB_JWKS = 'https://token.actions.githubusercontent.com/.well-known/jwk
 const GITHUB_ISS = 'https://token.actions.githubusercontent.com';
 const MAX_BODY = 100 * 1024;
 const MAX_WORKLISTS = 8 * 1024 * 1024;
+const NUDGE_GAP = 8 * 60 * 1000;      // at most one started run in this time
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 class HttpError extends Error {
@@ -96,6 +102,7 @@ export function makeWorker(schema, opts = {}) {
     const p = await verifyJwt(token, GOOGLE_CERTS);
     if (!GOOGLE_ISS.includes(p.iss)) throw new HttpError(401, 'Sign in again.');
     if (!env.GOOGLE_CLIENT_ID || p.aud !== env.GOOGLE_CLIENT_ID) throw new HttpError(401, 'Sign in again.');
+    if (p.azp !== undefined && p.azp !== env.GOOGLE_CLIENT_ID) throw new HttpError(401, 'Sign in again.');
     if (!(p.email_verified === true || p.email_verified === 'true') || !p.email) throw new HttpError(403, 'This Google account has no verified address.');
     const email = String(p.email).toLowerCase();
     const listed = await env.DB.prepare('SELECT name, role FROM admins WHERE email = ?').bind(email).first();
@@ -136,7 +143,33 @@ export function makeWorker(schema, opts = {}) {
     requested_by: withEmail ? {name: r.requested_name, email: r.requested_email} : {name: r.requested_name}, role: r.role,
     requested_at: r.requested_at, result_at: r.result_at || ''});
 
-  async function route(request, env) {
+  // Start the apply step now (GitHub: the research repository's "Entry area" workflow), so an entry does not wait for
+  // the hourly run. Off unless the secret GITHUB_DISPATCH_TOKEN is set. At most one start in NUDGE_GAP; the run takes
+  // everything that is waiting, and the Cron Trigger starts another for what arrived after it began.
+  async function nudge(env, why) {
+    const token = env.GITHUB_DISPATCH_TOKEN, repo = env.GITHUB_REPOSITORY_ALLOWED;
+    if (!token || !repo) return 'off';
+    const at = iso();
+    const claim = await env.DB.prepare(`INSERT INTO documents (name, body, hash, updated) VALUES ('nudge:last', ?, '', ?)
+        ON CONFLICT (name) DO UPDATE SET body = excluded.body, updated = excluded.updated WHERE documents.updated < ?`)
+      .bind(why, at, new Date(now() - NUDGE_GAP).toISOString()).run();
+    if (!claim.meta.changes) return 'recent';
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/entry-apply.yml/dispatches`, {method: 'POST',
+      headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'atlas-entry-area', 'Content-Type': 'application/json'}, body: JSON.stringify({ref: 'main'})});
+    if (!res.ok) {
+      await env.DB.prepare("UPDATE documents SET body = ? WHERE name = 'nudge:last'").bind(`${why}: GitHub answered ${res.status}`).run();
+      return 'failed';
+    }
+    return 'sent';
+  }
+  async function scheduled(env) {
+    if (!env.GITHUB_DISPATCH_TOKEN) return 'off';
+    const w = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM entries WHERE status = 'pending') + (SELECT COUNT(*) FROM pushes WHERE status = 'pending') AS n").first();
+    return w?.n ? nudge(env, 'cron') : 'nothing waiting';
+  }
+
+  async function route(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const m = request.method;
@@ -201,10 +234,79 @@ export function makeWorker(schema, opts = {}) {
       return {ok: true, stored: stmts.length};
     }
 
+    if (path === '/records/hash' && m === 'GET') {
+      await githubCaller(request, env);
+      const rows = await all(DB.prepare("SELECT name, hash FROM documents WHERE name LIKE 'rec:%'"));
+      return {hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash]))};
+    }
+    if (path === '/records' && m === 'PUT') {
+      await githubCaller(request, env);
+      const b = await readBody(request, MAX_WORKLISTS);
+      const at = iso(), stmts = [], part = /^(?:[mf]:\d{2,4}|l:\d{1,2})$/;
+      for (const [k, v] of Object.entries(b.shards || {})) {
+        if (!part.test(k) || !v || typeof v !== 'object' || Array.isArray(v)) throw new HttpError(400, `Bad part ${k}.`);
+        const body = JSON.stringify(v);
+        if (body.length > 1.8e6) throw new HttpError(413, `Part ${k} is too large for one row.`);
+        stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`rec:${k}`, body, String(b.hashes?.[k] || ''), at));
+      }
+      if (b.meta) {
+        if (!Array.isArray(b.keep) || b.keep.some((k) => !part.test(k))) throw new HttpError(400, 'Send {meta, keep}.');
+        stmts.push(DB.prepare("DELETE FROM documents WHERE name LIKE 'rec:_:%' AND name NOT IN (SELECT 'rec:' || value FROM json_each(?))").bind(JSON.stringify(b.keep)));
+        stmts.push(DB.prepare('INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)')
+          .bind('rec:meta', JSON.stringify({built: String(b.meta.built || at), counts: b.meta.counts || {}}), '', at));
+      }
+      if (!stmts.length) throw new HttpError(400, 'Nothing to store.');
+      if (stmts.length > 40) throw new HttpError(413, 'Send fewer parts at a time.');
+      await DB.batch(stmts);
+      return {ok: true, stored: stmts.length};
+    }
+
     // ---------------- administrators (Google ID token) ----------------
     const me = await googleUser(request, env);
     const owner = me.role === 'owner';
     if (path === '/me' && m === 'GET') return {email: me.email, name: me.name, role: me.role};
+    // everything the opening view needs, in one call
+    if (path === '/start' && m === 'GET') {
+      const [t, w, r, a] = await Promise.all([
+        taskList(env, me, null),
+        DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first(),
+        DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'").first(),
+        owner ? all(DB.prepare('SELECT email, name, role FROM admins ORDER BY name')) : null,
+      ]);
+      return {...t, me: {email: me.email, name: me.name, role: me.role}, worklists: w ? JSON.parse(w.body) : {built: '', totals: {}, counts: {}},
+        records: r ? JSON.parse(r.body) : null, admins: a || undefined, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly'};
+    }
+    // one record as the CSV files hold it, and what has been saved about it in the entry area since
+    const rm = /^\/record\/([A-Za-z0-9-]{6,80})$/.exec(path);
+    if (rm && m === 'GET') {
+      const id = rm[1];
+      const n = Number((/(\d+)$/.exec(id) || [])[1]);
+      let kind, part;
+      if (/^DIR-\d{4,}$/.test(id)) { kind = 'filmmaker'; part = `m:${String(Math.floor(n / 100)).padStart(2, '0')}`; }
+      else if (/^FILM-\d{4,}$/.test(id)) { kind = 'film'; part = `f:${String(Math.floor(n / 100)).padStart(2, '0')}`; }
+      else if (new RegExp(schema.patterns.land_id).test(id)) {
+        if (!owner) throw new HttpError(403, 'Only an owner can open a land.');
+        kind = 'land'; part = `l:${[...id].reduce((x, c) => x + c.charCodeAt(0), 0) % 12}`;
+      } else throw new HttpError(404, 'No such record.');
+      const [doc, meta, ent] = await DB.batch([
+        DB.prepare('SELECT body FROM documents WHERE name = ?').bind(`rec:${part}`),
+        DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'"),
+        DB.prepare("SELECT * FROM entries WHERE target = ? AND status IN ('pending', 'applied', 'held') ORDER BY entered_at DESC LIMIT 40").bind(id),
+      ]);
+      if (!meta.results[0]) throw new HttpError(503, 'The records have not been read from the CSV files yet.');
+      const built = JSON.parse(meta.results[0].body).built || '';
+      const rec = doc.results[0] ? JSON.parse(doc.results[0].body)[id] : null;
+      if (!rec) throw new HttpError(404, 'This record is not in the CSV files the beta is made from.');
+      const hide = owner ? [] : (schema.owner_columns || []);
+      const strip = (o) => { for (const c of hide) delete o[c]; return o; };
+      const changes = ent.results.map((r) => {
+        const o = entryOut(r, false);
+        // still to reach the CSV: not written yet, or written to the Queue after the CSV files were last read
+        return {id: o.id, kind: o.kind, fields: o.fields, status: o.status, message: o.message, by: o.entered_by.name, at: o.entered_at,
+          waiting: o.status === 'pending' || (o.status === 'applied' && (!built || o.result_at > built))};
+      });
+      return {id, kind, built, row: strip(rec.row || {}), films: rec.films, credits: rec.credits ? rec.credits.map(strip) : undefined, changes};
+    }
     if (path === '/worklists' && m === 'GET') {
       const r = await DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first();
       return r ? JSON.parse(r.body) : {built: '', totals: {}, counts: {}};
@@ -224,7 +326,8 @@ export function makeWorker(schema, opts = {}) {
             WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ?
               AND (gap = '' OR gap IN (SELECT value FROM json_each(?)))`).bind(id, at, me.name, me.email, v.entry.target, JSON.stringify(gaps)),
       ]);
-      return {id, status: 201};
+      ctx?.waitUntil?.(nudge(env, 'entry').catch(() => {}));
+      return {id, at, writes: env.GITHUB_DISPATCH_TOKEN ? 'prompt' : 'hourly', status: 201};
     }
     if (path === '/submissions' && m === 'GET') {
       const everyone = url.searchParams.get('all') === '1';
@@ -266,6 +369,7 @@ export function makeWorker(schema, opts = {}) {
           if (/UNIQUE|constraint/i.test(String(e?.message))) throw new HttpError(409, 'A push is already waiting to be sent.');
           throw e;
         }
+        ctx?.waitUntil?.(nudge(env, 'push').catch(() => {}));
         return {id, status: 201};
       }
       const last = await DB.prepare('SELECT * FROM pushes ORDER BY requested_at DESC LIMIT 1').first();
@@ -298,26 +402,28 @@ export function makeWorker(schema, opts = {}) {
     return t ? (await withNotes(DB, [t], me))[0] : null;
   }
 
+  async function taskList(env, me, before) {
+    const DB = env.DB;
+    const week = new Date(now() - 7 * 864e5).toISOString();
+    const [counts, live, done] = await DB.batch([
+      DB.prepare(`SELECT SUM(status = 'open') AS open, SUM(status = 'in_hand') AS in_hand, SUM(status IN ${LIVE_SQL}) AS live,
+          SUM(status = 'done' AND updated >= ?) AS done_week, SUM(status = 'done') AS done, SUM(assigned_email = ? AND status IN ${LIVE_SQL}) AS mine FROM tasks`).bind(week, me.email),
+      DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} ORDER BY updated DESC LIMIT 501`),
+      DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status = 'done' AND (? IS NULL OR updated < ?) ORDER BY updated DESC LIMIT 101`).bind(before, before),
+    ]);
+    const c = counts.results[0] || {};
+    const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
+    const list = await withNotes(DB, [...liveRows, ...doneRows], me);
+    return {tasks: list, me: {name: me.name, role: me.role},
+      counts: {open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0},
+      more_live: live.results.length > 500, more_done: done.results.length > 100, next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ''};
+  }
+
   async function tasks(request, env, me, url, path, m) {
     const DB = env.DB, at = iso(), owner = me.role === 'owner';
     const newId = () => `T${stamp(now())}-${randomHex(4)}`;
     const wl = Object.fromEntries((schema.worklists || []).map((w) => [w.key, w]));
-    if (path === '/tasks' && m === 'GET') {
-      const before = url.searchParams.get('before') || null;
-      const week = new Date(now() - 7 * 864e5).toISOString();
-      const [counts, live, done] = await DB.batch([
-        DB.prepare(`SELECT SUM(status = 'open') AS open, SUM(status = 'in_hand') AS in_hand, SUM(status IN ${LIVE_SQL}) AS live,
-            SUM(status = 'done' AND updated >= ?) AS done_week, SUM(status = 'done') AS done, SUM(assigned_email = ? AND status IN ${LIVE_SQL}) AS mine FROM tasks`).bind(week, me.email),
-        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} ORDER BY updated DESC LIMIT 501`),
-        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status = 'done' AND (? IS NULL OR updated < ?) ORDER BY updated DESC LIMIT 101`).bind(before, before),
-      ]);
-      const c = counts.results[0] || {};
-      const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
-      const list = await withNotes(DB, [...liveRows, ...doneRows], me);
-      return {tasks: list, me: {name: me.name, role: me.role},
-        counts: {open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0},
-        more_live: live.results.length > 500, more_done: done.results.length > 100, next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ''};
-    }
+    if (path === '/tasks' && m === 'GET') return taskList(env, me, url.searchParams.get('before') || null);
     if (path === '/tasks' && m === 'POST') {
       const b = await readBody(request);
       const title = String(b.title || '').trim();
@@ -458,14 +564,16 @@ export function makeWorker(schema, opts = {}) {
   }
 
   return {
-    async fetch(request, env) {
+    async scheduled(event, env, ctx) { ctx?.waitUntil?.(scheduled(env).catch(() => {})); },
+    runScheduled: scheduled,
+    async fetch(request, env, ctx) {
       const c = cors(request, env);
       const json = (status, body) => new Response(JSON.stringify(body), {status,
         headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...c.headers}});
       if (!c.ok) return json(403, {error: 'This address may not use the entry area.'});
       if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: c.headers});
       try {
-        const out = await route(request, env);
+        const out = await route(request, env, ctx);
         const status = out.status || 200;
         delete out.status;
         return json(status, out);

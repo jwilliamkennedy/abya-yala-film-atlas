@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 /shots/
 tools/pages/public.json
+tools/entry/node_modules/
+tools/entry/shots/
+tools/entry/tests/tmp/
+tools/entry/package-lock.json

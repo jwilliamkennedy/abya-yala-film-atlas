@@ -1,14 +1,14 @@
 // ../../beta/entry/schema.json
 var schema_default = {
-  version: 2,
-  about: "The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py.",
+  version: 3,
+  about: `The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py. "records" names the sections of a record's sheet by kind; a field marked owners_only is shown to and taken from owners only; "owner_columns" are CSV columns the Worker gives to owners only.`,
   limits: {
     text: 600,
     textarea: 5e3,
     note: 1e3
   },
   patterns: {
-    url: "^https?://\\S+$",
+    url: "^https?://(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}(?::\\d{1,5})?(?:[/?#]\\S*)?$",
     year: "^\\d{4}$",
     minutes: "^\\d{1,4}$",
     detail: "^[^|]+ \\| [ABCD] \\| \\d{4}-\\d{2}-\\d{2}$",
@@ -21,10 +21,12 @@ var schema_default = {
   },
   clear: "[clear]",
   no_clear: [
-    "name",
-    "title",
+    "entity",
+    "kind",
     "land_id",
-    "kind"
+    "name",
+    "shown",
+    "title"
   ],
   hold: {
     why: 'Held for John: the Queue keeps it as "needs more" with a note for him, and nothing goes on the beta until he decides.',
@@ -47,39 +49,17 @@ var schema_default = {
       label: "Tasks"
     },
     {
+      key: "records",
+      label: "Records"
+    },
+    {
       key: "add",
       label: "Add",
       items: [
         "lead",
         "add_filmmaker",
-        "add_film"
-      ]
-    },
-    {
-      key: "correct",
-      label: "Correct",
-      items: [
-        "correct_filmmaker",
-        "correct_film",
-        "correct_credit",
-        "correct_media"
-      ]
-    },
-    {
-      key: "lands",
-      label: "Lands",
-      owners_only: true,
-      items: [
-        "correct_land",
+        "add_film",
         "add_land"
-      ]
-    },
-    {
-      key: "remove",
-      label: "Take off",
-      owners_only: true,
-      items: [
-        "remove"
       ]
     },
     {
@@ -210,7 +190,7 @@ var schema_default = {
   ],
   kinds: {
     lead: {
-      label: "Add a lead",
+      label: "A lead",
       lede: "A name worth looking into, when there is no page yet that names their people. It stays in the Queue, off the atlas, until someone finds that page.",
       action: "lead",
       target: null,
@@ -265,7 +245,7 @@ var schema_default = {
       ]
     },
     add_filmmaker: {
-      label: "Add a filmmaker",
+      label: "A filmmaker",
       lede: "Someone who is not on the atlas yet, with their first film. You need a page that names their people in its own words, and a page that credits them as director.",
       action: "add filmmaker",
       target: null,
@@ -496,7 +476,7 @@ var schema_default = {
       status: "accepted"
     },
     add_film: {
-      label: "Add a film to a filmmaker",
+      label: "A film for a filmmaker",
       lede: "A film or credit for someone already on the atlas. You need a page that credits them on this film.",
       action: "add film",
       target: "filmmaker",
@@ -628,7 +608,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Add a film"
     },
     correct_filmmaker: {
       label: "Correct a filmmaker",
@@ -653,6 +634,13 @@ var schema_default = {
           group: "Who they are"
         },
         {
+          name: "entity",
+          type: "select",
+          label: "A person or a collective",
+          group: "Who they are",
+          list: "entity"
+        },
+        {
           name: "nation",
           label: "Their people, as the source names them",
           type: "text",
@@ -669,6 +657,27 @@ var schema_default = {
           label: "How the source says it",
           type: "select",
           list: "affiliation_basis",
+          group: "Who they are"
+        },
+        {
+          name: "country_codes",
+          type: "multi",
+          label: "Countries",
+          group: "Who they are",
+          list: "country_code",
+          help: "Only what a page states."
+        },
+        {
+          name: "country_basis",
+          type: "select",
+          label: "Why those countries",
+          group: "Who they are",
+          list: "country_basis"
+        },
+        {
+          name: "country_source",
+          type: "url",
+          label: "Page that gives the countries",
           group: "Who they are"
         },
         {
@@ -714,6 +723,32 @@ var schema_default = {
           group: "Sources"
         },
         {
+          name: "source_3_url",
+          type: "url",
+          label: "A third page",
+          group: "Sources"
+        },
+        {
+          name: "source_3_quote",
+          type: "textarea",
+          label: "Its words",
+          group: "Sources"
+        },
+        {
+          name: "source_3_detail",
+          type: "detail",
+          label: "What kind of page it is",
+          group: "Sources"
+        },
+        {
+          name: "maker_notes",
+          type: "textarea",
+          label: "Working note on this filmmaker",
+          group: "Notes",
+          owners_only: true,
+          help: "Kept in the CSV; not shown on the site."
+        },
+        {
           name: "evidence_url",
           label: "Page that shows the correction",
           type: "url",
@@ -730,7 +765,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Filmmaker"
     },
     correct_film: {
       label: "Correct a film",
@@ -752,6 +788,13 @@ var schema_default = {
           label: "Year",
           type: "year",
           group: "The film"
+        },
+        {
+          name: "medium",
+          type: "text",
+          label: "How the source describes the film",
+          group: "The film",
+          help: "For example: Short documentary."
         },
         {
           name: "form",
@@ -817,6 +860,13 @@ var schema_default = {
           group: "Themes and languages"
         },
         {
+          name: "language_note",
+          type: "text",
+          label: "Note on the languages",
+          group: "Themes and languages",
+          help: "For example: a language that is not in the list."
+        },
+        {
           name: "evidence_url",
           label: "Page that shows the correction",
           type: "url",
@@ -833,7 +883,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Film"
     },
     correct_credit: {
       label: "Correct a credit",
@@ -879,6 +930,14 @@ var schema_default = {
           group: "The credit"
         },
         {
+          name: "film_notes",
+          type: "textarea",
+          label: "Working note on this credit",
+          group: "The credit",
+          owners_only: true,
+          help: "Kept in the CSV; not shown on the site."
+        },
+        {
           name: "evidence_url",
           label: "Page that shows the change",
           type: "url",
@@ -895,7 +954,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Credits"
     },
     correct_media: {
       label: "Images and where to watch",
@@ -931,6 +991,24 @@ var schema_default = {
           label: "Watch link: note",
           help: "For example: Free to stream in Canada.",
           type: "text",
+          group: "Where to watch"
+        },
+        {
+          name: "watch_2_label",
+          type: "text",
+          label: "Second watch link: its words",
+          group: "Where to watch"
+        },
+        {
+          name: "watch_2_url",
+          type: "url",
+          label: "Second watch link: address",
+          group: "Where to watch"
+        },
+        {
+          name: "watch_2_note",
+          type: "text",
+          label: "Second watch link: note",
           group: "Where to watch"
         },
         {
@@ -983,7 +1061,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Images and where to watch"
     },
     correct_land: {
       label: "Correct a land",
@@ -1038,6 +1117,12 @@ var schema_default = {
           group: "The land"
         },
         {
+          name: "name_note",
+          type: "text",
+          label: "Note on the name",
+          group: "The land"
+        },
+        {
           name: "place",
           label: "Place of the point",
           type: "text",
@@ -1068,6 +1153,27 @@ var schema_default = {
           group: "The point"
         },
         {
+          name: "location_note",
+          type: "text",
+          label: "Note on the point",
+          group: "The point"
+        },
+        {
+          name: "country_codes",
+          type: "multi",
+          label: "Countries",
+          group: "The point",
+          list: "country_code"
+        },
+        {
+          name: "shown",
+          type: "select",
+          label: "Shown on the atlas",
+          group: "The point",
+          list: "land_shown",
+          help: '"held" keeps its links to filmmakers off the site.'
+        },
+        {
           name: "evidence_url",
           label: "Page that shows the change",
           type: "url",
@@ -1083,10 +1189,11 @@ var schema_default = {
           help: "Optional. Anything John should decide or know. It is kept with the entry.",
           group: "Note for John"
         }
-      ]
+      ],
+      section: "Land"
     },
     add_land: {
-      label: "Add a land or community point",
+      label: "A land or community point",
       lede: "A new entry in the Atlas Lands table, resting on its own sources. A community point takes an id of the form LAND-ICA-NAME.",
       action: "add land",
       target: null,
@@ -1232,7 +1339,8 @@ var schema_default = {
         }
       ],
       file: "proposals",
-      status: "accepted"
+      status: "accepted",
+      section: "Take off"
     }
   },
   push: {
@@ -1508,6 +1616,10 @@ var schema_default = {
       "Film publicity image",
       "Film image",
       "Poster"
+    ],
+    land_shown: [
+      "yes",
+      "held"
     ]
   },
   task_statuses: {
@@ -1516,7 +1628,28 @@ var schema_default = {
     sent: "Sent",
     done: "Done",
     held: "Held for John"
-  }
+  },
+  records: {
+    filmmaker: [
+      "correct_filmmaker",
+      "add_film",
+      "remove"
+    ],
+    film: [
+      "correct_film",
+      "correct_media",
+      "correct_credit",
+      "remove"
+    ],
+    land: [
+      "correct_land"
+    ]
+  },
+  owner_columns: [
+    "maker_notes",
+    "film_notes",
+    "audit_note"
+  ]
 };
 
 // ../../beta/entry/validate.js
@@ -1565,6 +1698,10 @@ function validateEntry(schema, body, role) {
   for (const f of kind.fields) {
     const raw = given?.[f.name];
     if (raw === void 0 || raw === null) continue;
+    if (f.owners_only && role !== "owner") {
+      fail(`${labelOf(f)}: only an owner of the atlas can change this.`);
+      continue;
+    }
     if (typeof raw !== "string" && !(f.type === "multi" && Array.isArray(raw)) && !(f.type === "lands" && Array.isArray(raw))) {
       fail(`${labelOf(f)}: not text.`);
       continue;
@@ -1586,7 +1723,7 @@ function validateEntry(schema, body, role) {
         if (value.length > lim.textarea) fail(`${labelOf(f)}: too long.`);
         break;
       case "url":
-        if (!re("url").test(value)) fail(`${labelOf(f)}: give a full web address starting with https://.`);
+        if (!re("url").test(value)) fail(`${labelOf(f)}: give the full web address of the page, starting with https://.`);
         break;
       case "year":
         if (!re("year").test(value)) fail(`${labelOf(f)}: four digits, for example 2019.`);
@@ -1666,6 +1803,7 @@ var GITHUB_JWKS = "https://token.actions.githubusercontent.com/.well-known/jwks"
 var GITHUB_ISS = "https://token.actions.githubusercontent.com";
 var MAX_BODY = 100 * 1024;
 var MAX_WORKLISTS = 8 * 1024 * 1024;
+var NUDGE_GAP = 8 * 60 * 1e3;
 var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var HttpError = class extends Error {
   constructor(status, message) {
@@ -1753,6 +1891,7 @@ function makeWorker(schema, opts = {}) {
     const p = await verifyJwt(token, GOOGLE_CERTS);
     if (!GOOGLE_ISS.includes(p.iss)) throw new HttpError(401, "Sign in again.");
     if (!env.GOOGLE_CLIENT_ID || p.aud !== env.GOOGLE_CLIENT_ID) throw new HttpError(401, "Sign in again.");
+    if (p.azp !== void 0 && p.azp !== env.GOOGLE_CLIENT_ID) throw new HttpError(401, "Sign in again.");
     if (!(p.email_verified === true || p.email_verified === "true") || !p.email) throw new HttpError(403, "This Google account has no verified address.");
     const email = String(p.email).toLowerCase();
     const listed = await env.DB.prepare("SELECT name, role FROM admins WHERE email = ?").bind(email).first();
@@ -1812,7 +1951,36 @@ function makeWorker(schema, opts = {}) {
     requested_at: r.requested_at,
     result_at: r.result_at || ""
   });
-  async function route(request, env) {
+  async function nudge(env, why) {
+    const token = env.GITHUB_DISPATCH_TOKEN, repo = env.GITHUB_REPOSITORY_ALLOWED;
+    if (!token || !repo) return "off";
+    const at = iso();
+    const claim = await env.DB.prepare(`INSERT INTO documents (name, body, hash, updated) VALUES ('nudge:last', ?, '', ?)
+        ON CONFLICT (name) DO UPDATE SET body = excluded.body, updated = excluded.updated WHERE documents.updated < ?`).bind(why, at, new Date(now() - NUDGE_GAP).toISOString()).run();
+    if (!claim.meta.changes) return "recent";
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/entry-apply.yml/dispatches`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "atlas-entry-area",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: "main" })
+    });
+    if (!res.ok) {
+      await env.DB.prepare("UPDATE documents SET body = ? WHERE name = 'nudge:last'").bind(`${why}: GitHub answered ${res.status}`).run();
+      return "failed";
+    }
+    return "sent";
+  }
+  async function scheduled(env) {
+    if (!env.GITHUB_DISPATCH_TOKEN) return "off";
+    const w = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM entries WHERE status = 'pending') + (SELECT COUNT(*) FROM pushes WHERE status = 'pending') AS n").first();
+    return w?.n ? nudge(env, "cron") : "nothing waiting";
+  }
+  async function route(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
     const m = request.method;
@@ -1879,9 +2047,95 @@ function makeWorker(schema, opts = {}) {
       await DB.batch(stmts);
       return { ok: true, stored: stmts.length };
     }
+    if (path === "/records/hash" && m === "GET") {
+      await githubCaller(request, env);
+      const rows = await all(DB.prepare("SELECT name, hash FROM documents WHERE name LIKE 'rec:%'"));
+      return { hashes: Object.fromEntries(rows.map((r) => [r.name, r.hash])) };
+    }
+    if (path === "/records" && m === "PUT") {
+      await githubCaller(request, env);
+      const b = await readBody(request, MAX_WORKLISTS);
+      const at = iso(), stmts = [], part = /^(?:[mf]:\d{2,4}|l:\d{1,2})$/;
+      for (const [k, v] of Object.entries(b.shards || {})) {
+        if (!part.test(k) || !v || typeof v !== "object" || Array.isArray(v)) throw new HttpError(400, `Bad part ${k}.`);
+        const body = JSON.stringify(v);
+        if (body.length > 18e5) throw new HttpError(413, `Part ${k} is too large for one row.`);
+        stmts.push(DB.prepare("INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)").bind(`rec:${k}`, body, String(b.hashes?.[k] || ""), at));
+      }
+      if (b.meta) {
+        if (!Array.isArray(b.keep) || b.keep.some((k) => !part.test(k))) throw new HttpError(400, "Send {meta, keep}.");
+        stmts.push(DB.prepare("DELETE FROM documents WHERE name LIKE 'rec:_:%' AND name NOT IN (SELECT 'rec:' || value FROM json_each(?))").bind(JSON.stringify(b.keep)));
+        stmts.push(DB.prepare("INSERT OR REPLACE INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)").bind("rec:meta", JSON.stringify({ built: String(b.meta.built || at), counts: b.meta.counts || {} }), "", at));
+      }
+      if (!stmts.length) throw new HttpError(400, "Nothing to store.");
+      if (stmts.length > 40) throw new HttpError(413, "Send fewer parts at a time.");
+      await DB.batch(stmts);
+      return { ok: true, stored: stmts.length };
+    }
     const me = await googleUser(request, env);
     const owner = me.role === "owner";
     if (path === "/me" && m === "GET") return { email: me.email, name: me.name, role: me.role };
+    if (path === "/start" && m === "GET") {
+      const [t, w, r, a] = await Promise.all([
+        taskList(env, me, null),
+        DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first(),
+        DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'").first(),
+        owner ? all(DB.prepare("SELECT email, name, role FROM admins ORDER BY name")) : null
+      ]);
+      return {
+        ...t,
+        me: { email: me.email, name: me.name, role: me.role },
+        worklists: w ? JSON.parse(w.body) : { built: "", totals: {}, counts: {} },
+        records: r ? JSON.parse(r.body) : null,
+        admins: a || void 0,
+        writes: env.GITHUB_DISPATCH_TOKEN ? "prompt" : "hourly"
+      };
+    }
+    const rm = /^\/record\/([A-Za-z0-9-]{6,80})$/.exec(path);
+    if (rm && m === "GET") {
+      const id = rm[1];
+      const n = Number((/(\d+)$/.exec(id) || [])[1]);
+      let kind, part;
+      if (/^DIR-\d{4,}$/.test(id)) {
+        kind = "filmmaker";
+        part = `m:${String(Math.floor(n / 100)).padStart(2, "0")}`;
+      } else if (/^FILM-\d{4,}$/.test(id)) {
+        kind = "film";
+        part = `f:${String(Math.floor(n / 100)).padStart(2, "0")}`;
+      } else if (new RegExp(schema.patterns.land_id).test(id)) {
+        if (!owner) throw new HttpError(403, "Only an owner can open a land.");
+        kind = "land";
+        part = `l:${[...id].reduce((x, c) => x + c.charCodeAt(0), 0) % 12}`;
+      } else throw new HttpError(404, "No such record.");
+      const [doc, meta, ent] = await DB.batch([
+        DB.prepare("SELECT body FROM documents WHERE name = ?").bind(`rec:${part}`),
+        DB.prepare("SELECT body FROM documents WHERE name = 'rec:meta'"),
+        DB.prepare("SELECT * FROM entries WHERE target = ? AND status IN ('pending', 'applied', 'held') ORDER BY entered_at DESC LIMIT 40").bind(id)
+      ]);
+      if (!meta.results[0]) throw new HttpError(503, "The records have not been read from the CSV files yet.");
+      const built = JSON.parse(meta.results[0].body).built || "";
+      const rec = doc.results[0] ? JSON.parse(doc.results[0].body)[id] : null;
+      if (!rec) throw new HttpError(404, "This record is not in the CSV files the beta is made from.");
+      const hide = owner ? [] : schema.owner_columns || [];
+      const strip = (o) => {
+        for (const c of hide) delete o[c];
+        return o;
+      };
+      const changes = ent.results.map((r) => {
+        const o = entryOut(r, false);
+        return {
+          id: o.id,
+          kind: o.kind,
+          fields: o.fields,
+          status: o.status,
+          message: o.message,
+          by: o.entered_by.name,
+          at: o.entered_at,
+          waiting: o.status === "pending" || o.status === "applied" && (!built || o.result_at > built)
+        };
+      });
+      return { id, kind, built, row: strip(rec.row || {}), films: rec.films, credits: rec.credits ? rec.credits.map(strip) : void 0, changes };
+    }
     if (path === "/worklists" && m === "GET") {
       const r = await DB.prepare("SELECT body FROM documents WHERE name = 'worklists:meta'").first();
       return r ? JSON.parse(r.body) : { built: "", totals: {}, counts: {} };
@@ -1899,7 +2153,9 @@ function makeWorker(schema, opts = {}) {
             WHERE assigned_email = ? AND status IN ('open', 'in_hand') AND record_id = ?
               AND (gap = '' OR gap IN (SELECT value FROM json_each(?)))`).bind(id, at, me.name, me.email, v.entry.target, JSON.stringify(gaps))
       ]);
-      return { id, status: 201 };
+      ctx?.waitUntil?.(nudge(env, "entry").catch(() => {
+      }));
+      return { id, at, writes: env.GITHUB_DISPATCH_TOKEN ? "prompt" : "hourly", status: 201 };
     }
     if (path === "/submissions" && m === "GET") {
       const everyone = url.searchParams.get("all") === "1";
@@ -1940,6 +2196,8 @@ function makeWorker(schema, opts = {}) {
           if (/UNIQUE|constraint/i.test(String(e?.message))) throw new HttpError(409, "A push is already waiting to be sent.");
           throw e;
         }
+        ctx?.waitUntil?.(nudge(env, "push").catch(() => {
+        }));
         return { id, status: 201 };
       }
       const last = await DB.prepare("SELECT * FROM pushes ORDER BY requested_at DESC LIMIT 1").first();
@@ -1980,31 +2238,32 @@ function makeWorker(schema, opts = {}) {
     const t = await DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE id = ?`).bind(id).first();
     return t ? (await withNotes(DB, [t], me))[0] : null;
   }
+  async function taskList(env, me, before) {
+    const DB = env.DB;
+    const week = new Date(now() - 7 * 864e5).toISOString();
+    const [counts, live, done] = await DB.batch([
+      DB.prepare(`SELECT SUM(status = 'open') AS open, SUM(status = 'in_hand') AS in_hand, SUM(status IN ${LIVE_SQL}) AS live,
+          SUM(status = 'done' AND updated >= ?) AS done_week, SUM(status = 'done') AS done, SUM(assigned_email = ? AND status IN ${LIVE_SQL}) AS mine FROM tasks`).bind(week, me.email),
+      DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} ORDER BY updated DESC LIMIT 501`),
+      DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status = 'done' AND (? IS NULL OR updated < ?) ORDER BY updated DESC LIMIT 101`).bind(before, before)
+    ]);
+    const c = counts.results[0] || {};
+    const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
+    const list = await withNotes(DB, [...liveRows, ...doneRows], me);
+    return {
+      tasks: list,
+      me: { name: me.name, role: me.role },
+      counts: { open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0 },
+      more_live: live.results.length > 500,
+      more_done: done.results.length > 100,
+      next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ""
+    };
+  }
   async function tasks(request, env, me, url, path, m) {
     const DB = env.DB, at = iso(), owner = me.role === "owner";
     const newId = () => `T${stamp(now())}-${randomHex(4)}`;
     const wl = Object.fromEntries((schema.worklists || []).map((w) => [w.key, w]));
-    if (path === "/tasks" && m === "GET") {
-      const before = url.searchParams.get("before") || null;
-      const week = new Date(now() - 7 * 864e5).toISOString();
-      const [counts, live, done] = await DB.batch([
-        DB.prepare(`SELECT SUM(status = 'open') AS open, SUM(status = 'in_hand') AS in_hand, SUM(status IN ${LIVE_SQL}) AS live,
-            SUM(status = 'done' AND updated >= ?) AS done_week, SUM(status = 'done') AS done, SUM(assigned_email = ? AND status IN ${LIVE_SQL}) AS mine FROM tasks`).bind(week, me.email),
-        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status IN ${LIVE_SQL} ORDER BY updated DESC LIMIT 501`),
-        DB.prepare(`SELECT ${TASK_COLS} FROM tasks WHERE status = 'done' AND (? IS NULL OR updated < ?) ORDER BY updated DESC LIMIT 101`).bind(before, before)
-      ]);
-      const c = counts.results[0] || {};
-      const liveRows = live.results.slice(0, 500), doneRows = done.results.slice(0, 100);
-      const list = await withNotes(DB, [...liveRows, ...doneRows], me);
-      return {
-        tasks: list,
-        me: { name: me.name, role: me.role },
-        counts: { open: c.open || 0, in_hand: c.in_hand || 0, live: c.live || 0, done_this_week: c.done_week || 0, done: c.done || 0, mine: c.mine || 0 },
-        more_live: live.results.length > 500,
-        more_done: done.results.length > 100,
-        next_before: done.results.length > 100 ? doneRows[doneRows.length - 1].updated : ""
-      };
-    }
+    if (path === "/tasks" && m === "GET") return taskList(env, me, url.searchParams.get("before") || null);
     if (path === "/tasks" && m === "POST") {
       const b = await readBody(request);
       const title = String(b.title || "").trim();
@@ -2139,7 +2398,12 @@ function makeWorker(schema, opts = {}) {
     } };
   }
   return {
-    async fetch(request, env) {
+    async scheduled(event, env, ctx) {
+      ctx?.waitUntil?.(scheduled(env).catch(() => {
+      }));
+    },
+    runScheduled: scheduled,
+    async fetch(request, env, ctx) {
       const c = cors(request, env);
       const json = (status, body) => new Response(JSON.stringify(body), {
         status,
@@ -2148,7 +2412,7 @@ function makeWorker(schema, opts = {}) {
       if (!c.ok) return json(403, { error: "This address may not use the entry area." });
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: c.headers });
       try {
-        const out = await route(request, env);
+        const out = await route(request, env, ctx);
         const status = out.status || 200;
         delete out.status;
         return json(status, out);

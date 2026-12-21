@@ -5,7 +5,9 @@
 #               and a trial merge, commits as John Kennedy and reports each result back
 #   2. publish  a push made with this run's own token starts no other workflow, so Publish to beta is started here and
 #               watched to the end, as queue-push.yml does
-#   3. push     only then, and only if an owner asked: one request appended to the site repository's
+#   3. records  the records as the master CSV files hold them after that publish run are sent to the Worker, which the
+#               entry area's record sheets are read from (step 1 sends them too, before anything is written)
+#   4. push     only then, and only if an owner asked: one request appended to the site repository's
 #               .github/atlas/promote-request.txt, with the existing SITE_TOKEN, as queue-push.yml reaches it
 # Needs: the repository variable ENTRY_API (the Worker's address) and the existing secret SITE_TOKEN.
 # Before adding this file, add "entry-apply.yml" to ALLOWED['.github/workflows'] in the site repository's
@@ -62,6 +64,13 @@ jobs:
           id="$before"
           for i in $(seq 1 30); do sleep 10; id=$(gh run list --workflow publish-beta.yml -L1 --json databaseId -q '.[0].databaseId'); [ "$id" != "$before" ] && break; done
           if [ "$id" != "$before" ] && gh run watch "$id" --exit-status --interval 20; then echo "result=ok" >> "$GITHUB_OUTPUT"; else echo "result=failed" >> "$GITHUB_OUTPUT"; fi
+      - name: Send the Worker the records as the CSV files hold them now
+        if: steps.ready.outputs.go == 'yes' && steps.publish.outputs.result == 'ok'
+        run: |
+          git pull -q --ff-only origin main || git pull -q --rebase origin main
+          python3 "$RUNNER_TEMP/tools-site/tools/entry/entry_apply.py" records --repo . \
+            --tools "$RUNNER_TEMP/tools-site/tools" --schema "$RUNNER_TEMP/tools-site/beta/entry/schema.json" \
+            --api "$ENTRY_API"
       - name: Send an owner's push request to the site
         if: steps.ready.outputs.go == 'yes' && steps.entries.outcome == 'success'
         env:

@@ -47,6 +47,7 @@ def lists_from(d):
         'country_name': {c: n for c, n in countries},
         'authority': ['A', 'B', 'C', 'D'],
         'land_kind': ['Land', 'People', 'Language'],      # tools/atlas/lands.py KINDS (no list file)
+        'land_shown': ['yes', 'held'],                    # tools/atlas/lands.py SHOWN (no list file)
         'image_kind': image_kinds(d),
     }
 

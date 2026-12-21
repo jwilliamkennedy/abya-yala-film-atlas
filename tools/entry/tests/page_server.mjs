@@ -1,14 +1,14 @@
 // Local server for the page test: the site's beta from a scratch clone, the entry page from entry/, and the real Worker
 // at /api with an in-memory KV. A generated RSA key stands in for Google's, so the faked sign-in yields a token the
 // Worker really checks. Nothing here talks to the network.
-// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected]
+// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected|norecords] [records.json]
 import http from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { makeWorker } from '../worker/worker.js';
 import { D1 } from './d1.mjs';
 
-const [site, worklists, portArg, mode] = process.argv.slice(2);
+const [site, worklists, portArg, mode, recordsFile] = process.argv.slice(2);
 const port = Number(portArg || 8787);
 const ORIGIN = `http://127.0.0.1:${port}`;
 const ENTRY = new URL('../../../beta/entry/', import.meta.url).pathname;
@@ -22,6 +22,14 @@ await env.DB.exec(`INSERT INTO admins (email, name, role) VALUES ('owner@example
 const WL = JSON.parse(readFileSync(worklists, 'utf8'));
 await env.DB.batch([...Object.entries(WL.lists).map(([k, v]) => env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`worklist:${k}`, JSON.stringify(v), WL.hashes[k], 'x')),
   env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind('worklists:meta', JSON.stringify(WL.meta), WL.hashes.meta, 'x')]);
+
+// the records as the apply step stores them (one document per part, and the time the CSV files were read)
+if (recordsFile && mode !== 'norecords') {
+  const REC = JSON.parse(readFileSync(recordsFile, 'utf8'));
+  const names = Object.keys(REC.shards);
+  for (let i = 0; i < names.length; i += 20) await env.DB.batch(names.slice(i, i + 20).map((k) => env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`rec:${k}`, JSON.stringify(REC.shards[k]), REC.hashes[k], 'x')));
+  await env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind('rec:meta', JSON.stringify(REC.meta), '', 'x').run();
+}
 
 const kp = await crypto.subtle.generateKey({name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256'}, true, ['sign', 'verify']);
 const jwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
@@ -68,7 +76,7 @@ http.createServer(async (req, res) => {
   }
   if (u.pathname === '/beta/entry/config.js') {
     res.writeHead(200, {'content-type': TYPES['.js']});
-    return res.end(mode === 'unconnected' ? readFileSync(path.join(ENTRY, 'config.js')) : `window.ATLAS_ENTRY = {clientId: "test-client", api: "${ORIGIN}/api"};`);
+    return res.end(mode === 'unconnected' ? 'window.ATLAS_ENTRY = {clientId: "", api: ""};' : `window.ATLAS_ENTRY = {clientId: "test-client", api: "${ORIGIN}/api"};`);
   }
   let file = u.pathname.startsWith('/beta/entry/') ? path.join(ENTRY, u.pathname.slice('/beta/entry/'.length) || 'index.html') : path.join(site, decodeURIComponent(u.pathname));
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
