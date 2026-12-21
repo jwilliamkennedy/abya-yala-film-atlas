@@ -72,6 +72,22 @@ try:
         check('the page carries robots noindex', 'noindex' in pg.get_attribute('meta[name=robots]', 'content'))
         ctx.close()
 
+        # Practice uses the actual short task form without Google or the Worker.
+        ctx, pg, errs, off = page_for(b, 8790, 390, 844)
+        requests = []
+        pg.on('request', lambda r: requests.append(r.url))
+        pg.goto(U + '?practice=1')
+        pg.wait_for_selector('#f-runtime_min')
+        pg.fill('#f-runtime_min', '44')
+        pg.fill('#f-evidence_url', 'https://example.org/film')
+        pg.click('#send')
+        check('practice catches a transcription error', pg.is_visible('#form-errors'))
+        pg.fill('#f-runtime_min', '43')
+        pg.click('#send')
+        check('practice checks evidence without a login or a submission',
+              pg.is_visible('#practice-result') and not errs and not any('/api/' in u or 'accounts.google.com' in u for u in requests))
+        ctx.close()
+
         # the sign-in view
         ctx, pg, errs, off = page_for(b, 8790, 1440, 900)
         pg.goto(U); pg.wait_for_selector('#fake-google')

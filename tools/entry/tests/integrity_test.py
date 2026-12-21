@@ -80,6 +80,9 @@ class EntryIntegrity(unittest.TestCase):
                 add(result, 'add_land', '', role='owner', land_id='LAND-ICA-EXAMPLE', name='Example',
                     kind='People', lat=lat, lon='12', location_source=source)
 
+            add('held', 'correct_filmmaker', 'DIR-0002', evidence_url=source)
+            submissions[-1]['note'] = 'Private question for review'
+
             def local(url, method, path, body=None):
                 return {'entries': submissions} if path == '/pending' else {}
 

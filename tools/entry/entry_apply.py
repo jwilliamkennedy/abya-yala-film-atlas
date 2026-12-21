@@ -181,7 +181,7 @@ def validate(schema, e):
             errors.append(f'{lab}: needed with what you entered.')
         if f.get('within') and has(f['name']) and has(f['within']) and fields[f['name']] not in split_list(fields[f['within']]):
             errors.append(f'{lab}: must be one of the themes chosen.')
-    if kind['correction'] and not any(n not in ('evidence_url', 'credit_of', 'request_review') for n in fields):
+    if kind['correction'] and not str(e.get('note') or '').strip() and not any(n not in ('evidence_url', 'credit_of', 'request_review') for n in fields):
         errors.append('Nothing was changed.')
 
     if e.get('kind') == 'remove' and rx('filmmaker_id').search(target) and fields.get('credit_of'):

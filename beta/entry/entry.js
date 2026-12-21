@@ -6,6 +6,7 @@
 import { validateEntry, holdReasons, splitList } from './validate.js?v=5';
 
 const cfg = window.ATLAS_ENTRY || {};
+const practice = new URLSearchParams(location.search).get('practice') === '1';
 const $ = (s, root = document) => root.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
   const n = document.createElement(tag);
@@ -57,7 +58,15 @@ function tokenExpiry(t) {
 // ------------------------------------------------------------------ start
 const schemaReady = fetch('schema.json?v=5').then((r) => r.json()).then((s) => (schema = s));
 
-function start() {
+async function start() {
+  if (practice) {
+    $('#practice').hidden = false;
+    await schemaReady;
+    const task = schema.worklists.find(w => w.key === 'film_no_length');
+    S.gap = task.key;
+    drawForm($('#practice-form'), task.kind, 'FILM-0000', task.show);
+    return;
+  }
   if (!cfg.clientId || !cfg.api) { $('#not-connected').hidden = false; return; }
   const k = kept();
   // Restore only the credential. Ask for the current role before drawing any records or tasks.
@@ -174,6 +183,7 @@ function signOut(message) {
 }
 
 async function api(method, path, body, retried) {
+  if (practice) throw new Error('Practice entries stay in this browser.');
   const res = await fetch(cfg.api.replace(/\/$/, '') + path, {method, headers: {Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'},
     body: body === undefined ? undefined : JSON.stringify(body)});
   let data = {};
@@ -622,19 +632,24 @@ $('#find-input').addEventListener('input', async () => {
 function drawForm(where, k, target, only) {
   const kind = schema.kinds[k];
   S.kind = k; S.target = target; S.controls = {}; S.only = only || null;
-  const owner = me.role === 'owner';
+  const owner = me?.role === 'owner';
+  if (practice) $('#practice-result').hidden = true;
   const {present, saved} = S.rec ? presentOf(S.rec, k, '') : {present: {}, saved: {}};
   S.present = present; S.saved = saved;
   const form = el('form', {class: `entry-form${only ? ' short' : ''}`, id: 'entry-form', novalidate: true});
   if (S.rec && kind.lede && k !== 'correct_filmmaker' && k !== 'correct_film') form.append(el('p', {class: 'lede-2', text: kind.lede}));
   const box = el('div', {id: 'form-fields'});
-  if (!S.haveLists) box.append(el('p', {class: 'notice', text: 'The lists (themes, languages and the rest) have not been read from the CSV files yet. That happens at the next run; the menus are empty until then.'}));
+  if (!practice && S.version < 5) {
+    box.append(el('p', {class: 'notice', text: 'The entry service is awaiting an update. Use only public source information. Other editors may see pending record fields. Use Note for John for private questions.'}));
+  }
+  if (!practice && !S.haveLists) box.append(el('p', {class: 'notice', text: 'The lists (themes, languages and the rest) have not been read from the CSV files yet. That happens at the next run; the menus are empty until then.'}));
   const groups = new Map();
   // a task's own page is enough as the source when one of its boxes is that page
   const ownSource = only && (kind.evidence_default || []).some((n) => only.includes(n));
   const folded = !kind.correction && k !== 'remove' && k !== 'lead';      // on a new record, the boxes that may stay empty are folded away
   for (const fd of kind.fields) {
     if (fd.owners_only && !owner) continue;
+    if (practice && ['for_john', 'request_review'].includes(fd.name)) continue;
     if (k === 'remove' && fd.name === 'credit_of' && S.rec?.kind !== 'film') continue;      // a credit is taken off a film
     if (only && !only.includes(fd.name) && !(fd.name === 'evidence_url' && !ownSource) && !['for_john', 'request_review'].includes(fd.name)) continue;
     if (!groups.has(fd.group)) {
@@ -653,18 +668,19 @@ function drawForm(where, k, target, only) {
   if (k === 'correct_filmmaker' && S.rec?.row.open_questions) groups.get('Note for John')?.prepend(el('p', {class: 'readonly'}, el('b', {text: 'Open question on this record: '}), S.rec.row.open_questions));
   const hold = el('p', {id: 'hold-notice', class: 'notice', hidden: true});
   const errors = el('div', {id: 'form-errors', class: 'errors', role: 'alert', hidden: true});
-  const send = el('button', {type: 'submit', class: 'primary', id: 'send', text: only ? 'Save and go on' : kind.correction ? 'Save the changes' : k === 'remove' ? 'Take it off' : 'Save'});
+  const send = el('button', {type: 'submit', class: 'primary', id: 'send', text: practice ? 'Check my entry' : only ? 'Save and go on' : kind.correction ? 'Save the changes' : k === 'remove' ? 'Take it off' : 'Save'});
   form.append(box, hold, errors,
     el('div', {class: 'actions'}, send, ' ', el('button', {type: 'button', id: 'cancel', onclick: () => drawForm(where, k, target, only), text: kind.correction ? 'Undo what I typed' : 'Start again'})));
   S.dirty = false;
   where.replaceChildren(form);
   box.addEventListener('input', (event) => {
+    if (practice) { $('#practice-result').hidden = true; return; }
     if (event.target.id !== 'f-credit_of' && event.target.type !== 'search') S.dirty = true;
   });
   if (!kind.target && (k === 'add_filmmaker' || k === 'lead')) watchDuplicates();
   if (k === 'add_film' && S.rec) showFilmsOf(S.rec);
   const updateHold = () => {
-    const reasons = holdReasons(schema, collect(), me.role);
+    const reasons = holdReasons(schema, collect(), me?.role || 'editor');
     hold.hidden = !reasons.length;
     hold.textContent = reasons.length ? `This entry will be held for John, because ${reasons.join(' and ')}. It is kept in the Queue, off the beta, until he decides.` : '';
   };
@@ -835,13 +851,29 @@ function showFilmsOf(rec) {
   });
 }
 const nextRun = () => (S.writes === 'prompt' ? 'within about ten minutes' : 'at the next run');
+// Earlier versions send record fields to every editor. The submission's separate
+// note is only available to its author, owners and the authenticated Queue job.
+function submissionFor(entry, version) {
+  if (version >= 5) return entry;
+  const {for_john, ...fields} = entry.fields;
+  if (Object.keys(fields).some(n => schema.owner_columns.includes(n))) {
+    throw new Error('Private record fields are unavailable until the entry service is updated. Your changes are still here.');
+  }
+  if ((for_john || '').length > schema.limits.note) throw new Error('Please shorten the note to 1,000 characters.');
+  return {...entry, fields, note: for_john || ''};
+}
+
 async function save(where, only) {
   const body = collect();
-  const v = validateEntry(schema, body, me.role);
+  const v = validateEntry(schema, body, me?.role || 'editor');
   const gap = schema.worklists.find((w) => w.key === S.gap && w.kind === body.kind);
   if (only && gap && (!body.fields[gap.field] || body.fields[gap.field] === schema.clear)) {
     v.ok = false;
     v.errors.unshift('Complete the assigned field, or return to Tasks and add a note about what you checked.');
+  }
+  if (practice && v.ok && (v.entry.fields.runtime_min !== '43' || v.entry.fields.evidence_url !== 'https://example.org/film')) {
+    v.ok = false;
+    v.errors.push('Check the number of minutes and copy the programme address exactly as shown.');
   }
   const box = $('#form-errors');
   for (const c of Object.values(S.controls)) c.wrap.classList.remove('has-error');
@@ -852,12 +884,25 @@ async function save(where, only) {
     box.setAttribute('tabindex', '-1'); box.focus();
     return;
   }
+  if (practice) {
+    box.hidden = true;
+    const result = $('#practice-result');
+    result.textContent = 'Correct. You matched the running time and cited the programme. Nothing was submitted.';
+    result.hidden = false;
+    result.focus();
+    return;
+  }
   const held = holdReasons(schema, body, me.role);
   const form = $('#entry-form');
   if ($('#send').disabled) return;
   $('#send').disabled = true;
   try {
-    const r = await api('POST', '/submissions', {...body, fields: v.entry.fields});      // as checked: lists as text, the source filled in
+    const assigned = S.tasks.find(t => t.mine && t.record?.id === body.target && t.gap && t.status === 'in_hand');
+    const assignedGap = assigned && schema.worklists.find(w => w.key === assigned.gap && w.kind === body.kind);
+    if (S.version < 5 && assignedGap && (!v.entry.fields[assignedGap.field] || v.entry.fields[assignedGap.field] === schema.clear)) {
+      throw new Error('Finish or return the assigned task first so a different change cannot close it.');
+    }
+    const r = await api('POST', '/submissions', submissionFor(v.entry, S.version));
     if (!form.isConnected) return;
     S.dirty = false;
     S.writes = r.writes || S.writes;
@@ -872,6 +917,14 @@ async function save(where, only) {
       // lay the change on the record at once: it is shown from here on, whatever the CSV files hold
       S.rec.changes.push({id: r.id, kind: S.kind, fields: v.entry.fields, status: 'pending', message: '', by: me.name, at: r.at || new Date().toISOString(), waiting: !held.length});
       if (held.length) S.rec.changes[S.rec.changes.length - 1].status = 'held';
+    }
+    if (wasTask && r.task_sent === undefined && S.version < 5) {
+      // A successful save must still produce a receipt even if this optional refresh fails.
+      try {
+        const update = await api('GET', '/tasks');
+        r.task_sent = update.tasks.some(t => t.id === wasTask.id && t.entry_id === r.id);
+      } catch { /* stay on this record */ }
+      if (!form.isConnected) return;
     }
     if (wasTask && r.task_sent && wasTask.record?.id === body.target) {
       // on to the next record in this person's hands, if there is one; otherwise back to the list
