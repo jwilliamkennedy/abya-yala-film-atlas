@@ -1,7 +1,7 @@
 // Local server for the page test: the site's beta from a scratch clone, the entry page from entry/, and the real Worker
 // at /api with an in-memory KV. A generated RSA key stands in for Google's, so the faked sign-in yields a token the
 // Worker really checks. Nothing here talks to the network.
-// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected|norecords] [records.json]
+// usage: node tests/page_server.mjs <site clone> <worklists.json> <port> [unconnected|norecords|oldworker] [records.json]
 import http from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ await env.DB.batch([...Object.entries(WL.lists).map(([k, v]) => env.DB.prepare('
   env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind('worklists:meta', JSON.stringify(WL.meta), WL.hashes.meta, 'x')]);
 
 // the records as the apply step stores them (one document per part, and the time the CSV files were read)
-if (recordsFile && mode !== 'norecords') {
+if (recordsFile && mode !== 'norecords' && mode !== 'oldworker') {
   const REC = JSON.parse(readFileSync(recordsFile, 'utf8'));
   const names = Object.keys(REC.shards);
   for (let i = 0; i < names.length; i += 20) await env.DB.batch(names.slice(i, i + 20).map((k) => env.DB.prepare('INSERT INTO documents (name, body, hash, updated) VALUES (?, ?, ?, ?)').bind(`rec:${k}`, JSON.stringify(REC.shards[k]), REC.hashes[k], 'x')));
@@ -66,6 +66,11 @@ http.createServer(async (req, res) => {
   if (u.pathname === '/test/token') {
     res.writeHead(200, {'content-type': 'text/plain'});
     return res.end(await token(u.searchParams.get('email') || 'student.one@example.org', 'Test', Number(u.searchParams.get('ttl')) || 3600));
+  }
+  // "oldworker": the Worker as it was before 21 Dec 2026 (no /start, no records)
+  if (mode === 'oldworker' && /^\/api\/(start|record|records)(\/|$)/.test(u.pathname)) {
+    res.writeHead(404, {'content-type': 'application/json'});
+    return res.end(JSON.stringify({error: 'Not found.'}));
   }
   if (u.pathname.startsWith('/api/')) {
     const body = ['GET', 'HEAD'].includes(req.method) ? undefined : await new Promise((ok) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => ok(b)); });

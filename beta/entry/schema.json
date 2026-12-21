@@ -1,13 +1,13 @@
 {
- "version": 2,
- "about": "The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py.",
+ "version": 3,
+ "about": "The kinds of entry the entry area takes, and the words each list allows. Read by the page (entry.js), the Worker and the apply step. Field names are the Queue's own columns (atlas/DATA.md), except those marked virtual. The lists are copied from atlas/master/lists by tools/make_schema.py. \"records\" names the sections of a record's sheet by kind; a field marked owners_only is shown to and taken from owners only; \"owner_columns\" are CSV columns the Worker gives to owners only. \"since\": the schema version a box first appeared in (the page leaves it out while the Worker is older).",
  "limits": {
   "text": 600,
   "textarea": 5000,
   "note": 1000
  },
  "patterns": {
-  "url": "^https?://\\S+$",
+  "url": "^https?://(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}(?::\\d{1,5})?(?:[/?#]\\S*)?$",
   "year": "^\\d{4}$",
   "minutes": "^\\d{1,4}$",
   "detail": "^[^|]+ \\| [ABCD] \\| \\d{4}-\\d{2}-\\d{2}$",
@@ -20,10 +20,12 @@
  },
  "clear": "[clear]",
  "no_clear": [
-  "name",
-  "title",
+  "entity",
+  "kind",
   "land_id",
-  "kind"
+  "name",
+  "shown",
+  "title"
  ],
  "hold": {
   "why": "Held for John: the Queue keeps it as \"needs more\" with a note for him, and nothing goes on the beta until he decides.",
@@ -46,39 +48,17 @@
    "label": "Tasks"
   },
   {
+   "key": "records",
+   "label": "Records"
+  },
+  {
    "key": "add",
    "label": "Add",
    "items": [
     "lead",
     "add_filmmaker",
-    "add_film"
-   ]
-  },
-  {
-   "key": "correct",
-   "label": "Correct",
-   "items": [
-    "correct_filmmaker",
-    "correct_film",
-    "correct_credit",
-    "correct_media"
-   ]
-  },
-  {
-   "key": "lands",
-   "label": "Lands",
-   "owners_only": true,
-   "items": [
-    "correct_land",
+    "add_film",
     "add_land"
-   ]
-  },
-  {
-   "key": "remove",
-   "label": "Take off",
-   "owners_only": true,
-   "items": [
-    "remove"
    ]
   },
   {
@@ -209,7 +189,7 @@
  ],
  "kinds": {
   "lead": {
-   "label": "Add a lead",
+   "label": "A lead",
    "lede": "A name worth looking into, when there is no page yet that names their people. It stays in the Queue, off the atlas, until someone finds that page.",
    "action": "lead",
    "target": null,
@@ -264,7 +244,7 @@
    ]
   },
   "add_filmmaker": {
-   "label": "Add a filmmaker",
+   "label": "A filmmaker",
    "lede": "Someone who is not on the atlas yet, with their first film. You need a page that names their people in its own words, and a page that credits them as director.",
    "action": "add filmmaker",
    "target": null,
@@ -495,7 +475,7 @@
    "status": "accepted"
   },
   "add_film": {
-   "label": "Add a film to a filmmaker",
+   "label": "A film for a filmmaker",
    "lede": "A film or credit for someone already on the atlas. You need a page that credits them on this film.",
    "action": "add film",
    "target": "filmmaker",
@@ -627,7 +607,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Add a film"
   },
   "correct_filmmaker": {
    "label": "Correct a filmmaker",
@@ -652,6 +633,14 @@
      "group": "Who they are"
     },
     {
+     "name": "entity",
+     "type": "select",
+     "label": "A person or a collective",
+     "group": "Who they are",
+     "list": "entity",
+     "since": 3
+    },
+    {
      "name": "nation",
      "label": "Their people, as the source names them",
      "type": "text",
@@ -669,6 +658,30 @@
      "type": "select",
      "list": "affiliation_basis",
      "group": "Who they are"
+    },
+    {
+     "name": "country_codes",
+     "type": "multi",
+     "label": "Countries",
+     "group": "Who they are",
+     "list": "country_code",
+     "help": "Only what a page states.",
+     "since": 3
+    },
+    {
+     "name": "country_basis",
+     "type": "select",
+     "label": "Why those countries",
+     "group": "Who they are",
+     "list": "country_basis",
+     "since": 3
+    },
+    {
+     "name": "country_source",
+     "type": "url",
+     "label": "Page that gives the countries",
+     "group": "Who they are",
+     "since": 3
     },
     {
      "name": "lands",
@@ -713,6 +726,36 @@
      "group": "Sources"
     },
     {
+     "name": "source_3_url",
+     "type": "url",
+     "label": "A third page",
+     "group": "Sources",
+     "since": 3
+    },
+    {
+     "name": "source_3_quote",
+     "type": "textarea",
+     "label": "Its words",
+     "group": "Sources",
+     "since": 3
+    },
+    {
+     "name": "source_3_detail",
+     "type": "detail",
+     "label": "What kind of page it is",
+     "group": "Sources",
+     "since": 3
+    },
+    {
+     "name": "maker_notes",
+     "type": "textarea",
+     "label": "Working note on this filmmaker",
+     "group": "Notes",
+     "owners_only": true,
+     "help": "Kept in the CSV; not shown on the site.",
+     "since": 3
+    },
+    {
      "name": "evidence_url",
      "label": "Page that shows the correction",
      "type": "url",
@@ -729,7 +772,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Filmmaker"
   },
   "correct_film": {
    "label": "Correct a film",
@@ -751,6 +795,14 @@
      "label": "Year",
      "type": "year",
      "group": "The film"
+    },
+    {
+     "name": "medium",
+     "type": "text",
+     "label": "How the source describes the film",
+     "group": "The film",
+     "help": "For example: Short documentary.",
+     "since": 3
     },
     {
      "name": "form",
@@ -816,6 +868,14 @@
      "group": "Themes and languages"
     },
     {
+     "name": "language_note",
+     "type": "text",
+     "label": "Note on the languages",
+     "group": "Themes and languages",
+     "help": "For example: a language that is not in the list.",
+     "since": 3
+    },
+    {
      "name": "evidence_url",
      "label": "Page that shows the correction",
      "type": "url",
@@ -832,7 +892,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Film"
   },
   "correct_credit": {
    "label": "Correct a credit",
@@ -878,6 +939,15 @@
      "group": "The credit"
     },
     {
+     "name": "film_notes",
+     "type": "textarea",
+     "label": "Working note on this credit",
+     "group": "The credit",
+     "owners_only": true,
+     "help": "Kept in the CSV; not shown on the site.",
+     "since": 3
+    },
+    {
      "name": "evidence_url",
      "label": "Page that shows the change",
      "type": "url",
@@ -894,7 +964,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Credits"
   },
   "correct_media": {
    "label": "Images and where to watch",
@@ -931,6 +1002,27 @@
      "help": "For example: Free to stream in Canada.",
      "type": "text",
      "group": "Where to watch"
+    },
+    {
+     "name": "watch_2_label",
+     "type": "text",
+     "label": "Second watch link: its words",
+     "group": "Where to watch",
+     "since": 3
+    },
+    {
+     "name": "watch_2_url",
+     "type": "url",
+     "label": "Second watch link: address",
+     "group": "Where to watch",
+     "since": 3
+    },
+    {
+     "name": "watch_2_note",
+     "type": "text",
+     "label": "Second watch link: note",
+     "group": "Where to watch",
+     "since": 3
     },
     {
      "name": "image_url",
@@ -982,7 +1074,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Images and where to watch"
   },
   "correct_land": {
    "label": "Correct a land",
@@ -1037,6 +1130,13 @@
      "group": "The land"
     },
     {
+     "name": "name_note",
+     "type": "text",
+     "label": "Note on the name",
+     "group": "The land",
+     "since": 3
+    },
+    {
      "name": "place",
      "label": "Place of the point",
      "type": "text",
@@ -1067,6 +1167,30 @@
      "group": "The point"
     },
     {
+     "name": "location_note",
+     "type": "text",
+     "label": "Note on the point",
+     "group": "The point",
+     "since": 3
+    },
+    {
+     "name": "country_codes",
+     "type": "multi",
+     "label": "Countries",
+     "group": "The point",
+     "list": "country_code",
+     "since": 3
+    },
+    {
+     "name": "shown",
+     "type": "select",
+     "label": "Shown on the atlas",
+     "group": "The point",
+     "list": "land_shown",
+     "help": "\"held\" keeps its links to filmmakers off the site.",
+     "since": 3
+    },
+    {
      "name": "evidence_url",
      "label": "Page that shows the change",
      "type": "url",
@@ -1082,10 +1206,11 @@
      "help": "Optional. Anything John should decide or know. It is kept with the entry.",
      "group": "Note for John"
     }
-   ]
+   ],
+   "section": "Land"
   },
   "add_land": {
-   "label": "Add a land or community point",
+   "label": "A land or community point",
    "lede": "A new entry in the Atlas Lands table, resting on its own sources. A community point takes an id of the form LAND-ICA-NAME.",
    "action": "add land",
    "target": null,
@@ -1231,7 +1356,8 @@
     }
    ],
    "file": "proposals",
-   "status": "accepted"
+   "status": "accepted",
+   "section": "Take off"
   }
  },
  "push": {
@@ -1507,6 +1633,10 @@
    "Film publicity image",
    "Film image",
    "Poster"
+  ],
+  "land_shown": [
+   "yes",
+   "held"
   ]
  },
  "task_statuses": {
@@ -1515,5 +1645,26 @@
   "sent": "Sent",
   "done": "Done",
   "held": "Held for John"
- }
+ },
+ "records": {
+  "filmmaker": [
+   "correct_filmmaker",
+   "add_film",
+   "remove"
+  ],
+  "film": [
+   "correct_film",
+   "correct_media",
+   "correct_credit",
+   "remove"
+  ],
+  "land": [
+   "correct_land"
+  ]
+ },
+ "owner_columns": [
+  "maker_notes",
+  "film_notes",
+  "audit_note"
+ ]
 }

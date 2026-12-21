@@ -55,6 +55,7 @@ def page_for(browser, port, w, h, email='student.one@example.org', ttl=0):
 srv0 = serve(8791, 'unconnected')
 srv = serve(8790)
 srv2 = serve(8792, 'norecords')
+srv3 = serve(8793, 'oldworker')
 U = 'http://127.0.0.1:8790/beta/entry/'
 SIGN = "document.querySelector('#fake-google')"
 def sign_in(pg, url=U, wait='#task-table tbody tr'):
@@ -295,6 +296,22 @@ try:
         check('with no records in the Worker yet, the sheet is filled from the beta and says so', pg.input_value('#f-title') == 'Fire Song' and 'as the beta has it' in pg.inner_text('.csv-line'), pg.inner_text('.csv-line'))
         ctx.close()
 
+        # with the Worker as it was before 21 Dec 2026, the page still works: three calls, the sheet from the beta,
+        # none of the boxes that Worker would refuse, and a saved change still shown after a reload
+        ctx, pg, errs, off = page_for(b, 8793, 1440, 900, 'owner@example.org')
+        calls = []
+        pg.on('request', lambda r: '/api/' in r.url and calls.append(r.url.split('/api')[1]))
+        sign_in(pg, 'http://127.0.0.1:8793/beta/entry/')
+        check('older Worker: signing in falls back to the three calls', set(calls) >= {'/start', '/me', '/tasks', '/worklists'} and pg.is_visible('#view-tasks'), calls)
+        pg.goto('http://127.0.0.1:8793/beta/entry/#records/FILM-0061'); pg.wait_for_selector('#f-title')
+        check('older Worker: the sheet is filled from the beta', pg.input_value('#f-title') == 'Fire Song' and 'as the beta has it' in pg.inner_text('.csv-line'))
+        check('older Worker: boxes it would refuse are left out', pg.locator('#f-medium, #f-language_note').count() == 0)
+        pg.fill('#f-year', '2014'); pg.fill('#f-evidence_url', 'https://example.org/fs'); pg.click('#send'); pg.wait_for_selector('.saved-note')
+        pg.reload(); pg.wait_for_selector('#f-year')
+        check('older Worker: a saved change is still in its box after a reload', pg.input_value('#f-year') == '2014' and pg.locator('.saved-note').count() == 1)
+        check('no page errors (older Worker)', not [e for e in errs if '404' not in e], errs)
+        ctx.close()
+
         ctx, pg, errs, off = page_for(b, 8790, 390, 844, 'student.two@example.org')
         pg.goto(U); pg.wait_for_selector('#fake-google'); pg.screenshot(path=os.path.join(SHOTS, 'signin-phone.png'))
         pg.click('#fake-google'); pg.wait_for_selector('#task-table tbody tr')
@@ -316,7 +333,7 @@ try:
         ctx.close()
         b.close()
 finally:
-    srv.terminate(); srv0.terminate(); srv2.terminate()
+    srv.terminate(); srv0.terminate(); srv2.terminate(); srv3.terminate()
 n = sum(ok for _, ok in results)
 print(f'\n{n}/{len(results)} passed')
 sys.exit(0 if n == len(results) else 1)

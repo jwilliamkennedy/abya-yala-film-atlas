@@ -49,6 +49,7 @@ export function validateEntry(schema, body, role) {
   for (const f of kind.fields) {
     const raw = given?.[f.name];
     if (raw === undefined || raw === null) continue;
+    if (f.owners_only && role !== 'owner') { fail(`${labelOf(f)}: only an owner of the atlas can change this.`); continue; }
     if (typeof raw !== 'string' && !(f.type === 'multi' && Array.isArray(raw)) && !(f.type === 'lands' && Array.isArray(raw))) {
       fail(`${labelOf(f)}: not text.`); continue;
     }
@@ -69,7 +70,7 @@ export function validateEntry(schema, body, role) {
         if (value.length > lim.textarea) fail(`${labelOf(f)}: too long.`);
         break;
       case 'url':
-        if (!re('url').test(value)) fail(`${labelOf(f)}: give a full web address starting with https://.`);
+        if (!re('url').test(value)) fail(`${labelOf(f)}: give the full web address of the page, starting with https://.`);
         break;
       case 'year':
         if (!re('year').test(value)) fail(`${labelOf(f)}: four digits, for example 2019.`);
