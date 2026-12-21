@@ -562,17 +562,8 @@ def build_records(A, schema):
 
 def send_records(base, rec):
     """Send the parts whose hash differs from the one the Worker holds, a few at a time, then the list of every part's
-    name (the Worker drops any it holds that is not on it) and the time the CSVs were read. A Worker that does not
-    know records yet (404) is left alone."""
-    try:
-        have = api(base, 'GET', '/records/hash').get('hashes', {})
-    except SystemExit as x:
-        # a Worker from before 21 Dec 2026 does not know this address: it answers 404, or 401 because it takes the call
-        # for an administrator's (the run's own token was accepted a moment ago, at /pending or /worklists/hash)
-        if re.search(r': (401|403|404) ', str(x)):
-            print('records: this Worker does not take records yet; nothing sent')
-            return -1
-        raise
+    name (the Worker drops any it holds that is not on it), the time the CSVs were read, and with them the lists."""
+    have = api(base, 'GET', '/records/hash').get('hashes', {})
     changed = [k for k in sorted(rec['shards']) if have.get(f'rec:{k}') != rec['hashes'][k]]
     batch, size = [], 0
     def flush():
