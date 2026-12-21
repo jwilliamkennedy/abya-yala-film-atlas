@@ -238,6 +238,12 @@ try:
         pg.click('#menu button[data-key=add]'); pg.wait_for_selector('#kind-choice button')
         kinds = pg.eval_on_selector_all('#kind-choice button', 'x=>x.map(b=>b.textContent)')
         check('Add offers a lead, a filmmaker and a film (a land for owners only)', kinds == ['A lead', 'A filmmaker', 'A film for a filmmaker'], kinds)
+        # after a record's sheet has been open, the Add form is the only form on the page and shows its own messages
+        pg.goto(U + '#records/FILM-0061'); pg.wait_for_selector('#f-title')
+        pg.goto(U + '#add/lead'); pg.wait_for_selector('#f-name')
+        pg.click('#send')
+        check('one form on the page at a time, and its messages are seen', pg.locator('#entry-form').count() == 1 and pg.locator('#send').count() == 1
+              and pg.is_visible('#form-errors') and 'Name: needed' in pg.inner_text('#form-errors'), pg.locator('#entry-form').count())
         pg.click('#kind-choice button:has-text("A filmmaker")'); pg.wait_for_selector('#f-entity')
         pg.fill('#f-name', 'Adam Garnet Jones'); pg.dispatch_event('#f-name', 'input')
         pg.wait_for_function("document.querySelector('.field[data-field=name] .dup') && !document.querySelector('.field[data-field=name] .dup').hidden")

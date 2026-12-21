@@ -256,6 +256,9 @@ function route() {
     if (btn.dataset.key === key) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   }
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== `view-${key}`;
+  // one form on the page at a time: a sheet left open in a hidden view would share its boxes' ids with the next form
+  if (key !== 'records') { $('#record').replaceChildren(); S.rec = null; }
+  if (key !== 'add') $('#add-form').replaceChildren();
   const place = location.hash;
   if (S.place !== undefined && S.place !== place) window.scrollTo(0, 0);
   S.place = place;
