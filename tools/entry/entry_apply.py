@@ -24,8 +24,8 @@ entries  For each pending entry, in the order entered:
               merge (tools/atlas/merge.py) and the master check are tried on a throwaway copy of atlas/, so an entry can
               never stop the publish run for everyone.
          An entry refused at any step leaves no byte behind; its reason goes back through /result. The accepted rows
-         are committed in one commit as John Kennedy (author and committer, his address read from this repository's
-         history, as AGENTS.md says) and pushed; then each entry's result is sent. An entry already written (its
+         are committed in one commit as John Kennedy (author and committer, with the GitHub no-reply address
+         AGENTS.md gives) and pushed; then each entry's result is sent. An entry already written (its
          "[entry <id>]" mark is in the Queue or its history) keeps its decision and is not written twice.
 records  Sends the Worker the work lists and the records as the master CSVs hold them now (only the parts that
          changed). The entry area's record sheets are read from these rows, so what a person sees is the CSV, plus
@@ -643,12 +643,14 @@ def git(repo, *args, env=None, check=True):
     return p.stdout.strip()
 
 
+# GitHub's no-reply address for the account: commits are credited to it and no mailbox is shown.
+COMMIT_EMAIL = '16167541+jwilliamkennedy@users.noreply.github.com'
+
+
 def commit_as_john(repo, paths, message):
-    """Commit as John Kennedy, author and committer, with his address as this repository's history has it
-    (AGENTS.md); no other name and no trailer."""
-    email = git(repo, 'log', '-1', '--format=%ae', '--author=John Kennedy')
-    if not email:
-        raise SystemExit('No earlier commit by John Kennedy to take his address from; nothing committed.')
+    """Commit as John Kennedy, author and committer, with the no-reply address (AGENTS.md); no other name and no
+    trailer."""
+    email = COMMIT_EMAIL
     env = dict(os.environ, GIT_AUTHOR_NAME='John Kennedy', GIT_AUTHOR_EMAIL=email,
                GIT_COMMITTER_NAME='John Kennedy', GIT_COMMITTER_EMAIL=email)
     git(repo, 'add', '--', *paths)
