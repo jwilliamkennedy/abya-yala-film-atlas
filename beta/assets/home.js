@@ -380,15 +380,35 @@ void main(){
  const workOf=f=>filmKeys.get(f.film)||f.film||f.id,nWorks=list=>new Set(list.map(i=>workOf(i.f||i))).size;
  // One row for each film, with every filmmaker credited.
  const oneEach=list=>[...list.reduce((m,f)=>{const w=workOf(f),r=m.get(w);if(r){if(f.maker&&!r.makers.includes(f.maker))r.makers.push(f.maker)}else m.set(w,{f,makers:f.maker?[f.maker]:[]});return m},new Map()).values()];
- // Only a deliberate Save can set this history entry's program. New visits
- // still start with a fresh draft, and incoming shares take precedence.
+ // The films in Connect come back with the draft the store keeps in this browser, until the visitor clears them
+ // (21 Dec 2026). A deliberate Save also sets this history entry's program, unless it has been cleared since.
+ // Incoming shares take precedence.
  const savedProgram=history.state?.savedProgram;
- if(savedProgram&&store.saved(savedProgram)&&!location.hash.startsWith('#weave='))store.activate(savedProgram);
+ if(savedProgram&&store.saved(savedProgram)&&(!store.draftFound||store.inDraft(savedProgram))&&!location.hash.startsWith('#weave='))store.activate(savedProgram);
  const byID=new Map(index.films.map(f=>[f.id,f]));
  const catalogue=new Map(),failed=new Set(),photos=new Map();
  const landName=id=>AtlasCatalogue.landById(id)?.name||'';
  const refs=f=>(index.refs.get(f.id)||[]).filter(a=>points.has(a.id));
  const fold=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/['’ʻ]/g,'');
+ // The link under the film (21 Dec 2026): any recorded route to the whole film, whatever its label. Trailers, teasers and
+ // excerpts never stand here, a single episode only when nothing fuller is recorded, and a free route goes before a paid one.
+ const words=l=>l.title+' '+(l.context||''),site=l=>new URL(l.url).hostname;
+ const notFilm=l=>/trailer|teaser|tráiler|preview|excerpt|\bclip\b|documentation|making.of/i.test(l.title)||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)/i.test(l.context||'');
+ const inPart=l=>/\b(episode|part) (\d|[ivx]+\b)|\bE\d|series YouTube channel/i.test(l.title)||/not (the )?(entire|complete|whole) series/i.test(l.context||'');
+ const isFree=l=>/\bfree\b|gratis/i.test(words(l).replace(/(not( \w+)?|trailer) free|free trial/gi,''));
+ const isPaid=l=>!isFree(l)&&(/\b(rent|rental|buy|purchase|paid|tvod|subscription|licen[cs]ed?|institutional|library|registration|membership|access code|account (required|restrictions|may))\b/i.test(words(l))
+  ||/(primevideo|amazon|netflix|disneyplus|hulu|hbomax|peacocktv|paramountplus|amcplus|kanopy|hoopladigital|docuseek2?|vucavu|sundancenow|criterionchannel|mubi|tenk|on-tenk|crave|vhx|movingimages|mcintyre|dafilms)\.|\/\/tv\.apple\./i.test(l.url));
+ function viewing(routes){
+  const full=routes.filter(l=>!notFilm(l)),whole=full.filter(l=>!inPart(l)),first=whole[0]||full[0];
+  return first&&isPaid(first)&&(whole.find(isFree)||whole.find(l=>!isPaid(l)&&site(l)!==site(first)))||first;
+ }
+ // A label that names only the place ("Tubi") is given the verb: "Watch · Tubi".
+ const watchLabel=l=>/^Watch/.test(l.title)?l.title.replace(/^Watch/,t('Watch')):/watch|^(Stream|View|Ver|Voir|Rent|Buy|Borrow|License)\b/i.test(l.title)?l.title:t('Watch')+' · '+l.title;
+ // Where the themes were read, when that is not the page the affiliation cites.
+ function themeSource(f,meta,source){
+  const from=meta.t.length&&(safe(window.ATLAS_THEMES_1103?.films?.[f.film]?.[4])||safe(meta.themeSource));
+  return from&&from.href!==source?.href?from:null;
+ }
  const handPicked=featureIDs.flatMap(([m,id,land])=>{
   const f=byID.get('film:DIR-'+m+':FILM-'+id);
   return f&&refs(f).some(a=>a.id===land)?[{f,land}]:[];
@@ -452,9 +472,9 @@ void main(){
   const meta=editor.globeMetadata(f)||{row:{},t:editor.terms(f),l:[],routes:[]},row=meta.row;
   const source=safe(row.source_1_url)||safe(row.source_2_url);
   const routes=editor.globeViewingRoutes(f).filter(r=>safe(r.url));
-  const watch=routes.find(l=>/^(Watch|Stream|View full|Ver |Voir )/i.test(l.title)&&!/trailer|teaser/i.test(l.title));
+  const watch=viewing(routes);
   const description=[f.year,row.runtime_min&&row.runtime_min+' min',row.medium&&row.medium!=='Film'?row.medium:meta.f].filter(Boolean).join(' · ');
-  const item={meta,source,routes,watch,description};catalogue.set(f.id,item);return item;
+  const item={meta,source,routes,watch,description,themesFrom:themeSource(f,meta,source)};catalogue.set(f.id,item);return item;
  }
  function imageFor(f){
   if(!photos.has(f.id))photos.set(f.id,editor.sourceImage(f)||'');
@@ -489,7 +509,7 @@ void main(){
   return {id,coord:points.get(id),title,el,caption,feature:featured.find(v=>v.land===id)?.f};
  });
  const drawer=$('.drawer'),article=$('article'),base=new URL('./',location.href);
- let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false;
+ let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false,credits=[],detailsURL='';
  let narrow=false,lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
@@ -1305,10 +1325,22 @@ void main(){
   }
   remember();
  }
+ // Opens or closes the details in the page as it stands: the globe, the list and the scroll stay where they are.
+ function showDetails(dest){
+  remember();history.pushState({atlasStep:true,camera:camera(),credit:null},'',dest);
+  params=new URLSearchParams(dest);detail=!detail;render();layout();remember();
+  $('.scope button:last-child')?.focus({preventScroll:true});
+ }
  function render(){
   const i=current();if(!i)return;
-  const {f,land}=i,{meta,source,description,watch,routes}=data(f);
-  const target=filmURL(f,land)+(detail?'':'&open=film');
+  const {f,land}=i,{meta,source,description,watch,routes,themesFrom}=data(f);
+  // Off the opening programme, the details open over the view the visitor is in: a film opened by its own address stays
+  // alone, and a land's or a filmmaker's list keeps its place (21 Dec 2026).
+  let target=filmURL(f,land)+(detail?'':'&open=film');detailsURL='';
+  if(!initial){
+   const q=new URLSearchParams(params);q.set('film',f.id);if(detail)q.delete('open');else q.set('open','film');
+   target=detailsURL='?'+q;
+  }
   article.classList.toggle('details',detail);$('.picture').href=target;$('.picture').setAttribute('aria-label',f.title);$('.picture').dataset.empty=t('No still available');
   $('h1 a').textContent=f.title;$('h1 a').href=target;
   // 19 Dec 2026 (John: "the title should be a bit smaller"): 64, 54, 42 or 36 px at rest, by the title's length.
@@ -1316,6 +1348,11 @@ void main(){
   $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
   $('.maker').href=url('maker',f.record);$('.maker').textContent=f.maker;$('.meta').textContent=description;
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(themeLink));$('.themes').hidden=!meta.t.length;
+  $('.theme-source')?.remove();
+  if(themesFrom){
+   const from=make('span'),site=themesFrom.hostname.replace(/^www\./,'');from.className='theme-source';
+   from.append(t('Source')+': ',external(lookup[site]||site,themesFrom.href));$('.themes').append(from);
+  }
   // An unmapped affiliation belongs to the maker. A separate mapped place
   // can still take visitors to the correct location on the globe.
   const affiliation=AtlasCatalogue.recordLandReferences(f.record).find(a=>!a.mapped&&a.name===meta.row.nation);
@@ -1328,7 +1365,7 @@ void main(){
   const a=$('.source a');$('.source').hidden=!source;
   if(source){const domain=source.hostname.replace(/^www\./,'');a.href=source.href;a.textContent=lookup[domain]||domain}
   $('.watch').hidden=!watch;
-  if(watch){$('.watch').href=watch.url;$('.watch').textContent=watch.title.replace(/^Watch/,t('Watch'))}
+  if(watch){$('.watch').href=watch.url;$('.watch').textContent=watchLabel(watch)}
   else $('.watch').removeAttribute('href');
   const ticks=$('.ticks'),reel=$('.reel'),area=$('.scope');
   ticks.hidden=!initial;reel.hidden=initial||films.length<2;area.hidden=initial;
@@ -1341,7 +1378,7 @@ void main(){
    // A land's or a theme's films, as a table on the Index page.
    const lidNow=params.get('land')&&(AtlasCatalogue.landById(params.get('land'))?.id||params.get('land'));
    if(lidNow||filter.length===1){const v=link(t('View index'),'indexes.html?'+new URLSearchParams(lidNow?{land:lidNow}:{theme:filter[0]})+'#films');v.className='view-index';area.append(v)}
-   area.append(button(detail?'×':t('Film details'),()=>navigate(target,true)));
+   area.append(button(detail?'×':t('Film details'),()=>showDetails(target)));
    reel.replaceChildren();
    const start=Math.max(0,Math.min(selected-2,films.length-5));
    films.slice(start,start+5).forEach(({f:other},j)=>{
@@ -1375,7 +1412,8 @@ void main(){
    for(const route of routes)if(route!==watch)facts.append(external(route.title+' ↗',route.url));
    if(safe(meta.creditSource))facts.append(external(t('Film details')+' ↗',meta.creditSource));
    for(const a of refs(f))if(a.id!==land)facts.append(link(landName(a.id),url('land',a.id)));
-   facts.append(link(t('Filmmakers')+' · '+f.maker,'maker/'+encodeURIComponent(f.record)+'.html'));
+   const others=index.films.filter(o=>o!==f&&o.record!==f.record&&workOf(o)===workOf(f)&&!outside.has(o.record));
+   for(const o of [f,...new Map(others.map(o=>[o.record,o])).values()])facts.append(link(t('Filmmakers')+' · '+o.maker,'maker/'+encodeURIComponent(o.record)+'.html'));
   }
   citation();status();
   const upcoming=films[(selected+1)%films.length];
@@ -1463,7 +1501,7 @@ void main(){
  function filmList(){
   const top=make('div');top.className='drawerTop';top.append(make('h2',t('Films')),button('×',back,'close'));
   const list=make('div');list.className='results';
-  const rows=oneEach(films.map(i=>i.f));
+  const rows=oneEach(credits.map(i=>i.f));
   drawer.append(top,make('p',scope+' · '+rows.length),list);
   let start=0;
   function more(){
@@ -1646,7 +1684,7 @@ void main(){
   }
   const prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next');prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));
   const bar=row(prev,next);bar.classList.add('steps');
-  if(watch){const w=external(watch.title.replace(/^Watch/,t('Watch')),watch.url);bar.prepend(w)}
+  if(watch){const w=external(watchLabel(watch),watch.url);bar.prepend(w)}
   if(id)fit(id);
  }
  function connectionForm(items,selectedPair){
@@ -1729,7 +1767,7 @@ void main(){
   const hits=()=>{
    found.replaceChildren();const q=fold(seek.trim());if(q.length<2)return;
    const have=new Map(items.map(f=>[galleryKey(f),f]));
-   const rows=index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q))).sort((a,b)=>Number(fold(b.title)===q)-Number(fold(a.title)===q)||Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
+   const rows=oneEach(index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q)))).map(row=>row.f).sort((a,b)=>Number(fold(b.title)===q)-Number(fold(a.title)===q)||Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
    for(const f of rows){
     const existing=have.get(galleryKey(f));
     const b=button('',()=>{
@@ -1908,7 +1946,7 @@ void main(){
   frame.classList.toggle('connect',mode==='collection');if(paintLand){paintLand.look.shade=.55;paintLand.look.sea=mode==='collection'?0:1}
   initial=!term&&!scope&&!lid&&!mid&&!fid;
   if(!initial||mode||full||detail||narrow)cinema=false;
-  if(initial)films=featured;
+  if(initial)films=credits=featured;
   else{
    if(lid){pool=groups.get(lid)||[];scope=landName(lid)}
    if(mid){pool=pool.filter(f=>f.record===mid);scope=pool[0]?.maker||scope}
@@ -1916,7 +1954,12 @@ void main(){
    if(fid&&(!requested||!pool.includes(requested)))pool=[];
    scope=scope||term||t('Films');
    const ordered=pool.map(f=>entry(f,lid));
-   films=ordered.sort((a,b)=>Number(!!imageFor(b.f))-Number(!!imageFor(a.f)));
+   credits=ordered.sort((a,b)=>Number(!!imageFor(b.f))-Number(!!imageFor(a.f)));
+   // One place in the list for each film, so its position and its total count what "Films" counts. A film asked for keeps
+   // the credit it was asked by; its other filmmakers are named in the film list and the details.
+   const asked=requested||byID.get(history.state?.credit),works=new Map();
+   for(const i of credits){const w=workOf(i.f);if(!works.has(w)||i.f===asked)works.set(w,i)}
+   films=[...works.values()];
   }
   const active=requested||byID.get(history.state?.credit);
   selected=Math.max(0,films.findIndex(i=>i.f===active));primary=current()?.land||'';
@@ -1971,7 +2014,8 @@ void main(){
   if(a&&!a.target){
    const dest=new URL(a.href);
    if(dest.origin===base.origin&&dest.pathname===base.pathname){
-    e.preventDefault();navigate(dest.search,mode==='collection'&&dest.searchParams.get('menu')==='collection'||!!dest.searchParams.get('film')||dest.searchParams.has('map'));return;
+    e.preventDefault();if(detailsURL&&!mode&&a.getAttribute('href')===detailsURL){showDetails(detailsURL);return}
+    navigate(dest.search,mode==='collection'&&dest.searchParams.get('menu')==='collection'||!!dest.searchParams.get('film')||dest.searchParams.has('map'));return;
    }
   }
   if(e.target.closest('.popup'))return;
@@ -2005,7 +2049,9 @@ void main(){
  window.addEventListener('keydown',keys,true);
  motion.addEventListener('change',()=>{if(motion.matches)stop()});
  document.addEventListener('visibilitychange',schedule);
- window.addEventListener('pageshow',e=>{if(e.persisted)route()});
+ window.addEventListener('pageshow',e=>{if(e.persisted){store.syncDraft();route()}});
+ // Films cited or cleared in another tab show here too. The store has read them by the time this runs.
+ window.addEventListener('storage',e=>{if(e.key===store.draftKey){if(mode==='collection')refresh();else citation()}});
  window.addEventListener('popstate',followHistory);
  window.addEventListener('resize',()=>{cancelZoom();resize();move(true)});
  window.AtlasDesktop={programme:()=>({week:programmeWeek,films:featured.map(i=>({id:i.f.id,title:i.f.title,land:i.land}))}),look:(g,l)=>{if(!paintLand)return null;if(g)paintLand.look.grade=g;if(l!=null)paintLand.look.lift=l;land();return paintLand.look},state:()=>({menu:mode,featured:primary?{film:current()?.f.id,land:primary}:null}),camera,
