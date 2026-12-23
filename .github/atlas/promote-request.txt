@@ -152,3 +152,6 @@ Requested by atlas owner: promote current beta/ to published root using tools/pr
 
 2026-12-20 (About: date corrected)
 Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.
+
+2026-12-23 (new films and filled cells, stored stills, Connect keeps its films, watch links on the first view)
+Requested by atlas owner: promote current beta/ to published root using tools/promote_beta.py; preserve beta and private research Queue.
