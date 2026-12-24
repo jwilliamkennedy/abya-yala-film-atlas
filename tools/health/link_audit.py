@@ -322,6 +322,22 @@ for f in films:
 with open(os.path.join(OUT, 'films.csv'), 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, list(out[0].keys())); w.writeheader(); w.writerows(out)
 
+# ---------- watch links that no longer work: tested again before they are listed ----------
+dead = sorted({f[k] for f in films for k in ('watch_1_url', 'watch_2_url') if f[k] and R(f[k]).get('ok') is False})
+if dead:
+    time.sleep(20)
+    for u in dead: check(u)
+with open(os.path.join(OUT, 'watch-links.csv'), 'w', newline='', encoding='utf-8') as fh:
+    w = csv.writer(fh); w.writerow(['film_id', 'title', 'year', 'filmmaker', 'label', 'status', 'note', 'url', 'other_link']); listed = set()
+    for f in films:
+        for k, l, o in (('watch_1_url', 'watch_1_label', 'watch_2_url'), ('watch_2_url', 'watch_2_label', 'watch_1_url')):
+            if f[k] and R(f[k]).get('ok') is False and (f['film_id'], f[k]) not in listed:
+                listed.add((f['film_id'], f[k]))
+                w.writerow([f['film_id'], f['title'], f['year'], f['name'], f[l], R(f[k]).get('status'), R(f[k]).get('note', ''), f[k], f[o]])
+watch_total = len({f[k] for f in films for k in ('watch_1_url', 'watch_2_url') if f[k]})
+watch_refused = len({f[k] for f in films for k in ('watch_1_url', 'watch_2_url') if f[k] and R(f[k]).get('ok') is None})
+json.dump({'date': time.strftime('%Y-%m-%d', time.gmtime()), 'links': watch_total, 'dead': len(listed), 'refused': watch_refused}, open(os.path.join(OUT, 'watch-links.json'), 'w'))
+
 mk_issues = []
 for mid, m in makers.items():
     for s in m['sources']:

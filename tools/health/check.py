@@ -1,6 +1,10 @@
 """Nightly: export the public beta, test every image, watch and source link, and list films still without an image.
-Outputs (in out/): report.md, broken.csv, missing-images.csv."""
-import json, csv, os, sys, requests, re
+Outputs (in out/): report.md, broken.csv, missing-images.csv, stills.csv.
+
+stills.csv counts the nights in a row each still has failed (it reads last night's copy from prev/stills.csv). The private
+repository's Upkeep job takes a still off the record once it has failed long enough; the film then shows a title card and joins
+the entry area's list of films with no image."""
+import json, csv, os, sys, requests, re, time
 from urllib.parse import urljoin
 BASE = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8772/beta/"
 from concurrent.futures import ThreadPoolExecutor
@@ -29,13 +33,30 @@ walled = [j for j in jobs if status[j[3]] in BOT]
 with open('out/broken.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.writer(fh); w.writerow(['kind', 'status', 'record_id', 'filmmaker', 'film_id', 'film', 'url'])
     for k, r, f, u in bad: w.writerow([k, status[u], r['id'], r['name'], f and f['id'], f and f['title'], u])
+# Stills: nights in a row, by address. A still kept on the site itself is checked too. If a tenth of them fail at once, the
+# fault is the night's connection and not the stills: nothing is counted that night.
+before = {}
+if os.path.exists('prev/stills.csv'):
+    before = {r['image_url']: r for r in csv.DictReader(open('prev/stills.csv', encoding='utf-8'))}
+today = time.strftime('%Y-%m-%d', time.gmtime())
+stills, failing = sorted({j[3] for j in jobs if j[0] == 'image'}), {j[3] for j in bad if j[0] == 'image'}
+steady = len(failing) < max(20, len(stills) / 10)
+rows = {}
+for k, r, f, u in jobs:
+    if k != 'image' or u not in failing or (f['id'], u) in rows: continue
+    was = before.get(u)
+    nights = int(was['nights']) if was else 0
+    if steady and not (was and was['last'] == today): nights += 1
+    rows[(f['id'], u)] = [f['id'], f['title'], r['name'], status[u], nights, was['since'] if was else today, today, u, f['imagePage']]
+with open('out/stills.csv', 'w', newline='', encoding='utf-8') as fh:
+    w = csv.writer(fh); w.writerow(['film_id', 'title', 'filmmaker', 'status', 'nights', 'since', 'last', 'image_url', 'image_page']); w.writerows(rows.values())
 missing = [(r, f) for r in d for f in r['films'] if not f['image']]
 with open('out/missing-images.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.writer(fh); w.writerow(['film_id', 'title', 'year', 'filmmaker', 'record_id', 'credit_source', 'image_url', 'image_page', 'notes'])
     for r, f in sorted(missing, key=lambda x: x[1]['title'].lower()): w.writerow([f['id'], f['title'], f['year'] or '', r['name'], r['id'], f['source'], '', '', ''])
 by = lambda k: sum(1 for j in bad if j[0] == k)
 tot = lambda k: sum(1 for j in jobs if j[0] == k)
-rep = (f"# Atlas health\n\nBroken means not found, gone, server error or unreachable. Sites that refuse automated checks ({len(walled)} links) are not counted as broken.\n\n- Images: {by('image')} broken of {tot('image')}\n- Watch links: {by('watch')} broken of {tot('watch')}\n"
+rep = (f"# Atlas health\n\nBroken means not found, gone, server error or unreachable. Sites that refuse automated checks ({len(walled)} links) are not counted as broken.\n\n- Images: {by('image')} broken of {tot('image')}{'' if steady else ' (too many at once: not counted tonight)'}\n- Watch links: {by('watch')} broken of {tot('watch')}\n"
        f"- Source links: {by('source')} broken of {tot('source')}\n- Films without an image: {len(missing)} of {sum(len(r['films']) for r in d)}\n\n"
        "Details: broken.csv. Films to find images for: missing-images.csv (add each image as a \"correct\" row in the Queue (atlas/queue/proposals.csv): image_url, image_page, image_credit).\n")
 # Data invariants: catches a layer that duplicates or drops records
