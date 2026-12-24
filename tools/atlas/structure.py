@@ -14,13 +14,15 @@ ALLOWED = {
     # audit/ holds an audit pass while it is in progress, one folder per pass; a finished pass moves to archive/ with its
     # index (RUNBOOK.md, "Audits"). Neither is required to exist; nothing inside archive/ is checked.
     '.': {'atlas', 'archive', 'audit', '.github', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'RUNBOOK.md', '.gitignore', '.git'},
+    # REMOVALS.md: what was taken off, when and why, written by the publish run (tools/atlas/removals.py, 23 Dec 2026)
     # DECISIONS.md: the decision register beside RULINGS.md (Task 2 item D, 14 Dec 2026)
-    'atlas': {'master', 'queue', 'history', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md', 'DATA.md', 'DECISIONS.md'},
+    'atlas': {'master', 'queue', 'history', 'legacy', 'INTAKE.md', 'README.md', 'RULINGS.md', 'DATA.md', 'DECISIONS.md', 'REMOVALS.md'},
     'atlas/legacy': {'published-json.csv', 'queue-json.csv', 'snapshot-2026-11-08.json', 'README.md'},
     '.github': {'workflows', 'atlas'},
     # site-backup.yml: a weekly copy of the public site repository, history and all, kept as a private release file (19 Dec 2026)
     # entry-apply.yml: writes the entry area's entries into the Queue and starts the beta's publish run (19 Dec 2026)
-    '.github/workflows': {'queue-check.yml', 'publish-beta.yml', 'leads-verify.yml', 'pages-fetch.yml', 'queue-push.yml', 'site-backup.yml', 'entry-apply.yml'},
+    # upkeep.yml: files the nightly check's broken stills in the Queue and keeps the monthly list of dead watch links (23 Dec 2026)
+    '.github/workflows': {'queue-check.yml', 'publish-beta.yml', 'leads-verify.yml', 'pages-fetch.yml', 'queue-push.yml', 'site-backup.yml', 'entry-apply.yml', 'upkeep.yml'},
     '.github/atlas': {'workbook-template.xlsx', 'fetch-list.txt', 'push-request.txt'},
 }
 PATTERNS = {
