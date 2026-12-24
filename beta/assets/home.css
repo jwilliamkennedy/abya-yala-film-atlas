@@ -418,13 +418,14 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 :host([connecting]){overflow:hidden}
 :host([connecting]) .frame{visibility:hidden}
 .drawer.pair-editor{position:fixed;inset:var(--mast-size) 0 var(--dock-height);width:auto;overflow:auto;padding:0;box-shadow:none;border:0;overscroll-behavior:contain;z-index:3}
-.pair-body{width:min(100% - 68px,700px);margin:0 auto;padding:18px 0 40px}
+.pair-body{width:min(100% - 68px,920px);margin:0 auto;padding:18px 0 40px}
 .pair-back{min-height:36px;color:var(--grey)}
 .pair-head{display:flex;align-items:center;gap:15px;margin:12px 0 24px}
 .pair-head h1{font-size:clamp(34px,3.6vw,50px);margin:0;outline:0}
 .pair-head .bookmark-ribbon{color:#99620c}
 .pair-editor form{margin:0;gap:20px}
-.pair-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pair-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);column-gap:28px;row-gap:0}
+.pair-films>div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:1/-1;align-content:start}
 .pair-picture{height:clamp(90px,19vh,178px)}
 .pair-picture :is(img,.initial){display:grid;place-items:center;object-fit:cover;width:100%;height:100%;font-size:34px}
 .pair-films select{font:500 21px/1.2 var(--serif);text-overflow:ellipsis}
@@ -610,7 +611,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.film h1{max-width:520px;line-height:1.03;text-wrap:balance}
 .frame.film .place{grid-area:auto;position:absolute;left:892px;top:436px;width:420px;margin:0}
 .frame.film .land{font-size:24px;margin:5px 0 4px}
-.frame.film .actions{grid-area:auto;position:absolute;right:0;top:433px;margin:0;font-size:14px;line-height:20px}
+.frame.film .actions{grid-area:auto;position:absolute;left:892px;top:544px;margin:0;font-size:15px;line-height:20px}
 .frame.film .themes{max-height:46px;overflow:hidden}
 .frame.film .programme{grid-area:4/1/5/5}
 
@@ -637,3 +638,72 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .drawer form label{grid-column:1/-1}
 .drawer form .clear-filters{justify-self:start;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
 .drawer form button:disabled{opacity:.45}
+
+/* The reader (23 Dec 2026): a theme plays as silent stills, one from each land, the way a reel is read on a library's microfilm
+   reader. It stands in the film-large view: the still in its gate, the small Earth turning beside it, the reel beneath. */
+.reader-play{position:absolute;left:64px;top:166px;height:40px;padding:0 16px 0 14px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:21px;box-shadow:0 5px 20px #1112}
+.reader-play::before{content:"";width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.reader-play[hidden],.reader-bar[hidden],.reader-end[hidden]{display:none}
+.frame.full .reader-play,.frame.connect .reader-play,.frame.film .reader-play,#families:not([hidden])~.reader-play{display:none}
+.frame.narrow .reader-play{left:auto;right:12px;top:10px;height:40px;font-size:14px;padding:0 13px 0 12px}
+.picture{overflow:hidden}
+.picture .leaving{position:absolute;inset:0}
+.picture.whole img{object-fit:contain}
+.reading .picture{cursor:default;background:#10151d}
+.reader-end{margin-left:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.reader-bar{position:relative;display:flex;gap:3px;margin-top:12px;padding:9px 50%;background:#10151d;overflow-x:auto;scrollbar-width:none;}
+.reader-bar::-webkit-scrollbar{display:none}
+.reader-bar button{flex:0 0 138px;height:78px;padding:0;overflow:hidden;opacity:.42;transition:opacity .45s ease}
+.reader-bar button:is([aria-pressed=true],:hover,:focus-visible){opacity:1}
+.reader-bar button[aria-pressed=true]{box-shadow:0 3px 0 #e9b949}
+.reader-bar :is(img,.initial){display:block;width:100%;height:100%;object-fit:cover}
+.reader-bar .initial{display:grid;place-items:center;color:#f2e8cf;background:#1b2c47;font:400 24px/1 HomeTitle,Georgia,serif}
+.gliding .labels{opacity:0}
+.reading .labels{transition:opacity .35s ease}
+.ties .trip{fill:none;stroke:#e9b949;stroke-width:1.6;stroke-linecap:round}
+.ties .trip-ahead{fill:none;stroke:#f6f0e1;stroke-width:1;opacity:.34}
+.frame.narrow.reading .map{height:min(74vw,300px)}
+.frame.narrow.reading .controls,.frame.narrow.reading .filter,.frame.narrow.reading .count,.frame.narrow.reading .labels img{display:none}
+.frame.narrow .reader-bar button{flex-basis:96px;height:54px}
+.frame.narrow.reading .programme{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.reading .labels,.reader-bar button{transition:none}}
+
+/* The comparison in full (23 Dec 2026): each film's still, credit, land, themes and sources, row beside row. */
+.drawer.pair-editor form{grid-template-columns:minmax(0,1fr)}
+.pair-head{margin:4px 0 16px}
+.pair-films .pair-picture{height:clamp(120px,23vh,230px);margin-bottom:2px}
+.pair-films small.pair-credit{margin:6px 0 0}
+.pair-films small.pair-credit b{display:block;font:500 17px/1.3 var(--serif);color:var(--ink)}
+.pair-row{padding:7px 0 6px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.pair-row:first-of-type{margin-top:12px}
+.pair-row .what{display:block;line-height:1.3;font-size:13px;color:var(--grey)}
+.pair-row a{text-decoration:underline;text-underline-offset:3px}
+.pair-row .where{font:500 18px/1.3 var(--serif);text-decoration:none}
+.pair-row .where:hover{text-decoration:underline}
+.pair-row mark{color:inherit;background:none;box-shadow:inset 0 -2px #e0a92f;font-weight:600}
+.pair-row .cites{white-space:nowrap;margin-right:14px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.pair-row a+a{margin-left:16px}
+.pair-row:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.pair-note{margin:0;font-size:14px;line-height:1.5;color:var(--grey);max-width:66ch}
+/* A film that shares a theme with each of two that share none. */
+.pair-bridge{padding-top:2px}
+.pair-bridge[hidden]{display:none}
+.pair-bridge h2{font:500 24px/1.2 var(--serif);margin:0}
+.pair-bridge>p{margin:4px 0 12px;font-size:15px;color:var(--grey)}
+.bridges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bridges article{all:unset;display:flex;flex-direction:column;min-width:0}
+.bridges .art{display:block;aspect-ratio:16/9;background:var(--tile);overflow:hidden}
+.bridges .art :is(img,.initial){display:grid;place-items:center;width:100%;height:100%;object-fit:cover;font:400 30px/1 HomeTitle,Georgia,serif}
+.bridges strong{font:500 18px/1.25 var(--serif);margin-top:8px}
+.bridges small{font-size:14px;color:var(--grey);margin:2px 0 7px}
+.bridges p{margin:0 0 3px;font-size:14px;line-height:1.4}
+.bridges p b{font-weight:600}
+.pair-editor .bridges button{margin-top:auto;align-self:start;padding:9px 0 4px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.bridges{grid-template-columns:minmax(0,1fr);gap:26px}.pair-films{column-gap:16px}.pair-films .pair-picture{height:clamp(84px,24vw,200px)}.pair-films select{font-size:18px}.pair-row{font-size:14px}.pair-row .where{font-size:16px}}
+.frame.narrow.reading article{display:flex;flex-direction:column}
+.frame.narrow.reading .stage{order:-2}
+.frame.narrow.reading .programme{order:-1;margin:2px 0 14px}
+.frame.narrow:has(.reader-play:not([hidden])) .filter{max-width:calc(100% - 192px)}
+.frame.narrow.reading .phead{flex-wrap:wrap;padding-bottom:4px}
+.frame.narrow.reading .player{margin-left:0;width:100%;justify-content:space-between}
+.reading .player button{white-space:nowrap}
