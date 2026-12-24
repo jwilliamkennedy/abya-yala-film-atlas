@@ -108,6 +108,7 @@ async def main():
             shared=await page.evaluate("window.AtlasGlobe.discovery.shareURL")
             await page.goto(shared,wait_until="domcontentloaded",timeout=90000)
             await page.wait_for_function("(v)=>window.AtlasGlobe?.discovery.publication==='ready' && window.AtlasGlobe.focus.settled && window.AtlasGlobe.discovery.featured?.land===v.land && window.AtlasGlobe.discovery.featured?.film===v.film",arg=expected,timeout=90000)
+            await page.wait_for_function("!!window.ATLAS_WATCH?.films?.length",timeout=60000)
             print("SHARED_ENCOUNTER passed",expected,flush=True)
         # In-place playback must keep the exact globe state and focus.
         target=await page.evaluate("""()=>{const G=AtlasGlobe,I=G.artworkInventory(),a=new Map(G.anchors.map(x=>[x.id,x.coordinate]));const c=I.credits.find(c=>c.watch?.embedded&&c.lands.some(id=>a.has(id)));if(!c)return null;const land=c.lands.find(id=>a.has(id)),u=new URL(G.discovery.shareURL);u.searchParams.set('at',[...a.get(land),4].join(','));u.searchParams.set('land',land);u.searchParams.set('film',c.id);return {url:u.href,film:c.id,land};}""")
@@ -116,7 +117,13 @@ async def main():
             await page.route(pattern,lambda route:route.abort())
         await page.goto(target["url"],wait_until="domcontentloaded",timeout=90000)
         await page.wait_for_function("(v)=>AtlasGlobe?.discovery.publication==='ready' && AtlasGlobe.focus.settled && AtlasGlobe.discovery.featured?.film===v.film && AtlasGlobe.discovery.featured?.land===v.land",arg=target,timeout=90000)
+        await page.wait_for_function("!!window.ATLAS_WATCH?.films?.length",timeout=60000)
         await page.wait_for_function("AtlasGlobe.camera.renderer==='maplibre-globe' && AtlasGlobe.focus.settled && document.querySelector('#atlas-rotational-globe').classList.contains('globe-revealed')",timeout=90000)
+        # The panel is drawn again once, when the Watch list arrives: the state is taken after that.
+        await page.locator('#globe-encounter [data-view-kind="indexed-embed"]').wait_for(state="visible",timeout=30000)
+        await page.wait_for_function("AtlasGlobe.focus.settled")
+        await page.wait_for_timeout(2000)   # the address is written once the globe has settled
+        await page.wait_for_function("AtlasGlobe.focus.settled")
         initial=await page.evaluate("({camera:AtlasGlobe.camera,featured:AtlasGlobe.discovery.featured,collection:AtlasGlobe.discovery.collection,url:location.href})")
         play=page.locator('#globe-encounter [data-view-kind="indexed-embed"]')
         await play.click()
