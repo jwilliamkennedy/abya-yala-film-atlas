@@ -50,7 +50,7 @@ function play(f,{scroll=false,quiet=false,auto=false,walk=false}={}){
   for(const s of services(f,l).slice(1)){const a=document.createElement('a');a.className='btn';a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent='Watch at '+host(s.url)+' ↗';row.append(a);}}
  outside.hidden=!!embed;frame.hidden=!embed;box.classList.toggle('external-only',!embed);
  $('#now-title').textContent=f.t+(f.y?` (${f.y})`:'');
- $('#now-by').innerHTML=makersHTML(f)+(f.fx?` · ${esc(f.fx)}`:'')+services(f,l).map((s,i)=>` · <a${i?'':' id="now-out"'} href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>`).join('');
+ $('#now-by').innerHTML=makersHTML(f)+(f.min?` · ${f.min} min`:'')+(f.fx?` · ${esc(f.fx)}`:'')+services(f,l).map((s,i)=>` · <a${i?'':' id="now-out"'} href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>`).join('');
  const map=$('#now-map');map.href=mapHref(f);
  const scr=$('#now-scr');Object.assign(scr.dataset,{fid:f.fid,rid:f.makers[0].id,title:f.t,year:f.y||'',maker:makerText(f),
   page:`maker/${encodeURIComponent(f.makers[0].id)}.html#${encodeURIComponent(f.fid)}`,watch:l.url});
@@ -110,6 +110,7 @@ const sel=$('#theme'),knownThemes=new Set(Object.values(THEME_VOCAB).flat());
  sel.insertAdjacentHTML('beforeend',h);}
 if(state.theme&&!knownThemes.has(state.theme)&&!(state.theme.startsWith('fam:')&&FAMILIES.includes(state.theme.slice(4))))state.theme='';
 if(params.get('c')){const cs=params.get('c').split(',').filter(c=>COUNTRY[c]);if(cs.length)state.pick={kind:'c',keys:cs,label:listNames(cs.map(countryName))};}
+if(params.get('brief'))state.pick={kind:'brief',keys:['10'],label:'Under ten minutes'};
 if(params.get('len')==='S'||params.get('len')==='F')state.pick={kind:'len',keys:[params.get('len')],label:params.get('len')==='S'?'Short films':'Feature films'};
 if(state.theme||state.pick||params.get('view')==='az')state.view='az';
 
@@ -117,7 +118,7 @@ const hay=new Map(data.map(f=>[f.fid,norm([f.t,f.y,makerText(f),peopleText(f),..
 function visible(){const q=norm(state.q).trim(),th=state.theme,p=state.pick;
  return data.filter(f=>(!state.here||playable(f))
   &&(!th||(th.startsWith('fam:')?(f.fam||[]).includes(th.slice(4)):(f.th||[]).includes(th)))
-  &&(!p||(p.kind==='c'?(f.c||[]).some(c=>p.keys.includes(c)):p.keys.includes(f.len)))
+  &&(!p||(p.kind==='c'?(f.c||[]).some(c=>p.keys.includes(c)):p.kind==='brief'?!!f.brief:p.keys.includes(f.len)))
   &&(!q||q.split(/\s+/).every(w=>hay.get(f.fid).includes(w))));}
 
 /* ---------- cards ---------- */
@@ -138,7 +139,7 @@ function card(f){const l=playable(f),out=f.links[0];
  const on=isSaved(f.fid);
  return `<li class="card${f.fid===state.now?' now':''}" data-fid="${esc(f.fid)}">${pic}`
   +`<button type="button" class="save" data-card-save aria-pressed="${on}" aria-label="${on?'Saved':'Save'}: ${esc(f.t)}" title="${on?'Saved':'Save'}">${on?'✓':'＋'}</button>`
-  +`<div class="meta"><p class="t">${esc(f.t)}${f.y?`<small>${f.y}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
+  +`<div class="meta"><p class="t">${esc(f.t)}${f.y||f.min?`<small>${[f.y,f.min&&f.min+' min'].filter(Boolean).join(' · ')}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
 // images: the atlas's own image of the film, else the video's own thumbnail; a typographic tile shows until one loads
 document.addEventListener('load',e=>{if(e.target.matches?.('.card img,.q-pic img'))e.target.classList.add('on');},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.card img,.q-pic img'))return;const n=(i.dataset.next||'').split(' ').filter(Boolean);
@@ -162,6 +163,7 @@ const ranked=(seed,a)=>{SEED=seed;return a.sort(byRank);};
 function shelves(){const pool=data,out=[];
  const add=(group,id,title,items,all)=>{if(items.length>=3)out.push({group,id,title,items,all});};
  add('','newest','Newest',pool.filter(f=>f.y).sort((a,b)=>(b.y-a.y)||norm(a.t).localeCompare(norm(b.t))),{sort:'new'});
+ add('','brief','Under ten minutes',ranked('10',pool.filter(f=>f.brief)),{pick:{kind:'brief',keys:['10'],label:'Under ten minutes'}});
  add('','shorts','Short films',ranked('S',pool.filter(f=>f.len==='S')),{pick:{kind:'len',keys:['S'],label:'Short films'}});
  add('','features','Feature films',ranked('F',pool.filter(f=>f.len==='F')),{pick:{kind:'len',keys:['F'],label:'Feature films'}});
  for(const fam of FAMILIES)add('','fam-'+fam.replace(/\W+/g,'-').toLowerCase(),fam,ranked(fam,pool.filter(f=>(f.fam||[]).includes(fam))),{theme:'fam:'+fam});

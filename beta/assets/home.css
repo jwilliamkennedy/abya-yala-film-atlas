@@ -707,3 +707,24 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .frame.narrow.reading .phead{flex-wrap:wrap;padding-bottom:4px}
 .frame.narrow.reading .player{margin-left:0;width:100%;justify-content:space-between}
 .reading .player button{white-space:nowrap}
+
+/* 24 Dec 2026: title cards for films with no image, after the cards of silent film: the title in a ruled frame on the Atlas's
+   navy. The card measures itself, so one design serves an 80 px thumbnail (the first letter) and the enlarged film (the title). */
+span.initial{position:relative;display:block;box-sizing:border-box;overflow:hidden;background:#1b2c47;color:#f6f0e1;container-type:size;text-align:center;line-height:1}
+span.initial::before{content:"";position:absolute;inset:min(6cqh,14px);border:1px solid #d9a441;opacity:.75;pointer-events:none}
+span.initial card-mark,span.initial card-title{position:absolute;inset:0;display:grid;place-items:center;font-family:HomeTitle,Georgia,serif;font-weight:400;font-style:normal}
+span.initial card-mark{font-size:min(46cqh,64px);line-height:1}
+span.initial card-title{display:none;padding:12cqh 9cqw;line-height:1.14;letter-spacing:-.01em;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance;white-space:normal}
+@container (min-width:112px) and (min-height:62px){
+ span.initial card-mark{display:none}span.initial card-title{display:grid}
+ span.initial card-title[data-size=l]{font-size:min(10.5cqw,19cqh,54px)}
+ span.initial card-title[data-size=m]{font-size:min(8cqw,14cqh,42px)}
+ span.initial card-title[data-size=s]{font-size:min(5.6cqw,10cqh,32px)}
+}
+.picture.empty.waiting:before{content:none}
+.picture:has(>.initial){position:relative;display:block;height:auto;aspect-ratio:auto;box-shadow:none}
+.picture.empty:has(>.initial):before{content:none}
+.picture>span.initial.large{width:100%;height:100%;min-height:200px}
+.totals{margin-top:-2px}
+.drawer .results.partners small+small{margin-top:1px}
+.mla-text{width:100%;font:400 14px/1.5 var(--serif);padding:8px}

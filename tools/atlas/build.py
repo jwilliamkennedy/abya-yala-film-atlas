@@ -160,6 +160,13 @@ def watch_index(records, explore, facets=None, media=None, countries=None, famil
                 it['c'] = codes
             if tags.get('n') in ('Short', 'Feature'):
                 it['len'] = tags['n'][0]
+            try:
+                if float(f.get('runtimeMinutes') or 0) > 0:
+                    it['min'] = max(1, round(float(f['runtimeMinutes'])))
+                    if float(f['runtimeMinutes']) < 10:
+                        it['brief'] = 1   # the Watch page's shelf of films under ten minutes: 9.6 is shown as 10 and still belongs
+            except (TypeError, ValueError):
+                pass
             img = ((media or {}).get(f['id']) or {}).get('image')
             if img:
                 it['img'] = img

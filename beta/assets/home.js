@@ -85,6 +85,10 @@ const ui={
  'Play this theme':['Reproducir este tema','Reproduzir este tema','Lire ce thème'],
  'One still from each land, in silence.':['Una imagen de cada tierra, en silencio.','Uma imagem de cada terra, em silêncio.','Une image de chaque terre, en silence.'],
  'A third film can join them.':['Una tercera película puede unirlas.','Um terceiro filme pode uni-los.','Un troisième film peut les relier.'],
+ 'Films it could meet':['Películas que podría encontrar','Filmes que poderia encontrar','Films qu’il pourrait rencontrer'],
+ 'Same year':['El mismo año','O mesmo ano','La même année'],Language:['Lengua','Língua','Langue'],
+ 'Copy as an MLA filmography':['Copiar como filmografía MLA','Copiar como filmografia MLA','Copier en filmographie MLA'],
+ 'Filmography copied':['Filmografía copiada','Filmografia copiada','Filmographie copiée'],
  'Each of these shares a theme with both.':['Cada una comparte un tema con las dos.','Cada um compartilha um tema com os dois.','Chacun partage un thème avec les deux.'],
  'Add between them':['Añadir entre las dos','Adicionar entre os dois','Ajouter entre les deux'],
  Affiliation:['Afiliación','Afiliação','Affiliation'],
@@ -107,6 +111,8 @@ const lines={
  apart:[n=>n===1?'One pair shares no theme and was left unconnected.':`${n} pairs share no theme and were left unconnected.`,n=>n===1?'Un par no comparte tema y quedó sin conectar.':`${n} pares no comparten tema y quedaron sin conectar.`,n=>n===1?'Um par não compartilha tema e ficou sem conexão.':`${n} pares não compartilham tema e ficaram sem conexão.`,n=>n===1?'Une paire ne partage aucun thème et n’a pas été connectée.':`${n} paires ne partagent aucun thème et n’ont pas été connectées.`],
  share:[(n,x)=>(n===2?'Both share ':`All ${['','','','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||n} share `)+x+'.',(n,x)=>`Las ${n===2?'dos':n} comparten ${x}.`,(n,x)=>`Os ${n===2?'dois':n} compartilham ${x}.`,(n,x)=>`Les ${n===2?'deux':n} partagent ${x}.`],
  joins:[(f,a,b)=>`${f} joins ${a} and ${b}`,(f,a,b)=>`${f} une ${a} y ${b}`,(f,a,b)=>`${f} une ${a} e ${b}`,(f,a,b)=>`${f} relie ${a} et ${b}`],
+ length:[(time,n)=>n?`At least ${time}. No running time is recorded for ${n===1?'one film':n+' films'}.`:time,(time,n)=>n?`Al menos ${time}. No consta la duración de ${n===1?'una película':n+' películas'}.`:time,(time,n)=>n?`Pelo menos ${time}. Não consta a duração de ${n===1?'um filme':n+' filmes'}.`:time,(time,n)=>n?`Au moins ${time}. La durée ${n===1?'d’un film':'de '+n+' films'} n’est pas indiquée.`:time],
+ watchable:[(n,of)=>n===of?(of===1?'It can be watched online.':`All ${of} can be watched online.`):n?`${n} of ${of} can be watched online.`:'No link to watch is recorded.',(n,of)=>n===of?(of===1?'Se puede ver en línea.':`Las ${of} se pueden ver en línea.`):n?`${n} de ${of} se pueden ver en línea.`:'No consta ningún enlace para verlas.',(n,of)=>n===of?(of===1?'Pode ser visto on-line.':`Os ${of} podem ser vistos on-line.`):n?`${n} de ${of} podem ser vistos on-line.`:'Não consta nenhum link para assistir.',(n,of)=>n===of?(of===1?'Visible en ligne.':`Les ${of} sont visibles en ligne.`):n?`${n} sur ${of} sont visibles en ligne.`:'Aucun lien de visionnage n’est indiqué.'],
  noShare:[n=>`These ${['','','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||n} share no one theme.`,n=>`Estas ${n} no comparten ningún tema.`,n=>`Estes ${n} não compartilham nenhum tema.`,n=>`Ces ${n} ne partagent aucun thème.`]
 };
 const say=(key,...a)=>lines[key][tongue()](...a);
@@ -1391,7 +1397,9 @@ void main(){
   large.hidden=true;large.removeAttribute('src');still.remove();still.removeAttribute('src');
   $('.picture').classList.add('empty');
   for(const old of water.children){old.classList.remove('on');setTimeout(()=>old.remove(),1500)}
-  if(!source){layout();return}
+  const noStill=()=>$('.picture').append(Object.assign(titleCard(i.f),{className:'initial large'}));
+  $('.picture > .initial')?.remove();$('.picture').classList.toggle('waiting',!!source);
+  if(!source){noStill();layout();return}
   const img=new Image();img.alt='';img.src=source;
   const done=()=>{
    if(key!==serial)return;
@@ -1406,7 +1414,7 @@ void main(){
    layout();
   };
   if(img.complete&&img.naturalWidth)done();
-  else img.decode().then(done,()=>{failed.add(source);if(key!==serial)return;if(reading)dropFrame(i);else layout()});
+  else img.decode().then(done,()=>{failed.add(source);if(key!==serial)return;if(reading)dropFrame(i);else{$('.picture').classList.remove('waiting');noStill();layout()}});
  }
  function select(next,manual=false){
   if(tween){cancelZoom();draw()}
@@ -1532,8 +1540,15 @@ void main(){
   const upcoming=films[(selected+1)%films.length];
   if(playing&&upcoming&&imageFor(upcoming.f)){const img=new Image();img.src=imageFor(upcoming.f)}
  }
+ // A film with no image has a title card, like the cards of silent film (24 Dec 2026): its title in a ruled frame. Where
+ // the frame is too small to read, the card keeps only the first letter (home.css). The name beside it is what is read aloud.
+ function titleCard(f){
+  const card=make('span');card.className='initial';card.setAttribute('aria-hidden','true');
+  const words=make('card-title',f.title);words.dataset.size=f.title.length>70?'s':f.title.length>32?'m':'l';
+  card.append(make('card-mark',(f.title.match(/[\p{L}\p{N}]/u)||[f.title.slice(0,1)])[0]),words);return card;
+ }
  function thumbnail(el,f){
-  const media=imageFor(f),alt=make('span',(f.title.match(/[\p{L}\p{N}]/u)||[f.title.slice(0,1)])[0]);alt.className='initial';
+  const media=imageFor(f),alt=titleCard(f);
   if(!media){el.append(alt);return}
   const img=make('img');img.alt='';img.loading='lazy';img.src=media;img.onerror=()=>{failed.add(media);img.replaceWith(alt)};el.append(img);
  }
@@ -1826,6 +1841,60 @@ void main(){
   }
   return bridgeCache.get(key).slice(0,n);
  }
+ // One cited film is offered up to three partners: the film nearest to it by theme, one in the same language, and one of the
+ // same year (24 Dec 2026). Colonial languages, which hundreds of films share, are not a reason to meet.
+ const wide=new Set(['English','Spanish','French','Portuguese']),partnerCache=new Map();
+ function partners(f){
+  if(partnerCache.has(f.id))return partnerCache.get(f.id);
+  const own=data(f).meta,tongues=own.l.filter(l=>!wide.has(l)),land=refs(f)[0]?.id,out=[],gone=new Set([workOf(f)]),makers=new Set([f.record]);
+  const pick=(list,reason,weigh=()=>0)=>{
+   let top=null,mark=-1;
+   for(const g of list){
+    if(!g||gone.has(workOf(g))||makers.has(g.record)||!refs(g).length)continue;
+    const why=reason(g);if(!why)continue;
+    const score=weigh(g)*4+(imageFor(g)?8:0)+(data(g).watch?6:0)+(refs(g)[0].id===land?0:2)+toss(f.id+g.id)/4294967296;
+    if(score>mark){mark=score;top={f:g,why}}
+   }
+   if(top){gone.add(workOf(top.f));makers.add(top.f.record);out.push(top)}
+  };
+  const near=new Set(own.t.flatMap(v=>(index.byTheme.get(v)||[]).map(row=>byID.get(row.id))));
+  pick(near,g=>t('Shared themes')+' · '+shares(f,g).join(' · '),g=>shares(f,g).length);
+  if(tongues.length)pick(index.films,g=>{const l=data(g).meta.l.filter(v=>tongues.includes(v));return l.length&&t('Language')+' · '+l.join(' · ')});
+  if(f.year)pick(index.films,g=>String(g.year)===String(f.year)&&t('Same year')+' · '+f.year);
+  partnerCache.set(f.id,out);return out;
+ }
+ const lasting=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return [h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};
+ // The program's length, and how much of it can be watched. A film cited under two of its directors counts once.
+ function totals(items){
+  const films=[...new Map(items.map(f=>[workOf(f),f])).values()],times=films.map(f=>Number(data(f).meta.row.runtime_min)||0);
+  const total=Math.round(times.reduce((a,b)=>a+b,0)),blank=times.filter(n=>!n).length;
+  return [total&&say('length',lasting(total),blank),say('watchable',films.filter(f=>data(f).watch).length,films.length)].filter(Boolean).map(x=>x.replace(/([^.])$/,'$1.')).join(' ');
+ }
+ // The program as an MLA filmography: titles in italics, alphabetical, with the page where each film can be watched.
+ // The words are English whatever the page's language, since MLA style is.
+ const curly=v=>v.replace(/(^|[\s([“‘–—])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s([“–—])'(?=\S)/g,'$1‘').replace(/'/g,'’');
+ const both=(...parts)=>[parts.map(p=>curly(p.i||p.u||p)).join(''),parts.map(p=>{const v=curly(p.i||p.u||p).replace(/&/g,'&amp;').replace(/</g,'&lt;');return p.i?'<i>'+v+'</i>':v}).join('')];
+ const place={'youtube.com':'YouTube','youtu.be':'YouTube','vimeo.com':'Vimeo','nfb.ca':'National Film Board of Canada','onf.ca':'National Film Board of Canada','isuma.tv':'IsumaTV','archive.org':'Internet Archive','netflix.com':'Netflix','primevideo.com':'Prime Video','tubitv.com':'Tubi','cbc.ca':'CBC','pbs.org':'PBS','kanopy.com':'Kanopy'};
+ function reference(f){
+  const team=[...new Map(index.films.filter(g=>workOf(g)===workOf(f)).map(g=>[g.record,g])).values()].map(g=>({name:g.maker,credit:data(g).meta.row.credit||''}));
+  const did=re=>team.filter(m=>re.test(m.credit)),direct=did(/direct|filmmaker/i),group=direct.length?direct:did(/produc/i).length?did(/produc/i):did(/writ/i);
+  const names=group.map(m=>m.name),guests=group.map(m=>m.credit.match(/ — with (.+)$/)?.[1]).filter(Boolean).flatMap(v=>v.split(/, | and | & /)).map(v=>v.trim()).filter(Boolean);
+  for(const g of guests)if(!names.includes(g))names.push(g);
+  // A co-director whose partner is not recorded is not made the film's only director.
+  const verb=direct.length?(names.length===1&&/co-direct/i.test(group[0].credit)?'Co-directed by ':'Directed by '):group.length&&/produc/i.test(group[0].credit)?'Produced by ':group.length?'Written by ':'';
+  const people=group.length?verb+(names.length>2?names[0]+' et al.':names.join(' and ')):team.map(m=>m.name).join(' and ');
+  const end=v=>/[.?!]$/.test(v)?v:v+'.',line=[{i:f.title},/[?!.…]$/.test(f.title)?' ':'. ',f.year?people+', '+f.year+'.':end(people)];
+  const watch=data(f).watch,at=watch&&safe(watch.url);
+  if(at){const host=at.hostname.replace(/^www\./,'');line.push(' ',{i:place[host]||lookup[host]||host},', ',at.href.replace(/^https?:\/\//,'')+'.')}
+  return both(...line);
+ }
+ async function copyFilmography(items){
+  const bare=v=>fold(v).replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(?:(?:the|a|an|el|la|los|las|un|una|o|os|as|le|les) |l['’])/,'');
+  const list=[...new Map(items.map(f=>[workOf(f),f])).values()].sort((a,b)=>bare(a.title).localeCompare(bare(b.title))).map(reference);
+  const text=list.map(x=>x[0]).join('\n'),html=list.map(x=>'<p style="margin:0 0 0 .5in;text-indent:-.5in;line-height:2;font-family:\'Times New Roman\',serif;font-size:12pt">'+x[1]+'</p>').join('');
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);return ''}
+  catch{try{await navigator.clipboard.writeText(text);return ''}catch{return text}}
+ }
  // The third film goes into the program between the two, connected to each by the themes it shares with it.
  function join(a,b,{f,x,y}){
   if(!editor.globeCollect(f,refs(f)[0].id)){announce(t('Could not cite'));return}
@@ -1970,7 +2039,7 @@ void main(){
   row(choose,button(t('Draw'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
   if(note)drawer.append(Object.assign(make('p',note),{className:'note'}));
   if(items.length){
-   drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}));
+   drawer.append(Object.assign(make('p',t('Cited films')+' · '+items.length),{className:'label'}),Object.assign(make('p',totals(items)),{className:'note totals'}));
    if(items.length>1)drawer.append(Object.assign(make('p',t('Swipe to browse. Hold and drag to reorder.')),{className:'note phone-hint'}));
    const list=make('div');list.className='results';drawer.append(list);
    for(const f of items){
@@ -1998,6 +2067,27 @@ void main(){
      box.readOnly=true;box.value=url;box.setAttribute('aria-label',t('Share'));tools.after(box);box.select();
     }
    }));
+  }
+  if(items.length){
+   const mla=button(t('Copy as an MLA filmography'),async()=>{
+    const left=await copyFilmography(items);drawer.querySelector('.mla-text')?.remove();
+    if(!left){mla.textContent='✓ '+t('Filmography copied');return}
+    // Where the browser refuses the clipboard, the list is shown, chosen and ready to copy by hand.
+    const box=make('textarea',left);box.className='mla-text';box.readOnly=true;box.rows=6;box.setAttribute('aria-label',t('Copy as an MLA filmography'));row(box);mla.parentElement.after(box.parentElement);box.select();
+   });
+   row(mla);
+  }
+  if(items.length===1){
+   const offers=partners(items[0]);
+   if(offers.length){
+    const list=make('div');list.className='results partners';
+    drawer.append(Object.assign(make('p',t('Films it could meet')),{className:'label'}),list);
+    for(const {f,why} of offers){
+     const b=button('',()=>{if(editor.globeCollect(f,refs(f)[0].id)){note='';refresh([items[0].id,f.id]);announce('✓ '+f.title)}else announce(t('Could not cite'))},'hit');
+     b.title=t('Add a film');thumbnail(b,f);
+     const label=make('span','＋ '+f.title);label.append(make('small',why),make('small',[f.maker,landName(refs(f)[0].id)].filter(Boolean).join(' · ')));b.append(label);list.append(b);
+    }
+   }
   }
   for(const edge of c.links){
    const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b)continue;
