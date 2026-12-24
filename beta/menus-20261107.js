@@ -228,9 +228,9 @@ function territoryFocus(){
 /* 11. A small play mark beside land names whose filmmakers have a film you can watch. */
 function watchMarks(){
  const svg=$('#atlas'),A=atlas();if(!svg||!A||typeof A.landLinks!=='function')return;
- const NS='http://www.w3.org/2000/svg',cache=new Map(),WATCH=/watch|full film|stream|viewing|ver pelicula|ver filme/i,NOT=/trailer|teaser|preview/i;
+ const NS='http://www.w3.org/2000/svg',cache=new Map(),NOT=l=>/trailer|teaser|preview/i.test(l.title||'')||/excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener/i.test(l.title||'')||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener/i.test(l.context||'');
  const watchable=id=>{if(cache.has(id))return cache.get(id);let n=0;try{const seen=new Set();for(const e of A.landLinks(id)||[]){if(seen.has(e.record))continue;seen.add(e.record);const r=A.recordById(e.record);
-   if(r&&(r.films||[]).some(f=>(A.viewingRoutes(f)||[]).some(l=>WATCH.test(l.title||'')&&!NOT.test(l.title||''))))n++;}}catch(err){}cache.set(id,n);return n;};
+   if(r&&(r.films||[]).some(f=>(A.viewingRoutes(f)||[]).some(l=>!NOT(l))))n++;}}catch(err){}cache.set(id,n);return n;};
  const mark=()=>{for(const g of svg.querySelectorAll('g.land-word')){const id=g.getAttribute('data-connection');const n=id?watchable(id):0;let m=g.querySelector('.land-watch');
    if(!n){m?.remove();continue;}
    const label=g.querySelector('text.land-word-label,text');if(!label)continue;let b;try{b=label.getBBox();}catch(err){continue;}

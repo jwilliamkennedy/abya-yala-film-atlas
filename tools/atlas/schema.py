@@ -370,11 +370,15 @@ def search_key(s):
 INTERNAL_WORDS = re.compile(r'research lead|pending|audit|verif|workbook|queue|staged|mirror|import|fill\b|recorded with the film', re.I)
 # ... and, more strictly, the filmmaker pages (credit details, quotes, source types)
 INTERNAL_WORDS_PAGE = re.compile(r'verif|pending|confirm|do not|not imported|inferred|secure|rights|audit|research|mirror|staged|promot|checked|retain|import|lead\b|workbook|queue|assess|establish|independent|catalog|discovery|evidence|programme|program |listed|documented|review|preserve|per source|attribution|credits? the|describes', re.I)
-# Watch links: a whole film, not a trailer (the build's Watch page) ...
-WATCH_RE = re.compile(r'watch|full film|stream|viewing|ver pel[ií]cula|ver filme|wapikoni', re.I)
-NOT_WATCH_RE = re.compile(r'trailer|teaser|preview|tráiler', re.I)
+# Watch links (R-064, 24 Dec 2026): any service counts, whatever the label says ("Tubi", "Rent on VUCAVU"). A link in the
+# watch columns is the whole film unless its label or its note says that it is a trailer, an excerpt, documentation of the
+# work, a private screener or an interactive piece. The home page (beta/assets/home.js, notFilm) uses the same words.
+NOT_FILM_LABEL = r'trailer|teaser|tr[aá]iler|preview|excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener'
+NOT_FILM_NOTE = r'^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener'
+def whole_film(label, note=''):
+    return not re.search(NOT_FILM_LABEL, label or '', re.I) and not re.search(NOT_FILM_NOTE, note or '', re.I)
 # ... and the same test as the filmmaker pages apply it (JavaScript, in the page export)
-PAGE_WATCH_JS, PAGE_NOT_WATCH_JS = r'/watch|full film|stream|viewing|ver pelicula|ver filme/i', r'/trailer|teaser|preview/i'
+PAGE_WHOLE_FILM_JS = f"l=>!/{NOT_FILM_LABEL}/i.test(l.title||'')&&!/{NOT_FILM_NOTE}/i.test(l.context||'')"
 
 # ---------------- vocabularies: atlas/master/lists/, one file per list (13 Dec 2026, data review step 4) ----------------
 # Each file has a header and one row per value, so pairs (theme and family, language and codes, country code and name)

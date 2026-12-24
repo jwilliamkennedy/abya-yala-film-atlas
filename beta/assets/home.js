@@ -403,7 +403,7 @@ void main(){
  // The link under the film (21 Dec 2026): any recorded route to the whole film, whatever its label. Trailers, teasers and
  // excerpts never stand here, a single episode only when nothing fuller is recorded, and a free route goes before a paid one.
  const words=l=>l.title+' '+(l.context||''),site=l=>new URL(l.url).hostname;
- const notFilm=l=>/trailer|teaser|tráiler|preview|excerpt|\bclip\b|documentation|making.of/i.test(l.title)||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)/i.test(l.context||'');
+ const notFilm=l=>/trailer|teaser|tr[aá]iler|preview|excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener/i.test(l.title)||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener/i.test(l.context||'');
  const inPart=l=>/\b(episode|part) (\d|[ivx]+\b)|\bE\d|series YouTube channel/i.test(l.title)||/not (the )?(entire|complete|whole) series/i.test(l.context||'');
  const isFree=l=>/\bfree\b|gratis/i.test(words(l).replace(/(not( \w+)?|trailer) free|free trial/gi,''));
  const isPaid=l=>!isFree(l)&&(/\b(rent|rental|buy|purchase|paid|tvod|subscription|licen[cs]ed?|institutional|library|registration|membership|access code|account (required|restrictions|may))\b/i.test(words(l))

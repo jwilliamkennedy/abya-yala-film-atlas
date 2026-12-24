@@ -11,6 +11,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}};
 const playable=f=>f.links.find(l=>l.embed);
+// Every service that has the film, once each (24 Dec 2026): the one used here first, then the others.
+const services=(f,first)=>[first,...f.links].filter((l,i,a)=>l&&/^https:/.test(l.url)&&a.findIndex(m=>m&&host(m.url)===host(l.url))===i);
 const makerText=f=>f.makers.map(m=>m.name).join(', ');
 const peopleText=f=>[...new Set(f.makers.map(m=>m.people).filter(Boolean))].join(', ');
 const mapHref=f=>`./?maker=${encodeURIComponent(f.makers[0].id)}&film=${encodeURIComponent(f.fid)}`;
@@ -42,10 +44,13 @@ function play(f,{scroll=false,quiet=false,auto=false,walk=false}={}){
  if(embed){const u=auto?withAutoplay(embed.embed):embed.embed;
   // a new film replaces the player's page instead of adding a step to the browser's history, so Back leaves Watch as expected (13 Dec 2026)
   if(frame.getAttribute('src')&&frame.contentWindow){try{frame.contentWindow.location.replace(u);frame.dataset.src=u;}catch(x){frame.src=u;}}else frame.src=u;frame.title='Player: '+f.t;}
- else{frame.removeAttribute('src');$('#now-external-title').textContent=f.t;link.href=l.url;link.textContent='Watch at '+host(l.url)+' ↗';}
+ else{frame.removeAttribute('src');$('#now-external-title').textContent=f.t;link.href=l.url;link.textContent='Watch at '+host(l.url)+' ↗';
+  let row=link.parentElement;if(!row.classList.contains('now-services')){row=document.createElement('div');row.className='now-services';link.before(row);row.append(link);}
+  while(link.nextSibling)link.nextSibling.remove();
+  for(const s of services(f,l).slice(1)){const a=document.createElement('a');a.className='btn';a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent='Watch at '+host(s.url)+' ↗';row.append(a);}}
  outside.hidden=!!embed;frame.hidden=!embed;box.classList.toggle('external-only',!embed);
  $('#now-title').textContent=f.t+(f.y?` (${f.y})`:'');
- $('#now-by').innerHTML=makersHTML(f)+(f.fx?` · ${esc(f.fx)}`:'')+` · <a id="now-out" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(host(l.url))} ↗</a>`;
+ $('#now-by').innerHTML=makersHTML(f)+(f.fx?` · ${esc(f.fx)}`:'')+services(f,l).map((s,i)=>` · <a${i?'':' id="now-out"'} href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>`).join('');
  const map=$('#now-map');map.href=mapHref(f);
  const scr=$('#now-scr');Object.assign(scr.dataset,{fid:f.fid,rid:f.makers[0].id,title:f.t,year:f.y||'',maker:makerText(f),
   page:`maker/${encodeURIComponent(f.makers[0].id)}.html#${encodeURIComponent(f.fid)}`,watch:l.url});

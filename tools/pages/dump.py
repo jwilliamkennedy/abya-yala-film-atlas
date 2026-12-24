@@ -1,10 +1,10 @@
 """Export the public (on-map) records from the loaded beta runtime: python3 dump.py <beta url> <out.json>"""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
-from schema import PAGE_WATCH_JS, PAGE_NOT_WATCH_JS  # noqa: E402
+from schema import PAGE_WHOLE_FILM_JS  # noqa: E402
 from urllib.parse import urljoin
 from playwright.async_api import async_playwright
-JS = '''()=>{const A=window.Atlas,on=window.ATLAS_ON_MAP,M=window.ATLAS_PROFILE_MEDIA||{};const WATCH=''' + PAGE_WATCH_JS + ''',NOT=''' + PAGE_NOT_WATCH_JS + ''';
+JS = '''()=>{const A=window.Atlas,on=window.ATLAS_ON_MAP,M=window.ATLAS_PROFILE_MEDIA||{};const WHOLE=''' + PAGE_WHOLE_FILM_JS + ''';
 const lands=id=>{try{return [...new Set((A.recordLandReferences?A.recordLandReferences(id):[]).map(l=>l&&((A.landDisplayName?A.landDisplayName(l):l.name)+(A.landKind?' ('+A.landKind((A.landById&&A.landById(l.id))||l)+')':''))).filter(Boolean))]}catch(e){return []}};
 return A.allRecords().filter(r=>on.has(r.status)).map(r=>({id:r.id,name:r.name,aliases:(r.aliases||[]).map(a=>typeof a==='string'?a:a&&a.name).filter(Boolean),
  nation:r.nation||r.community||'',community:r.community||'',entity:r.entity||'',country:r.countryName||'',status:r.status,unverified:/ancestral affiliation unverified/i.test(r.affiliation||''),lands:lands(r.id),
@@ -12,7 +12,7 @@ return A.allRecords().filter(r=>on.has(r.status)).map(r=>({id:r.id,name:r.name,a
  films:(r.films||[]).map(f=>{const m=M[f.id];let routes=[];try{routes=A.viewingRoutes(f)||[]}catch(e){}
   const fa=((window.ATLAS_FACETS||{}).films||{})[f.id]||{};
   return {id:f.id,title:f.title,year:f.year||null,credit:f.credit||'',form:fa.f||f.weaveForm||'',length:fa.n||'',themes:fa.t||[],medium:f.medium||'',languages:f.languages||'',languageLabels:f.languageLabels||null,languageSource:f.languageSource||'',languageNote:f.languageNote||'',source:f.sourceURL||f.source||'',
-   image:(m&&m.image)||f.thumbnailURL||f.imageURL||'',imagePage:(m&&m.sourceURL)||'',watch:routes.filter(l=>WATCH.test(l.title||'')&&!NOT.test(l.title||'')).map(l=>l.url)}})}))}'''
+   image:(m&&m.image)||f.thumbnailURL||f.imageURL||'',imagePage:(m&&m.sourceURL)||'',watch:routes.filter(WHOLE).map(l=>l.url)}})}))}'''
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': sys.argv[3]} if len(sys.argv) > 3 else {}), args=['--no-sandbox'])

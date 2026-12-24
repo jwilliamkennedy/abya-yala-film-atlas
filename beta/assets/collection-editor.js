@@ -120,7 +120,7 @@ window.AtlasCollectionEditorReady=(async()=>{
  function viewingAction(x){
   const works=x?.type==='film'?(x.credits||grouped.get(byFilm.get(x.film))||[x]):[];
   const routes=works.flatMap(w=>{if(globeMode())return globeViewingRoutes(w);const f=filmOf(w);return f?A.viewingRoutes(f):[];}).filter(l=>{try{return new URL(l.url).protocol==='https:';}catch{return false;}});
-  const kind=l=>/trailer|teaser|preview/i.test(l.title||'')?'Trailer':/watch|full film|stream|viewing|ver pel[ií]cula|ver filme/i.test(l.title||'')?'Watch':'Film page';
+  const kind=l=>/trailer|teaser|preview/i.test(l.title||'')?'Trailer':/excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener/i.test(l.title||'')||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener/i.test(l.context||'')?'Film page':'Watch';
   return routes.map(l=>({url:l.url,label:kind(l)})).sort((a,b)=>['Watch','Trailer','Film page'].indexOf(a.label)-['Watch','Trailer','Film page'].indexOf(b.label))[0]||null;
  }
  function viewingLink(x){const a=viewingAction(x);return a?'<a class="weave-watch-link" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+' ↗</a>':'';}

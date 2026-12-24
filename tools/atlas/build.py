@@ -86,8 +86,6 @@ def film_tags(records, themes, families, published):
         t = open(f'{d}/facets.js', encoding='utf-8').read()
         return json.loads(t[t.index('window.ATLAS_FACETS=') + len('window.ATLAS_FACETS='):].rstrip().rstrip(';'))
 
-NOT_RE = NOT_WATCH_RE  # schema.py
-
 def embed_of(url):
     """A player address the Watch page can show inline, when the host allows it."""
     m = re.search(r'vimeo\.com/(?:video/)?(\d+)', url or '')
@@ -139,7 +137,7 @@ def watch_index(records, explore, facets=None, media=None, countries=None, famil
             # Published sheet; the exclusion applies to this viewing collection only.
             if any('wapikoni' in (' '.join(str(l.get(k) or '') for k in ('title', 'url', 'context'))).lower() for l in links):
                 continue
-            links = [l for l in links if l.get('url') and WATCH_RE.search(l.get('title') or '') and not NOT_RE.search(l.get('title') or '')]
+            links = [l for l in links if l.get('url') and whole_film(l.get('title'), l.get('context'))]
             if not links:
                 continue
             maker = {'id': r['id'], 'name': r['name'], 'people': re.sub(r'\s+(director|filmmaker|artist)$', '', r.get('nation') or r.get('community') or '', flags=re.I)}
