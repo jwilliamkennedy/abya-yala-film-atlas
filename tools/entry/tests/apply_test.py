@@ -120,13 +120,14 @@ E = [
     entry(13, 'correct_land', 'LAND-35833', {'people': 'Cree (test)', 'evidence_url': 'https://example.org/cree'}, who='Atlas Owner', role='owner'),
     entry(14, 'add_land', '', {'land_id': 'LAND-ICA-TESTPLACE', 'name': 'Test Place', 'kind': 'Land', 'place': 'Test Place, Somewhere',
                                'lat': '45.5', 'lon': '-73.5', 'location_source': 'https://example.org/gazetteer'}, who='Atlas Owner', role='owner'),
-    # held for John: heritage wording; a possible minor
+    # held for John: heritage wording
     entry(15, 'add_filmmaker', '', {
         'name': 'Heritage Example-Person', 'entity': 'Person', 'nation': 'Example Nation', 'affiliation_basis': 'Biography or programme',
         'source_1_url': 'https://example.org/h', 'source_1_quote': 'She is of Example Nation descent.', 'source_1_detail': 'Programme | B | 2026-12-20',
         'title': 'Heritage Film', 'credit': 'Director', 'film_source': 'https://example.org/h/film'}, who='Atlas Owner', role='owner'),
-    entry(16, 'lead', '', {'name': 'Young Example-Person', 'evidence_url': 'https://example.org/school', 'may_be_minor': 'yes',
-                           'for_john': 'The page says the maker is in school.'}),
+    # a second lead, with a note: filed as a lead, not held (nobody's age holds an entry, R-063)
+    entry(16, 'lead', '', {'name': 'Second Example-Person', 'evidence_url': 'https://example.org/festival',
+                           'for_john': 'The festival credits the film to them.'}),
     # refused: lands are for owners only
     entry(17, 'correct_land', 'LAND-35833', {'people': 'No', 'evidence_url': 'https://example.org/x'}),
 ]
@@ -184,10 +185,10 @@ print('--- run 1: entries')
 p = run('entries', '--repo', REPO, '--tools', TOOLS, '--schema', SCHEMA, '--api', API, '--state', st)
 check('entries step exits cleanly', p.returncode == 0, p.stderr[-500:])
 R = STATE['results']
-for i in (1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 19, 20, 21, 22, 24, 25):
+for i in (1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 16, 19, 20, 21, 22, 24, 25):
     rid = E[i - 1]['id']
     check(f'entry {i} ({E[i-1]["kind"]}) applied', R.get(rid, {}).get('status') == 'applied', json.dumps(R.get(rid))[:300])
-for i in (15, 16, 18):
+for i in (15, 18):
     rid = E[i - 1]['id']
     check(f'entry {i} held for John', R.get(rid, {}).get('status') == 'held', json.dumps(R.get(rid))[:300])
     print('     message:', R.get(rid, {}).get('message', '')[:220])
@@ -215,9 +216,9 @@ changed = git(REPO, 'show', '--name-only', '--format=', head1).split()
 check('only Queue files changed (proposals, leads, lands proposals)', all(re.match(r'atlas/queue/(proposals|leads)[a-z-]*\.csv$|atlas/queue/lands-proposals\.csv$', f) for f in changed), changed)
 added = [l for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')]
 check('one row per written entry (19)', len(added) == 19, len(added))
-check('the commit message says what happened', re.match(r'Queue: 15 accepted on entry, 1 filed as a lead, 3 held for John \(entry area\)', msg), msg.splitlines()[0])
+check('the commit message says what happened', re.match(r'Queue: 15 accepted on entry, 2 filed as leads, 2 held for John \(entry area\)', msg), msg.splitlines()[0])
 held_rows = [l for l in added if 'For John: held on entry' in l]
-check('held rows are "needs more" with a For John note', len(held_rows) == 3 and all(',needs more,' in l for l in held_rows))
+check('held rows are "needs more" with a For John note', len(held_rows) == 2 and all(',needs more,' in l for l in held_rows))
 check('the lead is written as a new lead', any(',lead,,new,Student Editor,' in l for l in added))
 check('the land rows are accepted in lands-proposals.csv', sum(1 for l in added if (',correct land,accepted,' in l or ',add land,accepted,' in l)) == 3)
 for i in (6, 7, 8, 9, 17):

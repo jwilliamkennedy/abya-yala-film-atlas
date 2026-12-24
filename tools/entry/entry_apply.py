@@ -246,8 +246,6 @@ REMOVED_REASON = 'someone of this name was once taken off the atlas'   # kept in
 def hold_reasons(schema, fields):
     """holdReasons in validate.js: why an entry is filed as held for John."""
     H, out = schema['hold'], []
-    if fields.get(H['minor_field']) == 'yes':
-        out.append('the person may be under 18')
     if fields.get('affiliation_basis') in H['bases']:
         out.append('the source speaks of heritage or descent')
     elif any(re.search(H['words'], fields.get(n) or '', re.I) for n in H['word_fields'] if isinstance(fields.get(n), str)):
@@ -423,7 +421,7 @@ def build_rows(A, schema, e, fields, today):
     names = {S.fold(n) for n in [fields.get('name', ''), *re.split(r'[;|]', fields.get('aliases') or '')] if n.strip()}
     if e['kind'] in ('lead', 'add_filmmaker', 'correct_filmmaker') and (names & A.removed) - A.names.keys():
         held.append(REMOVED_REASON)
-    if kind['correction'] and not [n for n in fields if n not in ('evidence_url', 'for_john', 'request_review', 'credit_of', 'may_be_minor')]:
+    if kind['correction'] and not [n for n in fields if n not in ('evidence_url', 'for_john', 'request_review', 'credit_of')]:
         held.append('it asks a question and changes nothing')
     status = 'needs more' if held else kind['status']
     mark = f'[entry {sid}]'

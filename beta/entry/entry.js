@@ -3,7 +3,7 @@
 // list, the work lists. schema.json says only how the forms are drawn. A record's sheet is its CSV row with what has
 // been saved in the entry area since laid on top, so a saved change shows at once and stays shown.
 // The public index (../data/index-data.js) is used only to find a record by name and to label task rows.
-import { validateEntry, holdReasons, splitList } from './validate.js?v=5';
+import { validateEntry, holdReasons, splitList } from './validate.js?v=6';
 
 const cfg = window.ATLAS_ENTRY || {};
 const practice = new URLSearchParams(location.search).get('practice') === '1';
@@ -56,7 +56,7 @@ function tokenExpiry(t) {
 }
 
 // ------------------------------------------------------------------ start
-const schemaReady = fetch('schema.json?v=5').then((r) => r.json()).then((s) => (schema = s));
+const schemaReady = fetch('schema.json?v=6').then((r) => r.json()).then((s) => (schema = s));
 
 async function start() {
   if (practice) {

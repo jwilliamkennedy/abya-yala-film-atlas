@@ -155,7 +155,6 @@ export function holdReasons(schema, entry, role) {
   }
   if (schema.kinds[entry.kind]?.correction && f.for_john &&
       Object.keys(f).every((k) => ['for_john', 'evidence_url', 'request_review', 'credit_of'].includes(k))) out.push('you submitted a question');
-  if (f[H.minor_field] === 'yes') out.push('the person may be under 18');
   if (H.bases.includes(f.affiliation_basis)) out.push('the source speaks of heritage or descent');
   else {
     const words = new RegExp(H.words, 'i');

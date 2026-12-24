@@ -205,7 +205,7 @@ try:
         check('an address with no real host is stopped on the page', 'full web address' in pg.inner_text('#form-errors'))
         pg.fill('#f-evidence_url', 'https://example.org/fire-song')
         pg.click('#send')
-        pg.wait_for_selector('.saved-note')
+        pg.wait_for_selector('.saved-note:not(#practice-result)')
         check('saving says what happens next, with a way to Entries', pg.inner_text('#flash').startswith('Saved: Fire Song') and 'Waiting for checks' in pg.inner_text('#flash') and pg.locator('#flash button', has_text='Entries').count() == 1, pg.inner_text('#flash'))
         check('the saved value stays in its box, marked as on its way, with what the CSV still reads', pg.input_value('#f-year') == '2016'
               and 'Current Atlas value: 2015' in pg.inner_text('[data-field=year] .saved-mark'), pg.inner_text('[data-field=year]'))
@@ -298,8 +298,7 @@ try:
         pg.fill('#f-name', 'Adam Garnet Jones'); pg.dispatch_event('#f-name', 'input')
         pg.wait_for_function("document.querySelector('.field[data-field=name] .dup') && !document.querySelector('.field[data-field=name] .dup').hidden")
         check('a duplicate is visible before saving', 'Already on the atlas: Adam Garnet Jones' in pg.inner_text('.field[data-field=name]'))
-        pg.check('#f-may_be_minor')
-        check('a possible minor shows the held-for-John notice', 'held for John' in pg.inner_text('#hold-notice'))
+        check('nobody is asked for an age (R-063)', pg.locator('#f-may_be_minor').count() == 0 and 'under 18' not in pg.inner_text('#entry-form'))
         pg.once('dialog', lambda dialog: dialog.accept())
         pg.goto(U + '#add/add_filmmaker'); pg.wait_for_selector('#f-name')
         check('the address of an owner\'s form gives a student the first form they may use', pg.locator('#f-entity').count() == 0 and pg.locator('#f-source_1_quote').count() == 0)

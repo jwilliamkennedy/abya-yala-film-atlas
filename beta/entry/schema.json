@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "about": "How the entry area's forms are drawn: the kinds of entry, their boxes (each box's name is a column of the CSV files, except those under \"virtual\"), the tasks' work lists and the rules for holding an entry. Written by hand; read by the page and by the apply step (tools/entry/entry_apply.py). It holds no data: the words of every list (themes, languages, forms, roles, countries and the rest) are read from atlas/master/lists by the apply step, sent to the Worker with the records, and reach the page from there. \"lists\" below are only the three short lists that are the form's own. A work list's \"show\" names the boxes its tasks open with; a box marked owners_only is shown to and taken from owners only; \"owner_columns\" are columns the Worker gives to owners only.",
  "limits": {
   "text": 600,
@@ -32,7 +32,6 @@
  ],
  "hold": {
   "why": "Held for John: the Queue keeps it as \"needs more\" with a note for him, and nothing goes on the beta until he decides.",
-  "minor_field": "may_be_minor",
   "bases": [
    "Heritage or descent"
   ],
@@ -290,15 +289,8 @@
      "label": "Page that shows it",
      "type": "url",
      "required": true,
-     "group": "The lead"
-    },
-    {
-     "name": "may_be_minor",
-     "label": "The person may be under 18",
-     "type": "yes",
-     "virtual": true,
-     "help": "Tick it if anything suggests so. The entry is then held for John.",
-     "group": "The lead"
+     "group": "The lead",
+     "help": "A museum, festival, broadcaster or programme page, or the filmmaker's own. Do not write anyone's age, birth date or school."
     },
     {
      "name": "for_john",
@@ -394,19 +386,12 @@
      "group": "Who they are"
     },
     {
-     "name": "may_be_minor",
-     "label": "The person may be under 18",
-     "type": "yes",
-     "virtual": true,
-     "help": "Tick it if anything suggests so. The entry is then held for John.",
-     "group": "Who they are"
-    },
-    {
      "name": "source_1_url",
      "label": "Page that names their people",
      "type": "url",
      "required": true,
-     "group": "Source for who they are"
+     "group": "Source for who they are",
+     "help": "A museum, festival, broadcaster or programme page, or the filmmaker's own. Do not write anyone's age, birth date or school."
     },
     {
      "name": "source_1_quote",
@@ -826,13 +811,6 @@
      "group": "Notes",
      "owners_only": true,
      "help": "Kept in the CSV; not shown on the site."
-    },
-    {
-     "name": "may_be_minor",
-     "type": "yes",
-     "label": "This person may be under 18",
-     "group": "Note for John",
-     "virtual": true
     },
     {
      "name": "evidence_url",
@@ -1509,7 +1487,6 @@
  "virtual": [
   "credit_of",
   "for_john",
-  "may_be_minor",
   "reason",
   "request_review"
  ],
