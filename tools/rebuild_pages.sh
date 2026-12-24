@@ -24,4 +24,5 @@ node tools/pages/index-data.cjs beta   # the Index page's data: the Atlas's own 
 python3 tools/pages/indexes.py beta    # the Index page's shell
 python3 tools/pages/counter_tag.py beta
 python3 tools/pages/nav.py beta
+python3 tools/atlas/public_file.py beta   # source quotes, check dates and matching notes leave the public file; the pages above were built from the full one
 python3 tools/pages/check_pages.py "$(dirname "$3")/" ${4:-}   # stops if a page errors or the header moves
