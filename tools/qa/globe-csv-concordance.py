@@ -18,6 +18,8 @@ async def main():
         page=await browser.new_page(viewport={"width":1440,"height":900})
         await page.goto(BASE+"?constellate=1&globe=1",wait_until="domcontentloaded",timeout=90000)
         await page.wait_for_function("window.AtlasGlobe?.active && window.AtlasGlobe.discovery.publication==='ready' && window.AtlasCollectionEditor?.globeCreditIndex",timeout=60000)
+        # The sources and the Watch list come after the first view (24 Dec 2026).
+        await page.wait_for_function("!!window.ATLAS_WATCH?.films?.length",timeout=60000)
         await page.evaluate("ids=>{window.__landIds=ids}",sorted({i for r in pub for i in re.findall(r"\[([A-Za-z0-9-]+)\]",r.get("lands") or "")}))
         live=await page.evaluate("""() => {
           const A=window.AtlasCatalogue,C=window.AtlasCollectionEditor,I=C.globeCreditIndex(),F=window.ATLAS_FACETS||{};

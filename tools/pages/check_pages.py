@@ -98,13 +98,16 @@ async def main(base, chrome=None):
                 await pg.wait_for_function("""window.AtlasGlobe?.active &&
                     document.documentElement.dataset.globeEntry==='ready' &&
                     AtlasGlobe.discovery.publication==='ready' && AtlasGlobe.focus.settled""", timeout=90000)
+                # The sources and the Watch list are asked for after the first view (24 Dec 2026): both must arrive, once each,
+                # and neither may be loaded before the globe's own code.
+                await pg.wait_for_function("!!window.ATLAS_WATCH?.films?.length && AtlasGlobe.focus.settled", timeout=60000)
                 entry = await pg.evaluate("""() => {
                     const scripts = [...document.scripts].map(s=>new URL(s.src || location.href, location.href).pathname);
                     const globe = scripts.findIndex(s=>s.endsWith('/assets/globe.js'));
-                    const watch = scripts.filter(s=>s.endsWith('/watch-data.js'));
+                    const late = ['/atlas-detail.js','/watch-data.js'].map(n=>scripts.flatMap((s,i)=>s.endsWith(n)?[i]:[]));
                     return {public: !!window.AtlasRoute?.globe && !window.AtlasConstellate && !window.AtlasOpenBasemap,
                         legacyNodes: document.querySelectorAll('#atlas,#index,header .constellate-link').length,
-                        globe: globe>=0, watch: watch.length===1 && scripts.indexOf(watch[0])<globe && !!window.ATLAS_WATCH?.films?.length,
+                        globe: globe>=0, watch: late.every(i=>i.length===1 && i[0]>globe),
                         route: location.href, landCount: AtlasGlobe.geometryCount};
                 }""")
                 if not (entry['public'] and entry['globe'] and entry['watch'] and entry['landCount']>0 and
