@@ -9,7 +9,7 @@
 
 usage: upkeep.py stills <research repo> <site tools dir> <stills.csv>
        upkeep.py links <watch-links.csv> <watch-links.json>"""
-import csv, json, os, re, sys, time, urllib.error, urllib.request
+import csv, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 GONE_NIGHTS, OTHER_NIGHTS, MOST = 3, 10, 40
 CELLS = ['image_url', 'image_original', 'image_page', 'image_credit', 'image_kind', 'image_basis', 'image_rights', 'image_checked']
@@ -84,12 +84,26 @@ def links(listing, about):
     a = json.load(open(about))
     rows = list(csv.DictReader(open(listing, encoding='utf-8')))
     cell = lambda s: re.sub(r'\s+', ' ', s or '').replace('|', '\\|') or '—'
-    print(f'<!-- {a["date"]} -->\nChecked {a["date"]}: {a["links"]:,} watch links, {len(rows)} no longer work. '
-          f'{a["refused"]} sites refuse automated visits and could not be tested.\n')
+    gone = [r for r in rows if r['status'] in ('404', '410') or r['note'] in ('page says not found', 'video removed or private', 'video unavailable')]
+    away = [r for r in rows if r not in gone]
+    host = lambda r: re.sub(r'^www\.', '', urllib.parse.urlsplit(r['url']).netloc.lower())
+    print(f'<!-- {a["date"]} v2 -->\nChecked {a["date"]}: {a["links"]:,} watch links. **{len(gone)} are gone** and {len(away)} are on sites that did not answer. '
+          f'{a["refused"]} more refuse automated visits and could not be tested.\n')
     print('Each was tested twice. Nothing has been changed. A replacement goes in through the entry area (Images and where to watch) or the Queue.\n')
-    print('| Film | Filmmaker | Link | What it answers | Another link |\n|---|---|---|---|---|')
-    for r in rows:
-        print(f'| {cell(r["title"])} ({r["year"] or "no year"}), {r["film_id"]} | {cell(r["filmmaker"])} | [{cell(r["label"] or "Watch")}]({r["url"]}) | {cell(r["note"] or r["status"])} | {"yes" if r["other_link"] else "no"} |')
+    def table(some):
+        print('| Film | Filmmaker | Link | What it answers | Another link |\n|---|---|---|---|---|')
+        for r in some:
+            print(f'| {cell(r["title"])} ({r["year"] or "no year"}), {r["film_id"]} | {cell(r["filmmaker"])} | [{cell(r["label"] or "Watch")}]({r["url"]}) | {cell(r["note"] or r["status"])} | {"yes" if r["other_link"] else "no"} |')
+    print('## Gone\n')
+    table(sorted(gone, key=lambda r: (bool(r['other_link']), r['title'])))
+    if away:
+        print('\n## The site did not answer\n\nThis may pass: the film is probably still there. If a site is on this list two months running, look at it.')
+        by = {}
+        for r in away:
+            by.setdefault('.'.join(host(r).split('.')[-2:]), []).append(r)
+        for site, some in sorted(by.items(), key=lambda kv: -len(kv[1])):
+            print(f'\n### {site} ({len(some)})\n')
+            table(some)
     return 0
 
 
