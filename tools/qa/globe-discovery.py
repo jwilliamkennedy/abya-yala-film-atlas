@@ -40,6 +40,8 @@ async def check(browser,name,viewport):
         await home.wait_for(state="visible",timeout=60000)
         assert await home.locator(".labels button").count()==7
         # 19 Dec 2026: the playing film keeps its one large still, and the programme's other films stand on their lands as small stills.
+        # the still is placed once its picture has loaded, which can be after the page shows (24 Dec 2026)
+        await home.locator(".labels img:not(.preview)").first.wait_for(state="attached",timeout=30000)
         assert await home.locator(".labels img:not(.preview)").count()==1
         assert await home.locator(".labels img.preview.rest").count()>=1
         assert await home.locator(".ticks button").count()==7

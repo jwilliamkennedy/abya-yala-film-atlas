@@ -48,7 +48,7 @@ jobs:
                   ctx = await b.new_context(viewport={'width': 1440, 'height': 900}, device_scale_factor=1)
                   pg = await ctx.new_page(); errs = []
                   pg.on('pageerror', lambda e: errs.append(str(e)))
-                  base = 'http://127.0.0.1:8768/beta/index.html'
+                  base = 'http://127.0.0.1:8768/beta/flat.html'   # the flat map's own address since the home page became the globe
                   out['open_1x'] = await run(pg, base, 'open_1x', 0)
                   out['open_6x'] = await run(pg, base, 'open_6x', 4)
                   out['open_23x'] = await run(pg, base, 'open_23x', 7)
