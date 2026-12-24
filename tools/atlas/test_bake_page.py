@@ -17,11 +17,13 @@ class PageLoaderTest(unittest.TestCase):
         before = scripts(original)
         # The globe page loads land points and names, not the territory shapes.
         required = ('atlas-data.js', 'land-points-data.js', 'territory-fixes.js',
-                    'assets/catalogue.js', 'assets/collection-editor.js', 'watch-data.js', 'assets/globe-core.js', 'assets/globe.js')
+                    'assets/catalogue.js', 'assets/collection-editor.js', 'assets/globe-core.js', 'assets/globe.js')
         for src in required:
             self.assertEqual(sum(name == src for name, _ in before), 1, src)
         names = [name for name, _ in before]
-        self.assertLess(names.index('watch-data.js'), names.index('assets/globe.js'))
+        # The sources and the Watch list are asked for after the first view (24 Dec 2026), never before it.
+        self.assertTrue({'atlas-detail.js', 'watch-data.js'}.isdisjoint(names))
+        self.assertIn("['atlas-detail.js','watch-data.js']", original)
         self.assertLess(names.index('assets/globe-core.js'), names.index('assets/globe.js'))
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'index.html'

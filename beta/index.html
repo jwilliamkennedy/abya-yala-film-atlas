@@ -129,22 +129,29 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/catalogue.js?v=11-aliases"></script>
 <script defer src="assets/geo-integrity.js?v=1"></script>
 <script defer src="assets/collection-store.js?v=2-draft"></script>
-<script defer src="assets/collection-editor.js?v=10-watch"></script>
+<script defer src="assets/collection-editor.js?v=11-split"></script>
 <script defer src="i18n-20261107.js?v=59-lights"></script>
 <script defer src="assets/ui-20261109.js?v=14-k"></script>
 <script defer src="assets/site-menu.js?v=4"></script>
 <script defer src="assets/rail-20261121.js?v=globe-routing-13-early"></script>
 <script defer src="assets/screening.js"></script>
 <script defer src="assets/counter.js"></script>
-<script defer src="watch-data.js"></script>
 <script defer src="assets/array.js?v=2"></script>
 <script defer src="assets/globe-core.js?v=12-fullpage-expand"></script>
-<script defer src="assets/home.js?v=54-watch"></script>
-<script defer src="assets/globe.js?v=143-films"></script>
+<script defer src="assets/home.js?v=55-split"></script>
+<script defer src="assets/globe.js?v=144-split"></script>
 <script defer src="assets/guide.js?v=8-home"></script>
 <script defer src="assets/opening.js?v=6-home"></script>
-<script defer src="assets/atlas-new.js?v=1"></script>
+<script defer src="assets/atlas-new.js?v=2-split"></script>
 <script defer src="assets/globe-locator.js?v=1"></script>
+<script>
+// After the first view (24 Dec 2026): the pages each record is cited from, then the Watch page's list. Neither is needed to draw the globe.
+(()=>{const root=document.documentElement,rest=['atlas-detail.js','watch-data.js'];
+ const ask=()=>{if(!rest.length)return;for(const src of rest.splice(0)){const s=document.createElement('script');s.async=false;s.src=src;document.head.append(s)}};
+ const seen=new MutationObserver(()=>{if(/ready|error/.test(root.dataset.globeEntry||'')){seen.disconnect();requestAnimationFrame(()=>setTimeout(ask))}});
+ seen.observe(root,{attributes:true,attributeFilter:['data-globe-entry']});addEventListener('load',()=>setTimeout(ask,12000));
+})();
+</script>
 </head>
 <body class="atlas-page">
 <div id="atlas-opening" role="dialog" aria-modal="true" aria-labelledby="atlas-opening-title"><div class="ao-field"></div><div class="ao-center"><h1 id="atlas-opening-title">Indigenous Cinema <em>Atlas</em></h1><p class="ao-counts" hidden><span><b data-ao-n="films"></b><span>films</span></span><span><b data-ao-n="makers"></b><span>filmmakers</span></span></p><button class="ao-enter" type="button">Enter</button></div></div>

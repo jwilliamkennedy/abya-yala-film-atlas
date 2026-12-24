@@ -6,7 +6,7 @@ const m={exports:{}};vm.runInNewContext(read('assets/d3.min.js'),{module:m,expor
 const gm={exports:{}};vm.runInNewContext(read('assets/geo-integrity.js'),{module:gm});const G=gm.exports(d3);
 const w={};const clone=x=>JSON.parse(JSON.stringify(x));
 const ctx={window:w,structuredClone:clone,d3,URL};
-vm.runInNewContext(read('atlas-data.js')+'\n'+read('territories-data.js'),ctx);
+vm.runInNewContext(read('atlas-data.js')+'\n'+read('atlas-detail.js')+'\n'+read('territories-data.js'),ctx);
 const original=w.ATLAS_TERRITORIES.features,rawMap=new Map(original.map(f=>[String(f.id),f]));
 vm.runInNewContext(read('territory-fixes.js'),ctx);
 const p=read('patches-catalog.js');

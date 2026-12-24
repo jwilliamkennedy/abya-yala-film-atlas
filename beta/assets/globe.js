@@ -1061,6 +1061,16 @@ async function synchronizePublication(){
   refreshFacetOptions();showPublicationStatus();restoreEncounter();sync();scheduleSettle(100);
  }catch(e){if(!active)return;publicationStatus='error';showPublicationStatus();console.warn('Globe publication synchronization:',e);}
 }
+// The pages each record and still is cited from arrive after the first view (atlas-detail.js, 24 Dec 2026): the rows are
+// made again, and an open film shows its sources.
+window.addEventListener('atlas-detail',()=>{
+ if(!active||closed)return;
+ publicRowsPromise=null;publicRows().then(rows=>{
+  if(!active||closed)return;
+  C().globeSourcesArrived(rows);window.dispatchEvent(new Event('atlas-sources'));
+  if(!document.documentElement.dataset.atlasHome){posterKey='';scheduleSettle(100);}
+ }).catch(e=>console.warn('Atlas sources:',e));
+});
 function filterKey(){return JSON.stringify([currentTheme(),yearBand,facetFilter,publicationStatus]);}
 function matchesFacets(f){const v=exactFacet(f);return (!facetFilter.language||(v.l||[]).includes(facetFilter.language))&&(!facetFilter.form||v.f===facetFilter.form)&&(!facetFilter.length||v.n===facetFilter.length);}
 let languageIndex=null,languageIndexPromise=null;

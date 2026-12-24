@@ -441,7 +441,7 @@ void main(){
    const src=imageFor(f),work=workOf(f);
    if(!src||/^(https?:)?\/\//i.test(src)||seen.has(work)||!f.title||!f.maker)continue;
    const land=refs(f)[0]?.id,at=land&&points.get(land);
-   if(!at||!landName(land)||arc(at,[-92,13])>68||!data(f).source)continue;
+   if(!at||!landName(land)||arc(at,[-92,13])>68||(window.ATLAS_UNCITED?!data(f).meta.row.filmmaker_id||window.ATLAS_UNCITED.includes(f.record):!data(f).source))continue;
    seen.add(work);bands[at[1]<24?0:at[1]>=50?1:2].push({f,land,at});
   }
   if(bands.some((b,i)=>new Set(b.map(c=>c.f.record)).size<need[i]+2))return null;
@@ -1429,9 +1429,46 @@ void main(){
   params=new URLSearchParams(dest);detail=!detail;render();layout();remember();
   $('.scope button:last-child')?.focus({preventScroll:true});
  }
+ // Where a film's record comes from: the page its affiliation cites, the page its themes were read on, and the details.
+ // These addresses arrive after the first view (atlas-detail.js), so an open film draws this part again then.
+ function sources({f,land}){
+  const {meta,source,watch,routes,themesFrom}=data(f);
+  $('.theme-source')?.remove();
+  if(themesFrom){
+   const from=make('span'),site=themesFrom.hostname.replace(/^www\./,'');from.className='theme-source';
+   from.append(t('Source')+': ',external(lookup[site]||site,themesFrom.href));$('.themes').append(from);
+  }
+  const a=$('.source a');$('.source').hidden=!source;
+  if(source){const domain=source.hostname.replace(/^www\./,'');a.href=source.href;a.textContent=lookup[domain]||domain}
+  const facts=$('.facts');facts.hidden=!detail;facts.replaceChildren();
+  if(detail){
+   const saved=AtlasScreening.load().some(item=>item.fid===f.film);
+   facts.append(button(saved?'✓ '+t('Saved'):'＋ '+t('Save'),()=>{
+    const items=AtlasScreening.load();
+    if(items.some(item=>item.fid===f.film)){location.assign('screening.html');return}
+    const page=new URL(filmURL(f,land)+'&open=film',base).href;
+    AtlasScreening.save([...items,{fid:f.film,rid:f.record,title:f.title,year:f.year,maker:f.maker,page,watch:watch?.url||'',added:Date.now(),note:''}]);
+    render();
+   }));
+   if(meta.l.length)facts.append(make('p',t('Languages')+' · '+meta.l.join(', ')));
+   if(meta.row.credit)facts.append(make('p',t('Credit')+' · '+meta.row.credit));
+   if(meta.row.image_credit)facts.append(make('p',t('Image')+' · '+meta.row.image_credit));
+   for(const route of routes)if(route!==watch)facts.append(external(route.title+' ↗',route.url));
+   if(safe(meta.creditSource))facts.append(external(t('Film details')+' ↗',meta.creditSource));
+   for(const a of refs(f))if(a.id!==land)facts.append(link(landName(a.id),url('land',a.id)));
+   const others=index.films.filter(o=>o!==f&&o.record!==f.record&&workOf(o)===workOf(f)&&!outside.has(o.record));
+   for(const o of [f,...new Map(others.map(o=>[o.record,o])).values()])facts.append(link(t('Filmmakers')+' · '+o.maker,'maker/'+encodeURIComponent(o.record)+'.html'));
+  }
+ }
+ window.addEventListener('atlas-sources',()=>{
+  catalogue.clear();
+  const i=current();if(!i)return;
+  sources(i);if(cinema)$('.actions').style.top=$('.place').offsetTop+$('.place').offsetHeight+5+'px';
+  layout();if(mode==='collection'&&!root.activeElement?.closest('input,textarea,select'))refresh();
+ });
  function render(){
   const i=current();if(!i)return;
-  const {f,land}=i,{meta,source,description,watch,routes,themesFrom}=data(f);
+  const {f,land}=i,{meta,description,watch}=data(f);
   // Off the opening programme, the details open over the view the visitor is in: a film opened by its own address stays
   // alone, and a land's or a filmmaker's list keeps its place (21 Dec 2026).
   let target=filmURL(f,land)+(detail?'':'&open=film');detailsURL='';
@@ -1446,11 +1483,7 @@ void main(){
   $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
   $('.maker').href=url('maker',f.record);$('.maker').textContent=f.maker;$('.meta').textContent=description;
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(themeLink));$('.themes').hidden=!meta.t.length;
-  $('.theme-source')?.remove();
-  if(themesFrom){
-   const from=make('span'),site=themesFrom.hostname.replace(/^www\./,'');from.className='theme-source';
-   from.append(t('Source')+': ',external(lookup[site]||site,themesFrom.href));$('.themes').append(from);
-  }
+  sources(i);
   // An unmapped affiliation belongs to the maker. A separate mapped place
   // can still take visitors to the correct location on the globe.
   const affiliation=AtlasCatalogue.recordLandReferences(f.record).find(a=>!a.mapped&&a.name===meta.row.nation);
@@ -1460,8 +1493,6 @@ void main(){
   name($('.land'),affiliation?.name||landName(land)||f.community||t('No mapped affiliation'));
   if(affiliation)$('.land').href=url('maker',f.record);
   else if(land)$('.land').href=url('land',land);else $('.land').removeAttribute('href');
-  const a=$('.source a');$('.source').hidden=!source;
-  if(source){const domain=source.hostname.replace(/^www\./,'');a.href=source.href;a.textContent=lookup[domain]||domain}
   $('.watch').hidden=!watch;
   if(watch){$('.watch').href=watch.url;$('.watch').textContent=watchLabel(watch)}
   else $('.watch').removeAttribute('href');
@@ -1497,25 +1528,6 @@ void main(){
   }
   all('.ticks button').forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
   all('.pstrip button').forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
-  const facts=$('.facts');facts.hidden=!detail;facts.replaceChildren();
-  if(detail){
-   const saved=AtlasScreening.load().some(item=>item.fid===f.film);
-   facts.append(button(saved?'✓ '+t('Saved'):'＋ '+t('Save'),()=>{
-    const items=AtlasScreening.load();
-    if(items.some(item=>item.fid===f.film)){location.assign('screening.html');return}
-    const page=new URL(filmURL(f,land)+'&open=film',base).href;
-    AtlasScreening.save([...items,{fid:f.film,rid:f.record,title:f.title,year:f.year,maker:f.maker,page,watch:watch?.url||'',added:Date.now(),note:''}]);
-    render();
-   }));
-   if(meta.l.length)facts.append(make('p',t('Languages')+' · '+meta.l.join(', ')));
-   if(meta.row.credit)facts.append(make('p',t('Credit')+' · '+meta.row.credit));
-   if(meta.row.image_credit)facts.append(make('p',t('Image')+' · '+meta.row.image_credit));
-   for(const route of routes)if(route!==watch)facts.append(external(route.title+' ↗',route.url));
-   if(safe(meta.creditSource))facts.append(external(t('Film details')+' ↗',meta.creditSource));
-   for(const a of refs(f))if(a.id!==land)facts.append(link(landName(a.id),url('land',a.id)));
-   const others=index.films.filter(o=>o!==f&&o.record!==f.record&&workOf(o)===workOf(f)&&!outside.has(o.record));
-   for(const o of [f,...new Map(others.map(o=>[o.record,o])).values()])facts.append(link(t('Filmmakers')+' · '+o.maker,'maker/'+encodeURIComponent(o.record)+'.html'));
-  }
   citation();status();
   const upcoming=films[(selected+1)%films.length];
   if(playing&&upcoming&&imageFor(upcoming.f)){const img=new Image();img.src=imageFor(upcoming.f)}

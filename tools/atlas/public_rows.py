@@ -29,7 +29,8 @@ def baked_globals(site_dir):
                 for p in parts[:-1]:
                     target = target.setdefault(p, {})
                 target.setdefault(parts[-1], {}).update(json.loads(m.group(2)))
-    return g
+    import split_file  # the second half of the data, atlas-detail.js (24 Dec 2026)
+    return split_file.join(g, split_file.detail(site_dir))
 
 
 def _j(v):

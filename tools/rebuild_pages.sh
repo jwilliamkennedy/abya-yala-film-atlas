@@ -12,6 +12,7 @@ BASE=https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta
 # public.json is a working file of the build, not published (13 Dec 2026): it holds every record with its sources.
 PUB="${ATLAS_PUBLIC_JSON:-$(mktemp -d)/public.json}"
 python3 tools/atlas/build.py "$1" "$2"
+python3 tools/atlas/split_file.py beta --reset   # atlas-data.js is whole until the last step divides it
 node tools/atlas/bake-land-points.cjs     # the globe's land points, with each land's kind, from the files just built
 python3 tools/atlas/first_seen.py beta   # when each film first appeared: the map's New marks
 python3 tools/pages/dump.py "$3" "$PUB" ${4:-}
@@ -25,4 +26,5 @@ python3 tools/pages/indexes.py beta    # the Index page's shell
 python3 tools/pages/counter_tag.py beta
 python3 tools/pages/nav.py beta
 python3 tools/atlas/public_file.py beta   # source quotes, check dates and matching notes leave the public file; the pages above were built from the full one
+python3 tools/atlas/split_file.py beta    # what a film shows once it is open goes to atlas-detail.js, asked for after the first view
 python3 tools/pages/check_pages.py "$(dirname "$3")/" ${4:-}   # stops if a page errors or the header moves

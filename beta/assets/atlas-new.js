@@ -31,7 +31,7 @@ let card=null,films=[];
 function waitForGlobe(){
  let tries=0;const t=setInterval(()=>{
   tries++;const g=window.AtlasGlobe,C=window.AtlasCollectionEditor;
-  if(g?.active&&g.revealed&&C?.globeCreditIndex&&g.discovery?.publication==='ready'){clearInterval(t);build(C);}
+  if(g?.active&&g.revealed&&C?.globeCreditIndex&&g.discovery?.publication==='ready'&&(window.ATLAS_WATCH||tries>40)){clearInterval(t);build(C);}
   else if(tries>120)clearInterval(t);
  },500);
 }
