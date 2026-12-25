@@ -10,6 +10,7 @@ async def shot(page,path):
 async def run(browser,name,viewport):
     context=await browser.new_context(viewport=viewport, reduced_motion="reduce",has_touch=(MODE=="input" and name=="phone"))
     page=await context.new_page()
+    page.set_default_timeout(120000)   # the software globe on GitHub answers slowly as the catalogue grows (25 Dec 2026)
     errors=[]; tiles=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     def response(r):
