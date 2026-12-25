@@ -1089,7 +1089,7 @@ function refreshFacetOptions(){
    const first=el('option',null,'Choose a language…');first.value='';pick.replaceChildren(first);
    const groups=new Map();
    for(const o of select.options){if(!o.value)continue;const row=languageIndex?.get(o.value);if(languageIndex&&row?.indigenous!=='yes')continue;const c=el('option',null,o.textContent);c.value=o.value;const region=row?.region||'';if(!groups.has(region))groups.set(region,[]);groups.get(region).push(c);}
-   for(const region of ['North America','Mexico, Central America and the Caribbean','South America','']){const list=groups.get(region);if(!list?.length)continue;if(region){const g=el('optgroup');g.label=region;g.append(...list);pick.append(g);}else pick.append(...list);}
+   for(const region of ['North America','Mexico, Central America and the Caribbean','South America','Asia','Australia','']){const list=groups.get(region);if(!list?.length)continue;if(region){const g=el('optgroup');g.label=region;g.append(...list);pick.append(g);}else pick.append(...list);}
    pick.value=facetFilter.language;if(pick.value!==facetFilter.language)pick.value='';
    if(!languageIndex&&!languageIndexPromise)languageIndexPromise=fetch(new URL('data/languages.csv',document.baseURI)).then(r=>{if(!r.ok)throw Error('Language list unavailable');return r.text();}).then(raw=>{languageIndex=new Map(parsePublicCSV(raw,['label','indigenous','region']).map(r=>[r.label,r]));refreshFacetOptions();}).catch(()=>{});
   }}

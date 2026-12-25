@@ -203,10 +203,11 @@ A = {a['label']: a for a in AUTH}
 order = sorted(by_lang, key=lambda l: (not (A.get(l, {}).get('indigenous') == 'yes'), l.lower()))
 # Regions, north to south (Greenland in North America). Mexico is named in its own right, not placed in Central America (John, 30 Nov). A language's region is in the
 # authority (from Glottolog's countries for it); a language not yet there is placed by its filmmakers' countries.
-REGIONS = ['North America', 'Mexico, Central America and the Caribbean', 'South America']
+REGIONS = ['North America', 'Mexico, Central America and the Caribbean', 'South America', 'Asia', 'Australia']
 R3 = {**{c: REGIONS[0] for c in 'CAN USA GRL BMU SPM'.split()},
       **{c: REGIONS[1] for c in 'MEX GTM BLZ SLV HND NIC CRI PAN CUB DOM HTI PRI JAM BHS TTO BRB LCA VCT GRD ATG DMA KNA ABW CUW GLP MTQ CYM TCA VGB VIR AIA'.split()},
-      **{c: REGIONS[2] for c in 'ARG BOL BRA CHL COL ECU GUY PER PRY SUR URY VEN GUF FLK'.split()}}
+      **{c: REGIONS[2] for c in 'ARG BOL BRA CHL COL ECU GUY PER PRY SUR URY VEN GUF FLK'.split()},
+      **{c: REGIONS[3] for c in 'BGD KHM IND IDN JPN MYS NPL PHL RUS TWN THA'.split()}, 'AUS': REGIONS[4]}
 MAKER_COUNTRIES = {r['id']: r.get('countries') or [] for r in P}
 def lang_region(l):
     if A.get(l, {}).get('region'):
