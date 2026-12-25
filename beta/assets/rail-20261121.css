@@ -1,5 +1,5 @@
 @import url("masthead.css?v=17-bar");
-@import url("fonts72.css");
+@import url("fonts72.css?v=2-letters");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
    already draws round a chosen land: the knot on the rail's thread, the Constellations star, the dot by a land's name.
@@ -209,11 +209,12 @@ html[data-rail] #weave-notice{bottom:52px!important}
 /* Public desktop masthead */
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:AtlasTitle;font-style:normal;font-weight:400;font-display:swap;src:url(fonts72/more-serif-400-normal.woff2) format('woff2');unicode-range:U+0180-0191,U+0193-0211,U+0214-0217,U+021C-0236,U+0238-02C5,U+02C8-02D9,U+02DB,U+02DE-02FF,U+0302,U+0305-0307,U+0309-0322,U+0324-0338,U+03B2-03B4,U+03B8,U+03BB,U+03C7,U+03CB,U+03CE,U+0410,U+0412,U+041B,U+041F-0420,U+0427,U+0430-0448,U+044B-044F,U+1D41,U+1D43-1D4D,U+1D58,U+1DBF,U+1E00-1E7F,U+1E8A-1E9D,U+1E9F-1EF1,U+1EF4-1EFF,U+200D,U+2011,U+2015,U+2027,U+202F,U+2032-2033,U+207F,U+2C61,U+A722-A725,U+A789,U+A78B-A78C}
 @media(min-width:901px){
 html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(64px,5vw,72px);scroll-padding-top:var(--mast-size)}
 html[data-masthead]:not([data-reading-theme=night]){--ui-paper:#f4f5f6;--ui-ink:#1c2940;--ui-muted:#515b70;--bg:var(--ui-paper);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:#c8d0d2;--link:#1c2940;color-scheme:light}
-html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",sans-serif}
-html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
+html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",'Atlas Sans Marks',sans-serif}
+html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",'Atlas Serif Marks',Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
 html[data-masthead] body>main h1{font-size:clamp(40px,4.6vw,76px)!important;line-height:1.13!important}
 html[data-masthead] body>main :is(.card,.pic,.artwork){border-radius:0!important}
 html[data-masthead] body{padding-top:var(--mast-size)!important}

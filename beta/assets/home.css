@@ -1,5 +1,5 @@
 @import url("masthead.css?v=17-bar");
-:host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:var(--paper);color:var(--ink);font:400 16px/1.3 "Atlas Sans",sans-serif;--serif:"Atlas Serif",Georgia,serif;--grey:#515b70;--paper:#f4f5f6;--ink:#1c2940;--tile:#e6e9ed;--rule:#ccd1d8;--mast-paper:var(--paper);--mast-ink:var(--ink)}
+:host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:var(--paper);color:var(--ink);font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;--serif:"Atlas Serif",'Atlas Serif Marks',Georgia,serif;--grey:#515b70;--paper:#f4f5f6;--ink:#1c2940;--tile:#e6e9ed;--rule:#ccd1d8;--mast-paper:var(--paper);--mast-ink:var(--ink)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 a,button,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
@@ -38,7 +38,7 @@ article{position:absolute;top:132px;left:940px;width:436px}
 .ticks button{height:20px;width:22px}
 .ticks button:after{display:block;content:"";height:2px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .ticks button[aria-pressed=true]:after,.ticks button:hover:after{background:var(--ink)}
-h1{font:400 72px/1.12 HomeTitle,Georgia,serif;margin:0 0 12px;letter-spacing:-.031em;text-wrap:balance}
+h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12px;letter-spacing:-.031em;text-wrap:balance}
 .row{justify-content:space-between;flex-wrap:wrap;gap:5px 12px;align-items:baseline}
 .maker{font-size:19px}
 .meta,.themes span,.source,.mapped-place,.affiliation,.player{color:var(--grey)}
@@ -79,7 +79,7 @@ article,.drawer{position:absolute;left:940px;width:448px;top:calc(132px + var(--
 article{overflow:visible;width:436px;padding:0}
 article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;width:448px;padding:0 12px 18px 0}
 article:has(.scope:not([hidden])) .picture{box-shadow:none}
-article:has(.scope:not([hidden])) h1{font:400 43px/1.15 HomeTitle,Georgia,serif}
+article:has(.scope:not([hidden])) h1{font:400 43px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 
 article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .scope,.drawerTop,.tabs,.reel{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -92,8 +92,8 @@ article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .reel button:hover{border-color:#515b70}
 .reel button[aria-pressed=true]{border-color:#b9770e}
 .reel img,.reel .initial,.results img,.results .initial{display:block;width:80px;height:45px;object-fit:cover}
-.initial{font:400 25px/45px HomeTitle,Georgia,serif;text-align:center;background:var(--tile)}
-.drawer h2{font:400 48px/1.2 HomeTitle,Georgia,serif;margin:0 0 12px}
+.initial{font:400 25px/45px HomeTitle,'Atlas Serif Marks',Georgia,serif;text-align:center;background:var(--tile)}
+.drawer h2{font:400 48px/1.2 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12px}
 .close{font-size:30px}
 .drawer input,.drawer select{position:static;opacity:1;border:0;border-bottom:1px solid var(--ink);background:none;width:100%;padding:9px 0;font:inherit;color:inherit;height:auto}
 .drawer input[type=search]{font-size:21px}
@@ -103,7 +103,7 @@ article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .total,.results small,.facts{display:block;color:var(--grey);font-size:15px}
 .results{margin:8px 0 15px}
 .results a{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font:500 20px/1.25 var(--serif)}
-.results small{font:400 15px/1.3 "Atlas Sans",sans-serif;margin-top:4px}
+.results small{font:400 15px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;margin-top:4px}
 .more,.facts a,.drawer form{display:block;margin:16px 0;text-decoration:underline;text-underline-offset:3px}
 .drawer form{display:grid;gap:10px;text-decoration:none}
 .drawer form button{justify-self:end;padding:7px 0}
@@ -196,7 +196,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .remove:enabled:hover{text-decoration:none;color:var(--ink)}
 .tie{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;margin:0 0 6px}
 .drawer h3{font:500 20px/1.25 var(--serif);margin:16px 0 8px}
-.drawer h3 small{font:400 14px "Atlas Sans",sans-serif;color:var(--grey);margin-left:9px}
+.drawer h3 small{font:400 14px "Atlas Sans",'Atlas Sans Marks',sans-serif;color:var(--grey);margin-left:9px}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent}
 .strip button,.tray button{flex:none;border-bottom:3px solid transparent;padding-bottom:3px}
 .strip button[aria-pressed=true],.tray button{border-color:#b9770e}
@@ -360,7 +360,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .land-gallery .initial{display:grid;place-items:center;background:var(--tile);font:500 24px/1 var(--serif);color:#515b70}
 .land-film strong{display:block;font:500 20px/1.14 var(--serif);margin:8px 0 4px}
 .land-film small{display:block;color:var(--grey);font-size:14px;line-height:1.3}
-.land-badge{position:absolute;bottom:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;background:var(--paper);color:var(--ink);border-radius:50%;font:400 22px/1 "Atlas Sans",sans-serif}
+.land-badge{position:absolute;bottom:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;background:var(--paper);color:var(--ink);border-radius:50%;font:400 22px/1 "Atlas Sans",'Atlas Sans Marks',sans-serif}
 .land-film[aria-pressed=true] .land-badge{background:var(--ink);color:var(--paper);font-size:18px}
 .land-film[aria-pressed=true] .land-art:after{content:"";position:absolute;inset:0;border:2px solid #b9770e}
 .land-grid .land-film:hover{text-decoration:none}
@@ -403,7 +403,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .tile-art{height:56px;background:var(--tile);pointer-events:none}
 .tile-art img,.tile-art .initial{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font:500 22px var(--serif)}
 .tile-art small,.tile-remove{position:absolute;color:#fff;background:#101e33d9;display:grid;place-items:center}
-.tile-art small{bottom:0;left:0;padding:1px 6px;font:400 13px/1.4 "Atlas Sans",sans-serif}
+.tile-art small{bottom:0;left:0;padding:1px 6px;font:400 13px/1.4 "Atlas Sans",'Atlas Sans Marks',sans-serif}
 .tile-remove{top:0;right:0;width:25px;height:25px;font-size:19px}
 .tile-title{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
 .pair-summary{min-width:0;width:min(36vw,448px);line-height:1.3;display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;column-gap:16px;row-gap:4px;border-left:1px solid color-mix(in srgb,var(--ink) 17%,transparent);padding:8px 0 8px 22px;align-items:center}
@@ -430,7 +430,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .pair-picture :is(img,.initial){display:grid;place-items:center;object-fit:cover;width:100%;height:100%;font-size:34px}
 .pair-films select{font:500 21px/1.2 var(--serif);text-overflow:ellipsis}
 .pair-films small{display:block;color:var(--grey);font-size:15px;margin-top:6px}
-.pair-editor .own-link textarea{display:block;resize:vertical;border:1px solid color-mix(in srgb,var(--ink) 31%,transparent);background:#fff8;width:100%;font:400 17px/1.4 "Atlas Sans",sans-serif;color:var(--ink);padding:10px 12px;margin-top:6px}
+.pair-editor .own-link textarea{display:block;resize:vertical;border:1px solid color-mix(in srgb,var(--ink) 31%,transparent);background:#fff8;width:100%;font:400 17px/1.4 "Atlas Sans",'Atlas Sans Marks',sans-serif;color:var(--ink);padding:10px 12px;margin-top:6px}
 .pair-recorded:empty{display:none}
 .pair-recorded{border-left:2px solid #99620c;padding-left:12px}
 .pair-recorded p{margin:0;overflow-wrap:anywhere}
@@ -564,7 +564,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .pstrip button{flex:1 1 0;min-width:0;padding-top:5px;border-top:2px solid transparent;text-align:left}
 .pstrip button[aria-pressed=true]{border-top-color:var(--ink)}
 .pstrip :is(img,.initial){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.72;transition:opacity .3s ease}
-.pstrip .initial{display:grid;place-items:center;background:var(--tile);font:400 20px/1 HomeTitle,Georgia,serif}
+.pstrip .initial{display:grid;place-items:center;background:var(--tile);font:400 20px/1 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 .pstrip button:is([aria-pressed=true],:hover,:focus-visible) :is(img,.initial){opacity:1}
 .pstrip button:enabled:hover{text-decoration:none}
 .pstrip span:not(.initial){display:none}
@@ -657,7 +657,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .reader-bar button:is([aria-pressed=true],:hover,:focus-visible){opacity:1}
 .reader-bar button[aria-pressed=true]{box-shadow:0 3px 0 #e9b949}
 .reader-bar :is(img,.initial){display:block;width:100%;height:100%;object-fit:cover}
-.reader-bar .initial{display:grid;place-items:center;color:#f2e8cf;background:#1b2c47;font:400 24px/1 HomeTitle,Georgia,serif}
+.reader-bar .initial{display:grid;place-items:center;color:#f2e8cf;background:#1b2c47;font:400 24px/1 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 .gliding .labels{opacity:0}
 .reading .labels{transition:opacity .35s ease}
 .ties .trip{fill:none;stroke:#e9b949;stroke-width:1.6;stroke-linecap:round}
@@ -693,7 +693,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
 .bridges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .bridges article{all:unset;display:flex;flex-direction:column;min-width:0}
 .bridges .art{display:block;aspect-ratio:16/9;background:var(--tile);overflow:hidden}
-.bridges .art :is(img,.initial){display:grid;place-items:center;width:100%;height:100%;object-fit:cover;font:400 30px/1 HomeTitle,Georgia,serif}
+.bridges .art :is(img,.initial){display:grid;place-items:center;width:100%;height:100%;object-fit:cover;font:400 30px/1 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 .bridges strong{font:500 18px/1.25 var(--serif);margin-top:8px}
 .bridges small{font-size:14px;color:var(--grey);margin:2px 0 7px}
 .bridges p{margin:0 0 3px;font-size:14px;line-height:1.4}
@@ -712,7 +712,7 @@ article:has(.scope:not([hidden])) .reel{margin:9px 0 10px}
    navy. The card measures itself, so one design serves an 80 px thumbnail (the first letter) and the enlarged film (the title). */
 span.initial{position:relative;display:block;box-sizing:border-box;overflow:hidden;background:#1b2c47;color:#f6f0e1;container-type:size;text-align:center;line-height:1}
 span.initial::before{content:"";position:absolute;inset:min(6cqh,14px);border:1px solid #d9a441;opacity:.75;pointer-events:none}
-span.initial card-mark,span.initial card-title{position:absolute;inset:0;display:grid;place-items:center;font-family:HomeTitle,Georgia,serif;font-weight:400;font-style:normal}
+span.initial card-mark,span.initial card-title{position:absolute;inset:0;display:grid;place-items:center;font-family:HomeTitle,'Atlas Serif Marks',Georgia,serif;font-weight:400;font-style:normal}
 span.initial card-mark{font-size:min(46cqh,64px);line-height:1}
 span.initial card-title{display:none;padding:12cqh 9cqw;line-height:1.14;letter-spacing:-.01em;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance;white-space:normal}
 @container (min-width:112px) and (min-height:62px){
@@ -728,3 +728,42 @@ span.initial card-title{display:none;padding:12cqh 9cqw;line-height:1.14;letter-
 .totals{margin-top:-2px}
 .drawer .results.partners small+small{margin-top:1px}
 .mla-text{width:100%;font:400 14px/1.5 var(--serif);padding:8px}
+
+/* 25 Dec 2026: Connect made plain. Each film beside the next, what they share as buttons; the strip's action has a name. */
+.meet-title{font:500 21px/1.25 var(--serif);margin:20px 0 4px}
+.meet{border-bottom:1px solid var(--rule);padding:12px 0 13px}
+.meet p{margin:0}
+.meet .note{margin:4px 0 0}
+.meet-pair{font:500 17px/1.35 var(--serif)}
+.meet-chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 7px;font-size:15px;color:var(--grey)}
+.meet-chips button{padding:7px 12px;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);border-radius:3px;font-size:15px;line-height:1.25;color:var(--ink);text-align:left;max-width:100%;overflow-wrap:anywhere}
+.meet-chips button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.meet-chips button:enabled:hover{text-decoration:none;border-color:var(--ink)}
+.meet-more{font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.meet .tie{margin:6px 0}
+.drawer .totals{margin:14px 0 8px}
+.drawer .lesson{justify-content:flex-start;gap:5px 16px;margin-top:10px}
+.lesson .what{font-size:15px;color:var(--grey)}
+.pair-summary .ribbon-action{width:auto;min-width:44px;padding:0 16px 0 11px;grid-template-columns:auto auto;gap:9px;border-radius:3px;background:var(--ink);color:var(--paper);font-size:15px}
+.pair-summary:enabled:is(:hover,:focus-visible) .ribbon-action{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+.pair-summary .ribbon-action .bookmark-ribbon{width:15px;height:19px}
+.pair-summary span:first-child{color:var(--grey)}
+/* The title card keeps its own colours wherever it stands: the gallery's rule for the old single letter greyed it out. */
+span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
+@media(max-width:900px){
+ .meet-chips button{min-height:44px;font-size:16px}
+ .meet-more{min-height:44px;font-size:16px}
+ .pair-summary .ribbon-action{padding:0;width:44px;background:none;color:inherit;grid-template-columns:1fr}
+ .pair-summary .ribbon-action span{display:none}
+ .pair-summary .ribbon-action .bookmark-ribbon{width:21px;height:25px}
+}
+
+/* The room version of the reader: the bar and every control step back; End returns when the pointer moves over it. */
+.room-play{margin-left:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.room-play[hidden]{display:none}
+:host([room]) .bar{visibility:hidden}
+:host([room]) :is(.controls,.filter,.count,.prev,.next,.play,.scope,.actions,.source){visibility:hidden}
+:host([room]) .labels img{display:none}
+:host([room]) .reader-end{opacity:.35;transition:opacity .3s ease}
+:host([room]) .reader-end:is(:hover,:focus-visible){opacity:1}
+.frame.narrow .room-play{display:none}

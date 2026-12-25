@@ -1,14 +1,14 @@
 /* The Index page (17 Dec 2026), after the reference studies John shared: a large italic title, three indexes
    (Films, Filmmakers, Languages), a list or a wall of stills, a row of filters, and a table of film, filmmaker, year and length. */
-@import url("fonts72.css");
+@import url("fonts72.css?v=2-letters");
 .ix{--ink:#1c2940;--muted:#5b6575;--rule:rgba(28,41,64,.16);--tint:rgba(28,41,64,.055);--ochre:#b9853f;
- max-width:1440px;margin:0 auto;padding:32px clamp(18px,2.9vw,44px) 80px;color:var(--ink);font:400 17px/1.45 'Atlas Sans',system-ui,sans-serif}
+ max-width:1440px;margin:0 auto;padding:32px clamp(18px,2.9vw,44px) 80px;color:var(--ink);font:400 17px/1.45 'Atlas Sans','Atlas Sans Marks',system-ui,sans-serif}
 html[data-reading-theme=night] .ix{--ink:#e9edf4;--muted:#a9b3c4;--rule:rgba(233,237,244,.18);--tint:rgba(233,237,244,.07)}
 .ix a{color:inherit;text-decoration:none;border:0}
 main.ix-main{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
 .ix button,.ix select{font:inherit;color:inherit}
 .ix-top{display:flex;align-items:flex-end;gap:12px 56px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:1.5px solid var(--ink)}
-.ix-top h1{margin:0 8px 0 0;font:italic 400 clamp(64px,7.2vw,112px)/.86 'Atlas Serif',Georgia,serif;letter-spacing:-.025em}
+.ix-top h1{margin:0 8px 0 0;font:italic 400 clamp(64px,7.2vw,112px)/.86 'Atlas Serif','Atlas Serif Marks',Georgia,serif;letter-spacing:-.025em}
 .ix-tabs{display:flex;gap:6px 44px;flex-wrap:wrap;margin-bottom:6px}
 .ix-tabs a{font-size:clamp(20px,1.9vw,27px);color:var(--muted);padding:4px 0}
 .ix-tabs a[aria-current]{color:var(--ink);font-weight:500}
@@ -38,8 +38,8 @@ html[data-reading-theme=night] .ix .ix-chip{color:#101826}
 .ix-row:hover,.ix-row:focus-visible{background:var(--tint);outline:0}
 .ix-row:hover .ix-t,.ix-row:focus-visible .ix-t{font-style:italic}
 .ix-thumb{width:132px;height:74px;object-fit:cover;display:block;background:var(--tint)}
-.ix-thumb.none{display:flex;align-items:center;justify-content:center;font:italic 400 30px/1 'Atlas Serif',Georgia,serif;color:var(--muted)}
-.ix-t{font:400 clamp(22px,2.1vw,30px)/1.15 'Atlas Serif',Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ix-thumb.none{display:flex;align-items:center;justify-content:center;font:italic 400 30px/1 'Atlas Serif','Atlas Serif Marks',Georgia,serif;color:var(--muted)}
+.ix-t{font:400 clamp(22px,2.1vw,30px)/1.15 'Atlas Serif','Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere}
 .ix-m{font-size:19px;overflow-wrap:anywhere}
 .ix-n{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .ix-go{font-size:26px;line-height:1;text-align:right}

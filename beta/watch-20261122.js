@@ -34,14 +34,15 @@ const countryName=c=>COUNTRY[c]||c;
 const listNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 /* ---------- the player ---------- */
+let airTimer=0,airEnds=0;
 const frame=$('#now-frame');frame.referrerPolicy='strict-origin-when-cross-origin';
 const withAutoplay=u=>u+(u.includes('?')?'&':'?')+'autoplay=1';
-function play(f,{scroll=false,quiet=false,auto=false,walk=false}={}){
+function play(f,{scroll=false,quiet=false,auto=false,walk=false,air=-1}={}){
  syncGlobeReturn();
- const embed=playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(!walk)trailAdd(f.fid);trailPaint();
+ const embed=playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(air<0&&airEnds){airEnds=0;clearTimeout(airTimer);airPaint();}if(!walk)trailAdd(f.fid);trailPaint();
  const box=frame.parentElement,outside=$('#now-external'),link=$('#now-external-link');
  // Keep a single permanent provider link and switch its visibility only after its target is set.
- if(embed){const u=auto?withAutoplay(embed.embed):embed.embed;
+ if(embed){const u=(auto?withAutoplay(embed.embed):embed.embed)+(air>0?(/vimeo/.test(embed.embed)?'#t='+air+'s':'&start='+air):'');
   // a new film replaces the player's page instead of adding a step to the browser's history, so Back leaves Watch as expected (13 Dec 2026)
   if(frame.getAttribute('src')&&frame.contentWindow){try{frame.contentWindow.location.replace(u);frame.dataset.src=u;}catch(x){frame.src=u;}}else frame.src=u;frame.title='Player: '+f.t;}
  else{frame.removeAttribute('src');$('#now-external-title').textContent=f.t;link.href=l.url;link.textContent='Watch at '+host(l.url)+' ↗';
@@ -250,6 +251,22 @@ const stick=()=>{const row=$('.tools-row'),small=matchMedia('(max-width:760px)')
 addEventListener('resize',stick);
 // the list refits whenever the player or its caption changes height (a resize, the rail opening, a longer title)
 if('ResizeObserver' in window)new ResizeObserver(fitQueue).observe($('#queue'));else addEventListener('resize',fitQueue);
+/* On now (25 Dec 2026): one continuous programme, the same for everyone. Every film that plays here and has a running time
+   stands in one fixed order and the clock decides which is on. Joining starts it at the minute it has reached; the next film
+   follows by itself until another film is chosen. The order is redrawn only when the list of films changes. */
+const airing=data.filter(f=>f.min&&playable(f)&&/youtube|vimeo/.test(playable(f).embed)).sort((a,b)=>hash('air'+a.fid)-hash('air'+b.fid));
+const airAt=[];let airTotal=0;for(const f of airing){airAt.push(airTotal);airTotal+=f.min;}
+function onAir(when=Date.now()){const at=(when/6e4)%airTotal;let lo=0,hi=airing.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(airAt[m]<=at)lo=m;else hi=m-1;}
+ const f=airing[lo],into=at-airAt[lo];return {f,into,ends:when+(f.min-into)*6e4,next:airing[(lo+1)%airing.length]};}
+function airPaint(){if(!airing.length)return;const {f,into,ends,next}=onAir(),el=$('#on-now');el.hidden=false;
+ const clock=new Date(ends).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ el.innerHTML=`<b>On now</b><span class="t">${esc(f.t)}</span><span class="by">${esc(makerText(f))} · minute ${Math.floor(into)+1} of ${f.min}</span><button type="button" class="btn" id="air-join"${airEnds?' disabled':''}>${airEnds?'You are watching':'Join'}</button><span class="by next">Next at ${esc(clock)}: ${esc(next.t)}</span>`;}
+function airJoin(){const {f,into,ends}=onAir(),l=playable(f),from=Math.floor(into*60);airEnds=ends;
+ // The film starts where the programme has reached: YouTube takes a second in its address, Vimeo a time after #.
+ play(f,{auto:true,air:from});clearTimeout(airTimer);airTimer=setTimeout(airJoin,Math.max(1000,ends-Date.now()+500));airPaint();}
+document.addEventListener('click',e=>{if(e.target.closest('#air-join'))airJoin();});
+airPaint();setInterval(airPaint,20000);
+if(params.get('on')==='now')requestAnimationFrame(()=>$('#on-now').scrollIntoView({block:'center'}));
 render();stick();
 /* first film: the one named in the address (#film id), else one at random that plays here */
 function requestedFilm(){let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{}return data.find(f=>f.fid===id);}

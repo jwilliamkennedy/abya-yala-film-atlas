@@ -27,6 +27,9 @@ for (const r of records) {
   makers.push([r.id, r.name, r.nation || r.community || '', ids.filter(id => landName[id]).map(lands.id), 0]);
 }
 const films = [];
+// Can the film be watched online? The home page's own rule (assets/home.js, notFilm): any link that is not a trailer or an excerpt.
+const notFilm = l => /trailer|teaser|tr[aá]iler|preview|excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener/i.test(l.title || '') || /^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener/i.test(l.context || '');
+const watchable = c => C.viewingRoutes(c.f).some(l => /^https?:/.test(l.url || '') && !notFilm(l));
 for (const g of groups) {
   const credits = g.credits && g.credits.length ? g.credits : [{r: g.r, f: g.f}];
   const who = [...new Set(credits.map(c => makerAt.get(c.r.id)).filter(i => i !== undefined))];
@@ -36,7 +39,7 @@ for (const g of groups) {
   const f = g.f, img = credits.map(c => MEDIA[c.f.id]?.image).find(Boolean) || '';
   const minutes = credits.map(c => c.f.runtimeMinutes).find(Boolean) || 0;
   const year = credits.map(c => c.f.year).find(Boolean) || 0;
-  films.push([f.title, who, year, minutes, tag.f ? forms.id(tag.f) : -1, [...new Set(tag.l)].map(langs.id), [...new Set(tag.t)].map(themes.id), img, f.id, g.r.id]);
+  films.push([f.title, who, year, minutes, tag.f ? forms.id(tag.f) : -1, [...new Set(tag.l)].map(langs.id), [...new Set(tag.t)].map(themes.id), img, f.id, g.r.id, credits.some(c => watchable(c)) ? 1 : 0]);
 }
 const out = {built: new Date().toISOString().slice(0, 10), lands: lands.list.map(id => [id, landName[id]]), makers, films,
   forms: forms.list, langs: langs.list.map(l => [l, ctx.ATLAS_FACETS.languages[l]?.x !== false]), themes: themes.list, families: ctx.ATLAS_FACETS.families};

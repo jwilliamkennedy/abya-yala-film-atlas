@@ -23,7 +23,7 @@
 html:root{
  --ui-paper:#eceef0;--ui-surface:#f4f5f6;--ui-wash:#e3e5e8;--ui-line:#c6ccd1;--ui-ink:#1c2730;--ui-muted:#56636d;
  --ui-accent:#3d6178;--ui-accent-ink:#ffffff;--ui-maize:#d9a640;--ui-sage:#3e6b58;--ui-shadow:0 10px 30px rgba(28,39,48,.12),0 1px 2px rgba(28,39,48,.08);
- --ui-sans:'Atlas Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+ --ui-sans:'Atlas Sans','Atlas Sans Marks',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
  --ui-serif:'Atlas Text Serif','Noto Serif','Noto Sans Canadian Aboriginal','Noto Sans Cherokee','Noto Sans Osage',Georgia,serif;
  /* type scale */
  --t-caption:12px;--t-small:13px;--t-body:15px;--t-name:20px;--t-title:26px;--t-page:34px;--t-display:44px;
@@ -377,13 +377,13 @@ body.atlas-page #layers a{pointer-events:auto!important;touch-action:manipulatio
 body.atlas-page #index .adjacent-visible{margin-top:22px;padding-top:16px;border-top:1px solid var(--reading-line,#c6ccd1)}
 body.atlas-page #index .adjacent-visible > h3{
   margin:0 0 7px!important;
-  font:600 16px/1.3 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;
+  font:600 16px/1.3 var(--ui-sans,"Atlas Sans",'Atlas Sans Marks',system-ui,sans-serif)!important;
   letter-spacing:0!important;text-transform:none!important;
   color:var(--reading-ink,#1c2730)!important
 }
 body.atlas-page #index .adjacent-visible > p.meta{
   margin:0 0 12px!important;max-width:58ch;
-  font:400 13px/1.55 var(--ui-sans,"Atlas Sans",system-ui,sans-serif)!important;
+  font:400 13px/1.55 var(--ui-sans,"Atlas Sans",'Atlas Sans Marks',system-ui,sans-serif)!important;
   color:var(--reading-muted,#56636d)!important
 }
 body.atlas-page #index .adjacent-visible .adjacent-maker{

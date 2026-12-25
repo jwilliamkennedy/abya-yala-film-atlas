@@ -10,12 +10,12 @@ const sortKey=s=>fold(s).replace(/^[^0-9a-z\u0080-\uffff]+/,'');
 const fmt=n=>n.toLocaleString('en-US');
 const landName=Object.fromEntries(I.lands.map(([id,n])=>[id,n]));
 const landAt=new Map(I.lands.map(([id],i)=>[id,i]));
-const films=I.films.map(([title,makers,year,min,form,langs,themes,img,id,rec])=>({title,makers,year,min,form,langs,themes,img,id,rec,key:sortKey(title)}))
+const films=I.films.map(([title,makers,year,min,form,langs,themes,img,id,rec,watch])=>({title,makers,year,min,form,langs,themes,img,id,rec,watch,key:sortKey(title)}))
  .sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
 const makers=I.makers.map(([id,name,nation,lands,n],i)=>({i,id,name,nation,lands,n,key:sortKey(name)}));
 const params=new URLSearchParams(location.search);
 const state={tab:'films',view:params.get('view')==='images'?'images':'list',land:params.get('land')||'',year:params.get('year')||'',
- language:params.get('language')||'',form:params.get('form')||'',theme:params.get('theme')||''};
+ language:params.get('language')||'',form:params.get('form')||'',theme:params.get('theme')||'',watch:['yes','no'].includes(params.get('watch'))?params.get('watch'):''};
 const decades=[...new Set(films.filter(f=>f.year).map(f=>Math.floor(f.year/10)*10))].sort();
 const familyOf={};for(const [fam,ts] of Object.entries(I.families||{}))for(const t of ts)familyOf[t]=fam;
 
@@ -44,14 +44,16 @@ function filtersHTML(){
   +select('language',T('Language'),null,{[T('Indigenous languages')]:langs.filter(l=>l[2]).map(l=>[l[0],l[1]]),[T('Other languages')]:langs.filter(l=>!l[2]).map(l=>[l[0],l[1]])})
   +select('form',T('Form'),I.forms.map(f=>[f,T(f)]))
   +select('theme',T('Theme'),null,themeGroups)
+  +select('watch',T('Watch'),[['yes',T('Can be watched online')],['no',T('No link to watch')]])
   +`<button class="ix-clear" type="button"${active()?'':' hidden'}>${esc(T('Clear filters'))}</button>`;
 }
-const active=()=>!!(state.land||state.year||state.language||state.form||state.theme);
+const active=()=>!!(state.land||state.year||state.language||state.form||state.theme||state.watch);
 function filmMatches(f){
  if(state.land){const li=landAt.get(state.land);if(li===undefined||!f.makers.some(m=>makers[m].lands.includes(li)))return false;}
  if(state.year&&Math.floor(f.year/10)*10!==+state.year)return false;
  if(state.language&&!f.langs.some(l=>I.langs[l][0]===state.language))return false;
  if(state.form&&I.forms[f.form]!==state.form)return false;
+ if(state.watch&&(state.watch==='yes')!==!!f.watch)return false;
  if(state.theme&&!f.themes.some(t=>I.themes[t]===state.theme))return false;
  return true;
 }
@@ -85,7 +87,7 @@ function draw(){
  $('.ix-trail').innerHTML=trail.map(esc).join(' <span aria-hidden="true">/</span> ')+(state.land?` <button type="button" data-clear="land" aria-label="${esc(T('Remove'))}">×</button>`:'');
  const body=$('.ix-body'),pool=films.filter(filmMatches);
  if(state.tab==='films'){
-  $('.ix-count').textContent=fmt(pool.length)+' '+(pool.length===1?T('film'):T('films'));
+  $('.ix-count').textContent=fmt(pool.length)+' '+(pool.length===1?T('film'):T('films'))+(state.watch==='no'?' · '+T('The atlas has no link to watch these. Some may be shown by a festival, a library or their makers.'):'');
   if(!pool.length){body.innerHTML=`<p class="ix-empty">${esc(T('No films match these filters.'))}</p>`;return;}
   if(state.view==='images'){body.innerHTML='<div class="ix-grid"></div>';chunked(pool,filmCard,body.firstChild);}
   else{body.innerHTML=`<div class="ix-head"><span>${esc(T('Film'))}</span><span>${esc(T('Filmmaker'))}</span><span>${esc(T('Year'))}</span><span>${esc(T('Length'))}</span><span></span></div><div class="ix-list"></div>`;chunked(pool,filmRow,body.lastChild);}
@@ -107,7 +109,7 @@ function draw(){
  }
 }
 function write(){
- const q=new URLSearchParams();for(const k of ['land','year','language','form','theme'])if(state[k])q.set(k,state[k]);if(state.view==='images')q.set('view','images');
+ const q=new URLSearchParams();for(const k of ['land','year','language','form','theme','watch'])if(state[k])q.set(k,state[k]);if(state.view==='images')q.set('view','images');
  history.replaceState(history.state,'',(q.size?'?'+q:location.pathname.split('/').pop())+'#'+state.tab);
  document.title=[T('Index'),state.land&&landName[state.land]].filter(Boolean).join(' · ')+' · Indigenous Cinema Atlas';
 }
@@ -115,7 +117,7 @@ function fromHash(){const h=location.hash.slice(1);state.tab=['films','filmmaker
 app.addEventListener('change',e=>{const k=e.target.dataset.key;if(!k)return;state[k]=e.target.value;write();draw();});
 app.addEventListener('click',e=>{
  const c=e.target.closest('[data-clear]');if(c){state[c.dataset.clear]='';write();draw();return;}
- if(e.target.closest('.ix-clear')){for(const k of ['land','year','language','form','theme'])state[k]='';write();draw();return;}
+ if(e.target.closest('.ix-clear')){for(const k of ['land','year','language','form','theme','watch'])state[k]='';write();draw();return;}
  const v=e.target.closest('[data-view]');if(v){state.view=v.dataset.view;write();draw();return;}
  const tb=e.target.closest('.ix-filtertoggle');if(tb){const open=app.classList.toggle('filters-open');tb.setAttribute('aria-expanded',open);tb.lastElementChild.textContent=open?'−':'+';return;}
  const tab=e.target.closest('.ix-tabs a[href^="#"]');if(tab){e.preventDefault();state.tab=tab.getAttribute('href').slice(1);write();draw();scrollTo(0,0);}

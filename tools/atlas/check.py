@@ -48,7 +48,31 @@ def v(x):
         x = int(x)
     return str(x).strip()
 
+# R-063: nobody's age, birth date or school is recorded anywhere. The note names the cell and never repeats what it holds.
+PERSONAL = re.compile(
+    r"\baged? (?:of )?\d{1,2}\b|\b\d{1,2}[- ]years?[- ]old\b|\b\d{1,2} años de edad|\b\d{1,2} anos de idade|\bâgée? de \d{1,2} ans"
+    r"|\bborn (?:(?:on|in|around|circa) )*(?:\d{1,2} )?(?:[A-Z][a-z]+ )?(?:\d{1,2},? )?(?:19|20)\d\d"
+    r"|\bnacid[oa] (?:en|el)[^.;]{0,30}(?:19|20)\d\d|\bnée? (?:en|le)[^.;]{0,25}(?:19|20)\d\d|\bnascid[oa] em[^.;]{0,25}(?:19|20)\d\d"
+    r"|\bbirth ?date\b[^.;]{0,20}\d|\bdate of birth\b[^.;]{0,20}\d|\b\d{1,2}th[- ]grader?\b"
+    r"|\b(?:high|middle|elementary)[- ]school (?:student|senior|junior|nominee|pupil)", re.I)
+# Film titles, synopses and links are not statements about a person's age.
+NOT_PERSONAL = {'title', 'film_title', 'themes', 'languages', 'queue_target'}
+
+def personal_notes(rows, sheet, notes):
+    hits = collections.defaultdict(set)
+    for r in rows:
+        who = v(r.get('film_id')) or v(r.get('filmmaker_id')) or v(r.get('queue_id')) or f"row {r.get('_row')}"
+        for k, x in r.items():
+            if k.startswith('_') or k in NOT_PERSONAL or k.endswith('url') or not isinstance(x, str):
+                continue
+            if PERSONAL.search(x):
+                hits[k].add(v(r.get('filmmaker_id')) if k.startswith(('source_', 'maker_')) and v(r.get('filmmaker_id')) else who)
+    for k in sorted(hits):
+        ids = sorted(hits[k])
+        notes.append(f'PERSONAL {sheet}: {k} may state an age, a birth date or a school (R-063) on {len(ids)}: {", ".join(ids[:25])}')
+
 def check_rows(rows, L, sheet, statuses, errors, notes):
+    personal_notes(rows, sheet, notes)
     langs, themes, countries = set(L.get('language', [])), set(L.get('theme', [])), set(L.get('country code', []))
     forms, lengths, entities = set(L.get('form', [])), set(L.get('length', [])), set(L.get('entity', []))
     by_maker = collections.defaultdict(list)
