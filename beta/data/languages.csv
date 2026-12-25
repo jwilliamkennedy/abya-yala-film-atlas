@@ -45,7 +45,7 @@ Huave,Ikoots; huave; Ombeayiüts; Ombeayüjts; Umbeyats; Umbeayuiits,huav1256,Hu
 Innu-aimun,Innu; Montagnais,mont1268,Montagnais,language,moe,exact,yes,,North America,Glottolog countries,20
 Quechua,,quec1387,Quechuan,family,que,group,yes,Credits name Quechua without a variety,South America,Glottolog coordinates,22
 German,Deutsch,stan1295,German,language,deu,exact,no,,,,2
-Ainu,,ainu1240,Hokkaido Ainu,language,ain,exact,yes,,Asia,Glottolog coordinates,0
+Ainu,,ainu1240,Hokkaido Ainu,language,ain,exact,yes,,Asia,Glottolog coordinates,3
 Amis,Pangcah,amis1246,Amis,language,ami,exact,yes,,Asia,Glottolog coordinates,1
 Angami (Tenyidie),Tenyidie; Angami,anga1288,Angami Naga,language,njm,exact,yes,,Asia,Glottolog coordinates,1
 Atayal,Tayal,atay1247,Atayal,language,tay,exact,yes,,Asia,Glottolog coordinates,10
@@ -53,16 +53,16 @@ Bodo,,bodo1269,Bodo-Mech,language,brx,exact,yes,,Asia,Glottolog coordinates,1
 Bunun,Bunun (Takibakha),bunu1267,Bunun,language,bnn,exact,yes,,Asia,Glottolog coordinates,3
 Chakma,,chak1266,Chakma,language,ccp,exact,yes,,Asia,Glottolog coordinates,1
 Chukchi,,chuk1273,Chukchi,language,ckt,exact,yes,,Asia,Glottolog coordinates,3
-Dusun,Kadazan; Kadazandusun,kada1292,Kadazan-Dusun,family,,group,yes,Credits name Dusun or Kadazan without a variety,Asia,Glottolog coordinates,0
+Dusun,Kadazan; Kadazandusun,kada1292,Kadazan-Dusun,family,,group,yes,Credits name Dusun or Kadazan without a variety,Asia,Glottolog coordinates,3
 Garo,A'chik; A’chik,garo1247,Garo,language,grt,exact,yes,,Asia,Glottolog coordinates,3
 Iban,,iban1264,Iban,language,iba,exact,yes,,Asia,Glottolog coordinates,1
-Jarai,,jara1266,Jarai,language,jra,exact,yes,,Asia,Glottolog coordinates,0
+Jarai,,jara1266,Jarai,language,jra,exact,yes,,Asia,Glottolog coordinates,2
 Kanakanavu,,kana1286,Kanakanavu,language,xnb,exact,yes,,Asia,Glottolog coordinates,1
 Kavalan,,kava1241,Kavalan,language,ckv,exact,yes,,Asia,Glottolog coordinates,1
 Khasi,,khas1269,Khasi,language,kha,exact,yes,,Asia,Glottolog coordinates,0
 Konyak,,kony1248,Konyak Naga,language,nbe,exact,yes,,Asia,Glottolog coordinates,2
 Kurukh,Kudukh; Kurux; Oraon,kuru1302,Kurukh,language,kru,exact,yes,,Asia,Glottolog coordinates,2
-Limbu,,limb1266,Limbu,language,lif,exact,yes,,Asia,Glottolog coordinates,0
+Limbu,,limb1266,Limbu,language,lif,exact,yes,,Asia,Glottolog coordinates,2
 Lotha,,loth1237,Lotha Naga,language,njh,exact,yes,,Asia,Glottolog coordinates,2
 Mizo,,lush1249,Mizo,language,lus,exact,yes,,Asia,Glottolog coordinates,1
 Mundari,,mund1320,Mundari,language,unr,exact,yes,,Asia,Glottolog coordinates,2
@@ -71,7 +71,7 @@ Paiwan,,paiw1248,Paiwan,language,pwn,exact,yes,,Asia,Glottolog coordinates,1
 Puyuma,,puyu1239,Puyuma,language,pyu,exact,yes,,Asia,Glottolog coordinates,0
 Rukai,,ruka1240,Rukai,language,dru,exact,yes,,Asia,Glottolog coordinates,0
 Santali,Santhali,sant1410,Santali,language,sat,exact,yes,,Asia,Glottolog coordinates,1
-Tampuan,,tamp1251,Tampuan,language,tpu,exact,yes,,Asia,Glottolog coordinates,0
+Tampuan,,tamp1251,Tampuan,language,tpu,exact,yes,,Asia,Glottolog coordinates,2
 Tao (Yami),Yami / Tao; Yami/Tao; Yami; Tao,yami1254,Yami,language,tao,exact,yes,,Asia,Glottolog coordinates,3
 Truku,Taroko,taro1264,Seediq,language,trv,group,yes,Glottolog keeps one entry for Seediq and Truku,Asia,Glottolog coordinates,1
 Tsou,,tsou1248,Tsou,language,tsu,exact,yes,,Asia,Glottolog coordinates,0
@@ -81,12 +81,12 @@ Bengali,Bangla,beng1280,Bengali,language,ben,exact,no,,,,1
 Finnish,,finn1318,Finnish,language,fin,exact,no,,,,3
 Hakka,,hakk1236,Hakka Chinese,language,hak,exact,no,,,,2
 Hindi,,hind1269,Hindi,language,hin,exact,no,,,,3
-Japanese,,nucl1643,Japanese,language,jpn,exact,no,,,,3
-Malay,,stan1306,Standard Malay,language,zsm,exact,no,,,,0
+Japanese,,nucl1643,Japanese,language,jpn,exact,no,,,,6
+Malay,,stan1306,Standard Malay,language,zsm,exact,no,,,,2
 Mandarin,Mandarin Chinese,mand1415,Mandarin Chinese,language,cmn,exact,no,,,,59
-Nepali,,nepa1254,Nepali,language,npi,exact,no,,,,0
+Nepali,,nepa1254,Nepali,language,npi,exact,no,,,,3
 Russian,,russ1263,Russian,language,rus,exact,no,,,,6
 Swedish,,swed1254,Swedish,language,swe,exact,no,,,,1
-Tagalog,Filipino,taga1270,Tagalog,language,tgl,exact,no,,,,0
+Tagalog,Filipino,taga1270,Tagalog,language,tgl,exact,no,,,,5
 Taiwanese Hokkien,Taiwanese; Hokkien,minn1241,Min Nan Chinese,language,nan,exact,no,,,,5
 Thai,,thai1261,Thai,language,tha,exact,no,,,,1
