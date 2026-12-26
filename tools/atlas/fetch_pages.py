@@ -12,6 +12,12 @@ def text(r, url):
     t = re.sub(r'(?i)<br\s*/?>|</(p|div|li|h\d|tr)>', '\n', t)
     t = H.unescape(re.sub(r'<[^>]+>', ' ', t))
     return re.sub(r'[ \t]+', ' ', re.sub(r'\n\s*\n+', '\n', t)).strip()
+def picture(r, path):
+    """A small copy of a picture, to look at before proposing it; returns its size as text."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(r.content)); size = f'picture {im.width}x{im.height}'
+    im = im.convert('RGB'); im.thumbnail((360, 360)); im.save(path, quality=70)
+    return size
 def main(lst, out):
     os.makedirs(out, exist_ok=True)
     urls = [u.strip() for u in open(lst, encoding='utf-8') if u.strip().startswith('http')]
@@ -19,7 +25,7 @@ def main(lst, out):
         for n, u in enumerate(urls, 1):
             try:
                 r = requests.get(u, headers=UA, timeout=40)
-                t = text(r, u) if r.status_code < 400 else ''
+                t = '' if r.status_code >= 400 else picture(r, f'{out}/{n}.jpg') if r.headers.get('content-type', '').startswith('image/') else text(r, u)
                 st = r.status_code
             except Exception as e:
                 t, st = '', type(e).__name__
