@@ -17,6 +17,8 @@ Errors stop the build; notes are printed for review. Rules:
              (nation, community, aliases, source quotes) do not name, and whose pair is not marked same-people in
              atlas/master/lists/land-pairs.csv, is listed (LANDS) for independent review; on an accepted row whose pair
              was reviewed as not the same people it is an error (John, 13 Dec 2026; lands.check_links).
+  Wikipedia  a new or accepted row whose people, credit, country, language, theme or image page cites only Wikipedia is an
+             error (R-066); what Published still rests on it alone is listed (WIKIPEDIA).
   Ids        once atlas/master/ids.csv exists (tools/atlas/ids.py): every Published filmmaker_id is DIR-NNNN and every
              film_id FILM-NNNN (or blank on a filmmaker-only row), and co_directed_with holds no replaced id. Queue rows
              may carry replaced ids (they are read as the current ones) or temporary or blank ids on new rows (the merge
@@ -70,6 +72,36 @@ def personal_notes(rows, sheet, notes):
     for k in sorted(hits):
         ids = sorted(hits[k])
         notes.append(f'PERSONAL {sheet}: {k} may state an age, a birth date or a school (R-063) on {len(ids)}: {", ".join(ids[:25])}')
+
+# R-066 (John, 25 Dec 2026: a "no only wikipedia rule"): no claim rests on Wikipedia, or a copy of it, alone.
+WIKI = re.compile(r'(?:^|[/.@\s])(?:wikipedia\.org|wikidata\.org|wikiwand\.com|dbpedia\.org|alchetron\.com|everybodywiki\.com|kiddle\.co)', re.I)
+WIKI_CELLS = ('film_source', 'country_source', 'language_source', 'theme_source', 'image_page')
+
+def only_wikipedia(r, cells=WIKI_CELLS):
+    """The claims on this row that cite Wikipedia and nothing else: 'people' for the identity sources, else the cell's name."""
+    out = []
+    people = [u for u in [v(r.get(f'source_{i}_url')) for i in (1, 2, 3)]
+              + [l.split('|')[0].strip() for l in v(r.get('more_sources')).splitlines()] if u and u != '[clear]']
+    if people and all(WIKI.search(u) for u in people):
+        out.append('people')
+    for c in cells:
+        links = [u for u in re.split(r';\s+|\s+\|\s+', v(r.get(c))) if u]
+        if links and all(WIKI.search(u) for u in links):
+            out.append(c)
+    return out
+
+def wikipedia_notes(rows, notes):
+    """What Published still rests on Wikipedia alone, one line per claim."""
+    found = collections.defaultdict(dict)
+    for r in rows:
+        for c in only_wikipedia(r):
+            key = v(r.get('filmmaker_id')) if c in ('people', 'country_source') else v(r.get('film_id')) or v(r.get('filmmaker_id'))
+            found[c][key] = 1
+        first = v(r.get('source_1_url'))
+        if WIKI.search(first) and 'people' not in only_wikipedia(r, ()):
+            found['first source, with another behind it'][v(r.get('filmmaker_id'))] = 1
+    for c, ids in sorted(found.items()):
+        notes.append(f'WIKIPEDIA Published: {c} on {len(ids)}: {", ".join(list(ids)[:40])}')
 
 def check_rows(rows, L, sheet, statuses, errors, notes):
     personal_notes(rows, sheet, notes)
@@ -365,6 +397,7 @@ def check_published(rows, wb, table=None):
     errors, notes = [], []
     L = lists_of(wb)
     notes += film_fact_notes(rows, language_lookup(wb))
+    wikipedia_notes(rows, notes)
     check_rows(rows, L, 'Published', L.get('status (Published)', ON_MAP), errors, notes)
     if table is not None:
         check_ids(rows, table, errors, notes)
@@ -437,6 +470,12 @@ def check_queue(rows, wb, published_rows, table=None):
         a, s = v(r.get('queue_action')), v(r.get('queue_status'))
         if a in ('add filmmaker', 'add film', 'correct') and not v(r.get('evidence_url')):
             errors.append(f'{where}: {a} needs an evidence_url')
+        # R-066: nothing new goes on with Wikipedia as its only source (a lead may still start from it).
+        if a in ('add filmmaker', 'add film', 'correct') and s in ('new', 'accepted'):
+            for c in only_wikipedia(r):
+                if c == 'people' and a == 'correct':
+                    continue   # a correction may fill one slot beside sources the row does not repeat; Published is checked whole
+                errors.append(f'{where}: {"the filmmaker\'s people rest" if c == "people" else c + " rests"} on Wikipedia alone (R-066): cite another page')
         if a != 'lead' and not v(r.get('proposed_by')):
             errors.append(f'{where}: proposed_by is empty')
         t = v(r.get('queue_target'))
