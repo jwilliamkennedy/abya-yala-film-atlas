@@ -25,7 +25,7 @@ Secwépemctsín,Secwepemctsín; Secwepemctsin; Shuswap,shus1248,Shuswap,language
 Taíno,Taíno dialect of Island Arawak Wahiyani,tain1254,Taino,language,tnq,exact,yes,,"Mexico, Central America and the Caribbean",Glottolog countries,0
 Tewa,,tewa1261,Tewa,family,,group,yes,,North America,Glottolog coordinates,1
 Tupí,,,,,,unresolved,yes,Tupí names several Tupian languages; the credit does not say which,South America,"region by hand: no Glottolog code (Tupí, Brazil)",0
-English,,stan1293,English,language,eng,exact,no,,,,829
+English,,stan1293,English,language,eng,exact,no,,,,908
 Spanish,Español,stan1288,Spanish,language,spa,exact,no,,,,210
 Portuguese,Português,port1283,Portuguese,language,por,exact,no,,,,8
 French,Français,stan1290,French,language,fra,exact,no,,,,77
@@ -90,21 +90,21 @@ Swedish,,swed1254,Swedish,language,swe,exact,no,,,,1
 Tagalog,Filipino,taga1270,Tagalog,language,tgl,exact,no,,,,5
 Taiwanese Hokkien,Taiwanese; Hokkien,minn1241,Min Nan Chinese,language,nan,exact,no,,,,5
 Thai,,thai1261,Thai,language,tha,exact,no,,,,1
-Alyawarr,Alyawarra,alya1239,Alyawarr,language,aly,exact,yes,,Australia,Glottolog coordinates,0
-Anmatyerr,Anmatjere; Anmatjerr; Anmatyerre; Anmaterr,anma1239,Anmatyerre,language,amx,exact,yes,,Australia,Glottolog coordinates,0
-Arrernte,Arrarnta; Arunta,aran1263,Aranda,family,,group,yes,Credits name Arrernte without a variety,Australia,Glottolog coordinates,0
-Bardi,,bard1255,Bardi,language,bcj,exact,yes,,Australia,Glottolog coordinates,0
-Bidjara,,bidy1243,Bidyara,language,bym,exact,yes,,Australia,Glottolog coordinates,0
-Bunuba,,buna1275,Bunaba,language,bck,exact,yes,,Australia,Glottolog coordinates,0
+Alyawarr,Alyawarra,alya1239,Alyawarr,language,aly,exact,yes,,Australia,Glottolog coordinates,5
+Anmatyerr,Anmatjere; Anmatjerr; Anmatyerre; Anmaterr,anma1239,Anmatyerre,language,amx,exact,yes,,Australia,Glottolog coordinates,4
+Arrernte,Arrarnta; Arunta,aran1263,Aranda,family,,group,yes,Credits name Arrernte without a variety,Australia,Glottolog coordinates,1
+Bardi,,bard1255,Bardi,language,bcj,exact,yes,,Australia,Glottolog coordinates,1
+Bidjara,,bidy1243,Bidyara,language,bym,exact,yes,,Australia,Glottolog coordinates,2
+Bunuba,,buna1275,Bunaba,language,bck,exact,yes,,Australia,Glottolog coordinates,1
 Kala Lagaw Ya,Kala Kawa Ya,kala1377,Kala Lagaw Ya,language,mwp,group,yes,Kala Kawa Ya is one of its varieties,Australia,Glottolog coordinates,0
-Miriwoong,Mirriwoong,miri1266,Miriwung,language,mep,exact,yes,,Australia,Glottolog coordinates,0
-Ngarinyin,,ngar1284,Ngarinyin,language,ung,exact,yes,,Australia,Glottolog coordinates,0
-Noongar,Nyungar; Nyoongar,nyun1247,Nyunga,language,nys,exact,yes,,Australia,Glottolog coordinates,0
-Nyikina,,nyig1240,Nyigina,language,nyh,exact,yes,,Australia,Glottolog coordinates,0
-Tiwi,,tiwi1244,Tiwi,language,tiw,exact,yes,,Australia,Glottolog coordinates,0
-Warlpiri,,warl1254,Warlpiri,language,wbp,exact,yes,,Australia,Glottolog coordinates,0
-Warumungu,Warrumungu,waru1265,Warumungu,language,wrm,exact,yes,,Australia,Glottolog coordinates,0
-Yankunytjatjara,,yank1247,Yankunytjatjara,language,kdd,exact,yes,,Australia,Glottolog coordinates,0
-Yawuru,,yawu1244,Yawuru,language,ywr,exact,yes,,Australia,Glottolog coordinates,0
-Yolŋu Sign Language,Yolngu Sign Language,yoln1234,Yolngu Sign Language,language,ygs,exact,yes,,Australia,Glottolog coordinates,0
-Yolŋu Matha,Yolngu Matha,yuul1239,Yuulngu,family,,group,yes,Yolŋu Matha is the name for the group of related languages,Australia,Glottolog coordinates,0
+Miriwoong,Mirriwoong,miri1266,Miriwung,language,mep,exact,yes,,Australia,Glottolog coordinates,1
+Ngarinyin,,ngar1284,Ngarinyin,language,ung,exact,yes,,Australia,Glottolog coordinates,1
+Noongar,Nyungar; Nyoongar,nyun1247,Nyunga,language,nys,exact,yes,,Australia,Glottolog coordinates,2
+Nyikina,,nyig1240,Nyigina,language,nyh,exact,yes,,Australia,Glottolog coordinates,2
+Tiwi,,tiwi1244,Tiwi,language,tiw,exact,yes,,Australia,Glottolog coordinates,1
+Warlpiri,,warl1254,Warlpiri,language,wbp,exact,yes,,Australia,Glottolog coordinates,2
+Warumungu,Warrumungu,waru1265,Warumungu,language,wrm,exact,yes,,Australia,Glottolog coordinates,1
+Yankunytjatjara,,yank1247,Yankunytjatjara,language,kdd,exact,yes,,Australia,Glottolog coordinates,1
+Yawuru,,yawu1244,Yawuru,language,ywr,exact,yes,,Australia,Glottolog coordinates,1
+Yolŋu Sign Language,Yolngu Sign Language,yoln1234,Yolngu Sign Language,language,ygs,exact,yes,,Australia,Glottolog coordinates,1
+Yolŋu Matha,Yolngu Matha,yuul1239,Yuulngu,family,,group,yes,Yolŋu Matha is the name for the group of related languages,Australia,Glottolog coordinates,2
