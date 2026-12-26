@@ -594,7 +594,9 @@ void main(){
  function data(f){
   if(catalogue.has(f.id))return catalogue.get(f.id);
   const meta=editor.globeMetadata(f)||{row:{},t:editor.terms(f),l:[],routes:[]},row=meta.row;
-  const source=safe(row.source_1_url)||safe(row.source_2_url);
+  // The page the affiliation is cited to: the first that is not Wikipedia, which never stands alone (25 Dec 2026).
+  const cited=[1,2,3].map(n=>safe(row['source_'+n+'_url'])).filter(Boolean);
+  const source=cited.find(u=>!/(^|\.)(wikipedia|wikidata|wikiwand)\./.test(u.hostname))||cited[0];
   const routes=editor.globeViewingRoutes(f).filter(r=>safe(r.url));
   const watch=viewing(routes);
   const description=[f.year,row.runtime_min&&row.runtime_min+' min',row.medium&&row.medium!=='Film'?row.medium:meta.f].filter(Boolean).join(' · ');
@@ -1557,6 +1559,13 @@ void main(){
   name($('.land'),affiliation?.name||landName(land)||f.community||t('No mapped affiliation'));
   if(affiliation)$('.land').href=url('maker',f.record);
   else if(land)$('.land').href=url('land',land);else $('.land').removeAttribute('href');
+  // Every land the filmmaker is linked to, not only the one the film was opened from (25 Dec 2026).
+  const shown=new Set([$('.land').textContent,...(mapPlace.hidden?[]:[landName(land)])]),rest=$('.lands-more');rest.replaceChildren();
+  for(const r of AtlasCatalogue.recordLandReferences(f.record)){
+   const words=landName(r.id)||r.name;if(!words||shown.has(words))continue;shown.add(words);
+   const other=make(points.has(r.id)?'a':'span');name(other,words);if(points.has(r.id))other.href=url('land',r.id);rest.append(other);
+  }
+  rest.hidden=!rest.childElementCount;$('.place').classList.toggle('several',!rest.hidden);
   $('.watch').hidden=!watch;
   if(watch){$('.watch').href=watch.url;$('.watch').textContent=watchLabel(watch)}
   else $('.watch').removeAttribute('href');
@@ -1994,7 +2003,8 @@ void main(){
      picture.replaceChildren();thumbnail(picture,f);select.title=f.title;
      credit.replaceChildren(make('b',f.maker),[meta.row.credit?.split(' — ')[0],description].filter(Boolean).join(' · '));
      const land=make(id?'a':'span');land.className='where';name(land,landName(id)||f.community||t('No mapped affiliation'));if(id)land.href=url('land',id);
-     line(place,t('Filmmaker affiliation'),land);
+     const others=[...new Set(AtlasCatalogue.recordLandReferences(f.record).map(r=>landName(r.id)||r.name))].filter(n=>n&&n!==land.textContent);
+     line(place,t('Filmmaker affiliation'),land,...others.map(n=>{const s=make('span');name(s,n);const d=make('span',' · ');d.append(s);return d}));
      const terms=make('span');
      for(const [i,term] of meta.t.entries()){if(i)terms.append(' · ');terms.append(make(common.includes(term)?'mark':'span',term))}
      line(topics,t('Themes'),meta.t.length?terms:make('span',t('No themes recorded.')));
