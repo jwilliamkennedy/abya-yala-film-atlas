@@ -27,6 +27,11 @@ def main(lst, out):
             if st == 200 and 'html' in r.headers.get('content-type', ''):   # the page's links, as "text<TAB>href" lines
                 from urllib.parse import urljoin
                 links = re.findall(r'(?is)<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', r.text)
+                # the pictures the page offers, as "og:image" or "img" lines after the links (for finding a film's still)
+                pics = re.findall(r'(?is)<meta\b[^>]*(?:property|name)=["\'](?:og|twitter):image["\'][^>]*content=["\']([^"\']+)', r.text) \
+                    + re.findall(r'(?is)<meta\b[^>]*content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og|twitter):image["\']', r.text)
+                imgs = re.findall(r'(?is)<img\b[^>]*?\b(?:data-src|src)=["\']([^"\']+)', r.text)
+                open(f'{out}/{n}.images', 'w', encoding='utf-8').write('\n'.join(dict.fromkeys(['og:image\t' + urljoin(u, H.unescape(x)) for x in pics] + ['img\t' + urljoin(u, H.unescape(x)) for x in imgs if not x.startswith('data:')])))
                 open(f'{out}/{n}.links', 'w', encoding='utf-8').write('\n'.join(re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() + '\t' + urljoin(u, h) for h, x in links))
             idx.write(f'{n}\t{st}\t{len(t)}\t{u}\n'); print(n, st, len(t), u, flush=True)
 if __name__ == '__main__':
