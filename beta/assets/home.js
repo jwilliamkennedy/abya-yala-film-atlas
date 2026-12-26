@@ -624,7 +624,9 @@ void main(){
  };
  const allGroups=groupByLand(index.films);
  // Parts of the world the Atlas has not reached yet, each named once at its middle.
- const soon=[['Asia',[92,40]],['Africa',[20,5]],['Australia',[134,-25]],['Europe',[16,50]]].map(([name,coord])=>{
+ // The note goes by itself once five lands there have films (25 Dec 2026): boxes are west, south, east, north.
+ const reached=([w,s,e,n])=>[...allGroups.keys()].filter(id=>{const p=points.get(id);return p&&p[0]>=w&&p[0]<=e&&p[1]>=s&&p[1]<=n}).length>=5;
+ const soon=[['Asia',[92,40],[60,-11,180,78]],['Africa',[20,5],[-18,-35,52,37]],['Australia',[134,-25],[112,-45,155,-9]],['Europe',[16,50],[-25,37,45,72]]].filter(([,,box])=>!reached(box)).map(([name,coord])=>{
   const el=make('p');el.className='soon';el.append(make('b',name),make('em','Under construction'));return {name,coord,el};
  });
  const places=[...new Set([...featured.map(i=>i.land),...preferred,...points.keys()])].filter(id=>points.has(id)&&landName(id)).map(id=>{
@@ -1348,8 +1350,20 @@ void main(){
  },{passive:false});
  map.ondblclick=e=>{if(!e.target.closest('a,button'))zoom(1.38,...xy(e))};
  const gap=()=>{const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])};
+ // A drag may start on a land's name or picture: it turns the globe, and only a press without moving opens the land.
+ let held=null,dragged=false;
+ const release=()=>{held=null;if(dragged)setTimeout(()=>{dragged=false},0)};
+ map.addEventListener('dragstart',e=>e.preventDefault());
+ map.addEventListener('pointerup',release);map.addEventListener('pointercancel',release);
+ map.addEventListener('click',e=>{if(!dragged)return;dragged=false;e.preventDefault();e.stopPropagation()},true);
  map.onpointerdown=e=>{
-  if(e.button!==0||e.target.closest('a,button'))return;
+  if(e.button!==0)return;
+  dragged=false;
+  const on=e.target.closest('a,button');
+  if(on){
+   if(labels.contains(on)&&!reading&&!cinema&&!pointers.size&&!(mode==='collection'&&task==='draw'&&!roam))held={id:e.pointerId,start:xy(e),lon,lat};
+   return;
+  }
   if(reading){leaveReader();return}
   if(cinema){setCinema(false);return}
   if(mode==='collection'&&task==='draw'&&!roam){
@@ -1367,6 +1381,11 @@ void main(){
    if(q&&Number.isFinite(q[0])){trail.push(q);paintTrail()}
    return;
   }
+  if(held?.id===e.pointerId){
+   const at=xy(e);if(Math.hypot(at[0]-held.start[0],at[1]-held.start[1])<7)return;
+   if(tween){cancelZoom();draw()}
+   clearTimeout(timer);pointers.set(e.pointerId,at);drag={start:held.start,lon,lat};held=null;dragged=true;map.setPointerCapture(e.pointerId);
+  }
   if(!pointers.has(e.pointerId))return;
   const [x,y]=xy(e);pointers.set(e.pointerId,[x,y]);
   if(pointers.size===2){const next=gap();zoom(next/(pinch||next));pinch=next;return}
@@ -1375,6 +1394,7 @@ void main(){
   stop();lon=drag.lon-way*(x-drag.start[0])*65/r;lat=Math.max(-85,Math.min(85,drag.lat+way*(y-drag.start[1])*65/r));move();
  };
  map.onlostpointercapture=e=>{
+  if(e.target!==map)return;
   if(inking===e.pointerId){inking=null;finishLine();return}
   if(!pointers.delete(e.pointerId))return;
   drag=null;pinch=0;if(!tween)move(true);schedule();

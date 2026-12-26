@@ -595,6 +595,19 @@ def apply_territories(site_beta, table, globals_=None):
             else:
                 pr.pop('people', None)
             n += 1
+        if not pr.get('atlasOwn') and r['lat'] and r['lon'] and r['name_source_url'] and 'native-land.ca' not in r['name_source_url']:
+            # an inherited land the atlas has reviewed (25 Dec 2026): its own name source and its own point replace Native
+            # Land's address and position (R-045.1, R-045.4); the old address stays in originalURL
+            if pr.get('url') != r['name_source_url']:
+                pr.setdefault('originalURL', pr.get('url') or ''); pr['url'] = r['name_source_url']; n += 1
+            for col, key in (('place', 'place'), ('location_source', 'gazetteer'), ('location_note', 'basis')):
+                if (pr.get(key) or '') != r[col]:
+                    pr[key] = r[col]; n += 1
+            lat, lon = float(r['lat']), float(r['lon'])
+            if pr.get('lat') != lat or pr.get('lon') != lon:
+                pr['lat'], pr['lon'] = lat, lon; n += 1
+                f['geometry'] = {'type': 'Polygon', 'coordinates': [[[lon, round(lat + .02, 6)], [round(lon + .021388, 6), round(lat - .01, 6)],
+                                                                     [round(lon - .021388, 6), round(lat - .01, 6)], [lon, round(lat + .02, 6)]]]}
         if pr.get('atlasOwn'):
             for col, key in OWN_FIELDS.items():
                 if (pr.get(key) or '') != r[col]:
