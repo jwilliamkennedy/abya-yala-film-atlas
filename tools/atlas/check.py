@@ -76,6 +76,9 @@ def personal_notes(rows, sheet, notes):
 # R-066 (John, 25 Dec 2026: a "no only wikipedia rule"): no claim rests on Wikipedia, or a copy of it, alone.
 WIKI = re.compile(r'(?:^|[/.@\s])(?:wikipedia\.org|wikidata\.org|wikiwand\.com|dbpedia\.org|alchetron\.com|everybodywiki\.com|kiddle\.co)', re.I)
 WIKI_CELLS = ('film_source', 'country_source', 'language_source', 'theme_source', 'image_page')
+# A cell can also name Wikipedia as its ground in words, with no link ("Edmonton, Alberta (Wikipedia)").
+WIKI_WORD = re.compile(r'\b(?:wikipedia|wikidata)\b', re.I)
+WIKI_WORD_CELLS = ('affiliation_basis', 'country_basis', 'language_note', 'credit_note', 'image_basis')
 
 def only_wikipedia(r, cells=WIKI_CELLS):
     """The claims on this row that cite Wikipedia and nothing else: 'people' for the identity sources, else the cell's name."""
@@ -97,6 +100,9 @@ def wikipedia_notes(rows, notes):
         for c in only_wikipedia(r):
             key = v(r.get('filmmaker_id')) if c in ('people', 'country_source') else v(r.get('film_id')) or v(r.get('filmmaker_id'))
             found[c][key] = 1
+        for c in WIKI_WORD_CELLS:
+            if WIKI_WORD.search(v(r.get(c))):
+                found[c + ' names Wikipedia'][v(r.get('filmmaker_id')) if c.endswith('_basis') and c != 'image_basis' else v(r.get('film_id'))] = 1
         first = v(r.get('source_1_url'))
         if WIKI.search(first) and 'people' not in only_wikipedia(r, ()):
             found['first source, with another behind it'][v(r.get('filmmaker_id'))] = 1
@@ -476,6 +482,9 @@ def check_queue(rows, wb, published_rows, table=None):
                 if c == 'people' and a == 'correct':
                     continue   # a correction may fill one slot beside sources the row does not repeat; Published is checked whole
                 errors.append(f'{where}: {"the filmmaker\'s people rest" if c == "people" else c + " rests"} on Wikipedia alone (R-066): cite another page')
+            for c in ('affiliation_basis', 'country_basis'):
+                if WIKI_WORD.search(v(r.get(c))):
+                    errors.append(f'{where}: {c} names Wikipedia as its ground (R-066): name the page that says it')
         if a != 'lead' and not v(r.get('proposed_by')):
             errors.append(f'{where}: proposed_by is empty')
         t = v(r.get('queue_target'))
