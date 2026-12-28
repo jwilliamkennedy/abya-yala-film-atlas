@@ -692,7 +692,7 @@ void main(){
  });
  const drawer=$('.drawer'),article=$('article'),base=new URL('./',location.href);
  let params,films=featured,groups=allGroups,selected=0,serial=0,playing=false,initial=false,full=false,mode='',scope='',primary='',filter=[],term='',searchText='',detail=false,credits=[],detailsURL='';
- let narrow=false,lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
+ let narrow=false,lon=-92,lat=13,rad=1,scale=1,cx=460,cy=402,edge=64,r=458,raf,timer,drag,pinch,moveTimer,photoTimer;
  let tween=null,citedGroups=new Map();
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
  // The reader (23 Dec 2026): a theme plays as silent stills, one from each land, in an order that travels.
@@ -1039,7 +1039,7 @@ void main(){
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
-  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||!(narrow?l<240&&t<58:l<253&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<413&&b>cy*2-72));
+  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||!(narrow?l<240&&t<58:l<189+edge&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<349+edge&&b>cy*2-72));
   const held=(a,b)=>Number(!!b.p.shown)-Number(!!a.p.shown);   // a name already on the globe keeps its place before a new one
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority||held(a,b));
   else list.sort((a,b)=>Number(b.active||b.near)-Number(a.active||a.near)||Number(b.lit)-Number(a.lit)||Number(!!b.p.feature)-Number(!!a.p.feature)||held(a,b));
@@ -1163,14 +1163,14 @@ void main(){
  }
  function draw(moving=false){
   r=radius();placeSphere();
-  frame.classList.toggle('small',r<Math.hypot(cx-64,cy-37)||full);
+  frame.classList.toggle('small',r<Math.hypot(cx-edge,cy-37)||full);
   aim().translate([cx,cy]).scale(r);
   land(!moving);layout();
  }
  function resize(){
   narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);
   if(narrow){
-   full=false;cinema=false;frame.classList.remove('film');scale=1;frame.style.zoom='';frame.style.marginTop='';frame.style.height='';frame.style.removeProperty('--extra');frame.classList.remove('full');
+   full=false;cinema=false;frame.classList.remove('film');scale=1;frame.style.zoom='';frame.style.marginTop='';frame.style.height='';frame.style.width='';for(const v of ['--extra','--edge'])frame.style.removeProperty(v);frame.classList.remove('full');
    mapW=map.clientWidth;mapH=map.clientHeight;cx=mapW/2;cy=mapH/2;
    frame.style.setProperty('--mh',mapH+'px');
    map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',rest()+'px');
@@ -1178,16 +1178,16 @@ void main(){
   }
   const top=$('.bar').getBoundingClientRect().height;
   scale=Math.min(host.clientWidth/1440,Math.max(.78,(host.clientHeight-top)/804));
-  frame.style.zoom=scale;
+  frame.style.zoom=scale;edge=host.clientWidth/scale*2/45;frame.style.width=host.clientWidth/scale+'px';frame.style.setProperty('--edge',edge+'px');
   frame.style.marginTop=(top/scale-96)+'px';
   const height=Math.max(900,(host.clientHeight-top)/scale+96);
   frame.style.height=height+'px';frame.style.setProperty('--extra',Math.max(0,(height-900)/2)+'px');
-  frame.classList.toggle('full',full);frame.classList.toggle('film',cinema);cx=full?720:460;cy=(height-96)/2;
+  frame.classList.toggle('full',full);frame.classList.toggle('film',cinema);cy=(height-96)/2;
   $('.expand').setAttribute('aria-label',full?t('Close'):t('Full map'));
   $('.expand').title=full?t('Close'):t('Full map');
   $('.expand').setAttribute('aria-pressed',full);
   mapW=map.clientWidth;mapH=map.clientHeight;
-  if(cinema){cx=mapW/2;cy=mapH/2}
+  cx=mapW/2;if(cinema)cy=mapH/2;
   map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',rest()+'px');
  }
  const camera=()=>({center:[lon,lat],zoom:rad,south,projection:'globe',renderer:'atlas'});

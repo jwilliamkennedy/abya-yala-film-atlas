@@ -166,7 +166,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/counter.js"></script>
 <script defer src="assets/array.js?v=1d5550a9"></script>
 <script defer src="assets/globe-core.js?v=df4395dc"></script>
-<script defer src="assets/home.js?v=d743943b"></script>
+<script defer src="assets/home.js?v=ca1d8cf6"></script>
 <script defer src="assets/globe.js?v=f393e99d"></script>
 <script defer src="assets/guide.js?v=a8da3bf6"></script>
 <script defer src="assets/opening.js?v=15e7fe4f"></script>
@@ -204,7 +204,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=1ff42f01">
+ <link rel="stylesheet" href="assets/home.css?v=74129a5e">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
    <nav aria-label="Atlas">
@@ -297,11 +297,11 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
  root.append(own);img.alt='';img.className='globe';img.src='assets/home-globe-early.webp';map.replaceChildren(img);
  var parts=[].filter.call(frame.children,function(e){return e!==map&&!e.hidden});parts.forEach(function(e){e.hidden=true});map.removeAttribute('tabindex');
  // The same sums as resize() and rest() in assets/home.js.
- function place(){var W=host.clientWidth,H=host.clientHeight,narrow=W<=900,cx,cy,R,top,s,h,css=frame.style;frame.classList.toggle('narrow',narrow);
-  if(narrow){css.zoom=css.marginTop=css.height='';css.removeProperty('--extra');cx=map.clientWidth/2;cy=map.clientHeight/2;R=Math.min(cx,cy)-6;css.setProperty('--mh',map.clientHeight+'px')}
-  else{top=$('.bar').getBoundingClientRect().height;s=Math.min(W/1440,Math.max(.78,(H-top)/804));h=Math.max(900,(H-top)/s+96);css.zoom=s;css.marginTop=(top/s-96)+'px';css.height=h+'px';css.setProperty('--extra',Math.max(0,(h-900)/2)+'px');cx=460;cy=(h-96)/2;R=Math.min(458,cy-22)}
+ function place(){var W=host.clientWidth,H=host.clientHeight,narrow=W<=900,cx,cy,R,top,s,h,e=64,css=frame.style;frame.classList.toggle('narrow',narrow);
+  if(narrow){css.zoom=css.marginTop=css.height='';css.width='';css.removeProperty('--extra');css.removeProperty('--edge');cx=map.clientWidth/2;cy=map.clientHeight/2;R=Math.min(cx,cy)-6;css.setProperty('--mh',map.clientHeight+'px')}
+  else{top=$('.bar').getBoundingClientRect().height;s=Math.min(W/1440,Math.max(.78,(H-top)/804));h=Math.max(900,(H-top)/s+96);css.zoom=s;css.marginTop=(top/s-96)+'px';css.height=h+'px';css.width=W/s+'px';css.setProperty('--edge',(e=W/s*2/45)+'px');css.setProperty('--extra',Math.max(0,(h-900)/2)+'px');cx=map.clientWidth/2;cy=(h-96)/2;R=Math.min(458,cy-22)}
   map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',R+'px');
-  frame.classList.toggle('small',R<Math.hypot(cx-64,cy-37));
+  frame.classList.toggle('small',R<Math.hypot(cx-e,cy-37));
   img.style.cssText='left:'+(cx-R)+'px;top:'+(cy-R)+'px;width:'+2*R+'px;height:'+2*R+'px'}
  $('link').onload=function(){place();host.style.visibility='';addEventListener('resize',place)};
  d.body.append(host);
