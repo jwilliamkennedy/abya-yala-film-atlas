@@ -1,5 +1,5 @@
-@import url("masthead.css?v=17-bar");
-@import url("fonts72.css?v=2-letters");
+@import url("masthead.css?v=20-phone");
+@import url("fonts72.css?v=3-scripts");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
    already draws round a chosen land: the knot on the rail's thread, the Constellations star, the dot by a land's name.
@@ -210,9 +210,11 @@ html[data-rail] #weave-notice{bottom:52px!important}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
 @font-face{font-family:AtlasTitle;font-style:normal;font-weight:400;font-display:swap;src:url(fonts72/more-serif-400-normal.woff2) format('woff2');unicode-range:U+0180-0191,U+0193-0211,U+0214-0217,U+021C-0236,U+0238-02C5,U+02C8-02D9,U+02DB,U+02DE-02FF,U+0302,U+0305-0307,U+0309-0322,U+0324-0338,U+03B2-03B4,U+03B8,U+03BB,U+03C7,U+03CB,U+03CE,U+0410,U+0412,U+041B,U+041F-0420,U+0427,U+0430-0448,U+044B-044F,U+1D41,U+1D43-1D4D,U+1D58,U+1DBF,U+1E00-1E7F,U+1E8A-1E9D,U+1E9F-1EF1,U+1EF4-1EFF,U+200D,U+2011,U+2015,U+2027,U+202F,U+2032-2033,U+207F,U+2C61,U+A722-A725,U+A789,U+A78B-A78C}
-@media(min-width:901px){
+/* 27 Dec 2026: at every width. Phones had kept another title face and an older header. */
 html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(64px,5vw,72px);scroll-padding-top:var(--mast-size)}
 html[data-masthead]:not([data-reading-theme=night]){--ui-paper:#f4f5f6;--ui-ink:#1c2940;--ui-muted:#515b70;--bg:var(--ui-paper);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:#c8d0d2;--link:#1c2940;color-scheme:light}
+/* Night: the pages that carry their own colours (Resources, About) took the visitor's system setting for boxes and quiet text, so a box could be pale under pale words. */
+html[data-masthead][data-reading-theme=night]{--bg:var(--ui-paper);--bg2:var(--ui-surface);--card:var(--ui-surface);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:var(--ui-line);--gold:var(--ui-accent)}
 html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",'Atlas Sans Marks',sans-serif}
 html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",'Atlas Serif Marks',Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
 html[data-masthead] body>main h1{font-size:clamp(40px,4.6vw,76px)!important;line-height:1.13!important}
@@ -220,4 +222,28 @@ html[data-masthead] body>main :is(.card,.pic,.artwork){border-radius:0!important
 html[data-masthead] body{padding-top:var(--mast-size)!important}
 html:root[data-masthead][data-rail] main :is(.contents-wrap,.tools){top:var(--mast-size)}
 html[data-masthead][data-reading-theme=night] #atlas-rail{--mast-paper:var(--ui-paper);--mast-ink:var(--ui-ink)}
+@media(max-width:900px){
+html[data-masthead][data-rail]{--mast-size:58px}
+html[data-masthead] body>main h1{font-size:clamp(34px,9.6vw,46px)!important;line-height:1.08!important}
+html[data-masthead] body>main .ix-top h1{font-size:56px!important}
+html:root[data-masthead][data-rail] main .tools{top:calc(var(--mast-size) + var(--tools-top,0px))}
 }
+/* 27 Dec 2026: actions are words, as on the Atlas and in Connect (John, 6 Dec: "options as words, not pills"). Watch, Themes, Languages, the
+   filmmakers' pages and Saved had kept their pills. The press area stays 36 px or more. */
+html[data-masthead] body>main :is(.now-acts .btn,.on-now .btn,.facet-bar button,.facet-pick>summary,.actions a,.actions button,.cite button,.scr,.watch-theme,.shelf-head .all){
+ min-height:36px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ui-ink)!important;font-weight:400}
+html[data-masthead] body>main :is(.now-acts .btn:not(.step),.on-now .btn,.facet-bar .all,.actions a,.actions button,.cite button,.scr,.watch-theme){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+html[data-masthead] body>main :is(.now-acts .btn,.on-now .btn,.facet-bar button,.actions a,.actions button,.cite button,.scr,.watch-theme):is(:hover,:focus-visible){text-decoration-color:currentColor}
+html[data-masthead] body>main .actions .primary{font-weight:600}
+html[data-masthead] body>main .scr[aria-pressed=true]{font-weight:600}
+html[data-masthead] body>main :is(.now-acts,.actions){gap:0 22px}
+html[data-masthead] body>main .now-acts .btn.step{min-width:28px}
+html[data-masthead] body>main .facet-pick>summary{min-width:230px;border-bottom:1px solid color-mix(in srgb,var(--ui-ink) 38%,transparent)!important;font-size:16px}
+html[data-masthead] body>main .facet-bar{gap:10px}
+html[data-masthead] body>main .facet-bar .step{width:36px;font-size:18px}
+html[data-masthead] body>main .facet-bar .all[aria-pressed=true]{text-decoration:none;color:var(--ui-muted)!important}
+html[data-masthead] body>main :is(.seg,.tabs){padding:0;gap:20px;border-radius:0;background:none}
+html[data-masthead] body>main :is(.seg,.tabs) button{min-height:40px;padding:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ui-muted)}
+html[data-masthead] body>main :is(.seg button[aria-pressed=true],.tabs button[aria-selected=true]){color:var(--ui-ink);box-shadow:inset 0 -1px currentColor!important}
+html[data-masthead] body>main :is(.frame,.q-pic,.card .pic,.tl-stills a,.thumb,.noimg,.tools select,#q,input,textarea,select){border-radius:0!important}
+@media(max-width:480px){html[data-masthead] body>main .facet-pick>summary{min-width:0;font-size:15px}}

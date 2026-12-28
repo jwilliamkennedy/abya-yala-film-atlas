@@ -193,7 +193,8 @@ function mount(){
  root.dataset.rail=wanted();adoptControls();counts();listCount();sync();
 }
 function unmount(){delete root.dataset.masthead;delete root.dataset.rail;restore();zoomHome();}
-function refresh(){if(wide.matches)mount();else unmount();}
+/* The pages wear the bar at every width (27 Dec 2026); the older map and the entry area keep their own phone headers. */
+function refresh(){if(wide.matches||!onMap&&$('body>#atlas-rail .rail-item.phone'))mount();else unmount();}
 
 function start(){
  // The compact header has its own menu. Resolve its links from the script

@@ -26,7 +26,7 @@ foot = foot.replace('href="../', 'href="').replace('src="../', 'src="')
 # first paint is the Index's own head and not an empty page that fills when the data arrives.
 SHELL = ('<div class="ix-top"><h1>Index</h1>'
          '<button class="ix-filtertoggle" type="button" aria-expanded="false">Filters <span aria-hidden="true">+</span></button>'
-         '<nav class="ix-tabs" aria-label="Index"><a href="#films">Films</a><a href="#filmmakers">Filmmakers</a><a href="#languages">Languages</a><a class="ix-out" href="themes.html">Themes</a><a class="ix-out" href="timeline.html">Timeline</a></nav>'
+         '<nav class="ix-tabs" aria-label="Index"><a href="#films">Films</a><a href="#filmmakers">Filmmakers</a><a href="#languages">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a></nav>'
          '<div class="ix-views"><button type="button" data-view="list">List</button><span>/</span><button type="button" data-view="images">Images</button></div></div>')
 body = ('<div id="ix-app" class="ix">' + SHELL + '<noscript><h1>Index</h1><p>The Index needs JavaScript. '
         '<a href="maker/index.html">Filmmakers A–Z</a> · <a href="languages.html">Languages</a> · '

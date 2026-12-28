@@ -7,15 +7,17 @@ head = tpl.split('<main>', 1)[0].replace('href="../', 'href="').replace('src="..
 def write(name, title, desc, body):
     h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', head)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title)}">', h)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', h)
     open(os.path.join(out, name), 'w', encoding='utf-8').write(h + '<main><script src="assets/screening.js"></script>' + body + '</main></body></html>')
 EXTRA_CSS = '''<style>.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
-.bars a{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;color:var(--muted);font-size:12px;height:100%}
-.bars a b{font:11px var(--sans);font-weight:400;color:var(--muted);margin-bottom:3px;font-variant-numeric:tabular-nums}.bars a span{width:100%;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}.bars a:hover span{opacity:1}
+.bars>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;color:var(--muted);font-size:12px;height:100%;white-space:nowrap}
+.bars b{font:12px var(--sans);font-weight:400;color:var(--muted);margin-bottom:3px;font-variant-numeric:tabular-nums}@media(max-width:560px){.bars{gap:3px}.bars>:nth-child(even) i{visibility:hidden}.bars b{letter-spacing:-.03em}}.bars i{font-style:normal}.bars a span{width:100%;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}.bars a:hover span{opacity:1}
 .tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl .y{color:var(--muted);font-size:14px}.tl .t{font:400 18px/1.3 var(--serif);color:var(--ink);border:0;overflow-wrap:anywhere}.tl small{display:block;color:var(--muted);font-size:13px;grid-column:2/3}
 .scr{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:1px 10px;cursor:pointer;white-space:nowrap}.scr[aria-pressed=true]{background:var(--ui-accent,#3d6178);color:var(--ui-accent-ink,#fff)}
 #list li{grid-template-columns:28px 1fr auto}#list textarea{grid-column:2/4;width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);min-height:38px}
-.ctag{display:inline-block;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+.ctag{display:inline-block;padding:0 5px;border-radius:2px;background:#d9a25a;color:#1b1a14;font:600 12px/1.5 var(--sans);vertical-align:1px}
 .mv{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}</style>'''
 # The Timeline's slider (7 Dec 2026): drag through the years that have films; eight stills from the year under the thumb stand above the list,
 # each naming its film and linking to it, as on the opening screen. Decades fold: each opens to its films. Without scripts the slider stays hidden
@@ -23,12 +25,14 @@ EXTRA_CSS = '''<style>.bars{display:flex;align-items:flex-end;gap:6px;height:150
 TL_CSS = '''<style>
 .tl-time{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;margin:22px 0 10px}
 .tl-time[hidden],.tl-stills[hidden]{display:none}
+/* 27 Dec 2026: with scripts on, the slider, the arrows and the eight stills hold their places from the first paint, so the decades below never move. */
+html[data-masthead] :is(.tl-time,.tl-stills)[hidden]{display:grid;visibility:hidden}
 .tl-year{font:400 clamp(30px,22px + 2.1vw,42px)/1 var(--serif);min-width:2.6em;font-variant-numeric:tabular-nums}
 .tl-n{color:var(--muted);font-size:14px;white-space:nowrap}
-.tl-range{width:100%;height:44px;margin:0;accent-color:var(--atlas-select,#ad884e);cursor:pointer}
+.tl-range{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
 .tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
 .tl-page{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:2px 0 8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.tl-page[hidden]{display:none}.tl-page span{margin-right:4px}
+.tl-page{min-height:36px}.tl-page[hidden]{visibility:hidden}html:not([data-masthead]) .tl-page[hidden]{display:none}.tl-page span{margin-right:4px}
 .tl-page button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
 .tl-page button::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateX(-2px) rotate(-45deg)}
 .tl-page #tl-prev::before{transform:translateX(2px) rotate(135deg)}
@@ -42,7 +46,7 @@ main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect
 .tl-stills span,.tl-stills span b,.tl-stills small{color:#fff}
 .tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.78));font:400 14px/1.25 var(--serif);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .tl-stills span b{font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tl-stills small{display:block;margin-top:2px;font:400 11.5px/1.3 var(--sans);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-stills small{display:block;margin-top:2px;font:400 12.5px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-stills a:hover img,.tl-stills a:focus-visible img{transform:scale(1.03)}.tl-stills img{transition:transform .3s ease}
 @media(max-width:700px){.tl-stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tl-time{grid-template-columns:auto 1fr}.tl-n{grid-column:1/-1;grid-row:3}}
 @media(prefers-reduced-motion:reduce){:root main .tl-stills a,.tl-stills img{transition:none;transform:none}}
@@ -66,7 +70,7 @@ TL_TIME = ('<div class="tl-time" hidden><output class="tl-year" id="tl-year" for
            '<input class="tl-range" id="tl-range" type="range" min="0" max="0" step="1" value="0" aria-label="Year">'
            '<span class="tl-n" id="tl-n"></span><div class="tl-ends"><span id="tl-first"></span><span id="tl-last"></span></div></div>'
            '<div class="tl-page" id="tl-page" hidden><span id="tl-where"></span><button type="button" id="tl-prev" aria-label="Earlier films of this year"></button><button type="button" id="tl-next" aria-label="More films of this year"></button></div>'
-           '<div class="tl-stills" id="tl-stills" hidden></div>')
+           '<div class="tl-stills" id="tl-stills" hidden>' + '<a></a>' * 8 + '</div>')
 TL_JS = '''<script>
 (()=>{'use strict';
 const rows=[...document.querySelectorAll('.dec ol.tl > li')];if(!rows.length)return;
@@ -82,6 +86,7 @@ const decades=[...document.querySelectorAll('details.dec')];
 const openDecade=y=>{const id='d'+Math.floor(y/10)*10;decades.forEach(d=>{d.open=d.id===id;});
   document.querySelectorAll('details.yr').forEach(d=>{d.open=d.id==='y'+y;});};
 /* eight places, made once */
+box.replaceChildren();
 const cards=[];for(let i=0;i<N;i++){const a=document.createElement('a'),img=new Image(),s=document.createElement('span');
   img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';a.hidden=true;a.append(img,s);box.append(a);cards.push({a,img,s,film:null});}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -152,7 +157,9 @@ for f, r in dated: decades.setdefault(f['year'] // 10 * 10, []).append((f, r))
 mx = max(len(v) for v in decades.values())
 # Bar heights follow the square root of the count and each bar carries its number: on a straight scale the decades
 # before the 1990s were flat lines beside the 2010s and 2020s (John, 7 Dec 2026).
-bars = ''.join(f'<a href="#d{k}" title="{len(decades[k]):,} film{'' if len(decades[k]) == 1 else 's'} in the {k}s"><b>{len(decades[k]):,}</b><span style="height:{max(3, round(112 * (len(decades[k]) / mx) ** .5))}px"></span>{k}s</a>' for k in sorted(decades))
+bars = ''.join(f'<a href="#d{k}" title="{len(decades[k]):,} film{'' if len(decades[k]) == 1 else 's'} in the {k}s"><b>{len(decades[k]):,}</b><span style="height:{max(3, round(112 * (len(decades[k]) / mx) ** .5))}px"></span><i>{k}s</i></a>' if k in decades else
+               # a decade with no dated film keeps its place: without it the 1960s stood next to the 1930s (27 Dec 2026)
+               f'<div title="No film in the {k}s"><b>0</b><i>{k}s</i></div>' for k in range(min(decades), max(decades) + 1, 10))
 # Non-Indigenous collaborators carry their label beside their name (John, 1 Dec 2026); the people shown is an Indigenous co-director's.
 def is_collab(x): return str(x.get('entity') or '').lower().startswith('collaborator')
 def who(f, r):

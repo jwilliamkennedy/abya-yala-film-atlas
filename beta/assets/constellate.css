@@ -1,7 +1,7 @@
 /* Constellate — one stylesheet (consolidated 2026-11-12).
    Sections keep their original order, so later sections still override earlier ones.
    Edit here; prefer changing a rule where it is defined over adding an override below it. */
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Canadian+Aboriginal:wght@400;600&family=Noto+Sans+Cherokee:wght@400;600&family=Noto+Sans+Osage&display=swap");
+@import url("fonts72.css?v=3-scripts");
 
 /* ================================================================
    Film images and cards

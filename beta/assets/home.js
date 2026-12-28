@@ -1011,11 +1011,11 @@ void main(){
   const a=browse?button('',()=>openGallery(p.id),'land-button'):link('',url('land',p.id));a.dataset.land=p.id;a.append(p.caption);p.el.replaceWith(a);p.el=a;
  }
  function addPhoto(p,f){
-  const src=imageFor(f);if(!src)return;
+  const media=imageFor(f),src=smallCopy(media||'');if(!src)return;
   let img=p.el.querySelector('img.preview');
   if(img&&img.getAttribute('src')===src)return;
   img?.remove();img=make('img');img.className='preview';img.alt='';img.draggable=false;
-  img.onerror=()=>{failed.add(src);img.remove();clearTimeout(photoTimer);photoTimer=setTimeout(layout,65)};
+  img.onerror=()=>{failed.add(media);img.remove();clearTimeout(photoTimer);photoTimer=setTimeout(layout,65)};
   img.onload=()=>img.classList.add('ready');img.src=src;p.el.append(img);
  }
  const hover=make('div');hover.className='hover';hover.hidden=true;map.append(hover);
@@ -1415,7 +1415,7 @@ void main(){
  function tally(){
   const n=store.current().items.filter(x=>byID.has(x.id)).length;
   const a=$('.bar nav a[href="?menu=collection"]');a.textContent=t('Connect');
-  if(n){const s=make('small',' ('+n+')');a.append(s)}
+  a.toggleAttribute('data-count',!!n);if(n){const s=make('small',' '+n);a.append(s);a.setAttribute('aria-label',t('Connect')+' ('+n+')')}else a.removeAttribute('aria-label');
   const phoneLink=$('#pages a.phone[href="?menu=collection"]');if(phoneLink)phoneLink.textContent=t('Connect')+(n?' ('+n+')':'');
  }
  function citation(){
@@ -1612,10 +1612,12 @@ void main(){
   const words=make('card-title',f.title);words.dataset.size=f.title.length>70?'s':f.title.length>32?'m':'l';
   card.append(make('card-mark',(f.title.match(/[\p{L}\p{N}]/u)||[f.title.slice(0,1)])[0]),words);return card;
  }
- function thumbnail(el,f){
-  const media=imageFor(f),alt=titleCard(f);
+ // The stills the Atlas keeps have a small copy (240 px, about a tenth of the weight). Small places use it (27 Dec 2026).
+ const smallCopy=src=>src.replace(/^assets\/film-images\//,'assets/film-thumbs/');
+ function thumbnail(el,f,small=false){
+  const media=small?smallCopy(imageFor(f)||''):imageFor(f),alt=titleCard(f);
   if(!media){el.append(alt);return}
-  const img=make('img');img.alt='';img.loading='lazy';img.src=media;img.onerror=()=>{failed.add(media);img.replaceWith(alt)};el.append(img);
+  const img=make('img');img.alt='';img.loading='lazy';img.src=media;img.onerror=()=>{failed.add(imageFor(f)||media);img.replaceWith(alt)};el.append(img);
  }
  $('.prev').onclick=()=>{readerWay=-1;select(selected-1,true);readerWay=1};$('.next').onclick=()=>select(selected+1,true);
  $('.play').onclick=()=>{playing=!playing;status();if(playing&&reading)room&&selected===films.length-1?roomNext():select(selected+1);else schedule()};
@@ -1634,6 +1636,8 @@ void main(){
   if(reading||cinema===on||on&&(!initial||mode||full||detail||narrow))return;
   const stage=$('.stage'),from=stage.getBoundingClientRect();
   cinema=on;cancelZoom();popup();resize();draw();
+  // The strip is three times as wide beside the large film: it takes the full stills then.
+  if(on)for(const img of all('.pstrip img')){const src=img.getAttribute('src');if(src?.startsWith('assets/film-thumbs/'))img.src=src.replace('film-thumbs','film-images')}
   if(on){const i=current();if(i){const n=i.f.title.length;$('h1').style.setProperty('--film',[84,60,40,32][n<12?0:n<20?1:n<34?2:3]+'px')}fitFilm()}
   if(!motion.matches){
    const to=stage.getBoundingClientRect(),ease={duration:520,easing:'cubic-bezier(.4,0,.2,1)'};
@@ -1669,7 +1673,8 @@ void main(){
     searchTab==='Filmmakers'?[...new Map(hits.filter(f=>!outside.has(f.record)).map(f=>[f.record,[f.maker,f.community||'',url('maker',f.record),f]])).values()]:
     [...matched].map(([id,items])=>[landName(id),nWorks(items)+' · '+t('Films'),url('land',id),best(items)]);
    const key=fold(input.value.trim());
-   rows.sort((a,b)=>Number(fold(b[0]).startsWith(key))-Number(fold(a[0]).startsWith(key))||a[0].localeCompare(b[0],undefined,{ignorePunctuation:true,sensitivity:'base'}));
+   const late=s=>/^[^\p{L}]*\p{L}/u.test(s)&&!/^[^\p{L}\p{N}]*\p{N}/u.test(s)?0:/\p{N}/u.test(s)?1:2;
+   rows.sort((a,b)=>Number(fold(b[0]).startsWith(key))-Number(fold(a[0]).startsWith(key))||(key?0:late(a[0])-late(b[0]))||a[0].localeCompare(b[0],undefined,{ignorePunctuation:true,sensitivity:'base'}));
    results.replaceChildren();total.textContent=rows.length?rows.length.toLocaleString()+' '+nouns[{Films:'film',Filmmakers:'filmmaker',Lands:'land'}[searchTab]][tongue()].split('|')[rows.length===1?0:1]:t('No matches');
    for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.tab===searchTab);
    let start=0;
@@ -2292,7 +2297,7 @@ void main(){
   }
   // Genre (John, 19 Dec 2026): the forms films are filed under, as one more group under the themes. A genre keeps the theme
   // already chosen, so "Land · Documentary" is two presses; films with no form recorded are in no genre.
-  {const forms=[...new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))].sort();
+  {const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();   // the form alone: a film's whole record is read when it is opened (27 Dec 2026)
    if(forms.length){
     const d=make('details');d.name='family';d.className='genre';d.append(make('summary',t('Genre')));
     for(const v of forms){
@@ -2472,7 +2477,7 @@ void main(){
  for(const [i,{f}] of featured.entries()){
   const b=button('',()=>select(i,true));b.setAttribute('aria-label',f.title);$('.ticks').append(b);
   // The programme: the same seven films as a strip of stills under the film.
-  const tile=button('',()=>select(i,true));tile.title=f.title;thumbnail(tile,f);tile.append(make('span',f.title));$('.pstrip').append(tile);
+  const tile=button('',()=>select(i,true));tile.title=f.title;thumbnail(tile,f,true);tile.append(make('span',f.title));$('.pstrip').append(tile);
  }
  window.addEventListener('keydown',keys,true);
  motion.addEventListener('change',()=>{if(motion.matches)stop()});

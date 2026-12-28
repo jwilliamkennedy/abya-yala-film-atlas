@@ -18,6 +18,7 @@ JS = '''() => { const r = s => { const e = document.querySelector(s); if (!e) re
            total: (()=>{ const l=document.querySelector('.atlas-ledger b'); if(l) return l.textContent.trim();
              const m=/([0-9,]+) films on the public map|of ([0-9,]+) films tagged/.exec(document.querySelector('p.who')?.textContent||''); return m?(m[1]||m[2]):''; })(),
            publicBar: document.documentElement.hasAttribute('data-masthead'),
+           mast: r('#atlas-rail.atlas-mast .mast-title'), mastMenu: r('#atlas-rail.atlas-mast summary'), mastWide: document.documentElement.scrollWidth - innerWidth,
            rail: r('#atlas-rail .rail-item[data-rail="map"]'),
            railItems: [...document.querySelectorAll('#atlas-rail .rail-item .full')].map(e => e.textContent.trim()).join('|') }; }'''
 
@@ -27,7 +28,7 @@ async def main(base, chrome=None):
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': chrome} if chrome else {}), args=['--no-sandbox'])
         for w, h in WIDTHS:
-            ref = None
+            ref = phone = None
             for page in PAGES:
                 ctx = await b.new_context(viewport={'width': w, 'height': h})
                 await ctx.route(lambda u: not u.startswith(base.split('/beta')[0]), lambda r: asyncio.ensure_future(r.abort()))
@@ -72,6 +73,19 @@ async def main(base, chrome=None):
                             problems.append(f'{w}px {page}: wrong Atlas destination for {query}')
                     if not got['publicBar'] or 'Atlas|Index|Watch|Connect|About' not in got['railItems']:
                         problems.append(f'{w}px {page}: missing desktop navigation')
+                if w < 901 and page != 'flat.html':
+                    # 27 Dec 2026: phones wear the Atlas's own bar on every page; the older header stays with the older map.
+                    if not got['publicBar'] or not got['mast'] or not got['mast'][0] or not got['mastMenu'] or not got['mastMenu'][0]:
+                        problems.append(f'{w}px {page}: phone bar missing'); continue
+                    if got['mastWide'] > 0:
+                        problems.append(f'{w}px {page}: the page is {got["mastWide"]}px wider than the phone')
+                    if phone is None:
+                        phone = (page, got); continue
+                    for k in ('mast', 'mastMenu'):
+                        a, c = phone[1][k], got[k]
+                        if abs(a[0] - c[0]) > TOLERANCE or abs(a[1] - c[1]) > TOLERANCE:
+                            problems.append(f'{w}px {page}: {k} at {c}, on {phone[0]} at {a}')
+                    continue
                 if ref is None:
                     ref = (page, got); continue
                 if w >= 901:

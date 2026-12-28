@@ -41,7 +41,7 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 
 # sets html[data-rail] before first paint, so pages do not jump when the rail takes the header's place
 # 17 Dec 2026: the pages wear the top bar from the first paint (no rail, no shift): the head sets the bar's state at once.
-RAIL_EARLY = '''<script id="rail-early">(function(){var d=document.documentElement;try{if(localStorage.getItem('atlas-reading-theme')==='night')d.setAttribute('data-reading-theme','night')}catch(e){}if(!matchMedia('(min-width:901px)').matches)return;d.setAttribute('data-rail','top');d.setAttribute('data-masthead','true')})()</script>'''
+RAIL_EARLY = '''<script id="rail-early">(function(){var d=document.documentElement;try{if(localStorage.getItem('atlas-reading-theme')==='night')d.setAttribute('data-reading-theme','night')}catch(e){}d.setAttribute('data-rail','top');d.setAttribute('data-masthead','true')})()</script>'''
 
 # The faces the bar and the titles use, fetched with the page rather than when first drawn, so nothing reflows.
 # 18 Dec 2026: the title face (Bodoni 400, "AtlasTitle") and each page's text faces were not in the list, so every
@@ -67,6 +67,17 @@ MOON = '<button class="mast-moon" type="button" aria-pressed="false" aria-label=
 PAGE_KEY = {'indexes.html': 'index', 'watch.html': 'watch', 'about.html': 'about', 'languages.html': 'languages', 'themes.html': 'themes',
             'timeline.html': 'timeline', 'screening.html': 'screening', 'resources.html': 'resources', 'data.html': 'data', 'corrections.html': 'correct'}
 
+SECTION = {'languages': 'index', 'themes': 'index', 'timeline': 'index', 'data': 'about', 'resources': 'about'}
+# 27 Dec 2026: the tabs above the title, written into the page so that nothing moves when the scripts run.
+TABS = {'About the atlas': [('About', 'about.html'), ('Data and CARE', 'data.html'), ('Resources', 'resources.html')],
+        'Index': [('Films', 'indexes.html#films'), ('Filmmakers', 'indexes.html#filmmakers'), ('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')]}
+def tabs(rel):
+    for label, items in TABS.items():
+        if any(h == rel for _, h in items):
+            return (f'<!--tabs--><nav class="{"about-tabs" if label != "Index" else "section-tabs"}" aria-label="{label}">'
+                    + ''.join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == rel else ""}>{t}</a>' for t, h in items) + '</nav><!--/tabs-->')
+    return ''
+
 def bar(depth, rel):
     """The top bar as assets/rail-20261121.js would build it (masthead()), written into the page so it is there at first paint."""
     up = '../' * depth
@@ -74,14 +85,19 @@ def bar(depth, rel):
     home = up or './'
     cur = 'map' if rel.startswith('maker/') else PAGE_KEY.get(rel, '')
     target = lambda h: (home if h.startswith('?') else up) + h
-    item = lambda k, t, h: f'<a class="rail-item" data-rail="{k}" href="{target(h)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}><span class="full">{t}</span></a>'
+    # A page inside a section marks the section too: Themes, Languages and Timeline are the Index's, Data and CARE and Resources are About's.
+    within = SECTION.get(cur)
+    mark = lambda k: ' aria-current="page"' if k == cur else ' aria-current="true"' if k == within else ''
+    item = lambda k, t, h, c='': f'<a class="rail-item{c}" data-rail="{"phone-" if c else ""}{k}" href="{target(h)}"{mark(k)}><span class="full">{t}</span></a>'
     return ('<!--mast--><nav id="atlas-rail" class="atlas-mast" aria-label="Atlas">'
             f'<a href="{up}./" class="mast-title">{MARK}<span>Indigenous Cinema <em>Atlas</em></span></a>'
             + ''.join(item(*x) for x in BAR_ITEMS)
             + f'<a href="{home}?menu=find" aria-label="Search" class="mast-search">{SEARCH_SVG}</a>'
             + '<label class="mast-language" data-static="1"><span>EN</span></label>' + MOON
             + '<details><summary aria-label="Menu"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></summary><div>'
-            + ''.join(item(*x) for x in MENU_ITEMS) + '</div></details></nav><!--/mast-->')
+            + ''.join(item(*x) for x in MENU_ITEMS)
+            # phones: the bar's five links head the menu (masthead.css puts them first)
+            + ''.join(item(*x, ' phone' + (' last' if x[0] == 'about' else '')) for x in BAR_ITEMS) + '</div></details></nav><!--/mast-->')
 
 JS = '''<script id="site-nav-js">document.addEventListener('click',function(e){document.querySelectorAll('details.more-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.more-menu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus();});});</script>'''
@@ -134,6 +150,10 @@ def main(root):
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
         new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)
         new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel)), new, count=1)
+        new = re.sub(r'<!--tabs-->.*?<!--/tabs-->', '', new, flags=re.S)
+        if tabs(str(rel)):
+            new = re.sub(r'<nav class="eyebrow pair".*?</nav>\n?', '', new, count=1, flags=re.S)
+            new = re.sub(r'(<main[^>]*>)', lambda m: m.group(1) + tabs(str(rel)), new, count=1)
         new = re.sub(r'<link rel="preload" href="(?:\.\./)*assets/fonts[^"/]*/[^"]*" as="font"[^>]*>', '', new)
         new = new.replace('</head>', fonts(rel).replace('{up}', up) + '</head>', 1)
         if new != t:
