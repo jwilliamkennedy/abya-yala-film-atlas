@@ -1,6 +1,6 @@
-# Measures the stills (size, lightness, colour) and reads the titles of the videos, for the Index's colour order and the check
-# that a watch link opens the film it is filed under. Reads the beta; writes tools/measure/data/ only. New addresses each month.
-name: Measure stills and video titles
+# Reads the titles of the videos the watch links open, to check that each opens the film it is filed under. Reads the beta;
+# writes tools/measure/data/ only. New addresses each month.
+name: Read video titles
 on:
   workflow_dispatch:
   schedule: [{cron: '23 9 3 * *'}]
@@ -13,12 +13,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests pillow
+      - run: pip install -q requests
       - run: python3 tools/measure/measure.py beta tools/measure/data
       - name: Save what was measured
         run: |
           git config user.name "Atlas images"; git config user.email github-actions@users.noreply.github.com
           git add tools/measure/data
           git diff --cached --quiet && { echo "No change."; exit 0; }
-          git commit -q -m "Measured stills and video titles"
+          git commit -q -m "Video titles read"
           for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done; exit 1
