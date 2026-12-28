@@ -23,10 +23,11 @@ async def check_phone(home, *, empty=False, editor=False):
         }""")
         root, menu, content, dock, clear = boxes
         assert root["bottom"] == height and content["top"] >= menu["bottom"], boxes
-        assert 0 <= clear["left"] < clear["right"] <= width and 0 <= clear["top"] < clear["bottom"] <= height, boxes
         if empty:
-            assert content["bottom"] == height and dock["bottom"] <= content["top"], boxes
+            # Nothing to clear or connect (27 Dec 2026): the dock waits, and the page has the whole height.
+            assert content["bottom"] == height and dock["height"] == 0, boxes
         else:
+            assert 0 <= clear["left"] < clear["right"] <= width and 0 <= clear["top"] < clear["bottom"] <= height, boxes
             assert content["bottom"] == dock["top"] and dock["bottom"] == height, boxes
             assert dock["height"] <= 80 and await home.locator(".pair-summary").is_visible()
         assert (await home.locator(".pair-editor").is_visible()) == editor
@@ -68,6 +69,9 @@ async def check_connect(home):
     assert await home.locator(".drawer form").count() == 0
     await ribbon.click()
     editor = home.locator(".pair-editor")
+    # Three films open on the triptych (27 Dec 2026); its last word is the last pair.
+    assert await editor.locator(".triptych .face").count() == 3 and await editor.locator(".seam").count() == 2
+    await editor.locator(".pair-tabs button").last.click()
     await check_phone(home, editor=True)
     await editor.locator("textarea").fill("Test connection")
     await editor.locator(".pair-back").click()

@@ -52,9 +52,9 @@ NS, NSI = 'fonts-noto-serif/noto-serif-latin-400-normal.woff2', 'fonts-noto-seri
 FONTS_BAR = ('fonts72/karla-latin-400-normal.woff2', 'fonts72/bodoni-moda-latin-500-normal.woff2', 'fonts72/bodoni-moda-latin-500-italic.woff2',
              'fonts72/bodoni-moda-latin-400-normal.woff2')
 FONTS_PAGE = {'about.html': (NS, K6, K5), 'watch.html': (NS, K6, K5), 'resources.html': (NS, K6), 'timeline.html': (NS,),
-              'themes.html': (NSI, K5, K6), 'languages.html': (NSI, K5, K6), 'data.html': (K7,), 'indexes.html': (K5,), 'maker': (NS, K6)}
+              'themes.html': (NSI, K5, K6), 'languages.html': (NSI, K5, K6), 'data.html': (K7,), 'indexes.html': (K5,), 'maker': (NS, K6), 'film': ()}
 def fonts(rel):
-    key = 'maker' if rel.parts[0] == 'maker' and rel.name != 'index.html' else str(rel)
+    key = 'film' if rel.parts[0] == 'film' else 'maker' if rel.parts[0] == 'maker' and rel.name != 'index.html' else home_of(str(rel))
     return ''.join(_font(f) for f in FONTS_BAR + FONTS_PAGE.get(key, ()))
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'
@@ -67,23 +67,39 @@ MOON = '<button class="mast-moon" type="button" aria-pressed="false" aria-label=
 PAGE_KEY = {'indexes.html': 'index', 'watch.html': 'watch', 'about.html': 'about', 'languages.html': 'languages', 'themes.html': 'themes',
             'timeline.html': 'timeline', 'screening.html': 'screening', 'resources.html': 'resources', 'data.html': 'data', 'corrections.html': 'correct'}
 
-SECTION = {'languages': 'index', 'themes': 'index', 'timeline': 'index', 'data': 'about', 'resources': 'about'}
+SECTION = {'film': 'index', 'languages': 'index', 'themes': 'index', 'timeline': 'index', 'data': 'about', 'resources': 'about'}
 # 27 Dec 2026: the tabs above the title, written into the page so that nothing moves when the scripts run.
 TABS = {'About the atlas': [('About', 'about.html'), ('Data and CARE', 'data.html'), ('Resources', 'resources.html')],
         'Index': [('Films', 'indexes.html#films'), ('Filmmakers', 'indexes.html#filmmakers'), ('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')]}
+def home_of(rel):
+    """themes/water.html belongs to themes.html; timeline/1990s.html to timeline.html."""
+    first = rel.split('/')[0]
+    if rel == 'maker/index.html': return 'indexes.html#filmmakers'   # the A–Z list is the Index's Filmmakers, as plain pages
+    return first + '.html' if '/' in rel and first in ('themes', 'timeline') else rel
 def tabs(rel):
+    up, rel = '../' * rel.count('/'), home_of(rel)
     for label, items in TABS.items():
         if any(h == rel for _, h in items):
             return (f'<!--tabs--><nav class="{"about-tabs" if label != "Index" else "section-tabs"}" aria-label="{label}">'
-                    + ''.join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == rel else ""}>{t}</a>' for t, h in items) + '</nav><!--/tabs-->')
+                    + ''.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == rel else ""}>{t}</a>' for t, h in items) + '</nav><!--/tabs-->')
     return ''
+
+# 27 Dec 2026: one quiet foot on every page. "Cite this page" copies the MLA line the filmmakers' pages use (assets/rail-20261121.js writes it);
+# the date is the catalogue's, from data/updated.js, so a rebuild does not touch two thousand pages to change a day.
+def foot(depth, rel):
+    up = '../' * depth
+    return ('<!--foot--><footer class="page-foot"><button type="button" data-cite-page>Cite this page</button>'
+            f'<a href="{up}map-sources.html">Map sources</a><a href="{up}data.html">Data and CARE</a><a href="{up}corrections.html">Suggest a correction</a>'
+            f'<span data-updated hidden></span></footer><script defer src="{up}data/updated.js"></script><!--/foot-->')
+# The next page is asked for when the pointer rests on its link. Browsers that do not know the rule pass over it.
+SPECULATE = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>'
 
 def bar(depth, rel):
     """The top bar as assets/rail-20261121.js would build it (masthead()), written into the page so it is there at first paint."""
     up = '../' * depth
     # Bare query strings reload the current catalogue page. Target the Atlas entry.
     home = up or './'
-    cur = 'map' if rel.startswith('maker/') else PAGE_KEY.get(rel, '')
+    cur = 'film' if rel.startswith('film/') else 'index' if rel.startswith('maker/') else PAGE_KEY.get(home_of(rel), '')
     target = lambda h: (home if h.startswith('?') else up) + h
     # A page inside a section marks the section too: Themes, Languages and Timeline are the Index's, Data and CARE and Resources are About's.
     within = SECTION.get(cur)
@@ -119,6 +135,8 @@ def main(root):
     V = {k: ver(k) for k in ('site-menu.css', 'site-menu.js', 'ui-20261109.css', 'ui-20261109.js', 'rail-20261121.css', 'rail-20261121.js')}
     # the interface words by their own hash, so a change of wording reaches every page (it was fixed at v=23)
     I18N = hashlib.sha1((root / 'i18n-20261107.js').read_bytes()).hexdigest()[:8]
+    m = re.search(r'"built":"([\d-]+)"', (root / 'data' / 'index-data.js').read_text(encoding='utf-8')[:400])
+    if m: (root / 'data' / 'updated.js').write_text("window.ATLAS_UPDATED='%s';dispatchEvent(new Event('atlas-updated'));\n" % m.group(1), encoding='utf-8')
     n = 0
     for f in root.rglob('*.html'):
         rel = f.relative_to(root)
@@ -150,6 +168,10 @@ def main(root):
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
         new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)
         new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel)), new, count=1)
+        new = re.sub(r'<!--foot-->.*?<!--/foot-->', '', new, flags=re.S)
+        i = new.rfind('</main>')
+        if i >= 0: new = new[:i + 7] + foot(depth, str(rel)) + new[i + 7:]
+        new = new.replace(SPECULATE, '').replace('</head>', SPECULATE + '</head>', 1)
         new = re.sub(r'<!--tabs-->.*?<!--/tabs-->', '', new, flags=re.S)
         if tabs(str(rel)):
             new = re.sub(r'<nav class="eyebrow pair".*?</nav>\n?', '', new, count=1, flags=re.S)

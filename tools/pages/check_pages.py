@@ -7,7 +7,7 @@ import sys, asyncio
 from playwright.async_api import async_playwright
 
 PAGES = ['flat.html', 'indexes.html', 'about.html', 'resources.html', 'watch.html', 'languages.html', 'themes.html', 'timeline.html', 'screening.html',
-         'data.html', 'corrections.html', 'maker/index.html', 'maker/DIR-0059.html']
+         'data.html', 'corrections.html', 'maker/index.html', 'maker/DIR-0059.html', 'film/FILM-0247.html']
 WIDTHS = [(1440, 900), (1000, 800), (390, 844)]
 TOLERANCE = 4  # px
 

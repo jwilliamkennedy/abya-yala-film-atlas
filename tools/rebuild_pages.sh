@@ -17,6 +17,7 @@ node tools/atlas/bake-land-points.cjs     # the globe's land points, with each l
 python3 tools/atlas/first_seen.py beta   # when each film first appeared: the map's New marks
 python3 tools/pages/dump.py "$3" "$PUB" ${4:-}
 python3 tools/pages/build.py "$PUB" beta "$BASE"
+python3 tools/pages/films.py "$PUB" beta "$BASE"   # a page for every film
 python3 tools/pages/extra.py "$PUB" beta
 python3 tools/pages/data.py "$PUB" beta "$BASE"
 cp tools/pages/templates/*.html beta/   # hand-written pages (Watch): edit them in tools/pages/templates
@@ -27,4 +28,6 @@ python3 tools/pages/counter_tag.py beta
 python3 tools/pages/nav.py beta
 python3 tools/atlas/public_file.py beta   # source quotes, check dates and matching notes leave the public file; the pages above were built from the full one
 python3 tools/atlas/split_file.py beta    # what a film shows once it is open goes to atlas-detail.js, asked for after the first view
+python3 tools/pages/early.py "$3" beta ${4:-}   # the week's first film for this week and the next seven, shown while the Atlas loads
+python3 tools/pages/stamp.py beta     # every page asks for each file by what is in it, so nobody keeps an old copy
 python3 tools/pages/check_pages.py "$(dirname "$3")/" ${4:-}   # stops if a page errors or the header moves

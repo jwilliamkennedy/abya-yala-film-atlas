@@ -134,7 +134,7 @@ with open(f'{BETA}/data/languages.csv', 'w', newline='', encoding='utf-8') as fh
     w = csv.DictWriter(fh, fieldnames=list(lang_rows[0].keys())); w.writeheader(); w.writerows(lang_rows)
 doc = {'title': 'Indigenous Cinema Atlas · film facets', 'generated': TODAY, 'license': 'See data.html', 'films_on_public_map': WORKS, 'film_entries': len(films), 'published_field_conflicts': facet_conflicts,
        'fields': {'language': 'Languages spoken in the film; label is the atlas form, as_credited is the wording of the credit; codes from Glottolog (glottocode) and ISO 639-3',
-                  'theme': 'Themes from the atlas vocabulary (31 tags in 5 families), tagged only from a published synopsis whose URL is kept',
+                  'theme': 'Themes from the atlas vocabulary (' + str(sum(map(len, T['families'].values()))) + ' tags in ' + str(len(T['families'])) + ' families), tagged only from a published synopsis whose URL is kept',
                   'form': 'Documentary, Fiction, Animation, Experimental, Hybrid or Music Video', 'length': 'Short, Mid-length, Feature or Series'},
        'vocabularies': {'themes': T['families'], 'forms': ['Documentary', 'Fiction', 'Animation', 'Experimental', 'Hybrid', 'Music Video'],
                         'lengths': ['Short', 'Mid-length', 'Feature', 'Series']},
@@ -153,20 +153,33 @@ shell = open(f'{BETA}/maker/index.html', encoding='utf-8').read()
 head, _rest = shell.split('<main>', 1)
 foot = '</main>' + _rest.split('</main>', 1)[1] if '</main>' in _rest else '</main></body></html>'
 def page(path, title, desc, body, head_extra=''):
+    up = '../' * path.count('/')
     h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} · Indigenous Cinema Atlas</title>', head, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc)}"', h)
-    h = h.replace('href="../', 'href="').replace('src="../', 'src="')
+    if not up: h = h.replace('href="../', 'href="').replace('src="../', 'src="')
+    h = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{esc(title)} · Indigenous Cinema Atlas"', h)
+    h = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{esc(desc)}"', h)
     h = h.replace('</head>', '<style>.facet-list{list-style:none;padding:0;margin:0}.facet-list>li{padding:14px 0;border-bottom:1px solid rgba(30,33,36,.14)}'
                   '.facet-list h2{font:400 22px/1.2 Georgia,serif;margin:0 0 4px}.facet-list .codes{font-size:13px;color:#5d6267}.facet-list ol{margin:8px 0 0;padding-left:18px;font-size:15px}'
                   '.facet-list ol li{margin:3px 0}.jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 6px;font-size:14px}.fam{margin-top:30px}</style>' + head_extra + '</head>')
-    open(f'{BETA}/{path}', 'w', encoding='utf-8').write(h + '<main>' + body + foot.replace('href="../', 'href="').replace('src="../', 'src="'))
+    open(f'{BETA}/{path}', 'w', encoding='utf-8').write(h + '<main>' + body + (foot if up else foot.replace('href="../', 'href="').replace('src="../', 'src="')))
+# each film's title leads to its own page, film/<id>.html (tools/pages/films.py; 27 Dec 2026)
+FILM_PAGE = works.film_pages(P)
 def film_li(fid, e):
     makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}">{esc(m["name"])}</a>' for m in e['makers'])
     return f'<li><cite>{esc(e["title"])}</cite>{" (" + str(e["year"]) + ")" if e["year"] else ""} · {makers}</li>'
 def facet_film(fid, e):
     """A film on the Themes and Languages pages: year column, then the title and the filmmakers."""
     makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}">{esc(m["name"])}</a>' for m in e['makers'])
-    return f'<li><span class="yr">{e["year"] or "—"}</span><span class="ti"><cite>{esc(e["title"])}</cite><span class="by">{makers}</span></span></li>'
+    return f'<li><span class="yr">{e["year"] or "—"}</span><span class="ti"><a class="film-link" href="film/{esc(FILM_PAGE.get(fid, fid))}.html"><cite>{esc(e["title"])}</cite></a><span class="by">{makers}</span></span></li>'
+def film_list(fl, at=''):
+    """The films in order of year; the first of each decade carries the address its column leads to."""
+    out, seen = '', set()
+    for fid, e in fl:
+        li, d = facet_film(fid, e), e['year'] and e['year'] // 10 * 10
+        if d and d not in seen: seen.add(d); li = li.replace('<li>', f'<li id="{at}{d}s" tabindex="-1">', 1)
+        out += li
+    return out
 def decades(fl, lo):
     """Films per decade, from the page's first decade to this one, and how many have no year."""
     c = collections.Counter(e['year'] // 10 * 10 for _, e in fl if e['year'])
@@ -177,21 +190,22 @@ def strip(counts):
     return '<span class="strip" aria-hidden="true">' + ''.join(f'<i style="--a:{0.2 + 0.8 * c / mx:.2f}"></i>' if c else '<i></i>' for c in counts) + '</span>'
 def strip_key(lo):
     return f'<p class="strip-key"><span class="strip" aria-hidden="true">{"".join("<i></i>" for _ in range(lo, int(TODAY[:3]) * 10 + 1, 10))}</span>Films by decade, {lo}s–{TODAY[:3]}0s</p>'
-def histogram(counts, undated, lo):
+def histogram(counts, undated, lo, at=''):
     """One entry's films by decade: a column per decade (height against its busiest), its count and the decade.
-    Shown from five dated films on; below that the list's year column says as much."""
+    Shown from five dated films on; below that the list's year column says as much. A column leads to the first film of its decade."""
     if sum(counts) < 5:
         return ''
     mx = max(counts) or 1
-    cols = ''.join(f'<span class="col"><span class="v">{c or ""}</span><span class="b" style="--h:{round(100 * c / mx)}"></span><span class="d">{lo + 10 * i}</span></span>' for i, c in enumerate(counts))
-    return f'<div class="decades" aria-hidden="true">{cols}</div>' + (f'<p class="undated">{undated} undated</p>' if undated else '')
+    col = lambda i, c: f'<span class="v">{c or ""}</span><span class="b" style="--h:{round(100 * c / mx)}"></span><span class="d">{lo + 10 * i}s</span>'
+    cols = ''.join(f'<a class="col" href="#{at}{lo + 10 * i}s" title="{c:,} film{"" if c == 1 else "s"} in the {lo + 10 * i}s">{col(i, c)}</a>' if c else f'<span class="col" aria-hidden="true">{col(i, c)}</span>' for i, c in enumerate(counts))
+    return f'<nav class="decades" aria-label="Films by decade">{cols}</nav>' + (f'<p class="undated">{undated} undated</p>' if undated else '')
 def facet_row(anchor, name, fl, lo):
     """An index entry: name, count and decade strip."""
     return f'<li><a href="#{anchor}"><span class="nm">{esc(name)}</span><span class="n">{len(fl)}</span>{strip(decades(fl, lo)[0])}</a></li>'
 # 18 Dec 2026: the page takes its one-entry-at-a-time state before first paint (it used to show every list, then jump when the
 # script arrived at the end of a long page), and the row of controls has its place in the page (FACET_BAR) so the index does not move.
 # If the script never arrives, the lists are shown again once the page has loaded.
-FACET_HEAD = ('<link rel="stylesheet" href="assets/facets-20261123.css?v=2">'
+FACET_HEAD = ('<link rel="stylesheet" href="assets/facets-20261123.css?v=4">'
               "<script>(function(){var d=document.documentElement;d.classList.add('facets-js');"
               "addEventListener('load',function(){if(!document.querySelector('.facet-bar .all'))d.classList.remove('facets-js')})})()</script>")
 FACET_JS = '<script defer src="assets/facets-20261123.js?v=2"></script>'
@@ -222,7 +236,7 @@ for l in order:
     if a.get('iso639_3'): codes.append(f'<a href="https://iso639-3.sil.org/code/{esc(a["iso639_3"])}" rel="noopener" title="International language code (ISO 639-3)">ISO code {esc(a["iso639_3"])}</a>')
     if a.get('match') == 'unresolved': codes.append(esc(a.get('note', 'variety not stated in the credit')))
     fl = sorted(by_lang[l], key=lambda x: (x[1]['year'] or 9999, x[1]['title'].lower()))
-    items.append((l, f'<li id="{esc(key(l).replace(" ", "-"))}"><h2>{esc(l)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""} · {" · ".join(codes)}</p>{histogram(*decades(fl, LANG_LO), LANG_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>'))
+    items.append((l, f'<li id="{esc(key(l).replace(" ", "-"))}"><h2>{esc(l)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""} · {" · ".join(codes)}</p>{histogram(*decades(fl, LANG_LO), LANG_LO, esc(key(l).replace(" ", "-")) + "-")}<ol class="films">{film_list(fl, esc(key(l).replace(" ", "-")) + "-")}</ol></li>'))
 n_lang_films = works_with('languages')
 ind = [l for l in order if A.get(l, {}).get('indigenous') == 'yes']
 page('languages.html', 'Languages', f'Films on the Indigenous Cinema Atlas by the languages spoken in them, with Glottolog and ISO 639-3 codes.',
@@ -243,23 +257,53 @@ by_theme = collections.defaultdict(list)
 for fid, e in films.items():
     for t in e['themes']: by_theme[t].append((fid, e))
 THEME_LO = min((e['year'] // 10 * 10 for v in by_theme.values() for _, e in v if e['year']), default=int(TODAY[:3]) * 10)
-secs = []
-for fam, tags in T['families'].items():
-    lis = []
-    for t in tags:
-        fl = sorted(by_theme.get(t, []), key=lambda x: (x[1]['year'] or 9999, x[1]['title'].lower()))
-        if not fl: continue
-        lis.append(f'<li id="{esc(key(t).replace(" ", "-"))}"><h2>{esc(t)}</h2><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""}</p>{histogram(*decades(fl, THEME_LO), THEME_LO)}<ol class="films">{"".join(facet_film(fid, e) for fid, e in fl)}</ol></li>')
-    secs.append(f'<section class="fam"><h2 style="font:400 28px/1.2 Georgia,serif">{esc(fam)}</h2><ul class="facet-list">{"".join(lis)}</ul></section>')
+slug = lambda t: key(t).replace(" ", "-")
 n_th = works_with('themes')
-page('themes.html', 'Themes', 'Films on the Indigenous Cinema Atlas by theme: 31 themes in five families, each tagged from a published synopsis.',
+# 27 Dec 2026: each theme has its own page, themes/<theme>.html. Themes held all 31 lists at once (1.6 MB, 52,700 elements) to show one.
+# themes.html is the index; an old address with a theme after the # is sent to that theme's page before anything is drawn.
+ALL = [(fam, t) for fam, tags in T['families'].items() for t in tags if by_theme.get(t)]
+def theme_menu(here):
+    cols = ''.join(f'<div><h3>{esc(fam)}</h3>' + ''.join(f'<a href="{esc(slug(t))}.html"{" aria-current=true" if t == here else ""}><span>{esc(t)}</span><span class="n">{len(by_theme[t])}</span></a>'
+                   for f, t in ALL if f == fam) + '</div>' for fam in T['families'])
+    i = [t for _, t in ALL].index(here)
+    step = lambda j, arrow, word: (f'<a class="step" href="{esc(slug(ALL[j][1]))}.html" title="{esc(ALL[j][1])}" aria-label="{word}: {esc(ALL[j][1])}">{arrow}</a>' if 0 <= j < len(ALL)
+                                   else f'<span class="step" aria-hidden="true">{arrow}</span>')
+    return (f'<div class="facet-bar own"><details class="facet-pick"><summary><span>{esc(here)}</span></summary><div>{cols}</div></details>'
+            f'{step(i - 1, "←", "Previous theme")}{step(i + 1, "→", "Next theme")}<a class="all" href="../themes.html">All themes</a></div>')
+OWN_CSS = '<link rel="stylesheet" href="../assets/facets-20261123.css?v=4">'
+PICK_JS = ("<script>document.addEventListener('click',function(e){var d=document.querySelector('.facet-pick');if(d.open&&!d.contains(e.target))d.open=false});"
+           "document.addEventListener('keydown',function(e){var d=document.querySelector('.facet-pick');if(e.key==='Escape'&&d.open){d.open=false;d.firstChild.focus()}})</script>")
+os.makedirs(f'{BETA}/themes', exist_ok=True)
+kept = set()
+for fam, t in ALL:
+    fl = sorted(by_theme[t], key=lambda x: (x[1]['year'] or 9999, x[1]['title'].lower()))
+    kept.add(slug(t) + '.html')
+    page(f'themes/{slug(t)}.html', t, f'{len(fl):,} films on the Indigenous Cinema Atlas under {t}, by year.',
+         theme_menu(t) + f'<article class="theme"><h1>{esc(t)}</h1><p class="codes">{len(fl):,} film{"s" if len(fl) != 1 else ""}</p>{histogram(*decades(fl, THEME_LO), THEME_LO)}'
+         f'<ol class="films">{film_list(fl).replace('href="maker/', 'href="../maker/').replace('href="film/', 'href="../film/')}</ol></article>' + PICK_JS, head_extra=OWN_CSS)
+# A theme's earlier names (beta/assets/theme-names.js): each keeps an address that leads to the theme as it is called now.
+NAMES = json.loads(re.search(r'ATLAS_THEME_NAMES=(\{.*?\});', open(f'{BETA}/assets/theme-names.js', encoding='utf-8').read(), re.S).group(1))
+OLD = {}
+for old, now in NAMES.items():
+    if now not in FAMILY: sys.exit(f'theme-names.js: “{old}” leads to “{now}”, which is not a theme')
+    if by_theme.get(now) and slug(old) + '.html' not in kept: OLD[slug(old)] = slug(now)
+for old, now in OLD.items():
+    kept.add(old + '.html')
+    t = next(t for _, t in ALL if slug(t) == now)
+    open(f'{BETA}/themes/{old}.html', 'w', encoding='utf-8').write(
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{esc(t)} · Indigenous Cinema Atlas</title>'
+        f'<link rel="canonical" href="{BASE}/themes/{now}.html"><meta http-equiv="refresh" content="0; url={now}.html">'
+        f'<script>location.replace("{now}.html"+location.hash)</script></head><body><p>This theme is now called <a href="{now}.html">{esc(t)}</a>.</p></body></html>\n')
+for old_page in os.listdir(f'{BETA}/themes'):
+    if old_page not in kept: os.remove(f'{BETA}/themes/{old_page}')
+page('themes.html', 'Themes', f'Films on the Indigenous Cinema Atlas by theme: {len(ALL)} themes in {len({f for f, _ in ALL})} families, each tagged from a published synopsis.',
      f'<h1>Themes</h1>'
      f'<p class="who">There are {n_th:,} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
-     # the index: the five families, each theme with its count and decade strip (facets-20261123.js turns it into one theme at a time)
-     + FACET_BAR + '<div class="facet-index" data-choose="Choose a theme" data-all="All themes" data-prev="Previous theme" data-next="Next theme">' + strip_key(THEME_LO) + ''.join(
-         f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(key(t).replace(" ", "-")), t, by_theme[t], THEME_LO) for t in tags if by_theme.get(t)) + '</ul></section>'
+     # the index: the five families, each theme with its count and decade strip
+     + '<div class="facet-index">' + strip_key(THEME_LO) + ''.join(
+         f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(slug(t)), t, by_theme[t], THEME_LO).replace('href="#' + esc(slug(t)) + '"', f'href="themes/{esc(slug(t))}.html"') for t in tags if by_theme.get(t)) + '</ul></section>'
          for fam, tags in T['families'].items()) + '</div>'
-     + ''.join(secs) + '<p class="who"><a href="data.html">About the data</a></p>'
-     + FACET_JS,
-     head_extra=FACET_HEAD)
+     + '<p class="who"><a href="data.html">About the data</a></p>',
+     head_extra='<link rel="stylesheet" href="assets/facets-20261123.css?v=4">'
+     + "<script>(function(){var h=decodeURIComponent(location.hash.slice(1));if(" + json.dumps(sorted([slug(t) for _, t in ALL] + list(OLD))) + ".indexOf(h)>=0)location.replace('themes/'+h+'.html')})()</script>")
 print(f'films {WORKS} (facet entries {len(films)}) | with language {n_lang_films} | Indigenous languages {len(ind)} | with themes {n_th} | facet rows {len(rows)} | languages not in authority: {[l for l in lang_count if l not in A]}')

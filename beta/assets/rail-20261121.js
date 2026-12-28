@@ -196,7 +196,40 @@ function unmount(){delete root.dataset.masthead;delete root.dataset.rail;restore
 /* The pages wear the bar at every width (27 Dec 2026); the older map and the entry area keep their own phone headers. */
 function refresh(){if(wide.matches||!onMap&&$('body>#atlas-rail .rail-item.phone'))mount();else unmount();}
 
+/* The foot of every page (27 Dec 2026): the MLA line copied, and the day the catalogue was last rebuilt. */
+function footer(){
+ const cites=document.querySelectorAll('[data-cite-page]'),when=$('[data-updated]');
+ /* 27 Dec 2026: a film's page writes its MLA line without the day it is read; it is added here, where the visitor's own date is known. */
+ for(const e of document.querySelectorAll('[data-accessed]')){const d=new Date();e.textContent=' Accessed '+d.getDate()+' '+['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][d.getMonth()]+' '+d.getFullYear()+'.';}
+ const T=k=>{try{return window.AtlasI18n&&AtlasI18n.t?AtlasI18n.t(k):k}catch(e){return k}};
+ for(const cite of cites)cite.addEventListener('click',async()=>{
+  const own=document.querySelector('.cite [id^="mla-"]');
+  const day=new Date(),month=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][day.getMonth()],read='Accessed '+day.getDate()+' '+month+' '+day.getFullYear()+'.';
+  /* one language open on Languages is what the reader sees, so it is what is cited; an address keeps only what chooses the page */
+  const one=root.classList.contains('facet-open')&&document.querySelector('.facet-list>li.on');
+  const h=one?one.querySelector('h2'):document.querySelector('main h1'),title=(h?h.textContent:document.title.split(' · ')[0]).trim().replace(/\s+/g,' '),mark=/[?!.]$/.test(title)?'':'.';
+  const url=(location.host+location.pathname+(/(indexes|watch)\.html$/.test(location.pathname)?location.search:'')+(one?'#'+one.id:'')).replace(/index\.html$/,''),work='Indigenous Cinema Atlas: Abya Yala and Turtle Island',rest=', created by John Kennedy Godoy, University of Colorado Boulder, 2026, '+url+'. '+read;
+  const text=own?own.textContent:'“'+title+mark+'” '+work+rest,html=own?own.innerHTML:'“'+title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+mark+'” <i>'+work+'</i>'+rest;
+  const said=()=>{const was=cite.textContent;cite.textContent=T('Copied');setTimeout(()=>{cite.textContent=was},1800)};
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);said()}
+  catch(e){try{await navigator.clipboard.writeText(text);said()}catch(e2){prompt(T('Cite this page'),text)}}
+ });
+ const date=()=>{if(!when||!window.ATLAS_UPDATED)return;const d=new Date(Math.min(new Date(ATLAS_UPDATED+'T12:00:00'),new Date()));when.textContent=T('Updated')+' '+d.toLocaleDateString(root.lang==='en'||!root.lang?'en-GB':root.lang,{day:'numeric',month:'long',year:'numeric'});when.hidden=false};
+ date();addEventListener('atlas-updated',date);new MutationObserver(date).observe(root,{attributes:true,attributeFilter:['lang']});
+}
+/* 27 Dec 2026: tabs that are wider than the phone scroll sideways; the chosen one is always in view. */
+function chosenTab(){
+ const row=$('main .section-tabs,main .about-tabs'),on=row&&$('[aria-current=page]',row);if(!on)return;
+ const see=()=>{if(row.scrollWidth>row.clientWidth+1)row.scrollLeft=on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2};
+ see();addEventListener('resize',see);if(document.fonts)document.fonts.ready.then(see);
+ new MutationObserver(()=>setTimeout(see,60)).observe(root,{attributes:true,attributeFilter:['lang']});
+}
+/* 27 Dec 2026: on paper every folded part is open; afterwards the page is as it was. */
+let unfolded=[];
+addEventListener('beforeprint',()=>{unfolded=[...document.querySelectorAll('main details:not([open]):not(.facet-pick)')];unfolded.forEach(d=>{d.open=true})});
+addEventListener('afterprint',()=>{unfolded.forEach(d=>{d.open=false});unfolded=[]});
 function start(){
+ if(!onMap){footer();chosenTab();}
  // The compact header has its own menu. Resolve its links from the script
  // location so nested filmmaker pages and GitHub project paths work too.
  if(!onMap){

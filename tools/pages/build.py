@@ -42,13 +42,49 @@ main.is-collaborator .who{border-left:4px solid #d9a25a;padding-left:10px}ul.dir
 @media (max-width:560px){ol.films li{grid-template-columns:88px 1fr}.thumb,.noimg{width:88px}}
 '''
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
-from schema import INTERNAL_WORDS_PAGE as INTERNAL  # noqa: E402
-def public_credit(c):
-    """what a visitor reads: the credit's role, plus a collaborator's name when the detail gives one; never the review wording"""
-    c = str(c or '')
-    if ' — ' not in c: return c
-    role, d = c.split(' — ', 1)
-    return role if INTERNAL.search(d) else role + (' ' + d if d.lower().startswith('with ') else ' · ' + d)
+from schema import INTERNAL_WORDS_PAGE as INTERNAL, search_key  # noqa: E402
+import works  # noqa: E402
+from works import public_credit  # noqa: E402
+FILM_PAGE = works.film_pages(data)   # each film has its own page, film/<id>.html (films.py)
+
+# 27 Dec 2026: what a filmmaker's page names can be pressed. A land opens on the Atlas, a theme or a language on its own page, a co-director on theirs.
+slug = lambda t: search_key(t).replace(' ', '-')
+def land_href(i): return f'../?land={quote(i)}'
+def lands_line(r):
+    out = []
+    for l in r.get('landRefs') or [{'name': n, 'id': ''} for n in r['lands']]:
+        name, kind = re.fullmatch(r'(.*?)( \((?:Land|People|Language)\))?', l['name'], re.S).groups()
+        out.append((f'<a href="{esc(land_href(l["id"]))}">{esc(name)}</a>' if l['id'] else esc(name)) + esc(kind or ''))
+    return ', '.join(out)
+def words(s): return {w for w in search_key(s).split() if len(w) > 3 and w not in ('nation', 'nations', 'first', 'people', 'peoples', 'land', 'language', 'tribe', 'indigenous', 'community', 'from', 'filmmaker', 'pueblo', 'pueblos', 'reserve', 'north', 'south', 'east', 'west', 'upper', 'river')}
+def people_html(r):
+    """The affiliation as recorded. With one land on the atlas the whole of it opens that land; with several, each people named opens the land that
+    carries its name, and a people none of them names stays plain (nothing is guessed)."""
+    refs = [l for l in r.get('landRefs') or [] if l['id']]
+    if not r['nation'] or not refs: return esc(r['nation'])
+    a = lambda i, t: f'<a href="{esc(land_href(i))}">{esc(t)}</a>'
+    if len({l['id'] for l in refs}) == 1: return a(refs[0]['id'], r['nation'])
+    out = []
+    for part in re.split(r'(\s*[;/,&]\s*|\s+and\s+|\s*[()]\s*)', r['nation']):
+        w = words(part)
+        hit = [l for l in refs if w & words(l['name'])]
+        hit.sort(key=lambda l: (-len(w & words(l['name'])), len(words(l['name']))))
+        out.append(a(hit[0]['id'], part) if hit else esc(part))
+    return ''.join(out)
+# Who else directed each film: the credits the Atlas itself counts as one film (tools/pages/works.py)
+WITH = {}
+for g in works.group_credits([(f, r) for r in data for f in r['films']]):
+    people = list({r['id']: r for _, r in g['credits']}.values())
+    for f, r in g['credits']: WITH[(r['id'], f['id'])] = [x for x in people if x['id'] != r['id']]
+def role_html(r, f):
+    """The credit, with each co-director's name leading to their page: the names the credit already carries where they stand, any others after it."""
+    role, more = esc(public_credit(f['credit'])), []
+    for x in WITH.get((r['id'], f['id']), []):
+        link = f'<a href="{esc(x["id"])}.html">{esc(x["name"])}</a>' + (f' <span class="ctag">{COLLAB}</span>' if is_collab(x) else '')
+        name = esc(x['name'])
+        if re.search(r'(?<![\w>])' + re.escape(name) + r'(?![\w<])', role): role = re.sub(r'(?<![\w>])' + re.escape(name) + r'(?![\w<])', lambda m: link, role, count=1)
+        else: more.append(link)
+    return ' · '.join(x for x in [role, f'<span>with</span> {", ".join(more)}' if more else ''] if x)
 
 def header(depth):
     up = '../' * depth
@@ -78,7 +114,7 @@ for r in data:
     films = sorted(r['films'], key=lambda f: (f['year'] or 9999, sortkey(f['title'])))
     nm = r['name']
     collab = is_collab(r)
-    who = ' · '.join(x for x in [('Works with ' + works_with(r)) if collab and works_with(r) else '' if collab else r['nation'], r['country']] if x)
+    who = ' · '.join(x for x in [esc('Works with ' + works_with(r)) if collab and works_with(r) else '' if collab else people_html(r), esc(r['country'])] if x)
     items = []
     for f in films:
         thumb = f['image'].replace('assets/film-images/', 'assets/film-thumbs/') if f['image'] else ''
@@ -86,8 +122,8 @@ for r in data:
             thumb = '../' + thumb  # these pages sit in maker/
         img = (f'<img class="thumb" src="{esc(thumb)}" alt="{esc(f["title"])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{{className:\'noimg\',textContent:\'{esc((sortkey(f["title"])[:1] or "#").upper())}\'}}))">'
                if f['image'] else f'<div class="noimg" aria-hidden="true">{esc((sortkey(f["title"])[:1] or "#").upper())}</div>')
-        if f['image'] and f['imagePage']:  # the image links to the page it comes from (its credit)
-            img = f'<a class="thumbln" href="{esc(f["imagePage"])}" target="_blank" rel="noopener" title="Image: {esc(urlparse(f["imagePage"]).netloc.replace("www.", ""))}">{img}</a>'
+        # 27 Dec 2026: the still opens the film. The page it comes from (its credit) is among the links beside it.
+        img = f'<a class="thumbln" href="../film/{esc(FILM_PAGE[f["id"]])}.html" aria-label="{esc(f["title"])}">{img}</a>'
         links, used = [], set()
         host = lambda u: urlparse(u).netloc.replace('www.', '')
         for w in f['watch'][:2]:
@@ -98,14 +134,14 @@ for r in data:
         links.append(f'<a href="../?maker={esc(r["id"])}&amp;film={esc(f["id"])}">On the map</a>')
         request_url = f'../corrections.html?about={quote(f["title"] + " — " + nm)}&maker={quote(r["id"])}&film={quote(f["id"])}&page={quote(BASE + "/maker/" + r["id"] + ".html#" + f["id"])}'
         links.append(f'<a href="{esc(request_url)}">Request a correction or withdrawal</a>')
-        links.append(f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{esc(f["year"] or "")}" data-maker="{esc(nm)}" data-page="{esc(r["id"])}.html#{esc(f["id"])}" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button>')
+        links.append(f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{esc(f["year"] or "")}" data-maker="{esc(nm)}" data-page="../film/{esc(FILM_PAGE[f["id"]])}.html" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button>')
         # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
-        langs = ', '.join(f['languageLabels']) if isinstance(f.get('languageLabels'), list) else (f['languages'] or '')
-        facts = ' · '.join(x for x in [f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else ''), f.get('length') or '', langs] if x)
-        role = public_credit(f['credit'])
-        themes = ''.join(f'<span>{esc(t)}</span>' for t in f.get('themes') or [])
-        items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft">{esc(f["title"])}{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
-                     f'<p class="fm">{esc(" · ".join(x for x in [role, facts] if x))}</p>{f"<p class=tags>{themes}</p>" if themes else ""}<p class="fl">{"".join(links)}</p></div></li>')
+        langs = ', '.join(f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' for l in f['languageLabels']) if isinstance(f.get('languageLabels'), list) else esc(f['languages'] or '')
+        facts = ' · '.join(x for x in [esc(f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')), esc(f.get('length') or ''), langs] if x)
+        role = role_html(r, f)
+        themes = ''.join(f'<a href="../themes/{esc(slug(t))}.html">{esc(t)}</a>' for t in f.get('themes') or [])
+        items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft"><a href="../film/{esc(FILM_PAGE[f["id"]])}.html">{esc(f["title"])}</a>{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
+                     f'<p class="fm">{" · ".join(x for x in [role, facts] if x)}</p>{f"<p class=themes>{themes}</p>" if themes else ""}</div><p class="fl">{"".join(links)}</p></li>')
     shown_quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
     srcs = ''.join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(urlparse(s["url"]).netloc.replace("www.",""))}</a>'
                    f'{" · " + esc(s["type"]) if s["type"] and not INTERNAL.search(s["type"]) and not re.search("credit", s["type"], re.I) else ""}'
@@ -122,9 +158,9 @@ for r in data:
     movies = [{'@context': 'https://schema.org', '@type': 'Movie', 'name': f['title'], 'dateCreated': str(f['year']) if f['year'] else None, 'director': {'@type': 'Person', 'name': nm}} for f in films]
     movies = [{k: v for k, v in m.items() if v} for m in movies]
     body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p>' + (f'<p class="collab">{COLLAB}</p>' if collab else '') + f'<h1>{esc(nm)}</h1>'
-            + (f'<p class="who">{esc(who)}</p>' if who else '')
+            + (f'<p class="who">{who}</p>' if who else '')
             + ('<p class="unverified">Ancestral affiliation unverified: the only sources describe ancestry in third-party words. Not shown on the map by default.</p>' if r.get('unverified') else '')
-            + (f'<p class="lands">Names on the atlas: {esc(", ".join(r["lands"]))}</p>' if r['lands'] else '')
+            + (f'<p class="lands"><span>Names on the atlas:</span> {lands_line(r)}</p>' if r['lands'] else '')
             + (f'<p class="aka">Also credited as {esc(", ".join(r["aliases"]))}</p>' if r['aliases'] else '')
             + f'<div class="actions"><a class="primary" href="../?maker={esc(r["id"])}">Open on the map</a><a href="{esc(correct)}">Suggest a correction</a></div>'
             + f'<h2>Films <small>{len(films)}</small></h2><ol class="films">{"".join(items)}</ol>'
