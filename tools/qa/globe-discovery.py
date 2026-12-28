@@ -50,6 +50,8 @@ async def check(browser,name,viewport):
         programme=await page.evaluate("AtlasDesktop.programme()")
         assert len(programme["films"])==7 and len({f["land"] for f in programme["films"]})==7,programme
         assert await home.locator("h1").inner_text()==programme["films"][0]["title"],programme
+        # Sources arrive with the second file (atlas-detail.js), after the first view: wait for the link, then read it (28 Dec 2026).
+        await home.locator(".source a[href]").first.wait_for(state="attached",timeout=30000)
         assert await home.locator(".source a").get_attribute("href")
         photo=await home.locator(".picture").bounding_box()
         disc=await home.locator(".sphere").bounding_box()
