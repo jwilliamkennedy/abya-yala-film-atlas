@@ -251,7 +251,7 @@ html[data-masthead] body>main :is(.frame,.q-pic,.card .pic,.tl-stills a,.thumb,.
    stays where it is from page to page. About's three pages keep their centred reading column. */
 html[data-masthead]{--edge:4.4444vw}
 @media(max-width:900px){html[data-masthead]{--edge:clamp(16px,4.6vw,24px)}}
-html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs),.is-collaborator){box-sizing:border-box;max-width:none!important;margin:0!important;padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.section-tabs),:has(>.about-tabs),:has(>.eyebrow),:has(>.crumb),:has(>.tabs),.is-collaborator){box-sizing:border-box;max-width:none!important;margin:0!important;padding-left:var(--edge)!important;padding-right:var(--edge)!important}
 html[data-masthead] body>main .ix{max-width:none;padding-left:var(--edge);padding-right:var(--edge)}
 html[data-masthead] body>main.w{--pad:var(--edge);max-width:none!important}
 html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) :is(.who,.cite,ul.src,.note,#list,#views){max-width:62rem}
@@ -308,10 +308,11 @@ html[data-masthead] main :is(.section-tabs,.about-tabs){flex-wrap:nowrap;gap:0 2
 html[data-masthead] main :is(.section-tabs,.about-tabs)::-webkit-scrollbar{display:none}
 html[data-masthead] main :is(.section-tabs,.about-tabs) a{flex:none;white-space:nowrap;font-size:15px}
 @media(max-width:480px){html[data-masthead] main .section-tabs{gap:0 clamp(7px,2.1vw,18px);margin-right:calc(-1*var(--edge))!important;padding-right:var(--edge)}html[data-masthead] main .section-tabs a{font-size:clamp(13px,3.6vw,15px)}}
-/* the reading column: About, Data and CARE, Resources, Suggest a correction, Map sources, at about 75 letters a line */
-html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.about-tabs),:has(>.eyebrow)){max-width:46rem!important;padding-left:24px;padding-right:24px}
-@media(min-width:901px){html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.about-tabs),:has(>.eyebrow)){margin-left:auto!important;margin-right:auto!important}}
-@media(max-width:900px){html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.about-tabs),:has(>.eyebrow)){padding-left:var(--edge)!important;padding-right:var(--edge)!important}}
+/* the reading column: About, Data and CARE, Resources, Suggest a correction, Map sources. Tabs, title and text begin at the page's one left edge,
+   under the wordmark, as on every other page; running text keeps about 75 letters a line */
+html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.about-tabs),:has(>.eyebrow))>*{max-width:43rem}
+html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.about-tabs),:has(>.eyebrow))>:is(h1,.about-tabs){max-width:none}
+html[data-masthead] body>main:has(>.section-tabs)>.lede{max-width:43rem}
 html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) :is(.who,.note,ul.src,.cite){max-width:37em}
 html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) .who{font-size:var(--t-text);line-height:1.55;margin:0}
 /* charts: the page's ink; a column leads to its decade */
@@ -413,7 +414,7 @@ html[data-masthead] main .mv{min-width:36px;min-height:36px;padding:0;font-size:
 html[data-masthead] main form{grid-template-columns:minmax(0,1fr)}html[data-masthead] main form :is(label,input,select,textarea){min-width:0;max-width:100%}
 html[data-masthead] main form :is(input,select,textarea){width:100%;background:transparent;border:1px solid var(--under)}
 /* the hand-written pages: plain rules in place of boxes, fields and buttons as on the Atlas */
-html[data-masthead] main:has(>:is(.about-tabs,.eyebrow)) .open{background:none;border:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;padding:14px 0}
+html[data-masthead] main:has(>:is(.about-tabs,.eyebrow)) .open{background:none;border:0;margin-top:0;border-bottom:1px solid var(--hair);border-radius:0;padding:14px 0}
 html[data-masthead] main:has(>:is(.about-tabs,.eyebrow)) :is(.contents a){font-size:var(--t-small)!important}
 html[data-masthead] main .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
 @media(max-width:600px){html[data-masthead] main .fl :is(a,button),html[data-masthead] main :is(.themes a){line-height:1.7}}

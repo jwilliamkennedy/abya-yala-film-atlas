@@ -225,6 +225,7 @@ html[data-row=back] #now .now-cap{width:min(100%,calc((100vh - 170px)*16/9));wid
 html[data-row=back] #now :is(#now-title,#now-title a,.by a){color:#f2e8cf!important}html[data-row=back] #now .by{color:#c9c2b0}
 html[data-row=back] #row-leave{display:block;position:fixed;right:16px;bottom:14px;min-height:40px;padding:0 6px;border:0;background:none;color:#a9a493;font:400 14px var(--sans);cursor:pointer}
 html[data-row=back] #row-leave:is(:hover,:focus-visible){color:#f2e8cf;text-decoration:underline;text-underline-offset:4px}
+#now-scr{display:none!important} /* the ribbon on the player saves the film; one Save for a film (28 Dec 2026) */
 </style><script defer src="assets/counter.js"></script>
 <style id="site-nav-css">
 /* the header sits exactly where the map's does: brand at left, the menu right after it, same sizes */
@@ -261,7 +262,7 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <div class="now-cap"><h2 id="now-title">&nbsp;</h2>
 <div class="now-row"><p class="by" id="now-by"></p><p class="by" id="now-ways"></p></div><p class="by" id="now-in"></p>
 <p class="by" id="now-from" hidden>Where you left off, <span id="now-at"></span> <button type="button" class="again" id="now-again">Start again</button></p>
-<div class="now-acts"><button type="button" class="btn" id="next">Play another</button><a class="btn" id="now-map" href="./">On the map</a><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">Save</button><button type="button" class="btn" id="now-share" title="Share this film">Share</button><button type="button" class="btn" id="row-on">Back row</button></div>
+<div class="now-acts"><button type="button" class="btn" id="next">Play another</button><a class="btn" id="now-map" href="./">On the globe</a><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">Save</button><button type="button" class="btn" id="now-share" title="Share this film">Share</button><button type="button" class="btn" id="row-on">Back row</button></div>
 <div class="steps" id="steps" hidden><button type="button" id="trail-back" hidden><span aria-hidden="true">←</span><span class="to"></span></button><button type="button" id="trail-fwd" hidden><span class="to"></span><span aria-hidden="true">→</span></button></div></div>
 <aside id="queue" aria-labelledby="queue-h"><div class="q-head"><h2 id="queue-h" tabindex="-1">Related films</h2><span id="list-n" hidden></span><button type="button" class="again" id="list-leave" hidden>Leave the list</button></div><ol id="queue-list"></ol></aside><button type="button" id="row-leave">Leave</button></section>
 <div class="tools" id="tools"><div class="tools-row">

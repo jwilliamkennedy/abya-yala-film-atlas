@@ -170,7 +170,7 @@ function renderQueue(f){const q=$('#queue'),back=inList(f.fid)||list.ids.length>
  ol.style.gridTemplateRows='';
  ol.innerHTML=items.map(g=>{const on=g.fid===f.fid,w=playable(g)?'':A.say(g.links[0]);return `<li class="q-item${on?' now':''}">`
   +`<button type="button" class="q-pic" data-play="${esc(g.fid)}" tabindex="-1" aria-hidden="true">${picture(g,false)}</button><div class="q-text"><p class="t"><a href="#${esc(g.fid)}" data-play="${esc(g.fid)}"${on?' aria-current="true"':''}>${esc(g.t)}</a>${g.y?`<small>${g.y}</small>`:''}</p>`
-  +`<p class="by">${namesHTML(g)}${back&&w?` · ${esc(w)}`:''}</p></div></li>`;}).join('');
+  +`<p class="by">${makersHTML(g)}${back&&w?` · ${esc(w)}`:''}</p></div></li>`;}).join('');
  watchImages(ol);if(back){const now=ol.querySelector('.now');if(now&&ol.scrollHeight>ol.clientHeight)ol.scrollTop=now.offsetTop-ol.offsetTop-76;}else requestAnimationFrame(fitQueue);}
 /* Back and Forward (19 Dec 2026): the films played in this tab, in order, so a viewer can return to one and come forward again.
    Kept for the tab only (sessionStorage); playing a new film from the middle drops the films that were ahead, as a browser does. */
@@ -196,7 +196,7 @@ for(const f of data){for(const t of new Set(f.th||[]))themeCount.set(t,(themeCou
 const sel=$('#theme'),knownThemes=new Set(Object.values(THEME_VOCAB).flat());
 {let h='';for(const [fam,ts] of Object.entries(THEME_VOCAB)){
   h+=`<optgroup label="${esc(fam)}"><option value="fam:${esc(fam)}">All in ${esc(fam)} (${famCount.get(fam)||0})</option>`
-   +ts.map(t=>`<option value="${esc(t)}">${esc(t)} (${themeCount.get(t)||0})</option>`).join('')+'</optgroup>';}
+   +ts.filter(t=>themeCount.get(t)).map(t=>`<option value="${esc(t)}">${esc(t)} (${themeCount.get(t)||0})</option>`).join('')+'</optgroup>';}
  sel.insertAdjacentHTML('beforeend',h);}
 // The view an address asks for: read on arrival, and again when the browser's Back returns to one.
 function readView(){const params=new URLSearchParams(location.search);state.theme=params.get('theme')||'';state.pick=null;state.view='browse';

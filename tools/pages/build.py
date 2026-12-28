@@ -122,26 +122,20 @@ for r in data:
             thumb = '../' + thumb  # these pages sit in maker/
         img = (f'<img class="thumb" src="{esc(thumb)}" alt="{esc(f["title"])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{{className:\'noimg\',textContent:\'{esc((sortkey(f["title"])[:1] or "#").upper())}\'}}))">'
                if f['image'] else f'<div class="noimg" aria-hidden="true">{esc((sortkey(f["title"])[:1] or "#").upper())}</div>')
-        # 27 Dec 2026: the still opens the film. The page it comes from (its credit) is among the links beside it.
+        # 27 Dec 2026: the still opens the film. The page it comes from (its credit) is on the film's page.
         img = f'<a class="thumbln" href="../film/{esc(FILM_PAGE[f["id"]])}.html" aria-label="{esc(f["title"])}">{img}</a>'
         links, used = [], set()
         host = lambda u: urlparse(u).netloc.replace('www.', '')
         for w in f['watch'][:2]:
             if w not in used: used.add(w); links.append(f'<a href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>')
-        same = f['image'] and f['imagePage'] and f['imagePage'] == f['source']
-        if f['source'] and f['source'] not in used: used.add(f['source']); links.append(f'<a href="{esc(f["source"])}" target="_blank" rel="noopener">{"Credit and image source" if same else "Credit source"} · {esc(host(f["source"]))} ↗</a>')
-        if f['image'] and f['imagePage'] and f['imagePage'] not in used: used.add(f['imagePage']); links.append(f'<a href="{esc(f["imagePage"])}" target="_blank" rel="noopener">Image · {esc(host(f["imagePage"]))} ↗</a>')
-        links.append(f'<a href="../?maker={esc(r["id"])}&amp;film={esc(f["id"])}">On the map</a>')
-        request_url = f'../corrections.html?about={quote(f["title"] + " — " + nm)}&maker={quote(r["id"])}&film={quote(f["id"])}&page={quote(BASE + "/maker/" + r["id"] + ".html#" + f["id"])}'
-        links.append(f'<a href="{esc(request_url)}">Request a correction or withdrawal</a>')
-        links.append(f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{esc(f["year"] or "")}" data-maker="{esc(nm)}" data-page="../film/{esc(FILM_PAGE[f["id"]])}.html" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button>')
+        # Only where to watch stands in the list (28 Dec 2026). The film's own page has its sources, the map, Save and the correction form.
         # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
         langs = ', '.join(f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' for l in f['languageLabels']) if isinstance(f.get('languageLabels'), list) else esc(f['languages'] or '')
         facts = ' · '.join(x for x in [esc(f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')), esc(f.get('length') or ''), langs] if x)
         role = role_html(r, f)
         themes = ''.join(f'<a href="../themes/{esc(slug(t))}.html">{esc(t)}</a>' for t in f.get('themes') or [])
         items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft"><a href="../film/{esc(FILM_PAGE[f["id"]])}.html">{esc(f["title"])}</a>{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
-                     f'<p class="fm">{" · ".join(x for x in [role, facts] if x)}</p>{f"<p class=themes>{themes}</p>" if themes else ""}</div><p class="fl">{"".join(links)}</p></li>')
+                     f'<p class="fm">{" · ".join(x for x in [role, facts] if x)}</p>{f"<p class=themes>{themes}</p>" if themes else ""}</div>{f'<p class="fl">{"".join(links)}</p>' if links else ""}</li>')
     shown_quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
     srcs = ''.join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(urlparse(s["url"]).netloc.replace("www.",""))}</a>'
                    f'{" · " + esc(s["type"]) if s["type"] and not INTERNAL.search(s["type"]) and not re.search("credit", s["type"], re.I) else ""}'
@@ -162,7 +156,7 @@ for r in data:
             + ('<p class="unverified">Ancestral affiliation unverified: the only sources describe ancestry in third-party words. Not shown on the map by default.</p>' if r.get('unverified') else '')
             + (f'<p class="lands"><span>Names on the atlas:</span> {lands_line(r)}</p>' if r['lands'] else '')
             + (f'<p class="aka">Also credited as {esc(", ".join(r["aliases"]))}</p>' if r['aliases'] else '')
-            + f'<div class="actions"><a class="primary" href="../?maker={esc(r["id"])}">Open on the map</a><a href="{esc(correct)}">Suggest a correction</a></div>'
+            + f'<div class="actions"><a class="primary" href="../?maker={esc(r["id"])}">On the globe</a><a href="{esc(correct)}">Suggest a correction</a></div>'
             + f'<h2>Films <small>{len(films)}</small></h2><ol class="films">{"".join(items)}</ol>'
             + (f'<h2>Sources</h2><ul class="src">{srcs}</ul>' if srcs else '')
             + f'<h2 id="cite">Cite this page</h2><div class="cite"><p><b>MLA</b><button type="button" data-copy="mla-{esc(r["id"])}">Copy</button></p><p id="mla-{esc(r["id"])}">{mla}</p>'

@@ -10,44 +10,38 @@ READY = """window.AtlasGlobe?.active && document.documentElement.dataset.globeEn
 && AtlasGlobe.discovery.publication==='ready' && AtlasGlobe.focus.settled"""
 STALE = "?constellate=1&globe=1&weave=61b22ae4-4801-4379-a456-62c23b984561#view=filmmakers&browse=1"
 
-async def check_phone(home, *, empty=False, editor=False):
-    """Keep the header and filmstrip in the viewport, even after rotation."""
+async def check_phone(home, *, editor=False):
+    """Nothing wider than the phone, and the page under the bar reaches the foot of the screen, even after rotation."""
     for width, height in ((320,568),(844,390),(390,844)):
         await home.page.set_viewport_size({"width":width,"height":height})
         await home.locator(".frame.narrow").wait_for(state="attached")
-        boxes = await home.evaluate("""host => {
-            const box = s => host.shadowRoot.querySelector(s).getBoundingClientRect().toJSON()
-            return [host.getBoundingClientRect().toJSON(),box('.bar .menu'),
-                    box(host.hasAttribute('connecting') ? '.pair-editor' : '.frame'),
-                    box('.program-dock'),box('.clear-program')]
+        root, menu, content, wide = await home.evaluate("""host => {
+            const el = s => host.shadowRoot.querySelector(s), box = s => el(s).getBoundingClientRect().toJSON()
+            const page = host.hasAttribute('connecting') ? '.pair-editor' : '.frame'
+            return [host.getBoundingClientRect().toJSON(),box('.bar .menu'),box(page),el(page).scrollWidth-el(page).clientWidth]
         }""")
-        root, menu, content, dock, clear = boxes
-        assert root["bottom"] == height and content["top"] >= menu["bottom"], boxes
-        if empty:
-            # Nothing to clear or connect (27 Dec 2026): the dock waits, and the page has the whole height.
-            assert content["bottom"] == height and dock["height"] == 0, boxes
-        else:
-            assert 0 <= clear["left"] < clear["right"] <= width and 0 <= clear["top"] < clear["bottom"] <= height, boxes
-            assert content["bottom"] == dock["top"] and dock["bottom"] == height, boxes
-            assert dock["height"] <= 80 and await home.locator(".pair-summary").is_visible()
+        assert root["bottom"] == height and content["top"] >= menu["bottom"] and content["bottom"] == height and wide <= 0, (root,menu,content,wide)
         assert (await home.locator(".pair-editor").is_visible()) == editor
     await home.page.set_viewport_size({"width":1440,"height":900})
     await home.locator(".frame.narrow").wait_for(state="detached")
 
 async def check_connect(home):
-    """Cover the same-land case, a second pin, and the always available Clear control."""
-    clear = home.locator(".clear-program")
-    assert await clear.is_visible() and await clear.is_disabled()
-    ribbon = home.locator(".pair-summary")
-    assert await ribbon.is_disabled()
-    await check_phone(home, empty=True)
+    """Draw, theme, stills against each other and notes (28 Dec 2026); the same-land case, a second pin, Clear and Undo."""
+    stills, notes, foot = home.locator(".still"), home.locator(".drawer .notes textarea"), home.locator(".connect-foot button")
+    names = lambda: home.locator(".still .face-title").all_inner_texts()
+    assert await stills.count() == 0 and await notes.count() == 0 and not await foot.filter(has_text="Clear").count()
+    assert not await home.locator(".filter").is_visible()   # the theme is chosen in one place
+    await check_phone(home)
     # Two distinct films at one pin still have a viewing order. The pins are the week's programme lands
     # (19 Dec 2026: the Programme changes each Monday), the first of them that holds two films or more.
     lands = [f["land"] for f in (await home.page.evaluate("AtlasDesktop.programme()"))["films"]]
     cards = home.locator(".land-film")
     first = None
     for land in lands:
-        await home.locator(f'.labels [data-land="{land}"] span').click()
+        name = home.locator(f'.labels [data-land="{land}"] span')
+        if not await name.count():
+            continue
+        await name.click()
         await cards.first.wait_for()
         if await cards.count() >= 2:
             first = land
@@ -55,47 +49,44 @@ async def check_connect(home):
     assert first, lands
     await cards.nth(0).click()
     await cards.nth(1).click()
-    await check_phone(home)
     paths = home.locator(".sequence-line")
     assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
-    await home.locator(f'.labels [data-land="{next(l for l in lands if l != first)}"] span').click()
+    other = [l for l in lands if l != first and await home.locator(f'.labels [data-land="{l}"] span').count()][0]
+    await home.locator(f'.labels [data-land="{other}"] span').click()
     await home.locator('.land-film[aria-pressed="false"]').first.click()
     assert await paths.count() == 2
-    await home.locator(".program-link").click()
-    await home.locator(".ways .theme-select").select_option(index=1)
-    assert 0 < await cards.count() <= 6
-    assert await home.locator(".tray").count() == 0
-    # The bookmark page must leave this gallery intact and keep its draft.
-    assert await home.locator(".drawer form").count() == 0
-    await ribbon.click()
+    await home.locator(".gallery-program").click()
+    assert await stills.count() == 3
+    await check_phone(home)
+    # A still changes places with the next by the arrow keys, and by being dragged onto it.
+    before = await names()
+    await home.locator(".still .face-art").first.focus()
+    await home.page.keyboard.press("ArrowRight")
+    assert await names() == [before[1],before[0],before[2]]
+    a, b = [await stills.nth(i).locator(".face-art").bounding_box() for i in (0,1)]
+    await home.page.mouse.move(a["x"]+a["width"]/2,a["y"]+a["height"]/2)
+    await home.page.mouse.down()
+    await home.page.mouse.move(b["x"]+b["width"]/2,b["y"]+b["height"]/2,steps=8)
+    await home.page.mouse.up()
+    assert await names() == before, (before, await names())
+    await notes.fill("Two rivers.\nWho speaks first?")
+    # Two at a time, large, with the same notes. (The end of a drag is not a press, for .3 s.)
+    await home.page.wait_for_timeout(400)
+    await home.locator(".still .face-art").first.click()
     editor = home.locator(".pair-editor")
-    # Three films open on the triptych (27 Dec 2026); its last word is the last pair.
-    assert await editor.locator(".triptych .face").count() == 3 and await editor.locator(".seam").count() == 2
-    await editor.locator(".pair-tabs button").last.click()
+    assert await editor.locator(".face").count() == 2
+    assert await editor.locator("textarea").input_value() == "Two rivers.\nWho speaks first?"
     await check_phone(home, editor=True)
-    await editor.locator("textarea").fill("Test connection")
     await editor.locator(".pair-back").click()
     await home.page.wait_for_url(BASE+"?menu=collection")
-    assert await cards.first.is_visible()
-    await ribbon.click()
-    assert await editor.locator("textarea").input_value() == "Test connection"
-    await editor.locator(".pair-actions button").click()
-    await home.page.wait_for_url(BASE+"?menu=collection")
-    assert await home.locator(".pair-summary.linked").count() == 1
-    await ribbon.click()
-    assert "Test connection" in await editor.locator(".pair-recorded").inner_text()
-    await editor.locator(".pair-back").click()
-    await home.page.wait_for_url(BASE+"?menu=collection")
-    await home.locator(".program-link").click()
-    await home.locator(".tie .remove").click()
-    await clear.click()
-    await home.locator(".clear-dialog button").first.click()
-    assert await paths.count() == 2
-    await clear.click()
-    await home.locator(".clear-dialog .filled").click()
-    assert await clear.is_disabled() and await paths.count() == 0
-    await home.locator(".undo-film").click()
-    assert await paths.count() == 2 and await home.locator(".program-tile").count() == 3
+    assert await notes.input_value() == "Two rivers.\nWho speaks first?"
+    await home.locator(".connect-ways .theme-select").select_option(index=1)
+    assert 0 < await cards.count() <= 6
+    await home.locator(".gallery-program").click()
+    await foot.filter(has_text="Clear").click()
+    assert await paths.count() == 0 and await stills.count() == 0
+    await foot.filter(has_text="Undo").click()
+    assert await paths.count() == 2 and await stills.count() == 3 and await notes.input_value() == "Two rivers.\nWho speaks first?"
     print("CONNECT_ROUTES", flush=True)
 
 async def main():

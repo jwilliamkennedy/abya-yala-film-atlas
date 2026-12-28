@@ -83,7 +83,7 @@ html[data-atlas-home=pending] body.atlas-page::before{top:var(--mast-size,72px)}
 <link rel="stylesheet" href="assets/site-menu.css?v=e647690e">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=b21399a5">
 <script>atlasLaterStyle('<link rel="stylesheet" href="assets/constellate.css?v=772d92a2">')</script>
-<link rel="stylesheet" href="assets/rail-20261121.css?v=f0f15d8a">
+<link rel="stylesheet" href="assets/rail-20261121.css?v=90eeb033">
 <script>atlasLaterStyle('<link rel="stylesheet" href="assets/globe.css?v=20d27066">')</script>
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
@@ -166,7 +166,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/counter.js"></script>
 <script defer src="assets/array.js?v=1d5550a9"></script>
 <script defer src="assets/globe-core.js?v=df4395dc"></script>
-<script defer src="assets/home.js?v=8df9e2e1"></script>
+<script defer src="assets/home.js?v=d743943b"></script>
 <script defer src="assets/globe.js?v=f393e99d"></script>
 <script defer src="assets/guide.js?v=a8da3bf6"></script>
 <script defer src="assets/opening.js?v=15e7fe4f"></script>
@@ -204,7 +204,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=5aa7fcaf">
+ <link rel="stylesheet" href="assets/home.css?v=1ff42f01">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
    <nav aria-label="Atlas">
@@ -239,24 +239,18 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
   </div>
   <button class="filter" aria-expanded="false" aria-controls="families">
    <svg viewBox="0 0 20 20"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2.3"/><circle cx="13" cy="14" r="2.3"/></svg>
-   <span data-text="All themes">All themes</span><svg viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg>
+   <span data-text="Themes and Genres">Themes and Genres</span><svg viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg>
   </button>
   <div id="families" class="popup" hidden></div>
   <a class="count" href="indexes.html#films"></a>
-  <div class="map-words"><button class="wall-open" hidden data-text="All films">All films</button><button class="years-open" aria-pressed="false" data-text="Years">Years</button></div>
+  <div class="map-words"><button class="wall-open" hidden data-text="All films">All films</button></div>
   <div class="controls">
    <button class="reset" data-text="Reset">Reset</button>
    <button class="minus" aria-label="Zoom out">−</button><button class="plus" aria-label="Zoom in">+</button>
    <button class="south" aria-pressed="false" aria-label="South at the top" title="South at the top"><svg viewBox="0 0 24 24"><path d="M8 19.2V4.8M4.9 7.9 8 4.8l3.1 3.1M16 4.8v14.4M12.9 16.1l3.1 3.1 3.1-3.1"/></svg></button>
    <button class="expand" aria-label="Full map" title="Full map"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
-   <button class="view-link" aria-label="Copy a link to this view" title="Copy a link to this view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L11.6 6.4M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6l1.6-1.6"/></svg></button>
    <button class="help" aria-expanded="false" aria-controls="how" aria-label="How the map works" title="How the map works">?</button>
   </div>
-  <section class="years" hidden>
-   <p class="year-now"><b></b><span class="year-count" role="status"></span></p>
-   <div class="year-bar"><button class="year-back"></button><input type="range" step="1"><button class="year-on"></button><button class="year-close">×</button></div>
-   <p class="year-note" data-text="Undated films are left out.">Undated films are left out.</p>
-  </section>
   <section class="wall" hidden tabindex="-1"></section>
   <div id="how" class="popup" hidden>
    <p data-text="Drag to turn the globe. Scroll or pinch to zoom.">Drag to turn the globe. Scroll or pinch to zoom.</p>

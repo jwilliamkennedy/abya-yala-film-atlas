@@ -26,7 +26,7 @@ const ui={
  Program:['Programa','Programa','Programme'],Globe:['Globo','Globo','Globe'],
  'Choose a name on the globe to add films.':['Elige un nombre en el globo para añadir películas.','Escolha um nome no globo para adicionar filmes.','Choisissez un nom sur le globe pour ajouter des films.'],
  'Could not create link':['No se pudo crear el enlace','Não foi possível criar o link','Impossible de créer le lien'],
- Genre:['Género','Gênero','Genre'],'All genres':['Todos los géneros','Todos os gêneros','Tous les genres'],
+ Genre:['Género','Gênero','Genre'],Earlier:['Anteriores','Anteriores','Précédents'],'Clear filters':['Quitar filtros','Limpar filtros','Effacer les filtres'],
  Asia:['Asia','Ásia','Asie'],Africa:['África','África','Afrique'],Australia:['Australia','Austrália','Australie'],Europe:['Europa','Europa','Europe'],
  'Under construction':['En construcción','Em construção','En construction'],
  Filters:['Filtros','Filtros','Filtres'],Form:['Forma','Forma','Forme'],Length:['Duración','Duração','Durée'],
@@ -51,7 +51,7 @@ const ui={
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
  'View index':['Ver índice','Ver índice','Voir l’index'],
  'Map sources':['Fuentes del mapa','Fontes do mapa','Sources de la carte'],Reset:['Restablecer','Redefinir','Réinitialiser'],
- 'All themes':['Todos los temas','Todos os temas','Tous les thèmes'],Source:['Fuente','Fonte','Source'],
+ 'Themes and Genres':['Temas y géneros','Temas e gêneros','Thèmes et genres'],Source:['Fuente','Fonte','Source'],
  Years:['Años','Anos','Années'],'All films':['Todas las películas','Todos os filmes','Tous les films'],
  'Undated films are left out.':['No se incluyen las películas sin fecha.','Os filmes sem data ficam de fora.','Les films sans date ne sont pas inclus.'],
  'Previous year':['Año anterior','Ano anterior','Année précédente'],'Next year':['Año siguiente','Ano seguinte','Année suivante'],
@@ -141,8 +141,7 @@ const nouns={filmmaker:['filmmaker|filmmakers','cineasta|cineastas','cineasta|ci
 const plural=(n,word)=>n+' '+nouns[word][tongue()].split('|')[n===1?0:1];
 const lines={
  crossed:[(l,f)=>`Your line crossed at least ${l} and ${f}.`,(l,f)=>`Tu línea cruzó al menos ${l} y ${f}.`,(l,f)=>`Sua linha cruzou pelo menos ${l} e ${f}.`,(l,f)=>`Votre ligne a croisé au moins ${l} et ${f}.`],
- addLine:[n=>n===1?'Add this film':`Add these ${n} films, connected in the order of your line`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas, conectadas en el orden de tu línea`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes, conectados na ordem da sua linha`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films, connectés dans l’ordre de votre ligne`],
- addAll:[n=>`Add all ${n} films, not connected`,n=>`Añadir las ${n} películas, sin conectar`,n=>`Adicionar todos os ${n} filmes, sem conectar`,n=>`Ajouter les ${n} films, sans les connecter`],
+ addLine:[n=>n===1?'Add this film':`Add these ${n} films, in the order of your line`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas, en el orden de tu línea`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes, na ordem da sua linha`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films, dans l’ordre de votre ligne`],
  add:[n=>n===1?'Add this film':`Add these ${n} films`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films`],
  added:[(f,n)=>`${f} added`,(f,n)=>`${f} añadida${n===1?'':'s'}`,(f,n)=>`${f} adicionado${n===1?'':'s'}`,(f,n)=>`${f} ajouté${n===1?'':'s'}`],
  apart:[n=>n===1?'One pair shares no theme and was left unconnected.':`${n} pairs share no theme and were left unconnected.`,n=>n===1?'Un par no comparte tema y quedó sin conectar.':`${n} pares no comparten tema y quedaron sin conectar.`,n=>n===1?'Um par não compartilha tema e ficou sem conexão.':`${n} pares não compartilham tema e ficaram sem conexão.`,n=>n===1?'Une paire ne partage aucun thème et n’a pas été connectée.':`${n} paires ne partagent aucun thème et n’ont pas été connectées.`],
@@ -630,7 +629,7 @@ void main(){
   ties.replaceChildren();add('trip-ahead',ahead);add('trip',done);
   if(selected){const a=trip[selected-1],b=trip[selected];add('trip',[a,d3.geoInterpolate(a,b)(part/2),part<1?d3.geoInterpolate(a,b)(part):b])}
  }
- function stopGlide(){if(glide){cancelAnimationFrame(glide);glide=null;frame.classList.remove('gliding')}}
+ function stopGlide(){if(glide){cancelAnimationFrame(glide);glide=null;frame.classList.remove('gliding');labels.classList.remove('moving')}}
  function glideTo(from,to){
   stopGlide();
   const a=[lon,lat],b=points.get(to);if(!b)return;
@@ -698,9 +697,9 @@ void main(){
  // Connect's tasks: each is a state of the one panel, and Escape steps back to its menu.
  // The reader (23 Dec 2026): a theme plays as silent stills, one from each land, in an order that travels.
  let reading=false,glide=null,trip=[];
- let seek='',task='',picked=[],batchTheme='',trail=null,crossed=[],roam=false,inking=null,playAt=0,playFilm=null,note='';
- // A programme someone sent, while it is being read; the question of an assignment link while it is being written.
- let shown=null,asking=null,dropping=null;
+ let task='',trail=null,crossed=[],inking=null,note='';
+ // Films and notes someone sent, while they are being read.
+ let shown=null;
  const pointers=new Map();
  const still=make('img');still.alt='';still.draggable=false;
  const current=()=>films[selected];
@@ -716,66 +715,17 @@ void main(){
   const ids=new Set(c.items.map(x=>x.id));
   return [...new Set([...(thread?.items||[]),...ids])].filter(id=>ids.has(id)).map(id=>byID.get(id)).filter(Boolean);
  }
- // The filmstrip and comparison stay available in every Connect view.
- const dock=make('section'),strip=make('div'),summary=make('button'),composer=make('section'),feedback=make('div');
- const programButton=button('',returnToProgram,'program-link');
- const clearButton=button('',askClear,'clear-program'),confirmClear=make('dialog');
- const question=make('p'),cancelClear=button('',()=>confirmClear.close()),yesClear=button('',clearProgram,'filled');
- const choices=make('div');
- question.id='clear-question';choices.className='ways';cancelClear.autofocus=true;
- confirmClear.className='clear-dialog';confirmClear.setAttribute('aria-labelledby',question.id);
- choices.append(cancelClear,yesClear);confirmClear.append(question,choices);root.append(confirmClear);
- function askClear(which){
-  dropping=which?.items?which:null;
-  question.textContent=t(dropping?'Remove this programme?':'Clear every film and connection?');
-  cancelClear.textContent=t('Cancel');yesClear.textContent=t(dropping?'Yes, remove':'Yes, clear');
-  confirmClear.showModal();
- }
- function clearProgram(){
-  confirmClear.close();
-  if(dropping){const id=dropping.id;dropping=null;store.drop(id);refresh();return}
-  const batch=picked;
-  undoable(t('Clear'),()=>{if(store.current().items.length)store.clear()},{batch});
-  task='';playFilm=null;primary='';picked=[];trail=null;crossed=[];roam=false;
-  seek='';editing=null;note='';clearTimeout(debounce);
-  refresh();undoButton.focus({preventScroll:true});announce(t('Cleared'),true);
- }
- const undoButton=button('',undoRemoval,'undo-film');
- const hint=make('small'),programInfo=make('div'),panelBar=make('div'),panelName=make('h1');
- let removal=null,editing=null,markCards=null,orderDrag=null;
- dock.className='program-dock';strip.className='program-strip';programInfo.className='program-info';
- summary.className='pair-summary';summary.type='button';summary.setAttribute('aria-expanded','false');
- composer.className='drawer pair-editor';panelBar.className='pair-head';feedback.className='program-feedback';
- feedback.setAttribute('role','status');
- dock.hidden=composer.hidden=true;
- const pageBack=button('',exitEditor,'pair-back'),pageBody=make('div');
- pageBody.className='pair-body';panelName.id='pair-title';panelName.tabIndex=-1;
- composer.setAttribute('aria-labelledby',panelName.id);
- const pageTabs=make('div');pageTabs.className='pair-tabs';
- panelBar.append(pageBack,panelName,pageTabs);pageBody.append(panelBar);composer.append(pageBody);
- const actions=make('div');actions.className='program-actions';actions.append(clearButton,undoButton);
- programInfo.append(programButton,hint,actions);
- dock.append(programInfo,strip,summary);root.append(dock,feedback);
+ // Two stills large, side by side, with the notes under them. The panel and the page of two write the same notes.
+ const composer=make('section'),feedback=make('div'),undoButton=button('',undoLast,'undo-film');
+ composer.className='drawer pair-editor';composer.hidden=true;feedback.className='program-feedback';feedback.setAttribute('role','status');root.append(feedback);
+ let removal=null,markCards=null,originPage='',pairAt=0;
  function announce(text,quiet=false){
   feedback.classList.toggle('quiet',quiet);feedback.textContent=text;
   clearTimeout(announce.timer);announce.timer=setTimeout(()=>feedback.textContent='',2400);
  }
- // The ribbon opens a page in the current document. Leave the map and
- // gallery mounted so browser Back returns to the exact place in the program.
- function ribbon(){
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  const path=document.createElementNS(svg.namespaceURI,'path');
-  svg.setAttribute('viewBox','0 0 24 28');svg.setAttribute('aria-hidden','true');
-  svg.setAttribute('class','bookmark-ribbon');
-  path.setAttribute('d','M4 3.5A1.5 1.5 0 0 1 5.5 2h13A1.5 1.5 0 0 1 20 3.5V25l-8-5.5L4 25Z');
-  svg.append(path);return svg;
- }
- let originPage='';
  function hideEditor(){
   if(composer.hidden)return;
-  composer.hidden=true;composer.remove();frame.inert=false;dockWords();
-  host.removeAttribute('connecting');summary.setAttribute('aria-expanded','false');
-  titleNow();
+  composer.hidden=true;composer.remove();frame.inert=false;host.removeAttribute('connecting');titleNow();
  }
  function exitEditor(){
   if(composer.hidden)return;
@@ -783,218 +733,52 @@ void main(){
   if(history.state?.connectionPage)history.back();
   else{
    const url=new URL(location.href);url.searchParams.delete('open');
-   history.replaceState(history.state,'',url);params.delete('open');
+   history.replaceState(history.state,'',url);params.delete('open');connections();
   }
-  if(!summary.disabled&&!onward)summary.focus({preventScroll:true});
  }
  function openEditor(push=false){
-  if(summary.disabled||!composer.hidden)return;
+  if(!composer.hidden)return;
   popup();preview(null);
   if(push){
    remember();originPage=location.href;
    const url=new URL(location.href);url.searchParams.set('open','connection');
    history.pushState({...history.state,connectionPage:true},'',url);
   }
-  frame.inert=true;host.setAttribute('connecting','');
-  root.append(composer);composer.hidden=false;
-  summary.setAttribute('aria-expanded','true');dockWords();
-  document.title=t('How they meet')+' · Indigenous Cinema Atlas';
-  composer.scrollTop=0;panelName.focus({preventScroll:true});
+  frame.inert=true;host.setAttribute('connecting','');root.append(composer);composer.hidden=false;paintPair();
+  document.title=t('Side by side')+' · Indigenous Cinema Atlas';
+  composer.scrollTop=0;composer.querySelector('.pair-back').focus({preventScroll:true});
  }
- summary.onclick=()=>composer.hidden?openEditor(true):exitEditor();
- // The first tap after a touch reorder can end without a browser-generated click.
- // Activate once on a stationary tap. Leave panning, zooming and keyboard clicks alone.
- let ribbonTouch=null;
- summary.ontouchstart=e=>{ribbonTouch=e.touches.length===1?e.touches[0]:null};
- summary.ontouchcancel=()=>{ribbonTouch=null};
- summary.addEventListener('touchend',e=>{
-  const start=ribbonTouch,end=e.changedTouches[0];ribbonTouch=null;
-  if(!start||!end||start.identifier!==end.identifier||e.touches.length||!e.cancelable||summary.disabled)return;
-  if(Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>8)return;
-  e.preventDefault();summary.click();
- },{passive:false});
+ // Leave the map and the panel mounted, so the browser's Back returns to the exact place.
  function followHistory(){
   if(originPage&&mode==='collection'){
-   if(location.href===originPage){
-    hideEditor();
-    if(!summary.disabled&&!onward)summary.focus({preventScroll:true});
-    onward=false;return;
-   }
+   if(location.href===originPage){hideEditor();connections();return}
    const url=new URL(originPage);url.searchParams.set('open','connection');
-   if(history.state?.connectionPage&&location.href===url.href&&!summary.disabled){
-    openEditor();return;
-   }
+   if(history.state?.connectionPage&&location.href===url.href&&gathered().length>1){openEditor();return}
   }
   route();
  }
- function returnToProgram(){
-  exitEditor();
-  if(full){cancelZoom();full=false;resize();draw()}
-  if(task)leave();
-  closeGallery();drawer.scrollTop=0;dockWords();
- }
  function closeGallery(){
   galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();drawer.hidden=false;
-  markGallery();
-  const heading=drawer.querySelector('h2')||drawer;
-  heading.tabIndex=-1;heading.focus({preventScroll:true});
+  markGallery();toHeading();
   if(narrow)frame.scrollTop=Math.max(0,mapH-40);
  }
- // The last change can be undone, whatever it was: a film added or taken out, a new order, a connection, a whole line of
- // films, Clear (27 Dec 2026). What Connect held before the change is kept whole, notes, order, pins and links included.
+ // The last change can be undone, whatever it was: what Connect held before it is kept whole.
  store.subscribe(()=>{removal=null;undoButton.hidden=true});
- const held0=()=>JSON.parse(JSON.stringify(store.current()));
- function undoable(words,change,more={}){
-  const before=held0(),draft=editing,was=removal,result=change();
-  removal=JSON.stringify([before.items,before.links,before.threads])===JSON.stringify([store.current().items,store.current().links,store.current().threads])&&!more.batch?.length?was:{before,draft,words,...more};
+ function undoable(words,change){
+  const before=JSON.parse(JSON.stringify(store.current())),was=removal,result=change(),same=c=>JSON.stringify([c.items,c.threads,c.note]);
+  removal=same(before)===same(store.current())?was:{before,words};
   return result;
  }
  function removeFilm(f){
-  undoable(t('Removed')+' · '+f.title,()=>store.remove(f.id),{film:f.id});note='';refresh();
-  announce(t('Removed')+' · '+f.title);
+  undoable(t('Removed')+' · '+f.title,()=>store.remove(f.id));note='';refresh();announce(t('Removed')+' · '+f.title);
  }
- function undoRemoval(){
+ function undoLast(){
   if(!removal)return;
-  const {before,draft,batch,words,film}=removal;
+  const {before,words}=removal;
   if(before.id===store.current().id){Object.assign(store.current(),before);store.save()}
-  if(batch?.length){picked=batch;task='theme'}
-  removal=null;editing=draft;note='';refresh();
-  const tile=film&&[...strip.children].find(el=>el.dataset.id===film);
-  if(tile)tile.querySelector('.reorder').focus({preventScroll:true});else if(programButton.disabled)toHeading();else programButton.focus({preventScroll:true});
-  announce(t('Undone')+' · '+words);
+  removal=null;note='';refresh();toHeading();announce(t('Undone')+' · '+words);
  }
- function moveFilm(id,target){
-  const thread=store.activeThread(),from=thread.items.indexOf(id),to=thread.items.indexOf(target);
-  if(from<0||to<0||from===to||!undoable(byID.get(id).title,()=>store.reorderThread(thread.id,from,to)))return;
-  refresh();
-  const tile=[...strip.children].find(el=>el.dataset.id===id);
-  tile?.querySelector('.reorder')?.focus({preventScroll:true});
-  tile?.scrollIntoView({block:'nearest',inline:'nearest'});
-  announce(byID.get(id).title+' · '+(to+1)+' '+t('of')+' '+thread.items.length);
- }
- function reorderControls(tile,grip,id){
-  grip.onkeydown=e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();e.stopPropagation();
-   moveFilm(id,(e.key==='ArrowLeft'?tile.previousElementSibling:tile.nextElementSibling)?.dataset.id);
-  };
-  grip.onpointerdown=e=>{
-   if(e.button!==0||orderDrag)return;
-   e.preventDefault();grip.setPointerCapture(e.pointerId);
-   // A swipe through a long program must never change its viewing order.
-   const swipe=e.pointerType==='touch';
-   const d=orderDrag={pointer:e.pointerId,start:e.clientX,offset:strip.scrollLeft,tile,swipe};
-   if(swipe)d.hold=setTimeout(()=>{
-    if(orderDrag!==d||d.browsing)return;
-    d.swipe=false;tile.classList.add('held');
-   },320);
-  };
-  grip.onpointermove=e=>{
-   const d=orderDrag;
-   if(!d||d.pointer!==e.pointerId||d.tile!==tile)return;
-   if(!d.active&&!d.browsing&&Math.abs(e.clientX-d.start)<5)return;
-   if(d.swipe){
-    clearTimeout(d.hold);d.browsing=true;
-    strip.scrollLeft=d.offset+d.start-e.clientX;return;
-   }
-   d.active=true;tile.classList.add('moving');
-   const rect=strip.getBoundingClientRect();
-   if(e.clientX<rect.left+22)strip.scrollLeft-=14;
-   if(e.clientX>rect.right-22)strip.scrollLeft+=14;
-   tile.style.transform='translateX('+(e.clientX-d.start+strip.scrollLeft-d.offset)+'px)';
-   let distance=Infinity,target=null;
-   for(const el of strip.children){
-    const dx=Math.abs(rect.left+el.offsetLeft-strip.scrollLeft+el.offsetWidth/2-e.clientX);
-    if(dx<distance){target=el;distance=dx}
-   }
-   d.target?.classList.remove('drop');d.target=target;
-   if(target!==tile)target?.classList.add('drop');
-  };
-  grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{
-   const d=orderDrag;
-   if(!d||d.pointer!==e.pointerId||d.tile!==tile)return;
-   if(d.active||d.browsing||tile.classList.contains('held'))dragEnd=performance.now();
-   clearTimeout(d.hold);orderDrag=null;tile.style.transform='';tile.classList.remove('moving','held');d.target?.classList.remove('drop');
-   if(e.type==='pointerup'&&d.active)moveFilm(id,d.target?.dataset.id);
-  };
- }
- function renderStrip(items,thread){
-  const changed=dock.hidden;
-  dock.hidden=false;host.setAttribute('program',items.length===0?'empty':items.length===1?'single':'multiple');
-  clearButton.textContent=t('Clear');clearButton.disabled=!store.current().items.length&&!picked.length;
-  dock.setAttribute('aria-label',t('Programme'));
-  programButton.textContent=t('Programme')+' ('+items.length+')';
-  hint.textContent=t(narrow?'Hold and drag to reorder':'Drag to reorder');hint.hidden=items.length<2||!!removal;
-  undoButton.hidden=!removal;undoButton.textContent='↶ '+t('Undo');
-  if(removal){undoButton.title=t('Undo')+' · '+removal.words;undoButton.setAttribute('aria-label',undoButton.title)}
-  panelName.textContent=t('How they meet');pageBack.textContent='← '+t('Back');
-  summary.disabled=items.length<2;
-  if(summary.disabled){
-   summary.classList.remove('linked');summary.replaceChildren(ribbon());
-   summary.title=t(items.length?'Add a second film.':'Add a film');
-   summary.setAttribute('aria-label',t('Say how they meet')+' · '+summary.title);
-  }
-  const previous=strip.scrollLeft,grew=items.length>strip.childElementCount;
-  const members=new Set(thread?.items);
-  orderDrag=null;strip.replaceChildren();
-  for(const [i,f] of items.entries()){
-   const tile=make('div'),grip=make('button'),art=make('span'),name=make('span',f.title);
-   tile.className='program-tile';tile.dataset.id=f.id;
-   art.className='tile-art';name.className='tile-title';grip.className='reorder';grip.type='button';
-   thumbnail(art,f);art.append(make('small',String(i+1)));
-   // A press shows the film in the panel and turns the globe to its land; a drag, or the arrow keys, moves it.
-   grip.title=f.title+' · '+f.maker;
-   grip.setAttribute('aria-label',(i+1)+' · '+grip.title);
-   grip.append(art,name);
-   if(items.length>1&&members.has(f.id)){reorderControls(tile,grip,f.id);grip.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');grip.setAttribute('aria-description',t('Arrow keys move it.'))}
-   grip.onclick=()=>{if(performance.now()-dragEnd>350)showTile(i)};
-   const remove=button('×',()=>removeFilm(f),'tile-remove');
-   remove.title=t('Remove')+' · '+f.title;remove.setAttribute('aria-label',remove.title);
-   tile.append(grip,remove);strip.append(tile);
-  }
-  if(!items.length)strip.append(make('span',t('Choose a name on the globe to add films.')));
-  dockWords();
-  strip.scrollLeft=grew?strip.scrollWidth:previous;
-  if(changed){resize();draw()}
- }
- function pairLinks(a,b){
-  return store.current().links.filter(edge=>
-   (edge.source===a&&edge.target===b)||(edge.source===b&&edge.target===a));
- }
- // The strip says in words what the two chosen films share, and names its button (25 Dec 2026).
- function displayPair(items,a,b){
-  const p=byID.get(a.value),q=byID.get(b.value),same=p===q,found=same?[]:reasons(p,q),joined=!same&&pairLinks(a.value,b.value).length>0;
-  const caption=make('span',same?t('Say how they meet'):say('pair',a.selectedIndex+1,b.selectedIndex+1,found.length>0));
-  const names=make('strong',same?t('Choose two different films.'):found.map(r=>r.name).join(' · ')||t(bridges(p,q,1).length?'A third film can join them.':'Say how they meet.'));
-  paintSummary(caption,names,joined,items[a.selectedIndex].title+' + '+items[b.selectedIndex].title);
- }
- function paintSummary(caption,names,joined,titles){
-  const action=make('span'),word=make('span');action.className='ribbon-action';word.className='ribbon-word';action.append(ribbon(),word);
-  summary.classList.toggle('linked',joined);
-  summary.replaceChildren(caption,names,action);summary.title=titles;dockWords();
- }
- // What the dock's own buttons do changes with what is open: each says so.
- let onward=false,dragEnd=-1e4;
- function dockWords(){
-  const word=summary.querySelector('.ribbon-word');
-  if(word){word.textContent=t(!composer.hidden?'Close':summary.classList.contains('linked')?'Connected':'Connect');summary.setAttribute('aria-label',[word.textContent,summary.title,summary.querySelector('strong')?.textContent].filter(Boolean).join(' · '))}
-  // At Connect's own panel there is nowhere to go back to, so the programme's name is a heading and not a button.
-  programButton.disabled=composer.hidden&&!gallery.isConnected&&!task&&!narrow;
-  programButton.title=programButton.disabled?'':t('Back to the programme');
- }
- function toHeading(){const h=drawer.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
- // A film pressed in the strip: its still, its filmmaker and what joins it, in the panel, with the globe on its land.
- function showTile(i){
-  if(!composer.hidden){
-   if(originPage&&history.state?.connectionPage){onward=true;exitEditor()}
-   else{hideEditor();const url=new URL(location.href);url.searchParams.delete('open');params.delete('open');history.replaceState({...history.state,connectionPage:false},'',url)}
-  }
-  if(full){cancelZoom();full=false;resize();draw()}
-  if(gallery.isConnected)closeGallery();
-  task='play';playAt=i;connections();layout();
-  toHeading();
-  if(narrow)frame.scrollTo({top:Math.max(0,mapH-90),behavior:motion.matches?'auto':'smooth'});
- }
+ function toHeading(){const h=[gallery,drawer].find(el=>el.isConnected&&!el.hidden)?.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
  const rank=f=>{const src=imageFor(f);return !src?0:/^https?:/i.test(src)?1:2};
  function themeMenu(value,change){
   const select=make('select');select.className='theme-select';
@@ -1019,8 +803,7 @@ void main(){
   const films=theme?(index.byTheme.get(theme)||[]).map(f=>byID.get(f.id)).filter(f=>f&&refs(f).length)
    :groups.get(id)||citedGroups.get(id);
   if(!films?.length)return;
-  if(task==='play')leave();
-  exitEditor();preview(null);popup();
+  preview(null);popup();
   if(full){cancelZoom();full=false;resize();draw()}
   galleryLand=id;markGallery();
   const works=new Map();
@@ -1032,10 +815,10 @@ void main(){
    if(rank(f)>rank(work.f))work.f=f;
   }
   const list=[...works.values()].sort((a,b)=>rank(b.f)-rank(a.f));
-  drawer.hidden=true;drawer.after(gallery);gallery.replaceChildren();gallery.scrollTop=0;dockWords();
+  drawer.hidden=true;drawer.after(gallery);gallery.replaceChildren();gallery.scrollTop=0;
   const header=make('div'),title=theme?themeMenu(theme,next=>openGallery('',next)):make('h2');
   header.className='gallery-head';
-  header.append(button('↑ '+t('Globe'),()=>{frame.scrollTop=0},'gallery-globe'),button('← '+t('Programme'),returnToProgram,'gallery-program'));
+  header.append(button('↑ '+t('Globe'),()=>{frame.scrollTop=0},'gallery-globe'),button('← '+t('Connect'),closeGallery,'gallery-program'));
   if(!theme){title.tabIndex=-1;name(title,landName(id))}
   gallery.setAttribute('aria-label',theme||landName(id));
   const grid=make('div'),count=make('p');
@@ -1072,8 +855,7 @@ void main(){
      const existing=selected.get(galleryKey(f));
      if(existing){removeFilm(existing);return}
      if(!undoable(t('Added')+' · '+f.title,()=>editor.globeCollect(f,id||refs(f)[0]?.id))){announce(t('Could not add'));return}
-     seek='';note='';clearTimeout(debounce);refresh();
-     announce(t('Added')+' · '+f.title,true);
+     note='';refresh();announce(t('Added')+' · '+f.title,true);
     }
     cards.set(card,mark);mark();grid.append(card);n++;
    }
@@ -1127,7 +909,7 @@ void main(){
   const img=make('img');img.alt='';img.src=src;
   img.onload=()=>{if(hover.contains(img))hover.hidden=false};
   img.onerror=()=>{failed.add(src);if(hover.contains(img))hover.hidden=true};
-  const x=el.offsetLeft,y=el.offsetTop;
+  const {x,y}=places.find(p=>p.el===el)||{};if(x==null)return;
   hover.style.left=Math.max(4,Math.min(cx*2-156,x-76))+'px';
   hover.style.top=(y>185?y-138:y+44)+'px';
   hover.replaceChildren(img,make('span',item.title));
@@ -1194,6 +976,23 @@ void main(){
   ties.replaceChildren(paths);
   paintTrail();
  }
+ // While the globe moves, the names on it travel with it. Nothing is measured, added or taken away between two frames; the names
+ // are put in order again when it comes to rest, or when it has turned far enough to need others (28 Dec 2026).
+ let riding=[],laidAt=null,typeSet=0;
+ const seat=(p,x,y)=>{p.x=x;p.y=y;p.el.style.translate=x+'px '+y+'px'};
+ function leaveName(el){
+  if(motion.matches||doc.dataset.atlasHome!=='ready'){el.remove();return}
+  el.classList.add('gone');setTimeout(()=>{if(el.classList.contains('gone')){el.classList.remove('gone');el.remove()}},200);
+ }
+ function follow(){
+  const rim=r>rest()*1.02?rest()-4:Infinity;
+  for(const p of riding){
+   const [x,y]=proj(p.coord),off=d3.geoDistance([lon,lat],p.coord)>1.5||Math.hypot(x-cx,y-cy)>rim;
+   if(off!==!!p.off){p.off=off;p.el.classList.toggle('off',off)}
+   if(!off)seat(p,x,y);
+  }
+ }
+ function lines(){if(mode==='collection')paintRoutes();else if(term&&!reading)paintWeb()}
  function layout(){
   if(tween)return;
   const chosen=map.contains(root.activeElement)&&root.activeElement.dataset.land;
@@ -1223,21 +1022,27 @@ void main(){
    if(x<7||x>2*cx-7||y<(narrow?7:47)||y>2*cy-7)continue;
    if(r>rest()*1.02&&Math.hypot(x-cx,y-cy)>rest()-12)continue;
    const active=p.id===primary,near=p.id===stepAt,mine=connected?citedGroups.get(p.id):null;
-   const f=active?(task==='play'&&playFilm?playFilm:current()?.f):mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
+   const f=active?current()?.f:mine?best(mine):(initial&&!connected&&p.feature)||best(fs);
    if(!f)continue;
    const media=connected&&!mine?'':imageFor(f);
    const lit=!active&&kin.has(p.id),priority=active||mine||near?0:lit?.5:initial&&!connected&&p.feature?1:media&&!media.startsWith('http')?2:media?3:4;
    list.push({p,x,y,active,near,f,media,priority,mine:!!mine,lit});
   }
+  // A name is measured once for each size of type, and all of them together: asking for one size at a time made the browser lay
+  // the page out again for every name, on every frame of a drag (28 Dec 2026).
+  const type=(narrow?'n':cinema?'c':'w')+typeSet,unmeasured=list.filter(v=>v.p.type!==type);
+  for(const {p} of unmeasured)if(!p.el.isConnected)labels.append(p.el);
+  for(const {p} of unmeasured){p.w=p.caption.offsetWidth;p.h=p.caption.offsetHeight;if(p.w)p.type=type}
   const crowd=connected&&citedGroups.size>12;
   const maxPhotos=narrow?(connected?6:Math.min(4,Math.floor(2*Math.min(rad,2.3)))):connected?(crowd?8:28):Math.min(full||year?14:8,Math.floor((full||year?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
-  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||!(narrow?l<178&&t<58:l<253&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<413&&b>cy*2-72));
-  if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority);
-  else list.sort((a,b)=>Number(b.active||b.near)-Number(a.active||a.near)||Number(b.lit)-Number(a.lit)||Number(!!b.p.feature)-Number(!!a.p.feature));
+  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||!(narrow?l<240&&t<58:l<253&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<413&&b>cy*2-72));
+  const held=(a,b)=>Number(!!b.p.shown)-Number(!!a.p.shown);   // a name already on the globe keeps its place before a new one
+  if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority||held(a,b));
+  else list.sort((a,b)=>Number(b.active||b.near)-Number(a.active||a.near)||Number(b.lit)-Number(a.lit)||Number(!!b.p.feature)-Number(!!a.p.feature)||held(a,b));
   const photoMode=zoomed||connected||!!term||full||!!searchText||!!year;
   for(const point of list){
    const {p,x,y,active,near,mine,lit}=point,feat=initial&&!connected&&!!p.feature;
@@ -1248,14 +1053,14 @@ void main(){
     if(pictured.has(media))media='';
    }
    if(kept.size>=(full?78:cinema?10:narrow?18:44)*Math.min(rad,2.3))break;
-   const large=active&&!!still.getAttribute('src');
-   const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos&&!yearQuick;
+   // On a phone the open film's still is right under the globe, so the globe carries only its pin and name (28 Dec 2026).
+   const echo=active&&narrow&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
+   const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
-   const el=p.el;if(!el.isConnected)labels.append(el);
-   const w=p.caption.offsetWidth,h=p.caption.offsetHeight;
+   const w=p.w,h=p.h+(lit?5:0);
    // At rest the seven films of the opening programme stand on their lands as small stills (19 Dec 2026).
    const resting=feat&&!photoMode&&!active&&!cinema;
-   let photo=!!(pin&&media&&!large&&(photoMode?count<maxPhotos:resting&&count<(narrow?3:6)));
+   let photo=!!(pin&&media&&!large&&!echo&&(photoMode?count<maxPhotos:resting&&count<(narrow?3:6)));
    const low=y+h+13>cy*2-4;
    const wide=large?(narrow?52:70):resting?(narrow?32:42):(narrow?40:56),ph=large?(narrow?58:79):resting?(narrow?36:47):(narrow?45:63);
    const above=y-ph-13>(narrow?6:46);
@@ -1277,26 +1082,30 @@ void main(){
    const node=p.el;
    if(!node.isConnected)labels.append(node);
    // A cited or chosen land's name looks for clear ground first, and takes its own place if there is none.
-   const options=lit?[[0,0],[0,22],[0,-22],[0,46],[0,-46],[84,12],[-84,12],[84,-14],[-84,-14],[0,68],[0,-68],[110,34],[-110,34],[110,-40],[-110,-40]]:important?[[0,0],[0,22],[0,-22],[0,46],[0,-46],[0,68],[0,-68],[84,12],[-84,12],[0,0]]:photo?[[0,0]]:[[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   const beside=w/2+12,mid=-h/2-7;   // to the right or left of its pin, as on a printed map
+   const options=lit?[[0,0],[0,20],[0,-20],[36,12],[-36,12],[36,-14],[-36,-14],[0,34],[0,-34]]:important?[[0,0],[beside,mid],[-beside,mid],[0,-h-14],[0,20],[36,12],[-36,12],[beside,14],[-beside,14],[beside,-h-14],[-beside,-h-14],[0,34],[0,0]]:photo?[[0,0]]:[...p.shown&&p.at?[p.at]:[],[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
    let placed=false;
    for(const [turn,[dx,dy]] of options.entries()){
     const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
     const ty=y+dy+(important||lit||photo?(low?-h-10:6):-h/2);
     const rect=[left,ty,left+w,ty+h+2];
-    const blocked=!fits(rect)||collides(rect)||(!photo&&Math.hypot(left+w/2-cx,ty-cy)>r-13);
+    const blocked=!fits(rect)||collides(rect)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
     if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
     if(photo){addPhoto(p,f);count++;node.querySelector('.preview')?.classList.toggle('rest',resting)}else node.querySelector('.preview')?.remove();
-    bounds.push(rect);kept.add(node);placed=true;
+    // A programme land with no clear ground for its name keeps its pin; the name is there on touch, focus and to a screen reader.
+    const mute=blocked&&!(active||near||mine);node.classList.toggle('mute',mute);
+    bounds.push(mute?[x-7,y-7,x+7,y+7]:rect);kept.add(node);placed=true;p.at=photo||important||lit?null:[dx,dy];
+    node.classList.remove('gone','off');node.classList.toggle('fresh',!p.shown);p.off=false;p.shown=true;
     node.classList.toggle('browsing',galleryLand===p.id);node.classList.toggle('in-program',mine);node.classList.toggle('kin',lit);
-    node.style.left=x+'px';node.style.top=y+'px';
+    seat(p,x,y);
     p.caption.style.left=left-x+'px';p.caption.style.top=ty-y+'px';
     const image=node.querySelector('img');
     if(image){image.style.top=top-y+'px';image.style.left=px-x-wide+'px'}
     node.title=photo?f.title+' · '+f.maker:p.title;
     break;
    }
-   if(!placed)node.remove();else if(node.tagName==='A')node.href=landURL(p.id);
+   if(placed&&node.tagName==='A')node.href=landURL(p.id);
   }
   // Asia, Africa, Australia and Europe are under construction (John, 19 Dec 2026): a quiet note on each, seen only when the
   // globe is turned to it and kept clear of the rim. Not a control, and no film or land hangs from it.
@@ -1305,15 +1114,19 @@ void main(){
    const [x,y]=proj(n.coord);
    if(x<70||x>2*cx-70||y<(narrow?40:80)||y>2*cy-40)continue;
    if(!n.el.isConnected)labels.append(n.el);
-   n.el.style.left=x+'px';n.el.style.top=y+'px';kept.add(n.el);
+   n.el.classList.remove('off');n.off=false;seat(n,x,y);kept.add(n.el);
   }
-  for(const node of [...labels.children])if(!kept.has(node))node.remove();
+  for(const p of places)if(p.shown&&!kept.has(p.el)){p.shown=false;p.at=null;leaveName(p.el)}
+  for(const node of [...labels.children])if(!kept.has(node)&&!node.classList.contains('gone'))node.remove();
+  riding=[...places.filter(p=>p.shown),...soon.filter(n=>kept.has(n.el))];laidAt=[lon,lat];
   // A name that had the keyboard's focus keeps it when its place on the globe is drawn again.
   if(chosen&&root.activeElement?.dataset?.land!==chosen){const p=places.find(p=>p.id===chosen);if(p?.el.isConnected)p.el.focus({preventScroll:true})}
   if(connected)return;
+  if(reading){ties.replaceChildren();paintTrip(1)}else paintWeb();
+ }
+ function paintWeb(){
   ties.replaceChildren();
-  if(reading)paintTrip(1);
-  else if(term&&!yearQuick){
+  if(term){
    const d=d3.geoPath(proj)({type:'MultiLineString',coordinates:themeWeb()});
    if(d){const web=document.createElementNS('http://www.w3.org/2000/svg','path');web.setAttribute('class','web');web.setAttribute('d',d);ties.append(web)}
   }
@@ -1326,13 +1139,23 @@ void main(){
  // Past this radius the whole map lies well inside the disc, and the sphere's
  // element (water, wash) is held to the map's box so that it stops growing.
  const deepAt=()=>Math.hypot(cx,cy)/.58;
+ let seatedAt=0;
  function placeSphere(){
-  const deep=r>deepAt();sphere.classList.toggle('deep',deep);
+  const deep=r>deepAt();sphere.classList.toggle('deep',deep);seatedAt=r;
   sphere.style.cssText=deep?'width:'+mapW+'px;height:'+mapH+'px;left:0;top:0':'width:'+2*r+'px;height:'+2*r+'px;left:'+(cx-r)+'px;top:'+(cy-r)+'px';
  }
- function land(fetch=false){
-  map.style.setProperty('--lens',Math.max(0,Math.min(1,(r/rest()-1)/.3)).toFixed(3));
-  const k=Math.max(1,Math.min(2,devicePixelRatio*scale));
+ const scaleSphere=()=>{const deep=r>deepAt();if(deep!==sphere.classList.contains('deep'))placeSphere();else if(!deep)sphere.style.transform=r===seatedAt?'':'scale('+r/seatedAt+')'};
+ // Where a computer cannot keep up at full sharpness, the moving globe is drawn a little coarser, and sharp again at rest.
+ let sharp=2,beat=0,slow=0;
+ function pace(time){
+  const gap=time-beat;beat=time;
+  if(gap>0&&gap<700){slow=slow*.8+gap*.2;if(slow>26&&sharp>1){sharp=sharp>1.5?1.5:1;slow=16}}
+ }
+ let lensAt='';
+ function land(fetch=false,moving=false){
+  const veil=Math.max(0,Math.min(1,(r/rest()-1)/.3)).toFixed(2);
+  if(veil!==lensAt)lens.style.setProperty('--lens',lensAt=veil);
+  const k=Math.max(1,Math.min(moving?sharp:2,devicePixelRatio*scale));
   if(!paintLand(mapW,mapH,cx,cy,r,lon,lat,k,fetch)){
    useSoftware();paintLand(mapW,mapH,cx,cy,r,lon,lat,k,true);
   }
@@ -1370,22 +1193,30 @@ void main(){
  const camera=()=>({center:[lon,lat],zoom:rad,south,projection:'globe',renderer:'atlas'});
  const remember=()=>history.replaceState({...history.state,camera:camera(),credit:current()?.f.id,search:searchText,tab:searchTab},'',location.href);
  function stop(){playing=false;clearTimeout(timer);status()}
+ // One frame of a turn.
+ function ride(time){
+  raf=0;pace(time);labels.classList.add('moving');labels.classList.toggle('held',!!drag);
+  aim().translate([cx,cy]).scale(r);land(false,true);
+  if(laidAt&&d3.geoDistance(laidAt,[lon,lat])>.42)layout();else{follow();lines()}
+ }
  function move(end=false){
-  cancelAnimationFrame(raf);clearTimeout(moveTimer);
-  raf=requestAnimationFrame(()=>draw(!end));
-  if(end)remember();else moveTimer=setTimeout(()=>move(true),135);
+  clearTimeout(moveTimer);
+  if(end){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;labels.classList.remove('moving');draw()});remember();return}
+  if(!raf)raf=requestAnimationFrame(ride);
+  // The full drawing waits for the hand to let go: names keep their places until then.
+  moveTimer=setTimeout(()=>drag?0:move(true),160);
  }
  // Group a stream of wheel/pinch events into one animation. Keep the
  // existing label placements until the final collision and thumbnail pass.
  const ties=$('.ties');
  function cancelZoom(){
   if(!tween)return;
-  cancelAnimationFrame(tween.frame);tween=null;
+  cancelAnimationFrame(tween.frame);tween=null;labels.classList.remove('moving');
   ties.style.transform='';ties.style.visibility='';
  }
  function zoomFrame(time){
   const z=tween,dt=Math.min(55,Math.max(1,time-z.time));
-  z.time=time;
+  z.time=time;pace(time);
   const remaining=Math.log(z.goal/rad);
   const done=motion.matches||Math.abs(remaining)<.003;
   rad=done?z.goal:rad*Math.exp(Math.max(-.085,Math.min(.085,remaining*(1-Math.exp(-dt/65)))));
@@ -1408,27 +1239,20 @@ void main(){
   if(mode==='collection')paintRoutes();
   else if(z.anchor)ties.style.visibility='hidden';
   else ties.style.transform='scale('+r/z.start+')';
-  const deep=r>deepAt();
-  if(deep!==sphere.classList.contains('deep')){placeSphere();z.base=r}
-  if(!deep)sphere.style.transform='scale('+r/z.base+')';
+  scaleSphere();
   // Start fetching as the target level comes into view, before the gesture ends.
   const level=Math.round(Math.log2(2*Math.PI*r*Math.max(1,Math.min(2,devicePixelRatio*scale))/256));
   const fetch=rad>1.06&&level!==z.requested;
   if(fetch)z.requested=level;
-  land(fetch);
-  for(const p of z.visible){
-   const [x,y]=proj(p.coord);
-   p.el.style.left=x+'px';p.el.style.top=y+'px';
-  }
+  land(fetch,true);follow();
   z.frame=requestAnimationFrame(zoomFrame);
  }
  function zoom(factor,x=cx,y=cy){
   if(!Number.isFinite(factor)||factor<=0||factor===1)return;
   if(glide&&!reading){stopGlide();draw()}
   if(!tween){
-   stop();cancelAnimationFrame(raf);clearTimeout(moveTimer);preview(null);
-   tween={goal:rad,start:r,base:parseFloat(sphere.style.width)/2,time:performance.now()-12,
-    visible:[...places,...soon].filter(p=>p.el.isConnected),frame:requestAnimationFrame(zoomFrame)};
+   stop();cancelAnimationFrame(raf);raf=0;clearTimeout(moveTimer);preview(null);labels.classList.add('moving');
+   tween={goal:rad,start:r,time:performance.now()-12,frame:requestAnimationFrame(zoomFrame)};
   }
   tween.goal=Math.max(.65,Math.min(24,tween.goal*factor));
   const d=Math.hypot(x-cx,y-cy),point=proj.invert([x,y]);
@@ -1485,12 +1309,12 @@ void main(){
    pointers.set(e.pointerId,xy(e));map.setPointerCapture(e.pointerId);pinch=gap();drag=null;dragged=true;return;
   }
   if(on){
-   if(labels.contains(on)&&!reading&&!cinema&&!pointers.size&&!(mode==='collection'&&task==='draw'&&!roam))held={id:e.pointerId,start:xy(e),lon,lat};
+   if(labels.contains(on)&&!reading&&!cinema&&!pointers.size&&!(mode==='collection'&&task==='draw'))held={id:e.pointerId,start:xy(e),lon,lat};
    return;
   }
   if(reading){leaveReader();return}
   if(cinema){setCinema(false);return}
-  if(mode==='collection'&&task==='draw'&&!roam){
+  if(mode==='collection'&&task==='draw'){
    const q=proj.invert(xy(e));if(!q||!Number.isFinite(q[0]))return;
    if(tween){cancelZoom();draw()}
    map.setPointerCapture(e.pointerId);inking=e.pointerId;trail=[q];paintTrail();return;
@@ -1516,13 +1340,13 @@ void main(){
   if(pointers.size===2){const next=gap();zoom(next/(pinch||next));pinch=next;return}
   if(!drag)return;
   const way=south?-1:1;
-  stop();lon=drag.lon-way*(x-drag.start[0])*65/r;lat=Math.max(-85,Math.min(85,drag.lat+way*(y-drag.start[1])*65/r));move();
+  if(playing)stop();lon=drag.lon-way*(x-drag.start[0])*65/r;lat=Math.max(-85,Math.min(85,drag.lat+way*(y-drag.start[1])*65/r));move();
  };
  map.onlostpointercapture=e=>{
   if(e.target!==map)return;
   if(inking===e.pointerId){inking=null;finishLine();return}
   if(!pointers.delete(e.pointerId))return;
-  drag=null;pinch=0;if(!tween)move(true);schedule();
+  drag=null;pinch=0;labels.classList.remove('held');if(!tween)move(true);schedule();
  };
  function schedule(){
   clearTimeout(timer);
@@ -1589,15 +1413,15 @@ void main(){
  function turnTo(point,zoomTo=rad){
   stopGlide();
   const from=[lon,lat],start=rad,way=d3.geoDistance(from,point);
-  const end=()=>{glide=null;frame.classList.remove('gliding');[lon,lat]=point;rad=zoomTo;draw();remember();refocus()};
+  const end=()=>{glide=null;frame.classList.remove('gliding');labels.classList.remove('moving');[lon,lat]=point;rad=zoomTo;draw();remember();refocus()};
   if(motion.matches||document.hidden||doc.dataset.atlasHome!=='ready'||way<.002&&Math.abs(zoomTo-start)<.01){end();return}
   const at=d3.geoInterpolate(from,point),span=Math.min(950,420+way*560),t0=performance.now();
-  preview(null);frame.classList.add('gliding');
+  preview(null);frame.classList.add('gliding');labels.classList.add('moving');
   const step=now=>{
    const u=Math.max(0,Math.min(1,(now-t0)/span)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
    if(u>=1){end();return}
-   [lon,lat]=at(e);rad=start*Math.pow(zoomTo/start,e);r=radius();placeSphere();
-   aim().translate([cx,cy]).scale(r);land(false);glide=requestAnimationFrame(step);
+   [lon,lat]=at(e);rad=start*Math.pow(zoomTo/start,e);r=radius();scaleSphere();pace(now);
+   aim().translate([cx,cy]).scale(r);land(false,true);follow();lines();glide=requestAnimationFrame(step);
   };
   glide=requestAnimationFrame(step);
  }
@@ -1738,7 +1562,7 @@ void main(){
  // The view's own name, and whatever else narrows it. Each narrowing can be taken off by itself.
  function viewNow(){
   const limits=filter.map(v=>({key:'themes',v,name:v,page:'themes/'+slug(v)+'.html'}));
-  for(const key of ['language','form','period','length','year']){const v=params.get(key);if(v)limits.push({key,v,name:key==='period'?v+'–'+(+v+19):key==='year'?yearLabel():v,page:key==='language'?'languages.html#'+slug(v):''})}
+  for(const key of ['language','form','period','length','year']){const v=params.get(key);if(v)limits.push({key,v,name:key==='period'?v+'–'+(+v+19):key==='year'?yearLabel:v,page:key==='language'?'languages.html#'+slug(v):''})}
   const id=params.get('maker'),land=landIn();
   if(id){if(land)limits.unshift({key:'land',v:land,name:landName(land)});return {kind:'maker',id,name:AtlasCatalogue.recordById(id)?.name||scope,page:makerPage(id),limits}}
   if(land)return {kind:'land',id:land,name:landName(land),page:landHref(land),limits};
@@ -1762,10 +1586,9 @@ void main(){
   const title=make('h2'),facts=make('p'),home=view.page||indexHref();title.className='view-name';facts.className='view-facts';
   const own=home?link('',home):make('span');name(own,view.name);title.append(own);
   const bits=[make('span',plural(nWorks(films),'film'))],to=(label,href)=>{const a=link(label,href);bits.push(a)};
-  if(view.kind==='maker')to(t('Filmmaker’s page'),view.page);
   if(view.kind==='land')bits.push(make('span',plural(new Set((groups.get(view.id)||[]).filter(f=>!outside.has(f.record)).map(f=>f.record)).size,'filmmaker')));
-  if(view.kind==='themes')to(t('Theme page'),view.page);
-  if(indexHref())to(t('View index'),indexHref());
+  // The heading opens this page already; a second word for it only where the heading goes elsewhere (28 Dec 2026).
+  if(indexHref()&&home!==indexHref())to(t('View index'),indexHref());
   if(view.kind==='land'){
    const from=safe(AtlasCatalogue.landById(view.id)?.groups?.[0]?.features?.[0]?.properties?.url);
    if(from){const s=make('span',t('Source')+': ');s.append(external(from.hostname.replace(/^www\./,''),from.href));bits.push(s)}
@@ -1913,61 +1736,14 @@ void main(){
   if(store.activeThread().items.includes(f.id)){navigate('?menu=collection');return}
   if(land?editor.globeCollect(f,land):store.add(f))citation();else $('.cite').textContent=t('Could not cite');
  };
- // ---- Years on the globe (27 Dec 2026). A slim slider along the foot of the map: the names and stills are those of films
- // from one year, or from five when that year has fewer than eight. Names follow the hand; stills and the film come at rest.
- let year=0,yearQuick=false,yearFrame=0,yearTimer=0,yearList=[],yearFrom=0,yearTo=0;
- let yearPool=new Map();
- const yearRange=$('.year-bar input'),yearStrip=$('.years');
- const yearLabel=()=>yearFrom===yearTo?String(year):yearFrom+'–'+yearTo;
- function setYear(y){
-  year=y;yearFrom=yearTo=y;yearList=yearPool.get(y)||[];
-  if(nWorks(yearList)<8){yearFrom=y-2;yearTo=y+2;yearList=[-2,-1,0,1,2].flatMap(n=>yearPool.get(y+n)||[])}
- }
- // Called by route() with the films left by the theme and the other filters; gives back those of the year in the address.
+ // A year in the address (?year=1994) shows that year's films, or five years when it has fewer than eight. Its slider on the globe
+ // went on 28 Dec 2026 (John: "years can go. too cluttered"); the Timeline holds the years.
+ let year=0,yearLabel='';
  function takeYear(pool){
-  clearTimeout(yearTimer);yearQuick=false;year=0;
-  if(!params.has('year'))return pool;
-  yearPool=new Map();
-  for(const f of pool)if(+f.year&&refs(f).length){if(!yearPool.has(+f.year))yearPool.set(+f.year,[]);yearPool.get(+f.year).push(f)}
-  const known=[...yearPool.keys()];if(!known.length)known.push(+params.get('year'));
-  yearRange.min=Math.min(...known);yearRange.max=Math.max(...known);
-  setYear(Math.max(+yearRange.min,Math.min(+yearRange.max,+params.get('year'))));params.set('year',year);
-  scope=yearLabel();return yearList;
- }
- function yearWords(){
-  const open=$('.years-open'),on=!!year&&!mode;
-  yearStrip.hidden=!on;frame.classList.toggle('yearly',on);open.setAttribute('aria-pressed',on);
-  yearStrip.setAttribute('aria-label',t('Years'));yearRange.setAttribute('aria-label',t('Years'));
-  for(const [cls,words] of [['.year-back','Previous year'],['.year-on','Next year'],['.year-close','Close']]){$(cls).title=t(words);$(cls).setAttribute('aria-label',t(words))}
-  $('.wall-open').hidden=!!mode||initial||reading||films.length<2;
-  if(!on)return;
-  const n=nWorks(yearList),count=n?plural(n,'film'):t('No films');
-  $('.year-now b').textContent=year;$('.year-count').textContent=(yearFrom===yearTo?'':yearLabel()+' · ')+count;
-  yearRange.value=year;yearRange.setAttribute('aria-valuetext',yearLabel()+', '+count);
-  yearRange.style.setProperty('--at',(year-yearRange.min)/Math.max(1,yearRange.max-yearRange.min));
-  $('.year-back').disabled=year<=+yearRange.min;$('.year-on').disabled=year>=+yearRange.max;
-  // The themes keep the year.
-  for(const a of all('#families a:not(.more-filters)')){const dest=new URL(a.href);dest.searchParams.set('year',year);a.href=dest.href}
- }
- function toYear(y){
-  y=Math.max(+yearRange.min,Math.min(+yearRange.max,y));if(!year||y===year)return;
-  stop();if(tween){cancelZoom();draw()}if(glide){stopGlide();draw()}
-  yearQuick=true;primary=stepAt='';setYear(y);groups=groupByLand(yearList);yearWords();
-  cancelAnimationFrame(yearFrame);yearFrame=requestAnimationFrame(()=>layout());
-  clearTimeout(yearTimer);yearTimer=setTimeout(restYear,260);
- }
- // The year has come to rest: its stills, its film beside the globe, and its address.
- function restYear(){
-  yearQuick=false;webKey=null;detail=false;
-  for(const k of ['land','film','maker','open'])params.delete(k);params.set('year',year);
-  const works=new Map();for(const i of yearList.map(f=>entry(f)).sort((a,b)=>Number(!!imageFor(b.f))-Number(!!imageFor(a.f))))if(!works.has(workOf(i.f)))works.set(workOf(i.f),i);
-  scope=yearLabel();films=[...works.values()];credits=yearList.map(f=>entry(f));
-  selected=films.length?inView():0;primary=current()?.land||'';
-  article.hidden=full||!films.length;drawer.hidden=!!films.length;
-  drawer.replaceChildren(...(films.length?[]:[make('h2',yearLabel()),make('p',t('No films'))]));
-  history.replaceState({...history.state,credit:null},'','?'+params);
-  if(films.length){paintStill(current());render()}else{serial++;still.remove();still.removeAttribute('src')}
-  yearWords();layout();titleNow();remember();
+  year=0;if(!params.has('year'))return pool;
+  year=+params.get('year');const near=n=>pool.filter(f=>+f.year&&refs(f).length&&Math.abs(f.year-year)<=n),list=near(0);
+  yearLabel=String(year);if(nWorks(list)>7){scope=yearLabel;return list}
+  scope=yearLabel=(year-2)+'–'+(year+2);return near(2);
  }
  // The first film with a still whose land is on the side of the Earth now showing: the globe is not turned to find one.
  function inView(){
@@ -1976,18 +1752,6 @@ void main(){
   for(const test of [i=>seen(i)&&own(i),i=>seen(i)&&imageFor(i.f),own])  {const n=films.findIndex(test);if(n>=0)return n}
   return 0;
  }
- function openYears(){
-  if(year){leaveYears();return}
-  const q=new URLSearchParams(params);for(const k of ['film','land','maker','open','period','wall','menu','q','by'])q.delete(k);
-  q.set('year',+current()?.f.year||2000);navigate(q,true);yearRange.focus({preventScroll:true});
- }
- function leaveYears(){
-  const q=new URLSearchParams(params);for(const k of ['year','film','wall','open'])q.delete(k);
-  navigate(q,true);$('.years-open').focus({preventScroll:true});
- }
- $('.years-open').onclick=openYears;$('.year-close').onclick=leaveYears;
- yearRange.oninput=()=>toYear(+yearRange.value);
- $('.year-back').onclick=()=>toYear(year-1);$('.year-on').onclick=()=>toYear(year+1);
  // ---- The wall: every film of the chosen land (or year, theme, filmmaker) as pictures, over the map. It opens only when asked.
  const wall=$('.wall'),wallPlace=new Map();
  const wallKey=()=>{const q=new URLSearchParams(params);for(const k of ['film','wall','open','map'])q.delete(k);return q.toString()};
@@ -2040,19 +1804,6 @@ void main(){
   const m=/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d+(?:\.\d+)?)(,s)?$/.exec(text||'');if(!m)return null;
   return {center:[((+m[1]+180)%360+360)%360-180,Math.max(-85,Math.min(85,+m[2]))],zoom:Math.max(.65,Math.min(24,+m[3])),south:!!m[4]};
  }
- $('.view-link').onclick=async()=>{
-  if(tween){rad=tween.goal;cancelZoom();draw()}
-  const q=new URLSearchParams(params),short=(n,d)=>String(+n.toFixed(d));
-  if(q.get('open')==='connection')q.delete('open');
-  const address=base.href+'?view='+short(((lon+180)%360+360)%360-180,2)+','+short(lat,2)+','+short(rad,2)+(south?',s':'')+(q.size?'&'+q:'');
-  try{await navigator.clipboard.writeText(address);announce('✓ '+t('Link copied'))}
-  catch{
-   // Where the browser refuses the clipboard, the address is shown, chosen and ready to copy by hand.
-   root.querySelector('.view-address')?.remove();
-   const box=make('input');box.className='view-address';box.readOnly=true;box.value=address;box.setAttribute('aria-label',t('Copy a link to this view'));
-   box.onblur=()=>box.remove();$('.controls').after(box);box.select();
-  }
- };
  // ---- The arrow keys go from land to land. The name reached takes the focus, so Enter opens it.
  let stepAt='';
  function refocus(){const p=stepAt&&places.find(p=>p.id===stepAt);if(p&&p.el.isConnected&&map.contains(root.activeElement||map))p.el.focus({preventScroll:true})}
@@ -2202,65 +1953,14 @@ void main(){
   }
   note=got?say('added',plural(got,'film'),got)+'.':'';
  }
- const refresh=pair=>{gatherCited();tally();connections(pair);markCards?.();layout()};
- const leave=()=>{task='';trail=null;crossed=[];roam=false;playFilm=null;primary='';connections();layout()};
- const head=(title,label,fn)=>{const top=make('div'),shut=button(label,fn,label==='×'?'close':'done');if(label==='×'){shut.title=t(task?'Back to the programme':'Close Connect');shut.setAttribute('aria-label',shut.title)}top.className='drawerTop';top.append(make('h2',title),shut);drawer.append(top)};
+ const gathered=()=>programItems(store.current(),store.activeThread());
+ const refresh=()=>{gatherCited();tally();connections();markCards?.();layout()};
+ const leave=()=>{task='';trail=null;crossed=[];primary='';connections();layout()};
+ const head=(title,label,fn)=>{const top=make('div'),shut=button(label,fn,label==='×'?'close':'done');if(label==='×'){shut.title=t(task?'Back':'Close Connect');shut.setAttribute('aria-label',shut.title)}top.className='drawerTop';top.append(make('h2',title),shut);drawer.append(top)};
  const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
  const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
  const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
- // Start a batch under one theme at a time.
- function themeRows(){
-  head(t('Choose by theme'),t('Done'),leave);
-  const choose=themeMenu(batchTheme,theme=>{batchTheme=theme;connections()});
-  drawer.append(choose);
-  const box=make('div'),have=new Set(store.current().items.map(x=>x.id));drawer.append(box);
-  const mark=f=>{for(const b of drawer.querySelectorAll('.strip button'))if(b.dataset.id===f.id)b.setAttribute('aria-pressed',picked.includes(f))};
-  const toggle=f=>{removal=null;undoButton.hidden=true;picked=picked.includes(f)?picked.filter(x=>x!==f):[...picked,f];mark(f);tray()};
-  const cite=join=>{
-   const had=store.current().items.length,was=store.current().links.length;let done=[];
-   undoable(plural(picked.length,'film'),()=>{done=picked.filter(f=>editor.globeCollect(f,refs(f)[0]?.id));
-   if(join)for(let i=1;i<done.length;i++){const s=shares(done[i-1],done[i]);if(s.length)editor.globeConnect(done[i-1].id,done[i].id,(t(s.length>1?'Shared themes':'Shared theme')+' · '+s.join(' · ')).slice(0,180))}},{batch:picked});
-   const ties=store.current().links.length-was,apart=join?done.length-1-ties:0;
-   const got=store.current().items.length-had;
-   note=say('added',plural(got,'film'),got)+(join?', '+plural(ties,'connection'):'')+'.'+(apart>0?' '+say('apart',apart):'');picked=[];task='';refresh();announce(note,true);
-  };
-  function tray(){
-   clearButton.disabled=!store.current().items.length&&!picked.length;
-   box.replaceChildren();
-   if(picked.length){const tr=make('div');tr.className='tray';for(const f of picked){const b=shot(button('',()=>toggle(f)),f);b.setAttribute('aria-label',t('Remove')+' · '+f.title);tr.append(b)}box.append(tr)}
-   const s=picked.length>1?data(picked[0]).meta.t.filter(v=>picked.every(f=>data(f).meta.t.includes(v))):[];
-   box.append(make('p',!picked.length?t('Press a film to choose it.'):picked.length===1?[picked[0].title,picked[0].maker,picked[0].year].filter(Boolean).join(' · '):s.length?say('share',picked.length,s.join(' · ')):say('noShare',picked.length)));
-   if(!picked.length)return;
-   const d=make('div');d.className='ways';
-   d.append(button(say('add',picked.length),()=>cite(false),'filled'));
-   if(picked.length>1)d.append(button(t('Add and connect in this order'),()=>cite(true)));
-   d.append(button(t('Cancel'),()=>{const old=picked;picked=[];old.forEach(mark);tray()}));box.append(d);
-  }
-  tray();
-  if(!batchTheme)return;
-  const theme=batchTheme;
-  const works=new Map();
-  for(const row of index.byTheme.get(theme)||[]){
-   const f=byID.get(row.id);if(!f||!refs(f).length)continue;
-   const key=galleryKey(f);
-   if(!works.has(key)||rank(f)>rank(works.get(key)))works.set(key,f);
-  }
-  const shown=[...works.values()].sort((a,b)=>rank(b)-rank(a));
-  const grid=make('div');grid.className='strip theme-grid';drawer.append(grid);
-  const more=button(t('More')+' ↓',append,'more');drawer.append(more);
-  let n=0;
-  function append(){
-   const start=n;
-   for(const f of shown.slice(start,start+6)){
-    const b=shot(button('',()=>toggle(f)),f);b.dataset.id=f.id;b.classList.toggle('have',have.has(f.id));
-    b.setAttribute('aria-label',f.title+' · '+f.maker);b.setAttribute('aria-pressed',picked.includes(f));
-    b.append(make('span',f.title));grid.append(b);n++;
-   }
-   more.hidden=n>=shown.length;
-   if(start)grid.children[start]?.focus({preventScroll:true});
-  }
-  append();
- }
+
  // Draw: a line across the globe gathers the lands it crosses, in the line's order.
  function paintTrail(){
   const ties=$('.ties');ties.querySelector('.trail')?.remove();
@@ -2284,28 +1984,13 @@ void main(){
    }
    if(near<=16)hits.push({id:p.id,along,at:0,out:false,films:[...fs].sort((a,b)=>Number(!!imageFor(b))-Number(!!imageFor(a)))});
   }
-  crossed=hits.sort((a,b)=>a.along-b.along).slice(0,120);empty=noFilm(pts);task='result';connections();layout();
- }
- // The lands of the Atlas's own list that have a place and no film placed on them yet, in the line's order. Only names the
- // Atlas supplies itself: the many other names in the shapes file have not been checked and are never shown.
- let empty=[],bare=null;
- function noFilm(pts){
-  bare??=[...AtlasCatalogue.lands].filter(l=>l.supplied&&!points.has(l.id)&&!index.byLand?.get?.(l.id)?.length).flatMap(l=>{const box=l.groups[0]?.features[0]?.bounds;return box?[{name:l.name,at:[(box[0][0]+box[1][0])/2,(box[0][1]+box[1][1])/2]}]:[]});
-  return bare.filter(p=>d3.geoDistance([lon,lat],p.at)<Math.PI/2).flatMap(p=>{
-   const [x,y]=proj(p.at);let near=1e9,along=0,run=0;
-   for(let i=1;i<pts.length;i++){
-    const [ax,ay]=pts[i-1],dx=pts[i][0]-ax,dy=pts[i][1]-ay,len=Math.hypot(dx,dy)||1e-6,u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(len*len))),d=Math.hypot(x-ax-u*dx,y-ay-u*dy);
-    if(d<near){near=d;along=run+u*len}
-    run+=len;
-   }
-   return near<=16?[{name:p.name,along}]:[];
-  }).sort((a,b)=>a.along-b.along);
+  crossed=hits.sort((a,b)=>a.along-b.along).slice(0,120);task='result';connections();layout();
  }
  // The same line without a pointer: from one land to another, by name.
  function lineByName(){
-  const box=make('div'),lands=places.filter(p=>groups.get(p.id)?.length).sort((a,b)=>a.title.localeCompare(b.title,undefined,{ignorePunctuation:true,sensitivity:'base'}));
+  const box=make('details'),lands=places.filter(p=>groups.get(p.id)?.length).sort((a,b)=>a.title.localeCompare(b.title,undefined,{ignorePunctuation:true,sensitivity:'base'}));
   const pick=word=>{const l=make('label',t(word)),s=make('select');s.add(new Option('—',''));for(const p of lands)s.add(new Option(p.title,p.id));l.append(s);box.append(l);return s};
-  box.className='by-name';box.append(make('p',t('Or name both ends.')));
+  box.className='by-name';box.append(make('summary',t('Or name both ends.')));
   const a=pick('From'),b=pick('To'),go=button(t('Draw the line'),()=>{
    const p=points.get(a.value),q=points.get(b.value);if(!p||!q||p===q)return;
    const along=d3.geoInterpolate(p,q);cancelZoom();[lon,lat]=along(.5);rad=1;draw();
@@ -2315,14 +2000,10 @@ void main(){
  }
  function lineTask(){
   head(t('Draw a line'),'×',leave);
-  const again=()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()};
-  if(task==='draw'){
-   drawer.append(make('p',t(roam?'Turn the globe, then draw.':'Draw across the globe.')));
-   const mv=button(t(roam?'Draw now':'Move the globe first'),()=>{roam=!roam;connections()});mv.dataset.key='roam';
-   row(mv,button(t('Cancel'),leave));drawer.append(lineByName());return;
-  }
+  const again=()=>{task='draw';trail=null;crossed=[];connections();layout()};
+  if(task==='draw'){drawer.append(make('p',t('Draw across the globe.')),lineByName());return}
   const kept=crossed.filter(h=>!h.out),total=new Set(kept.flatMap(h=>h.films.map(f=>f.id))).size;
-  drawer.append(make('p',crossed.length&&!kept.length?t('Every land was taken out.'):kept.length?say('crossed',plural(kept.length,'land'),plural(total,'film')):t('Your line crossed no films.')));
+  drawer.append(make('p',kept.length?say('crossed',plural(kept.length,'land'),plural(total,'film')):t('Your line crossed no films.')));
   if(kept.length){
    const grid=make('div');grid.className='crossed';
    for(const h of kept){
@@ -2333,82 +2014,29 @@ void main(){
     const x=button('×',()=>{h.out=true;connections()},'remove');x.setAttribute('aria-label',t('Remove')+' · '+landName(h.id));x.title=x.getAttribute('aria-label');
     const cap=make('small');name(cap,landName(h.id));cell.append(cap,b,x);grid.append(cell);
    }
-   const add=(take,join)=>{
-    const had=store.current().items.length,was=store.current().links.length;
-    undoable(plural(take.length,'film'),()=>{const done=take.filter(([f,id])=>editor.globeCollect(f,id)).map(([f])=>f);
-    if(join)for(let i=1;i<done.length;i++)editor.globeConnect(done[i-1].id,done[i].id,t('Along one line'))});
-    const ties=store.current().links.length-was;
-    const got=store.current().items.length-had;
-    note=say('added',plural(got,'film'),got)+(ties?', '+plural(ties,'connection'):'')+'.';task='';trail=null;crossed=[];refresh();announce(note,true);
-   };
-   const first=button(say('addLine',kept.length),()=>{const seen=new Set(),take=[];for(const h of kept){const f=[h.films[h.at],...h.films].find(x=>!seen.has(x.id));if(f){seen.add(f.id);take.push([f,h.id])}}add(take,true)},'filled');
-   const d=row(first);
-   if(total>kept.length&&total<=80)d.append(button(say('addAll',total),()=>{const seen=new Set(),take=[];for(const h of kept)for(const f of h.films)if(!seen.has(f.id)){seen.add(f.id);take.push([f,h.id])}add(take,false)}));
+   row(button(say('addLine',kept.length),()=>{
+    const seen=new Set(gathered().map(f=>f.id)),take=[];
+    for(const h of kept){const f=[h.films[h.at],...h.films].find(x=>!seen.has(x.id));if(f){seen.add(f.id);take.push([f,h.id])}}
+    let got=0;undoable(plural(take.length,'film'),()=>{got=take.filter(([f,id])=>editor.globeCollect(f,id)).length});
+    note='';task='';trail=null;crossed=[];refresh();announce(say('added',plural(got,'film'),got));
+   },'filled'));
    drawer.append(grid);
   }
-  if(crossed.length>kept.length)row(button(t('Bring back what was taken out'),()=>{for(const h of crossed)h.out=false;connections()}));
-  if(empty.length)drawer.append(Object.assign(make('p',t('No film placed here yet')+' · '+empty.map(p=>p.name).join(' · ')),{className:'note no-film'}));
-  row(button(t('Draw again'),again),button(t('Cancel'),leave));
+  row(button(t('Draw again'),again));
  }
- // Play: the program's films one at a time, each on its land.
- function program(){
-  const c=store.current(),list=(store.activeThread()?.items||[]).map(id=>byID.get(id)).filter(Boolean);
-  if(!list.length){task='';playFilm=null;primary='';return connections()}
-  playAt=(playAt+list.length)%list.length;
-  const f=list[playAt],id=c.pins[f.id]||refs(f)[0]?.id||'',{meta,watch,description}=data(f),at=playAt;
-  playFilm=f;primary=id;
-  for(const [i,tile] of [...strip.children].entries())tile.querySelector?.('.reorder')?.setAttribute('aria-current',String(i===playAt));
-  const step=n=>{playAt+=n;connections();layout()};
-  const top=make('div');top.className='playing';
-  top.append(make('span',t('Film')+' '+(playAt+1)+' '+t('of')+' '+list.length),button(t('Done'),leave));drawer.append(top);
-  const pic=link('',filmAt(f));pic.className='shot';pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');thumbnail(pic,f);drawer.append(pic);
-  const h=make('h2');h.className='film';h.append(link(f.title,filmAt(f)));drawer.append(h);
-  const by=make('p');by.append(crewLinks(f),description?' · '+description:'');drawer.append(by);
-  if(id){const l=make('p'),to=link('',url('land',id));l.className='place';name(to,landName(id));l.append(to);drawer.append(l)}
-  if(meta.t.length)drawer.append(Object.assign(themeLinks(meta.t),{className:'note theme-links'}));
-  for(const edge of c.links){
-   const other=edge.source===f.id?edge.target:edge.target===f.id?edge.source:'',o=byID.get(other),n=list.indexOf(o);
-   if(!o)continue;
-   const p=make('p');p.className='tie';p.append(edge.source===f.id?'→ ':'← ',n<0?o.title:button(o.title,()=>{playAt=n;connections();layout()}),' · '+edge.label);drawer.append(p);
-  }
-  if(list.length>1){
-   const prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next');prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));
-   const bar=row(prev,next);bar.classList.add('steps');
-   if(watch){const w=external(watchLabel(watch),watch.url);bar.prepend(w)}
-  }else if(watch)row(external(watchLabel(watch),watch.url));
-  // The order can be changed without dragging, and the film taken out, from here too.
-  const shift=n=>{playAt=at+n;moveFilm(f.id,list[at+n].id);(drawer.querySelector(n<0?'.earlier':'.later')||drawer.querySelector('.order button')).focus({preventScroll:true})},order=row();order.classList.add('order');
-  if(at>0)order.append(button(t('Move earlier'),()=>shift(-1),'earlier'));
-  if(at<list.length-1)order.append(button(t('Move later'),()=>shift(1),'later'));
-  order.append(button(t('Remove from the programme'),()=>{playAt=at?at-1:0;if(list.length===1)task='';removeFilm(f)}));
-  if(id)fit(id);
- }
- // ---- How films meet (27 Dec 2026) ----
- // Two stills stand edge to edge, large, each film's title and filmmakers named beneath them; three make a triptych.
+ // ---- Connect (John, 28 Dec 2026): "draw and theme and thumbnail counterpositioning and a little notes section is all it needs" ----
  Object.assign(ui,{
-  'Three films together':['Tres películas juntas','Três filmes juntos','Trois films ensemble'],'All three':['Las tres','Os três','Les trois'],
-  'See all three together':['Ver las tres juntas','Ver os três juntos','Voir les trois ensemble'],'Change the film':['Cambiar la película','Trocar o filme','Changer de film'],
-  'Or say it in your own words':['O dilo con tus palabras','Ou diga com suas palavras','Ou dites-le avec vos mots'],
-  'Press what joins them, or write it.':['Pulsa lo que las une o escríbelo.','Toque no que os une ou escreva.','Appuyez sur ce qui les relie ou écrivez-le.'],
-  'See them one by one':['Verlas una por una','Vê-los um a um','Les voir un par un'],'Play the films':['Reproducir las películas','Reproduzir os filmes','Lire les films'],
-  Film:['Película','Filme','Film'],Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],Cleared:['Todo borrado','Tudo limpo','Tout est effacé'],
+  'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
+  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'See the two large':['Ver las dos en grande','Ver os dois em grande','Voir les deux en grand'],
+  'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Faites-la glisser sur une autre pour les intervertir.'],
+  Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
   Undone:['Deshecho','Desfeito','Annulé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
-  'Back to the programme':['Volver al programa','Voltar ao programa','Retour au programme'],'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
-  'Arrow keys move it.':['Las flechas del teclado la mueven.','As setas do teclado o movem.','Les flèches du clavier le déplacent.'],
-  'Hold and drag to reorder':['Mantén pulsado y arrastra para reordenar','Pressione e arraste para reordenar','Maintenez et faites glisser pour réorganiser'],
-  'Move earlier':['Mover antes','Mover para antes','Placer plus tôt'],'Move later':['Mover después','Mover para depois','Placer plus tard'],
-  'Remove from the programme':['Quitar del programa','Remover do programa','Retirer du programme'],
-  'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],'Turn the globe, then draw.':['Gira el globo y luego traza.','Gire o globo e depois trace.','Tournez le globe, puis tracez.'],
-  'Move the globe first':['Mover antes el globo','Mover o globo antes','Déplacer d’abord le globe'],'Draw now':['Trazar ahora','Traçar agora','Tracer maintenant'],
+  'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
+  'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],
   'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou nommez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
-  'Draw the line':['Trazar la línea','Traçar a linha','Tracer la ligne'],'Along one line':['En una misma línea','Na mesma linha','Sur une même ligne'],
-  'No film placed here yet':['Aún sin películas aquí','Ainda sem filmes aqui','Pas encore de film ici'],
-  'Bring back what was taken out':['Recuperar lo quitado','Trazer de volta o que saiu','Rétablir ce qui a été retiré'],'Every land was taken out.':['Quitaste todas las tierras.','Todas as terras foram retiradas.','Toutes les terres ont été retirées.']
+  'Draw the line':['Trazar la línea','Traçar a linha','Tracer la ligne']
  });
- Object.assign(lines,{
-  and:[(a,b)=>`${a} and ${b}`,(a,b)=>`${a} y ${b}`,(a,b)=>`${a} e ${b}`,(a,b)=>`${a} et ${b}`],
-  here:[(n,of)=>n===of?of===1?'It plays on this site.':of===2?'Both play on this site.':`All ${of} play on this site.`:`${n} of ${of} ${n===1?'plays':'play'} on this site.`,(n,of)=>n===of?of===1?'Se ve en este sitio.':`Las ${of===2?'dos':of} se ven en este sitio.`:`${n} de ${of} se ${n===1?'ve':'ven'} en este sitio.`,(n,of)=>n===of?of===1?'Pode ser visto neste site.':`Os ${of===2?'dois':of} podem ser vistos neste site.`:`${n} de ${of} ${n===1?'pode ser visto':'podem ser vistos'} neste site.`,(n,of)=>n===of?of===1?'Il se regarde sur ce site.':`Les ${of===2?'deux':of} se regardent sur ce site.`:`${n} sur ${of} se ${n===1?'regarde':'regardent'} sur ce site.`]
- });
+
  const filmAt=f=>filmURL(f,store.current().pins[f.id]||refs(f)[0]?.id||'')+'&open=film';
  // Every filmmaker credited with the film, the one it was added by first. Three are named; the film's own page names the rest.
  let crews=null;
@@ -2423,334 +2051,81 @@ void main(){
   for(const [i,term] of list.entries()){if(i)box.append(' · ');const a=themeLink(term);if(common.includes(term)){const m=make('mark');m.append(a);box.append(m)}else box.append(a)}
   return box;
  }
- // One film of a pair or a triptych. In the panel a press on the still opens the two in full; there, it opens the film.
- function face(f,n,press,extra){
-  const fig=make('div'),art=press?button('',press):link('',filmAt(f)),words=make('div'),title=make('p');
-  fig.className='face';art.className='face-art';words.className='face-words';title.className='face-title';
-  // The title beneath, or the button after the pair, says the same thing to a keyboard or a screen reader.
-  art.tabIndex=-1;art.setAttribute('aria-hidden','true');art.title=press?t('Compare the two'):f.title;
-  thumbnail(art,f);title.append(link(f.title,filmAt(f)));
-  const by=make('p');by.className='face-by';by.append(crewLinks(f));
-  words.append(Object.assign(make('small',String(n)),{className:'face-n'}),title,by);if(extra)words.append(extra);
-  fig.append(art,words);return fig;
- }
- // What two films have in common, each a button: one press connects them by it, a second takes that connection away.
- function joins(a,b){
-  const chips=make('div'),found=reasons(a,b),links=pairLinks(a.id,b.id),used=new Set(),ties=[];chips.className='meet-chips';
-  for(const r of found){
-   const held=links.find(edge=>edge.label===r.label);
-   // A reason already kept inside a longer connection is read there, below the buttons.
-   if(held)used.add(held.id);else if(links.some(edge=>edge.label.includes(r.name)))continue;
-   const chip=button((held?'✓ ':'＋ ')+r.name,()=>{
-    if(undoable(r.name,()=>held?store.removeLink(held.id):editor.globeConnect(a.id,b.id,r.label))===false){announce(t('Could not add connection.'));return}
-    note='';refresh([a.id,b.id]);
-   });
-   chip.setAttribute('aria-pressed',String(!!held));chip.setAttribute('aria-label',r.name);chip.dataset.key='join|'+a.id+'|'+b.id+'|'+r.name;chips.append(chip);
+ // The chosen films, two and two, edge to edge. A press sets the two large; dragging a still onto another, or the arrow keys,
+ // changes places. Under each two, only the themes both films carry.
+ function stills(items){
+  const box=make('div');box.className='stills';
+  for(let i=0;i<items.length;i+=2){
+   for(const [n,f] of items.slice(i,i+2).entries())box.append(stillOf(f,items,i+n));
+   const both=items[i+1]?shares(items[i],items[i+1]):[];
+   if(both.length)box.append(Object.assign(themeLinks(both),{className:'theme-links common',title:t('Themes in common')}));
   }
-  if(!found.length)chips.append(make('span',t('They share no theme, language, year or affiliation.')));
-  for(const edge of links)if(!used.has(edge.id))ties.push(tie(edge,edge.label));
-  return {chips,ties,found,links};
+  return box;
  }
- const openPair=(a,b)=>{together=false;editing=null;connections([a.id,b.id]);openEditor(true)};
- const openThree=()=>{together=true;editing=null;connections();openEditor(true)};
- // With three films the page opens on the three; the words above the stills go from one pair to the next and back.
- let together=true;
- const reason3=items=>reasons(items[0],items[1]).filter(r=>reasons(items[1],items[2]).some(q=>q.label===r.label));
- function shareLine(items){
-  const all=reason3(items),themes=all.filter(r=>r.theme).map(r=>r.theme),other=all.filter(r=>!r.theme),p=make('p');p.className='share-line';
-  if(!themes.length)p.append(say('noShare',3));
-  else{const [before,after]=say('share',3,'\u0000').split('\u0000'),links=themeLinks(themes);p.append(before,...links.childNodes,after)}
-  if(other.length)p.append(make('small',other.map(r=>r.name).join(' · ')));
-  return p;
+ function stillOf(f,items,i){
+  const cell=make('div'),art=button('',()=>{if(performance.now()-heldEnd>300&&items.length>1){pairAt=Math.min(i-i%2,items.length-2);openEditor(true)}}),words=make('div'),title=make('p');
+  cell.className='still';cell.dataset.film=f.id;art.className='face-art';art.dataset.key='still|'+f.id;words.className='face-words';title.className='face-title';
+  thumbnail(art,f);art.setAttribute('aria-label',f.title+' · '+t('See the two large'));art.title=items.length>1?t('Drag onto another still to change places.'):f.title;
+  title.append(link(f.title,filmAt(f)));
+  const by=make('p');by.className='face-by';by.append(crewLinks(f));words.append(title,by);
+  const x=button('×',()=>removeFilm(f),'remove');x.title=t('Remove')+' · '+f.title;x.setAttribute('aria-label',x.title);
+  cell.append(art,words,x);if(items.length>1)movable(cell,art,f,items);return cell;
  }
- function triptych(items){
-  const box=make('section');box.className='triptych';box.setAttribute('aria-label',t('Three films together'));
-  for(const [i,f] of items.entries()){
-   box.append(face(f,i+1,null,make('small',data(f).description)));
-   const next=items[i+1];if(!next)continue;
-   const seam=make('section'),{chips,ties}=joins(f,next);seam.className='seam';
-   seam.append(make('h2',say('and',i+1,i+2)),chips,...ties,button(t(!shares(f,next).length&&bridges(f,next,1).length?'Find a film between them':'Compare the two')+' →',()=>turnPage(f,next),'meet-more'));box.append(seam);
-  }
-  box.append(shareLine(items));return box;
+ let heldEnd=-1e4;
+ function swap(a,b){
+  const thread=store.activeThread(),[x,y]=[thread.items.indexOf(a),thread.items.indexOf(b)].sort((p,q)=>p-q);if(x<0||x===y)return;
+  undoable(t('Swap'),()=>{store.reorderThread(thread.id,x,y);if(y-1>x)store.reorderThread(thread.id,y-1,x)});
+  refresh();
  }
- const turnPage=(a,b)=>{together=!a;editing=null;connections(a&&[a.id,b.id]);composer.scrollTop=0;(pageTabs.querySelector('[aria-pressed=true]')||panelName).focus({preventScroll:true})};
- function paintTabs(items,pair){
-  pageTabs.replaceChildren();if(items.length<3)return;
-  const add=(words,on,go,label)=>{const b=button(words,go);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',label);pageTabs.append(b)};
-  if(items.length===3)add(t('All three'),together,()=>turnPage(),t('Three films together'));
-  for(const [i,f] of items.slice(0,-1).entries()){const g=items[i+1];add((i+1)+' + '+(i+2),!!pair&&pair[0]===f.id&&pair[1]===g.id,()=>turnPage(f,g),f.title+' + '+g.title)}
- }
- // The films that play on this site, in the programme's order, once each (the Watch page's own list; it arrives after the globe).
- function playable(items){
-  const here=new Set((window.ATLAS_WATCH?.films||[]).filter(f=>f.links.some(l=>l.embed)).map(f=>f.fid)),works=[...new Map(items.map(f=>[workOf(f),f])).values()];
-  return {of:works.length,ids:[...new Set(works.map(f=>index.films.find(g=>workOf(g)===workOf(f)&&here.has(g.film))?.film).filter(Boolean))]};
- }
- window.addEventListener('atlas-watch',()=>{if(mode==='collection'&&!task&&store.current().items.length&&!root.activeElement?.closest?.('input,textarea,select'))refresh()});
- // Two films that share no theme can meet through a third that shares one with each (23 Dec 2026). A film with a still,
- // and one that can be watched, goes first; then the one that shares most. Three filmmakers, none of them already here.
- const themesOf=f=>f?data(f).meta.t:[];
- const bridgeCache=new Map();
- // Equal candidates are taken in an order fixed by the pair, so different pairs are offered different films.
- const toss=text=>{let h=2166136261;for(const c of text)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
- // What two films have in common that a reader can point to (25 Dec 2026): themes first, then a language, the filmmaker, the
- // filmmakers' affiliation and the year. Each has the words that are kept with the connection.
- function reasons(a,b){
-  if(!a||!b||a===b)return [];
-  const x=data(a).meta,y=data(b).meta,out=shares(a,b).map(v=>({name:v,label:t('Shared theme')+' · '+v,theme:v}));
-  const add=(what,v)=>out.push({name:t(what)+' · '+v,label:t(what)+' · '+v});
-  for(const l of x.l)if(!wide.has(l)&&y.l.includes(l))add('Language',l);
-  if(a.record===b.record)add('Same filmmaker',a.maker);
-  else{const m=refs(a)[0]?.id;if(m&&m===refs(b)[0]?.id)add('Same affiliation',landName(m))}
-  if(a.year&&String(a.year)===String(b.year))add('Same year',a.year);
-  return out;
- }
- function bridges(a,b,n=3){
-  if(!a||!b||a===b||!themesOf(a).length||!themesOf(b).length||shares(a,b).length)return [];
-  const key=a.id+'|'+b.id;
-  if(!bridgeCache.has(key)){
-   const here=new Set([workOf(a),workOf(b)]),near=[a.record,b.record],works=new Map(),lands=[a,b].map(f=>refs(f)[0]?.id);
-   for(const via of themesOf(a))for(const row of index.byTheme.get(via)||[]){
-    const f=byID.get(row.id);if(!f||works.has(workOf(f))||here.has(workOf(f))||near.includes(f.record)||!refs(f).length)continue;
-    const x=shares(a,f),y=shares(f,b);if(!x.length||!y.length)continue;
-    const land=refs(f)[0].id,score=(imageFor(f)?8:0)+(data(f).watch?6:0)+Math.min(2,x.length)+Math.min(2,y.length)+(lands.includes(land)?0:2);
-    works.set(workOf(f),{f,x,y,score});
-   }
-   const out=[],makers=new Set();
-   for(const c of [...works.values()].sort((p,q)=>q.score-p.score||toss(key+p.f.id)-toss(key+q.f.id))){
-    if(makers.has(c.f.record))continue;makers.add(c.f.record);out.push(c);if(out.length===3)break;
-   }
-   bridgeCache.set(key,out);
-  }
-  return bridgeCache.get(key).slice(0,n);
- }
- // One cited film is offered up to three partners: the film nearest to it by theme, one in the same language, and one of the
- // same year (24 Dec 2026). Colonial languages, which hundreds of films share, are not a reason to meet.
- const wide=new Set(['English','Spanish','French','Portuguese']),partnerCache=new Map();
- function partners(f){
-  if(partnerCache.has(f.id))return partnerCache.get(f.id);
-  const own=data(f).meta,tongues=own.l.filter(l=>!wide.has(l)),land=refs(f)[0]?.id,out=[],gone=new Set([workOf(f)]),makers=new Set([f.record]);
-  const pick=(list,reason,weigh=()=>0)=>{
-   let top=null,mark=-1;
-   for(const g of list){
-    if(!g||gone.has(workOf(g))||makers.has(g.record)||!refs(g).length)continue;
-    const why=reason(g);if(!why)continue;
-    const score=weigh(g)*4+(imageFor(g)?8:0)+(data(g).watch?6:0)+(refs(g)[0].id===land?0:2)+toss(f.id+g.id)/4294967296;
-    if(score>mark){mark=score;top={f:g,why}}
-   }
-   if(top){gone.add(workOf(top.f));makers.add(top.f.record);out.push(top)}
+ function movable(cell,art,f,items){
+  art.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
+  art.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();const next=items[items.indexOf(f)+(e.key==='ArrowLeft'?-1:1)];if(next)swap(f.id,next.id);
   };
-  const near=new Set(own.t.flatMap(v=>(index.byTheme.get(v)||[]).map(row=>byID.get(row.id))));
-  pick(near,g=>t('Shared themes')+' · '+shares(f,g).join(' · '),g=>shares(f,g).length);
-  if(tongues.length)pick(index.films,g=>{const l=data(g).meta.l.filter(v=>tongues.includes(v));return l.length&&t('Language')+' · '+l.join(' · ')});
-  if(f.year)pick(index.films,g=>String(g.year)===String(f.year)&&t('Same year')+' · '+f.year);
-  partnerCache.set(f.id,out);return out;
- }
- const lasting=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return [h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};
- // The program's length, and how much of it can be watched. A film cited under two of its directors counts once.
- function totals(items){
-  const films=[...new Map(items.map(f=>[workOf(f),f])).values()],times=films.map(f=>Number(data(f).meta.row.runtime_min)||0);
-  const total=Math.round(times.reduce((a,b)=>a+b,0)),blank=times.filter(n=>!n).length;
-  const room=!blank&&[50,75].find(n=>total<=n);
-  return [total&&say('length',lasting(total),blank),room&&say('fits',room,room-total),say('watchable',films.filter(f=>data(f).watch).length,films.length)].filter(Boolean).map(x=>x.replace(/([^.])$/,'$1.')).join(' ');
- }
- // The program as an MLA filmography: titles in italics, alphabetical, with the page where each film can be watched.
- // The words are English whatever the page's language, since MLA style is.
- const curly=v=>v.replace(/(^|[\s([“‘–—])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s([“–—])'(?=\S)/g,'$1‘').replace(/'/g,'’');
- const both=(...parts)=>[parts.map(p=>curly(p.i||p.u||p)).join(''),parts.map(p=>{const v=curly(p.i||p.u||p).replace(/&/g,'&amp;').replace(/</g,'&lt;');return p.i?'<i>'+v+'</i>':v}).join('')];
- const place={'youtube.com':'YouTube','youtu.be':'YouTube','vimeo.com':'Vimeo','nfb.ca':'National Film Board of Canada','onf.ca':'National Film Board of Canada','isuma.tv':'IsumaTV','archive.org':'Internet Archive','netflix.com':'Netflix','primevideo.com':'Prime Video','tubitv.com':'Tubi','cbc.ca':'CBC','pbs.org':'PBS','kanopy.com':'Kanopy'};
- function reference(f){
-  const team=[...new Map(index.films.filter(g=>workOf(g)===workOf(f)).map(g=>[g.record,g])).values()].map(g=>({name:g.maker,credit:data(g).meta.row.credit||''}));
-  const did=re=>team.filter(m=>re.test(m.credit)),direct=did(/direct|filmmaker/i),group=direct.length?direct:did(/produc/i).length?did(/produc/i):did(/writ/i);
-  const names=group.map(m=>m.name),guests=group.map(m=>m.credit.match(/ — with (.+)$/)?.[1]).filter(Boolean).flatMap(v=>v.split(/, | and | & /)).map(v=>v.trim()).filter(Boolean);
-  for(const g of guests)if(!names.includes(g))names.push(g);
-  // A co-director whose partner is not recorded is not made the film's only director.
-  const verb=direct.length?(names.length===1&&/co-direct/i.test(group[0].credit)?'Co-directed by ':'Directed by '):group.length&&/produc/i.test(group[0].credit)?'Produced by ':group.length?'Written by ':'';
-  const people=group.length?verb+(names.length>2?names[0]+' et al.':names.join(' and ')):team.map(m=>m.name).join(' and ');
-  const end=v=>/[.?!]$/.test(v)?v:v+'.',line=[{i:f.title},/[?!.…]$/.test(f.title)?' ':'. ',f.year?people+', '+f.year+'.':end(people)];
-  const watch=data(f).watch,at=watch&&safe(watch.url);
-  if(at){const host=at.hostname.replace(/^www\./,'');line.push(' ',{i:place[host]||lookup[host]||host},', ',at.href.replace(/^https?:\/\//,'')+'.')}
-  return both(...line);
- }
- async function copyFilmography(items,c){
-  const bare=v=>fold(v).replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(?:(?:the|a|an|el|la|los|las|un|una|o|os|as|le|les) |l['’])/,'');
-  const list=[...new Map(items.map(f=>[workOf(f),f])).values()].sort((a,b)=>bare(a.title).localeCompare(bare(b.title))).map(reference);
-  // The programme's title and opening line stand over the list (27 Dec 2026).
-  const top=[store.title(c),c.note.trim()].filter(Boolean).map(v=>both(v));
-  const text=top.map(x=>x[0]+'\n').join('')+(top.length?'\n':'')+list.map(x=>x[0]).join('\n'),html=top.map(x=>'<p style="margin:0;text-align:center;line-height:2;font-family:\'Times New Roman\',serif;font-size:12pt">'+x[1]+'</p>').join('')+list.map(x=>'<p style="margin:0 0 0 .5in;text-indent:-.5in;line-height:2;font-family:\'Times New Roman\',serif;font-size:12pt">'+x[1]+'</p>').join('');
-  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);return ''}
-  catch{try{await navigator.clipboard.writeText(text);return ''}catch{return text}}
- }
- // The third film goes into the program between the two, connected to each by the themes it shares with it.
- function join(a,b,{f,x,y}){
-  if(!undoable(t('Added')+' · '+f.title,()=>between(a,b,{f,x,y}))){announce(t('Could not add'));return}
-  editing=null;note='';exitEditor();refresh([a.id,f.id]);announce('✓ '+say('joins',f.title,a.title,b.title));
- }
- function between(a,b,{f,x,y}){
-  if(!editor.globeCollect(f,refs(f)[0].id))return false;
-  const thread=store.activeThread(),at=id=>thread.items.indexOf(id),first=Math.min(at(a.id),at(b.id)),from=at(f.id);
-  if(first>=0&&from>first+1)store.reorderThread(thread.id,from,first+1);
-  const tag=list=>(t('Shared themes')+' · '+list.join(' · ')).slice(0,180);
-  editor.globeConnect(a.id,f.id,tag(x));editor.globeConnect(f.id,b.id,tag(y));return true;
- }
- function connectionForm(items,selectedPair){
-   const form=make('form'),label=make('textarea');label.maxLength=180;label.rows=2;
-   const pick=i=>{const s=make('select');s.setAttribute('aria-label',t('Change the film'));for(const f of items)s.add(new Option(f.title,f.id));s.selectedIndex=i;return s};
-   const a=pick(items.length-2),b=pick(items.length-1),save=make('button',t('Connect')+' →'),msg=make('small');
-   const group=make('fieldset'),own=make('label',t('Or say it in your own words'));
-   group.className='shared-themes';own.className='own-link';
-   own.append(label);
-   msg.setAttribute('role','status');
-   const heads=make('div'),pair=make('div'),actions=make('div');
-   heads.className='faces';pair.className='pair-films';actions.className='pair-actions';actions.append(msg,save);
-   const pictures=[a,b].map(select=>{
-    const film=make('div'),rows=['','','',''].map(()=>{const r=make('div');r.className='pair-row';return r});
-    film.append(...rows);pair.append(film);
-    const [place,topics,view,help]=rows;
-    const line=(row,what,...nodes)=>{row.replaceChildren(Object.assign(make('span',what),{className:'what'}),...nodes)};
-    const host=u=>{const h=u.hostname.replace(/^www\./,'');return lookup[h]||h};
-    return common=>{
-     const f=items[select.selectedIndex],{meta,source,description,watch,themesFrom}=data(f),id=store.current().pins[f.id]||refs(f)[0]?.id;
-     // The still, title and filmmakers at the head; the choice of another film only where there is another to choose.
-     const facts=make('div');facts.append(make('small',[meta.row.credit?.split(' — ')[0],description].filter(Boolean).join(' · ')));
-     if(items.length>2){const change=make('label',t('Change the film'));change.className='face-change';change.append(select);facts.append(change)}
-     heads.append(face(f,select.selectedIndex+1,null,facts));
-     const land=make(id?'a':'span');land.className='where';name(land,landName(id)||f.community||t('No mapped affiliation'));if(id)land.href=url('land',id);
-     const others=[...new Set(AtlasCatalogue.recordLandReferences(f.record).map(r=>landName(r.id)||r.name))].filter(n=>n&&n!==land.textContent);
-     line(place,t('Filmmaker affiliation'),land,...others.map(n=>{const s=make('span');name(s,n);const d=make('span',' · ');d.append(s);return d}));
-     line(topics,t('Themes'),meta.t.length?themeLinks(meta.t,common):make('span',t('No themes recorded.')));
-     const from=themesFrom||(meta.t.length?safe(window.ATLAS_THEMES_1103?.films?.[f.film]?.[4])||safe(meta.themeSource):null),credited=safe(meta.creditSource);
-     const links=[];
-     if(from)links.push([t('Themes'),from]);if(source)links.push([t('Affiliation'),source]);if(credited)links.push([t('Credit'),credited]);
-     line(view,t('Source'),...links.map(([what,u])=>{const a=external(host(u)+' ↗',u.href);a.title=what;const d=make('span');d.className='cites';d.append(what+' ',a);return d}));
-     const ask=link(t('Request a correction or withdrawal'),'corrections.html?'+new URLSearchParams({about:f.title+' — '+f.maker,maker:f.record,film:f.film||''}));
-     help.replaceChildren(...(watch?[external(watchLabel(watch)+' ↗',watch.url)]:[]),ask);
-    };
-   });
-   const recorded=make('div');recorded.className='pair-recorded';
-   const third=make('section'),caveat=make('p',t('The line runs between the lands the atlas links to each filmmaker. It does not say that either film is about that land, or that the nations are related.'));
-   third.className='pair-bridge';caveat.className='pair-note';
-   // The stills and what joins them first; the lands, themes and sources of each film after.
-   form.append(heads,group,recorded,own,actions,third,pair,caveat);
-   function offer(x,y){
-    const found=bridges(x,y);third.hidden=!found.length;third.replaceChildren();if(!found.length)return;
-    const list=make('div');list.className='bridges';
-    for(const c of found){
-     const card=make('article'),art=make('span'),{description,watch}=data(c.f);art.className='art';thumbnail(art,c.f);
-     const leg=(film,terms)=>{const p=make('p');p.append(make('b',terms.join(' · ')),' + '+film.title);return p};
-     const add=button('＋ '+t('Add between them'),()=>join(x,y,c));add.setAttribute('aria-label',t('Add between them')+' · '+c.f.title);
-     card.append(art,make('strong',c.f.title),make('small',[c.f.maker,landName(refs(c.f)[0].id),description].filter(Boolean).join(' · ')),leg(x,c.x),leg(y,c.y),add);list.append(card);
-    }
-    third.append(make('h2',t('A third film can join them.')),make('p',t('Each of these shares a theme with both.')),list);
-   }
-   const capture=()=>{editing=label.value?{id:store.current().id,pair:[a.value,b.value],text:label.value}:null};
-   function compare(){
-    msg.textContent='';group.replaceChildren();heads.replaceChildren();
-    const x=byID.get(a.value),y=byID.get(b.value),same=!x||!y||x===y;
-    pictures.forEach(update=>update(same?[]:shares(x,y)));offer(x,y);displayPair(items,a,b);
-    paintTabs(items,[a.value,b.value]);
-    recorded.replaceChildren();own.hidden=actions.hidden=group.hidden=same;
-    if(same){group.hidden=false;group.append(make('p',t('Choose two different films.')));return}
-    const {chips,ties,links}=joins(x,y);
-    group.append(make('legend',t(links.length?'Connected':'Press what joins them.')),chips);recorded.append(...ties);
-   }
-   a.onchange=b.onchange=e=>{compare();capture();e.target.focus()};
-   if(selectedPair)[a.value,b.value]=selectedPair;
-   if(editing){[a.value,b.value]=editing.pair;label.value=editing.text}
-   compare();
-   label.oninput=()=>{capture();msg.textContent=''};
-   form.onsubmit=e=>{
-    e.preventDefault();
-    const reason=label.value.trim();
-    if(!reason){msg.textContent=t('Press what joins them, or write it.');label.focus();return}
-    // Match the collection store's limit before it can truncate a visitor's words.
-    if(reason.length>180){msg.textContent=t('Shorten the connection to 180 characters.');return}
-    if(!undoable(reason,()=>editor.globeConnect(a.value,b.value,reason))){msg.textContent=t('Could not add connection.');return}
-    editing=null;note='';exitEditor();refresh([a.value,b.value]);announce('✓ '+reason);
+  // With a finger the page scrolls; there the two change places on the page of two.
+  art.onpointerdown=e=>{
+   if(e.button||e.pointerType==='touch')return;
+   e.preventDefault();art.focus({preventScroll:true});art.setPointerCapture(e.pointerId);
+   const from=[e.clientX,e.clientY];let over=null,on=false;
+   art.onpointermove=e=>{
+    const dx=e.clientX-from[0],dy=e.clientY-from[1];if(!on&&Math.hypot(dx,dy)<6)return;
+    on=true;cell.classList.add('moving');art.style.translate=dx/scale+'px '+dy/scale+'px';
+    const at=[...drawer.querySelectorAll('.still')].find(el=>{const q=el.getBoundingClientRect();return el!==cell&&e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom});
+    if(at!==over){over?.classList.remove('drop');over=at;over?.classList.add('drop')}
    };
-   return form;
+   art.onpointerup=art.onpointercancel=e=>{
+    art.onpointermove=art.onpointerup=art.onpointercancel=null;cell.classList.remove('moving');art.style.translate='';over?.classList.remove('drop');
+    if(on)heldEnd=performance.now();if(e.type==='pointerup'&&on&&over)swap(f.id,over.dataset.film);
+   };
+  };
  }
- // One film in: up to three that could join it.
- function partnerList(first){
-  const offers=partners(first);if(!offers.length)return;
-  const list=make('div');list.className='results partners';
-  drawer.append(Object.assign(make('p',t('Films it could meet')),{className:'label'}),list);
-  for(const {f,why} of offers){
-   const b=button('',()=>{if(undoable(t('Added')+' · '+f.title,()=>editor.globeCollect(f,refs(f)[0].id))){seek='';note='';refresh([first.id,f.id]);announce(t('Added')+' · '+f.title)}else announce(t('Could not add'))},'hit');
-   b.title=t('Add a film');thumbnail(b,f);
-   const label=make('span','＋ '+f.title);label.append(make('small',why),make('small',[f.maker,landName(refs(f)[0].id)].filter(Boolean).join(' · ')));b.append(label);list.append(b);
+ // One field for whatever the reader wants to keep. It is saved in this browser as it is typed.
+ function notes(){
+  const label=make('label',t('Notes')),field=make('textarea');label.className='notes';field.rows=3;field.maxLength=NOTES;field.value=store.current().note;
+  field.oninput=()=>{store.note(field.value);grow(field)};label.append(field);requestAnimationFrame(()=>grow(field));return label;
+ }
+ const NOTES=1200;
+ function paintPair(){
+  const items=gathered();if(composer.hidden)return;if(items.length<2){exitEditor();return}
+  pairAt=Math.max(0,Math.min(pairAt,items.length-2));
+  const [a,b]=[items[pairAt],items[pairAt+1]],body=make('div'),top=make('div'),faces=make('div'),both=shares(a,b);
+  body.className='pair-body';top.className='pair-head';faces.className='faces';
+  top.append(button('← '+t('Back'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'));
+  if(items.length>2){
+   const step=n=>{pairAt+=n;paintPair();composer.querySelector(n<0?'.prev':'.next')?.focus({preventScroll:true})},prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next'),bar=make('div');
+   prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));prev.disabled=!pairAt;next.disabled=pairAt>=items.length-2;bar.className='pair-steps';bar.append(prev,next);top.append(bar);
   }
- }
- // Two films or more: each film beside the next, with what they share. One press on a reason connects them, a second press
- // takes the connection away. The films themselves are in the strip below and are not listed again here (25 Dec 2026).
- function meetings(items,c){
-  const rows=items.slice(1).map((f,i)=>[items[i],f]),beside=(x,y)=>rows.some(([p,q])=>(p.id===x&&q.id===y)||(p.id===y&&q.id===x));
-  drawer.append(Object.assign(make('h3',t('How they meet')),{className:'meet-title'}));
-  if(items.length===3)drawer.append(shareLine(items),row(button(t('See all three together')+' →',openThree)));
-  let hinted=false;
-  for(const [i,[a,b]] of rows.entries()){
-   const box=make('section'),pair=make('div'),{chips,ties,found,links}=joins(a,b);
-   box.className='meet';box.setAttribute('aria-label',a.title+' + '+b.title);pair.className='faces';
-   pair.append(face(a,i+1,()=>openPair(a,b)),face(b,i+2,()=>openPair(a,b)));box.append(pair);
-   if(found.length&&!hinted&&!links.length){hinted=true;box.append(Object.assign(make('p',t('Press what joins them.')),{className:'note'}))}
-   box.append(chips,...ties);
-   const more=button(t(!found.some(r=>r.theme)&&bridges(a,b,1).length?'Find a film between them':'Compare the two')+' →',()=>openPair(a,b),'meet-more');more.dataset.key='pair|'+a.id+'|'+b.id;box.append(more);
-   drawer.append(box);
+  for(const f of [a,b]){
+   const cell=make('div'),art=link('',filmAt(f)),words=make('div'),title=make('p'),by=make('p');cell.className='face';art.className='face-art';art.tabIndex=-1;art.setAttribute('aria-hidden','true');
+   thumbnail(art,f);words.className='face-words';title.className='face-title';title.append(link(f.title,filmAt(f)));by.className='face-by';by.append(crewLinks(f),f.year?' · '+f.year:'');
+   words.append(title,by);cell.append(art,words);faces.append(cell);
   }
-  for(const edge of c.links){
-   const a=byID.get(edge.source),b=byID.get(edge.target);if(!a||!b||beside(edge.source,edge.target))continue;
-   drawer.append(tie(edge,a.title+' + '+b.title+' · '+edge.label));
-  }
- }
- function tie(edge,words){
-  const p=make('p',words),x=button('×',()=>{undoable(t('Removed')+' · '+words,()=>store.removeLink(edge.id));refresh(composer.hidden?null:[edge.source,edge.target]);announce(t('Removed')+' · '+words,true)},'remove');p.className='tie';
-  x.setAttribute('aria-label',t('Remove')+' · '+words);x.title=t('Remove');p.append(x);return p;
- }
- // Fill a class of 50 or 75 minutes: films that can be watched online, nearest by theme to those already in, none longer than
- // the time left. Films already chosen stay; each addition can be taken off in the strip.
- function fillClass(items,limit){
-  const time=f=>Number(data(f).meta.row.runtime_min)||0,held=[...items],makers=new Set(items.map(f=>f.record)),works=new Set(items.map(workOf));
-  let added=0;
-  undoable(limit+' min',()=>{
-  let left=limit-held.reduce((n,f)=>n+time(f),0);
-  const pool=index.films.filter(f=>refs(f).length&&time(f)&&time(f)<=left&&data(f).watch&&!works.has(workOf(f)));
-  while(left>=3&&added<8){
-   let top=null,mark=0;
-   for(const f of pool){
-    const min=time(f);if(min>left||works.has(workOf(f))||makers.has(f.record))continue;
-    // It stands beside the last film, so a theme shared with that one counts for most.
-    const near=shares(f,held[held.length-1]).length*2+Math.max(...held.map(g=>shares(f,g).length));if(!near)continue;
-    // Closer themes first, then films that use the time left well.
-    const score=near*4+(imageFor(f)?2:0)+4*Math.min(1,min/Math.max(1,left/2))+toss(items[0].id+f.id)/4294967296;
-    if(score>mark){mark=score;top=f}
-   }
-   if(!top||!editor.globeCollect(top,refs(top)[0].id))break;
-   held.push(top);works.add(workOf(top));makers.add(top.record);left-=time(top);added++;
-  }});
-  seek='';note=added?'':t('No film that fits was found.');refresh();announce(added?say('added',plural(added,'film'),added):note,!added);
- }
- // The program on paper: stills, credits, what joins the films, and where each can be watched. It opens in a page of its own.
- function printProgram(items,c){
-  const page=window.open('','_blank');if(!page){announce(t('Could not create link'));return}
-  const d=page.document,add=(to,tag,words,cls)=>{const el=d.createElement(tag);if(words)el.textContent=words;if(cls)el.className=cls;to.append(el);return el};
-  d.documentElement.lang=AtlasI18n.get();d.title=(store.title(c)||t('Programme'))+' · Indigenous Cinema Atlas';
-  const base=add(d.head,'base');base.href=new URL('./',location.href).href;
-  const font=add(d.head,'link');font.rel='stylesheet';font.href='assets/fonts72.css?v=2-letters';
-  add(d.head,'style',`@page{margin:18mm}body{font:400 15px/1.45 'Atlas Sans','Atlas Sans Marks',sans-serif;color:#14181c;max-width:760px;margin:32px auto;padding:0 20px}h1,h2{font-family:'Atlas Serif','Atlas Serif Marks',Georgia,serif;font-weight:400;margin:0}h1{font-size:34px}h2{font-size:22px;line-height:1.2}p{margin:3px 0}.film{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-top:1px solid #c9ced4;break-inside:avoid}.film img{width:200px;aspect-ratio:16/9;object-fit:cover}.none{width:200px;aspect-ratio:16/9;background:#1b2c47;color:#f6f0e1;display:grid;place-items:center;text-align:center;font-family:'Atlas Serif','Atlas Serif Marks',Georgia,serif;padding:12px;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}.line{font:400 20px/1.35 'Atlas Serif','Atlas Serif Marks',Georgia,serif;margin:6px 0 10px}.ask{border-left:2px solid #99620c;padding-left:12px;margin:12px 0;font:400 19px/1.35 'Atlas Serif','Atlas Serif Marks',Georgia,serif}.ask small{display:block;font:400 13px/1.4 'Atlas Sans','Atlas Sans Marks',sans-serif}.meet{font-style:italic;margin:0 0 12px 218px}small,.quiet{color:#515b70;font-size:13px;overflow-wrap:anywhere}button{font:inherit;padding:8px 16px;margin:14px 0;cursor:pointer}@media print{button{display:none}body{margin:0;padding:0;max-width:none}}`);
-  const body=d.body;add(body,'h1',store.title(c)||t('Programme'));if(c.note.trim())add(body,'p',c.note.trim(),'line');
-  if(c.question){const q=add(body,'p','','ask');add(q,'small',t('Question'));q.append(c.question)}
-  add(body,'p',totals(items),'quiet');
-  const go=add(body,'button',t('Print'));go.onclick=()=>page.print();
-  items.forEach((f,i)=>{
-   const {description,watch,meta}=data(f),box=add(body,'div','','film'),src=imageFor(f);
-   if(src){const img=add(box,'img');img.referrerPolicy='no-referrer';img.alt='';img.onerror=()=>{const x=d.createElement('div');x.className='none';x.textContent=f.title;img.replaceWith(x)};img.src=src}else add(box,'div',f.title,'none');
-   const words=add(box,'div');add(words,'h2',(i+1)+'. '+f.title);
-   add(words,'p',[f.maker,landName(c.pins[f.id]||refs(f)[0]?.id)].filter(Boolean).join(' · '));add(words,'p',description,'quiet');
-   if(meta.t.length)add(words,'p',meta.t.join(' · '),'quiet');
-   const u=watch&&safe(watch.url);if(u)add(words,'p',u.href,'quiet');
-   const next=items[i+1];if(next)for(const edge of pairLinks(f.id,next.id))add(body,'p',(i+1)+' + '+(i+2)+' · '+edge.label,'meet');
-  });
-  for(const edge of c.links){const a=items.findIndex(f=>f.id===edge.source),b=items.findIndex(f=>f.id===edge.target);if(a>=0&&b>=0&&Math.abs(a-b)>1)add(body,'p',(a+1)+' + '+(b+1)+' · '+edge.label,'meet')}
-  add(body,'p','indigenouscinemaatlas.org · '+new Date().toLocaleDateString(AtlasI18n.get(),{dateStyle:'long'}),'quiet');
+  body.append(top,faces);
+  // Words written under an earlier Connect, where each join had its own, are still shown.
+  for(const edge of store.current().links)if([edge.source,edge.target].every(id=>id===a.id||id===b.id)&&!joinParts(edge.label).every(p=>'slmay'.includes(p[0])))body.append(Object.assign(make('p',edge.label),{className:'common'}));
+  if(both.length)body.append(Object.assign(themeLinks(both),{className:'theme-links common'}));body.append(notes());
+  composer.setAttribute('aria-label',t('Side by side'));composer.replaceChildren(body);
  }
  // ---- A programme given to someone else (27 Dec 2026) ----
  // ?p= carries it whole, with no server: a letter (r, to be read; a, an assignment), seven characters for each film (its
@@ -2800,43 +2175,36 @@ void main(){
     return from&&to&&from!==to&&label?[{id:'sent-'+i,source:from.id,target:to.id,label,kind:'interpretation'}]:[];
    });
    const ids=kept.map(x=>x.f.id);
-   return {...nothing(false),kind,title:say(words[0],120),note:say(words[1],240),question:say(words[2],300),items:kept.map(x=>x.f),links,
+   return {...nothing(false),kind,title:say(words[0],120),note:say(words[1],NOTES),question:say(words[2],300),items:kept.map(x=>x.f),links,
     pins:Object.fromEntries(kept.filter(x=>x.land).map(x=>[x.f.id,x.land])),thread:{items:ids},skipped:list.filter(x=>!x).length};
   }catch{return null}
  }
- const taken=(kind,sent)=>kind+':'+toss(sent).toString(36)+'-'+sent.length;
- const asDraft=s=>({name:s.title,note:s.note,question:s.question,items:s.items,links:s.links,pins:s.pins,threads:[{id:'thread-first',name:'First thread',items:s.thread.items}]});
- // What the address holds: a programme to read, or an assignment, which opens as the student's own beside anything they had.
+ // What the address holds is read, not mixed with the reader's own films until they ask.
  function receive(share,sent){
-  shown=null;asking=null;
+  shown=null;
   if(share){
    if(!arrivedWith){shown=nothing(true);return}
    const c=arrivedWith,thread=c.threads.find(x=>x.id===c.activeThread)||c.threads[0];
-   shown={...c,broken:false,title:store.title(c),thread,skipped:c.items.filter(x=>x.type==='film'&&!byID.has(x.id)).length,sent:share,raw:c};return;
+   shown={...c,broken:false,title:store.title(c),thread,skipped:c.items.filter(x=>x.type==='film'&&!byID.has(x.id)).length};return;
   }
-  if(!sent)return;
-  const got=unpack(sent);
-  if(!got){shown=nothing(true);return}
-  if(got.kind==='r'||!got.items.length){shown={...got,sent};return}
-  const others=store.programmes().length,done=store.adopt(asDraft(got),taken('task',sent),true);
-  if(!done){shown={...got,sent};return}
-  note=[got.skipped&&say('skipped',got.skipped),done.made&&others&&t('Your earlier programme is kept, at the foot of this panel.')].filter(Boolean).join(' ');
+  if(sent)shown=unpack(sent)||nothing(true);
  }
  function takeShown(){
-  const others=store.programmes().length,done=store.adopt(shown.raw||asDraft(shown),taken('own',shown.sent));
-  if(!done){announce(t('Could not save'));return}
+  const c=shown,mine=store.current().note.trim();
+  undoable(t('Added'),()=>{
+   for(const f of programItems(c,c.thread)){const land=c.pins[f.id]||refs(f)[0]?.id;if(land)editor.globeCollect(f,land);else store.add(f)}
+   store.note([mine,c.question,c.title,c.note].map(v=>(v||'').trim()).filter((v,i,all)=>v&&all.indexOf(v)===i).join('\n').slice(0,NOTES));
+  });
   navigate('?menu=collection',true);
-  if(done.made&&others){note=t('Your earlier programme is kept, at the foot of this panel.');connections()}
  }
- // The programme as something to read: no tools, only the way to keep it and the way out.
+ // Films someone sent, as something to read: no tools, only the way to keep them and the way out.
  function readShown(){
   const c=shown,items=programItems(c,c.thread),part=(tag,words,cls)=>{const el=make(tag,words);if(cls)el.className=cls;drawer.append(el);return el};
   drawer.replaceChildren();drawer.dataset.task='read';
-  part('p',t('Programme'),'label');part('h2',c.broken?t('This link could not be read.'):c.title||t('Programme'),'sent-title');
+  part('h2',c.broken?t('This link could not be read.'):c.title||t('Connect'),'sent-title');
   if(c.note.trim())part('p',c.note.trim(),'lede');
   if(c.question)part('p',c.question,'asked').prepend(make('small',t('Question')));
   if(c.skipped)part('p',say('skipped',c.skipped),'note');
-  if(items.length)part('p',totals(items),'note totals');
   const ways=row();ways.classList.add('sent-ways');
   if(items.length)ways.append(button(t('Make it yours'),takeShown,'filled'));
   ways.append(link(t('Back to the Atlas'),'./'));
@@ -2861,17 +2229,6 @@ void main(){
   if(items.length)part('p',t('Made by a reader. The words are theirs, not the Atlas’s.'),'note');
  }
  const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px'};
- // The question of an assignment, then the programme's title and opening line, kept as they are typed.
- function programmeHead(items,c){
-  if(c.question){const p=make('p',c.question);p.className='asked';p.prepend(make('small',t('Question')));drawer.append(p)}
-  if(!items.length)return;
-  const box=make('div'),title=make('input'),line=make('textarea');box.className='prog-head';
-  title.type='text';title.maxLength=120;title.value=store.title(c);line.maxLength=240;line.rows=1;line.value=c.note;
-  for(const [el,words] of [[title,'Title'],[line,'Opening line']]){el.placeholder=t(words);el.setAttribute('aria-label',t(words));el.autocomplete='off'}
-  title.oninput=()=>store.rename(title.value);line.oninput=()=>{store.note(line.value.replace(/\s*\n\s*/g,' '));grow(line)};
-  title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();line.focus()}};line.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();line.blur()}};
-  box.append(title,line);drawer.append(box);grow(line);
- }
  async function give(link,b,after){
   if(!link){b.textContent=t('Could not create link');return}
   try{await navigator.clipboard.writeText(link);b.textContent='✓ '+t('Link copied')}
@@ -2880,124 +2237,45 @@ void main(){
    box.readOnly=true;box.value=link;box.setAttribute('aria-label',t('Share'));after.after(box);box.select();
   }
  }
- function assignment(items,c){
-  const box=make('div'),label=make('label',t('Question for the class')),field=make('textarea'),bar=make('div'),said=make('small');
-  box.className='ask';bar.className='ways';said.setAttribute('role','status');
-  field.rows=2;field.maxLength=300;field.value=asking;field.oninput=()=>{asking=field.value;said.textContent='';grow(field)};
-  const copy=button(t('Copy link'),()=>{
-   const words=field.value.replace(/\s+/g,' ').trim();if(!words){said.textContent=t('Write the question first.');field.focus();return}
-   give(pack('a',items,c,words),copy,box);
-  },'filled');
-  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();copy.click()}};
-  label.append(field);bar.append(copy,said);box.append(label,bar);return box;
- }
- // Every programme kept in this browser can be opened again. An untitled one is known by its films.
- function otherProgrammes(){
-  const here=store.current().id,rows=store.programmes().filter(c=>c.id!==here).reverse();if(!rows.length)return;
-  const list=make('div');list.className='others';drawer.append(Object.assign(make('h3',t('Your other programmes')),{className:'meet-title'}),list);
-  for(const c of rows){
-   const films=programItems(c,c.threads.find(x=>x.id===c.activeThread)||c.threads[0]),names=films.map(f=>f.title).join(', ');if(!films.length)continue;
-   const line=make('div'),open=button('',()=>switchTo(()=>store.activate(c.id))),x=button('×',()=>askClear(c),'remove'),title=store.title(c)||names;
-   open.append(make('strong',title),make('small',plural(films.length,'film')+(c.question?' · '+c.question:store.title(c)?' · '+names:'')));
-   x.title=t('Remove');x.setAttribute('aria-label',t('Remove')+' · '+title);line.append(open,x);list.append(line);
-  }
- }
- function switchTo(change){
-  if(change()===false){announce(t('Could not save'));return}
-  const state={...history.state};delete state.savedProgram;history.replaceState({...state,camera:camera()},'','?menu=collection');route();
- }
  // A press redraws the panel: the keyboard and the screen reader stay on the same control, or go to the panel's heading.
- function connections(selectedPair){
-  const on=root.activeElement,box=on&&[drawer,pageBody,strip].find(el=>el.contains(on)),key=el=>el.tagName+'|'+(el.dataset.key||(el.getAttribute('aria-label')||el.textContent)),was=box&&key(on);
-  drawConnections(selectedPair);
+ function connections(){
+  const on=root.activeElement,box=on&&[drawer,composer].find(el=>el.contains(on)),key=el=>el.tagName+'|'+(el.dataset.key||(el.getAttribute('aria-label')||el.textContent)),was=box&&key(on);
+  drawConnections();
   if(!box||on.isConnected||root.activeElement&&root.activeElement!==on)return;
   const same=[...box.querySelectorAll('button,a,select')].find(el=>key(el)===was&&!el.disabled&&!el.hidden);
-  const to=same||(box===strip&&!undoButton.hidden?undoButton:box===pageBody&&!composer.hidden?panelName:null);
-  if(to)to.focus({preventScroll:true});else toHeading();
+  if(same)same.focus({preventScroll:true});else if(box===drawer)toHeading();
  }
- function drawConnections(selectedPair){
+ function drawConnections(){
   if(shown){readShown();return}
-  const c=store.current(),thread=store.activeThread(),items=programItems(c,thread);
-  pageBody.querySelector('form,.triptych')?.remove();
-  renderStrip(items,thread);
-  if(editing&&(editing.id!==c.id||!editing.pair.every(id=>items.some(f=>f.id===id))))editing=null;
-  if(editing)together=false;
-  if(items.length===3&&together){
-   const joined=[0,1].every(i=>pairLinks(items[i].id,items[i+1].id).length),shared=reason3(items);paintTabs(items);
-   pageBody.append(triptych(items));paintSummary(make('span',t('Three films together')),make('strong',shared.length?shared.map(r=>r.name).join(' · '):say('noShare',3)),joined,items.map(f=>f.title).join(' + '));
-  }else if(items.length>1)pageBody.append(connectionForm(items,selectedPair));else exitEditor();
-  const keep=drawer.dataset.task===task?drawer.scrollTop:0;
+  paintPair();
+  const items=gathered(),keep=drawer.dataset.task===task?drawer.scrollTop:0;
   drawer.replaceChildren();drawer.dataset.task=task;
-  frame.classList.toggle('drawing',task==='draw'&&!roam);
-  if(task==='theme'){themeRows();drawer.scrollTop=keep;return}
-  if(task==='draw'||task==='result'){lineTask();drawer.scrollTop=keep;return}
-  if(task==='play'){program();return}
+  frame.classList.toggle('drawing',task==='draw');
+  if(task){lineTask();drawer.scrollTop=keep;return}
   head(t('Connect'),'×',leaveConnect);
-  programmeHead(items,c);
-  if(!items.length)drawer.append(Object.assign(make('p',t('Choose a name on the globe to add films.')),{className:'land-hint phone-hint'}));
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
-  const find=make('input'),found=make('div');find.type='search';find.placeholder=t('Type a title or a filmmaker');find.setAttribute('aria-label',t('Add a film'));find.value=seek;found.className='results';
-  const hits=()=>{
-   found.replaceChildren();const q=fold(seek.trim());if(q.length<2)return;
-   const have=new Map(items.map(f=>[galleryKey(f),f]));
-   const rows=oneEach(index.films.filter(f=>refs(f).length&&(fold(f.title).includes(q)||fold(f.maker).includes(q)))).map(row=>row.f).sort((a,b)=>Number(fold(b.title)===q)-Number(fold(a.title)===q)||Number(fold(b.title).startsWith(q))-Number(fold(a.title).startsWith(q))).slice(0,6);
-   for(const f of rows){
-    const existing=have.get(galleryKey(f));
-    const b=button('',()=>{
-     if(existing)removeFilm(existing);
-     else if(undoable(t('Added')+' · '+f.title,()=>editor.globeCollect(f,refs(f)[0].id))){seek='';note='';refresh();announce(t('Added')+' · '+f.title,true)}
-     else{announce(t('Could not add'));return}
-     drawer.querySelector('input[type=search]')?.focus();
-    },'hit');
-    b.setAttribute('aria-pressed',String(!!existing));b.title=t(existing?'Remove':'Add a film');thumbnail(b,f);
-    const label=make('span',(existing?'✓ ':'＋ ')+f.title);label.append(make('small',[f.maker,landName(refs(f)[0].id)].filter(Boolean).join(' · ')));b.append(label);found.append(b);
-   }
-   if(!rows.length)found.append(make('p',t('No matches')));
-  };
-  find.oninput=()=>{seek=find.value;clearTimeout(debounce);debounce=setTimeout(hits,140)};
-  find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debounce);hits();const hit=found.querySelector('.hit');if(hit&&hit.getAttribute('aria-pressed')!=='true'){seek='';hit.click()}}};
-  drawer.append(find,found);hits();
-  // An existing program has its own filmstrip. Add directly to it without
-  // opening a second selection tray. Keep batch creation for a fresh program.
-  const choose=items.length?themeMenu('',theme=>{choose.value='';openGallery('',theme)})
-   :button(t('Choose by theme'),()=>{task='theme';connections()});
-  row(choose,button(t('Draw a line'),()=>{task='draw';trail=null;crossed=[];roam=false;connections();layout()}));
+  const theme=themeMenu('',v=>{theme.value='';openGallery('',v)});
+  row(theme,button(t('Draw a line'),()=>{task='draw';trail=null;crossed=[];connections();layout()})).classList.add('connect-ways');
   if(note)drawer.append(Object.assign(make('p',note),{className:'note said'}));
-  if(items.length===1)partnerList(items[0]);
-  if(items.length>1)meetings(items,c);
-  if(items.length){
-   const {ids,of}=playable(items);
-   if(ids.length){
-    const go=link(t('Play the films')+' →','watch.html?list='+ids.join(','));go.className='filled';
-    row(go,make('span',say('here',ids.length,of))).classList.add('play-films');
+  if(items.length)drawer.append(stills(items),notes());
+  else{
+   // Earlier programmes kept in this browser, only where there are any and only while Connect is empty.
+   const here=store.current().id,rows=store.programmes().filter(c=>c.id!==here).reverse().slice(0,8);
+   if(rows.length){
+    const box=make('div',t('Earlier'));box.className='earlier';
+    for(const c of rows){const first=c.items.find(x=>x.type==='film')?.title||'';box.append(button(store.title(c)||(first+(c.items.length>1?' + '+(c.items.length-1):'')),()=>{store.activate(c.id);refresh()}))}
+    drawer.append(box);
    }
-   drawer.append(Object.assign(make('p',totals(items)),{className:'note totals'}));
-   const tools=row();
-   if(items.length>1)tools.append(button(t('See them one by one'),()=>{task='play';playAt=0;connections();layout()}));
-   tools.append(button(t('Save'),e=>{
-    if(!store.persist()){e.currentTarget.textContent=t('Could not save');return}
-    history.replaceState({...history.state,savedProgram:store.current().id},'',location.href);
-    e.currentTarget.textContent='✓ '+t('Saved in this browser');
-   }));
-   if(items.length>1)tools.append(button(t('Share'),async e=>{
-    const b=e.target;let link=pack('r',items,c,c.question);
-    // Too long for a short address: the older form carries it after the #, where no server reads it.
-    if(!link){try{link=await editor.shareURLAsync('globe')}catch{}if(link&&new URL(link).hash.length>100007)link=''}
-    give(link,b,tools);
-   }));
-   if(items.length>1){const ask=button(t('Assignment link'),()=>{asking=asking===null?c.question||'':null;connections();drawer.querySelector('.ask textarea')?.focus()});ask.setAttribute('aria-pressed',String(asking!==null));tools.append(ask)}
-   const sheet=button(t('Print'),()=>printProgram(items,c));sheet.title=t('Print the programme');tools.append(sheet);
-   const mla=button(t('Copy as an MLA filmography'),async()=>{
-    const left=await copyFilmography(items,c);drawer.querySelector('.mla-text')?.remove();
-    if(!left){mla.textContent='✓ '+t('Filmography copied');return}
-    // Where the browser refuses the clipboard, the list is shown, chosen and ready to copy by hand.
-    const box=make('textarea',left);box.className='mla-text';box.readOnly=true;box.rows=6;box.setAttribute('aria-label',t('Copy as an MLA filmography'));tools.after(box);box.select();
-   });
-   tools.append(mla,button(t('New programme'),()=>switchTo(store.fresh)));
-   if(items.length>1&&asking!==null){const box=assignment(items,c);tools.after(box);grow(box.querySelector('textarea'))}
-   const lesson=row(Object.assign(make('span',t('Make a class')),{className:'what'}),...[50,75].map(n=>button(n+' min',()=>fillClass(items,n))));lesson.classList.add('lesson');
   }
-  otherProgrammes();
+  const foot=row();foot.classList.add('connect-foot');
+  if(items.length)foot.append(button(t('Clear'),()=>{undoable(t('Clear'),()=>store.clear());note='';refresh()}));
+  undoButton.hidden=!removal;undoButton.textContent=t('Undo');if(removal){undoButton.title=t('Undo')+' · '+removal.words;foot.append(undoButton)}
+  if(items.length>1)foot.append(button(t('Share'),async e=>{
+   const b=e.target;let link=pack('r',items,store.current(),'');
+   // Too long for a short address: the older form carries it after the #, where no server reads it.
+   if(!link){try{link=await editor.shareURLAsync('globe')}catch{}if(link&&new URL(link).hash.length>100007)link=''}
+   give(link,b,foot);
+  }));
   drawer.scrollTop=keep;
  }
  function filters(){
@@ -3043,7 +2321,8 @@ void main(){
   const families=$('#families');families.replaceChildren();
   const genre=params.get('form')||'';
   const other=v=>{const q=new URLSearchParams();if(v.themes)q.set('themes',JSON.stringify(v.themes));if(v.form)q.set('form',v.form);return q.size?'?'+q:'./'};
-  if(term||genre)families.append(link(t(term?'All themes':'All genres')+' ×','./'));
+  if(term||genre)families.append(link(t('Clear filters')+' ×','./'));
+  families.append(make('h2',t('Themes')));
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
    const d=make('details');d.name='family';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
     // The theme in force is marked, and pressing it takes it off; another keeps the genre already chosen.
@@ -3054,7 +2333,7 @@ void main(){
   // already chosen, so "Land · Documentary" is two presses; films with no form recorded are in no genre.
   {const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();   // the form alone: a film's whole record is read when it is opened (27 Dec 2026)
    if(forms.length){
-    const d=make('details');d.name='family';d.className='genre';d.append(make('summary',t('Genre')));
+    const d=make('div');d.className='genre';families.append(make('h2',t('Genre')));
     for(const v of forms){
      const on=v===genre,a=link(on?v+' ×':v,other({themes:term?filter:null,form:on?'':v}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}d.append(a);
     }
@@ -3066,7 +2345,7 @@ void main(){
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const q=new URLSearchParams({menu:'more'});if(filter.length===1)q.set('theme',filter[0]);for(const k of ['language','form','period','length'])if(params.has(k))q.set(k,params.get(k));
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
-  $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('All themes');
+  $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
   tally();
@@ -3089,9 +2368,7 @@ void main(){
  let entrance='';
  function leaveConnect(){navigate(entrance,true)}
  function route(){
-  if(confirmClear.open)confirmClear.close();
-  galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();hideEditor();originPage='';stepAt='';
-  dock.hidden=true;host.removeAttribute('program');feedback.textContent='';onward=false;together=true;
+  galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();hideEditor();originPage='';stepAt='';feedback.textContent='';
   cancelZoom();clearTimeout(photoTimer);
   clearTimeout(timer);clearTimeout(debounce);clearTimeout(moveTimer);cancelAnimationFrame(raf);serial++;
   params=new URLSearchParams(location.search);
@@ -3132,7 +2409,7 @@ void main(){
   pool=takeYear(pool);
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  seek='';task='';picked=[];trail=null;crossed=[];roam=false;inking=null;playFilm=null;note='';webKey=null;
+  task='';trail=null;crossed=[];inking=null;note='';webKey=null;
   receive(mode==='collection'?share:'',params.get('p'));
   if(adding.length)addSent(adding);
   gatherCited();
@@ -3195,10 +2472,10 @@ void main(){
    else if(mode==='films')filmList();
    else drawer.append(make('h2',t('No matches')),button('← Atlas',()=>navigate('')));
   }
-  yearWords();showWall();
+  $('.wall-open').hidden=!!mode||initial||reading||films.length<2;showWall();
   layout();schedule();titleNow();
   if(mode==='collection'&&params.get('open')==='connection'){
-   if(!summary.disabled)openEditor();
+   if(!shown&&gathered().length>1)openEditor();
    else{
     params.delete('open');const url=new URL(location.href);url.searchParams.delete('open');
     history.replaceState({...history.state,connectionPage:false},'',url);
@@ -3238,28 +2515,25 @@ void main(){
   if(toggle||$('.popup:not([hidden])'))popup(toggle);
  });
  function keys(e){
-  if(confirmClear.open)return;
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape'){
    e.stopImmediatePropagation();const b=$('[aria-expanded=true]:not(.about-film)'),field=root.activeElement;
+   if(mode==='collection'&&field?.matches('.notes textarea')){field.blur();return}
    if(mode==='collection'&&field?.type==='search'&&field.value){field.value='';field.dispatchEvent(new Event('input'));return}
-   if(mode==='collection'&&field?.closest('.prog-head,.ask')){field.blur();return}
    if(!composer.hidden)exitEditor();
    else if(b){popup();b.focus()}
    else if(mode==='collection'&&full){full=false;resize();draw()}
    else if(reading)leaveReader();
    else if(cinema)setCinema(false);
    else if(params.has('wall'))closeWall();
-   else if(year&&!mode&&!detail&&!full)leaveYears();
    else if(gallery.isConnected)closeGallery();
    else if(mode==='collection'&&task)leave();else if(mode==='collection')leaveConnect();else if(detail&&view&&!mode&&!full)$('.about-film').click();else if(mode||detail||full||!initial)back();return;
   }
   if(!composer.hidden||['INPUT','SELECT','TEXTAREA'].includes(root.activeElement?.tagName))return;
   if(e.key==='/'){e.preventDefault();e.stopImmediatePropagation();navigate('?menu=find');return}
   if(['+','=','-','_'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();zoom(e.key==='+'||e.key==='='?1.22:1/1.22);return}
-  if(!galleryLand&&!root.activeElement?.closest('.program-dock')&&mode==='collection'&&task==='play'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();playAt+=e.key==='ArrowLeft'?-1:1;connections();layout();return}
   if(reading&&e.key===' '&&!root.activeElement?.closest('button,a')){e.preventDefault();$('.play').click();return}
-  if(e.key.startsWith('Arrow')&&!reading&&!cinema&&map.contains(root.activeElement)&&!(mode==='collection'&&task==='play')){e.preventDefault();e.stopImmediatePropagation();stepLand(e.key.slice(5));return}
+  if(e.key.startsWith('Arrow')&&!reading&&!cinema&&map.contains(root.activeElement)){e.preventDefault();e.stopImmediatePropagation();stepLand(e.key.slice(5));return}
   if(!mode&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(films.length>1)$(e.key==='ArrowLeft'?'.prev':'.next').click()}
  }
  for(const [i,{f}] of featured.entries()){
@@ -3302,6 +2576,6 @@ void main(){
  }
  route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
  if(mode==='find'&&!narrow)drawer.querySelector('input')?.focus({preventScroll:true});else if(mode==='films')drawer.focus({preventScroll:true});
- document.fonts.ready.then(layout);
+ document.fonts.ready.then(()=>{typeSet++;layout()});
 };
 })();
