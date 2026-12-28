@@ -23,7 +23,7 @@ def video(url):
 urls = sorted({l['url'] for f in block('watch-data.js', 'window.ATLAS_WATCH')['films'] for l in f['links']})
 V = old('videos.json'); V = {k: v for k, v in V.items() if k in set(urls)}
 with cf.ThreadPoolExecutor(6) as ex:
-    for u, v in ex.map(video, [u for u in urls if 't' not in V.get(u, {})]):
+    for u, v in ex.map(video, [u for u in urls if not V.get(u, {}).get('t')]):
         if v: V[u] = v
 (OUT / 'videos.json').write_text(json.dumps(V, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 print(f'{sum("t" in v for v in V.values())} of {len(urls)} watch links titled')

@@ -86,6 +86,17 @@ def film_tags(records, themes, families, published):
         t = open(f'{d}/facets.js', encoding='utf-8').read()
         return json.loads(t[t.index('window.ATLAS_FACETS=') + len('window.ATLAS_FACETS='):].rstrip().rstrip(';'))
 
+_CLOSED = None
+def closed(url):
+    """True where the video's host refuses to play it on another site: private, behind a password, or gone. The host says so
+    when asked for the title (tools/measure/measure.py, each month). The link stays; only the player is not offered."""
+    global _CLOSED
+    if _CLOSED is None:
+        p = pathlib.Path(__file__).resolve().parent.parent / 'measure' / 'data' / 'videos.json'
+        read = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+        _CLOSED = {u for u, v in read.items() if v.get('t') == '' or v.get('s') in (401, 403, 404)}
+    return url in _CLOSED
+
 def embed_of(url):
     """A player address the Watch page can show inline, when the host allows it."""
     m = re.search(r'vimeo\.com/(?:video/)?(\d+)', url or '')
@@ -116,7 +127,8 @@ def link_of(l):
     """One watch link: where to open it (the official page when there is one) and what can play inline."""
     note = l.get('context') or ''
     m = re.match(r'Official Wapikoni film page: (\S+)', note)
-    return {'label': l.get('title') or 'Watch', 'url': m.group(1) if m else l['url'], 'note': '' if m else note, 'embed': embed_of(l['url'])}
+    url = m.group(1) if m else l['url']
+    return {'label': l.get('title') or 'Watch', 'url': url, 'note': '' if m else note, 'embed': None if closed(url) else embed_of(l['url'])}
 
 def watch_index(records, explore, facets=None, media=None, countries=None, families=None):
     """beta/watch-data.js: every published film with a link to watch the whole film (not a trailer).
