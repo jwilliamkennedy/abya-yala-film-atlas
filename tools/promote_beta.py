@@ -1,6 +1,8 @@
 """Promote the beta to the main site (the repository root). Run only when John says so.
 
-usage: python3 tools/promote_beta.py <private archive dir> [--apply]
+usage: python3 tools/promote_beta.py <private archive dir> --from <built beta folder> [--apply]
+While tools/atlas/main-hold.json names countries, the beta itself is not copied: it holds records that are not for the main
+site. --from names a build made without them (tools/atlas/hold_regions.py, then tools/rebuild_pages.sh in a second clone).
 Without --apply it prints the plan. With --apply:
   1. every file under beta/ is copied to the same path at the root (beta/x -> x); addresses that name
      .../abya-yala-film-atlas/beta become .../abya-yala-film-atlas (canonical links, sitemap, page links);
@@ -9,7 +11,7 @@ Without --apply it prints the plan. With --apply:
      beyond git: the archive and git history keep them;
   3. kept at the root regardless: README.md, CITATION.cff, .zenodo.json, .nojekyll, .gitignore, go.html, LICENSE, robots.txt, .github/, tools/, beta/.
 The beta stays where it is, as the preview for the next round."""
-import os, sys, shutil, subprocess, pathlib, re
+import json, os, sys, shutil, subprocess, pathlib, re
 
 KEEP = {'.assetsignore', '_redirects', 'README.md', 'CITATION.cff', '.zenodo.json', '.nojekyll', '.gitignore', 'go.html', 'LICENSE', 'robots.txt'}
 KEEP_DIRS = ('.github/', 'tools/', 'beta/', 'docs/')
@@ -20,9 +22,18 @@ TEXT = re.compile(r'\.(html|xml|js|css|json|txt|md|csv)$')
 def git_files():
     return [f for f in subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.split('\n') if f]
 
-def main(archive, apply):
+def main(archive, apply, source=''):
     files = git_files()
-    beta = [f for f in files if f.startswith('beta/') and not f.startswith(BETA_ONLY)]
+    hold = json.load(open('tools/atlas/main-hold.json'))
+    if hold['countries'] and not source:
+        sys.exit('not promoted: ' + hold['why'] + ' Give a build without them: --from <folder>')
+    if source:
+        # the same paths, read from the other build
+        beta = ['beta/' + str(p.relative_to(source)) for p in sorted(pathlib.Path(source).rglob('*')) if p.is_file()]
+        beta = [f for f in beta if not f.startswith(BETA_ONLY)]
+    else:
+        beta = [f for f in files if f.startswith('beta/') and not f.startswith(BETA_ONLY)]
+    read = lambda f: pathlib.Path(source or 'beta') / f[len('beta/'):]
     targets = {f[len('beta/'):] for f in beta}
     old_root = [f for f in files if not f.startswith(KEEP_DIRS) and f not in KEEP and f not in targets]
     replaced = [f for f in files if not f.startswith(KEEP_DIRS) and f in targets]
@@ -46,14 +57,14 @@ def main(archive, apply):
         dst = pathlib.Path(f[len('beta/'):])
         dst.parent.mkdir(parents=True, exist_ok=True)
         if TEXT.search(f):
-            t = pathlib.Path(f).read_text(encoding='utf-8', errors='surrogateescape')
+            t = read(f).read_text(encoding='utf-8', errors='surrogateescape')
             t = t.replace('jwilliamkennedy.github.io/abya-yala-film-atlas/beta/', 'jwilliamkennedy.github.io/abya-yala-film-atlas/')
             t = t.replace('jwilliamkennedy.github.io/abya-yala-film-atlas/beta', 'jwilliamkennedy.github.io/abya-yala-film-atlas')
             dst.write_text(t, encoding='utf-8', errors='surrogateescape')
         else:
-            shutil.copy2(f, dst)
+            shutil.copy2(read(f), dst)
     subprocess.run(['git', 'add', '-A', '--', '.'], check=True)
     print('done: review with git status, then commit')
 
 if __name__ == '__main__':
-    main(sys.argv[1], '--apply' in sys.argv)
+    main(sys.argv[1], '--apply' in sys.argv, sys.argv[sys.argv.index('--from') + 1] if '--from' in sys.argv else '')
