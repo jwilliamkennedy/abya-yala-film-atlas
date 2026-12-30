@@ -41,7 +41,9 @@ const ui={
  'How the map works':['Cómo funciona el mapa','Como funciona o mapa','Comment fonctionne la carte'],'Enlarge the film':['Ampliar la película','Ampliar o filme','Agrandir le film'],
  'Drag to turn the globe. Scroll or pinch to zoom.':['Arrastra para girar el globo. Desplaza o pellizca para acercar.','Arraste para girar o globo. Role ou pince para aproximar.','Faites glisser pour tourner le globe. Faites défiler ou pincez pour zoomer.'],
  'Press a name for that land’s films. Press a still to play its film.':['Pulsa un nombre para ver las películas de esa tierra. Pulsa una imagen para ver su película.','Toque num nome para ver os filmes dessa terra. Toque numa imagem para ver o filme.','Appuyez sur un nom pour voir les films de cette terre. Appuyez sur une image pour voir son film.'],
- 'The arrows turn the globe south-up. The corners open the full map.':['Las flechas ponen el sur arriba. Las esquinas abren el mapa completo.','As setas põem o sul em cima. Os cantos abrem o mapa completo.','Les flèches placent le sud en haut. Les coins ouvrent la carte entière.'],
+ 'The arrows turn the globe south-up.':['Las flechas ponen el sur arriba.','As setas põem o sul em cima.','Les flèches placent le sud en haut.'],
+ 'The corners open the full map.':['Las esquinas abren el mapa completo.','Os cantos abrem o mapa completo.','Les coins ouvrent la carte entière.'],
+ 'Watch on':['Ver en','Ver no','Voir sur'],'Watch at':['Ver en','Ver em','Voir sur'],
  'Switch to the night theme':['Cambiar al tema nocturno','Mudar para o tema noturno','Passer au thème nuit'],'Switch to the day theme':['Cambiar al tema diurno','Mudar para o tema diurno','Passer au thème jour'],
  'More filters':['Más filtros','Mais filtros','Plus de filtres'],
  'Full map':['Mapa completo','Mapa completo','Carte complète'],
@@ -494,7 +496,7 @@ void main(){
   return first&&isPaid(first)&&(whole.find(isFree)||whole.find(l=>!isPaid(l)&&site(l)!==site(first)))||first;
  }
  // A label that names only the place ("Tubi") is given the verb: "Watch · Tubi".
- const watchLabel=l=>/^Watch/.test(l.title)?l.title.replace(/^Watch/,t('Watch')):/watch|^(Stream|View|Ver|Voir|Rent|Buy|Borrow|License)\b/i.test(l.title)?l.title:t('Watch')+' · '+l.title;
+ const watchLabel=l=>/^Watch/.test(l.title)?l.title.replace(/^Watch (?:on|at)(?= )|^Watch/,v=>t(v)):/watch|^(Stream|View|Ver|Voir|Rent|Buy|Borrow|License)\b/i.test(l.title)?l.title:t('Watch')+' · '+l.title;
  // Where the themes were read, when that is not the page the affiliation cites.
  function themeSource(f,meta,source){
   const from=meta.t.length&&(safe(window.ATLAS_THEMES_1103?.films?.[f.film]?.[4])||safe(meta.themeSource));
@@ -1151,7 +1153,7 @@ void main(){
     const reach=narrow&&!full?Math.max(w/2,Math.sqrt(Math.max(0,rest()**2-Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2))-3):cx-side-2;
     const left=Math.min(cx+reach-w,Math.max(cx-reach,x+dx-w/2));
     const rect=[left,ty,left+w,ty+h+2];
-    const blocked=!fits(rect)||collides(rect)||photo&&rect[0]<box[2]&&rect[2]>box[0]&&rect[1]<box[3]&&rect[3]>box[1]||pins.some(([q,a,b])=>q!==p&&a>rect[0]-7&&a<rect[2]+7&&b>rect[1]-5&&b<rect[3]+4)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
+    const blocked=!fits(rect)||collides(rect)||(photo||large)&&rect[0]<box[2]&&rect[2]>box[0]&&rect[1]<box[3]&&rect[3]>box[1]||pins.some(([q,a,b])=>q!==p&&a>rect[0]-7&&a<rect[2]+7&&b>rect[1]-5&&b<rect[3]+4)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
     if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
     if(photo){addPhoto(p,f);count++;p.photo.classList.toggle('rest',resting);Object.assign(p.photo.style,{width:seen+'px',height:ph+'px',scale:'',transformOrigin:top<y?'50% 100%':'50% 0'})}else dropPhoto(p);

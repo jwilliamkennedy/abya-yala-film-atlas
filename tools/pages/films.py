@@ -144,8 +144,8 @@ def make(x):
         body.append('<h2>Sources</h2><ul class="src">' + ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(host(u))} ↗</a> · {esc(", ".join(w))}</li>' for u, w in used.items()) + '</ul>')
     body.append(f'<h2 id="cite">Cite this page</h2><div class="cite"><p id="mla-{x.id}" translate="no">“<i>{esc(x.title)}</i>{"" if re.search(r"[?!.…]$", x.title) else "."}” <i>{SITE}</i>, created by John Kennedy Godoy, University of Colorado Boulder, 2026, '
                 f'<span data-url>{esc(re.sub("^https?://", "", url))}</span>.<span data-accessed></span></p><button type="button" data-cite-page>Copy</button></div>'
-                f'<p class="note"><a href="{esc(corrections(x.title + " — " + names(people, 3)))}">Request a correction or withdrawal</a>'
-                + (f' · <a href="{esc(corrections(x.title + ": themes", "film’s details"))}">Question a theme</a>' if themes else '') + f'</p><script defer src="../assets/screening.js"></script>')
+                f'<p class="note" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="{esc(corrections(x.title + " — " + names(people, 3)))}">Request a correction or withdrawal</a>'
+                + (f'<a href="{esc(corrections(x.title + ": themes", "film’s details"))}">Question a theme</a>' if themes else '') + f'</p><script defer src="../assets/screening.js"></script>')
     # what a shared link shows
     head = f'{x.title}{f" ({x.year})" if x.year else ""} · Indigenous Cinema Atlas'
     desc = (f'By {names(people, 3)}' + (f' ({people[0]["nation"]})' if len(people) == 1 and people[0]['nation'] and not works.is_collab(people[0]) else '') + '. '

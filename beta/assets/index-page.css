@@ -75,7 +75,7 @@ html[data-reading-theme=night] .ix-select option,html[data-reading-theme=night] 
  .ix-top h1{font-size:64px}
  .ix-filtertoggle{display:inline-flex;margin-left:auto;background:none;border:0;font-size:19px;font-weight:500;gap:8px;cursor:pointer;padding:8px 0}
  .ix-tabs{order:5;width:100%;gap:4px 26px;margin:6px 0 0}
- .ix-tabs a{font-size:18px}
+ .ix-tabs a{font-size:18px;display:flex;align-items:center;min-height:44px;padding:0}
  .ix-views{order:6;margin:0 0 0 auto}
  .ix-tools{gap:4px 18px;padding:8px 0 10px}.ix-q{flex:1 1 100%}
  .ix-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--edge,18px));padding:0 var(--edge,18px) 0 calc(var(--edge,18px) - 11px)}.ix-az::-webkit-scrollbar{display:none}.ix-az button{min-width:32px;height:44px;flex:none}
@@ -166,7 +166,7 @@ html[data-reading-theme=night] .ix-select option,html[data-reading-theme=night] 
 @media(min-width:761px){.ix-head{position:sticky;top:var(--mast-size,0px);z-index:5;margin-top:4px;padding-top:10px;background:var(--paper)}}
 @media(max-width:760px){
  .ix-views{gap:12px;letter-spacing:.12em}.ix-views .ix-choose{margin-left:10px}
- .ix-views button{min-height:36px}
+ .ix-views button{min-height:44px}
  .ix-row:not(.maker,.lang){grid-template-columns:auto minmax(0,1fr) 116px;gap:2px 8px}
  .ix-row:not(.maker,.lang) .ix-thumb{grid-row:1/4;grid-column:3;margin-left:8px;width:108px}
  .ix-row .ix-thumb.none{display:none}
