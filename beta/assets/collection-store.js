@@ -36,7 +36,7 @@ window.AtlasCollections=(()=>{
   // A draft another tab started and this one has not read yet is carried over.
   const list=[...(before?.collections||[]).filter(c=>c&&!known.has(c.id)&&!drafts.has(c.id)),...mine].slice(-60);
   if(!before&&!list.length)return;
-  const active=list.some(c=>c.id===now.id)?now.id:shared?before?.active||'':'';
+  const active=list.some(c=>c.id===now.id)?now.id:shared?before?.active||'':now.items.length?'':'none';   // none: Connect was cleared, and stays clear on the next visit
   try{localStorage.setItem(draftKey,JSON.stringify({version:1,active,collections:list}));drafts=new Set(mine.map(c=>c.id));refused=false;}catch{refused=true;}
  }
  // Reads the draft back: on arrival, when a kept page is shown again, and when another tab changes it.
@@ -49,6 +49,7 @@ window.AtlasCollections=(()=>{
   drafts=ids;
   const next=list.find(c=>c.id===draft.active)||list[list.length-1];
   if(stay&&own.items.length)return true;
+  if(draft.active==='none'&&!own.items.length)return true;
   if(follow&&next){state.active=next.id;state.collections=state.collections.filter(c=>c.id!==own.id||c.id===next.id||c.items.length||savedSnapshots.has(c.id));}
   return true;
  }
@@ -76,6 +77,8 @@ window.AtlasCollections=(()=>{
  window.addEventListener('storage',e=>{if(e.key===draftKey){if(syncDraft(true))notify();return;}if(e.key!==key)return;const latest=readLibrary();if(!latest)return;savedSnapshots=latest;for(const raw of latest.values())if(!state.collections.some(c=>c.id===raw.id))state.collections.push(collection(raw));notify();});
  // Beta 86: clear the current weave (undoable from Connect) or discard it.
  function clear(){const c=current(),fresh=collection({id:c.id,question:c.question,shareFingerprint:c.shareFingerprint,author:c.author,createdAt:c.createdAt});const i=state.collections.findIndex(x=>x.id===c.id);state.collections[i]=fresh;return save();}
+ // 29 Dec 2026: empties Connect. A programme that was saved goes back among the saved ones, as it was saved.
+ function close(){const c=current(),kept=savedSnapshots.get(c.id);if(!kept)return clear();state.collections[state.collections.findIndex(x=>x.id===c.id)]=revive(kept);drafts.delete(c.id);return fresh();}
  function discard(){const c=current();if(saved(c.id)&&!removePersisted(c.id))return false;state.collections=state.collections.filter(x=>x.id!==c.id);if(!state.collections.length)state.collections.push(freshDraft());state.active=state.collections[state.collections.length-1].id;return save();}
  // 27 Dec 2026: programmes given to someone else. A shared one is read beside the store and joins it only when the reader
  // takes it (adopt); an assignment joins at once. Neither replaces a programme already here. The same link finds the same copy.
@@ -100,7 +103,7 @@ window.AtlasCollections=(()=>{
  function fresh(){const c=state.collections.find(x=>!x.items.length&&!x.question&&!saved(x.id));if(c){state.active=c.id;return save();}return create('');}
  function drop(id){if(id===state.active)return discard();if(saved(id)&&!removePersisted(id))return false;state.collections=state.collections.filter(x=>x.id!==id);return save();}
  const programmes=()=>state.collections.filter(c=>c.items.some(x=>x.type==='film')&&!c.shareFingerprint.startsWith('pub:'));
- return {title,adopt,release,fresh,drop,programmes,draftKey,draftFound,syncDraft,inDraft:id=>drafts.has(id),get state(){return state},get failed(){return failed},current,clear,discard,persist,saved,dirty,add,remove,create,move,importFile,importWeave,item,save,position,link,activeThread,createThread,addToThread,removeFromThread,reorderThread,threadNote,offset,updateConcept:(id,values)=>{const c=current(),i=c.items.findIndex(x=>x.id===id&&x.type==='concept');if(i<0)return false;c.items[i]=item({...c.items[i],...values,id,type:'concept'});return save();},removeLink:id=>{current().links=current().links.filter(l=>l.id!==id);return save();},addConcept:(title,note='',sourceURL='')=>add({type:'concept',title,note,sourceURL}),subscribe:f=>listeners.add(f),activate:id=>{if(state.collections.some(c=>c.id===id)){state.active=id;save();}},rename:name=>{current().name=text(name,120).trim()||'Untitled connections';return save();},note:value=>{current().note=text(value,10000);return save();}};
+ return {title,adopt,release,fresh,drop,programmes,draftKey,draftFound,syncDraft,inDraft:id=>drafts.has(id),get state(){return state},get failed(){return failed},current,clear,close,discard,persist,saved,dirty,add,remove,create,move,importFile,importWeave,item,save,position,link,activeThread,createThread,addToThread,removeFromThread,reorderThread,threadNote,offset,updateConcept:(id,values)=>{const c=current(),i=c.items.findIndex(x=>x.id===id&&x.type==='concept');if(i<0)return false;c.items[i]=item({...c.items[i],...values,id,type:'concept'});return save();},removeLink:id=>{current().links=current().links.filter(l=>l.id!==id);return save();},addConcept:(title,note='',sourceURL='')=>add({type:'concept',title,note,sourceURL}),subscribe:f=>listeners.add(f),activate:id=>{if(state.collections.some(c=>c.id===id)){state.active=id;save();}},rename:name=>{current().name=text(name,120).trim()||'Untitled connections';return save();},note:value=>{current().note=text(value,10000);return save();}};
 })();
 
 }).call(window);}catch(e){setTimeout(function(){throw e;});}

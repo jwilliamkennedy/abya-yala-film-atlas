@@ -29,7 +29,9 @@ async def check_connect(home):
     """Draw, theme, stills against each other and notes (28 Dec 2026); the same-land case, a second pin, Clear and Undo."""
     stills, notes, foot = home.locator(".still"), home.locator(".drawer .notes textarea"), home.locator(".connect-foot button")
     names = lambda: home.locator(".still .face-title").all_inner_texts()
-    assert await stills.count() == 0 and await notes.count() == 0 and not await foot.filter(has_text="Clear").count()
+    save, clear = home.locator(".drawer .keep-save"), home.locator(".drawer .keep-clear")
+    assert await stills.count() == 0 and await notes.count() == 0
+    assert await save.is_disabled() and await clear.is_disabled()   # always there, asleep while Connect is empty
     assert not await home.locator(".filter").is_visible()   # the theme is chosen in one place
     await check_phone(home)
     # Two distinct films at one pin still have a viewing order. The pins are the week's programme lands
@@ -87,6 +89,25 @@ async def check_connect(home):
     assert await paths.count() == 0 and await stills.count() == 0
     await foot.filter(has_text="Undo").click()
     assert await paths.count() == 2 and await stills.count() == 3 and await notes.input_value() == "Two rivers.\nWho speaks first?"
+    # Save keeps the programme in this browser; Clear leaves the saved one as it was, and stays clear after a reload.
+    await save.click()
+    assert "Saved" in await save.inner_text() and await save.is_disabled()
+    await notes.fill("A later thought.")
+    assert await save.inner_text() == "Save"
+    await clear.click()
+    assert await stills.count() == 0
+    await home.page.reload()
+    await home.locator(".saved button").first.wait_for()
+    assert await stills.count() == 0 and await home.locator(".saved button").count() == 1
+    await home.locator(".saved button").click()
+    assert await stills.count() == 3 and await notes.input_value() == "Two rivers.\nWho speaks first?"
+    await clear.click()
+    await foot.filter(has_text="Undo").click()
+    assert await stills.count() == 3
+    await home.locator(".still .face-art").first.click()
+    await home.locator(".pair-editor .keep-clear").click()
+    await home.locator(".saved button").wait_for()
+    assert await stills.count() == 0 and not await home.locator(".pair-editor").is_visible()
     print("CONNECT_ROUTES", flush=True)
 
 async def main():

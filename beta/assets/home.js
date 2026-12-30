@@ -26,7 +26,7 @@ const ui={
  Program:['Programa','Programa','Programme'],Globe:['Globo','Globo','Globe'],
  'Choose a name on the globe to add films.':['Elige un nombre en el globo para añadir películas.','Escolha um nome no globo para adicionar filmes.','Choisissez un nom sur le globe pour ajouter des films.'],
  'Could not create link':['No se pudo crear el enlace','Não foi possível criar o link','Impossible de créer le lien'],
- Genre:['Género','Gênero','Genre'],Earlier:['Anteriores','Anteriores','Précédents'],'Clear filters':['Quitar filtros','Limpar filtros','Effacer les filtres'],
+ Genre:['Género','Gênero','Genre'],'Clear filters':['Quitar filtros','Limpar filtros','Effacer les filtres'],
  Asia:['Asia','Ásia','Asie'],Africa:['África','África','Afrique'],Australia:['Australia','Austrália','Australie'],Europe:['Europa','Europa','Europe'],
  'Under construction':['En construcción','Em construção','En construction'],
  Filters:['Filtros','Filtros','Filtres'],Form:['Forma','Forma','Forme'],Length:['Duración','Duração','Durée'],
@@ -775,6 +775,7 @@ void main(){
  function undoLast(){
   if(!removal)return;
   const {before,words}=removal;
+  if(before.id!==store.current().id&&!store.current().items.length&&store.saved(before.id))store.activate(before.id);
   if(before.id===store.current().id){Object.assign(store.current(),before);store.save()}
   removal=null;note='';refresh();toHeading();announce(t('Undone')+' · '+words);
  }
@@ -2100,6 +2101,22 @@ void main(){
    };
   };
  }
+ // Save and Clear are always there: under Connect, while a line is drawn, and on the page of two (John, 29 Dec 2026).
+ function keepers(){
+  const save=button('',()=>{
+   if(!store.persist()){save.textContent=t('Could not save');return}
+   save.title=t('Saved in this browser');marks();
+  },'keep-save'),clear=button(t('Clear'),()=>{
+   undoable(t('Clear'),()=>store.close());note='';task='';trail=null;crossed=[];exitEditor();refresh();toHeading();
+  },'keep-clear');
+  const marks=()=>{
+   const any=!!store.current().items.length,kept=any&&store.saved(store.current().id)&&!store.dirty();
+   save.textContent=kept?'✓ '+t('Saved'):t('Save');save.disabled=!any||kept;clear.disabled=!any;
+  };
+  keepMarks=keepMarks.filter(([el])=>el.isConnected);keepMarks.push([save,marks]);marks();return [save,clear];
+ }
+ let keepMarks=[];
+ store.subscribe(()=>{for(const [el,marks] of keepMarks)if(el.isConnected)marks()});
  // One field for whatever the reader wants to keep. It is saved in this browser as it is typed.
  function notes(){
   const label=make('label',t('Notes')),field=make('textarea');label.className='notes';field.rows=3;field.maxLength=NOTES;field.value=store.current().note;
@@ -2111,7 +2128,7 @@ void main(){
   pairAt=Math.max(0,Math.min(pairAt,items.length-2));
   const [a,b]=[items[pairAt],items[pairAt+1]],body=make('div'),top=make('div'),faces=make('div'),both=shares(a,b);
   body.className='pair-body';top.className='pair-head';faces.className='faces';
-  top.append(button('← '+t('Back'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'));
+  top.append(button('← '+t('Back'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'),...keepers());
   if(items.length>2){
    const step=n=>{pairAt+=n;paintPair();composer.querySelector(n<0?'.prev':'.next')?.focus({preventScroll:true})},prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next'),bar=make('div');
    prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));prev.disabled=!pairAt;next.disabled=pairAt>=items.length-2;bar.className='pair-steps';bar.append(prev,next);top.append(bar);
@@ -2251,7 +2268,7 @@ void main(){
   const items=gathered(),keep=drawer.dataset.task===task?drawer.scrollTop:0;
   drawer.replaceChildren();drawer.dataset.task=task;
   frame.classList.toggle('drawing',task==='draw');
-  if(task){lineTask();drawer.scrollTop=keep;return}
+  if(task){lineTask();row(...keepers()).classList.add('connect-foot');drawer.scrollTop=keep;return}
   head(t('Connect'),'×',leaveConnect);
   if(items.length<2)drawer.append(Object.assign(make('p',t(items.length?'Add a second film.':'How can films encounter each other?')),{className:'lede'}));
   const theme=themeMenu('',v=>{theme.value='';openGallery('',v)});
@@ -2259,16 +2276,16 @@ void main(){
   if(note)drawer.append(Object.assign(make('p',note),{className:'note said'}));
   if(items.length)drawer.append(stills(items),notes());
   else{
-   // Earlier programmes kept in this browser, only where there are any and only while Connect is empty.
-   const here=store.current().id,rows=store.programmes().filter(c=>c.id!==here).reverse().slice(0,8);
+   // What was saved in this browser is listed while Connect is empty; a press opens it.
+   const here=store.current().id,rows=store.programmes().filter(c=>c.id!==here).reverse();
    if(rows.length){
-    const box=make('div',t('Earlier'));box.className='earlier';
-    for(const c of rows){const first=c.items.find(x=>x.type==='film')?.title||'';box.append(button(store.title(c)||(first+(c.items.length>1?' + '+(c.items.length-1):'')),()=>{store.activate(c.id);refresh()}))}
+    const box=make('div',t('Saved'));box.className='saved';
+    for(const c of rows){const first=c.items.find(x=>x.type==='film')?.title||'';box.append(button(store.title(c)||(first+(c.items.length>1?' + '+(c.items.length-1):'')),()=>{store.activate(c.id);note='';refresh();toHeading()}))}
     drawer.append(box);
    }
   }
   const foot=row();foot.classList.add('connect-foot');
-  if(items.length)foot.append(button(t('Clear'),()=>{undoable(t('Clear'),()=>store.clear());note='';refresh()}));
+  foot.append(...keepers());
   undoButton.hidden=!removal;undoButton.textContent=t('Undo');if(removal){undoButton.title=t('Undo')+' · '+removal.words;foot.append(undoButton)}
   if(items.length>1)foot.append(button(t('Share'),async e=>{
    const b=e.target;let link=pack('r',items,store.current(),'');

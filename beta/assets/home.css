@@ -882,7 +882,9 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .notes{display:block;margin:10px 0 22px;font-size:15px;color:var(--grey)}
 .notes textarea{display:block;box-sizing:border-box;width:100%;min-height:84px;margin:6px 0 0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:0;background:none;color:var(--ink);font:400 17px/1.5 "Atlas Sans",'Atlas Sans Marks',sans-serif;resize:none;overflow:hidden}
 .notes textarea:focus-visible{outline:2px solid #b9770e;outline-offset:0}
-.connect-foot{gap:20px}
+.connect-foot{gap:20px;position:sticky;bottom:-18px;z-index:2;margin:0!important;padding:10px 0 18px;background:var(--paper)}
+.connect-foot button,.pair-head :is(.keep-save,.keep-clear){min-height:40px}
+:is(.keep-save,.keep-clear):disabled{opacity:.45;cursor:default;text-decoration:none}
 .pair-body{display:grid;gap:18px}
 .pair-head{display:flex;align-items:center;gap:22px;margin:0}
 .pair-head button{min-height:40px}
@@ -903,10 +905,12 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 /* one left edge: the globe's two buttons, its count and its tools stand on the page's own */
 .controls,.frame.small:not(.full) .controls,.full .controls,#how{left:var(--edge,64px)}
 .frame.narrow :is(.filter,#families,.controls,#how),.frame.narrow.small:not(.full) .controls{left:18px}
-.earlier{display:grid;justify-items:start;gap:2px;margin-top:10px;font-size:14px;color:var(--grey)}
-.earlier button{min-height:36px;font:400 18px/1.3 var(--serif);text-align:left;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.saved{display:grid;justify-items:start;gap:2px;margin-top:10px;font-size:14px;color:var(--grey)}
+.saved button{min-height:36px;font:400 18px/1.3 var(--serif);text-align:left;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .labels .mute:not(:hover,:focus-visible)>span{opacity:0}
 .face-by a{display:inline-block;padding:4px 0}
 /* the page of two keeps the same left edge, and its stills fit the window's height */
 .pair-body{width:min(100% - 8.8889vw,max(640px,(100dvh - 350px)*32/9));margin:0 0 0 4.4444vw;padding:18px 0 40px}
 @media(max-width:900px){.pair-body{width:auto;margin:0 18px}}
+.pair-head button{white-space:nowrap;flex:none}
+@media(max-width:480px){.pair-head{gap:0 13px;flex-wrap:wrap;font-size:15px}.pair-head button{font-size:15px}.pair-steps{gap:8px}}
