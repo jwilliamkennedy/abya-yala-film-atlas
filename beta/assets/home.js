@@ -60,6 +60,7 @@ const ui={
  'The arrow keys go from land to land once the globe is chosen with Tab.':['Las teclas de flecha van de tierra en tierra cuando el globo se elige con Tab.','As teclas de seta vão de terra em terra quando o globo é escolhido com Tab.','Les touches fléchées vont de terre en terre une fois le globe choisi avec Tab.'],
  'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
  'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du cinéaste'],
+ 'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaborateur (non autochtone)'],
  'Also by':['También de','Também de','Aussi de'],'Also credited':['También en los créditos','Também nos créditos','Également au générique'],
  'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page de cinéaste'],'Theme page':['Página del tema','Página do tema','Page du thème'],
  'Film page':['Página de la película','Página do filme','Page du film'],'Hide details':['Ocultar detalles','Ocultar detalhes','Masquer les détails'],
@@ -893,13 +894,19 @@ void main(){
  function plain(p){
   const browse=mode==='collection';
   if(browse?p.el.classList.contains('land-button'):p.el.tagName==='A')return;
-  const a=browse?button('',()=>openGallery(p.id),'land-button'):link('',url('land',p.id));a.dataset.land=p.id;a.append(p.caption);p.el.replaceWith(a);p.el=a;
+  const a=browse?button('',()=>openGallery(p.id),'land-button'):link('',url('land',p.id));a.dataset.land=p.id;a.append(p.caption);if(p.photo?.isConnected)a.append(p.photo);p.el.replaceWith(a);p.el=a;
+ }
+ // A still that no longer has room fades where it is.
+ function dropPhoto(p){
+  const img=p.photo;p.photo=null;if(!img?.isConnected)return;
+  if(motion.matches||!img.classList.contains('ready')){img.remove();return}
+  img.classList.add('leaving');setTimeout(()=>img.remove(),220);
  }
  function addPhoto(p,f){
   const media=imageFor(f),src=smallCopy(media||'');if(!src)return;
-  let img=p.el.querySelector('img.preview');
-  if(img&&img.getAttribute('src')===src)return;
-  img?.remove();img=make('img');img.className='preview';img.alt='';img.draggable=false;
+  let img=p.el.querySelector('img.preview:not(.leaving)');
+  if(img&&img.getAttribute('src')===src){p.photo=img;return}
+  img?.remove();img=make('img');img.className='preview';img.alt='';img.decoding='async';img.draggable=false;p.photo=img;
   img.onerror=()=>{failed.add(media);img.remove();clearTimeout(photoTimer);photoTimer=setTimeout(layout,65)};
   img.onload=()=>img.classList.add('ready');img.src=src;p.el.append(img);
  }
@@ -928,6 +935,14 @@ void main(){
  // Build this once per edit, independently of the visible captions and filters.
  let programRoutes=[];
  const routePath=d3.geoPath(proj);
+ // A line takes the colour of the themes its two films share, one colour for each family of themes, and is heavier where they
+ // share more; with no theme in common it stays pale (30 Dec 2026).
+ const HUES={'Land and Environment':'land','Sovereignty and Politics':'rule','Knowledge and Continuity':'lore','Lives and Relations':'lives','Expression and Representation':'arts'};
+ const hues=new Map(Object.entries(ATLAS_THEMES_1103.families).flatMap(([group,themes])=>themes.map(v=>[v,HUES[group]||''])));
+ function hueOf(themes){
+  const count=new Map();for(const v of themes){const h=hues.get(v);if(h)count.set(h,(count.get(h)||0)+1)}
+  return [...count].sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+ }
  function collectRoutes(c,locations){
   const linked=new Set(),routes=new Map();
   const pair=(a,b)=>JSON.stringify(a<b?[a,b]:[b,a]);
@@ -938,20 +953,31 @@ void main(){
    else if(linked.has(pair(from,to)))return;
    const key=pair(a,b);
    if(!routes.has(key))routes.set(key,{coordinates:[points.get(a),points.get(b)],type:'LineString'});
-   routes.get(key)[explicit?'solid':'dashed']=true;
+   const route=routes.get(key),f=byID.get(from),g=byID.get(to);
+   route[explicit?'solid':'dashed']=true;route.key=key;
+   if(f&&g)route.themes=[...new Set([...route.themes||[],...shares(f,g)])];
   }
   for(const edge of c.links)include(edge.source,edge.target,true);
   const items=programItems(c,shown?shown.thread:store.activeThread());
   for(let i=1;i<items.length;i++)include(items[i-1].id,items[i].id,false);
+  const drawn=new Set(programRoutes.map(v=>v.key));
   programRoutes=[...routes.values()];
+  for(const route of programRoutes){route.hue=hueOf(route.themes||[]);route.wide=route.themes?.length?Math.min(3.6,2.1+.5*(route.themes.length-1)):1.5;route.fresh=!drawn.has(route.key)}
  }
  function paintRoutes(){
-  const paths=document.createDocumentFragment(),center=[lon,lat];
-  const append=(cls,d)=>{
+  // The same path elements are used from one frame to the next: only their shape changes while the globe moves.
+  const old=[...ties.children].filter(el=>!el.classList.contains('trail')),center=[lon,lat];let used=0;
+  const append=(cls,d,route)=>{
    if(!d)return;
-   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-   line.setAttribute('class',cls);line.setAttribute('d',d);paths.append(line);
+   const at=used++,name=cls+(route.fresh&&cls!=='line-bed'?' drawn':'');let line=old[at];
+   if(!line){line=document.createElementNS('http://www.w3.org/2000/svg','path');ties.append(line)}
+   if(line.getAttribute('class')!==name){line.setAttribute('class',name);line.setAttribute('pathLength','1')}
+   if(line.dataset.hue!==route.hue)line.dataset.hue=route.hue;
+   const wide=String(route.wide+(cls==='line-bed'?2.2:0));if(line.style.strokeWidth!==wide)line.style.strokeWidth=wide;
+   line.setAttribute('d',d);
   };
+  // Every dark bed lies under every line, so no line is cut where two cross.
+  const lines=[];
   for(const route of programRoutes){
    const [a,b]=route.coordinates;
    const front=d3.geoDistance(center,a)<Math.PI/2&&d3.geoDistance(center,b)<Math.PI/2;
@@ -974,10 +1000,12 @@ void main(){
     const offset=second?-bend-20:bend;
     return 'M'+x+','+y+'Q'+((x+u)/2-dy*offset/len)+','+((y+v)/2+dx*offset/len)+' '+u+','+v;
    }
-   if(route.solid)append('connection-line',path(false));
-   if(route.dashed)append('sequence-line',path(route.solid));
+   if(route.solid)lines.push(['connection-line',path(false),route]);
+   if(route.dashed)lines.push(['sequence-line',path(route.solid),route]);
   }
-  ties.replaceChildren(paths);
+  for(const [,d,route] of lines)append('line-bed',d,route);
+  for(const [cls,d,route] of lines)append(cls,d,route);
+  for(const el of old.slice(used))el.remove();
   paintTrail();
  }
  // While the globe moves, the names on it travel with it. Nothing is measured, added or taken away between two frames; the names
@@ -996,9 +1024,19 @@ void main(){
    if(!off)seat(p,x,y);
   }
  }
+ // Stills on the globe keep to the zoom: each doubling of the globe brings about five more and makes each a little larger, from
+ // the few at rest to twenty close in. Between two layouts the ones already there grow with the globe itself.
+ const closer=()=>Math.log2(Math.max(1,rad));
+ const stillWidth=(z=closer())=>{const [from,to]=narrow?[64,92]:mode==='collection'?[104,132]:[84,128];return from+(to-from)*Math.min(1,z/2.6)};
+ const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(8,3+1.7*z):Math.min(20,(full?9:6)+4.6*z))};
+ let laidWidth=84,laidRad=1;
+ function growStills(){
+  const k=(stillWidth()/laidWidth).toFixed(3);
+  if(labels.dataset.k!==k){labels.dataset.k=k;for(const p of riding)if(p.photo?.isConnected)p.photo.style.scale=k}
+ }
  function lines(){if(mode==='collection')paintRoutes();else if(term&&!reading)paintWeb()}
- function layout(){
-  if(tween)return;
+ function layout(during=false){
+  if(tween&&during!==true)return;
   const chosen=map.contains(root.activeElement)&&root.activeElement.dataset.land;
   hover.replaceChildren();hover.hidden=true;
   const bounds=[],kept=new Set(),pictured=new Set(),zoomed=rad>1.10,connected=mode==='collection';
@@ -1007,7 +1045,7 @@ void main(){
   const avoid=[];
   if(connected){
    paintRoutes();
-   for(const path of ties.children){
+   for(const path of ties.querySelectorAll('.connection-line,.sequence-line')){
     const length=path.getTotalLength();
     if(avoid.length>=2000)break;
     for(let d=0;d<length;d+=Math.max(10,length/96)){
@@ -1040,13 +1078,15 @@ void main(){
   // A name keeps clear of the other films' pins, whether they are set before it or after it.
   const pins=list.filter(v=>v.active||v.mine||initial&&!connected&&v.p.feature).map(({p,x,y})=>[p,x,y]);
   const crowd=connected&&citedGroups.size>12;
-  const maxPhotos=narrow?(connected?6:Math.min(4,Math.floor(2*Math.min(rad,2.3)))):connected?(crowd?8:28):Math.min(full||year?14:8,Math.floor((full||year?8:4)*Math.min(rad,2.3)));
+  const maxPhotos=connected?(narrow?6:crowd?8:28):stillCount();
+  const seen=stillWidth();laidWidth=seen;laidRad=rad;delete labels.dataset.k;
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
   const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||narrow||(connected||!(l<189+edge&&t<76))&&!(l<349+edge&&b>cy*2-46));
-  const held=(a,b)=>Number(!!b.p.shown)-Number(!!a.p.shown);   // a name already on the globe keeps its place before a new one
+  // A still, then a name, already on the globe keeps its place before a new one.
+  const held=(a,b)=>Number(!!b.p.photo?.isConnected)-Number(!!a.p.photo?.isConnected)||Number(!!b.p.shown)-Number(!!a.p.shown);
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority||held(a,b));
   else list.sort((a,b)=>Number(b.active||b.near)-Number(a.active||a.near)||Number(b.lit)-Number(a.lit)||Number(!!b.p.feature)-Number(!!a.p.feature)||held(a,b));
   const photoMode=zoomed||connected||!!term||full||!!searchText||!!year;
@@ -1060,7 +1100,7 @@ void main(){
    }
    if(kept.size>=(full?78:cinema?10:narrow?18:44)*Math.min(rad,2.3))break;
    // On a phone the open film's still is right under the globe, so the globe carries only its pin and name (28 Dec 2026).
-   const echo=active&&narrow&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
+   const echo=active&&(narrow||cinema)&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
    const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
    // The open film's name is set larger than the size all names are measured at, and carries a line under it.
@@ -1068,12 +1108,12 @@ void main(){
    const w=p.w,h=p.h+(lit?5:0);
    // At rest the seven films of the opening programme stand on their lands as small stills (19 Dec 2026).
    const resting=feat&&!photoMode&&!active&&!cinema;
-   let photo=!!(pin&&media&&!large&&!echo&&(photoMode?count<maxPhotos:resting&&count<(narrow?3:6)));
+   let photo=!!(pin&&media&&!large&&!echo&&(photoMode||resting)&&count<maxPhotos);
    const low=y+h+13>cy*2-4;
-   const wide=large?(narrow?52:70):resting?(narrow?32:42):(narrow?40:56),ph=large?(narrow?58:79):resting?(narrow?36:47):(narrow?45:63);
+   const wide=large?(narrow?52:70):seen/2,ph=large?(narrow?58:79):Math.round(seen*.5625);
    const above=y-ph-13>(narrow?6:46);
    let top=above?y-ph-13-(low?h+10:0):y+h+15;
-   const px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
+   let px=Math.min(cx*2-wide-side-2,Math.max(wide+side+2,x));
    const box=[px-wide,top,px+wide,top+ph];
    if(photo&&mine&&avoid.length){
     // Try the other side of the pin before falling back to hover preview.
@@ -1084,23 +1124,37 @@ void main(){
     });
     if(bestTop==null)photo=false;
     else{top=bestTop;box[1]=top;box[3]=top+ph}
-   }else if(photo&&(!fits(box)||collides(box)))photo=false;
+   }else if(photo){
+    // Over the pin, under the name, or to either side of them, wherever the ground is clear.
+    const up=y-ph-13,down=y+h+15,shift=wide*.62,flank=Math.max(wide+12,wide+w/2+8),mid=y+6+h/2-ph/2;
+    const spots=[[px,top],[px,above?down:up],[x+shift,up],[x-shift,up],[x+shift,down],[x-shift,down],[x+flank,mid],[x-flank,mid]];
+    const spot=spots.find(([a,b])=>{
+     const q=[a-wide,b,a+wide,b+ph];
+     return fits(q)&&!collides(q)&&!pins.some(([o,m,n])=>o!==p&&m>q[0]-5&&m<q[2]+5&&n>q[1]-5&&n<q[3]+5);
+    });
+    if(!spot)photo=false;else{[px,top]=spot;box[0]=px-wide;box[1]=top;box[2]=px+wide;box[3]=top+ph}
+   }
    const important=active||near||mine&&!crowd||(feat&&!photoMode);
    if(!photo&&pin&&(!important||near&&!active&&!mine&&!feat))plain(p);
-   const node=p.el;
+   let node=p.el;
    if(!node.isConnected)labels.append(node);
    // A cited or chosen land's name looks for clear ground first, and takes its own place if there is none.
    const beside=w/2+12,mid=-h/2-7;   // to the right or left of its pin, as on a printed map
-   const options=lit?[[0,0],[0,20],[0,-20],[36,12],[-36,12],[36,-14],[-36,-14],[0,34],[0,-34]]:important?[[0,0],[beside,mid],[-beside,mid],[0,-h-14],[0,20],[36,12],[-36,12],[beside,14],[-beside,14],[beside,-h-14],[-beside,-h-14],[0,34],[0,h+12],[beside+30,8],[-beside-30,8],[0,2*h+12],[beside+30,mid],[-beside-30,mid],[0,0]]:photo?[[0,0]]:[...p.shown&&p.at?[p.at]:[],[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   const standard=[...p.shown&&p.at?[p.at]:[],[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   const options=lit?[[0,0],[0,20],[0,-20],[36,12],[-36,12],[36,-14],[-36,-14],[0,34],[0,-34]]:important?[[0,0],[beside,mid],[-beside,mid],[0,-h-14],[0,20],[36,12],[-36,12],[beside,14],[-beside,14],[beside,-h-14],[-beside,-h-14],[0,34],[0,h+12],[beside+30,8],[-beside-30,8],[0,2*h+12],[beside+30,mid],[-beside-30,mid],[0,0]]:photo?[[0,0],[0,18],[0,-18],['bare',0],...standard]:standard;
    let placed=false;
    for(const [turn,[dx,dy]] of options.entries()){
-    const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
+    // With its still in the way of a name, the land keeps the name and lets the still go.
+    if(dx==='bare'){photo=false;if(pin&&!mine&&!feat){plain(p);node=p.el;if(!node.isConnected)labels.append(node)}continue}
     const ty=y+dy+(important||lit||photo?(low?-h-10:6):-h/2);
+    // On a phone the globe fills the width, and a name ends where the globe does at that height.
+    const reach=narrow&&!full?Math.max(w/2,Math.sqrt(Math.max(0,rest()**2-Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2))-3):cx-side-2;
+    const left=Math.min(cx+reach-w,Math.max(cx-reach,x+dx-w/2));
     const rect=[left,ty,left+w,ty+h+2];
-    const blocked=!fits(rect)||collides(rect)||pins.some(([q,a,b])=>q!==p&&a>rect[0]-7&&a<rect[2]+7&&b>rect[1]-5&&b<rect[3]+4)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
+    const blocked=!fits(rect)||collides(rect)||photo&&rect[0]<box[2]&&rect[2]>box[0]&&rect[1]<box[3]&&rect[3]>box[1]||pins.some(([q,a,b])=>q!==p&&a>rect[0]-7&&a<rect[2]+7&&b>rect[1]-5&&b<rect[3]+4)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
     if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
-    if(photo){addPhoto(p,f);count++;node.querySelector('.preview')?.classList.toggle('rest',resting)}else node.querySelector('.preview')?.remove();
+    if(photo){addPhoto(p,f);count++;p.photo.classList.toggle('rest',resting);Object.assign(p.photo.style,{width:seen+'px',height:ph+'px',scale:'',transformOrigin:top<y?'50% 100%':'50% 0'})}else dropPhoto(p);
     // A programme land with no clear ground for its name keeps its pin; the name is there on touch, focus and to a screen reader.
     const mute=blocked&&!(active||near||mine);node.classList.toggle('mute',mute);
     bounds.push(mute?[x-7,y-7,x+7,y+7]:rect);kept.add(node);placed=true;p.at=photo||important||lit?null:[dx,dy];
@@ -1108,7 +1162,7 @@ void main(){
     node.classList.toggle('browsing',galleryLand===p.id);node.classList.toggle('in-program',mine);node.classList.toggle('kin',lit);
     seat(p,x,y);
     p.caption.style.left=left-x+'px';p.caption.style.top=ty-y+'px';
-    const image=node.querySelector('img');
+    const image=node.querySelector('img:not(.leaving)');
     if(image){image.style.top=top-y+'px';image.style.left=px-x-wide+'px'}
     node.title=photo?f.title+' · '+f.maker:p.title;
     break;
@@ -1157,7 +1211,7 @@ void main(){
  let sharp=2,beat=0,slow=0;
  function pace(time){
   const gap=time-beat;beat=time;
-  if(gap>0&&gap<700){slow=slow*.8+gap*.2;if(slow>26&&sharp>1){sharp=sharp>1.5?1.5:1;slow=16}}
+  if(gap>0&&gap<700){slow=slow*.8+Math.min(gap,40)*.2;if(slow>26&&sharp>1){sharp=sharp>1.5?1.5:1;slow=16}}
  }
  let lensAt='';
  function land(fetch=false,moving=false){
@@ -1252,7 +1306,9 @@ void main(){
   const level=Math.round(Math.log2(2*Math.PI*r*Math.max(1,Math.min(2,devicePixelRatio*scale))/256));
   const fetch=rad>1.06&&level!==z.requested;
   if(fetch)z.requested=level;
-  land(fetch,true);follow();
+  land(fetch,true);
+  // A long zoom lays the names and stills out again on its way, at each quarter more or less, so they come and go in step with it.
+  if(Math.abs(Math.log(rad/laidRad))>.26&&Math.abs(Math.log(z.goal/rad))>.1){layout(true);z.start=r;if(mode!=='collection')ties.style.transform=''}else{follow();growStills()}
   z.frame=requestAnimationFrame(zoomFrame);
  }
  function zoom(factor,x=cx,y=cy){
@@ -1655,7 +1711,7 @@ void main(){
   // 19 Dec 2026 (John: "the title should be a bit smaller"): 64, 54, 42 or 36 px at rest, by the title's length.
   const tier=f.title.length<12?0:f.title.length<20?1:f.title.length<34?2:3,size=[64,54,42,36][tier];
   $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
-  const made=people(f);$('.affiliation').textContent=t('Filmmaker affiliation')+(made.length>1?' · '+f.maker:'');$('.meta').textContent=description;
+  const made=people(f);$('.affiliation').textContent=t(outside.has(f.record)?'Collaborator (Non-Indigenous)':'Filmmaker affiliation')+(made.length>1?' · '+f.maker:'');$('.meta').textContent=description;
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(v=>{const a=themeLink(v);if(filter.includes(v)){a.href='themes/'+slug(v)+'.html';chosen(a,true,t('Theme page'))}return a}));$('.themes').hidden=!meta.t.length;
   sources(i);
   // An unmapped affiliation belongs to the maker. A separate mapped place
@@ -2057,7 +2113,7 @@ void main(){
  }
  function themeLinks(list,common=[],from=''){
   const box=make('p');
-  for(const term of list){const a=button(term,()=>byTheme(term,from),'by-theme');if(common.includes(term)){const m=make('mark');m.title=t('Themes in common');m.append(a);box.append(m)}else box.append(a)}
+  for(const term of list){const a=button(term,()=>byTheme(term,from),'by-theme');a.dataset.hue=hues.get(term)||'';if(common.includes(term)){const m=make('mark');m.title=t('Themes in common');m.append(a);box.append(m)}else box.append(a)}
   return box;
  }
  // A theme pressed in Connect lists its films. The film chosen there is set beside the film whose theme was pressed, large.
@@ -2412,6 +2468,7 @@ void main(){
  let entrance='';
  function leaveConnect(){navigate(entrance,true)}
  function route(){
+  frame.classList.remove('drawing');besideFilm='';
   galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();hideEditor();originPage='';stepAt='';feedback.textContent='';
   cancelZoom();clearTimeout(photoTimer);
   clearTimeout(timer);clearTimeout(debounce);clearTimeout(moveTimer);cancelAnimationFrame(raf);serial++;

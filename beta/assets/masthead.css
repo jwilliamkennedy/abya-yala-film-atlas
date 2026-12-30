@@ -120,3 +120,9 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
 @media(max-width:480px){main .section-tabs{gap:0 clamp(12px,4.4vw,20px)}}
 /* A finger needs more room than the drawing takes. */
 @media(max-width:900px){:is(.mast-search,.mast-moon){position:relative}:is(.mast-search,.mast-moon)::after{content:"";position:absolute;inset:0 -9px}}
+/* Spanish and French words are longer: their columns follow the words (30 Dec 2026). */
+@media(min-width:901px){
+ html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast{grid-template-columns:minmax(0,1fr) repeat(5,max-content) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px}
+ html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast>.rail-item{margin-right:clamp(13px,1.6vw,26px)}
+}
+@media(min-width:601px) and (max-width:900px){html[data-masthead] #atlas-rail.atlas-mast{padding:0 var(--edge,24px)}}

@@ -152,7 +152,8 @@ def watch_index(records, explore, facets=None, media=None, countries=None, famil
             links = [l for l in links if l.get('url') and whole_film(l.get('title'), l.get('context'))]
             if not links:
                 continue
-            maker = {'id': r['id'], 'name': r['name'], 'people': re.sub(r'\s+(director|filmmaker|artist)$', '', r.get('nation') or r.get('community') or '', flags=re.I)}
+            # A collaborator who is not Indigenous is named as one, never with the people they worked with as if their own.
+            maker = {'id': r['id'], 'name': r['name'], 'people': 'Collaborator (Non-Indigenous)' if str(r.get('entity') or '').lower().startswith('collaborator') else re.sub(r'\s+(director|filmmaker|artist)$', '', r.get('nation') or r.get('community') or '', flags=re.I)}
             codes = [c for c in (r.get('countryCodes') or []) if c in names]
             if f['id'] in seen:
                 it = seen[f['id']]
