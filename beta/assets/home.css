@@ -910,7 +910,45 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .labels .mute:not(:hover,:focus-visible)>span{opacity:0}
 .face-by a{display:inline-block;padding:4px 0}
 /* the page of two keeps the same left edge, and its stills fit the window's height */
-.pair-body{width:min(100% - 8.8889vw,max(640px,(100dvh - 350px)*32/9));margin:0 0 0 4.4444vw;padding:18px 0 40px}
-@media(max-width:900px){.pair-body{width:auto;margin:0 18px}}
 .pair-head button{white-space:nowrap;flex:none}
 @media(max-width:480px){.pair-head{gap:0 13px;flex-wrap:wrap;font-size:15px}.pair-head button{font-size:15px}.pair-steps{gap:8px}}
+/* Connect, 30 December 2026: two frames to fill from the globe; then the two stills, the width of the page. */
+.frame.connect .terra{filter:saturate(.8) brightness(.96)}
+.frame.connect .ties .sequence-line{stroke:#e0a23a;stroke-width:1.5;stroke-dasharray:none;filter:none}
+.frame.connect .labels .in-program img{outline:0;border:0;box-shadow:none}
+.open-frame{min-width:0;margin-bottom:16px;aspect-ratio:16/9;box-sizing:border-box;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.open-frame p{margin:0;padding:0 18px;font-size:16px;line-height:1.35;color:var(--grey);text-align:center;text-wrap:balance}
+.face-title a{text-decoration-color:transparent}
+.theme-links:has(.by-theme){display:flex;flex-wrap:wrap;gap:4px 20px}
+.stills>.theme-links{grid-column:1/-1;margin:0 0 18px!important;font-size:15px}
+.by-theme{display:inline;padding:0;min-height:0;font:inherit;color:inherit;text-align:left;text-decoration:none}
+.by-theme{box-shadow:0 1px color-mix(in srgb,var(--ink) 28%,transparent)}
+.by-theme:hover{color:var(--ink);box-shadow:0 1px var(--ink);text-decoration:none}
+.theme-links mark{background:none;color:var(--ink)}
+.theme-links mark .by-theme{box-shadow:0 2px #e0a23a}
+.still~.theme-links.common .by-theme{color:var(--ink);box-shadow:0 2px #e0a23a}
+.notes textarea,.notes textarea:focus-visible{border:0;outline:0;padding:0;min-height:52px}
+.notes textarea::placeholder{color:var(--grey);opacity:1}
+.notes:focus-within{box-shadow:0 1px #b9770e}
+.pair-editor:focus{outline:0}
+.pair-editor>.pair-body{width:auto;margin:0;min-height:100%;box-sizing:border-box;padding:0;display:flex;flex-direction:column;gap:0}
+.pair-editor .faces{flex:none;margin:0;width:100%}
+.pair-editor .face-art{aspect-ratio:auto;height:clamp(230px,calc(100dvh - var(--mast-size) - 300px),66dvh)}
+.pair-editor .face-words,.pair-editor .face+.face .face-words{border:0;padding:16px 28px 0 var(--edge,64px)}
+.pair-editor .face+.face .face-words{padding-left:22px}
+.pair-editor .face-title{font:400 clamp(24px,2.1vw,31px)/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.012em}
+.pair-editor .face-by{font-size:16px;margin:5px 0 0}
+.pair-editor .face-words .theme-links{margin:11px 0 0;font-size:16px;line-height:1.45;color:var(--grey)}
+.pair-editor .common{margin:16px var(--edge,64px) 0!important}
+.pair-editor .notes{margin:22px var(--edge,64px) 14px;max-width:760px}
+.pair-editor .pair-head{position:sticky;bottom:0;margin:auto 0 0;padding:6px var(--edge,64px) 14px;background:var(--paper)}
+@media(max-width:900px){
+ .pair-editor .faces,.pair-editor .face{display:block}
+ .pair-editor .face-art{height:auto;aspect-ratio:16/9}
+ .pair-editor .face-words,.pair-editor .face+.face .face-words{padding:11px 18px 18px}
+ .pair-editor .face-title{font-size:23px}
+ .pair-editor .notes{margin:4px 18px 12px}
+ .pair-editor .common{margin:4px 18px 0!important}
+ .pair-editor .pair-head{padding:4px 18px 10px}
+ .theme-links .by-theme{min-height:30px}
+}

@@ -30,7 +30,7 @@ async def check_connect(home):
     stills, notes, foot = home.locator(".still"), home.locator(".drawer .notes textarea"), home.locator(".connect-foot button")
     names = lambda: home.locator(".still .face-title").all_inner_texts()
     save, clear = home.locator(".drawer .keep-save"), home.locator(".drawer .keep-clear")
-    assert await stills.count() == 0 and await notes.count() == 0
+    assert await stills.count() == 0 and await notes.count() == 0 and await home.locator(".open-frame").count() == 2
     assert await save.is_disabled() and await clear.is_disabled()   # always there, asleep while Connect is empty
     assert not await home.locator(".filter").is_visible()   # the theme is chosen in one place
     await check_phone(home)
@@ -51,6 +51,10 @@ async def check_connect(home):
     assert first, lands
     await cards.nth(0).click()
     await cards.nth(1).click()
+    # The second film opens the two, large (30 Dec 2026); Globe goes back to Connect.
+    await home.locator(".pair-editor .face").nth(1).wait_for()
+    await home.locator(".pair-editor .pair-back").click()
+    await home.locator(".pair-editor").wait_for(state="detached")
     paths = home.locator(".sequence-line")
     assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
     other = [l for l in lands if l != first and await home.locator(f'.labels [data-land="{l}"] span').count()][0]
@@ -82,6 +86,22 @@ async def check_connect(home):
     await editor.locator(".pair-back").click()
     await home.page.wait_for_url(BASE+"?menu=collection")
     assert await notes.input_value() == "Two rivers.\nWho speaks first?"
+    # A theme pressed on the page of two lists its films in Connect.
+    await home.locator(".still .face-art").first.click()
+    theme = editor.locator(".by-theme").first
+    word = await theme.inner_text()
+    await theme.click()
+    await cards.first.wait_for()
+    assert await home.locator(".land-gallery .theme-select").input_value() == word and not await editor.is_visible()
+    # The film chosen there stands large beside the film whose theme it was; removed again, the order is as before.
+    left = await home.locator(".still .face-title").first.inner_text()
+    await home.locator('.land-film[aria-pressed="false"]').first.click()
+    await editor.locator(".face").nth(1).wait_for()
+    assert await editor.locator(".face-title").first.inner_text() == left and word in await editor.locator(".face").nth(1).inner_text()
+    await editor.locator(".pair-back").click()
+    await editor.wait_for(state="detached")
+    await foot.filter(has_text="Undo").click()
+    assert await stills.count() == 3
     await home.locator(".connect-ways .theme-select").select_option(index=1)
     assert 0 < await cards.count() <= 6
     await home.locator(".gallery-program").click()
