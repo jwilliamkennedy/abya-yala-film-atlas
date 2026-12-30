@@ -41,13 +41,13 @@ html[data-masthead] :is(.tl-time,.tl-stills)[hidden]{display:grid;visibility:hid
 .tl-page button:hover:not(:disabled){border-color:var(--ink)}.tl-page button:disabled{opacity:.35;cursor:default}
 @media(max-width:700px){.tl-page button{width:44px;height:44px}}
 .tl-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px}
-main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;border-radius:10px;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transform:translateY(6px) scale(.985);transition:opacity .28s ease,transform .28s ease}
+main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transform:translateY(6px) scale(.985);transition:opacity .28s ease,transform .28s ease}
 :root main .tl-stills a.on{opacity:1;transform:none}
 :root main .tl-stills a[hidden]{display:block;visibility:hidden}
 .tl-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tl-stills span,.tl-stills span b,.tl-stills small{color:#fff}
-.tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.78));font:400 14px/1.25 var(--serif);text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.tl-stills span b{font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.86));font:600 16.5px/1.2 'Atlas Serif','Atlas Serif Marks',Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tl-stills span b{font-weight:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tl-stills small{display:block;margin-top:2px;font:400 12.5px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-stills a:hover img,.tl-stills a:focus-visible img{transform:scale(1.03)}.tl-stills img{transition:transform .3s ease}
 @media(max-width:700px){.tl-stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tl-time{grid-template-columns:auto 1fr}.tl-n{grid-column:1/-1;grid-row:3}}

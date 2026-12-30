@@ -429,6 +429,7 @@ void main(){
  let landCanvas=make('canvas');landCanvas.className='terra';landCanvas.setAttribute('aria-hidden','true');sphere.after(landCanvas);
  const lens=make('div');lens.className='lens';landCanvas.after(lens);
  let paintLand=null,mapW=920,mapH=804;
+ const mapEnd=()=>map.offsetTop+mapH;   // the globe's foot; on a phone a row of words stands above it
  try{paintLand=landPainter(landCanvas)}catch(error){console.warn('Atlas land painter unavailable',error)}
  let tileFrame=0;
  function tileReady(){
@@ -760,7 +761,7 @@ void main(){
  function closeGallery(){
   galleryLand='';besideFilm='';markCards=null;gallery.remove();gallery.replaceChildren();drawer.hidden=false;
   markGallery();toHeading();
-  if(narrow)frame.scrollTop=Math.max(0,mapH-40);
+  if(narrow)frame.scrollTop=Math.max(0,mapEnd()-6);
  }
  // The last change can be undone, whatever it was: what Connect held before it is kept whole.
  store.subscribe(()=>{removal=null;undoButton.hidden=true});
@@ -872,7 +873,7 @@ void main(){
    n=0;cards.clear();grid.replaceChildren();appendBatch();
   }
   search.oninput=filterList;filterList();title.focus({preventScroll:true});
-  if(narrow)frame.scrollTop=Math.max(0,mapH-Math.min(160,frame.clientHeight*.19));
+  if(narrow)frame.scrollTop=Math.max(0,mapEnd()-Math.min(160,frame.clientHeight*.19));
  }
  function marker(p,f,large){
   const el=p.el;
@@ -1036,13 +1037,15 @@ void main(){
   const type=(narrow?'n':cinema?'c':'w')+typeSet,unmeasured=list.filter(v=>v.p.type!==type);
   for(const {p} of unmeasured)if(!p.el.isConnected)labels.append(p.el);
   for(const {p} of unmeasured){p.w=p.caption.offsetWidth;p.h=p.caption.offsetHeight;if(p.w)p.type=type}
+  // A name keeps clear of the other films' pins, whether they are set before it or after it.
+  const pins=list.filter(v=>v.active||v.mine||initial&&!connected&&v.p.feature).map(({p,x,y})=>[p,x,y]);
   const crowd=connected&&citedGroups.size>12;
   const maxPhotos=narrow?(connected?6:Math.min(4,Math.floor(2*Math.min(rad,2.3)))):connected?(crowd?8:28):Math.min(full||year?14:8,Math.floor((full||year?8:4)*Math.min(rad,2.3)));
   let count=0;
   const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
-  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||!(narrow?l<240&&t<58:l<189+edge&&t<76)&&!(narrow?l<292&&b>cy*2-60:l<349+edge&&b>cy*2-72));
+  const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||narrow||(connected||!(l<189+edge&&t<76))&&!(l<349+edge&&b>cy*2-46));
   const held=(a,b)=>Number(!!b.p.shown)-Number(!!a.p.shown);   // a name already on the globe keeps its place before a new one
   if(zoomed||connected||!initial)list.sort((a,b)=>a.priority-b.priority||held(a,b));
   else list.sort((a,b)=>Number(b.active||b.near)-Number(a.active||a.near)||Number(b.lit)-Number(a.lit)||Number(!!b.p.feature)-Number(!!a.p.feature)||held(a,b));
@@ -1060,6 +1063,8 @@ void main(){
    const echo=active&&narrow&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
    const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
    if(pin)marker(p,f,large);else plain(p);
+   // The open film's name is set larger than the size all names are measured at, and carries a line under it.
+   if(active&&!labels.classList.contains('moving')){p.w=p.caption.offsetWidth;p.h=p.caption.offsetHeight+4;p.type=''}
    const w=p.w,h=p.h+(lit?5:0);
    // At rest the seven films of the opening programme stand on their lands as small stills (19 Dec 2026).
    const resting=feat&&!photoMode&&!active&&!cinema;
@@ -1086,13 +1091,13 @@ void main(){
    if(!node.isConnected)labels.append(node);
    // A cited or chosen land's name looks for clear ground first, and takes its own place if there is none.
    const beside=w/2+12,mid=-h/2-7;   // to the right or left of its pin, as on a printed map
-   const options=lit?[[0,0],[0,20],[0,-20],[36,12],[-36,12],[36,-14],[-36,-14],[0,34],[0,-34]]:important?[[0,0],[beside,mid],[-beside,mid],[0,-h-14],[0,20],[36,12],[-36,12],[beside,14],[-beside,14],[beside,-h-14],[-beside,-h-14],[0,34],[0,0]]:photo?[[0,0]]:[...p.shown&&p.at?[p.at]:[],[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
+   const options=lit?[[0,0],[0,20],[0,-20],[36,12],[-36,12],[36,-14],[-36,-14],[0,34],[0,-34]]:important?[[0,0],[beside,mid],[-beside,mid],[0,-h-14],[0,20],[36,12],[-36,12],[beside,14],[-beside,14],[beside,-h-14],[-beside,-h-14],[0,34],[0,h+12],[beside+30,8],[-beside-30,8],[0,2*h+12],[beside+30,mid],[-beside-30,mid],[0,0]]:photo?[[0,0]]:[...p.shown&&p.at?[p.at]:[],[0,0],[0,-18],[0,18],[-28,0],[28,0],[-35,-16],[35,16],[0,35]];
    let placed=false;
    for(const [turn,[dx,dy]] of options.entries()){
     const left=Math.min(cx*2-w-side-2,Math.max(side+2,x+dx-w/2));
     const ty=y+dy+(important||lit||photo?(low?-h-10:6):-h/2);
     const rect=[left,ty,left+w,ty+h+2];
-    const blocked=!fits(rect)||collides(rect)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
+    const blocked=!fits(rect)||collides(rect)||pins.some(([q,a,b])=>q!==p&&a>rect[0]-7&&a<rect[2]+7&&b>rect[1]-5&&b<rect[3]+4)||(!photo&&Math.max(Math.abs(left-cx),Math.abs(left+w-cx))**2+Math.max(Math.abs(ty-cy),Math.abs(ty+h-cy))**2>(r-4)**2);
     if(blocked&&!(important&&turn===options.length-1))continue;
     if(large||photo){bounds.push(box);pictured.add(media)}
     if(photo){addPhoto(p,f);count++;node.querySelector('.preview')?.classList.toggle('rest',resting)}else node.querySelector('.preview')?.remove();
@@ -2520,7 +2525,7 @@ void main(){
     history.replaceState({...history.state,connectionPage:false},'',url);
    }
   }
-  if(narrow&&mode&&mode!=='collection')frame.scrollTo({top:Math.max(0,mapH*.55)});
+  if(narrow&&mode&&mode!=='collection')frame.scrollTo({top:Math.max(0,mapEnd()-mapH*.45)});
 
   remember();
  }

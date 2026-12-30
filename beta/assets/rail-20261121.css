@@ -441,3 +441,6 @@ html[data-masthead]:root body>.page-foot{margin-top:16pt!important;font-size:9pt
 html[data-masthead] body>main:not(#_) .themes a{border-bottom:0!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--under)}
 html[data-masthead] body>main:not(#_) .themes a:is(:hover,:focus-visible){text-decoration-color:currentColor}
 @media print{html[data-masthead] body>main:not(#_) .watch-theme{display:none!important}html[data-masthead] body>main:not(#_) :is(a,a cite){text-decoration:none!important}}
+/* On a phone the reading pages stand on the bar's own left edge, as the Index and the home do (30 Dec 2026). */
+@media(max-width:600px){html[data-masthead] body>main:is(:has(>nav.eyebrow.pair),:has(>.about-tabs),:has(#care-downloads)){padding-left:var(--edge)!important;padding-right:var(--edge)!important}}
+@media(max-width:640px){html[data-masthead] main .bars>:last-child i{direction:rtl;white-space:nowrap}}

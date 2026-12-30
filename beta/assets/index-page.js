@@ -121,10 +121,9 @@ const here=(set,tab=state.tab)=>{const q=new URLSearchParams();for(const k of KE
 const narrow=(key,value,label,title,cls='')=>`<a${cls?` class="${cls}"`:''} href="${esc(here({[key]:value}))}" data-narrow="${key}" data-value="${esc(value)}"${title?` title="${esc(title)}"`:''}>${esc(label)}</a>`;
 /* A blank in the record. The atlas does not hold the reason, so none is given. */
 const blank=()=>`<span class="ix-blank">${esc(T('Not recorded'))}</span>`;
-const initial=f=>[...f.title.replace(/^[^\p{L}\p{N}]+/u,'')][0]||'·';
-function thumb(f){return f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="${esc(initial(f))}">`:`<span class="ix-thumb none" aria-hidden="true">${esc(initial(f))}</span>`}
+function thumb(f){return f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<span class="ix-thumb none" aria-hidden="true"></span>`}
 /* A still that will not load gives way to the title's first letter. */
-app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const s=document.createElement('span');s.className='ix-thumb none';s.setAttribute('aria-hidden','true');s.textContent=img.dataset.i||'·';img.replaceWith(s);},true);
+app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const s=document.createElement('span');s.className='ix-thumb none';s.setAttribute('aria-hidden','true');img.replaceWith(s);},true);
 /* Running times in whole minutes, as on every film card. */
 const mins=f=>f.min?Math.max(1,Math.round(+f.min)):0;
 /* The title is the one link that fills the row (index-page.css, .ix-t::after); the other links stand above it. */
