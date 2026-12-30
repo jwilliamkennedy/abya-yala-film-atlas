@@ -1,5 +1,5 @@
-@import url("masthead.css?v=17-bar");
-@import url("fonts72.css");
+@import url("masthead.css?v=20-phone");
+@import url("fonts72.css?v=3-scripts");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
    already draws round a chosen land: the knot on the rail's thread, the Constellations star, the dot by a land's name.
@@ -209,14 +209,235 @@ html[data-rail] #weave-notice{bottom:52px!important}
 /* Public desktop masthead */
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:AtlasTitle;src:url(fonts72/bodoni-moda-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF;font-display:swap}
-@media(min-width:901px){
+@font-face{font-family:AtlasTitle;font-style:normal;font-weight:400;font-display:swap;src:url(fonts72/more-serif-400-normal.woff2) format('woff2');unicode-range:U+0180-0191,U+0193-0211,U+0214-0217,U+021C-0236,U+0238-02C5,U+02C8-02D9,U+02DB,U+02DE-02FF,U+0302,U+0305-0307,U+0309-0322,U+0324-0338,U+03B2-03B4,U+03B8,U+03BB,U+03C7,U+03CB,U+03CE,U+0410,U+0412,U+041B,U+041F-0420,U+0427,U+0430-0448,U+044B-044F,U+1D41,U+1D43-1D4D,U+1D58,U+1DBF,U+1E00-1E7F,U+1E8A-1E9D,U+1E9F-1EF1,U+1EF4-1EFF,U+200D,U+2011,U+2015,U+2027,U+202F,U+2032-2033,U+207F,U+2C61,U+A722-A725,U+A789,U+A78B-A78C}
+/* 27 Dec 2026: at every width. Phones had kept another title face and an older header. */
 html[data-masthead][data-rail]{--rail-w:0px;--mast-size:clamp(64px,5vw,72px);scroll-padding-top:var(--mast-size)}
 html[data-masthead]:not([data-reading-theme=night]){--ui-paper:#f4f5f6;--ui-ink:#1c2940;--ui-muted:#515b70;--bg:var(--ui-paper);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:#c8d0d2;--link:#1c2940;color-scheme:light}
-html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",sans-serif}
-html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
-html[data-masthead] body>main h1{font-size:clamp(40px,4.6vw,76px)!important;line-height:1.13!important}
+/* Night: the pages that carry their own colours (Resources, About) took the visitor's system setting for boxes and quiet text, so a box could be pale under pale words. */
+html[data-masthead][data-reading-theme=night]{--bg:var(--ui-paper);--bg2:var(--ui-surface);--card:var(--ui-surface);--ink:var(--ui-ink);--muted:var(--ui-muted);--line:var(--ui-line);--gold:var(--ui-accent)}
+html[data-masthead] body{padding-left:0!important;font-family:"Atlas Sans",'Atlas Sans Marks',sans-serif}
+html[data-masthead] body>main :is(h1,h2){font-family:AtlasTitle,"Atlas Serif",'Atlas Serif Marks',Georgia,serif!important;letter-spacing:-.026em;font-weight:400}
+@media(min-width:901px){html[data-masthead] body>main h1{font-size:clamp(40px,4.6vw,76px)!important;line-height:1.13!important}}
 html[data-masthead] body>main :is(.card,.pic,.artwork){border-radius:0!important}
 html[data-masthead] body{padding-top:var(--mast-size)!important}
 html:root[data-masthead][data-rail] main :is(.contents-wrap,.tools){top:var(--mast-size)}
 html[data-masthead][data-reading-theme=night] #atlas-rail{--mast-paper:var(--ui-paper);--mast-ink:var(--ui-ink)}
+@media(max-width:900px){
+html[data-masthead][data-rail]{--mast-size:58px}
+html:root[data-masthead][data-rail] main .tools{top:calc(var(--mast-size) + var(--tools-top,0px))}
 }
+/* 27 Dec 2026: actions are words, as on the Atlas and in Connect (John, 6 Dec: "options as words, not pills"). Watch, Themes, Languages, the
+   filmmakers' pages and Saved had kept their pills. The press area stays 36 px or more. */
+html[data-masthead] body>main :is(.now-acts .btn,.on-now .btn,.facet-bar button,.facet-pick>summary,.actions a,.actions button,.cite button,.scr,.watch-theme,.shelf-head .all){
+ min-height:36px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ui-ink)!important;font-weight:400}
+html[data-masthead] body>main :is(.now-acts .btn:not(.step),.on-now .btn,.facet-bar .all,.actions a,.actions button,.cite button,.scr,.watch-theme){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+html[data-masthead] body>main :is(.now-acts .btn,.on-now .btn,.facet-bar button,.actions a,.actions button,.cite button,.scr,.watch-theme):is(:hover,:focus-visible){text-decoration-color:currentColor}
+html[data-masthead] body>main .actions .primary{font-weight:600}
+html[data-masthead] body>main .scr[aria-pressed=true]{font-weight:600}
+html[data-masthead] body>main :is(.now-acts,.actions){gap:0 22px}
+html[data-masthead] body>main .now-acts .btn.step{min-width:28px}
+html[data-masthead] body>main .facet-pick>summary{min-width:230px;border-bottom:1px solid color-mix(in srgb,var(--ui-ink) 38%,transparent)!important;font-size:16px}
+html[data-masthead] body>main .facet-bar{gap:10px}
+html[data-masthead] body>main .facet-bar .step{width:36px;font-size:18px}
+html[data-masthead] body>main .facet-bar .all[aria-pressed=true]{text-decoration:none;color:var(--ui-muted)!important}
+html[data-masthead] body>main :is(.seg,.tabs){padding:0;gap:20px;border-radius:0;background:none}
+html[data-masthead] body>main :is(.seg,.tabs) button{min-height:40px;padding:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ui-muted)}
+html[data-masthead] body>main :is(.seg button[aria-pressed=true],.tabs button[aria-selected=true]){color:var(--ui-ink);box-shadow:inset 0 -1px currentColor!important}
+html[data-masthead] body>main :is(.frame,.q-pic,.card .pic,.tl-stills a,.thumb,.noimg,.tools select,#q,input,textarea,select){border-radius:0!important}
+@media(max-width:480px){html[data-masthead] body>main .facet-pick>summary{min-width:0;font-size:15px}}
+/* 27 Dec 2026: one frame. The Index, its sections, the filmmakers' pages, Watch and Saved all begin at the bar's own edge, so a title
+   stays where it is from page to page. About's three pages keep their centred reading column. */
+html[data-masthead]{--edge:4.4444vw}
+@media(max-width:900px){html[data-masthead]{--edge:clamp(16px,4.6vw,24px)}}
+html[data-masthead] body>main:not(.w,.ix-main):is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs),.is-collaborator){box-sizing:border-box;max-width:none!important;margin:0!important;padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+html[data-masthead] body>main .ix{max-width:none;padding-left:var(--edge);padding-right:var(--edge)}
+html[data-masthead] body>main.w{--pad:var(--edge);max-width:none!important}
+html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) :is(.who,.cite,ul.src,.note,#list,#views){max-width:62rem}
+html[data-masthead] body>main .facet-index ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+html[data-masthead] body>main article.theme h1{margin:20px 0 6px}
+html[data-masthead] body>main article.theme .codes{display:flex;gap:18px;align-items:baseline;margin:0 0 20px;color:var(--ui-muted);font-size:15px}
+html[data-masthead] body>main article.theme .watch-theme{font-size:15px}
+html[data-masthead] body>main .facet-bar.own{display:flex;align-items:center;gap:10px;position:sticky;top:var(--mast-size);z-index:30;margin:0;padding:8px 0;background:color-mix(in srgb,var(--ui-paper) 95%,transparent)}
+html[data-masthead] body>main .facet-bar.own a:not(.facet-pick a){color:var(--ui-ink)!important;border:0!important}
+html[data-masthead] body>main .facet-bar.own .step{display:grid;place-items:center;width:36px;min-height:36px;font-size:18px}
+html[data-masthead] body>main .facet-bar.own span.step{opacity:.35}
+html[data-masthead] body>main .facet-bar.own .where{min-width:5ch;font-size:16px}
+html[data-masthead] body>main .facet-bar.own .all{margin-left:auto;padding:8px 0;font-size:14.5px}
+@media(min-width:901px){html[data-masthead] body>main article.theme ol.films .ti{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 32px;align-items:baseline}
+html[data-masthead] body>main article.theme ol.films .by{margin:0;font-size:15px}
+html[data-masthead] body>main article.theme .decades{max-width:62rem}}
+/* The foot. */
+body>.page-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;box-sizing:border-box;margin:56px 0 0;padding:20px var(--edge,24px) 30px;border-top:1px solid var(--ui-line);color:var(--ui-muted);font:400 14px/1.4 "Atlas Sans",'Atlas Sans Marks',sans-serif}
+body>.page-foot :is(a,button){min-height:32px;padding:5px 0;border:0;background:none!important;color:var(--ui-ink)!important;font:inherit;text-decoration:none;cursor:pointer}
+body>.page-foot :is(a,button):is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+body>.page-foot [data-updated]{margin-left:auto}
+@media(max-width:600px){body>.page-foot [data-updated]{margin-left:0;flex-basis:100%}}
+/* Paper: the words, the credits and the sources; not the bar, the tools or the player. */
+@media print{
+@page{margin:18mm 16mm}
+html,body{background:#fff!important;color:#000!important;padding:0!important}
+html[data-masthead]:root,html[data-masthead][data-reading-theme=night]:root{--ui-paper:#fff;--ui-surface:#fff;--ui-wash:#fff;--ui-ink:#000;--ui-muted:#444;--ui-line:#bbb;--ink:#000;--muted:#444;--line:#bbb;--bg:#fff;--card:#fff;--edge:0px;color-scheme:light}
+#atlas-rail,body>header,.section-tabs,.about-tabs,.facet-bar,.actions,.scr,.now-acts,#now,.on-now,.tools,.tl-time,.tl-page,.tl-stills,.ix-tools,.ix-az,.ix-views,.ix-go,.ix-pick-bar,.contents-wrap,.cite button,form,[data-cite-page],.page-foot a{display:none!important}
+body>main{padding:0!important;max-width:none!important}
+body>main h1{font-size:28pt!important}
+body>main li,.film,.ix-row{break-inside:avoid}h2,h3{break-after:avoid}
+details:not([open])>*{display:block!important}
+main a[href^="http"]:not(.watch-theme){color:#000!important}
+ul.src a[href^="http"]::after{content:" <" attr(href) ">";font-size:9pt;color:#444;overflow-wrap:anywhere}
+.page-foot{margin-top:20pt!important;padding:8pt 0!important}
+.page-foot::before{content:"indigenouscinemaatlas.org"}
+}
+/* ===== 27 Dec 2026: one rhythm for the reading pages (filmmakers, Themes, Languages, Timeline, Saved, About, Data and CARE, Resources,
+   Suggest a correction, Map sources). One scale: title, section 24–32, name 18–20, text 17, small 15, least 13. The words above a title
+   (tabs, or the way back) take one height, so a title stands at the same place on every page. ===== */
+html[data-masthead]{--t-sec:clamp(24px,17px + 1vw,32px);--t-name:19px;--t-text:17px;--t-small:14px;--t-least:12.5px;
+ --hair:color-mix(in srgb,var(--ui-ink) 14%,transparent);--under:color-mix(in srgb,var(--ui-ink) 32%,transparent);--bar-ink:color-mix(in srgb,var(--ui-ink) 74%,var(--ui-paper))}
+html[data-masthead] body>main:not(.w,.ix-main):not(:has(>:is(.about-tabs,.eyebrow))){padding-top:clamp(18px,2.6vw,40px)!important;padding-bottom:32px!important;font-size:var(--t-text);line-height:1.6}
+html[data-masthead] body>main:not(.w,.ix-main):not(:has(>:is(.about-tabs,.eyebrow)))>:is(.section-tabs,.about-tabs,.crumb,.eyebrow){display:flex;align-items:center;min-height:44px;margin:0 0 14px!important}
+html[data-masthead] body>main:not(.w,.ix-main)>:is(.crumb,.eyebrow){font:400 13px/1 var(--ui-sans);letter-spacing:0;text-transform:none;color:var(--ui-muted)}
+html[data-masthead] body>main:not(.w,.ix-main):not(:has(>:is(.about-tabs,.eyebrow))) h1{margin:0 0 14px!important;max-width:22em;text-wrap:balance}
+html[data-masthead] body>main:not(.w,.ix-main):not(:has(>:is(.about-tabs,.eyebrow)))>h2{margin:48px 0 12px;padding-top:0;border-top:0}
+@media(min-width:901px){html[data-masthead] body>main:has(>.tabs)>h1{margin-top:58px!important}}
+/* tabs: one line at every width; on the narrowest phones and in longer languages they scroll sideways */
+html[data-masthead] main :is(.section-tabs,.about-tabs){flex-wrap:nowrap;gap:0 22px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+html[data-masthead] main :is(.section-tabs,.about-tabs)::-webkit-scrollbar{display:none}
+html[data-masthead] main :is(.section-tabs,.about-tabs) a{flex:none;white-space:nowrap;font-size:15px}
+@media(max-width:900px){html[data-masthead] main .about-tabs a{font-size:14px}}
+@media(max-width:480px){html[data-masthead] main .section-tabs{gap:0 clamp(7px,2.1vw,18px);margin-right:calc(-1*var(--edge))!important;padding-right:var(--edge)}html[data-masthead] main .section-tabs a{font-size:clamp(13px,3.6vw,15px)}}
+/* About, Data and CARE, Resources, Suggest a correction and Map sources keep the main site's own margins (John, 29 Dec 2026): no rule of the beta's
+   sets their column, title or spacing */
+html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) :is(.who,.note,ul.src,.cite){max-width:37em}
+html[data-masthead] body>main:is(:has(>.section-tabs),:has(>.crumb),:has(>.tabs)) .who{font-size:var(--t-text);line-height:1.55;margin:0}
+/* charts: the page's ink; a column leads to its decade */
+html[data-masthead] main .bars{gap:clamp(3px,.7vw,10px);height:150px;margin:28px 0 6px;border-bottom:1px solid var(--ui-ink)}
+html[data-masthead] main .bars>*{font-size:12px;color:var(--ui-muted)!important;border:0!important}
+html[data-masthead] main .bars b{font-size:13px}
+html[data-masthead] main .bars i{padding:5px 0 7px;line-height:1}
+html[data-masthead] main .bars a span,html[data-masthead] main .decades .b{background:var(--bar-ink);opacity:1;border-radius:0;transition:background-color .15s}
+html[data-masthead] main .bars a:is(:hover,:focus-visible,[aria-current]) span,html[data-masthead] main .decades a:is(:hover,:focus-visible) .b{background:var(--ui-ink)}
+html[data-masthead] main .bars a:is(:hover,:focus-visible) i,html[data-masthead] main .decades a:is(:hover,:focus-visible) .d{color:var(--ui-ink);text-decoration:underline;text-underline-offset:3px}
+html[data-masthead] main .bars a[aria-current]{color:var(--ui-ink)!important}
+html[data-masthead] main .bars a[aria-current] i{box-shadow:inset 0 -2px 0 var(--atlas-select);color:var(--ui-ink)}
+html[data-masthead] main .decades{margin:0 0 6px}
+html[data-masthead] main .decades .col{border:0!important;color:inherit;min-height:44px}
+html[data-masthead] main .decades :is(.v,.d){font-size:13px;white-space:nowrap}
+html[data-masthead] main .decades .d{padding-bottom:4px}
+html[data-masthead] main .undated{font-size:var(--t-least)}
+@media(max-width:640px){html[data-masthead] main .decades{gap:3px}html[data-masthead] main .decades .col:nth-last-child(even) .d{color:transparent!important}html[data-masthead] main :is(.bars b,.bars>*,.decades .v,.decades .d){font-size:12px}
+html[data-masthead] main .bars>:nth-child(n) i{visibility:visible}html[data-masthead] main .bars>:nth-last-child(even) i{color:transparent!important;box-shadow:none}html[data-masthead] main .bars>[aria-current]:nth-last-child(n) i{color:var(--ui-ink)!important;box-shadow:inset 0 -2px 0 var(--atlas-select)}}
+@media(max-width:480px){html[data-masthead] main .bars b{letter-spacing:-.07em}}
+@media(max-width:640px){html[data-masthead] main .bars>:has(+[aria-current]):nth-child(n) i,html[data-masthead] main .bars>[aria-current]+:nth-child(n) i{color:transparent!important}}
+/* lists of films: year, title, who made it, in columns that line up; every name can be pressed */
+html[data-masthead] main ol.films:has(cite)>li{scroll-margin-top:calc(var(--mast-size) + 64px);outline-offset:4px;grid-template-columns:clamp(48px,6vw,84px) minmax(0,1fr)}
+html[data-masthead] main ol.films:has(cite)>li:target{background:none;box-shadow:inset 0 2px 0 var(--atlas-select)}
+html[data-masthead] main ol.films cite{font-size:var(--t-name);line-height:1.35}
+html[data-masthead] main ol.films .yr,html[data-masthead] main .tl .y{font-size:14px;color:var(--ui-muted);padding-top:0;line-height:calc(var(--t-name)*1.35)}
+html[data-masthead] main :is(ol.films .by,.tl small){font-size:var(--t-small);line-height:1.45;color:var(--ui-muted)}
+html[data-masthead] main :is(ol.films .by a,.tl small a,.fm a,.themes a,.lands a,.who a,.collab-with a){color:inherit!important;border-bottom:1px solid var(--under)!important}
+html[data-masthead] main :is(ol.films .by a,.tl small a,.fm a,.themes a,.lands a,.who a):is(:hover,:focus-visible){color:var(--ui-ink)!important;border-bottom-color:var(--ui-ink)!important}
+html[data-masthead] main :is(.ft a,.tl .t){color:var(--ui-ink)!important;border-bottom:1px solid color-mix(in srgb,var(--ui-ink) 20%,transparent)!important}
+html[data-masthead] main :is(.ft a,.tl .t):is(:hover,:focus-visible){border-bottom-color:var(--ui-ink)!important}
+html[data-masthead] main .tl li{grid-template-columns:clamp(48px,6vw,84px) minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-color:var(--hair)}
+html[data-masthead] main .tl .t{font:italic 400 var(--t-name)/1.35 var(--ui-serif);border-bottom:0}
+html[data-masthead] main .tl .scr{font-size:14px;min-height:28px}
+html[data-masthead] main .dec{margin-top:26px;border-top:1px solid var(--ui-ink)}
+html[data-masthead] main .yr{margin-left:0;border-color:var(--hair)}
+html[data-masthead] main .yr>summary{min-height:52px;font-size:var(--t-name)}
+html[data-masthead] main details.yr{scroll-margin-top:calc(var(--mast-size) + 54px)}
+html[data-masthead] main .yr>summary small{font-size:14px}
+html[data-masthead] body>main .facet-bar.own{font-size:15px;margin-bottom:22px}
+html[data-masthead] main .facet-bar.own .near{display:inline-flex;align-items:center;min-height:36px;margin-right:14px}
+html[data-masthead] main .facet-bar.own .near:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+html[data-masthead] main .facet-bar.own .all{font-size:15px}
+html[data-masthead] main article.theme h1{margin-top:0!important}
+html[data-masthead] main .facet-list>li>h2{font-size:clamp(34px,3.6vw,56px)!important;line-height:1.13!important;margin:0 0 12px}
+html[data-masthead] main .fam>h2{font:400 15px/1.3 var(--ui-sans)!important;letter-spacing:0;text-transform:none;margin:10px 0 8px}
+html[data-masthead] main .facet-list .codes,html[data-masthead] main article.theme .codes{font-size:var(--t-small)!important;gap:18px;margin:0 0 22px}
+html[data-masthead] main .facet-index h2{font-size:16px!important;line-height:1.25!important}
+html[data-masthead] main .facet-index .nm{font-size:14.5px}
+html[data-masthead] main .facet-index .n{font-size:13px}
+html[data-masthead] main .facet-index li a{min-height:36px;box-sizing:border-box}
+html[data-masthead] main .strip i{border-radius:0}
+html[data-masthead] main .strip-key{font-size:var(--t-least)}
+@media(min-width:901px){html[data-masthead] main :is(.dec .tl li>span:nth-child(2),.facet-list ol.films .ti){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 32px;align-items:baseline}
+html[data-masthead] main :is(.dec .tl small,.facet-list ol.films .by){grid-column:auto;margin:0}
+html[data-masthead] main .facet-list .decades{max-width:62rem}}
+@media(max-width:900px){html[data-masthead] main .tl li>span:nth-child(2) small{margin-top:3px}}
+/* a filmmaker's page: still, film, sources */
+html[data-masthead] main .lands,html[data-masthead] main .aka{font-size:var(--t-small);line-height:1.55;margin:6px 0 0;color:var(--ui-muted);max-width:46em}
+html[data-masthead] main .actions{margin:14px 0 0}
+html[data-masthead] main:not(:has(>.eyebrow)) :is(.actions a,.actions button){font-size:var(--t-small)}
+html[data-masthead] main h2 small{font-size:var(--t-small);margin-left:4px}
+html[data-masthead] main ol.films:has(.ft){border-top:1px solid var(--ui-ink)}
+html[data-masthead] main ol.films:has(.ft)>li{display:grid;grid-template-columns:clamp(96px,14vw,200px) minmax(0,1fr);gap:8px clamp(14px,2.2vw,32px);padding:18px 0;border-bottom:1px solid var(--hair);scroll-margin-top:calc(var(--mast-size) + 8px)}
+html[data-masthead] main ol.films:has(.ft)>li:target{background:none;box-shadow:inset 0 2px 0 var(--atlas-select)}
+html[data-masthead] main :is(.thumb,.noimg){width:100%;aspect-ratio:16/10}
+html[data-masthead] main .thumbln{border:0!important}html[data-masthead] main .thumbln:hover :is(.thumb,.noimg){outline:1px solid var(--ui-ink);outline-offset:3px}
+html[data-masthead] main .ft{font:400 var(--t-name)/1.35 var(--ui-serif)}html[data-masthead] main .ft small{font-size:13px}
+html[data-masthead] main .fm{font-size:var(--t-small);line-height:1.5;margin:3px 0 0}
+html[data-masthead] main .themes{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--ui-muted)}
+html[data-masthead] main .fl{grid-column:2;font-size:13px;gap:4px 18px;margin:0}
+html[data-masthead] main .fl a{border-bottom-color:var(--under)!important}html[data-masthead] main .fl .scr{font-size:13px;min-height:28px}
+@media(min-width:1101px){html[data-masthead] main ol.films:has(.ft)>li{grid-template-columns:200px minmax(0,1fr) minmax(240px,290px)}
+html[data-masthead] main .fl{grid-column:3;grid-row:1;flex-direction:column;align-items:flex-start;align-self:start}}
+@media(max-width:560px){html[data-masthead] main .fl{grid-column:1/-1}}
+html[data-masthead] main:not(:has(>.about-tabs)) .src li{font-size:var(--t-small)}
+html[data-masthead] main .cite{background:none;border:0;padding:0;font-size:var(--t-small)}
+html[data-masthead] main .cite button{font-size:13px;margin-left:10px}html[data-masthead] main .cite p:last-child button{margin-left:0}
+html[data-masthead] main :is(.collab,.ctag){background:none;padding:0;color:var(--ui-muted);font:400 13px/1.5 var(--ui-sans);letter-spacing:0;text-transform:none}
+html[data-masthead] main .collab{font-size:var(--t-small)}html[data-masthead] main .ctag::before{content:"("}html[data-masthead] main .ctag::after{content:")"}
+html[data-masthead] main.is-collaborator .who,html[data-masthead] main ul.dir li.is-collaborator{border-left:0;padding-left:0}
+/* A to Z */
+html[data-masthead] main .az{gap:2px 6px;margin:14px 0 8px}
+html[data-masthead] main .az a{display:grid;place-items:center;min-width:32px;min-height:36px;padding:0;border:0!important;font-size:17px}
+html[data-masthead] main .az a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px}
+html[data-masthead] main #q{max-width:37em;display:block;margin:18px 0 0}
+html[data-masthead] main ul.dir{columns:3 260px;column-gap:40px}
+html[data-masthead] main ul.dir li{padding:8px 0;border-color:var(--hair);font-size:var(--t-text);line-height:1.4}
+html[data-masthead] main ul.dir a{border-bottom-color:transparent!important}html[data-masthead] main ul.dir a:is(:hover,:focus-visible){border-bottom-color:var(--ui-ink)!important}
+html[data-masthead] main ul.dir small{font-size:14px}
+/* Saved */
+html[data-masthead] main .tabs button{font-size:15px}
+html[data-masthead] main #list,html[data-masthead] main #views{max-width:54rem;border-top:1px solid var(--ui-ink);margin-top:14px}
+html[data-masthead] main :is(#list,#views):empty{border:0}
+html[data-masthead] main #list li{grid-template-columns:28px minmax(0,1fr) auto;padding:14px 0}html[data-masthead] main #views li{grid-template-columns:minmax(0,1fr) auto}
+html[data-masthead] main #list textarea{margin-top:6px;font-size:16px;background:transparent}
+html[data-masthead] main .mv{min-width:36px;min-height:36px;padding:0;font-size:16px;color:var(--ui-ink);background:none!important}
+@media(max-width:560px){html[data-masthead] main #list li{grid-template-columns:28px minmax(0,1fr)}html[data-masthead] main #list li>span:nth-child(3){grid-column:2;grid-row:3;justify-self:end}html[data-masthead] main #list textarea{grid-column:2}}
+html[data-masthead] main form{grid-template-columns:minmax(0,1fr)}html[data-masthead] main form :is(label,input,select,textarea){min-width:0;max-width:100%}
+html[data-masthead] main form :is(input,select,textarea){width:100%;background:transparent;border:1px solid var(--under)}
+/* the hand-written pages: plain rules in place of boxes, fields and buttons as on the Atlas */
+html[data-masthead] main .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+@media(max-width:600px){html[data-masthead] main .fl :is(a,button),html[data-masthead] main :is(.themes a){line-height:1.7}}
+/* the foot */
+html[data-masthead] body>.page-foot{margin-top:40px;font-size:var(--t-small)}
+html[data-masthead] body>.page-foot :is(a,button){min-height:36px;display:inline-flex;align-items:center}
+html[data-masthead] body>.page-foot [data-updated]{line-height:36px}
+/* paper, for the pages above: words, credits and sources; from the top of the first sheet; folded parts open */
+@media print{
+html[data-masthead]:root body:root,html[data-masthead]:root body{padding:0!important}
+html[data-masthead]:root body>main:not(#_){padding:0!important;max-width:none!important;font-size:10.5pt!important;line-height:1.45!important}
+html[data-masthead]:root body>main:not(#_) h1{margin:0 0 8pt!important}
+html[data-masthead]:root body>main:not(#_) :is(h2,details.scholarship>summary):not(.fam>h2){font-size:15pt!important;margin:18pt 0 6pt}
+html[data-masthead]:root main:not(#_) :is(.crumb,.eyebrow,.contents,.subcontents,.bars,.decades,.undated,.strip,.strip-key,.thumbln,.thumb,.noimg,.portrait,.cta,.az,#q,.mv,.decades-list,.drop,#list textarea:placeholder-shown){display:none!important}
+html[data-masthead]:root main:not(#_) .fl :is(a[href^="../?"],a[href^="../corrections"],a[href^="./?"]){display:none!important}
+html[data-masthead]:root main:not(#_) details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important}
+html[data-masthead]:root main:not(#_) :is(details.goal,details.scholarship,details.yr)>summary::before{display:none!important}
+html[data-masthead]:root main:not(#_) ol.films>li,html[data-masthead]:root main:not(#_) .tl li{padding:4pt 0!important;break-inside:avoid}
+html[data-masthead]:root main:not(#_) .facet-list>li{break-inside:auto}
+html[data-masthead]:root main:not(#_) :is(ol.films .ti,.tl li>span:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 14pt;align-items:baseline}
+html[data-masthead]:root main:not(#_) :is(ol.films .by,.tl small){grid-column:auto;margin:0;font-size:9.5pt}
+html[data-masthead]:root main:not(#_) :is(ol.films cite,.tl .t){font-size:11pt}
+html[data-masthead]:root main:not(#_) ol.films:has(.ft)>li{display:block!important}
+html[data-masthead]:root main:not(#_) .fl{display:block!important;margin:2pt 0 0;font-size:9pt}
+html[data-masthead]:root main:not(#_) .fl a{display:block;overflow-wrap:anywhere}
+html[data-masthead]:root main:not(#_) .fl a::after{content:" " attr(href);color:#444}
+html[data-masthead]:root main:not(#_) .yr>summary{min-height:0;padding:10pt 0 3pt;break-after:avoid}
+html[data-masthead]:root main:not(#_) a{border:0!important}
+html[data-masthead]:root main:not(#_) ul.dir{columns:2}
+html[data-masthead]:root body>.page-foot{margin-top:16pt!important;font-size:9pt}
+}
+/* themes as words, underlined at the words whatever the height of their press area; on paper no underlines and no Watch */
+html[data-masthead] body>main:not(#_) .themes a{border-bottom:0!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--under)}
+html[data-masthead] body>main:not(#_) .themes a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+@media print{html[data-masthead] body>main:not(#_) .watch-theme{display:none!important}html[data-masthead] body>main:not(#_) :is(a,a cite){text-decoration:none!important}}

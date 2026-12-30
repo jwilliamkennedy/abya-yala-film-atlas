@@ -86,7 +86,13 @@
     else history.pushState(null, '', location.pathname + location.search);
     show(id, true);
   }
-  function fromHash(scroll) { var id = decodeURIComponent(location.hash.slice(1)); show(byId[id] ? id : '', scroll); }
+  // 27 Dec 2026: a column of a language's chart leads to the first film of its decade (#cree-1990s), inside that language's list
+  function within(id) { var el = id && !byId[id] && document.getElementById(id), li = el && el.closest('.facet-list > li[id]'); return li ? { li: li, el: el } : null; }
+  function fromHash(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), at = within(id);
+    if (at) { show(at.li.id, false); at.el.scrollIntoView(); return; }
+    show(byId[id] ? id : '', scroll);
+  }
   function current() { return items.findIndex(function (x) { return x.classList.contains('on'); }); }
 
   document.addEventListener('click', function (e) {

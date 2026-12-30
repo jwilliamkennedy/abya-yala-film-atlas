@@ -2,7 +2,7 @@
 The main site is built from this copy; the atlas itself is not changed.
 
 usage: python3 tools/atlas/hold_regions.py <atlas folder> <new folder>
-  A filmmaker is held when every country of the record is on the list. A film goes when no other filmmaker holds a credit
+  A filmmaker is held when every country of the record is on the list, or every land of the record is in those countries. A film goes when no other filmmaker holds a credit
   for it. A land goes when every country it names is on the list. The ids held are written to <new folder>/held.json.
        python3 tools/atlas/hold_regions.py --clean <new folder>/held.json <built beta folder>
   Removes files of that build that are named for a held film or filmmaker (pages, stored stills)."""
@@ -39,8 +39,10 @@ def make(src, dst):
             n += len(rows) - len(left)
             write(f, cols, left)
         return n
+    away = {r['land_id'] for r in read(os.path.join(m, 'lands.csv'))[1] if held(r['country_codes'])}
     def maker(r):
-        if held(r['country_codes']):
+        lands = set(re.findall(r'\[([^\[\]]+)\]\s*(?:;|$)', r['lands'] or ''))
+        if held(r['country_codes']) or (lands and lands <= away):
             makers.add(r['filmmaker_id'])
         return r['filmmaker_id'] not in makers
     def credit(r):
@@ -52,6 +54,7 @@ def make(src, dst):
     gone = films - kept
     c = sift('films*.csv', lambda r: r['film_id'] not in gone)
     d = sift('lands.csv', lambda r: not held(r['country_codes']))
+    sift('ids.csv', lambda r: not ({r['former_id'], r['current_id']} & (makers | gone)))
     json.dump({'filmmakers': sorted(makers), 'films': sorted(gone)}, open(os.path.join(dst, 'held.json'), 'w'))
     print(f'held for the beta: {a} filmmakers, {b} credits, {c} films, {d} lands')
 
@@ -64,6 +67,13 @@ def clean(ids, folder):
             if off & set(re.findall(r'(?:DIR|FILM)-\d+', name)):
                 os.remove(os.path.join(at, name))
                 n += 1
+    # the list of when each film first appeared keeps its history between builds, so it is cut here
+    p = os.path.join(folder, 'data', 'first-seen.json')
+    raw = open(p, encoding='utf-8').read()
+    d = json.loads(raw)
+    d['dates'] = {day: left for day, films in d['dates'].items() if (left := [f for f in films if f not in off])}
+    with open(p, 'w', encoding='utf-8') as h:
+        json.dump(d, h, ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:200] else None)
     print(f'{n} files of held records removed from the build')
 
 if __name__ == '__main__':

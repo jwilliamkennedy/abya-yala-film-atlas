@@ -28,7 +28,8 @@ html.facets-js.facet-open .facet-bar{border-bottom:1px solid var(--th-line);marg
 .facet-bar button:hover,.facet-pick>summary:hover{border-color:color-mix(in srgb,var(--th-ink) 35%,transparent)}
 .facet-bar button[disabled]{opacity:.35;cursor:default;border-color:var(--th-line)}
 .facet-bar .step{width:36px;padding:0;justify-content:center;font-size:16px}
-.facet-bar .all{margin-left:auto}
+.facet-bar .all{margin-left:auto;white-space:nowrap}
+@media(max-width:480px){html.facets-js .facet-bar{gap:6px}.facet-bar button,.facet-pick>summary{padding:0 12px;font-size:13.5px}.facet-pick>summary{min-width:0!important;white-space:nowrap}}
 .facet-bar .all[aria-pressed=true]{background:var(--th-wash);border-color:transparent;font-weight:600}
 .facet-pick{position:relative}
 .facet-pick>summary{list-style:none;min-width:250px;justify-content:space-between}
@@ -96,3 +97,7 @@ html[data-reading-theme="night"] .facet-bar{background:color-mix(in srgb,var(--u
 .decades .d{border-top:1px solid var(--th-ink);padding-top:5px;font:400 11.5px/1 var(--th-sans);color:var(--th-muted);text-align:center;font-variant-numeric:tabular-nums}
 .undated{font:400 12.5px/1.3 var(--th-sans);color:var(--th-muted);margin:0 0 18px}
 .decades+ol.films,.undated+ol.films{margin-top:16px!important}
+/* 27 Dec 2026: a film's title leads to its own page. */
+html body>main ol.films a.film-link{border:0!important;color:inherit;justify-self:start}
+ol.films a.film-link cite{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent)}
+ol.films a.film-link:is(:hover,:focus-visible) cite{text-decoration-color:currentColor}

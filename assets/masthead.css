@@ -2,27 +2,27 @@
    its links, its columns and its marks are eleven-twelfths of what they were (88, 27 and 16 px at a 1440 px window).
    Shared by the desktop globe's shadow root and the catalogue pages.
    Anchor the controls to viewport columns, independent of map zoom or page scroll. */
+html[data-masthead] body:not(.atlas-page){--atlas-select:#1c2940}
+html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-select:#e9edf4}
 @media(min-width:901px){
 :is(.bar,html[data-masthead] #atlas-rail).atlas-mast{
  --mast-size:clamp(64px,5vw,72px);
- display:grid;grid-template-columns:minmax(0,1fr) clamp(45px,4.42vw,64px) clamp(47px,4.6vw,66px) clamp(51px,4.88vw,70px) clamp(60px,5.65vw,81px) clamp(52px,5.06vw,73px) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px;
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(45px,4.42vw,64px) clamp(47px,4.6vw,66px) clamp(51px,4.88vw,70px) clamp(68px,6.05vw,87px) clamp(52px,5.06vw,73px) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px;
  align-items:center;justify-items:start;gap:0;box-sizing:border-box;
  position:fixed;inset:0 auto auto 0;width:100vw;height:var(--mast-size);padding:0 4.4444vw;
  z-index:900;overflow:visible;white-space:nowrap;text-align:left;
- color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);font:400 clamp(13px,1.042vw,15px)/1.3 "Atlas Sans",sans-serif;letter-spacing:normal;
+ color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);font:400 clamp(13px,1.042vw,15px)/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;letter-spacing:normal;
 }
 .atlas-mast>nav{display:contents}
 :is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){
- font:500 clamp(18.5px,1.667vw,24px)/1 "Atlas Serif",Georgia,serif;letter-spacing:-.038em;color:inherit;
+ font:500 clamp(18.5px,1.667vw,24px)/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;letter-spacing:-.038em;color:inherit;
 }
 /* Marks of the current place on the pages in the top bar's ink, not the old gold (17 Dec 2026). */
-html[data-masthead] body:not(.atlas-page){--atlas-select:#1c2940}
-html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-select:#e9edf4}
 /* The atlas mark beside the name (17 Dec 2026, John: "Logo"). */
 .atlas-mast :is(.mast-title,.wordmark){display:inline-flex!important;align-items:center;gap:.4em}
 :is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>svg{width:1.3em;height:1.3em;flex:none;margin-top:-.06em;stroke:none}
 html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
-.atlas-mast :is(.mast-title,.wordmark) em{font:italic 500 1em/1 "Atlas Serif",Georgia,serif;color:inherit}
+.atlas-mast :is(.mast-title,.wordmark) em{font:italic 500 1em/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;color:inherit}
 :is(.bar,#atlas-rail).atlas-mast :is(.rail-item,.bar nav>a){
  display:block;font:inherit;color:inherit;min-height:0;width:auto;padding:11px 0;border:0;border-radius:0;background:none;
 }
@@ -35,7 +35,7 @@ html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
 .atlas-mast :is(summary,.menu){display:flex;align-items:center;cursor:pointer;list-style:none;width:30px;height:42px;padding:0;margin:0}
 .atlas-mast summary::-webkit-details-marker{display:none}
 :is(.bar,#atlas-rail).atlas-mast :is(summary,.menu) svg{width:30px;height:19px}
-:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language){grid-column:8;position:relative;font:400 13px/1.3 "Atlas Sans",sans-serif;padding:8px 0;margin:0;width:34px;height:34px}
+:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language){grid-column:8;position:relative;font:400 13px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;padding:8px 0;margin:0;width:34px;height:34px}
 :is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):after{display:inline-block;content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin-left:6px;vertical-align:3px}
 :is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):focus-within{outline:2px solid}
 .atlas-mast select{position:absolute!important;inset:0;opacity:0;display:block!important;width:100%!important;height:100%!important;cursor:pointer}
@@ -43,7 +43,7 @@ html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
  position:fixed;inset:calc(var(--mast-size) / 2 + 30px) 4.4444vw auto auto;
  z-index:901;box-sizing:border-box;width:236px;padding:8px 20px 10px;max-height:calc(100vh - var(--mast-size));overflow:auto;
  background:var(--mast-paper,#f4f5f6);border:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 34%,transparent);border-radius:0;box-shadow:none;
- font:400 16px/1.3 "Atlas Sans",sans-serif;white-space:normal;
+ font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;white-space:normal;
 }
 #atlas-rail.atlas-mast details .rail-item,.atlas-mast+#pages a{display:block;padding:9px 0}
 }
@@ -73,5 +73,48 @@ html[data-masthead] body>main :is(.land-band,.land-band img,.portrait,.portrait 
 }
 /* About: air around the Atitlán band, so title, picture and text read as three parts (17 Dec 2026). */
 html[data-masthead] main figure.land-band{margin-top:30px!important;margin-bottom:36px!important}
-/* The bar written into each page is for windows 901px and wider; phones keep the page's own header. */
-@media(max-width:900px){body>nav#atlas-rail.atlas-mast{display:none!important}}
+/* 27 Dec 2026: phones wear the same bar on every page, the Atlas's own (name on two lines, search, language, moon, menu).
+   Until now the reading pages kept an older header there, in another typeface and without the moon. The sizes are home.css's. */
+@media(max-width:900px){
+/* The entry area keeps its own small header on phones: its bar carries no phone links. */
+html:not(#_):not(#__):not(#___):not(#____)[data-masthead] body:has(>#atlas-rail .rail-item.phone)>header{display:none!important}
+html[data-masthead] body:not(:has(>#atlas-rail .rail-item.phone)){padding-top:0!important}
+:is(#mast-early,html[data-masthead] #atlas-rail).atlas-mast{
+ --mast-size:58px;display:flex;flex-direction:row;align-items:center;gap:clamp(9px,10vw - 23px,16px);box-sizing:border-box;
+ position:fixed;inset:0 auto auto 0;width:100%;height:58px;padding:0 clamp(10px,8vw - 15px,16px);z-index:900;overflow:visible;
+ color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);border-bottom:1px solid color-mix(in srgb,currentColor 8%,transparent);
+ font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;letter-spacing:normal;text-align:left}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){display:flex!important;align-items:center;gap:6px;margin-right:auto;font:500 clamp(16px,4.85vw,21px)/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;letter-spacing:-.035em;color:inherit;text-wrap:balance}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark) span{max-width:8.4em}
+:is(#mast-early,#atlas-rail).atlas-mast>nav,#atlas-rail.atlas-mast>.rail-item{display:none}
+:is(#mast-early,#atlas-rail).atlas-mast svg{display:block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55}
+:is(#mast-early,#atlas-rail).atlas-mast .brand-mark{width:1.3em;height:1.3em;stroke:none}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.search,.mast-search){display:grid;place-items:center;height:44px;color:inherit}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.lang,.mast-language){display:block;position:relative;flex:0 0 32px;white-space:nowrap;font:400 14px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.lang,.mast-language):after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;vertical-align:3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+:is(#mast-early,#atlas-rail).atlas-mast select{position:absolute!important;inset:-8px 0;display:block!important;width:100%!important;height:40px!important;opacity:0}
+:is(#mast-early,#atlas-rail).atlas-mast .mast-moon{position:relative;display:grid;place-items:center;flex:none;width:21px!important;height:44px!important;margin:0!important;padding:0!important;border:0;background:none;color:inherit;cursor:pointer}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.menu,summary){display:flex;align-items:center;width:30px;height:44px;margin:0;padding:0;border:0;background:none;color:inherit;list-style:none;cursor:pointer}
+#atlas-rail.atlas-mast summary::-webkit-details-marker{display:none}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.menu,summary) svg{width:30px;height:19px}
+#mast-early.atlas-mast button:disabled{opacity:1}
+#mast-early .mast-moon .disc{display:none}
+#atlas-rail.atlas-mast .mast-language>span{display:inline;margin:0;font:inherit;color:inherit}
+#atlas-rail.atlas-mast .mast-moon .disc,.atlas-mast .mast-moon[aria-pressed=true] .crescent{display:none}
+#atlas-rail.atlas-mast .mast-moon[aria-pressed=true] .disc{display:block;fill:#e9b949;stroke:none}
+#atlas-rail.atlas-mast details>div{position:fixed;inset:62px 10px auto auto;z-index:901;display:flex;flex-direction:column;box-sizing:border-box;width:min(290px,calc(100vw - 20px));max-height:calc(100dvh - 76px);overflow:auto;padding:10px 20px;
+ background:var(--mast-paper,#f4f5f6);border:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 15%,transparent);box-shadow:0 5px 20px #1112}
+#atlas-rail.atlas-mast details:not([open])>div{display:none}
+#atlas-rail.atlas-mast details .rail-item{display:block;width:auto;min-height:0;padding:8px 0;font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;color:inherit}
+#atlas-rail.atlas-mast details .rail-item.phone{order:-1}
+#atlas-rail.atlas-mast details .rail-item.phone.last{margin-bottom:9px;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 15%,transparent)}
+#atlas-rail.atlas-mast details .rail-item[aria-current]>span{box-shadow:0 1px currentColor}
+#atlas-rail.atlas-mast details .rail-item:is(::before,::after){display:none!important}
+}
+@media(min-width:901px){#atlas-rail.atlas-mast details .rail-item.phone{display:none}}
+/* Section tabs: About's three pages, and the Index's five. One pattern, one place: above the title. */
+main .section-tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 22px}
+main .section-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0!important;color:var(--ui-muted,#5a646d);font:400 14px/1 var(--ui-sans,system-ui,sans-serif);text-decoration:none}
+main .section-tabs a:is(:hover,[aria-current=page]){color:var(--ui-ink,#14181c)}
+main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-select,#ad884e)}
+@media(max-width:480px){main .section-tabs{gap:0 clamp(12px,4.4vw,20px)}}

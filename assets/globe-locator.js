@@ -5,7 +5,7 @@
    Reads only window.AtlasGlobe (camera, cinema markers, focus) and assets/world-50m.json, which the globe has already
    loaded. Hidden while a menu, a film or Connect is open, and on narrow screens. */
 (()=>{'use strict';
-if(!window.AtlasRoute?.globe)return;
+if(!window.AtlasRoute?.globe||document.documentElement.dataset.atlasHome)return;   // the home has no inset, and needs no outline
 const SIZE=112,R=SIZE/2-3;
 const h=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e;};
 let land=null,box=null,cv=null,ctx=null,proj=null,path=null,lastKey='',markKey='',lights=[],shown=false,host=null;

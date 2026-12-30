@@ -39,7 +39,8 @@ try{(function(){
    workGroupKeys gives, for every film id, the film it is counted under by this same rule (the home's counts). */
 (()=>{'use strict';const A=window.AtlasArtwork;if(!A||typeof A.groupCredits!=='function')return;
 const base=A.groupCredits.bind(A);
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const plain=s=>/^[\x00-\x7f]*$/.test(s)?s:s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const norm=s=>plain(String(s||'')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const main=t=>norm(String(t||'').split(/\s+\/\s+/)[0]);
 const join=(groups,currentRecord,currentFilm,keys)=>{
  const out=[],byTitle=new Map(),byMain=new Map();

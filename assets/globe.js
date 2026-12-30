@@ -9,7 +9,8 @@ const $=s=>document.querySelector(s),C=()=>window.AtlasCollectionEditor,A=()=>wi
 // Start independent fetches together instead of waiting for the flat catalogue
 // interface and its data to finish constructing. Catch immediately; boot owns recovery.
 const nativeModule=document.documentElement.dataset.atlasHome?null:import(new URL('assets/maplibre/maplibre-gl.mjs',document.baseURI).href).then(value=>({value}),error=>({error}));
-const worldRequest=fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
+// The home's Earth is cut ahead of time (tools/pages/bake_earth.py), so only the native map asks for the outline (27 Dec 2026).
+const worldRequest=document.documentElement.dataset.atlasHome?null:fetch(new URL('assets/world-50m.json',document.baseURI)).then(async r=>{if(!r.ok)throw Error('Geography unavailable');return {value:await r.json()};}).catch(error=>({error}));
 // The sea's own outline (Natural Earth, 1:50m), so the wash that lifts the water does not wait on map tiles while the globe is zoomed. Without it the wash falls back to the tiled coast at every scale.
 // The home draws its own water, so the ocean outline is fetched only for the native map.
 const oceanRequest=document.documentElement.dataset.atlasHome?Promise.resolve(null):fetch(new URL('assets/ocean-ne-50m.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -166,7 +167,7 @@ const tones=['213,157,90','183,135,194','89,190,174','219,123,113','137,174,226'
 const territoryColors=new Map();
 function territoryTone(id){if(territoryColors.has(id))return territoryColors.get(id);let h=2166136261;for(const c of String(id)){h=Math.imul(h^c.charCodeAt(0),16777619);}return tones[(h>>>0)%tones.length];}
 // Stable greedy palette assignment using nearby anchor geography; colors convey no cultural classification.
-function assignTerritoryColors(){const used=[];for(const p of points){const neighbors=used.filter(q=>d3.geoDistance(p.coord,q.coord)<.32);const score=tones.map((t,i)=>({t,i,n:neighbors.filter(q=>q.t===t).length})).sort((a,b)=>a.n-b.n||a.i-b.i);const t=score[0].t;territoryColors.set(p.id,t);used.push({...p,t});}}
+function assignTerritoryColors(){if(document.documentElement.dataset.atlasHome)return;/* the home draws no territory colours */const used=[];for(const p of points){const neighbors=used.filter(q=>d3.geoDistance(p.coord,q.coord)<.32);const score=tones.map((t,i)=>({t,i,n:neighbors.filter(q=>q.t===t).length})).sort((a,b)=>a.n-b.n||a.i-b.i);const t=score[0].t;territoryColors.set(p.id,t);used.push({...p,t});}}
 const rgba=(rgb,a)=>'rgba('+rgb+','+a+')';
 const sphere={type:'Sphere'};
 function camera(){if(liveReady&&live){const p=live.getCenter();return {center:[wrap(p.lng),p.lat],zoom:scaleOf(live.getZoom(),p.lat),projection:'globe',renderer:'maplibre-globe'};}return {center:[...center],zoom,projection:'globe',renderer:'orthographic-canvas'};}
@@ -1061,6 +1062,18 @@ async function synchronizePublication(){
   refreshFacetOptions();showPublicationStatus();restoreEncounter();sync();scheduleSettle(100);
  }catch(e){if(!active)return;publicationStatus='error';showPublicationStatus();console.warn('Globe publication synchronization:',e);}
 }
+// The pages each record and still is cited from arrive after the first view (atlas-detail.js, 24 Dec 2026): the rows are
+// made again, and an open film shows its sources.
+window.addEventListener('atlas-detail',()=>{
+ if(!active||closed)return;
+ publicRowsPromise=null;publicRows().then(rows=>{
+  if(!active||closed)return;
+  C().globeSourcesArrived(rows);window.dispatchEvent(new Event('atlas-sources'));
+  if(!document.documentElement.dataset.atlasHome){posterKey='';scheduleSettle(100);}
+ }).catch(e=>console.warn('Atlas sources:',e));
+});
+// The Watch list comes last. The older globe's open film is drawn again, so that its Play button appears.
+window.addEventListener('atlas-watch',()=>{if(active&&!closed&&!document.documentElement.dataset.atlasHome){focusKey='';posterKey='';const film=featured?.film.id;if(film)pendingFilm=film;scheduleSettle(100);}});
 function filterKey(){return JSON.stringify([currentTheme(),yearBand,facetFilter,publicationStatus]);}
 function matchesFacets(f){const v=exactFacet(f);return (!facetFilter.language||(v.l||[]).includes(facetFilter.language))&&(!facetFilter.form||v.f===facetFilter.form)&&(!facetFilter.length||v.n===facetFilter.length);}
 let languageIndex=null,languageIndexPromise=null;
@@ -1077,7 +1090,7 @@ function refreshFacetOptions(){
    const first=el('option',null,'Choose a language…');first.value='';pick.replaceChildren(first);
    const groups=new Map();
    for(const o of select.options){if(!o.value)continue;const row=languageIndex?.get(o.value);if(languageIndex&&row?.indigenous!=='yes')continue;const c=el('option',null,o.textContent);c.value=o.value;const region=row?.region||'';if(!groups.has(region))groups.set(region,[]);groups.get(region).push(c);}
-   for(const region of ['North America','Mexico, Central America and the Caribbean','South America','']){const list=groups.get(region);if(!list?.length)continue;if(region){const g=el('optgroup');g.label=region;g.append(...list);pick.append(g);}else pick.append(...list);}
+   for(const region of ['North America','Mexico, Central America and the Caribbean','South America','Asia','Australia','']){const list=groups.get(region);if(!list?.length)continue;if(region){const g=el('optgroup');g.label=region;g.append(...list);pick.append(g);}else pick.append(...list);}
    pick.value=facetFilter.language;if(pick.value!==facetFilter.language)pick.value='';
    if(!languageIndex&&!languageIndexPromise)languageIndexPromise=fetch(new URL('data/languages.csv',document.baseURI)).then(r=>{if(!r.ok)throw Error('Language list unavailable');return r.text();}).then(raw=>{languageIndex=new Map(parsePublicCSV(raw,['label','indigenous','region']).map(r=>[r.label,r]));refreshFacetOptions();}).catch(()=>{});
   }}
@@ -2212,7 +2225,7 @@ const WIDE_PANEL=matchMedia('(min-width:761px) and (min-height:620px)');let acts
 function titleCounts(){try{const R=A()?.allRecords?.()?.filter(r=>!isCollaborator(r)),W=window.AtlasArtwork;if(!R?.length||!W?.groupCredits)return;const fmt=n=>n.toLocaleString('en-US'),c=[fmt(W.groupCredits(R.flatMap(r=>(r.films||[]).map(f=>({r,f}))),null,null).length),fmt(R.length)];
  try{localStorage.setItem('atlas-counts',JSON.stringify(c));}catch{}
  const rail=document.querySelector('#atlas-rail');if(!rail)return;const put=(q,t)=>rail.querySelectorAll(q).forEach(e=>{if(e.textContent!==t)e.textContent=t;});put('[data-rail-n="films"]',c[0]);put('[data-rail-n="makers"]',c[1]);const row=rail.querySelector('.rail-count');if(row)row.hidden=false;}catch{}}
-titleCounts();addEventListener('load',()=>setTimeout(titleCounts,0));
+if(document.documentElement.dataset.atlasHome)addEventListener('load',()=>setTimeout(titleCounts,8000));/* the home shows no rail; the other pages read the totals */else{titleCounts();addEventListener('load',()=>setTimeout(titleCounts,0));}
 WIDE_PANEL.addEventListener?.('change',()=>{if(active&&$('#globe-encounter')){focusKey='';drawEncounter();}});
 function installPanelMove(){
  const p=$('#globe-encounter');if(!p||p.dataset.move)return;p.dataset.move='1';let drag=null;const free=e=>e.target.closest('.globe-encounter-heading,.globe-strip-heading')&&!e.target.closest('button,a,summary,input,select');
@@ -2799,8 +2812,23 @@ function markup(){
  $('#globe-plus').onclick=()=>stepZoom(ZOOM_STEP);$('#globe-minus').onclick=()=>stepZoom(-ZOOM_STEP);
  wire();
 }
+// Desktop and phone open on the home: the same geographic joins and publication, without a second
+// map, input handlers, URL writer, WebGL context or startup timer underneath. The publication comes
+// first, so the index of films and lands is made once. The Hawaiʻi relay's point is baked with the
+// other land points (tools/atlas/bake-land-points.cjs) and needs no outline here.
+async function bootHome(){
+ active=true;C().close();
+ try{
+  const [rows,facets]=await Promise.all([publicRows(),facetRows()]);
+  C().installGlobePublication(rows,facets);publicationStatus='ready';
+ }catch(error){publicationStatus='error';console.warn('Using bundled catalogue',error);}
+ collect();if(!points.length)throw Error('No mapped cinema references');
+ await window.mountAtlasHome();
+ settled=true;document.documentElement.dataset.globeEntry='ready';
+}
 async function boot(){
  try{
+  if(document.documentElement.dataset.atlasHome&&window.mountAtlasHome){await bootHome();return;}
   const result=await worldRequest;if(result.error)throw result.error;const world=result.value;if(closed)return;
   const collection=world.objects.countries;if(!collection?.geometries?.length)throw Error('No Natural Earth geometry');
   earth=normalizeGeometry(topojson.merge(world,collection.geometries));landArea=d3.geoArea(earth);
@@ -2809,19 +2837,6 @@ async function boot(){
   // Earth's dry land is about 29% of its surface. Catch winding inversions or empty topology before displaying a sphere.
   if(!Number.isFinite(landArea)||landArea<2.5||landArea>4.8)throw Error('Natural Earth land area is invalid: '+landArea);
   collect();if(!points.length)throw Error('No mapped cinema references');
-  if(document.documentElement.dataset.atlasHome && window.mountAtlasHome){
-   // Desktop uses the same geographic joins and publication, without a second
-   // map, input handlers, URL writer, WebGL context or startup timer underneath.
-   active=true;
-   C().close();C().refreshDiscoveryMode();
-   try{
-    const [rows,facets]=await Promise.all([publicRows(),facetRows()]);
-    C().installGlobePublication(rows,facets);publicationStatus='ready';
-   }catch(error){publicationStatus='error';console.warn('Using bundled catalogue',error);}
-   await window.mountAtlasHome(earth,image=>setupRelief(image,true));
-   settled=true;document.documentElement.dataset.globeEntry='ready';
-   return;
-  }
   proj=d3.geoOrthographic().clipAngle(90).precision(.65);markup();path=d3.geoPath(proj,ctx);
   active=true;C().close();document.body.classList.add('atlas-globe-experiment');C().refreshDiscoveryMode();refreshFacetOptions();synchronizePublication();
   ro=new ResizeObserver(resize);ro.observe(canvas);ro.observe($('.globe-footer'));ro.observe($('.globe-primary'));resize();if(initialCamera){center=[initialCamera[0],clamp(initialCamera[1],-LAT_WALL,LAT_WALL)];const base=overviewBase(W,H);zoom=Math.pow(2,initialCamera[2]-latShare(center[1])+baseShare-base);}else zoom=openingScale();try{const t=JSON.parse(params.get('themes')||'[]');if(Array.isArray(t)&&t.every(x=>typeof x==='string')&&t.length)C().showThemeLens(t);}catch{}settle();draw();

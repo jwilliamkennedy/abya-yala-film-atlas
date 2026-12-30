@@ -10,7 +10,7 @@ window.AtlasCollectionEditorReady=(async()=>{
  const TH=window.ATLAS_THEMES_1103||{families:{},films:{}},FAM={},FAMC={'Land and Environment':['#2f7d46','#7fd39a'],'Sovereignty and Politics':['#a8392b','#ff8f7a'],'Knowledge and Continuity':['#6447a8','#b9a2ff'],'Lives and Relations':['#a86a0e','#ffc163'],'Expression and Representation':['#1f6f99','#7cc8f0']};for(const[f,ts]of Object.entries(TH.families))for(const t of ts)FAM[t]=f;
  {const old={'land defense':'Land Defense','sovereignty':'Sovereignty and Self-Determination','language return':'Linguistic Preservation','memory':'Memory and Oral History','kinship':'Kinship','gender':'Women and Gender','youth':'Youth','water':'Water','environmental change':'Environmental Change','migration':'Displacement and Migration','healing':'Health and Healing','archives':'Archives, Museums and Repatriation','urban life':'Urban Indigeneity'};for(const r of A.allRecords())for(const f of r.films){const d=TH.films[f.id];if(d){f.themes=d[0].map(term=>({term,source:'curator',family:FAM[term]}));f.primaryTheme=d[1];f.weaveForm=d[2];f.weaveLength=d[3];f.themeSource=d[4];}else if(Array.isArray(f.themes))f.themes=f.themes.filter(t=>t.source!=='curator'||old[t.term]||FAM[t.term]).map(t=>t.source==='curator'&&old[t.term]?{...t,term:old[t.term],family:FAM[old[t.term]]}:t);/* tags already in the current vocabulary (flat beta) are kept as they are */}}
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],map=globeEntry?$('#collection-editor'):$('.map-panel'),main=globeEntry?map:$('main'),trigger=$('.constellate-link');if(!map)return;
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),copy=v=>JSON.parse(JSON.stringify(v)),norm=v=>String(v||'').replace(/[’‘ʼꞌ`']/gu,"'").normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),copy=v=>JSON.parse(JSON.stringify(v)),norm=v=>/^[\x00-\x7f]*$/.test(v=String(v||''))?v.replace(/`/g,"'").toLowerCase():v.replace(/[’‘ʼꞌ`']/gu,"'").normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
  const palette={blue:['#175fac','#7db6e8'],orange:['#a64c00','#f0ab68'],teal:['#00735b','#70c9b0'],purple:['#7141a3','#c5a2e6'],rose:['#a23361','#efa0be'],olive:['#657114','#c2cc7b'],cyan:['#006c83','#74cee1'],red:['#ad3030','#ed9292']};
  Object.assign(palette,{indigo:['#175fac','#7f95f5'],achiote:['#a64c00','#ec8a3d'],jade:['#00735b','#4fbf98'],cochineal:['#a23361','#d8475e'],maize:['#80661c','#ebc867'],cotton:['#767d84','#efe6d2']});// Beta 105: thread colors follow the colors of stars, blue to red; older weaves keep their order of colors.
  const STAR={"star-blue": ["#3a5bbf", "#8fb4ff"], "star-bluewhite": ["#5a72a8", "#cbd9ff"], "star-white": ["#6f7480", "#f2f4fb"], "star-yellow": ["#99700f", "#ffd35c"], "star-orange": ["#a8521a", "#ffa95a"], "star-red": ["#a8302c", "#ff6f5a"]};Object.assign(palette,STAR,{indigo:STAR['star-blue'],jade:STAR['star-bluewhite'],cotton:STAR['star-white'],maize:STAR['star-yellow'],achiote:STAR['star-orange'],cochineal:STAR['star-red'],midnight:STAR['star-blue'],ocean:STAR['star-bluewhite'],sky:STAR['star-bluewhite'],glacier:STAR['star-white']});const DYES=[['star-blue','Blue'],['star-bluewhite','Blue-white'],['star-white','White'],['star-yellow','Yellow'],['star-orange','Orange'],['star-red','Red']];
@@ -23,12 +23,16 @@ window.AtlasCollectionEditorReady=(async()=>{
  const globeMode=()=>!!window.AtlasGlobe?.active;
  const csvList=v=>[...new Set(String(v||'').split(/\s*;\s*/).filter(Boolean))];
  const baseFilm=x=>A.recordById(x?.record)?.films.find(f=>f.id===x.film)||null;
- function installGlobePublication(rows,facets){
-  globePublication=rows;globeFacetRows=new Map();globeMetadataCache.clear();globeRelations=null;globeMakerRows=new Map();
+ // The rows of the records. The pages they are cited from come after the first view (atlas-detail.js), and this runs again then.
+ function globeSourcesArrived(rows){
+  globePublication=rows;globeMetadataCache.clear();globeMakerRows=new Map();
   // The maker columns are repeated on every exact credit, including the row
   // with no film. Do not choose one arbitrarily if those recorded fields differ.
   const fields=['filmmaker_id','name','aliases','entity','nation','community','affiliation_basis','source_1_url','source_1_quote','source_1_detail','source_2_url','source_2_quote','source_2_detail','source_3_url','source_3_quote','source_3_detail','more_sources'];
   for(const list of rows.values())for(const row of list){const id=row.filmmaker_id;if(!id)continue;const maker=Object.fromEntries(fields.map(k=>[k,row[k]||''])),prior=globeMakerRows.get(id);if(!prior)globeMakerRows.set(id,{maker,conflict:false});else if(fields.some(k=>prior.maker[k]!==maker[k]))prior.conflict=true;}
+ }
+ function installGlobePublication(rows,facets){
+  globeSourcesArrived(rows);globeFacetRows=new Map();globeRelations=null;
   for(const row of facets){if(!row.film_id||!row.value)continue;let f=globeFacetRows.get(row.film_id);if(!f){f={l:[],t:[],f:'',n:'',p:'',sources:[],conflicts:[]};globeFacetRows.set(row.film_id,f);}
    const field={language:'l',theme:'t',form:'f',length:'n'}[row.field];if(!field)continue;
    if(Array.isArray(f[field])){if(!f[field].includes(row.value))f[field].push(row.value);}
@@ -120,7 +124,7 @@ window.AtlasCollectionEditorReady=(async()=>{
  function viewingAction(x){
   const works=x?.type==='film'?(x.credits||grouped.get(byFilm.get(x.film))||[x]):[];
   const routes=works.flatMap(w=>{if(globeMode())return globeViewingRoutes(w);const f=filmOf(w);return f?A.viewingRoutes(f):[];}).filter(l=>{try{return new URL(l.url).protocol==='https:';}catch{return false;}});
-  const kind=l=>/trailer|teaser|preview/i.test(l.title||'')?'Trailer':/watch|full film|stream|viewing|ver pel[ií]cula|ver filme/i.test(l.title||'')?'Watch':'Film page';
+  const kind=l=>/trailer|teaser|preview/i.test(l.title||'')?'Trailer':/excerpt|\bclip\b|documentation|making.of|interactive vr|spira screener/i.test(l.title||'')||/^\W*trailer\b|trailer only|only (a|the) trailer|not (the |a )?full[- ](film|short)|private screener/i.test(l.context||'')?'Film page':'Watch';
   return routes.map(l=>({url:l.url,label:kind(l)})).sort((a,b)=>['Watch','Trailer','Film page'].indexOf(a.label)-['Watch','Trailer','Film page'].indexOf(b.label))[0]||null;
  }
  function viewingLink(x){const a=viewingAction(x);return a?'<a class="weave-watch-link" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+' ↗</a>':'';}
@@ -187,7 +191,7 @@ window.AtlasCollectionEditorReady=(async()=>{
  function restoreAtlas(value){if(!value)return;const go=()=>{A.restoreStop(copy(value));const{center,scale,zoom,...st}=copy(value);Object.assign(A.state,st);A.refresh();};if(A.holdMapMarkers)A.holdMapMarkers(go);else go();}
  function relayout(force=false){if(!enabled)return;if(document.documentElement.dataset.globeEntry){document.body.classList.remove('weave-dock-open');window.AtlasGlobe?.sync();return;}const dock=!panel.hidden||document.body.classList.contains('weave-browsing');document.body.classList.toggle('weave-dock-open',dock);if(A.resizeMap)A.resizeMap({refresh:force});else restoreAtlas(A.captureState());renderGraph();}
  let themeBefore=null;
- function open({dock=null}={}){if(globeEntry){panel.hidden=!dock;return;}const opening=!enabled;document.body.classList.remove('weave-browsing');if(!enabled){if(trace)stopTrace();/* 24 Nov 2026: Connect turns the map into a night sky */try{const T=window.AtlasReadingTheme,now=document.documentElement.dataset.readingTheme;if(T&&now!=='night'){themeBefore=now||'paper';T.apply('night');}}catch{}entry={state:copy(A.captureState()),scroll:$('#index').scrollTop,url:location.href,x:window.scrollX||0,y:window.scrollY||0};enabled=true;syncStage();window.AtlasFitCap=8;document.body.classList.add('is-constellating','is-theme-weaving');graph.hidden=false;graph.removeAttribute('hidden');$('#constellate-mode').hidden=false;}
+ function open({dock=null}={}){startPanel();if(globeEntry){panel.hidden=!dock;return;}const opening=!enabled;document.body.classList.remove('weave-browsing');if(!enabled){if(trace)stopTrace();/* 24 Nov 2026: Connect turns the map into a night sky */try{const T=window.AtlasReadingTheme,now=document.documentElement.dataset.readingTheme;if(T&&now!=='night'){themeBefore=now||'paper';T.apply('night');}}catch{}entry={state:copy(A.captureState()),scroll:$('#index').scrollTop,url:location.href,x:window.scrollX||0,y:window.scrollY||0};enabled=true;syncStage();window.AtlasFitCap=8;document.body.classList.add('is-constellating','is-theme-weaving');graph.hidden=false;graph.removeAttribute('hidden');$('#constellate-mode').hidden=false;}
   syncThemeControl();panel.hidden=dock===null?(opening&&!S.current().items.length):!dock;trigger?.setAttribute('aria-expanded',String(!panel.hidden));A.closeWorkspacePanels();relayout(opening);render();updateAddress();if(opening&&!document.documentElement.dataset.globeEntry&&S.current().items.some(x=>x.type!=='concept'))requestAnimationFrame(()=>requestAnimationFrame(()=>{if(enabled&&!unmapped&&!player)fit('quiet');}));}
  function browse(){if(!enabled||document.body.classList.contains('weave-browsing'))return;panel.hidden=true;document.body.classList.add('weave-browsing');trigger?.setAttribute('aria-expanded','false');relayout();}
  function close(){closePreview();showLand('');closeFilmPair();document.body.classList.remove('weave-browsing');panel.hidden=true;trigger?.setAttribute('aria-expanded','false');document.body.classList.remove('weave-dock-open');relayout();}
@@ -1230,7 +1234,9 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   }
   return {theme:chosen?.term||'Memory and Oral History',films};
  }
- const example=exampleSeed();
+ // The home shows none of this panel, so its example and its theme list are made only if the panel is asked for (27 Dec 2026).
+ let example=null,panelStarted=false;
+ function startPanel(){if(panelStarted)return;panelStarted=true;example=exampleSeed();renderExamplePreview();renderThemeStart();}
  function renderExamplePreview(){
   const area=$('#weave-intro-films'),cta=$('#weave-example');
   area.innerHTML=example.films.map(x=>`<div class="weave-intro-film" role="listitem">${thumb(x)}<strong>${esc(chipText(x.title,32))}</strong><small>${esc(chipText(x.maker,25))}</small></div>`).join('');
@@ -1239,6 +1245,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   cta.disabled=example.films.length<3;
  }
  function createExample(){
+  startPanel();
   if(example.films.length<3){status('Choose a theme or browse the films to start.');return;}
   if(S.state.collections.length>=50){status('This browser has 50 sets of connections. Export or remove one before opening an example.');return;}
   if(!S.create('Example · '+example.theme)){status('Could not save an example in this browser.');return;}
@@ -1253,10 +1260,9 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   setTab('thread');setRead(false);render();fit();
   status('Opened '+example.films.length+' films as new example connections, temporary in this tab. Save it if you want to keep it.');
  }
- renderExamplePreview();
  $('#weave-example').onclick=createExample;
  $('#weave-intro-browse').onclick=()=>{setTab('add');$('#constellate-search').focus({preventScroll:true});};
- renderThemeStart();$('#weave-theme-start').onchange=e=>{const v=e.target.value;e.target.value='';if(v)showThemeLens([v]);};$('#weave-empty-hint').addEventListener('click',e=>{const b=e.target.closest('[data-theme-thread]');if(b)showThemeLens([b.dataset.themeThread]);});
+ if(!document.documentElement.dataset.atlasHome)startPanel();$('#weave-theme-start').onchange=e=>{const v=e.target.value;e.target.value='';if(v)showThemeLens([v]);};$('#weave-empty-hint').addEventListener('click',e=>{const b=e.target.closest('[data-theme-thread]');if(b)showThemeLens([b.dataset.themeThread]);});
 
  // Recommendations use published metadata only: synopsis themes, mapped land
  // reference IDs, explicitly recorded people, director IDs, credited languages,
@@ -1329,7 +1335,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
  function refreshDiscoveryMode(){
   syncOffMapRail();
   if(themeLens)themeLens=lensFor(themeLens.terms);
-  renderThemeStart();$('#weave-map-theme-second').dataset.primary='';
+  if(panelStarted)renderThemeStart();$('#weave-map-theme-second').dataset.primary='';
   syncThemeControl();if(themeLens)renderLensResults();if(landShown)showLand(landShown,true);syncLandStars();
  }
  function globeLandFilms(id){return (globeIndex().byLand.get(id)?.films||[]).filter(x=>!themeLens||themeLens.terms.every(t=>terms(x).includes(t)));}
@@ -1351,7 +1357,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   second.value=ts[1]||'';count.hidden=!ts.length;count.textContent=themeLens?themeLens.films.length+' '+(globeMode()?'film credits':themeLens.films.length===1?'film':'films')+' · '+themeLens.lands.size+' mapped land references':'';
   clear.hidden=!ts.length;document.body.classList.toggle('weave-theme-lens',!!themeLens);
  }
- function showThemeLens(selected,{keepPreview=false}={}){
+ function showThemeLens(selected,{keepPreview=false}={}){startPanel();
   const ts=[...new Set(selected)].filter(t=>Object.prototype.hasOwnProperty.call(FAM,t)).slice(0,2);
   if(!ts.length){clearThemeLens();return false;}
   if(!enabled&&!globeEntry)open();if(trace)stopTrace();if(reading)setRead(false);
@@ -1397,7 +1403,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
   return {bases,themeCount:themes.length,land:!!land,people:!!people,maker,language:!!language,decade};
  }
  // A preview is view state only. It cannot enter the collection through rendering.
- function safeLink(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'?u.href:'';}catch{return '';}}
+ function safeLink(value){if(!value)return '';/* an empty address threw, thousands of times at start */try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'?u.href:'';}catch{return '';}}
  function themeButtons(x){return terms(x).map(t=>'<button type="button" class="weave-theme-chip" data-explore-theme="'+esc(t)+'" aria-pressed="'+String(!!themeLens?.terms.includes(t))+'">'+esc(t)+'</button>').join(' ');}
  const relatedRanks=new Map();
  function rankRelated(seed){
@@ -1570,7 +1576,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
  {const z=document.querySelector('.map-panel .zoom');let b=$('#atlas-unmap');if(!b&&z){z.insertAdjacentHTML('beforeend','<button id="atlas-unmap" aria-pressed="false" title="Disappear the cartography: keep names, lose coastlines, borders and shading">Disappear map</button>');b=$('#atlas-unmap');}
   if(b&&!b.dataset.atlasBound){b.dataset.atlasBound='1';const set=on=>{document.body.classList.toggle('atlas-unmapped',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Return map':'Disappear map';try{localStorage.setItem('atlas-unmapped',on?'1':'0');}catch{}};b.onclick=()=>set(!document.body.classList.contains('atlas-unmapped'));try{if(localStorage.getItem('atlas-unmapped')==='1')set(true);}catch{}}}
  map.dataset.dropLabel='Drop to add to the thread';
- const editor={setTab,open,browse,close,exit,showPreview,get previewFilm(){return previewFilm},previewLandIds:()=>previewFilm?references(previewFilm).map(r=>r.id):[],showThemeLens,clearThemeLens,landMatchesTheme,themeIntersection,themeTerms:()=>[...discoveryIndex().byTheme.keys()],thumb,openLand,openLands,readFromStart,undo,redo,fit,add,globeCollect,globeConnect,followFilm,showPicker,setRead,readThread,shareURL,shareURLAsync,citation,csvExport,jsonExport,choose,startLink,reference,tags,play:playWeave,stopPlay,pausePlay,playStep,get playing(){return !!player},get enabled(){return enabled},get selectedLand(){return landShown},get selectedLandIds(){return [...selectedLandIds]},get positions(){return new Map(positions)},get anchors(){return new Map(anchors)},get catalog(){return catalog},themeFilms,themeThread,landThread,landFilmCount,refreshDiscoveryMode,globeLandFilmCount:id=>globeIndex().byLand.get(id)?.films.length||0,globeLandCatalogFilms:globeLandFilms,globeCreditIndex:()=>globeIndex(),installGlobePublication,globeMetadata,globeMakerMetadata,globeFacetExport,globeViewingRoutes,landCatalogFilms:id=>(landFilms().get(id)?.films||[]).filter(x=>!themeLens||themeLens.ids.has(x.id)),trace:startTrace,stopTrace,get tracing(){return !!trace},terms,sourceImage,get view(){return{k:1,x:0,y:0}}};
+ const editor={setTab,open,browse,close,exit,showPreview,get previewFilm(){return previewFilm},previewLandIds:()=>previewFilm?references(previewFilm).map(r=>r.id):[],showThemeLens,clearThemeLens,landMatchesTheme,themeIntersection,themeTerms:()=>[...discoveryIndex().byTheme.keys()],thumb,openLand,openLands,readFromStart,undo,redo,fit,add,globeCollect,globeConnect,followFilm,showPicker,setRead,readThread,shareURL,shareURLAsync,citation,csvExport,jsonExport,choose,startLink,reference,tags,play:playWeave,stopPlay,pausePlay,playStep,get playing(){return !!player},get enabled(){return enabled},get selectedLand(){return landShown},get selectedLandIds(){return [...selectedLandIds]},get positions(){return new Map(positions)},get anchors(){return new Map(anchors)},get catalog(){return catalog},themeFilms,themeThread,landThread,landFilmCount,refreshDiscoveryMode,globeLandFilmCount:id=>globeIndex().byLand.get(id)?.films.length||0,globeLandCatalogFilms:globeLandFilms,globeCreditIndex:()=>globeIndex(),globeSourcesArrived,installGlobePublication,globeMetadata,globeMakerMetadata,globeFacetExport,globeViewingRoutes,landCatalogFilms:id=>(landFilms().get(id)?.films||[]).filter(x=>!themeLens||themeLens.ids.has(x.id)),trace:startTrace,stopTrace,get tracing(){return !!trace},terms,sourceImage,get view(){return{k:1,x:0,y:0}}};
  window.AtlasCollectionEditor=editor;
  if(!globeEntry)window.AtlasConstellate=editor;
  // Share snapshots are additive: never replace a newer local weave with an old link.
