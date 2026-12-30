@@ -1,17 +1,23 @@
 """Fetch pages as text for review (runs on a GitHub runner, which can reach the web).
 usage: python3 tools/atlas/fetch_pages.py <url list file> <out dir>
 Writes <out>/<n>.txt for each URL (HTML reduced to text, PDFs extracted) and <out>/index.tsv (n, status, chars, url)."""
-import sys, os, re, io, html as H
+import sys, os, re, io, json, html as H
 import requests
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 IndigenousCinemaAtlas/1.0 (research check)'}
 def text(r, url):
     if 'pdf' in r.headers.get('content-type', '') or url.lower().split('?')[0].endswith('.pdf'):
         from pypdf import PdfReader
         return '\n'.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(r.content)).pages[:400])
+    # What the page says of itself comes first: its description, and on YouTube the uploader's whole one.
+    said = re.findall(r'(?is)<meta\b[^>]*(?:property|name)=["\'](?:og:|twitter:)?(?:title|description)["\'][^>]*content="([^"]*)"', r.text) \
+        + re.findall(r'(?is)<meta\b[^>]*content="([^"]*)"[^>]*(?:property|name)=["\'](?:og:|twitter:)?(?:title|description)["\']', r.text)
+    long = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"', r.text)
+    if long: said.append(json.loads('"' + long[1] + '"'))
+    said = '\n'.join(dict.fromkeys(H.unescape(x).strip() for x in said if x.strip()))
     t = re.sub(r'(?is)<(script|style|noscript)[^>]*>.*?</\1>', ' ', r.text)
     t = re.sub(r'(?i)<br\s*/?>|</(p|div|li|h\d|tr)>', '\n', t)
     t = H.unescape(re.sub(r'<[^>]+>', ' ', t))
-    return re.sub(r'[ \t]+', ' ', re.sub(r'\n\s*\n+', '\n', t)).strip()
+    return (('[page description]\n' + said + '\n[page]\n') if said else '') + re.sub(r'[ \t]+', ' ', re.sub(r'\n\s*\n+', '\n', t)).strip()
 def picture(r, path):
     """A small copy of a picture, to look at before proposing it; returns its size as text."""
     from PIL import Image
