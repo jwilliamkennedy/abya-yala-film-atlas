@@ -49,9 +49,16 @@ async def check_connect(home):
             first = land
             break
     assert first, lands
+    # Each of the first two films goes to its frame in Connect, and nothing opens by itself; the button under the two makes
+    # them large, and the way back returns to Connect (John, 30 Dec 2026).
     await cards.nth(0).click()
+    await home.locator(".still").first.wait_for()
+    assert await stills.count() == 1 and await home.locator(".open-frame").count() == 1
+    await home.locator(f'.labels [data-land="{first}"] span').click()
     await cards.nth(1).click()
-    # The second film opens the two, large (30 Dec 2026); Globe goes back to Connect.
+    await home.locator(".see-two").wait_for()
+    assert await stills.count() == 2 and not await home.locator(".pair-editor").is_visible()
+    await home.locator(".see-two").click()
     await home.locator(".pair-editor .face").nth(1).wait_for()
     await home.locator(".pair-editor .pair-back").click()
     await home.locator(".pair-editor").wait_for(state="detached")
@@ -93,9 +100,13 @@ async def check_connect(home):
     await theme.click()
     await cards.first.wait_for()
     assert await home.locator(".land-gallery .theme-select").input_value() == word and not await editor.is_visible()
-    # The film chosen there stands large beside the film whose theme it was; removed again, the order is as before.
+    # The film chosen there takes its place in Connect beside the film whose theme it was, and the button makes those two
+    # large; removed again, the order is as before.
     left = await home.locator(".still .face-title").first.inner_text()
     await home.locator('.land-film[aria-pressed="false"]').first.click()
+    await home.locator(".still").nth(3).wait_for()
+    assert not await editor.is_visible() and (await names())[0] == left
+    await home.locator(".see-two").click()
     await editor.locator(".face").nth(1).wait_for()
     assert await editor.locator(".face-title").first.inner_text() == left and word in await editor.locator(".face").nth(1).inner_text()
     await editor.locator(".pair-back").click()

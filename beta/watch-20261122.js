@@ -47,18 +47,17 @@ const countryName=c=>COUNTRY[c]||c;
 const listNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 /* ---------- the player ---------- */
-let airTimer=0,airEnds=0;
 const frame=$('#now-frame');frame.referrerPolicy='strict-origin-when-cross-origin';
 const onYouTube=u=>/youtube/.test(u||''),onVimeo=u=>/vimeo/.test(u||'');
 // The player's address: the film from a given second, playing only when the reader's own press asked for it.
 function playerURL(u,{auto,from}){let p;try{p=new URL(u);}catch(e){return u;}
  if(onYouTube(u)){p.searchParams.set('enablejsapi','1');if(/^http/.test(location.origin))p.searchParams.set('origin',location.origin);if(from>0)p.searchParams.set('start',String(from));}
  if(auto)p.searchParams.set('autoplay','1');if(onVimeo(u)&&from>0)p.hash='t='+from+'s';return p.href;}
-function play(f,{scroll=false,quiet=false,auto=false,walk=false,air=-1,link:chosen=null,shut=false}={}){
+function play(f,{scroll=false,quiet=false,auto=false,walk=false,link:chosen=null,shut=false}={}){
  syncGlobeReturn();
- const kept=!chosen&&air<0&&!shut?place(f):null;
- const embed=shut?null:chosen||kept?.link||playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(air<0&&airEnds){airEnds=0;clearTimeout(airTimer);airPaint();}if(!walk)trailAdd(f.fid);
- const from=air>0?air:kept?kept.at:0;listen(f,embed);
+ const kept=!chosen&&!shut?place(f):null;
+ const embed=shut?null:chosen||kept?.link||playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(!walk)trailAdd(f.fid);
+ const from=kept?kept.at:0;listen(f,embed);
  const box=frame.parentElement,outside=$('#now-external'),link=$('#now-external-link');
  // Keep a single permanent provider link and switch its visibility only after its target is set.
  if(embed){const u=playerURL(embed.embed,{auto,from});
@@ -108,8 +107,8 @@ addEventListener('message',e=>{if(!ear.loaded||!ear.link||e.source!==frame.conte
   if(d.event==='onStateChange'&&i===0)finished();}
  else{if(d.event==='ready'){ask();return;}ear.heard=true;const v=d.data||{};if(v.duration>0)ear.d=Number(v.duration);
   if(d.event==='ended'||d.event==='finish')finished();else if(v.seconds!==undefined)reached(Number(v.seconds));}});
-function reached(t){if(airEnds||ear.ended||Math.abs(t-ear.saved)<5)return;ear.saved=t;keepPlace(ear.fid,ear.link.embed,t,ear.d);}
-function finished(){if(ear.ended)return;ear.ended=true;keepPlace(ear.fid,'',0,0);if(airEnds)return;
+function reached(t){if(ear.ended||Math.abs(t-ear.saved)<5)return;ear.saved=t;keepPlace(ear.fid,ear.link.embed,t,ear.d);}
+function finished(){if(ear.ended)return;ear.ended=true;keepPlace(ear.fid,'',0,0);
  const f=byFid.get(ear.fid),parts=f?f.links.filter(l=>open(l)&&A.part(l)):[],p=parts[parts.indexOf(ear.link)+1];
  if(p&&A.part(ear.link)){play(f,{auto:true,link:p,walk:true});return;}
  const next=inList(ear.fid)?listStep(1):null;if(next)play(next,{auto:true});}
@@ -348,25 +347,6 @@ const stick=()=>{const row=$('.tools-row'),small=matchMedia('(max-width:760px)')
 addEventListener('resize',stick);
 // the list refits whenever the player or its caption changes height (a resize, the rail opening, a longer title)
 if('ResizeObserver' in window)new ResizeObserver(fitQueue).observe($('#queue'));else addEventListener('resize',fitQueue);
-/* On now (25 Dec 2026): one continuous programme, the same for everyone. Every film that plays here and has a running time
-   stands in one fixed order and the clock decides which is on. Joining starts it at the minute it has reached; the next film
-   follows by itself until another film is chosen. The order is redrawn only when the list of films changes. */
-const airing=data.filter(f=>f.min&&playable(f)&&/youtube|vimeo/.test(playable(f).embed)).sort((a,b)=>hash('air'+a.fid)-hash('air'+b.fid));
-const airAt=[];let airTotal=0;for(const f of airing){airAt.push(airTotal);airTotal+=f.min;}
-function onAir(when=Date.now()){const at=(when/6e4)%airTotal;let lo=0,hi=airing.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(airAt[m]<=at)lo=m;else hi=m-1;}
- const f=airing[lo],into=at-airAt[lo];return {f,into,ends:when+(f.min-into)*6e4,next:airing[(lo+1)%airing.length]};}
-let airKey='';
-function airPaint(){if(!airing.length)return;const {f,into,ends,next}=onAir(),el=$('#on-now'),key=f.fid+(airEnds?'+':'')+Math.round(ends/6e4);el.hidden=false;
- // between films only the minute changes, so a reader's place on the strip is kept
- if(key===airKey){el.querySelector('.minute').textContent=`minute ${Math.floor(into)+1} of ${f.min}`;return;}airKey=key;
- const clock=new Date(ends).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
- el.innerHTML=`<b>On now</b><a class="t" href="${esc(filmHref(f))}">${esc(f.t)}</a><span class="by">${namesHTML(f)} · <span class="minute">minute ${Math.floor(into)+1} of ${f.min}</span></span><button type="button" class="btn" id="air-join"${airEnds?' disabled':''}>${airEnds?'You are watching':'Join'}</button><span class="by next">Next at ${esc(clock)}: <a href="${esc(filmHref(next))}">${esc(next.t)}</a></span>`;}
-function airJoin(){const {f,into,ends}=onAir(),l=playable(f),from=Math.floor(into*60);airEnds=ends;
- // The film starts where the programme has reached: YouTube takes a second in its address, Vimeo a time after #.
- play(f,{auto:true,air:from});clearTimeout(airTimer);airTimer=setTimeout(airJoin,Math.max(1000,ends-Date.now()+500));airPaint();}
-document.addEventListener('click',e=>{if(e.target.closest('#air-join'))airJoin();});
-airPaint();setInterval(airPaint,20000);
-if(params.get('on')==='now')requestAnimationFrame(()=>$('#on-now').scrollIntoView({block:'center'}));
 render();stick();
 /* first film: the one named in the address (#film id), else one at random that plays here */
 function requestedFilm(){let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{}return data.find(f=>f.fid===id);}

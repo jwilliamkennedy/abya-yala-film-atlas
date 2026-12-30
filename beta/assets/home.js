@@ -740,8 +740,16 @@ void main(){
    history.replaceState(history.state,'',url);params.delete('open');connections();
   }
  }
+ // A still moves from where the reader last saw it to its new place, in one short step.
+ function travel(el,from,ms=460){
+  const to=el?.getBoundingClientRect();if(motion.matches||!to?.width||!from?.width||!el.animate)return;
+  const k=from.width/to.width,x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2;
+  el.animate([{transform:'translate('+x/scale+'px,'+y/scale+'px) scale('+k+')',zIndex:5},{transform:'none',zIndex:5}],{duration:ms,easing:'cubic-bezier(.3,.05,.15,1)'});
+ }
  function openEditor(push=false){
   if(!composer.hidden)return;
+  // Where the stills stand in the panel, so that the large ones grow out of them.
+  const seats=push?new Map([...drawer.querySelectorAll('.still')].map(el=>[el.dataset.film,el.querySelector('.face-art').getBoundingClientRect()])):null;
   popup();preview(null);
   if(push){
    remember();originPage=location.href;
@@ -751,6 +759,7 @@ void main(){
   frame.inert=true;host.setAttribute('connecting','');root.append(composer);composer.hidden=false;paintPair();
   document.title=t('Side by side')+' · Indigenous Cinema Atlas';
   composer.scrollTop=0;composer.tabIndex=-1;composer.focus({preventScroll:true});
+  if(seats)for(const el of composer.querySelectorAll('.face'))travel(el.querySelector('.face-art'),seats.get(el.dataset.film),520);
  }
  // Leave the map and the panel mounted, so the browser's Back returns to the exact place.
  function followHistory(){
@@ -861,8 +870,13 @@ void main(){
      if(existing){removeFilm(existing);return}
      if(!undoable(t('Added')+' · '+f.title,()=>{const got=editor.globeCollect(f,id||refs(f)[0]?.id);if(got&&(besideFilm||gathered().length===2))setBeside();return got})){announce(t('Could not add'));return}
      note='';refresh();announce(t('Added')+' · '+f.title,true);
-     // The second film opens the two, large and side by side (John, 30 Dec 2026); so does a film chosen from a theme pressed there.
-     if(gathered().length===2||besideFilm&&gathered().length>2){closeGallery();openEditor(true)}
+     // The first two films go to the two frames in Connect, and the reader sees each still travel there; so does a film chosen
+     // from a theme pressed beside another. Nothing opens by itself: the two are made large by the button under them (John,
+     // 30 Dec 2026: "it's just like BOOM two stills").
+     if(gathered().length<=2||besideFilm){
+      const was=art.getBoundingClientRect(),last=gathered().find(g=>galleryKey(g)===galleryKey(f));closeGallery();
+      const cell=last&&[...drawer.querySelectorAll('.still')].find(el=>el.dataset.film===last.id);if(cell)travel(cell.querySelector('.face-art'),was);
+     }
     }
     cards.set(card,mark);mark();grid.append(card);n++;
    }
@@ -1232,7 +1246,7 @@ void main(){
   land(!moving);layout();
  }
  function resize(){
-  narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);
+  narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);if(partsAs!==null&&partsAs!==narrow)openParts();
   if(narrow){
    full=false;cinema=false;frame.classList.remove('film');scale=1;frame.style.zoom='';frame.style.marginTop='';frame.style.height='';frame.style.width='';for(const v of ['--extra','--edge'])frame.style.removeProperty(v);frame.classList.remove('full');
    mapW=map.clientWidth;mapH=map.clientHeight;cx=mapW/2;cy=mapH/2;
@@ -2092,6 +2106,7 @@ void main(){
  }
  // ---- Connect (John, 28 Dec 2026): "draw and theme and thumbnail counterpositioning and a little notes section is all it needs" ----
  Object.assign(ui,{
+  'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistré dans ce navigateur. Vous seul le voyez.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
   'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Touchez une terre sur le globe pour ajouter un film.'],
   'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'See the two large':['Ver las dos en grande','Ver os dois em grande','Voir les deux en grand'],
@@ -2206,13 +2221,13 @@ void main(){
   pairAt=Math.max(0,Math.min(pairAt,items.length-2));
   const [a,b]=[items[pairAt],items[pairAt+1]],body=make('div'),top=make('div'),faces=make('div'),both=shares(a,b);
   body.className='pair-body';top.className='pair-head';faces.className='faces';
-  top.append(button('← '+t('Globe'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'),...keepers());
+  top.append(button('← '+t('Connect'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'),...keepers());
   if(items.length>2){
    const step=n=>{pairAt+=n;paintPair();composer.querySelector(n<0?'.prev':'.next')?.focus({preventScroll:true})},prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next'),bar=make('div');
    prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));prev.disabled=!pairAt;next.disabled=pairAt>=items.length-2;bar.className='pair-steps';bar.append(prev,next);top.append(bar);
   }
   for(const f of [a,b]){
-   const cell=make('div'),art=link('',filmAt(f)),words=make('div'),title=make('p'),by=make('p'),own=data(f).meta.t;cell.className='face';art.className='face-art';art.tabIndex=-1;art.setAttribute('aria-hidden','true');
+   const cell=make('div'),art=link('',filmAt(f)),words=make('div'),title=make('p'),by=make('p'),own=data(f).meta.t;cell.className='face';cell.dataset.film=f.id;art.className='face-art';art.tabIndex=-1;art.setAttribute('aria-hidden','true');
    thumbnail(art,f);words.className='face-words';title.className='face-title';title.append(link(f.title,filmAt(f)));by.className='face-by';by.append(crewLinks(f),f.year?' · '+f.year:'');
    words.append(title,by);
    // Each film's themes, the ones both carry first and marked. A press lists the films of that theme, to set another beside these.
@@ -2359,12 +2374,14 @@ void main(){
   const box=stills(items);for(let n=items.length;n<2;n++){const cell=make('div');cell.className='open-frame';cell.append(make('p',n===items.length?t('Press a land on the globe to add a film.'):''));box.append(cell)}
   // One film alone shows its themes: a press lists the films that share one.
   if(items.length===1&&data(items[0]).meta.t.length)box.append(Object.assign(themeLinks(data(items[0]).meta.t,[],items[0].id),{className:'theme-links'}));
-  drawer.append(box);if(items.length)drawer.append(notes());
+  drawer.append(box);
+  if(items.length>1)row(button(t('See the two large')+' →',()=>openEditor(true),'see-two'));
+  if(items.length)drawer.append(notes());
   else{
    // What was saved in this browser is listed while Connect is empty; a press opens it.
    const here=store.current().id,rows=store.programmes().filter(c=>c.id!==here).reverse();
    if(rows.length){
-    const box=make('div',t('Saved'));box.className='saved';
+    const box=make('div',t('Saved in this browser. Only you see these.'));box.className='saved';
     for(const c of rows){const first=c.items.find(x=>x.type==='film')?.title||'';box.append(button(store.title(c)||(first+(c.items.length>1?' + '+(c.items.length-1):'')),()=>{store.activate(c.id);note='';refresh();toHeading()}))}
     drawer.append(box);
    }
@@ -2424,22 +2441,22 @@ void main(){
   const genre=params.get('form')||'';
   const other=v=>{const q=new URLSearchParams();if(v.themes)q.set('themes',JSON.stringify(v.themes));if(v.form)q.set('form',v.form);return q.size?'?'+q:'./'};
   if(term||genre)families.append(link(t('Clear filters')+' ×','./'));
-  families.append(make('h2',t('Themes')));
+  const parts=make('div');parts.className='parts';families.append(parts);
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
-   const d=make('details');d.name='family';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
+   const d=make('details');d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
     // The theme in force is marked, and pressing it takes it off; another keeps the genre already chosen.
     const on=filter.includes(v),a=link(on?v+' ×':v,other({themes:on?null:[v],form:genre}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}return a;
-   }));families.append(d);
+   }));parts.append(d);
   }
   // Genre (John, 19 Dec 2026): the forms films are filed under, as one more group under the themes. A genre keeps the theme
   // already chosen, so "Land · Documentary" is two presses; films with no form recorded are in no genre.
   {const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();   // the form alone: a film's whole record is read when it is opened (27 Dec 2026)
    if(forms.length){
-    const d=make('div');d.className='genre';families.append(make('h2',t('Genre')));
+    const d=make('details');d.className='genre';d.append(make('summary',t('Genre')));
     for(const v of forms){
      const on=v===genre,a=link(on?v+' ×':v,other({themes:term?filter:null,form:on?'':v}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}d.append(a);
     }
-    families.append(d);
+    parts.append(d);
    }}
   if(mode==='collection'&&!shown)for(const a of families.querySelectorAll('a')){
    const dest=new URL(a.href);dest.searchParams.set('menu','collection');a.href=dest.href;
@@ -2447,10 +2464,21 @@ void main(){
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const q=new URLSearchParams({menu:'more'});if(filter.length===1)q.set('theme',filter[0]);for(const k of ['language','form','period','length'])if(params.has(k))q.set(k,params.get(k));
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
+  openParts();
   $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
   tally();
+ }
+ // Themes and Genres (30 Dec 2026): on a wide screen every family stands open in its own column, and nothing has to be unfolded;
+ // on a phone they are rows, one open at a time.
+ let partsAs=null;
+ function openParts(){
+  partsAs=narrow;
+  for(const d of all('#families details')){
+   const has=!!d.querySelector('[aria-current]');if(narrow)d.name='family';else d.removeAttribute('name');
+   d.open=!narrow||has;d.firstChild.tabIndex=narrow?0:-1;d.firstChild.onclick=e=>{if(!narrow)e.preventDefault()};
+  }
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){

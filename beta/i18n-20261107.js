@@ -429,7 +429,7 @@ const T=[
 ["Back row","Última fila","Última fila","Dernier rang"],["Leave","Salir","Sair","Quitter"],["Where you left off,","Donde la dejó:","Onde você parou:","Là où vous vous êtes arrêté :"],["Start again","Empezar de nuevo","Começar de novo","Reprendre au début"],
 ["Films in this list","Películas de esta lista","Filmes desta lista","Films de cette liste"],["Leave the list","Salir de la lista","Sair da lista","Quitter la liste"],["Languages","Lenguas","Línguas","Langues"],
 ["One film in this list is not on Watch and was left out.","Una película de esta lista no está en Ver y se omitió.","Um filme desta lista não está em Assistir e foi omitido.","Un film de cette liste n’est pas sur Voir et a été omis."],["None of the films in this list is on Watch.","Ninguna película de esta lista está en Ver.","Nenhum filme desta lista está em Assistir.","Aucun film de cette liste n’est sur Voir."],
-["No film matches.","Ninguna película coincide.","Nenhum filme corresponde.","Aucun film ne correspond."],["On now","Ahora","Agora","En ce moment"],["You are watching","La está viendo","Você está assistindo","Vous regardez"],["Join","Entrar","Entrar","Rejoindre"]
+["No film matches.","Ninguna película coincide.","Nenhum filme corresponde.","Aucun film ne correspond."],["Find more through Indigenous film and media networks","Encuentra más en las redes de cine y medios indígenas","Encontre mais nas redes de cinema e mídia indígenas","Trouvez-en davantage dans les réseaux de cinéma et de médias autochtones"],["here","aquí","aqui","ici"]
 ];
 const IDX={es:1,pt:2,fr:3};
 const DICT={};for(const row of T)DICT[row[0]]=row;
@@ -437,8 +437,6 @@ const PAT=[
  [/^Back to (.+)$/,["Volver a $1","Voltar a $1","Retour à $1"]],
  [/^On to (.+)$/,["Seguir con $1","Seguir com $1","Passer à $1"]],
  [/^([\d,]+) films in this list are not on Watch and were left out\.$/,["$1 películas de esta lista no están en Ver y se omitieron.","$1 filmes desta lista não estão em Assistir e foram omitidos.","$1 films de cette liste ne sont pas sur Voir et ont été omis."]],
- [/^Next at (.+):$/,["Después, a las $1:","Depois, às $1:","Ensuite, à $1 :"]],
- [/^minute ([\d,]+) of ([\d,]+)$/,["minuto $1 de $2","minuto $1 de $2","minute $1 sur $2"]],
  [/^After (.+)$/,["Después de $1","Depois de $1","Après $1"]],
  [/^Why does (.+) follow (.+)\?$/,["¿Por qué $1 viene después de $2?","Por que $1 vem depois de $2?","Pourquoi $1 vient-il après $2 ?"]],
  [/^([\d,]+) filmmakers share index references\. Open a land reference to explore more\.$/,["$1 cineastas comparten referencias del índice. Abre una referencia territorial para explorar más.","$1 cineastas compartilham referências do índice. Abra uma referência territorial para explorar mais.","$1 cinéastes partagent des références dans l’index. Ouvrez une référence territoriale pour en explorer davantage."]],

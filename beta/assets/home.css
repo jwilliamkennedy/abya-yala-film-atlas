@@ -243,7 +243,6 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 #families summary::-webkit-details-marker{display:none}
 #families summary:after{content:"";flex:none;width:7px;height:7px;margin:0 4px 4px 14px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg)}
 #families details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
-#families details+details{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 #families details[open]{padding-bottom:9px}
 #families details a{margin-left:0;padding:5px 0;font-size:15px}
 #families>a{padding:4px 0 10px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
@@ -313,7 +312,7 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .frame.connect.full .drawer{display:none}
 .labels .browsing span{box-shadow:0 2px #e0a23a}
 .land-gallery{overscroll-behavior:contain;scroll-padding-top:54px}
-.gallery-head{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-bottom:16px}
+.gallery-head{position:sticky;top:0;background:var(--paper);z-index:2;margin-bottom:8px}
 .gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gallery-head button{min-height:42px;font-size:17px}
 .gallery-globe{display:none}
@@ -823,10 +822,6 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .by-name summary{cursor:pointer;color:var(--grey);min-height:36px;display:flex;align-items:center}
 .by-name[open] summary{margin-bottom:2px}
 /* Themes and Genres: two plain headings; the genres stand open under theirs. */
-#families h2{margin:4px 0 2px;font:400 14px/1.4 "Atlas Sans",'Atlas Sans Marks',sans-serif;color:var(--grey)}
-#families details~h2{margin-top:0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-#families .genre{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-bottom:8px}
-#families .genre a{padding:7px 0;font-size:15px}
 /* stills rest while the globe is turned by hand, and return when it stops */
 .labels.held .preview{opacity:0!important}
 .popup#how{left:var(--edge,64px)}
@@ -892,3 +887,39 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
  .connect-ways{gap:12px}.connect-ways .theme-select{max-width:100%}
  .open-frame{aspect-ratio:auto;min-height:79px;padding:8px 0}.open-frame p{padding:0 8px;font-size:15px}
 }
+/* Menus in the panels, 30 December 2026: a line of type on one rule, as the search field is. The words start at the margin, the
+   arrow ends at it, and in focus the rule is heavier; no box, which the panel's edge used to cut. */
+.drawer select{appearance:none;-webkit-appearance:none;min-height:46px;padding:9px 24px 9px 0;font-size:18px;line-height:1.4;text-indent:0;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%231c2940' stroke-width='1.5'/%3E%3C/svg%3E") right 1px center/12px 8px no-repeat}
+:host([night]) .drawer select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%23f2e8cf' stroke-width='1.5'/%3E%3C/svg%3E")}
+.drawer select:focus-visible{outline:0;box-shadow:0 1px 0 var(--ink)}
+.drawer.land-gallery>:is(.theme-select,input[type=search]){min-height:46px;box-sizing:border-box;margin:0;padding-left:0;font-size:18px}
+.drawer.land-gallery>.note{margin:10px 0 8px;font-size:15px}
+.connect-ways{align-items:stretch}.connect-ways .theme-select{width:100%;max-width:100%;font-size:18px}.connect-ways>button{align-self:end;min-height:46px}
+.see-two{font-size:18px;min-height:46px}
+.pair-editor:not([hidden]){animation:pair-in .3s linear}
+@keyframes pair-in{from{background-color:transparent}}
+@media(prefers-reduced-motion:reduce){.pair-editor:not([hidden]){animation:none}}
+/* Themes and Genres, 30 December 2026: a sheet of the page, not a box on the globe. Six columns at the page's own margins, every
+   theme in sight, a rule over each family. On a phone the same families are rows that open one at a time. */
+.popup#families{left:0;right:0;top:96px;width:auto;max-height:calc(100dvh - 72px);box-sizing:border-box;padding:80px var(--edge,64px) 26px;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--paper)}
+#families .parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 30px}
+.frame:not(.narrow) #families details{padding:0;border-top:1.5px solid var(--ink)}
+.frame:not(.narrow) #families summary{cursor:default;padding:12px 0 8px;font:400 23px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
+.frame:not(.narrow) #families summary:after{content:none}
+.frame:not(.narrow) #families details a{padding:6px 12px 6px 0;font-size:15.5px;line-height:1.3;color:color-mix(in srgb,var(--ink) 82%,var(--paper))}
+.frame:not(.narrow) #families details a:is(:hover,:focus-visible,[aria-current]){color:var(--ink)}
+.frame:not(.narrow) #families>a{display:inline-block;padding:0;margin:0 0 18px}
+.frame:not(.narrow) #families>a.more-filters{margin:22px 0 0;padding:0;border:0}
+.frame:not(.narrow) .filter[aria-expanded=true]{z-index:4}
+.filter svg:last-child{transition:transform .18s ease}.filter[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.popup#families:not([hidden]){animation:sheet .18s ease-out}
+@keyframes sheet{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:1180px){.frame:not(.narrow) #families .parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.frame.narrow .popup#families{left:0;right:0;top:45px;padding:0 var(--side) 14px;max-height:calc(100dvh - var(--mast-size) - 45px)}
+.frame.narrow #families .parts{display:block}
+.frame.narrow #families details{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.frame.narrow #families summary{min-height:54px;font:400 23px/1.2 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
+.frame.narrow #families details[open]{padding-bottom:12px}
+.frame.narrow #families details a,.frame.narrow #families .genre a{min-height:44px;font-size:17px}
+.frame.narrow #families>a{min-height:44px;display:flex;align-items:center;font-size:16px}
+@media(prefers-reduced-motion:reduce){.popup#families:not([hidden]){animation:none}}
