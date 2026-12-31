@@ -29,7 +29,7 @@ window.atlasLaterStyle=tag=>{
  if(!window.AtlasRoute?.globe||explicit||/[?&](guide|weave|globe|atlas-do|trace|pitch|at)=/.test(location.search))return;
  document.documentElement.dataset.atlasHome='pending';
  const ask=(href,as)=>{const link=document.createElement('link');link.rel='preload';link.as=as;link.href=href;document.head.append(link)};
- ask('assets/home.css?v=84f81ceb','style');ask('assets/home-sea.webp','image');ask('assets/home-land-small.webp','image');
+ ask('assets/home.css?v=ce204ef8','style');ask('assets/home-sea.webp','image');ask('assets/home-land-small.webp','image');
  // The full picture of the land follows the Atlas's own data, so that the names and the film come first.
  document.addEventListener('load',function data(e){if(!/atlas-data\.js/.test(e.target.src||''))return;document.removeEventListener('load',data,true);ask('assets/home-land.webp','image')},true);
  // The plain address (27 Dec 2026): a picture of the opening globe and, in English, the week's first film stand while the
@@ -76,14 +76,14 @@ html[data-reading-theme=night] #mast-early{--mast-paper:#0f1830;--mast-ink:#f2e8
 html[data-reading-theme=night] #mast-early.atlas-mast .mast-moon .crescent{display:none}
 html[data-reading-theme=night] #mast-early.atlas-mast .mast-moon .disc{display:block;fill:#e9b949;stroke:none}
 html[data-atlas-home=pending] body.atlas-page::before{top:var(--mast-size,72px)}</style>
-<link rel="stylesheet" href="assets/fonts72.css?v=e60dae5c"><link rel="stylesheet" href="assets/masthead.css?v=d3b90693">
+<link rel="stylesheet" href="assets/fonts72.css?v=e60dae5c"><link rel="stylesheet" href="assets/masthead.css?v=9ced77da">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <script id="opening-early">(function(){var d=document.documentElement,q=location.search,f=/[?&]opening=1(&|$)/.test(q);/* 19 Dec 2026, John: the splash page goes. The Atlas opens on the globe; the old opening stays reachable at ?opening=1. */if(!f)return;d.setAttribute('data-opening','on');})();</script>
 <script id="theme-early">(function(){var t=null;try{t=localStorage.getItem('atlas-reading-theme')}catch(e){}document.documentElement.setAttribute('data-reading-theme',t==='night'?'night':'paper')})()</script>
 <link rel="stylesheet" href="assets/site-menu.css?v=e647690e">
 <link rel="stylesheet" href="assets/ui-20261109.css?v=b21399a5">
 <script>atlasLaterStyle('<link rel="stylesheet" href="assets/constellate.css?v=4a656bf2">')</script>
-<link rel="stylesheet" href="assets/rail-20261121.css?v=f3fefcbb">
+<link rel="stylesheet" href="assets/rail-20261121.css?v=b3beae3b">
 <script>atlasLaterStyle('<link rel="stylesheet" href="assets/globe.css?v=20d27066">')</script>
 <style>
 /* The page's ground is the rail's own paper from the first frame. Until the rail was built (after the atlas's data had loaded) its column showed the old page ground, a dark teal (John, 6 Dec: "the left rail has a layer flash green"). */
@@ -204,7 +204,7 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </section>
 <div id="collection-editor" hidden></div>
 <template id="atlas-home-template">
- <link rel="stylesheet" href="assets/home.css?v=84f81ceb">
+ <link rel="stylesheet" href="assets/home.css?v=ce204ef8">
   <div class="bar atlas-mast">
    <a class="wordmark" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema <em>Atlas</em></span></a>
    <nav aria-label="Atlas">

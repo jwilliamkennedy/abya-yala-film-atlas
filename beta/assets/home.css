@@ -1,4 +1,4 @@
-@import url("masthead.css?v=d3b90693");
+@import url("masthead.css?v=9ced77da");
 :host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:var(--paper);color:var(--ink);font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;--serif:"Atlas Serif",'Atlas Serif Marks',Georgia,serif;--grey:#515b70;--paper:#f4f5f6;--ink:#1c2940;--tile:#e6e9ed;--rule:#ccd1d8;--mast-paper:var(--paper);--mast-ink:var(--ink)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -939,12 +939,3 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .grip:focus-visible{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent)}
 .frame.sizing,.frame.sizing *{cursor:col-resize!important;user-select:none;-webkit-user-select:none}
 .frame:is(.narrow,.full,.film,.walled) .grip{display:none}
-/* The look, 30 December 2026: the one vermilion and the display title (see masthead.css). Here: the arrows after a land and
-   after Watch, the Programme's current tick, what is under the pointer, and Connect's own name. */
-:host{--sig:#c33b1b}
-:host([night]){--sig:#ff7a5c}
-article :is(h1 a,.maker a,.themes a,a.land,.lands-more a,.watch):hover,.drawer a:hover{color:var(--sig)}
-.land:after,.watch:after{background:var(--sig)}
-.ticks button[aria-pressed=true]:after{background:var(--sig)}
-.frame.connect .drawerTop h2:not(.film){font:300 84px/.92 'Atlas Display',HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.015em;color:var(--sig)}
-.frame.narrow.connect .drawerTop h2:not(.film){font-size:64px}
