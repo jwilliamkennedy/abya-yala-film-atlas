@@ -242,6 +242,33 @@ window.mountAtlasHome=async function(){
   document.fonts.load('500 29px "Atlas Serif"'),document.fonts.load('italic 500 29px "Atlas Serif"'),document.fonts.load('400 17px "Atlas Sans"')]);
  const proj=d3.geoOrthographic().clipAngle(90).precision(.4);
  const map=$('.map'),frame=$('.frame'),sphere=$('.sphere'),labels=$('.labels');
+ // The panel's edge (30 Dec 2026): the line between the globe and the panel can be dragged, from 340 to 596; a double press puts
+ // it back at 436. The width is kept in this browser. The globe keeps its size and is drawn lightly while the edge is moving.
+ const PANEL=[340,436,596],grip=make('div');let panelW=PANEL[1],gripRaf=0;
+ try{const v=+localStorage.getItem('atlas-panel-width');if(v>=PANEL[0]&&v<=PANEL[2])panelW=v}catch{}
+ grip.className='grip';grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
+ grip.setAttribute('aria-valuemin',PANEL[0]);grip.setAttribute('aria-valuemax',PANEL[2]);frame.append(grip);
+ function panel(w,keep){
+  panelW=Math.round(Math.max(PANEL[0],Math.min(PANEL[2],w)));frame.style.setProperty('--panel',panelW+'px');grip.setAttribute('aria-valuenow',panelW);
+  if(keep)try{panelW===PANEL[1]?localStorage.removeItem('atlas-panel-width'):localStorage.setItem('atlas-panel-width',panelW)}catch{}
+ }
+ function refit(end){
+  if(narrow)return;
+  if(end){cancelAnimationFrame(gripRaf);gripRaf=0;resize();move(true);return}
+  if(!gripRaf)gripRaf=requestAnimationFrame(()=>{gripRaf=0;resize();draw(true)});
+ }
+ panel(panelW);
+ grip.onpointerdown=e=>{
+  if(e.button)return;e.preventDefault();cancelZoom();grip.setPointerCapture(e.pointerId);const x=e.clientX,w=panelW;frame.classList.add('sizing');
+  grip.onpointermove=m=>{panel(w+(x-m.clientX)/scale);refit()};
+  grip.onpointerup=grip.onpointercancel=()=>{grip.onpointermove=grip.onpointerup=grip.onpointercancel=null;frame.classList.remove('sizing');panel(panelW,true);refit(true)};
+ };
+ grip.ondblclick=()=>{panel(PANEL[1],true);refit(true)};
+ grip.onkeydown=e=>{
+  const d={ArrowLeft:16,ArrowRight:-16}[e.key];
+  if(d)panel(panelW+d,true);else if(e.key==='Home')panel(PANEL[2],true);else if(e.key==='End')panel(PANEL[0],true);else return;
+  e.preventDefault();refit(true);
+ };
  // Both renderers paint the visible map alone, on every frame.
  // Moving and resting use the same picture, and its size does not grow with the zoom.
  function landPainter(canvas,cpu=false){
@@ -1212,7 +1239,7 @@ void main(){
  // The Earth's outline at rest. Closer in, the land grows inside this same circle.
  let south=false,turnTimer=0,cinema=false;
  const aim=()=>proj.rotate(south?[-lon,-lat,180]:[-lon,-lat]);
- const rest=()=>narrow?Math.min(cx,cy)-6:cinema?Math.min(cx,cy)-4:full?Math.min(614,cy-12):Math.min(458,cy-22);
+ const rest=()=>narrow?Math.min(cx,cy)-6:cinema?Math.min(cx,cy)-4:full?Math.min(614,cy-12):Math.min(458,cx-2,cy-22);
  const radius=()=>rest()*rad;
  // Past this radius the whole map lies well inside the disc, and the sphere's
  // element (water, wash) is held to the map's box so that it stops growing.
@@ -2109,7 +2136,7 @@ void main(){
   'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistré dans ce navigateur. Vous seul le voyez.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
   'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Touchez une terre sur le globe pour ajouter un film.'],
-  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'See the two large':['Ver las dos en grande','Ver os dois em grande','Voir les deux en grand'],
+  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Faites glisser pour changer la largeur'],'See the two large':['Ver las dos en grande','Ver os dois em grande','Voir les deux en grand'],
   'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Faites-la glisser sur une autre pour les intervertir.'],
   Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
   Undone:['Deshecho','Desfeito','Annulé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
@@ -2464,7 +2491,7 @@ void main(){
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const q=new URLSearchParams({menu:'more'});if(filter.length===1)q.set('theme',filter[0]);for(const k of ['language','form','period','length'])if(params.has(k))q.set(k,params.get(k));
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
-  openParts();
+  openParts();grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
   $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');

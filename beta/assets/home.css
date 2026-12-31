@@ -12,7 +12,7 @@ svg{display:block;width:21px;fill:none;stroke:currentColor;stroke-width:1.55}
    globe and the film, so both sides keep the page's own margins (--edge, set in home.js as 4.4444% of the window; 28 Dec 2026). */
 .frame{position:relative;width:1440px;height:900px;overflow:hidden;margin:0 auto}
 .filter,.controls,.row,.themes,.player,.ticks{display:flex;align-items:center}
-.map{position:absolute;inset:96px calc(var(--edge,64px) + 456px) 0 0;overflow:hidden;mask-image:linear-gradient(transparent,#000 56px);user-select:none;touch-action:none;cursor:grab}
+.map{position:absolute;inset:96px calc(var(--edge,64px) + var(--panel,436px) + 20px) 0 0;overflow:hidden;mask-image:linear-gradient(transparent,#000 56px);user-select:none;touch-action:none;cursor:grab}
 .map:active{cursor:grabbing}
 .sphere{position:absolute;overflow:hidden;border-radius:50%;background:#1b2c47;isolation:isolate;pointer-events:none}
 .sphere>*,.sphere:after{position:absolute;inset:0;width:100%;height:100%}
@@ -80,9 +80,9 @@ h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12p
 .ties{position:absolute;inset:0;width:100%;height:100%;stroke:#f6f0e1;stroke-width:1.6;pointer-events:none}
 .expand{width:30px;display:grid;place-items:center}
 .expand[aria-pressed=true] svg{transform:rotate(45deg)}
-article,.drawer{position:absolute;left:auto;right:calc(var(--edge,64px) - 12px);width:448px;top:calc(132px + var(--extra,0px));bottom:14px;overflow:auto;padding:0 12px 18px 0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;overflow-wrap:anywhere}
-article{overflow:visible;right:var(--edge,64px);width:436px;padding:0}
-article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;right:calc(var(--edge,64px) - 12px);width:448px;padding:0 12px 18px 0}
+article,.drawer{position:absolute;left:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel,436px) + 12px);top:calc(132px + var(--extra,0px));bottom:14px;overflow:auto;padding:0 12px 18px 0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;overflow-wrap:anywhere}
+article{overflow:visible;right:var(--edge,64px);width:var(--panel,436px);padding:0}
+article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel,436px) + 12px);padding:0 12px 18px 0}
 article:has(.scope:not([hidden])) h1{font:400 43px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .scope,.drawerTop,.tabs,.reel{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -575,7 +575,7 @@ span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
 .frame:has(.reader-play:not([hidden])) .map-words{top:214px}
 .frame:is(.connect,.film,.reading,.walled) .map-words,#families:not([hidden])~.map-words{display:none}
 .controls :is(.south,.expand,.help,.view-link,.plus,.minus){width:36px}
-.wall{position:absolute;z-index:3;inset:96px calc(var(--edge,64px) + 444px) 0 0;padding:0 24px 40px var(--edge,64px);overflow:auto;background:var(--paper);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;outline:0}
+.wall{position:absolute;z-index:3;inset:96px calc(var(--edge,64px) + var(--panel,436px) + 8px) 0 0;padding:0 24px 40px var(--edge,64px);overflow:auto;background:var(--paper);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;outline:0}
 .frame.walled .map{visibility:hidden}
 .frame.walled :is(.controls,.filter,.count,.reader-play){visibility:hidden}
 /* Beside the wall the panel shows the film alone: the wall already has the heading, the count and every film. */
@@ -901,20 +901,23 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 @media(prefers-reduced-motion:reduce){.pair-editor:not([hidden]){animation:none}}
 /* Themes and Genres, 30 December 2026: a sheet of the page, not a box on the globe. Six columns at the page's own margins, every
    theme in sight, a rule over each family. On a phone the same families are rows that open one at a time. */
-.popup#families{left:0;right:0;top:96px;width:auto;max-height:calc(100dvh - 72px);box-sizing:border-box;padding:80px var(--edge,64px) 26px;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--paper)}
-#families .parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 30px}
+.popup#families{left:0;right:0;top:96px;width:auto;max-height:calc(100dvh - 72px);box-sizing:border-box;padding:20px var(--edge,64px) 22px;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--paper)}
+#families .parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 24px}
 .frame:not(.narrow) #families details{padding:0;border-top:1.5px solid var(--ink)}
-.frame:not(.narrow) #families summary{cursor:default;padding:12px 0 8px;font:400 23px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
+.frame:not(.narrow) #families summary{cursor:default;padding:10px 0 6px;font:400 21px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
 .frame:not(.narrow) #families summary:after{content:none}
-.frame:not(.narrow) #families details a{padding:6px 12px 6px 0;font-size:15.5px;line-height:1.3;color:color-mix(in srgb,var(--ink) 82%,var(--paper))}
+.frame:not(.narrow) #families details a{margin-left:0;padding:4px 0;font-size:15px;line-height:1.28;color:color-mix(in srgb,var(--ink) 82%,var(--paper))}
 .frame:not(.narrow) #families details a:is(:hover,:focus-visible,[aria-current]){color:var(--ink)}
-.frame:not(.narrow) #families>a{display:inline-block;padding:0;margin:0 0 18px}
-.frame:not(.narrow) #families>a.more-filters{margin:22px 0 0;padding:0;border:0}
+/* A band, not a page (30 Dec 2026): the two links stand on the line of the button, at the right, and the lists are set close,
+   so the sheet ends where the lists end and the globe is still in sight under it. */
+.frame:not(.narrow) .popup#families:not([hidden]){display:grid;grid-template-columns:1fr auto auto;grid-template-rows:36px auto;column-gap:28px;row-gap:16px;align-items:center}
+.frame:not(.narrow) #families .parts{grid-area:2/1/3/-1;align-items:start}
+.frame:not(.narrow) #families>a{grid-area:1/2;padding:0;margin:0;font-size:15px}
+.frame:not(.narrow) #families>a.more-filters{grid-area:1/3;border:0}
 .frame:not(.narrow) .filter[aria-expanded=true]{z-index:4}
 .filter svg:last-child{transition:transform .18s ease}.filter[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 .popup#families:not([hidden]){animation:sheet .18s ease-out}
 @keyframes sheet{from{opacity:0;transform:translateY(-6px)}}
-@media(max-width:1180px){.frame:not(.narrow) #families .parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .frame.narrow .popup#families{left:0;right:0;top:45px;padding:0 var(--side) 14px;max-height:calc(100dvh - var(--mast-size) - 45px)}
 .frame.narrow #families .parts{display:block}
 .frame.narrow #families details{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
@@ -923,3 +926,11 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .frame.narrow #families details a,.frame.narrow #families .genre a{min-height:44px;font-size:17px}
 .frame.narrow #families>a{min-height:44px;display:flex;align-items:center;font-size:16px}
 @media(prefers-reduced-motion:reduce){.popup#families:not([hidden]){animation:none}}
+/* The panel's edge, 30 December 2026: the line between the globe and the panel can be dragged. At rest it is a hairline almost
+   out of sight; under the hand it darkens. The globe keeps its size and takes the middle of the room left to it. */
+.grip{position:absolute;z-index:2;top:calc(132px + var(--extra,0px));bottom:14px;right:calc(var(--edge,64px) + var(--panel,436px) + 1px);width:18px;cursor:col-resize;touch-action:none;outline:0}
+.grip:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-.5px;background:var(--ink);opacity:.1;transition:opacity .16s ease}
+.grip:is(:hover,:focus-visible):before{opacity:.5}.frame.sizing .grip:before{opacity:.8}
+.frame.sizing,.frame.sizing *{cursor:col-resize!important;user-select:none;-webkit-user-select:none}
+.frame:is(.narrow,.full,.film,.walled) .grip{display:none}
+@media(prefers-reduced-motion:reduce){.grip:before{transition:none}}
