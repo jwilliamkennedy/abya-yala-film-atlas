@@ -1231,7 +1231,7 @@ void main(){
  // The Earth's outline at rest. Closer in, the land grows inside this same circle.
  let south=false,turnTimer=0,cinema=false;
  const aim=()=>proj.rotate(south?[-lon,-lat,180]:[-lon,-lat]);
- const rest=()=>narrow?Math.min(cx,cy)-6:cinema?Math.min(cx,cy)-4:full?Math.min(614,cy-12):Math.min(458,cx-2,cy-22);
+ const rest=()=>narrow?Math.min(cx,cy)-6:cinema?Math.min(cx,cy)-4:full?Math.min(614,cy-12):Math.min(458,cx-18,cy-22);
  const radius=()=>rest()*rad;
  // Past this radius the whole map lies well inside the disc, and the sphere's
  // element (water, wash) is held to the map's box so that it stops growing.
@@ -1274,7 +1274,9 @@ void main(){
    return;
   }
   const top=$('.bar').getBoundingClientRect().height;
-  scale=Math.min(host.clientWidth/1440,Math.max(.78,(host.clientHeight-top)/804));
+  // On a screen between a phone's and a laptop's (an iPad on its side, a small window) the page used to shrink as a whole, and
+  // its text with it, to 10 or 11 px. The width now shrinks it no further than .85: below that the globe gives up room instead.
+  scale=Math.min(Math.max(.85,host.clientWidth/1440),Math.max(.78,(host.clientHeight-top)/804));
   frame.style.zoom=scale;edge=host.clientWidth/scale*2/45;frame.style.width=host.clientWidth/scale+'px';frame.style.setProperty('--edge',edge+'px');
   frame.style.marginTop=(top/scale-96)+'px';
   const height=Math.max(900,(host.clientHeight-top)/scale+96);
@@ -2497,12 +2499,19 @@ void main(){
   list.forEach((x,n)=>{x.setAttribute('aria-selected',n===at);x.tabIndex=n===at?0:-1});
   all('#families details').forEach((d,n)=>d.classList.toggle('on',n===at));
  }
- // The families begin just right of the button. Where a language's names are long, they stand closer so they keep to one line.
+ // The families begin just right of the button. Where a language's names are long, or the screen is not wide, they stand
+ // closer, and if that is not enough they are set a little smaller (never under 17), so that they keep to one line.
  function leadParts(){
   const fams=$('.fams');if(!fams)return;
-  const lead=$('.filter').offsetWidth+34,kids=[...fams.children],words=kids.reduce((n,k)=>n+k.offsetWidth,0);
+  fams.style.removeProperty('--fam');
+  const lead=$('.filter').offsetWidth+34,kids=[...fams.children],gaps=kids.length-1,room=fams.clientWidth-lead;
+  let words=kids.reduce((n,k)=>n+k.offsetWidth,0);
   $('#families').style.setProperty('--lead',lead+'px');
-  if(words)fams.style.columnGap=Math.max(14,Math.min(30,Math.floor((fams.clientWidth-lead-words)/(kids.length-1))))+'px';
+  if(!words)return;
+  if(words+14*gaps>room){const size=Math.max(17,Math.floor(23*(room-14*gaps)/words*10)/10);fams.style.setProperty('--fam',size+'px');words=kids.reduce((n,k)=>n+k.offsetWidth,0)}
+  fams.style.columnGap=Math.max(10,Math.min(30,Math.floor((room-words)/gaps)))+'px';
+  // Widths do not shrink in exact step with the size, so look: while the words still take two lines, go down half a point.
+  for(let size=parseFloat(fams.style.getPropertyValue('--fam'))||23;fams.offsetHeight>54&&size>16;){size-=.5;fams.style.setProperty('--fam',size+'px');fams.style.columnGap='12px'}
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){

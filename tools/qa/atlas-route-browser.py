@@ -144,6 +144,35 @@ async def check_connect(home):
     assert await stills.count() == 0 and not await home.locator(".pair-editor").is_visible()
     print("CONNECT_ROUTES", flush=True)
 
+async def check_strip(page):
+    """Themes and Genres on a wide screen (30 Dec 2026): two lines of words. The six families stand on the button's line and
+    keep to one line; a family changes when pressed, not when pointed at; a theme pressed is applied; Escape closes."""
+    home=page.locator("#atlas-home")
+    for width,height in ((1440,900),(1024,768)):
+        await page.set_viewport_size({"width":width,"height":height})
+        await page.goto(BASE,wait_until="domcontentloaded",timeout=90000)
+        await page.wait_for_function(READY,timeout=90000)
+        button,fams=home.locator(".filter"),home.locator(".fams button")
+        await button.click()
+        assert await fams.count()==6 and await home.locator(".fams").evaluate("e=>e.offsetHeight<54")   # one line
+        shown=lambda: home.locator("#families details.on a").all_inner_texts()
+        first=await shown()
+        assert first and await fams.nth(0).get_attribute("aria-selected")=="true"
+        await fams.nth(1).hover()
+        assert await shown()==first   # pointing alone changes nothing
+        await fams.nth(1).click()
+        second=await shown()
+        assert second and second!=first and await fams.nth(1).get_attribute("aria-selected")=="true"
+        assert await home.locator("#families").evaluate("e=>e.getBoundingClientRect().height<200")   # a strip, not a sheet
+        await page.keyboard.press("Escape")
+        assert await button.get_attribute("aria-expanded")=="false"
+        await button.click(); await fams.nth(0).click()
+        await home.locator("#families details.on a").filter(has_text="Water").first.click()
+        await page.wait_for_function("new URLSearchParams(location.search).get('themes')?.includes('Water')",timeout=30000)
+        assert await home.locator(".ties path").count()==0   # a chosen theme draws no lines
+    await page.set_viewport_size({"width":1440,"height":900})
+    print("THEMES_STRIP",page.url,flush=True)
+
 async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
@@ -265,6 +294,7 @@ async def main():
         await page.wait_for_function(READY,timeout=90000)
         assert page.url==BASE
         print("ABOUT_TO_MAP",page.url,flush=True)
+        await check_strip(page)
         await browser.close()
 
 if __name__=="__main__":
