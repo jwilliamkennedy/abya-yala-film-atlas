@@ -45,6 +45,37 @@ Huave,Ikoots; huave; Ombeayiüts; Ombeayüjts; Umbeyats; Umbeayuiits,huav1256,Hu
 Innu-aimun,Innu; Montagnais,mont1268,Montagnais,language,moe,exact,yes,,North America,Glottolog countries,21
 Quechua,,quec1387,Quechuan,family,que,group,yes,Credits name Quechua without a variety,South America,Glottolog coordinates,22
 German,Deutsch,stan1295,German,language,deu,exact,no,,,,2
+Ainu,,ainu1240,Hokkaido Ainu,language,ain,exact,yes,,Asia,Glottolog coordinates,0
+Amis,Pangcah,amis1246,Amis,language,ami,exact,yes,,Asia,Glottolog coordinates,0
+Angami (Tenyidie),Tenyidie; Angami,anga1288,Angami Naga,language,njm,exact,yes,,Asia,Glottolog coordinates,0
+Atayal,Tayal,atay1247,Atayal,language,tay,exact,yes,,Asia,Glottolog coordinates,0
+Bodo,,bodo1269,Bodo-Mech,language,brx,exact,yes,,Asia,Glottolog coordinates,0
+Bunun,Bunun (Takibakha),bunu1267,Bunun,language,bnn,exact,yes,,Asia,Glottolog coordinates,0
+Chakma,,chak1266,Chakma,language,ccp,exact,yes,,Asia,Glottolog coordinates,0
+Chukchi,,chuk1273,Chukchi,language,ckt,exact,yes,,Asia,Glottolog coordinates,0
+Dusun,Kadazan; Kadazandusun,kada1292,Kadazan-Dusun,family,,group,yes,Credits name Dusun or Kadazan without a variety,Asia,Glottolog coordinates,0
+Garo,A'chik; A’chik,garo1247,Garo,language,grt,exact,yes,,Asia,Glottolog coordinates,0
+Iban,,iban1264,Iban,language,iba,exact,yes,,Asia,Glottolog coordinates,0
+Jarai,,jara1266,Jarai,language,jra,exact,yes,,Asia,Glottolog coordinates,0
+Kanakanavu,,kana1286,Kanakanavu,language,xnb,exact,yes,,Asia,Glottolog coordinates,0
+Kavalan,,kava1241,Kavalan,language,ckv,exact,yes,,Asia,Glottolog coordinates,0
+Khasi,,khas1269,Khasi,language,kha,exact,yes,,Asia,Glottolog coordinates,0
+Konyak,,kony1248,Konyak Naga,language,nbe,exact,yes,,Asia,Glottolog coordinates,0
+Kurukh,Kudukh; Kurux; Oraon,kuru1302,Kurukh,language,kru,exact,yes,,Asia,Glottolog coordinates,0
+Limbu,,limb1266,Limbu,language,lif,exact,yes,,Asia,Glottolog coordinates,0
+Lotha,,loth1237,Lotha Naga,language,njh,exact,yes,,Asia,Glottolog coordinates,0
+Mizo,,lush1249,Mizo,language,lus,exact,yes,,Asia,Glottolog coordinates,0
+Mundari,,mund1320,Mundari,language,unr,exact,yes,,Asia,Glottolog coordinates,0
+Nenets,,nene1251,Nenets,family,,group,yes,Credits name Nenets without a variety,Asia,Glottolog coordinates,0
+Paiwan,,paiw1248,Paiwan,language,pwn,exact,yes,,Asia,Glottolog coordinates,0
+Puyuma,,puyu1239,Puyuma,language,pyu,exact,yes,,Asia,Glottolog coordinates,0
+Rukai,,ruka1240,Rukai,language,dru,exact,yes,,Asia,Glottolog coordinates,0
+Santali,Santhali,sant1410,Santali,language,sat,exact,yes,,Asia,Glottolog coordinates,0
+Tampuan,,tamp1251,Tampuan,language,tpu,exact,yes,,Asia,Glottolog coordinates,0
+Tao (Yami),Yami / Tao; Yami/Tao; Yami; Tao,yami1254,Yami,language,tao,exact,yes,,Asia,Glottolog coordinates,0
+Truku,Taroko,taro1264,Seediq,language,trv,group,yes,Glottolog keeps one entry for Seediq and Truku,Asia,Glottolog coordinates,0
+Tsou,,tsou1248,Tsou,language,tsu,exact,yes,,Asia,Glottolog coordinates,0
+Uchinaaguchi (Okinawan),Uchinaaguchi; Okinawan,cent2126,Central Okinawan,language,ryu,exact,yes,,Asia,Glottolog coordinates,0
 Assamese,,assa1263,Assamese,language,asm,exact,no,,,,0
 Bengali,Bangla,beng1280,Bengali,language,ben,exact,no,,,,0
 Finnish,,finn1318,Finnish,language,fin,exact,no,,,,0
@@ -59,3 +90,21 @@ Swedish,,swed1254,Swedish,language,swe,exact,no,,,,0
 Tagalog,Filipino,taga1270,Tagalog,language,tgl,exact,no,,,,0
 Taiwanese Hokkien,Taiwanese; Hokkien,minn1241,Min Nan Chinese,language,nan,exact,no,,,,0
 Thai,,thai1261,Thai,language,tha,exact,no,,,,0
+Alyawarr,Alyawarra,alya1239,Alyawarr,language,aly,exact,yes,,Australia,Glottolog coordinates,0
+Anmatyerr,Anmatjere; Anmatjerr; Anmatyerre; Anmaterr,anma1239,Anmatyerre,language,amx,exact,yes,,Australia,Glottolog coordinates,0
+Arrernte,Arrarnta; Arunta,aran1263,Aranda,family,,group,yes,Credits name Arrernte without a variety,Australia,Glottolog coordinates,0
+Bardi,,bard1255,Bardi,language,bcj,exact,yes,,Australia,Glottolog coordinates,0
+Bidjara,,bidy1243,Bidyara,language,bym,exact,yes,,Australia,Glottolog coordinates,0
+Bunuba,,buna1275,Bunaba,language,bck,exact,yes,,Australia,Glottolog coordinates,0
+Kala Lagaw Ya,Kala Kawa Ya,kala1377,Kala Lagaw Ya,language,mwp,group,yes,Kala Kawa Ya is one of its varieties,Australia,Glottolog coordinates,0
+Miriwoong,Mirriwoong,miri1266,Miriwung,language,mep,exact,yes,,Australia,Glottolog coordinates,0
+Ngarinyin,,ngar1284,Ngarinyin,language,ung,exact,yes,,Australia,Glottolog coordinates,0
+Noongar,Nyungar; Nyoongar,nyun1247,Nyunga,language,nys,exact,yes,,Australia,Glottolog coordinates,0
+Nyikina,,nyig1240,Nyigina,language,nyh,exact,yes,,Australia,Glottolog coordinates,0
+Tiwi,,tiwi1244,Tiwi,language,tiw,exact,yes,,Australia,Glottolog coordinates,0
+Warlpiri,,warl1254,Warlpiri,language,wbp,exact,yes,,Australia,Glottolog coordinates,0
+Warumungu,Warrumungu,waru1265,Warumungu,language,wrm,exact,yes,,Australia,Glottolog coordinates,0
+Yankunytjatjara,,yank1247,Yankunytjatjara,language,kdd,exact,yes,,Australia,Glottolog coordinates,0
+Yawuru,,yawu1244,Yawuru,language,ywr,exact,yes,,Australia,Glottolog coordinates,0
+Yolŋu Sign Language,Yolngu Sign Language,yoln1234,Yolngu Sign Language,language,ygs,exact,yes,,Australia,Glottolog coordinates,0
+Yolŋu Matha,Yolngu Matha,yuul1239,Yuulngu,family,,group,yes,Yolŋu Matha is the name for the group of related languages,Australia,Glottolog coordinates,0

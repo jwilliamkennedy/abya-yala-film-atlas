@@ -148,26 +148,27 @@ async def check_strip(page):
     """Themes and Genres on a wide screen (30 Dec 2026): two lines of words. The six families stand on the button's line and
     keep to one line; a family changes when pressed, not when pointed at; a theme pressed is applied; Escape closes."""
     home=page.locator("#atlas-home")
-    for width,height in ((1440,900),(1024,768)):
+    for width,height in ((1440,900),(1024,768),(390,844)):   # the phone has the same pattern; its families wrap
         await page.set_viewport_size({"width":width,"height":height})
         await page.goto(BASE,wait_until="domcontentloaded",timeout=90000)
         await page.wait_for_function(READY,timeout=90000)
         button,fams=home.locator(".filter"),home.locator(".fams button")
         await button.click()
-        assert await fams.count()==6 and await home.locator(".fams").evaluate("e=>e.offsetHeight<54")   # one line
-        shown=lambda: home.locator("#families details.on a").all_inner_texts()
+        assert await fams.count()==6 and (width<=900 or await home.locator(".fams").evaluate("e=>e.offsetHeight<54"))   # one line
+        shown=lambda: home.locator("#families .part.on a").all_inner_texts()
         first=await shown()
         assert first and await fams.nth(0).get_attribute("aria-selected")=="true"
-        await fams.nth(1).hover()
-        assert await shown()==first   # pointing alone changes nothing
+        if width>900:
+            await fams.nth(1).hover()
+            assert await shown()==first   # pointing alone changes nothing
         await fams.nth(1).click()
         second=await shown()
         assert second and second!=first and await fams.nth(1).get_attribute("aria-selected")=="true"
-        assert await home.locator("#families").evaluate("e=>e.getBoundingClientRect().height<200")   # a strip, not a sheet
+        assert await home.locator("#families").evaluate("(e,most)=>e.getBoundingClientRect().height<most",200 if width>900 else 560)   # a strip on a wide screen; on a phone, well short of the screen
         await page.keyboard.press("Escape")
         assert await button.get_attribute("aria-expanded")=="false"
         await button.click(); await fams.nth(0).click()
-        await home.locator("#families details.on a").filter(has_text="Water").first.click()
+        await home.locator("#families .part.on a").filter(has_text="Water").first.click()
         await page.wait_for_function("new URLSearchParams(location.search).get('themes')?.includes('Water')",timeout=30000)
         assert await home.locator(".ties path").count()==0   # a chosen theme draws no lines
     await page.set_viewport_size({"width":1440,"height":900})

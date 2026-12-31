@@ -1265,7 +1265,7 @@ void main(){
   land(!moving);layout();
  }
  function resize(){
-  narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);if(partsAs!==null&&partsAs!==narrow)openParts();
+  narrow=host.clientWidth<=900;frame.classList.toggle('narrow',narrow);
   if(narrow){
    full=false;cinema=false;frame.classList.remove('film');scale=1;frame.style.zoom='';frame.style.marginTop='';frame.style.height='';frame.style.width='';for(const v of ['--extra','--edge'])frame.style.removeProperty(v);frame.classList.remove('full');
    mapW=map.clientWidth;mapH=map.clientHeight;cx=mapW/2;cy=mapH/2;
@@ -2447,71 +2447,55 @@ void main(){
   const families=$('#families');families.replaceChildren();
   const genre=params.get('form')||'';
   const other=v=>{const q=new URLSearchParams();if(v.themes)q.set('themes',JSON.stringify(v.themes));if(v.form)q.set('form',v.form);return q.size?'?'+q:'./'};
+  // Themes and Genres (30 and 31 Dec 2026), the same on every screen: the families are a line of words, and the themes of the
+  // one pressed lie beneath it. A family changes when it is pressed or reached by the arrow keys, never by pointing alone.
+  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');
+  const parts=make('div');parts.className='parts';families.append(fams,parts);
   if(term||genre)families.append(link(t('Clear filters')+' ×','./'));
-  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');families.append(fams);
-  const parts=make('div');parts.className='parts';families.append(parts);
-  for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
-   const d=make('details');d.dataset.hue=HUES[group]||'';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
-    // The theme in force is marked, and pressing it takes it off; another keeps the genre already chosen.
-    const on=filter.includes(v),a=link(on?v+' ×':v,other({themes:on?null:[v],form:genre}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}return a;
-   }));parts.append(d);
-  }
-  // Genre (John, 19 Dec 2026): the forms films are filed under, as one more group under the themes. A genre keeps the theme
-  // already chosen, so "Land · Documentary" is two presses; films with no form recorded are in no genre.
-  {const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();   // the form alone: a film's whole record is read when it is opened (27 Dec 2026)
-   if(forms.length){
-    const d=make('details');d.className='genre';d.append(make('summary',t('Genre')));
-    for(const v of forms){
-     const on=v===genre,a=link(on?v+' ×':v,other({themes:term?filter:null,form:on?'':v}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}d.append(a);
-    }
-    parts.append(d);
-   }}
+  const family=(name,hue,links)=>{
+   const b=make('button',name),part=make('div');b.type='button';b.setAttribute('role','tab');b.dataset.hue=part.dataset.hue=hue;part.className='part';
+   b.onclick=()=>pickPart(b);
+   b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();const list=[...fams.children],to=list[(list.indexOf(b)+step+list.length)%list.length];pickPart(to);to.focus()};
+   part.append(...links);fams.append(b);parts.append(part);
+  };
+  // The choice in force is marked, and pressing it takes it off.
+  const choice=(v,on,to)=>{const a=link(on?v+' ×':v,to);if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}return a};
+  // A theme keeps the genre already chosen, and a genre the theme, so "Land · Documentary" is two presses.
+  for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families))
+   family(t(AtlasI18n.family(group)),HUES[group]||'',themes.map(v=>{const on=filter.includes(v);return choice(v,on,other({themes:on?null:[v],form:genre}))}));
+  // Genre (John, 19 Dec 2026): the forms films are filed under; films with no form recorded are in no genre. The form alone is
+  // read here: a film's whole record is read when it is opened (27 Dec 2026).
+  const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();
+  if(forms.length)family(t('Genre'),'',forms.map(v=>choice(v,v===genre,other({themes:term?filter:null,form:v===genre?'':v}))));
   if(mode==='collection'&&!shown)for(const a of families.querySelectorAll('a')){
    const dest=new URL(a.href);dest.searchParams.set('menu','collection');a.href=dest.href;
   }
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const q=new URLSearchParams({menu:'more'});if(filter.length===1)q.set('theme',filter[0]);for(const k of ['language','form','period','length'])if(params.has(k))q.set(k,params.get(k));
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
-  // On a wide screen the families are words on the button's line, and the themes of the one pressed lie under them. A family
-  // changes when it is pressed or reached by the arrow keys, never by pointing alone.
-  for(const d of parts.children){
-   const b=make('button',d.firstChild.textContent);b.type='button';b.setAttribute('role','tab');b.dataset.hue=d.dataset.hue||'';
-   b.onclick=()=>pickPart(b);
-   b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();const list=[...fams.children],to=list[(list.indexOf(b)+step+list.length)%list.length];pickPart(to);to.focus()};
-   fams.append(b);
-  }
   pickPart(fams.children[Math.max(0,[...parts.children].findIndex(d=>d.querySelector('[aria-current]')))]);
-  openParts();grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
+  grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
   $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');leadParts();
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
   tally();
  }
- // Themes and Genres (30 Dec 2026): on a wide screen the families are a line of words and one family's themes show at a time;
- // on a phone they are rows, one open at a time.
- let partsAs=null;
- function openParts(){
-  partsAs=narrow;
-  for(const d of all('#families details')){if(narrow)d.name='family';else d.removeAttribute('name');d.open=!narrow||!!d.querySelector('[aria-current]')}
- }
  function pickPart(b){
   if(!b)return;const list=[...b.parentNode.children],at=list.indexOf(b);
   list.forEach((x,n)=>{x.setAttribute('aria-selected',n===at);x.tabIndex=n===at?0:-1});
-  all('#families details').forEach((d,n)=>d.classList.toggle('on',n===at));
+  all('#families .part').forEach((d,n)=>d.classList.toggle('on',n===at));
  }
- // The families begin just right of the button. Where a language's names are long, or the screen is not wide, they stand
- // closer, and if that is not enough they are set a little smaller (never under 17), so that they keep to one line.
+ // On a wide screen the families begin just right of the button and keep to one line: where a language's names are long, or
+ // the screen is not wide, they stand closer, then a little smaller (never under 16). On a phone they wrap.
  function leadParts(){
   const fams=$('.fams');if(!fams)return;
-  fams.style.removeProperty('--fam');
-  const lead=$('.filter').offsetWidth+34,kids=[...fams.children],gaps=kids.length-1,room=fams.clientWidth-lead;
-  let words=kids.reduce((n,k)=>n+k.offsetWidth,0);
+  fams.style.removeProperty('--fam');fams.style.removeProperty('column-gap');
+  if(narrow)return;
+  const lead=$('.filter').offsetWidth+34,kids=[...fams.children],gaps=kids.length-1,room=fams.clientWidth-lead,width=()=>kids.reduce((n,k)=>n+k.offsetWidth,0);
   $('#families').style.setProperty('--lead',lead+'px');
-  if(!words)return;
-  if(words+14*gaps>room){const size=Math.max(17,Math.floor(23*(room-14*gaps)/words*10)/10);fams.style.setProperty('--fam',size+'px');words=kids.reduce((n,k)=>n+k.offsetWidth,0)}
-  fams.style.columnGap=Math.max(10,Math.min(30,Math.floor((room-words)/gaps)))+'px';
-  // Widths do not shrink in exact step with the size, so look: while the words still take two lines, go down half a point.
-  for(let size=parseFloat(fams.style.getPropertyValue('--fam'))||23;fams.offsetHeight>54&&size>16;){size-=.5;fams.style.setProperty('--fam',size+'px');fams.style.columnGap='12px'}
+  if(!width())return;
+  fams.style.columnGap=Math.max(12,Math.min(30,Math.floor((room-width())/gaps)))+'px';
+  for(let size=23;fams.offsetHeight>54&&size>16;){size-=.5;fams.style.setProperty('--fam',size+'px')}
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){
