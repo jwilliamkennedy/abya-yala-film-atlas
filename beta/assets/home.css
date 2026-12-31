@@ -1,4 +1,4 @@
-@import url("masthead.css?v=9ced77da");
+@import url("masthead.css?v=d3b90693");
 :host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:var(--paper);color:var(--ink);font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;--serif:"Atlas Serif",'Atlas Serif Marks',Georgia,serif;--grey:#515b70;--paper:#f4f5f6;--ink:#1c2940;--tile:#e6e9ed;--rule:#ccd1d8;--mast-paper:var(--paper);--mast-ink:var(--ink)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -897,27 +897,36 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .pair-editor:not([hidden]){animation:pair-in .3s linear}
 @keyframes pair-in{from{background-color:transparent}}
 @media(prefers-reduced-motion:reduce){.pair-editor:not([hidden]){animation:none}}
-/* Themes and Genres, 30 December 2026: a sheet of the page, not a box on the globe. Six columns at the page's own margins, every
-   theme in sight, a rule over each family. On a phone the same families are rows that open one at a time. */
+/* Themes and Genres, 30 December 2026: a strip of two lines on the paper, with no box and no rule. The families stand as words on
+   the button's own line; under them, the themes of the family pressed. Its lower edge fades into the globe. On a phone the same
+   families are rows that open one at a time. */
 .popup#families{left:0;right:0;top:96px;width:auto;max-height:calc(100dvh - 72px);box-sizing:border-box;padding:20px var(--edge,64px) 22px;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--paper)}
-#families .parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 24px}
-.frame:not(.narrow) #families details{padding:0;border-top:1.5px solid var(--ink)}
-.frame:not(.narrow) #families summary{cursor:default;padding:10px 0 6px;font:400 21px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
-.frame:not(.narrow) #families summary:after{content:none}
-.frame:not(.narrow) #families details a{margin-left:0;padding:4px 0;font-size:15px;line-height:1.28;color:color-mix(in srgb,var(--ink) 82%,var(--paper))}
+.frame:not(.narrow) .popup#families{max-height:none;overflow:visible;padding:20px var(--edge,64px) 28px;border:0;background:linear-gradient(var(--paper) calc(100% - 24px),transparent)}
+.frame:not(.narrow) .popup#families:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:minmax(36px,auto) auto;column-gap:28px;row-gap:6px;align-items:center}
+.fams{grid-area:1/1;display:flex;flex-wrap:wrap;gap:0 30px;padding-left:var(--lead,230px)}
+.frame.narrow .fams{display:none}
+.fams button{height:36px;padding:0;border:0;border-radius:0;background:none;font:400 23px/36px HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 62%,var(--paper));cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:color .15s ease,box-shadow .15s ease}
+.fams button:is(:hover,:focus-visible,[aria-selected=true]){color:var(--ink);text-decoration:none}
+.fams button[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--hue,var(--ink))}
+/* Each family's own colour, the five of Connect's lines: deeper by day so the mark reads on the paper. */
+#families [data-hue=land]{--hue:#23875a}#families [data-hue=rule]{--hue:#cf4a37}#families [data-hue=lore]{--hue:#b9770e}#families [data-hue=lives]{--hue:#a45cc0}#families [data-hue=arts]{--hue:#2b74d6}
+:host([night]) #families [data-hue=land]{--hue:#71dea5}:host([night]) #families [data-hue=rule]{--hue:#f87966}:host([night]) #families [data-hue=lore]{--hue:#f6b927}:host([night]) #families [data-hue=lives]{--hue:#efbcfa}:host([night]) #families [data-hue=arts]{--hue:#50a0ff}
+.frame:not(.narrow) #families .parts{grid-area:2/1/3/-1;align-self:start;min-height:56px}
+.frame:not(.narrow) #families details{display:none;padding:0}
+.frame:not(.narrow) #families details.on{display:block}
+.frame:not(.narrow) #families summary{display:none}
+.frame:not(.narrow) #families details a{display:inline-block;margin:0 28px 0 0;padding:0;font-size:15.5px;line-height:28px;color:color-mix(in srgb,var(--ink) 70%,var(--paper));transition:color .15s ease}
 .frame:not(.narrow) #families details a:is(:hover,:focus-visible,[aria-current]){color:var(--ink)}
-/* A band, not a page (30 Dec 2026): the two links stand on the line of the button, at the right, and the lists are set close,
-   so the sheet ends where the lists end and the globe is still in sight under it. */
-.frame:not(.narrow) .popup#families:not([hidden]){display:grid;grid-template-columns:1fr auto auto;grid-template-rows:36px auto;column-gap:28px;row-gap:16px;align-items:center}
-.frame:not(.narrow) #families .parts{grid-area:2/1/3/-1;align-items:start}
+.frame:not(.narrow) #families details a:not([aria-current]):hover{text-decoration:none}
+#families details a[aria-current]{text-decoration-color:var(--hue,#b9770e)}
 .frame:not(.narrow) #families>a{grid-area:1/2;padding:0;margin:0;font-size:15px}
 .frame:not(.narrow) #families>a.more-filters{grid-area:1/3;border:0}
-.frame:not(.narrow) .filter[aria-expanded=true]{z-index:4}
+/* While the strip is open the button keeps to the width of its own name, so the families always have their line. */
+.frame:not(.narrow) .filter[aria-expanded=true]{z-index:4;max-width:204px}.filter svg{flex:none}.frame.full .filter[aria-expanded=true]{max-width:232px}
 .filter svg:last-child{transition:transform .18s ease}.filter[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 .popup#families:not([hidden]){animation:sheet .18s ease-out}
 @keyframes sheet{from{opacity:0;transform:translateY(-6px)}}
 .frame.narrow .popup#families{left:0;right:0;top:45px;padding:0 var(--side) 14px;max-height:calc(100dvh - var(--mast-size) - 45px)}
-.frame.narrow #families .parts{display:block}
 .frame.narrow #families details{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
 .frame.narrow #families summary{min-height:54px;font:400 23px/1.2 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.01em}
 .frame.narrow #families details[open]{padding-bottom:12px}
@@ -930,3 +939,12 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .grip:focus-visible{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent)}
 .frame.sizing,.frame.sizing *{cursor:col-resize!important;user-select:none;-webkit-user-select:none}
 .frame:is(.narrow,.full,.film,.walled) .grip{display:none}
+/* The look, 30 December 2026: the one vermilion and the display title (see masthead.css). Here: the arrows after a land and
+   after Watch, the Programme's current tick, what is under the pointer, and Connect's own name. */
+:host{--sig:#c33b1b}
+:host([night]){--sig:#ff7a5c}
+article :is(h1 a,.maker a,.themes a,a.land,.lands-more a,.watch):hover,.drawer a:hover{color:var(--sig)}
+.land:after,.watch:after{background:var(--sig)}
+.ticks button[aria-pressed=true]:after{background:var(--sig)}
+.frame.connect .drawerTop h2:not(.film){font:300 84px/.92 'Atlas Display',HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.015em;color:var(--sig)}
+.frame.narrow.connect .drawerTop h2:not(.film){font-size:64px}

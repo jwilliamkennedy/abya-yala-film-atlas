@@ -126,3 +126,23 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
  html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast>.rail-item{margin-right:clamp(13px,1.6vw,26px)}
 }
 @media(min-width:601px) and (max-width:900px){html[data-masthead] #atlas-rail.atlas-mast{padding:0 var(--edge,24px)}}
+
+/* The look, 30 December 2026 (John: "some font or color", "panache", without losing what he has preferred).
+   Two moves and no more. One: a single vermilion, used small, as a seal is on paper: the word "Atlas", the mark's meridian,
+   the mark under the page you are on, what is under the pointer, and the one-word names of pages. Day #c33b1b on the paper
+   is 4.86:1; night #ff7a5c on the navy is 6.86:1. Two: those one-word page names (Watch, Index, Connect) in Noto Serif
+   Display Extra Condensed Light (SIL OFL), very large, as an exhibition's title is. Paper, ink, the ochre, Bodoni for
+   film titles, Karla for text, and the globe are as they were. */
+@font-face{font-family:'Atlas Display';font-style:normal;font-weight:300;font-display:swap;src:url(fonts-nsd/nsd-xcond-300-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A1,U+00AB,U+00B7,U+00BB,U+00BF-00C4,U+00C7-00CB,U+00CD-00CF,U+00D1,U+00D3-00D6,U+00DA-00DC,U+00E0-00E4,U+00E7-00EB,U+00ED-00EF,U+00F1,U+00F3-00F6,U+00FA-00FC,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D}
+@font-face{font-family:'Atlas Display';font-style:italic;font-weight:300;font-display:swap;src:url(fonts-nsd/nsd-xcond-300-italic-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A1,U+00AB,U+00B7,U+00BB,U+00BF-00C4,U+00C7-00CB,U+00CD-00CF,U+00D1,U+00D3-00D6,U+00DA-00DC,U+00E0-00E4,U+00E7-00EB,U+00ED-00EF,U+00F1,U+00F3-00F6,U+00FA-00FC,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D}
+html:root{--sig:#c33b1b}
+html[data-reading-theme=night]:root{--sig:#ff7a5c}
+.atlas-mast :is(.mast-title,.wordmark) em{color:var(--sig)!important}
+.atlas-mast .brand-mark .meridian{stroke:var(--sig)!important}
+.atlas-mast>a[aria-current],.atlas-mast nav>a[aria-current]{box-shadow:inset 0 -2px var(--sig)!important}
+main .about-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--sig)!important}
+.ix-tabs a[aria-current]{box-shadow:inset 0 -2px 0 var(--sig)}
+.atlas-mast nav>a:hover,.atlas-mast>a.rail-item:hover{color:var(--sig)!important}
+main a:hover{color:var(--sig)!important}
+html[data-masthead] body>main :is(.w-head,.ix-top) h1{font-family:'Atlas Display',AtlasTitle,'Atlas Serif Marks',Georgia,serif!important;font-weight:300!important;font-size:clamp(96px,11.5vw,166px)!important;line-height:.9!important;letter-spacing:-.02em!important;color:var(--sig)!important}
+html[data-masthead] body>main .ix-top h1{font-style:italic!important}

@@ -2446,9 +2446,10 @@ void main(){
   const genre=params.get('form')||'';
   const other=v=>{const q=new URLSearchParams();if(v.themes)q.set('themes',JSON.stringify(v.themes));if(v.form)q.set('form',v.form);return q.size?'?'+q:'./'};
   if(term||genre)families.append(link(t('Clear filters')+' ×','./'));
+  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');families.append(fams);
   const parts=make('div');parts.className='parts';families.append(parts);
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
-   const d=make('details');d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
+   const d=make('details');d.dataset.hue=HUES[group]||'';d.append(make('summary',t(AtlasI18n.family(group))),...themes.map(v=>{
     // The theme in force is marked, and pressing it takes it off; another keeps the genre already chosen.
     const on=filter.includes(v),a=link(on?v+' ×':v,other({themes:on?null:[v],form:genre}));if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+v)}return a;
    }));parts.append(d);
@@ -2469,28 +2470,46 @@ void main(){
   // The globe's other filters (period, language, form, length), one press from the themes list since they left the menu (19 Dec 2026).
   else{const q=new URLSearchParams({menu:'more'});if(filter.length===1)q.set('theme',filter[0]);for(const k of ['language','form','period','length'])if(params.has(k))q.set(k,params.get(k));
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
+  // On a wide screen the families are words on the button's line, and the themes of the one pressed lie under them. A family
+  // changes when it is pressed or reached by the arrow keys, never by pointing alone.
+  for(const d of parts.children){
+   const b=make('button',d.firstChild.textContent);b.type='button';b.setAttribute('role','tab');b.dataset.hue=d.dataset.hue||'';
+   b.onclick=()=>pickPart(b);
+   b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();const list=[...fams.children],to=list[(list.indexOf(b)+step+list.length)%list.length];pickPart(to);to.focus()};
+   fams.append(b);
+  }
+  pickPart(fams.children[Math.max(0,[...parts.children].findIndex(d=>d.querySelector('[aria-current]')))]);
   openParts();grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
-  $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');
+  $('.filter span').textContent=[term,genre].filter(Boolean).join(' · ')||t('Themes and Genres');leadParts();
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
   tally();
  }
- // Themes and Genres (30 Dec 2026): on a wide screen every family stands open in its own column, and nothing has to be unfolded;
+ // Themes and Genres (30 Dec 2026): on a wide screen the families are a line of words and one family's themes show at a time;
  // on a phone they are rows, one open at a time.
  let partsAs=null;
  function openParts(){
   partsAs=narrow;
-  for(const d of all('#families details')){
-   const has=!!d.querySelector('[aria-current]');if(narrow)d.name='family';else d.removeAttribute('name');
-   d.open=!narrow||has;d.firstChild.tabIndex=narrow?0:-1;d.firstChild.onclick=e=>{if(!narrow)e.preventDefault()};
-  }
+  for(const d of all('#families details')){if(narrow)d.name='family';else d.removeAttribute('name');d.open=!narrow||!!d.querySelector('[aria-current]')}
+ }
+ function pickPart(b){
+  if(!b)return;const list=[...b.parentNode.children],at=list.indexOf(b);
+  list.forEach((x,n)=>{x.setAttribute('aria-selected',n===at);x.tabIndex=n===at?0:-1});
+  all('#families details').forEach((d,n)=>d.classList.toggle('on',n===at));
+ }
+ // The families begin just right of the button. Where a language's names are long, they stand closer so they keep to one line.
+ function leadParts(){
+  const fams=$('.fams');if(!fams)return;
+  const lead=$('.filter').offsetWidth+34,kids=[...fams.children],words=kids.reduce((n,k)=>n+k.offsetWidth,0);
+  $('#families').style.setProperty('--lead',lead+'px');
+  if(words)fams.style.columnGap=Math.max(14,Math.min(30,Math.floor((fams.clientWidth-lead-words)/(kids.length-1))))+'px';
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){
    const box=root.getElementById(toggle.getAttribute('aria-controls'));
    box.hidden=toggle!==b||!box.hidden;toggle.setAttribute('aria-expanded',!box.hidden);
   }
-  schedule();
+  leadParts();schedule();
  }
  function navigate(dest,preserve=false,credit=null){
   const q=new URLSearchParams(dest);remember();
@@ -2670,7 +2689,7 @@ void main(){
   if(['+','=','-','_'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();zoom(e.key==='+'||e.key==='='?1.22:1/1.22);return}
   if(reading&&e.key===' '&&!root.activeElement?.closest('button,a')){e.preventDefault();$('.play').click();return}
   if(e.key.startsWith('Arrow')&&!reading&&!cinema&&map.contains(root.activeElement)){e.preventDefault();e.stopImmediatePropagation();stepLand(e.key.slice(5));return}
-  if(!mode&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(films.length>1)$(e.key==='ArrowLeft'?'.prev':'.next').click()}
+  if(!mode&&['ArrowLeft','ArrowRight'].includes(e.key)&&!root.activeElement?.closest('.fams')){e.preventDefault();e.stopImmediatePropagation();if(films.length>1)$(e.key==='ArrowLeft'?'.prev':'.next').click()}
  }
  for(const [i,{f}] of featured.entries()){
   const b=button('',()=>select(i,true));b.setAttribute('aria-label',f.title);$('.ticks').append(b);

@@ -1,5 +1,6 @@
-"""A copy of the atlas folder without the regions that stay on the beta (tools/atlas/main-hold.json).
-The main site is built from this copy; the atlas itself is not changed.
+"""A copy of the atlas folder without the regions held back (tools/atlas/main-hold.json).
+The main site is built from this copy, and so is the beta while "beta" is true in that file (tools/rebuild_pages.sh does it);
+the atlas itself is not changed.
 
 usage: python3 tools/atlas/hold_regions.py <atlas folder> <new folder>
   A filmmaker is held when every country of the record is on the list, or every land of the record is in those countries. A film goes when no other filmmaker holds a credit
