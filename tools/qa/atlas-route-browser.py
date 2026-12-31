@@ -63,11 +63,12 @@ async def check_connect(home):
     await home.locator(".pair-editor .pair-back").click()
     await home.locator(".pair-editor").wait_for(state="detached")
     paths = home.locator(".sequence-line")
-    assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
+    # Two films of one land share a pin: no loop is drawn there (John, 30 Dec 2026). The line comes with a film of another land.
+    assert await paths.count() == 0
     other = [l for l in lands if l != first and await home.locator(f'.labels [data-land="{l}"] span').count()][0]
     await home.locator(f'.labels [data-land="{other}"] span').click()
     await home.locator('.land-film[aria-pressed="false"]').first.click()
-    assert await paths.count() == 2
+    assert await paths.count() == 1 and await paths.first.evaluate("p=>p.getTotalLength()>10")
     await home.locator(".gallery-program").click()
     assert await stills.count() == 3
     await check_phone(home)
@@ -116,10 +117,12 @@ async def check_connect(home):
     await home.locator(".connect-ways .theme-select").select_option(index=1)
     assert 0 < await cards.count() <= 6
     await home.locator(".gallery-program").click()
+    drawn = await paths.count()   # one or two: the two films of one land have no line between them
+    assert 1 <= drawn <= 2
     await foot.filter(has_text="Clear").click()
     assert await paths.count() == 0 and await stills.count() == 0
     await foot.filter(has_text="Undo").click()
-    assert await paths.count() == 2 and await stills.count() == 3 and await notes.input_value() == "Two rivers.\nWho speaks first?"
+    assert await paths.count() == drawn and await stills.count() == 3 and await notes.input_value() == "Two rivers.\nWho speaks first?"
     # Save keeps the programme in this browser; Clear leaves the saved one as it was, and stays clear after a reload.
     await save.click()
     assert "Saved" in await save.inner_text() and await save.is_disabled()

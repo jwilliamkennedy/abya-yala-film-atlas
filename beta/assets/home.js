@@ -1031,11 +1031,8 @@ void main(){
    const [x,y]=proj(a),[u,v]=proj(b),dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
    function path(second){
     if(!front)return arc;
-    // A short loop is legible at one pin without inventing a second location.
-    if(len<2){
-     const w=(x<cx?1:-1)*(second?-1:1)*(narrow?32:43);
-     return 'M'+x+','+y+'c'+w+',-20 '+w+',20 0,0';
-    }
+    // Two films of one land share a pin, and no line is drawn there (John, 30 Dec 2026: no loop).
+    if(len<2)return '';
     // Bow short legs out from under pins. Separate an explicit link from
     // another film pair following the same route.
     const bend=Math.max(0,1-len/100)*(narrow?40:58);
@@ -1229,13 +1226,8 @@ void main(){
   if(connected)return;
   if(reading){ties.replaceChildren();paintTrip(1)}else paintWeb();
  }
- function paintWeb(){
-  ties.replaceChildren();
-  if(term){
-   const d=d3.geoPath(proj)({type:'MultiLineString',coordinates:themeWeb()});
-   if(d){const web=document.createElementNS('http://www.w3.org/2000/svg','path');web.setAttribute('class','web');web.setAttribute('d',d);ties.append(web)}
-  }
- }
+ // A chosen theme draws no lines between its lands (John, 30 Dec 2026): the names and stills on the globe are the theme.
+ function paintWeb(){ties.replaceChildren()}
  // The Earth's outline at rest. Closer in, the land grows inside this same circle.
  let south=false,turnTimer=0,cinema=false;
  const aim=()=>proj.rotate(south?[-lon,-lat,180]:[-lon,-lat]);
@@ -2014,20 +2006,6 @@ void main(){
   }
   more();drawer.tabIndex=-1;drawer.style.outline='none';drawer.focus({preventScroll:true});
  }
- let webKey=null,webLines=[];
- function themeWeb(){
-  if(webKey===term)return webLines;
-  webKey=term;webLines=[];
-  const lands=places.filter(p=>groups.get(p.id)?.length),n=lands.length;
-  if(!term||n<2)return webLines;
-  const inTree=new Array(n).fill(false),near=new Array(n).fill(Infinity),from=new Array(n).fill(-1);near[0]=0;
-  for(let k=0;k<n;k++){
-   let u=-1;for(let i=0;i<n;i++)if(!inTree[i]&&(u<0||near[i]<near[u]))u=i;
-   inTree[u]=true;if(from[u]>=0)webLines.push([lands[from[u]].coord,lands[u].coord]);
-   for(let i=0;i<n;i++)if(!inTree[i]){const d=d3.geoDistance(lands[u].coord,lands[i].coord);if(d<near[i]){near[i]=d;from[i]=u}}
-  }
-  return webLines;
- }
  const brand=document.title;
  function titleNow(){
   const part=mode==='collection'?(shown?shown.title||t('Programme'):t('Connect')):mode==='find'?t('Search'):mode==='films'?t('Films'):mode?t('Filters'):!initial&&current()?[current().f.title,view?.name].filter(Boolean).join(' · '):'';
@@ -2567,7 +2545,7 @@ void main(){
   pool=takeYear(pool);
   if(pool!==index.films)groups=groupByLand(pool);
   // Connect keeps every name on the globe. Only cited films carry a still.
-  task='';trail=null;crossed=[];inking=null;note='';webKey=null;
+  task='';trail=null;crossed=[];inking=null;note='';
   receive(mode==='collection'?share:'',params.get('p'));
   if(adding.length)addSent(adding);
   gatherCited();
