@@ -174,6 +174,26 @@ async def check_strip(page):
     await page.set_viewport_size({"width":1440,"height":900})
     print("THEMES_STRIP",page.url,flush=True)
 
+async def check_early(context):
+    """While the Atlas's own script is still on its way, the week's first film stands in its panel at the right. On 31 Dec 2026
+    it lay across the whole page: the panel's width had been given a variable name the pages already used for a colour."""
+    page=await context.new_page()
+    await page.set_viewport_size({"width":1440,"height":900})
+    async def hold(route):
+        await asyncio.sleep(4); await route.continue_()
+    await page.route("**/assets/home.js*",hold)
+    await page.goto(BASE,wait_until="commit",timeout=90000)
+    panel="document.querySelector('#atlas-early')?.shadowRoot?.querySelector('article:not([hidden])')"
+    try:
+        await page.wait_for_function(panel+"?.querySelector('h1')?.textContent.trim()",timeout=3500)
+    except Exception:
+        print("EARLY_PANEL not shown before the script arrived (no early file for this week, or a slow page)",flush=True)
+    else:
+        width=await page.evaluate(panel+".getBoundingClientRect().width")
+        assert 300<width<600,width
+        print("EARLY_PANEL",round(width),flush=True)
+    await page.close()
+
 async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
@@ -296,6 +316,7 @@ async def main():
         assert page.url==BASE
         print("ABOUT_TO_MAP",page.url,flush=True)
         await check_strip(page)
+        await check_early(context)
         await browser.close()
 
 if __name__=="__main__":

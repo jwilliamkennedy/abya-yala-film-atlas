@@ -12,7 +12,7 @@ svg{display:block;width:21px;fill:none;stroke:currentColor;stroke-width:1.55}
    globe and the film, so both sides keep the page's own margins (--edge, set in home.js as 4.4444% of the window; 28 Dec 2026). */
 .frame{position:relative;width:1440px;height:900px;overflow:hidden;margin:0 auto}
 .filter,.controls,.row,.themes,.player,.ticks{display:flex;align-items:center}
-.map{position:absolute;inset:96px calc(var(--edge,64px) + var(--panel,436px) + 20px) 0 0;overflow:hidden;mask-image:linear-gradient(transparent,#000 56px);user-select:none;touch-action:none;cursor:grab}
+.map{position:absolute;inset:96px calc(var(--edge,64px) + var(--panel-w,436px) + 20px) 0 0;overflow:hidden;mask-image:linear-gradient(transparent,#000 56px);user-select:none;touch-action:none;cursor:grab}
 .map:active{cursor:grabbing}
 .sphere{position:absolute;overflow:hidden;border-radius:50%;background:#1b2c47;isolation:isolate;pointer-events:none}
 .sphere>*,.sphere:after{position:absolute;inset:0;width:100%;height:100%}
@@ -80,9 +80,9 @@ h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12p
 .ties{position:absolute;inset:0;width:100%;height:100%;stroke:#f6f0e1;stroke-width:1.6;pointer-events:none}
 .expand{width:30px;display:grid;place-items:center}
 .expand[aria-pressed=true] svg{transform:rotate(45deg)}
-article,.drawer{position:absolute;left:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel,436px) + 12px);top:calc(132px + var(--extra,0px));bottom:14px;overflow:auto;padding:0 12px 18px 0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;overflow-wrap:anywhere}
-article{overflow:visible;right:var(--edge,64px);width:var(--panel,436px);padding:0}
-article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel,436px) + 12px);padding:0 12px 18px 0}
+article,.drawer{position:absolute;left:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel-w,436px) + 12px);top:calc(132px + var(--extra,0px));bottom:14px;overflow:auto;padding:0 12px 18px 0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;overflow-wrap:anywhere}
+article{overflow:visible;right:var(--edge,64px);width:var(--panel-w,436px);padding:0}
+article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel-w,436px) + 12px);padding:0 12px 18px 0}
 article:has(.scope:not([hidden])) h1{font:400 43px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .scope,.drawerTop,.tabs,.reel{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -560,7 +560,7 @@ span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
 .frame:has(.reader-play:not([hidden])) .map-words{top:214px}
 .frame:is(.connect,.film,.reading,.walled) .map-words,#families:not([hidden])~.map-words{display:none}
 .controls :is(.south,.expand,.help,.view-link,.plus,.minus){width:36px}
-.wall{position:absolute;z-index:3;inset:96px calc(var(--edge,64px) + var(--panel,436px) + 8px) 0 0;padding:0 24px 40px var(--edge,64px);overflow:auto;background:var(--paper);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;outline:0}
+.wall{position:absolute;z-index:3;inset:96px calc(var(--edge,64px) + var(--panel-w,436px) + 8px) 0 0;padding:0 24px 40px var(--edge,64px);overflow:auto;background:var(--paper);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;outline:0}
 .frame.walled .map{visibility:hidden}
 .frame.walled :is(.controls,.filter,.count,.reader-play){visibility:hidden}
 /* Beside the wall the panel shows the film alone: the wall already has the heading, the count and every film. */
@@ -790,8 +790,8 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .still:is(:hover,:focus-within) .remove{opacity:1}
 @media(hover:none){.still .remove{opacity:1;width:40px;height:40px}}
 .common{grid-column:1/-1;margin:-4px 0 20px!important;font-size:15px;line-height:1.5;color:var(--grey)}
-.notes{display:block;margin:10px 0 22px;font-size:15px;color:var(--grey)}
-.notes textarea{display:block;box-sizing:border-box;width:100%;margin:6px 0 0;border-radius:0;background:none;color:var(--ink);font:400 17px/1.5 "Atlas Sans",'Atlas Sans Marks',sans-serif;resize:none;overflow:hidden}
+.notes{display:block;margin:10px 0 22px;padding-bottom:6px;font-size:15px;color:var(--grey);box-shadow:0 1px color-mix(in srgb,var(--ink) 45%,transparent)}
+.notes textarea{display:block;box-sizing:border-box;width:100%;margin:6px 0 0;border-radius:0;background:none;color:var(--ink);font:400 18px/1.5 "Atlas Sans",'Atlas Sans Marks',sans-serif;resize:none;overflow:hidden}
 .notes textarea:focus-visible{outline-offset:0}
 .connect-foot{gap:20px;position:sticky;bottom:-18px;z-index:2;margin:0!important;padding:10px 0 18px;background:var(--paper)}
 .connect-foot button,.pair-head :is(.keep-save,.keep-clear){min-height:40px}
@@ -828,8 +828,10 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .theme-links mark{background:none;color:var(--ink)}
 .theme-links mark .by-theme,.still~.theme-links.common .by-theme{color:var(--ink);box-shadow:0 2px var(--hue)}
 .notes textarea,.notes textarea:focus-visible{border:0;outline:0;padding:0;min-height:52px}
-.notes textarea::placeholder{color:var(--grey);opacity:1}
-.notes:focus-within{box-shadow:0 1px #b9770e}
+/* 31 Dec 2026 (John: "Notes in connect isn't legible"): the field stands on a rule at all times, its prompt is in a darker ink,
+   and what is written is a size larger. */
+.notes textarea::placeholder{color:color-mix(in srgb,var(--ink) 82%,var(--paper));opacity:1}
+.notes:focus-within{box-shadow:0 2px #b9770e}
 .pair-editor:focus{outline:0}
 .pair-editor>.pair-body{width:auto;margin:0;min-height:100%;box-sizing:border-box;padding:0;display:flex;flex-direction:column;gap:0}
 .pair-editor .faces{flex:none;margin:0;width:100%}
@@ -919,7 +921,7 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .frame.narrow #families>a{display:inline-block;margin:4px 24px 0 0;line-height:40px}
 /* The panel's edge, 30 December 2026: the edge between the globe and the panel can be dragged. Nothing is drawn there
    (John, 30 Dec: no hairline); the pointer alone shows it. The globe keeps its size and takes the middle of the room left to it. */
-.grip{position:absolute;z-index:2;top:calc(132px + var(--extra,0px));bottom:14px;right:calc(var(--edge,64px) + var(--panel,436px) + 1px);width:18px;cursor:col-resize;touch-action:none;outline:0}
+.grip{position:absolute;z-index:2;top:calc(132px + var(--extra,0px));bottom:14px;right:calc(var(--edge,64px) + var(--panel-w,436px) + 1px);width:18px;cursor:col-resize;touch-action:none;outline:0}
 .grip:focus-visible{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent)}
 .frame.sizing,.frame.sizing *{cursor:col-resize!important;user-select:none;-webkit-user-select:none}
 .frame:is(.narrow,.full,.film,.walled) .grip{display:none}

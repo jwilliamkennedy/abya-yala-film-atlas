@@ -249,7 +249,7 @@ window.mountAtlasHome=async function(){
  grip.className='grip';grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
  grip.setAttribute('aria-valuemin',PANEL[0]);grip.setAttribute('aria-valuemax',PANEL[2]);frame.append(grip);
  function panel(w,keep){
-  panelW=Math.round(Math.max(PANEL[0],Math.min(PANEL[2],w)));frame.style.setProperty('--panel',panelW+'px');grip.setAttribute('aria-valuenow',panelW);
+  panelW=Math.round(Math.max(PANEL[0],Math.min(PANEL[2],w)));frame.style.setProperty('--panel-w',panelW+'px');grip.setAttribute('aria-valuenow',panelW);
   if(keep)try{panelW===PANEL[1]?localStorage.removeItem('atlas-panel-width'):localStorage.setItem('atlas-panel-width',panelW)}catch{}
  }
  function refit(end){
@@ -1068,7 +1068,9 @@ void main(){
  // the few at rest to twenty close in. Between two layouts the ones already there grow with the globe itself.
  const closer=()=>Math.log2(Math.max(1,rad));
  const stillWidth=(z=closer())=>{const [from,to]=narrow?[64,92]:mode==='collection'?[104,132]:[84,128];return from+(to-from)*Math.min(1,z/2.6)};
- const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(8,3+1.7*z):Math.min(20,(full?9:6)+4.6*z))};
+ // 31 Dec 2026 (John: "15% less visual clutter on the stills map area. just a bit fewer"): about a sixth fewer stills at every
+ // zoom, and names keep a little more room between them (ROOM, in layout).
+ const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(7,3+1.45*z):Math.min(17,(full?8:5)+3.9*z))};
  let laidWidth=84,laidRad=1;
  function growStills(){
   const k=(stillWidth()/laidWidth).toFixed(3);
@@ -1121,7 +1123,7 @@ void main(){
   const maxPhotos=connected?(narrow?6:crowd?8:28):stillCount();
   const seen=stillWidth();laidWidth=seen;laidRad=rad;delete labels.dataset.k;
   let count=0;
-  const collides=([l,t,h,b])=>bounds.some(q=>q[2]+4>l&&q[0]-4<h&&q[3]+4>t&&q[1]-4<b);
+  const ROOM=6,collides=([l,t,h,b])=>bounds.some(q=>q[2]+ROOM>l&&q[0]-ROOM<h&&q[3]+ROOM>t&&q[1]-ROOM<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
   const fits=([l,t,h,b])=>within([l,t,h,b])&&l>side&&h<cx*2-side&&t>(narrow||cinema?4:44)&&b<cy*2-5&&(cinema||narrow||(connected||!(l<189+edge&&t<76))&&!(l<349+edge&&b>cy*2-46));
@@ -1138,7 +1140,7 @@ void main(){
     f=best(alternatives)||f;media=imageFor(f);
     if(pictured.has(media))media='';
    }
-   if(kept.size>=(full?78:cinema?10:narrow?18:44)*Math.min(rad,2.3))break;
+   if(kept.size>=(full?66:cinema?9:narrow?15:37)*Math.min(rad,2.3))break;   // 31 Dec 2026: about a sixth fewer names (were 78, 10, 18, 44)
    // On a phone the open film's still is right under the globe, so the globe carries only its pin and name (28 Dec 2026).
    const echo=active&&(narrow||cinema)&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
    const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
@@ -2116,7 +2118,7 @@ void main(){
   'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistré dans ce navigateur. Vous seul le voyez.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
   'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Touchez une terre sur le globe pour ajouter un film.'],
-  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Faites glisser pour changer la largeur'],'See the two large':['Ver las dos en grande','Ver os dois em grande','Voir les deux en grand'],
+  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Faites glisser pour changer la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
   'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Faites-la glisser sur une autre pour les intervertir.'],
   Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
   Undone:['Deshecho','Desfeito','Annulé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
@@ -2166,7 +2168,7 @@ void main(){
  function stillOf(f,items,i){
   const cell=make('div'),art=button('',()=>{if(performance.now()-heldEnd>300&&items.length>1){pairAt=Math.min(i-i%2,items.length-2);openEditor(true)}}),words=make('div'),title=make('p');
   cell.className='still';cell.dataset.film=f.id;art.className='face-art';art.dataset.key='still|'+f.id;words.className='face-words';title.className='face-title';
-  thumbnail(art,f);art.setAttribute('aria-label',f.title+' · '+t('See the two large'));art.title=items.length>1?t('Drag onto another still to change places.'):f.title;
+  thumbnail(art,f);art.setAttribute('aria-label',f.title+' · '+t('See the stills side by side'));art.title=items.length>1?t('Drag onto another still to change places.'):f.title;
   title.append(link(f.title,filmAt(f)));
   const by=make('p');by.className='face-by';by.append(crewLinks(f));words.append(title,by);
   const x=button('×',()=>removeFilm(f),'remove');x.title=t('Remove')+' · '+f.title;x.setAttribute('aria-label',x.title);
@@ -2382,7 +2384,7 @@ void main(){
   // One film alone shows its themes: a press lists the films that share one.
   if(items.length===1&&data(items[0]).meta.t.length)box.append(Object.assign(themeLinks(data(items[0]).meta.t,[],items[0].id),{className:'theme-links'}));
   drawer.append(box);
-  if(items.length>1)row(button(t('See the two large')+' →',()=>openEditor(true),'see-two'));
+  if(items.length>1)row(button(t('See the stills side by side')+' →',()=>openEditor(true),'see-two'));
   if(items.length)drawer.append(notes());
   else{
    // What was saved in this browser is listed while Connect is empty; a press opens it.
