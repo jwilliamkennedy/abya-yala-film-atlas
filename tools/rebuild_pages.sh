@@ -19,8 +19,11 @@ if python3 -c "import json,sys; h=json.load(open('tools/atlas/main-hold.json'));
   HELD="$(mktemp -d)/atlas"
   python3 tools/atlas/hold_regions.py "$ATLAS" "$HELD"
   ATLAS="$HELD"
+else
+  python3 tools/atlas/hold_regions.py --restore beta   # shapes of lands that were held (nothing to do when none were)
 fi
 python3 tools/atlas/build.py "$ATLAS" "$2"
+if [ -n "$HELD" ]; then python3 tools/atlas/hold_regions.py --lands "$HELD/held.json" beta; fi   # before the land points are made
 python3 tools/atlas/split_file.py beta --reset   # atlas-data.js is whole until the last step divides it
 node tools/atlas/bake-land-points.cjs     # the globe's land points, with each land's kind, from the files just built
 python3 tools/atlas/first_seen.py beta   # when each film first appeared: the map's New marks

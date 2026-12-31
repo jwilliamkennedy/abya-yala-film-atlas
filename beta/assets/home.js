@@ -242,9 +242,9 @@ window.mountAtlasHome=async function(){
   document.fonts.load('500 29px "Atlas Serif"'),document.fonts.load('italic 500 29px "Atlas Serif"'),document.fonts.load('400 17px "Atlas Sans"')]);
  const proj=d3.geoOrthographic().clipAngle(90).precision(.4);
  const map=$('.map'),frame=$('.frame'),sphere=$('.sphere'),labels=$('.labels');
- // The panel's edge (30 Dec 2026): the line between the globe and the panel can be dragged, from 340 to 596; a double press puts
+ // The panel's edge (30 Dec 2026): the line between the globe and the panel can be dragged, from 340 to 540 (wider, and the globe would touch the page's edge); a double press puts
  // it back at 436. The width is kept in this browser. The globe keeps its size and is drawn lightly while the edge is moving.
- const PANEL=[340,436,596],grip=make('div');let panelW=PANEL[1],gripRaf=0;
+ const PANEL=[340,436,540],grip=make('div');let panelW=PANEL[1],gripRaf=0;
  try{const v=+localStorage.getItem('atlas-panel-width');if(v>=PANEL[0]&&v<=PANEL[2])panelW=v}catch{}
  grip.className='grip';grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
  grip.setAttribute('aria-valuemin',PANEL[0]);grip.setAttribute('aria-valuemax',PANEL[2]);frame.append(grip);
