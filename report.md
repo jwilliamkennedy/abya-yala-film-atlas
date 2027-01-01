@@ -10,8 +10,8 @@ Source pages in the published atlas: 10172. 2057 are players, storefronts or soc
 | image page | 2856 | 2464 |
 | watch | 793 | 737 |
 
-No copy yet: 1049 (143 are identity sources). Not looked up yet: 0. This run: 0 looked up, 6 copies requested, 3 made.
+No copy yet: 1049 (143 are identity sources). Not looked up yet: 0. This run: 0 looked up, 3 copies requested, 0 made.
 
 Pages the last link audit found broken that have a copy: 219 (repairable.csv). Read the copy before citing it: a copy made after a page died shows the dead page.
 
-Rows carried from earlier runs: 11764. Run 2026-12-31 20:01 UTC, 116 s.
+Rows carried from earlier runs: 11764. Run 2027-01-01 07:17 UTC, 11 s.
