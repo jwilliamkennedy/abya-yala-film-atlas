@@ -157,7 +157,7 @@ def make(x):
     ld = json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     meta = (f'<title>{esc(head)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(url)}">'
             f'<meta property="og:type" content="video.movie"><meta property="og:url" content="{esc(url)}"><meta property="og:title" content="{esc(head)}"><meta property="og:description" content="{esc(desc)}">'
-            f'<meta property="og:image" content="{esc(BASE + "/" + (image if own else "assets/og-atlas.jpg"))}"><meta name="twitter:card" content="{"summary" if own else "summary_large_image"}">'
+            f'<meta property="og:image" content="{esc(BASE + "/" + (image if own else "assets/og-title-card.jpg"))}"><meta name="twitter:card" content="{"summary" if own else "summary_large_image"}">'
             f'<script type="application/ld+json">{ld}</script>')
     main = f'<main>{"".join(body)}</main>'
     write(x.id + '.html', START + meta + ICON + REST + main + '</body></html>')

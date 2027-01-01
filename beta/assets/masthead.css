@@ -129,3 +129,11 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
 /* One line under one word: the line is the page you are on. Under the pointer a word only pales; the keyboard has its ring (1 January 2027). */
 :is(.bar,#atlas-rail).atlas-mast :is(a,button,.rail-item):hover,:is(.bar,#atlas-rail).atlas-mast a:hover .full{text-decoration:none}
 :is(.bar,#atlas-rail).atlas-mast :is(.rail-item,nav>a,.mast-title,.wordmark):hover{color:color-mix(in srgb,var(--mast-ink,#1c2940) 68%,var(--mast-paper,#f4f5f6))}
+/* The title card (1 January 2027, John: "i like D."): the name set in a film frame, in place of the round mark. One line in a wide
+   frame on a laptop, two lines on a phone. The words stay live text, so the frame takes the page's ink by day and by night. */
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>.brand-mark{display:none}
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){gap:0;box-sizing:border-box;border:2px solid currentColor}
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:901px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){height:1.75em;padding:0 .5em}}
+@media(max-width:900px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){flex:none;height:46px;padding:0 8px;line-height:.95}
+ :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>span{width:5.85em;max-width:none}}

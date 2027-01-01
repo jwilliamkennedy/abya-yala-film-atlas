@@ -95,7 +95,7 @@ def header(depth):
 def page(title, desc, body, depth, extra_head=''):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">'
-            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="{up}assets/icon-1107.svg" type="image/svg+xml">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="{up}assets/icon-title-card.svg" type="image/svg+xml">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{extra_head}<style>{CSS}</style></head><body>{header(depth)}<main>{body}</main></body></html>')
 
 CITE_JS = '''<script>(()=>{const u=location.href.split('#')[0],d=new Date(),M=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];

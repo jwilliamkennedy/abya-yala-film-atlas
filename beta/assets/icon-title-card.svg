@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>.p{fill:#1c2940}.a{fill:#f4f5f6;stroke:#f4f5f6}@media(prefers-color-scheme:dark){.p{fill:#f4ecdc}.a{fill:#0e1729;stroke:#0e1729}}</style>
+<path class="p" d="M0 4h32v24H0z"/>
+<path class="a" stroke-width=".7" d="M9.2 24.2 19.8 5.9H20.6L22.9 24.2H20L18.4 9.1L9.7 24.2ZM7.4 24.2V23.7H12.7V24.2ZM17.2 24.2V23.7H24.6V24.2ZM12.9 18.6V18.1H20.9V18.6Z"/>
+</svg>
