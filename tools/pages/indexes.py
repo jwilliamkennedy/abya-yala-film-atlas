@@ -19,6 +19,7 @@ h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="descriptio
 h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta/indexes.html">', h)
 h = h.replace('href="../', 'href="').replace('src="../', 'src="')
 h = h.replace('</head>', f'<link rel="stylesheet" href="assets/index-page.css?v={ver("assets/index-page.css")}">'
+              '<script src="assets/arrival.js?v=1" data-has="ATLAS_INDEX" data-drawn=".ix-body" data-under=".ix-tools"></script>'
               f'<script defer src="assets/theme-names.js?v=1"></script>'
               f'<script defer src="data/index-data.js?v={ver("data/index-data.js")}"></script>'
               f'<script defer src="assets/title.js?v={ver("assets/title.js")}"></script>'

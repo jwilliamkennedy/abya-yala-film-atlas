@@ -7,15 +7,15 @@ html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-sele
 @media(min-width:901px){
 :is(.bar,html[data-masthead] #atlas-rail).atlas-mast{
  --mast-size:clamp(64px,5vw,72px);
- display:grid;grid-template-columns:minmax(0,1fr) clamp(45px,4.42vw,64px) clamp(47px,4.6vw,66px) clamp(51px,4.88vw,70px) clamp(68px,6.05vw,87px) clamp(52px,5.06vw,73px) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px;
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,4.72vw,68px) clamp(50px,4.91vw,70px) clamp(55px,5.21vw,75px) clamp(73px,6.45vw,93px) clamp(56px,5.4vw,78px) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px;
  align-items:center;justify-items:start;gap:0;box-sizing:border-box;
  position:fixed;inset:0 auto auto 0;width:100vw;height:var(--mast-size);padding:0 4.4444vw;
  z-index:900;overflow:visible;white-space:nowrap;text-align:left;
- color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);font:400 clamp(13px,1.042vw,15px)/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;letter-spacing:normal;
+ color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);font:400 clamp(14px,1.111vw,16px)/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;letter-spacing:normal;
 }
 .atlas-mast>nav{display:contents}
 :is(.bar,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){
- font:500 clamp(18.5px,1.667vw,24px)/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;letter-spacing:-.038em;color:inherit;
+ font:500 clamp(19.5px,1.736vw,25px)/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;letter-spacing:-.038em;color:inherit;
 }
 /* Marks of the current place on the pages in the top bar's ink, not the old gold (17 Dec 2026). */
 /* The atlas mark beside the name (17 Dec 2026, John: "Logo"). */
@@ -35,7 +35,7 @@ html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
 .atlas-mast :is(summary,.menu){display:flex;align-items:center;cursor:pointer;list-style:none;width:30px;height:42px;padding:0;margin:0}
 .atlas-mast summary::-webkit-details-marker{display:none}
 :is(.bar,#atlas-rail).atlas-mast :is(summary,.menu) svg{width:30px;height:19px}
-:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language){grid-column:8;position:relative;font:400 13px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;padding:8px 0;margin:0;width:34px;height:34px}
+:is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language){grid-column:8;position:relative;font:400 14px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;padding:8px 0;margin:0;width:34px;height:34px}
 :is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):after{display:inline-block;content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin-left:6px;vertical-align:3px}
 :is(.bar,#atlas-rail).atlas-mast :is(.lang,.mast-language):focus-within{outline:2px solid}
 .atlas-mast select{position:absolute!important;inset:0;opacity:0;display:block!important;width:100%!important;height:100%!important;cursor:pointer}
@@ -43,7 +43,7 @@ html[data-reading-theme=night] .atlas-mast .brand-mark .meridian{stroke:#9db7cc}
  position:fixed;inset:calc(var(--mast-size) / 2 + 30px) 4.4444vw auto auto;
  z-index:901;box-sizing:border-box;width:236px;padding:8px 20px 10px;max-height:calc(100vh - var(--mast-size));overflow:auto;
  background:var(--mast-paper,#f4f5f6);border:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 34%,transparent);border-radius:0;box-shadow:none;
- font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;white-space:normal;
+ font:400 17px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;white-space:normal;
 }
 #atlas-rail.atlas-mast details .rail-item,.atlas-mast+#pages a{display:block;padding:9px 0}
 }
@@ -90,7 +90,7 @@ html[data-masthead] body:not(:has(>#atlas-rail .rail-item.phone)){padding-top:0!
 :is(#mast-early,#atlas-rail).atlas-mast svg{display:block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55}
 :is(#mast-early,#atlas-rail).atlas-mast .brand-mark{width:1.3em;height:1.3em;stroke:none}
 :is(#mast-early,#atlas-rail).atlas-mast :is(.search,.mast-search){display:grid;place-items:center;height:44px;color:inherit}
-:is(#mast-early,#atlas-rail).atlas-mast :is(.lang,.mast-language){display:block;position:relative;flex:0 0 32px;white-space:nowrap;font:400 14px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif}
+:is(#mast-early,#atlas-rail).atlas-mast :is(.lang,.mast-language){display:block;position:relative;flex:0 0 32px;white-space:nowrap;font:400 15px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif}
 :is(#mast-early,#atlas-rail).atlas-mast :is(.lang,.mast-language):after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;vertical-align:3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
 :is(#mast-early,#atlas-rail).atlas-mast select{position:absolute!important;inset:-13px -6px;display:block!important;width:44px!important;height:44px!important;opacity:0;z-index:1}
 :is(#mast-early,#atlas-rail).atlas-mast .mast-moon{position:relative;display:grid;place-items:center;flex:none;width:21px!important;height:44px!important;margin:0!important;padding:0!important;border:0;background:none;color:inherit;cursor:pointer}
@@ -120,15 +120,19 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
 @media(max-width:480px){main .section-tabs{gap:0 clamp(12px,4.4vw,20px)}}
 /* A finger needs more room than the drawing takes. */
 @media(max-width:900px){:is(.mast-search,.mast-moon){position:relative}:is(.mast-search,.mast-moon)::after{content:"";position:absolute;inset:0 -9px}}
-/* Spanish and French words are longer: their columns follow the words (30 Dec 2026). */
+/* Spanish, French and Portuguese words are longer: their columns follow the words (30 Dec 2026), on the home's bar too (1 January 2027). */
 @media(min-width:901px){
- html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast{grid-template-columns:minmax(0,1fr) repeat(5,max-content) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px}
- html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast>.rail-item{margin-right:clamp(13px,1.6vw,26px)}
+ :is(.bar,html #atlas-rail).atlas-mast:is(:lang(es),:lang(fr),:lang(pt)){grid-template-columns:minmax(0,1fr) repeat(5,max-content) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px}
+ #atlas-rail.atlas-mast:is(:lang(es),:lang(fr),:lang(pt))>.rail-item,.bar.atlas-mast:is(:lang(es),:lang(fr),:lang(pt)) nav>a{margin-right:clamp(14px,1.7vw,28px)}
 }
 @media(min-width:601px) and (max-width:900px){html[data-masthead] #atlas-rail.atlas-mast{padding:0 var(--edge,24px)}}
 /* One line under one word: the line is the page you are on. Under the pointer a word only pales; the keyboard has its ring (1 January 2027). */
 :is(.bar,#atlas-rail).atlas-mast :is(a,button,.rail-item):hover,:is(.bar,#atlas-rail).atlas-mast a:hover .full{text-decoration:none}
 :is(.bar,#atlas-rail).atlas-mast :is(.rail-item,nav>a,.mast-title,.wordmark):hover{color:color-mix(in srgb,var(--mast-ink,#1c2940) 68%,var(--mast-paper,#f4f5f6))}
+/* Small links in a line of their own: 24 px to press, drawn as before (1 January 2027). */
+main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a{position:relative}
+main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a::after{content:"";position:absolute;inset:calc(50% - 12px) 0}
+@media(min-width:901px){#atlas-rail.atlas-mast .mast-search{position:relative}#atlas-rail.atlas-mast .mast-search::after{content:"";position:absolute;inset:-11px -8px}}
 /* The title card (1 January 2027, John: "i like D."): the name set in a film frame, in place of the round mark. One line in a wide
    frame on a laptop, two lines on a phone. The words stay live text, so the frame takes the page's ink by day and by night. */
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>.brand-mark{display:none}

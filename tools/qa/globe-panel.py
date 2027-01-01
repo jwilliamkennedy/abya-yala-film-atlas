@@ -68,12 +68,12 @@ async def main():
         assert field['y'] > 58 and hit['bottom'] < 500, (field, hit); await c.close()
 
         # 4. The open menu leaves the still uncovered, the globe stays, and closing puts the panel back.
-        # 6. Nothing in the panel under 13 px, and the strip still on the page.
+        # 6. Nothing in the panel under 14 px, and the strip still on the page.
         c, g, ask = await opened(1024, 768, still=True)
         for w, h in ((1024, 768), (1280, 720), (1366, 768), (1440, 900)):
             await g.set_viewport_size({'width': w, 'height': h}); await g.wait_for_timeout(500)
             rest, globe = await ask('box', '.picture'), await ask('box', '.sphere')
-            assert await ask('small') >= 12.95 and (await ask('box', '.pstrip'))['bottom'] <= h, (w, await ask('small'), await ask('box', '.pstrip'))
+            assert await ask('small') >= 13.95 and (await ask('box', '.pstrip'))['bottom'] <= h, (w, await ask('small'), await ask('box', '.pstrip'))
             await ask('press', '.filter'); assert (await ask('box', '.picture'))['y'] >= (await ask('box', '#families'))['bottom'] - 1, w
             assert await ask('box', '.sphere') == globe
             await ask('press', '.filter'); assert await ask('box', '.picture') == rest

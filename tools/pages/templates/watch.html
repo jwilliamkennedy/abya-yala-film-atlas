@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- YouTube requires the site origin as HTTP Referer for embedded playback (error 153). -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="assets/atlas-route.js?v=5"></script><script>if(/[?&]row=back(&|$)/.test(location.search))document.documentElement.dataset.row='back'</script>
+<script src="assets/arrival.js?v=1" data-has="ATLAS_WATCH" data-drawn=":is(#browse,#az)>*" data-under=".w-head"></script>
 <title>Watch · Indigenous Cinema Atlas</title>
 <meta name="description" content="Films by Indigenous filmmakers on the atlas that you can watch in full: on this page when the host allows it, or at their source.">
 <link rel="icon" href="assets/icon-title-card.svg" type="image/svg+xml">
@@ -12,7 +13,7 @@
    the land's gold for what is selected. */
 :root{--ink:var(--ui-ink,#14181c);--muted:var(--ui-muted,#5a646d);--accent:var(--ui-ink,#14181c);--line:var(--ui-line,#e2e4e7);
  --bg:var(--ui-paper,#f4f5f6);--card:var(--ui-surface,#fbfcfc);--wash:var(--ui-wash,#e9ebed);--gold:var(--atlas-select,#ad884e);
- --sans:var(--ui-sans,system-ui,sans-serif);--tile:232px;--gap:14px;--pad:clamp(16px,3.2vw,44px)}
+ --sans:var(--ui-sans,system-ui,sans-serif);--tile:232px;--gap:12px;--pad:clamp(16px,3.2vw,44px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font:400 16px/1.55 var(--sans)}
 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}a:hover,a:focus-visible{border-color:var(--ink)}
 button{font:inherit;color:inherit}
@@ -29,7 +30,7 @@ main.w{max-width:1440px;margin:0 auto;padding:50px 0 64px}
 html:not([data-watch-origin="globe"]) #watch-return-globe{display:none!important}
 .w-head{padding:0 var(--pad);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
 h1{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);margin:0;letter-spacing:-.01em}
-.lede{color:var(--muted);font-size:15px;margin:0}
+.lede{color:var(--muted);font-size:16px;margin:0}
 
 /* 27 Dec 2026: the strip and the caption hold their places before the list of films arrives, so the player does not drop. */
 #now-by:empty{min-height:22px}@media(max-width:760px){#now-by:empty{min-height:66px}}
@@ -54,14 +55,14 @@ h1{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);margin:0;letter-spacing:-.01
 
 .now-cap{display:flex;flex-direction:column;gap:8px;min-width:0}
 .now-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
-#now-title{font:400 clamp(22px,2.1vw,28px)/1.2 var(--serif);margin:0;text-wrap:balance}
+#now-title{font:400 clamp(22px,2.2vw,30px)/1.2 var(--serif);margin:0;text-wrap:balance}
 #now-by{flex:1 1 280px;min-width:0}
-#now .by{font-size:14px;color:var(--muted);margin:0}
+#now .by{font-size:15px;color:var(--muted);margin:0}
 #now .by a{color:var(--ink)}#now-out{white-space:nowrap}
 .now-acts{display:flex;flex-wrap:wrap;gap:6px;flex:none}@media (max-width:560px){.now-acts{flex:1 1 100%;min-width:0}}
-.now-acts .btn{padding:0 13px;font-size:13.5px}
-.now-acts{position:relative}#share-note{position:absolute;right:0;top:calc(100% + 6px);font-size:12.5px;color:var(--muted);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#share-note.on{opacity:1}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;text-decoration:none}
+.now-acts .btn{padding:0 13px;font-size:14.5px}
+.now-acts{position:relative}#share-note{position:absolute;right:0;top:calc(100% + 6px);font-size:14px;color:var(--muted);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#share-note.on{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;text-decoration:none}
 .btn:hover,.btn:focus-visible{border-color:var(--ink)}
 a.btn{border-bottom:1px solid var(--line)}
 /* Related films: beside the player and exactly as tall as the player and its caption; only whole rows show */
@@ -71,18 +72,18 @@ a.btn{border-bottom:1px solid var(--line)}
  #now .frame{grid-area:frame}#now .now-cap{grid-area:cap}
  #queue:not([hidden]){display:block;grid-area:queue;position:relative;min-height:0}
 }
-#queue-h{font:500 13px/20px var(--sans);color:var(--muted);margin:0}
-/* the script shows as many rows as fit (76px or taller) and the rows share the height, so the last one ends with the caption */
-#queue-list{position:absolute;inset:30px 0 0;display:grid;grid-auto-rows:76px;gap:12px;overflow:hidden;list-style:none;margin:0;padding:0}
-#queue-list li{min-height:0}
+#queue-h{font:500 14px/20px var(--sans);color:var(--muted);margin:0}
+/* each row is as tall as its whole credit; the script shows the rows that fit and they share the height, so the last one ends with the caption */
+#queue-list{position:absolute;inset:30px 0 0;display:grid;grid-auto-rows:minmax(min-content,auto);gap:12px;overflow:hidden;list-style:none;margin:0;padding:0}
+#queue-list li{min-height:76px}
 .q-item{display:grid;grid-template-columns:clamp(96px,38%,124px) minmax(0,1fr);gap:12px;align-items:center;width:100%;height:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px}
 .q-pic{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
 .q-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.q-pic img.on{opacity:1}
 .q-pic .tile{padding:0}
 .q-text{display:block;min-width:0}
-.q-text .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 16.5px/1.24 var(--serif);color:var(--ink)}
-.q-text .t small{font:12.5px var(--sans);color:var(--muted);margin-left:6px}
-.q-text .by{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.q-text .by a{padding:4px 0}
+.q-text .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 17.5px/1.24 var(--serif);color:var(--ink)}
+.q-text .t small{font:14px var(--sans);color:var(--muted);margin-left:6px}
+.q-text .by{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:0}.q-text .by a{padding:4px 0}
 .q-item:hover .t,.q-item:focus-visible .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .q-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
@@ -90,38 +91,38 @@ a.btn{border-bottom:1px solid var(--line)}
 .tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tools-row #q{margin:0!important}.tools-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px var(--pad)}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--wash)}
-.seg button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+.seg button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:clamp(14px,1.18vw,15px);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.12)}
 #q{flex:1 1 220px;min-width:0;height:38px;font:inherit;font-size:15px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .tools select{font:inherit;font-size:14px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
-.check{font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
-.count{font-size:13px;color:var(--muted);white-space:nowrap}
+.check{font-size:15px;min-height:44px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
 #pick:empty{display:none}
 .tools[data-view=browse] #sort,.tools[data-view=browse] .check,.tools[data-view=browse] .count,.jump:empty{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--ink);color:var(--card);font-size:13px;border:0;cursor:pointer}
-.chip span{font-size:15px;line-height:1;opacity:.8}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;border:0;cursor:pointer}
+.chip span{font-size:16px;line-height:1;opacity:.8}
 .jump{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad) 10px;scroll-padding:0 var(--pad)}
 .jump::-webkit-scrollbar{display:none}
 .jump:not(.az){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 .jump a,.jump button{flex:none;border:0;background:none;color:var(--muted);font-size:13.5px;line-height:30px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .jump a:hover,.jump button:hover{color:var(--ink);background:var(--wash)}
 .jump .sep{flex:none;width:1px;margin:7px 6px;background:var(--line)}
-.jump.az button{min-width:30px;padding:0;font:500 14px/30px var(--sans);text-align:center}
+.jump.az button{min-width:30px;padding:0;font:500 15px/30px var(--sans);text-align:center}
 .jump.az button:disabled{opacity:.28;cursor:default;background:none}
 .jump [aria-current=true]{color:var(--ink);background:var(--wash)}
 
 /* shelves */
-.shelf{padding:22px 0 4px;scroll-margin-top:calc(var(--stick,110px) + 8px)}
-.shelf-head{display:flex;align-items:baseline;gap:12px;padding:0 var(--pad);margin:0 0 10px}
-.shelf h2{font:400 21px/1.2 var(--serif);margin:0}
-.shelf-head .n{font-size:13px;color:var(--muted)}
-.shelf-head .all{margin-left:auto;font-size:13.5px;color:var(--muted);border:0;background:none;cursor:pointer;padding:4px 0}
+.shelf{padding:14px 0 0;scroll-margin-top:calc(var(--stick,110px) + 8px)}
+.shelf-head{display:flex;align-items:baseline;gap:12px;padding:0 var(--pad);margin:0 0 2px}
+.shelf h2{font:400 22px/1.2 var(--serif);margin:0}
+.shelf-head .n{font-size:14px;color:var(--muted)}
+.shelf-head .all{margin-left:auto;font-size:14.5px;color:var(--muted);border:0;background:none;cursor:pointer;padding:4px 0}
 .shelf-head .all:hover{color:var(--ink)}
 /* countries: one row of names in place of a shelf each */
-.places{padding:34px var(--pad) 0}.places h2{font:400 21px/1.2 var(--serif);margin:0 0 12px}
+.places{padding:26px var(--pad) 0}.places h2{font:400 clamp(21px,1.72vw,22px)/1.2 var(--serif);margin:0 0 12px}
 .places ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.places button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}
-.places button:hover,.places button:focus-visible{border-color:var(--ink)}.places small{font-size:12px;color:var(--muted)}
+.places button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.places button:hover,.places button:focus-visible{border-color:var(--ink)}.places small{font-size:14px;color:var(--muted)}
 .track-wrap{position:relative}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:var(--tile);gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
  scroll-padding:0 var(--pad);padding:4px var(--pad) 12px;scrollbar-width:none;list-style:none;margin:0}
@@ -145,9 +146,9 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 .tile{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;text-align:left;color:var(--ink);
  box-shadow:inset 0 0 0 1px var(--line);background:var(--bg)}
 .tile svg{display:none}
-.tile i{position:relative;font:normal 500 12px/1.35 var(--sans);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile i{position:relative;font:normal 500 14px/1.35 var(--sans);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .badge{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 8px;border-radius:999px;
- background:rgba(13,16,19,.72);color:#fff;font:500 12px/1 var(--sans);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
+ background:rgba(13,16,19,.72);color:#fff;font:500 13px/1 var(--sans);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
 .card .pic:hover .badge,.card .pic:focus-visible .badge,.card.now .badge{opacity:1;transform:none}
 .card.now .pic{box-shadow:0 0 0 2px var(--gold)}
 .card .save{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(13,16,19,.62);color:#fff;font-size:15px;line-height:28px;
@@ -156,12 +157,14 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 .card .save[aria-pressed=true]{background:var(--gold);color:#14181c}
 @media (hover:none){.card .save{opacity:.9}.card .badge{opacity:1;transform:none}}
 .card .meta{padding:8px 2px 0}
-.card .t{font:400 17px/1.26 var(--serif);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .t small{font:12.5px var(--sans);color:var(--muted);margin-left:6px}
-.card .by{font-size:13px;color:var(--muted);margin:1px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .by a{color:var(--muted);border:0}.card .by a:hover{color:var(--ink)}
+.card .t{font:400 18px/1.26 var(--serif);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .t small{font:14px var(--sans);color:var(--muted);margin-left:6px}
+/* accents on capitals stay whole, and the year goes to the next line when a long word leaves it no room */
+:is(.q-text,.card) .t{padding-top:2px;margin-top:-2px;overflow-wrap:break-word}:is(.q-text,.card) .t small::before{content:"\200B"}
+.card .by{font-size:14px;color:var(--muted);margin:1px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#az .card .by{display:block}.card .by a{color:var(--muted);border:0}.card .by a:hover{color:var(--ink)}
 .more-tile{height:100%;min-height:130px;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px dashed var(--line);border-radius:6px;
- background:none;color:var(--muted);font-size:14px;cursor:pointer;width:100%}
+ background:none;color:var(--muted);font-size:15px;cursor:pointer;width:100%}
 .more-tile:hover{color:var(--ink);border-color:var(--ink)}
 
 /* A–Z */
@@ -170,10 +173,10 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 .az-sec h2{display:flex;align-items:baseline;gap:10px;font:400 26px/1 var(--serif);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .az-sec h2 small{font:13px var(--sans);color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile),1fr));gap:20px var(--gap);list-style:none;margin:0;padding:0}
-.empty{color:var(--muted);font-size:15px;padding:40px var(--pad)}#az>.empty{padding-left:0;padding-right:0}
+.empty{color:var(--muted);font-size:16px;padding:40px var(--pad)}#az>.empty{padding-left:0;padding-right:0}
 .credit{color:var(--muted);font-size:14px;margin:40px 0 0;padding:0 var(--pad)}
 
-@media (max-width:760px){:root{--tile:168px;--gap:10px;--pad:18px}.card .t{font-size:16px}.shelf h2{font-size:19px}.tools select{flex:1 1 40%}.tools-row #q{flex:1 1 55%}
+@media (max-width:760px){:root{--tile:168px;--gap:10px;--pad:18px}.card .t{font-size:16px;padding-bottom:1px;margin-bottom:-1px}.shelf h2{font-size:19px}.tools select{flex:1 1 40%}.tools-row #q{flex:1 1 55%}
  .tools{top:var(--tools-top,0px)}}
 html[data-reading-theme="night"] .card .pic{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 html[data-reading-theme="night"] main.w .card,html[data-reading-theme="night"] main.w .track>li,html[data-reading-theme="night"] main.w .shelf-head .all,html[data-reading-theme="night"] main.w .q-item{background:transparent!important;border:0!important;box-shadow:none}
@@ -189,11 +192,11 @@ html[data-reading-theme="night"] main.w .card,html[data-reading-theme="night"] m
 #now-from .again{margin-left:10px}
 #now .now-acts{flex-wrap:wrap}#now .btn[hidden]{display:none!important}#share-note{right:auto;left:0}
 .steps{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:2px}.steps[hidden],.steps button[hidden]{display:none}
-.steps button{display:flex;gap:9px;align-items:baseline;min-width:0;min-height:36px;padding:6px 0;border:0;background:none;color:var(--ink);font:400 14.5px/1.4 var(--sans);cursor:pointer}
+.steps button{display:flex;gap:9px;align-items:baseline;min-width:0;min-height:36px;padding:6px 0;border:0;background:none;color:var(--ink);font:400 15.5px/1.4 var(--sans);cursor:pointer}
 .steps .to{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.steps button:hover .to,.steps button:focus-visible .to{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#trail-fwd{margin-left:auto}
-#list-note{margin:14px var(--pad) 0;font-size:15px;color:var(--ink)}#list-note[hidden]{display:none}
+#list-note{margin:14px var(--pad) 0;font-size:16px;color:var(--ink)}#list-note[hidden]{display:none}
 /* the list beside the player */
-.q-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;min-height:22px}.q-head #queue-h:focus{outline:0}#list-n{font-size:13px;color:var(--muted)}.q-head .again{margin-left:auto;font-size:13.5px}#list-n[hidden],#list-leave[hidden]{display:none}
+.q-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;min-height:22px}.q-head #queue-h:focus{outline:0}#list-n{font-size:14px;color:var(--muted)}.q-head .again{margin-left:auto;font-size:14.5px}#list-n[hidden],#list-leave[hidden]{display:none}
 .q-item{cursor:default}.q-item[hidden]{display:none}button.q-pic{padding:0;border:0;cursor:pointer}.q-text p{margin:0}.q-text .t a,.card .t a{color:inherit!important;border:0!important}
 .q-text .t a:hover,.q-text .t a:focus-visible,.card .t a:hover,.card .t a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .q-item:hover .t{text-decoration:none}.q-text .by a{color:inherit!important;border:0!important}.q-text .by a:hover,.q-text .by a:focus-visible{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
@@ -202,7 +205,7 @@ html main.w .card.now .pic,html[data-reading-theme="night"] main.w .card.now .pi
 .card:not(.now) .badge.plays::before{content:"▶\FE0E\2002";content:"▶\FE0E\2002" / ""}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .card .badge{max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:24px}
-#queue[data-list]:not([hidden]){display:block}#queue[data-list] #queue-list{grid-auto-rows:minmax(64px,auto);grid-template-rows:none!important;padding:2px}
+#queue[data-list]:not([hidden]){display:block}#queue[data-list] #queue-list{padding:2px}#queue[data-list] #queue-list li{min-height:64px}
 #queue[data-list] #queue-h{font:400 20px/1.25 var(--serif);color:var(--ink)}
 @media (min-width:1000px){#queue[data-list]{display:flex!important;flex-direction:column;min-height:0;height:0;min-height:100%}#queue[data-list] #queue-list{position:relative;inset:auto;flex:1 1 0;min-height:0;margin-top:10px;overflow-y:auto;align-content:start;scrollbar-width:thin}}
 @media (max-width:999px){#queue[data-list]{order:3}#queue[data-list] #queue-list{position:static;margin-top:10px}}
@@ -220,21 +223,22 @@ html[data-row=back] #now{--ink:#f2e8cf;--muted:#c9c2b0;position:fixed;inset:0;z-
 html[data-row=back] #now .frame{flex:none;width:min(100%,calc((100vh - 170px)*16/9));width:min(100%,calc((100dvh - 170px)*16/9));aspect-ratio:16/9;min-height:0;background:#000}
 html[data-row=back] #now .now-cap{width:min(100%,calc((100vh - 170px)*16/9));width:min(100%,calc((100dvh - 170px)*16/9));flex:none;gap:2px;padding-right:80px;box-sizing:border-box}
 html[data-row=back] #now :is(#now-title,#now-title a,.by a){color:#f2e8cf!important}html[data-row=back] #now .by{color:#c9c2b0}
-html[data-row=back] #row-leave{display:block;position:fixed;right:16px;bottom:14px;min-height:40px;padding:0 6px;border:0;background:none;color:#a9a493;font:400 14px var(--sans);cursor:pointer}
+html[data-row=back] #row-leave{display:block;position:fixed;right:16px;bottom:14px;min-height:40px;padding:0 6px;border:0;background:none;color:#a9a493;font:400 15px var(--sans);cursor:pointer}
 html[data-row=back] #row-leave:is(:hover,:focus-visible){color:#f2e8cf;text-decoration:underline;text-underline-offset:4px}
 #now-scr{display:none!important} /* the ribbon on the player saves the film; one Save for a film (28 Dec 2026) */
 /* Search and the menus: a line of type on one rule, as everywhere on the Atlas; in focus the rule is heavier (30 Dec 2026). */
-html[data-masthead] main .tools :is(#q,select){height:44px;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background-color:transparent!important;padding:0!important;font-size:16px;line-height:1.3;box-shadow:none;color:var(--ink)}
+html[data-masthead] main .tools :is(#q,select){height:44px;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background-color:transparent!important;padding:0!important;font-size:clamp(16px,1.33vw,17px);line-height:1.3;box-shadow:none;color:var(--ink)}
 html[data-masthead] main .tools select{appearance:none;-webkit-appearance:none;padding-right:24px!important;text-overflow:ellipsis;min-width:0;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%231c2940' stroke-width='1.5'/%3E%3C/svg%3E") right 1px center/12px 8px no-repeat}
 html[data-masthead][data-reading-theme=night] main .tools select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%23f2e8cf' stroke-width='1.5'/%3E%3C/svg%3E")}
 html[data-masthead][data-reading-theme=night] main .tools select option{background:#16223d;color:#f2e8cf}
 html[data-masthead] main .tools :is(#q,select):focus-visible{outline:0!important;box-shadow:0 1px 0 var(--ink)}
-.tools-row{gap:8px 26px}.tools-row .seg,.tools-row>:first-child{margin-right:4px}
-#now .q-text .by{line-height:1.35}.q-text .by:has(.credit-role){-webkit-line-clamp:3}
+.tools-row{gap:8px 20px}.tools-row .seg,.tools-row>:first-child{margin-right:4px}
+#now .q-text .by{line-height:1.35}
 #q:placeholder-shown{text-overflow:ellipsis}#q:placeholder-shown::-webkit-search-cancel-button{display:none}
 /* on a phone Browse, A–Z and the search stand on one line */
 @media (max-width:760px){.tools-row{column-gap:16px}.tools-row .seg{margin-right:0}}
 #now-by .credit-role{white-space:nowrap}
+.card .by{padding:3px 0;margin:-2px 0 -3px}.card .by a{padding:5px 0}   /* room for a finger, in the same place */
 </style><script defer src="assets/counter.js"></script>
 <style id="site-nav-css">
 /* the header sits exactly where the map's does: brand at left, the menu right after it, same sizes */

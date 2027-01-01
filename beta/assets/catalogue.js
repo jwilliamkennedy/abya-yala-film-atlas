@@ -2,7 +2,7 @@
 // Both map entry points use the same territory geometry and recorded credit associations.
 window.AtlasCatalogue=(()=>{
 const safe=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
-const names=[...window.ATLAS_NAMES_DATA.records,...(window.ATLAS_RESEARCH_ADDITIONS?.lands||[]),...(window.ATLAS_SOUTH_AMERICA_50?.lands||[]),...(window.ATLAS_SOUTH_AMERICA_50_BATCH2?.lands||[])],territories=structuredClone(window.ATLAS_TERRITORIES.features),groupMap=new Map(),byFeature=new Map();
+const names=[...(window.ATLAS_NAMES_DATA?.records||[]),...(window.ATLAS_RESEARCH_ADDITIONS?.lands||[]),...(window.ATLAS_SOUTH_AMERICA_50?.lands||[]),...(window.ATLAS_SOUTH_AMERICA_50_BATCH2?.lands||[])],territories=structuredClone(window.ATLAS_TERRITORIES.features),groupMap=new Map(),byFeature=new Map();
 for(const f of territories){for(const rings of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates){if(d3.geoArea({type:'Polygon',coordinates:[rings[0]]})>2*Math.PI)rings[0].reverse();for(const h of rings.slice(1))if(d3.geoArea({type:'Polygon',coordinates:[h]})<2*Math.PI)h.reverse();}f.bounds=d3.geoBounds(f);let g=groupMap.get(f.properties.name);if(!g){g={id:String(f.id),name:f.properties.name,features:[]};groupMap.set(g.name,g);}g.features.push(f);byFeature.set(String(f.id),g);}
 const groups=[...groupMap.values()],lands=[],usedGroups=new Set(),groupToLand=new Map();
 // Exact spelling matches share one interface entry. No film affiliation is inferred.

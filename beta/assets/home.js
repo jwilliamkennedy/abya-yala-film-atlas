@@ -48,6 +48,7 @@ const ui={
  'More filters':['Más filtros','Mais filtros','Plus de filtres'],
  'Full map':['Mapa completo','Mapa completo','Carte complète'],
  Watch:['Ver','Assistir','Voir'],Connect:['Conectar','Conectar','Connecter'],About:['Acerca de','Sobre','À propos'],
+ Menu:['Menú','Menu','Menu'],'Interface language':['Idioma de la interfaz','Idioma da interface','Langue de l’interface'],'Zoom in':['Acercar','Aproximar','Zoom avant'],'Zoom out':['Alejar','Afastar','Zoom arrière'],
  Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
  Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
@@ -60,9 +61,10 @@ const ui={
  'No films':['Ninguna película','Nenhum filme','Aucun film'],
  'Copy a link to this view':['Copiar un enlace a esta vista','Copiar um link para esta vista','Copier un lien vers cette vue'],
  'The arrow keys go from land to land once the globe is chosen with Tab.':['Las teclas de flecha van de tierra en tierra cuando el globo se elige con Tab.','As teclas de seta vão de terra em terra quando o globo é escolhido com Tab.','Les touches fléchées vont de terre en terre une fois le globe choisi avec Tab.'],
+ 'In Connect, a line joins two films, in color if they share a theme.':['En Conectar, una línea une dos películas, en color si comparten un tema.','Em Conectar, uma linha une dois filmes, colorida se têm um tema em comum.','Dans Connecter, une ligne relie deux films, en couleur s’ils partagent un thème.'],
  'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
  'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du cinéaste'],
- 'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaborateur (non autochtone)'],
+ 'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaborateur (non autochtone)'],'works with':['trabaja con','trabalha com','travaille avec'],
  'Also by':['También de','Também de','Aussi de'],'Also credited':['También en los créditos','Também nos créditos','Également au générique'],
  'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page de cinéaste'],'Theme page':['Página del tema','Página do tema','Page du thème'],
  'Film page':['Página de la película','Página do filme','Page du film'],'Hide details':['Ocultar detalles','Ocultar detalhes','Masquer les détails'],
@@ -246,7 +248,7 @@ window.mountAtlasHome=async function(){
  const PANEL=[340,436,540],grip=make('div');let panelW=PANEL[1],gripRaf=0;
  try{const v=+localStorage.getItem('atlas-panel-width');if(v>=PANEL[0]&&v<=PANEL[2])panelW=v}catch{}
  grip.className='grip';grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
- grip.setAttribute('aria-valuemin',PANEL[0]);grip.setAttribute('aria-valuemax',PANEL[2]);frame.append(grip);
+ grip.setAttribute('aria-valuemin',PANEL[0]);grip.setAttribute('aria-valuemax',PANEL[2]);$('.drawer').before(grip);
  function panel(w,keep){
   panelW=Math.round(Math.max(PANEL[0],Math.min(PANEL[2],w)));frame.style.setProperty('--panel-w',panelW+'px');grip.setAttribute('aria-valuenow',panelW);
   if(keep)try{panelW===PANEL[1]?localStorage.removeItem('atlas-panel-width'):localStorage.setItem('atlas-panel-width',panelW)}catch{}
@@ -632,7 +634,7 @@ void main(){
   room=false;stayAwake(false);host.removeAttribute('room');
   const q=new URLSearchParams(params),i=current();q.delete('open');if(i)q.set('film',i.f.id);
   // The theme's own view, at the film just read. Back then leads where it led before the reader.
-  history.replaceState({...history.state,camera:null,credit:null},'','?'+q);route();$('.play').focus({preventScroll:true});
+  history.replaceState({...history.state,camera:null,credit:null},'','?'+q);route();readerPlay.focus({preventScroll:true});
  }
  function readerStrip(){
   readerBar.replaceChildren(...films.map((i,n)=>{
@@ -717,7 +719,7 @@ void main(){
   const el=make('p');el.className='soon';el.append(make('b',name),make('em','Under construction'));return {name,coord,el};
  });
  const places=[...new Set([...featured.map(i=>i.land),...preferred,...points.keys()])].filter(id=>points.has(id)&&landName(id)).map(id=>{
-  const title=landName(id),el=make('a');el.href=url('land',id);el.dataset.land=id;
+  const title=landName(id),el=make('a');el.href=url('land',id);el.dataset.land=id;el.tabIndex=-1;   // the globe is one stop for Tab; its arrow keys reach every name
   const caption=make('span');name(caption,title);el.append(caption);
   return {id,coord:points.get(id),title,el,caption,feature:featured.find(v=>v.land===id)?.f};
  });
@@ -749,7 +751,7 @@ void main(){
  // Two stills large, side by side, with the notes under them. The panel and the page of two write the same notes.
  const composer=make('section'),feedback=make('div'),undoButton=button('',undoLast,'undo-film');
  composer.className='drawer pair-editor';composer.hidden=true;feedback.className='program-feedback';feedback.setAttribute('role','status');root.append(feedback);
- let removal=null,markCards=null,originPage='',pairAt=0;
+ let removal=null,markCards=null,originPage='',pairAt=0,openedBy='';
  function announce(text,quiet=false){
   feedback.classList.toggle('quiet',quiet);feedback.textContent=text;
   clearTimeout(announce.timer);announce.timer=setTimeout(()=>feedback.textContent='',2400);
@@ -764,8 +766,13 @@ void main(){
   if(history.state?.connectionPage)history.back();
   else{
    const url=new URL(location.href);url.searchParams.delete('open');
-   history.replaceState(history.state,'',url);params.delete('open');connections();
+   history.replaceState(history.state,'',url);params.delete('open');toPanel();
   }
+ }
+ // The page of two closes onto the still or the button that opened it.
+ function toPanel(){
+  connections();
+  ([...drawer.querySelectorAll('.face-art')].find(el=>el.dataset.key===openedBy)||drawer.querySelector('.see-two'))?.focus({preventScroll:true});
  }
  // A still moves from where the reader last saw it to its new place, in one short step.
  function travel(el,from,ms=460){
@@ -777,7 +784,7 @@ void main(){
   if(!composer.hidden)return;
   // Where the stills stand in the panel, so that the large ones grow out of them.
   const seats=push?new Map([...drawer.querySelectorAll('.still')].map(el=>[el.dataset.film,el.querySelector('.face-art').getBoundingClientRect()])):null;
-  popup();preview(null);
+  popup();preview(null);openedBy=root.activeElement?.dataset.key||'';
   if(push){
    remember();originPage=location.href;
    const url=new URL(location.href);url.searchParams.set('open','connection');
@@ -791,11 +798,11 @@ void main(){
  // Leave the map and the panel mounted, so the browser's Back returns to the exact place.
  function followHistory(){
   if(originPage&&mode==='collection'){
-   if(location.href===originPage){const next=nextTheme;nextTheme='';hideEditor();connections();if(next)byTheme(...next);return}
+   if(location.href===originPage){const next=nextTheme;nextTheme='';hideEditor();toPanel();if(next)byTheme(...next);return}
    const url=new URL(originPage);url.searchParams.set('open','connection');
    if(history.state?.connectionPage&&location.href===url.href&&gathered().length>1){openEditor();return}
   }
-  const next=nextTheme;nextTheme='';route();if(next&&mode==='collection')byTheme(...next);
+  const next=nextTheme;nextTheme='';route(history.state?.at);if(next&&mode==='collection')byTheme(...next);
  }
  function closeGallery(){
   galleryLand='';besideFilm='';markCards=null;gallery.remove();gallery.replaceChildren();drawer.hidden=false;
@@ -855,7 +862,7 @@ void main(){
    const key=galleryKey(f);
    if(!works.has(key))works.set(key,{f,makers:new Set()});
    const work=works.get(key);
-   if(f.maker)work.makers.add(f.maker);
+   if(f.maker)work.makers.add(f.maker+collaborator(f));
    if(rank(f)>rank(work.f))work.f=f;
   }
   const list=[...works.values()].sort((a,b)=>rank(b.f)-rank(a.f));
@@ -927,12 +934,13 @@ void main(){
  function marker(p,f,large){
   const el=p.el;
   if(!el.classList.contains('pin')){
-   const pin=make('button');pin.className='pin';pin.dataset.land=p.id;
+   const pin=make('button');pin.className='pin';pin.dataset.land=p.id;pin.tabIndex=-1;
    pin.append(p.caption);el.replaceWith(pin);p.el=pin;
   }
   const b=p.el,active=large||p.id===primary;
   b.setAttribute('aria-pressed',active);b.setAttribute('aria-label',p.title+' · '+f.title);
-  if(mode==='collection')b.setAttribute('aria-label',p.title+' · '+t('Films'));
+  // In Connect a name says which chosen films stand on it, two of one land as well.
+  if(mode==='collection'){b.removeAttribute('aria-pressed');b.setAttribute('aria-label',p.title+' · '+(citedGroups.get(p.id)?.map(f=>f.title).join(', ')||t('Films')))}
   // A still opens its own film; the name (and the point beside it) opens the land, as every other name on the globe does (27 Dec 2026).
   b.onclick=e=>mode==='collection'?openGallery(p.id):!e.target.closest('img')?openLand(p.id,f):large?showFilm(p.id):choose(p.id,f);
   b.classList.toggle('current',!!large);
@@ -942,7 +950,7 @@ void main(){
  function plain(p){
   const browse=mode==='collection';
   if(browse?p.el.classList.contains('land-button'):p.el.tagName==='A')return;
-  const a=browse?button('',()=>openGallery(p.id),'land-button'):link('',url('land',p.id));a.dataset.land=p.id;a.append(p.caption);if(p.photo?.isConnected)a.append(p.photo);p.el.replaceWith(a);p.el=a;
+  const a=browse?button('',()=>openGallery(p.id),'land-button'):link('',url('land',p.id));a.dataset.land=p.id;a.tabIndex=-1;a.append(p.caption);if(p.photo?.isConnected)a.append(p.photo);p.el.replaceWith(a);p.el=a;
  }
  // A still that no longer has room fades where it is.
  function dropPhoto(p){
@@ -1119,9 +1127,9 @@ void main(){
   }
   // A name is measured once for each size of type, and all of them together: asking for one size at a time made the browser lay
   // the page out again for every name, on every frame of a drag (28 Dec 2026).
-  const type=(narrow?'n':cinema?'c':'w')+typeSet,unmeasured=list.filter(v=>v.p.type!==type);
-  for(const {p} of unmeasured)if(!p.el.isConnected)labels.append(p.el);
-  for(const {p} of unmeasured){p.w=p.caption.offsetWidth;p.h=p.caption.offsetHeight;if(p.w)p.type=type}
+  const type=(narrow?'n':cinema?'c':'w')+typeSet,sized=v=>type+(v.mine?'m':''),unmeasured=list.filter(v=>v.p.type!==sized(v));
+  for(const {p,mine} of unmeasured){p.el.classList.toggle('in-program',mine);if(!p.el.isConnected)labels.append(p.el)}
+  for(const v of unmeasured){const {p}=v;p.w=p.caption.offsetWidth;p.h=p.caption.offsetHeight;if(p.w)p.type=sized(v)}
   // A name keeps clear of the other films' pins, whether they are set before it or after it.
   const pins=list.filter(v=>v.active||v.mine||initial&&!connected&&v.p.feature).map(({p,x,y})=>[p,x,y]);
   const crowd=connected&&citedGroups.size>12;
@@ -1211,7 +1219,7 @@ void main(){
     p.caption.style.left=left-x+'px';p.caption.style.top=ty-y+'px';
     const image=node.querySelector('img:not(.leaving)');
     if(image){image.style.top=top-y+'px';image.style.left=px-x-wide+'px'}
-    node.title=photo?f.title+' · '+f.maker:p.title;
+    node.title=mine?node.getAttribute('aria-label'):photo?f.title+' · '+f.maker+collaborator(f):p.title;
     break;
    }
    if(placed&&node.tagName==='A')node.href=landURL(p.id);
@@ -1297,7 +1305,10 @@ void main(){
   map.style.setProperty('--gx',cx+'px');map.style.setProperty('--gy',cy+'px');map.style.setProperty('--gr',rest()+'px');
  }
  const camera=()=>({center:[lon,lat],zoom:rad,south,projection:'globe',renderer:'atlas'});
- const remember=()=>history.replaceState({...history.state,camera:camera(),credit:current()?.f.id,search:searchText,tab:searchTab},'',location.href);
+ const remember=()=>history.replaceState({...history.state,camera:camera(),credit:current()?.f.id,search:searchText,tab:searchTab,at:lists().map(el=>el.scrollTop)},'',location.href);
+ // Each step of the history keeps how far its lists were read; Back, Forward and a reload put them there again (1 Jan 2027).
+ const lists=()=>[drawer,article,wall,frame];
+ let resting=0;root.addEventListener('scroll',()=>{clearTimeout(resting);resting=setTimeout(remember,160)},{capture:true,passive:true});
  function stop(){playing=false;clearTimeout(timer);status()}
  // One frame of a turn.
  function ride(time){
@@ -1473,6 +1484,7 @@ void main(){
  function status(){
   const b=$('.play');b.textContent=t(playing?'Playing':'Paused')+' · '+(films.length?selected+1:0)+' '+t('of')+' '+films.length;
   b.title=t(playing?'Pause':'Play');b.setAttribute('aria-pressed',playing);
+  if(playing)b.setAttribute('aria-label',t('Playing'));else b.removeAttribute('aria-label');   // its name does not change at every turn
   $('.player').hidden=films.length<2;
  }
  function tally(){
@@ -1569,14 +1581,18 @@ void main(){
   if(img.complete&&img.naturalWidth)done();
   else img.decode().then(done,()=>{failed.add(source);if(key!==serial)return;if(reading)dropFrame(i);else{$('.picture').classList.remove('waiting');noStill();layout()}});
  }
- function select(next,manual=false){
+ // Opening a film from a list is one step, however many are opened after it, so Back returns to the list (1 Jan 2027).
+ const opens=()=>!initial&&!reading&&films.length>1&&!history.state?.opened;
+ function select(next,manual=false,open=false){
   if(tween){cancelZoom();draw()}
   if(!films.length)return;
   clearTimeout(timer);if(manual)stop();
+  if(open&&opens()){remember();history.pushState({atlasStep:true,opened:true},'',location.href)}
   selected=(next+films.length)%films.length;
   const from=primary,i=current();primary=i.land;paintStill(i);
   if(reading)glideTo(from,i.land);else if(!initial)fit(primary);
   render();if(!glide)layout();schedule();titleNow();markWall();
+  if(manual)tell(i.f.title+' · '+(selected+1)+' '+t('of')+' '+films.length);
   if(!initial){
    params.set('film',i.f.id);
    if(params.has('land')&&primary)params.set('land',primary);else params.delete('land');
@@ -1584,9 +1600,9 @@ void main(){
   }
   remember();
  }
- // Opens or closes the details in the page as it stands: the globe, the list and the scroll stay where they are,
- // and Back still leaves the view in one step.
+ // Opens or closes the details in the page as it stands: the globe, the list and the scroll stay where they are.
  function showDetails(dest){
+  if(!detail&&opens()){remember();history.pushState({atlasStep:true,opened:true},'',location.href)}
   history.replaceState({...history.state,camera:camera(),credit:null},'',dest);
   params=new URLSearchParams(dest);detail=!detail;render();layout();remember();
   $('.about-film').focus({preventScroll:true});
@@ -1656,18 +1672,23 @@ void main(){
   return ([[/executive producer/i,'Executive producer'],[/producer/i,'Producer'],[/writer/i,'Writer'],[/\bstory\b/i,'Story'],[/cinematograph/i,'Cinematography'],
    [/camera|filming|\bvideo\b/i,'Camera'],[/\beditor\b/i,'Editor'],[/assistant director/i,'Assistant director'],[/artist/i,'Artist']].find(([re])=>re.test(w))||[,'Other role'])[1];
  }
- // Everyone the Atlas credits with a film: this credit first, then the others. Labelled collaborators are left out.
- function credited(f){
+ // Everyone credited with a film: this credit first, labelled collaborators after the others.
+ function team(f){
   shelves();const seen=new Map([[f.record,f]]);
-  for(const o of byWork.get(workOf(f))||[])if(!seen.has(o.record)&&!outside.has(o.record))seen.set(o.record,o);
-  const all=[...seen.values()].map(o=>({f:o,part:part(o)})),made=all.filter(x=>!x.part);
-  return made.length?{made,rest:all.filter(x=>x.part)}:{made:all.slice(0,1),rest:all.slice(1)};
+  for(const o of byWork.get(workOf(f))||[])if(o.maker&&!seen.has(o.record))seen.set(o.record,o);
+  return [...seen.values()].sort((a,b)=>outside.has(a.record)-outside.has(b.record));
+ }
+ const collaborator=f=>outside.has(f.record)?' · '+t('Collaborator (Non-Indigenous)'):'';
+ // The same for the film's panel: who made it, then who else is credited. Its own heading labels the credit it is opened by.
+ function credited(f){
+  const all=[f,...team(f).filter(o=>o!==f)].map(o=>({f:o,part:part(o)})),made=all.filter(x=>!x.part&&(x.f===f||!outside.has(x.f.record)));
+  return made.length?{made,rest:all.filter(x=>!made.includes(x))}:{made:all.slice(0,1),rest:all.slice(1)};
  }
  function people(f){
   const {made,rest}=credited(f),line=$('.maker'),crew=$('.crew');
   const person=({f:o,part:p})=>{
    const a=link(o.maker,makerHref(o.record));chosen(a,params.get('maker')===o.record,t('Filmmaker’s page'));
-   const s=make('span');s.append(a);if(p&&p!=='Other role')s.append(' ('+t(p).toLowerCase()+')');return s;
+   const s=make('span');s.append(a);if(p&&p!=='Other role')s.append(' ('+t(p).toLowerCase()+')');if(o!==f)s.append(collaborator(o));return s;
   };
   const list=(el,who)=>who.forEach((x,n)=>{const s=person(x);if(n<who.length-1)s.append(',');el.append(n?' ':'',s)});
   line.replaceChildren();list(line,made);line.classList.toggle('many',made.length>2);
@@ -1715,22 +1736,27 @@ void main(){
   facts.append(...bits,...limitButtons(view.limits,navigate));return [...head,title,facts];
  }
  function tile(el,f){thumbnail(el,f,true);el.title=f.title;el.append(make('span',f.title));if(f.year)el.append(make('small',String(f.year)));return el}
+ // The film shown is marked in its strip, and the keyboard goes with it. A long strip is one stop for Tab.
+ function markTiles(tiles,at,one=false,along=tiles.includes(root.activeElement)){
+  tiles.forEach((b,j)=>{b.setAttribute('aria-pressed',j===at);if(one)b.tabIndex=j===at?0:-1});
+  if(along)tiles[at]?.focus({preventScroll:true});
+ }
  // The view's films as one strip, up to sixty at a time. It is built once and then only marked, so the keyboard keeps its place in it.
  function paintReel(){
   const box=$('.films'),strip=$('.reel'),head=$('.films-head');
   box.hidden=initial||reading||films.length<2;if(box.hidden){reelOf=null;return}
-  const fresh=reelOf!==films||selected<reelFrom||selected>=reelFrom+60;
+  const along=strip.contains(root.activeElement),fresh=reelOf!==films||selected<reelFrom||selected>=reelFrom+60;
   if(fresh){
    const same=reelOf===films;reelOf=films;reelFrom=Math.max(0,Math.min(selected-20,films.length-60));
-   strip.replaceChildren(...films.slice(reelFrom,reelFrom+60).map((i,j)=>tile(button('',()=>select(reelFrom+j,true)),i.f)));
+   strip.replaceChildren(...films.slice(reelFrom,reelFrom+60).map((i,j)=>tile(button('',()=>select(reelFrom+j,true,true)),i.f)));
    if(!same){
     const step=(way,label)=>{const b=button('',()=>select(selected+way,true),way<0?'back-one':'on-one');b.title=t(label);b.setAttribute('aria-label',b.title);return b};
     const at=make('span'),all=films.length>4?button(say('allFilms',nWorks(films)),openWall,'all-films'):make('span');
-    at.className='at';at.setAttribute('role','status');head.replaceChildren(all,step(-1,'Previous film'),at,step(1,'Next film'));
+    at.className='at';head.replaceChildren(all,step(-1,'Previous film'),at,step(1,'Next film'));
    }
   }
   head.querySelector('.at').textContent=selected+1+' '+t('of')+' '+films.length;
-  [...strip.children].forEach((b,j)=>b.setAttribute('aria-pressed',reelFrom+j===selected));
+  markTiles([...strip.children],selected-reelFrom,true,along);
   const on=strip.children[selected-reelFrom],left=on.offsetLeft-strip.offsetLeft;
   if(fresh||left<strip.scrollLeft||left+on.offsetWidth>strip.scrollLeft+strip.clientWidth)
    strip.scrollTo({left:left-(strip.clientWidth-on.offsetWidth)/2,behavior:fresh||motion.matches?'auto':'smooth'});
@@ -1764,7 +1790,7 @@ void main(){
   // 19 Dec 2026 (John: "the title should be a bit smaller"): 64, 54, 42 or 36 px at rest, by the title's length.
   const tier=f.title.length<12?0:f.title.length<20?1:f.title.length<34?2:3,size=[64,54,42,36][tier];
   $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
-  const made=people(f);$('.affiliation').textContent=t(outside.has(f.record)?'Collaborator (Non-Indigenous)':'Filmmaker affiliation')+(made.length>1?' · '+f.maker:'');$('.meta').textContent=description.split(' · ').map(word).join(' · ');
+  const made=people(f);$('.affiliation').textContent=(outside.has(f.record)?t('Collaborator (Non-Indigenous)')+', '+t('works with'):t('Filmmaker affiliation'))+(made.length>1?' · '+f.maker:'');$('.meta').textContent=description.split(' · ').map(word).join(' · ');
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(v=>{const a=themeLink(v);if(filter.includes(v)){a.href='themes/'+slug(v)+'.html';chosen(a,true,t('Theme page'))}return a}));$('.themes').hidden=!meta.t.length;
   sources(i);
   // An unmapped affiliation belongs to the maker. A separate mapped place
@@ -1797,7 +1823,7 @@ void main(){
   if(reading){detailsURL='';markFrame()}
   const about=$('.about-film');about.hidden=initial||reading;about.textContent=t(detail?'Hide details':'Film details');about.setAttribute('aria-expanded',detail);about.onclick=()=>showDetails(target);
   all('.ticks button').forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
-  all('.pstrip button').forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
+  markTiles(all('.pstrip button'),selected);
   citation();status();
   const upcoming=films[(selected+1)%films.length];
   if(playing&&upcoming&&imageFor(upcoming.f)){const img=new Image();img.src=imageFor(upcoming.f)}
@@ -1806,7 +1832,7 @@ void main(){
  // the frame is too small to read, the card keeps only the first letter (home.css). The name beside it is what is read aloud.
  function titleCard(f){
   const card=make('span');card.className='initial';card.setAttribute('aria-hidden','true');
-  const words=make('card-title',f.title);words.dataset.size=f.title.length>70?'s':f.title.length>32?'m':'l';
+  const words=make('card-title',f.title);words.dataset.size=f.title.length>70?'s':f.title.length>31?'m':'l';
   card.append(make('card-mark',(f.title.match(/[\p{L}\p{N}]/u)||[f.title.slice(0,1)])[0]),words);return card;
  }
  // The stills the Atlas keeps have a small copy (240 px, about a tenth of the weight). Small places use it (27 Dec 2026).
@@ -1903,7 +1929,7 @@ void main(){
     open.addEventListener('click',e=>{
      if(narrow||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
      // At desktop widths the film opens beside the wall, which keeps its place.
-     e.preventDefault();select(films.findIndex(i=>i.f===f),true);markWall();
+     e.preventDefault();select(films.findIndex(i=>i.f===f),true,true);markWall();
     });
     for(const [record,maker] of works.get(workOf(f))||[]){if(by.childNodes.length)by.append(', ');by.append(link(maker,makerHref(record)))}
     if(f.year)by.append((by.childNodes.length?' · ':'')+f.year);
@@ -1944,10 +1970,11 @@ void main(){
  }
  map.addEventListener('focusout',e=>{if(!glide&&e.relatedTarget&&!map.contains(e.relatedTarget)&&stepAt){stepAt='';layout()}});
  let searchTab='Films',searchIndex,debounce;
+ const inOrder=new Intl.Collator(undefined,{ignorePunctuation:true,sensitivity:'base'}).compare;
  const entry=(f,id)=>({f,land:id||refs(f)[0]?.id||''});
- // The credits a few words find, by title, person, land, theme or language. Search and the waiting frames of Connect both ask here.
+ // The credits a few words find, by title, person, land, theme, language, form or length. Search and the waiting frames of Connect both ask here.
  function hitsFor(text){
-  if(!searchIndex)searchIndex=index.films.map(f=>({f,key:findKey([f.title,f.maker,f.year,f.community,data(f).meta.row.nation,...refs(f).map(a=>landName(a.id)),...data(f).meta.t,...data(f).meta.l].join(' '))}));
+  if(!searchIndex)searchIndex=index.films.map(f=>({f,key:findKey([f.title,f.maker,f.year,f.community,data(f).meta.row.nation,...AtlasCatalogue.recordLandReferences(f.record).map(a=>landName(a.id)),...data(f).meta.t,...data(f).meta.l,data(f).meta.f,data(f).meta.n].join(' '))}));
   const words=findWords(text);return searchIndex.filter(v=>words.every(w=>v.key.includes(w))).map(v=>v.f);
  }
  // A name that begins with the words comes first, then one with a word that does, then films and people found by something else.
@@ -1968,8 +1995,8 @@ void main(){
     [...matched].map(([id,items])=>[landName(id),plural(nWorks(items),'film'),url('land',id),best(items)]);
    const key=findKey(input.value);
    const late=s=>/^[^\p{L}]*\p{L}/u.test(s)&&!/^[^\p{L}\p{N}]*\p{N}/u.test(s)?0:/\p{N}/u.test(s)?1:2;
-   const near=new Map(rows.map(r=>[r,nearness(r[0],searchText)]));
-   rows.sort((a,b)=>near.get(a)-near.get(b)||(key?0:late(a[0])-late(b[0]))||a[0].localeCompare(b[0],undefined,{ignorePunctuation:true,sensitivity:'base'}));
+   const near=new Map(rows.map(r=>[r,nearness(r[0],searchText)*3+(key?0:late(r[0]))]));
+   rows.sort((a,b)=>near.get(a)-near.get(b)||inOrder(a[0],b[0]));
    const count=rows.length;
    // Someone who types a filmmaker's or a land's name is looking for them: they stand first, then the films.
    if(searchTab==='Films'&&key.length>2){
@@ -2068,7 +2095,7 @@ void main(){
  const head=(title,label,fn)=>{const top=make('div'),shut=button(label,fn,label==='×'?'close':'done');if(label==='×'){shut.title=t(task?'Back':'Close Connect');shut.setAttribute('aria-label',shut.title)}top.className='drawerTop';top.append(make('h2',title),shut);drawer.append(top)};
  const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
  const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
- const shot=(b,f)=>{b.title=f.title+' · '+f.maker;thumbnail(b,f);return b};
+ const shot=(b,f)=>{b.title=f.title+' · '+f.maker+collaborator(f);thumbnail(b,f);return b};
 
  // Draw: a line across the globe gathers the lands it crosses, in the line's order.
  function paintTrail(){
@@ -2144,7 +2171,7 @@ void main(){
   'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Faites glisser pour changer la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
   'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Faites-la glisser sur une autre pour les intervertir.'],
   Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
-  Undone:['Deshecho','Desfeito','Annulé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
+  Undone:['Deshecho','Desfeito','Annulé'],Cleared:['Vaciado','Esvaziado','Vidé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
   'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
   'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],
   'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou nommez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
@@ -2153,12 +2180,14 @@ void main(){
 
  const filmAt=f=>filmURL(f,store.current().pins[f.id]||refs(f)[0]?.id||'')+'&open=film';
  // Every filmmaker credited with the film, the one it was added by first. Three are named; the film's own page names the rest.
- let crews=null;
- function crewLinks(f){
-  if(!crews){crews=new Map();for(const g of index.films)if(g.maker&&!outside.has(g.record)){const w=workOf(g);if(!crews.has(w))crews.set(w,new Map());crews.get(w).set(g.record,g.maker)}}
-  const all=new Map([[f.record,f.maker],...(crews.get(workOf(f))||[])]),box=make('span');box.className='crew';
-  for(const [i,[id,who]] of [...all].slice(0,3).entries()){if(i)box.append(', ');box.append(link(who,url('maker',id)))}
-  if(all.size>3)box.append(' et al.');return box;
+ // A labelled collaborator has a line of their own, so that a land or a year (after) never stands by the wrong name.
+ function crewLinks(f,max=3,...after){
+  const box=make('span'),all=team(f),own=all.filter(g=>!outside.has(g.record)),by=g=>link(g.maker,url('maker',g.record));box.className='crew';
+  own.slice(0,max).forEach((g,n)=>box.append(n?', ':'',by(g)));
+  if(own.length>max)box.append(' et al.');
+  if(own.length)box.append(...after.splice(0));
+  for(const g of all.slice(own.length)){const s=make('span');s.className='outside';s.append(by(g),collaborator(g),...after.splice(0));box.append(s)}
+  return box;
  }
  function themeLinks(list,common=[],from=''){
   const box=make('p');
@@ -2207,7 +2236,7 @@ void main(){
  function swap(a,b){
   const thread=store.activeThread(),[x,y]=[thread.items.indexOf(a),thread.items.indexOf(b)].sort((p,q)=>p-q);if(x<0||x===y)return;
   undoable(t('Swap'),()=>{store.reorderThread(thread.id,x,y);if(y-1>x)store.reorderThread(thread.id,y-1,x)});
-  refresh();
+  refresh();announce(gathered().map(f=>f.title).join(' · '),true);
  }
  function movable(cell,art,f,items){
   art.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
@@ -2238,7 +2267,7 @@ void main(){
    if(!store.persist()){save.textContent=t('Could not save');return}
    save.title=t('Saved in this browser');marks();
   },'keep-save'),clear=button(t('Clear'),()=>{
-   undoable(t('Clear'),()=>store.close());note='';withNotes=false;task='';trail=null;crossed=[];exitEditor();refresh();toHeading();
+   undoable(t('Clear'),()=>store.close());note='';withNotes=false;task='';trail=null;crossed=[];exitEditor();refresh();toHeading();announce(t('Cleared'),true);
   },'keep-clear');
   const marks=()=>{
    const any=!!store.current().items.length,kept=any&&store.saved(store.current().id)&&!store.dirty();
@@ -2293,7 +2322,7 @@ void main(){
    })();
   };
   field.oninput=()=>{clearTimeout(debounce);if(field.value)debounce=setTimeout(show,100);else asking?.()};
-  field.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(debounce);show();list.querySelector('.hit')?.click()}};
+  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debounce);show();list.querySelector('.hit')?.click()}};
   cell.replaceChildren(field);box.insertBefore(hits,box.querySelector('p.theme-links'));arrows(box,field,list);field.focus({preventScroll:true});
   if(narrow)cell.scrollIntoView({block:'start'});
  }
@@ -2327,7 +2356,7 @@ void main(){
   }
   for(const f of [a,b]){
    const cell=make('div'),art=link('',filmAt(f)),words=make('div'),title=make('p'),by=make('p'),own=data(f).meta.t;cell.className='face';cell.dataset.film=f.id;art.className='face-art';art.tabIndex=-1;art.setAttribute('aria-hidden','true');
-   thumbnail(art,f);wholeStill(art);words.className='face-words';title.className='face-title';title.append(link(f.title,filmAt(f)));by.className='face-by';by.append(crewLinks(f),f.year?' · '+f.year:'');
+   thumbnail(art,f);wholeStill(art);words.className='face-words';title.className='face-title';title.append(link(f.title,filmAt(f)));by.className='face-by';by.append(crewLinks(f,3,f.year?' · '+f.year:''));
    words.append(title,by);
    // Each film's themes, the ones both carry first and marked. A press lists the films of that theme, to set another beside these.
    if(own.length)words.append(Object.assign(themeLinks([...both,...own.filter(v=>!both.includes(v))],both,f.id),{className:'theme-links'}));
@@ -2429,9 +2458,10 @@ void main(){
    const {description,watch}=data(f),id=c.pins[f.id]||refs(f)[0]?.id,li=make('li'),art=link('',filmURL(f,id)),title=make('h3'),by=make('p'),facts=make('p',description.split(' · ').map(word).join(' · '));
    li.dataset.film=f.id;art.className='sent-still';art.setAttribute('aria-label',f.title);thumbnail(art,f);
    title.append(make('small',String(i+1)),' ',link(f.title,filmURL(f,id)));
-   const team=[...new Map(index.films.filter(g=>workOf(g)===workOf(f)&&(g===f||!outside.has(g.record))).map(g=>[g.record,g])).values()];
-   team.forEach((g,n)=>by.append(n?', ':'',link(g.maker,url('maker',g.record))));
-   if(id){const land=link('',url('land',id));name(land,landName(id));by.append(' · ',land)}
+   const land=id?link('',url('land',id)):'',aside=outside.has(f.record);if(id)name(land,landName(id));
+   by.append(crewLinks(f,Infinity,...id&&!aside?[' · ',land]:[]));
+   // The land a film reached by a collaborator stands on is the film's, not theirs.
+   if(id&&aside)facts.prepend(land,facts.textContent?' · ':'');
    facts.className='note';li.append(art,title,by,facts);
    if(watch&&safe(watch.url))li.append(Object.assign(external(watchLabel(watch)+' ↗︎',watch.url),{className:'sent-watch'}));
    const next=items[i+1];
@@ -2548,17 +2578,18 @@ void main(){
   $('.lang select').value=AtlasI18n.get();$('.lang span').textContent=AtlasI18n.get().toUpperCase();
   // The film count, back at the top of the Atlas (John, 19 Dec 2026): the Atlas's one count of films, as on the Index, and a way into it.
   $('.count').textContent=new Set(filmKeys.values()).size.toLocaleString('en-US')+' '+nouns.film[tongue()].split('|')[1];
+  for(const [at,words] of [['.search','Search'],['.lang select','Interface language'],['.menu','Menu'],['.minus','Zoom out'],['.plus','Zoom in']])$('.bar '+at+',.controls '+at).setAttribute('aria-label',t(words));
   lights();southLabel();$('.help').title=t('How the map works');$('.help').setAttribute('aria-label',$('.help').title);
   const families=$('#families');families.replaceChildren();
   const genre=params.get('form')||'';
   const to=q=>q.size?'?'+q:'./';
   // Themes and Genres (30 and 31 Dec 2026), the same on every screen: the families are a line of words, and the themes of the
   // one pressed lie beneath it. A family changes when it is pressed or reached by the arrow keys, never by pointing alone.
-  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');
+  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');fams.setAttribute('aria-label',t('Themes and Genres'));
   const parts=make('div');parts.className='parts';families.append(fams,parts);
   if(view&&(view.limits.length||!['land','maker'].includes(view.kind)))families.append(link(t('Clear filters')+' ×','./'));
   const family=(name,hue,links)=>{
-   const b=make('button',name),part=make('div');b.type='button';b.setAttribute('role','tab');b.dataset.hue=part.dataset.hue=hue;part.className='part';
+   const b=make('button',name),part=make('div');b.type='button';b.setAttribute('role','tab');b.dataset.hue=part.dataset.hue=hue;part.className='part';part.setAttribute('role','tabpanel');part.setAttribute('aria-label',name);
    b.onclick=()=>pickPart(b);
    b.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();const list=[...fams.children],to=list[(list.indexOf(b)+step+list.length)%list.length];pickPart(to);to.focus()};
    part.append(...links);fams.append(b);parts.append(part);
@@ -2579,7 +2610,7 @@ void main(){
   else{const q=choices();q.set('menu','more');
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
   pickPart(fams.children[Math.max(0,[...parts.children].findIndex(d=>d.querySelector('[aria-current]')))]);
-  grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
+  map.setAttribute('aria-label',t('Globe'));grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
   $('.filter span').textContent=[term,genre&&word(genre)].filter(Boolean).join(' · ')||t('Themes and Genres');leadParts();
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
   readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
@@ -2600,7 +2631,7 @@ void main(){
   $('#families').style.setProperty('--lead',lead+'px');
   if(!width())return;
   fams.style.columnGap=Math.max(12,Math.min(30,Math.floor((room-width())/gaps)))+'px';
-  for(let size=23;fams.offsetHeight>54&&size>16;){size-=.5;fams.style.setProperty('--fam',size+'px')}
+  for(let size=24;fams.offsetHeight>54&&size>16;){size-=.5;fams.style.setProperty('--fam',size+'px')}
  }
  function popup(b){
   for(const toggle of all('[aria-controls]')){
@@ -2615,16 +2646,37 @@ void main(){
   frame.style.setProperty('--give',(menu.hidden||narrow?0:Math.max(0,menu.offsetTop+menu.offsetHeight-panel.offsetTop))+'px');
  }
  function navigate(dest,preserve=false,credit=null){
-  const q=new URLSearchParams(dest);remember();
+  const q=new URLSearchParams(dest);history.replaceState({...history.state,from:placeOf(root.activeElement)},'');remember();
   if(q.get('menu')==='collection'&&mode!=='collection')entrance=mode?'':location.search;
   history.pushState({atlasStep:true,camera:preserve?camera():null,credit:credit||(preserve&&!q.has('film')?current()?.f.id:null)},'',q.size?'?'+q:base.href);
   route();
  }
+ // A view that opens or closes keeps the keyboard's place: back where it was opened from, else the same control, else the new view's heading.
+ const wordsOf=el=>el.getAttribute('aria-label')||el.textContent,seen=el=>!!el?.getClientRects().length&&getComputedStyle(el).visibility==='visible';
+ function placeOf(el){
+  if(!el)return null;
+  const box=el.closest('.popup');if(box)return {at:'[aria-controls='+box.id+']'};
+  return el.dataset.land?{land:el.dataset.land}:{at:el.localName+(el.classList[0]?'.'+CSS.escape(el.classList[0]):''),words:wordsOf(el)};
+ }
+ function keepPlace(held){
+  if(!held||mode==='collection'||seen(root.activeElement))return false;
+  const find=p=>{
+   if(p?.land){stepAt=p.land;layout();return places.find(q=>q.id===p.land)?.el}
+   return p&&all(p.at).find(el=>seen(el)&&(!p.words||wordsOf(el)===p.words));
+  };
+  const to=[find(history.state?.from),find(held)].find(seen);
+  (to||[reading?'.play':'.drawer select','.view-name a','h1 a','.drawer button'].map($).find(seen))?.focus({preventScroll:true});
+  return !to;
+ }
+ // What changed is said once to a screen reader, when the reader changed it: never at the turns of the seven.
+ const heard=make('p');heard.className='heard';heard.setAttribute('role','status');root.append(heard);let toldView='';
+ const tell=words=>{heard.textContent=words};
  function back(){if(history.state?.atlasStep)history.back();else navigate('')}
  // Leaving Connect goes to the view it was opened from, however many steps were taken inside it, and never to Connect again.
  let entrance='';
  function leaveConnect(){navigate(entrance,true)}
- function route(){
+ function route(at){
+  const held=placeOf(root.activeElement);
   frame.classList.remove('drawing');besideFilm='';asking=null;withNotes=false;
   galleryLand='';markCards=null;gallery.remove();gallery.replaceChildren();hideEditor();originPage='';stepAt='';feedback.textContent='';
   cancelZoom();clearTimeout(photoTimer);
@@ -2743,8 +2795,19 @@ void main(){
   }
   if(narrow&&mode&&mode!=='collection')frame.scrollTo({top:Math.max(0,mapEnd()-(mode==='find'?6:mapH*.45))});   // Search: the field and the first results, with room for a keyboard
 
+  const headed=keepPlace(held),words=mode||reading?'':initial?t('Programme'):view?view.name+' · '+plural(nWorks(films),'film'):current()?.f.title||'';
+  tell(held&&!headed&&words!==toldView?words:'');toldView=words;
+  if(at)lists().forEach((el,n)=>{
+   for(let more;el.scrollHeight-el.clientHeight<at[n]&&(more=el.querySelector('.more:not([hidden])'));)more.click();
+   if(at[n])el.scrollTop=at[n];
+  });
   remember();
  }
+ // Themes and Genres, the menu and the help close when the keyboard goes on to something else.
+ root.addEventListener('focusin',e=>{
+  const open=$('.popup:not([hidden])');
+  if(open&&e.target.matches(':focus-visible')&&!open.contains(e.target)&&e.target.getAttribute('aria-controls')!==open.id)popup();
+ });
  $('.lang select').onchange=e=>{AtlasI18n.set(e.target.value);route()};
  // The lights: the moon in the bar keeps one setting for the Atlas and every page (the pages read the same key).
  function lights(){
@@ -2805,7 +2868,7 @@ void main(){
  window.addEventListener('keydown',keys,true);
  motion.addEventListener('change',()=>{if(motion.matches)stop()});
  document.addEventListener('visibilitychange',schedule);
- window.addEventListener('pageshow',e=>{if(e.persisted){store.syncDraft();route()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted){store.syncDraft();route(history.state?.at)}});
  // Films cited or cleared in another tab show here too. The store has read them by the time this runs.
  window.addEventListener('storage',e=>{if(e.key===store.draftKey){if(mode==='collection')refresh();else citation()}});
  window.addEventListener('popstate',followHistory);
@@ -2835,7 +2898,7 @@ void main(){
   const first=featured[0]&&imageFor(featured[0].f);
   if(first){const img=picture(first);await Promise.race([img.decode().catch(()=>{}),new Promise(ok=>setTimeout(ok,300))])}
  }
- route();doc.dataset.atlasHome='ready';host.style.visibility='visible';
+ route(history.state?.at);doc.dataset.atlasHome='ready';host.style.visibility='visible';
  if(mode==='find'&&!narrow)drawer.querySelector('input')?.focus({preventScroll:true});else if(mode==='films')drawer.focus({preventScroll:true});
  document.fonts.ready.then(()=>{typeSet++;layout()});
 };

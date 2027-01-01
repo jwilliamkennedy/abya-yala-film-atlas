@@ -65,11 +65,13 @@ for (const g of groups) {
   if (filmPages && !fs.existsSync(path.join(BETA, 'film', f.id + '.html'))) noPage.push(f.id);
 }
 // The Saved page holds every film a page can save: those of labelled collaborators alone, and a film under either of its ids.
-const label = r => /^collaborator/i.test(r.entity || '') ? r.name + ' [Collaborator (Non-Indigenous)]' : r.name;
+// A citation names everyone credited with the part, with no label; the list on Saved keeps the label.
+const label = r => outside(r) ? r.name + ' [Collaborator (Non-Indigenous)]' : r.name;
 for (const g of ctx.AtlasArtwork.groupCredits(C.allRecords().flatMap(r => (r.films || []).map(f => ({r, f}))), null, null)) {
   const credits = g.credits && g.credits.length ? g.credits : [{r: g.r, f: g.f}], ids = [...new Set(credits.map(c => c.f.id))], id = ids.find(i => mla[i]) || g.f.id;
-  const all = MLA.credits([...new Map(credits.map(c => [c.r.id, {name: label(c.r), credit: c.f.credit || ''}])).values()], true);
-  mla[id] = mla[id] || [all, credits.map(viewing).find(Boolean) || ''];
+  const named = name => [...new Map(credits.map(c => [c.r.id, {name: name(c.r), credit: c.f.credit || ''}])).values()], all = MLA.credits(named(label), true);
+  mla[id] = mla[id] || ['', credits.map(viewing).find(Boolean) || ''];
+  if (!mla[id][0] || credits.some(c => outside(c.r))) mla[id][0] = MLA.credits(named(r => r.name));
   if (all !== mla[id][0]) mla[id][2] = all;
   for (const other of ids) if (other !== id) mla[other] = id;
 }

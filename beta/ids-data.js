@@ -22,18 +22,14 @@ window.ATLAS_FORMER_IDS={"ALIAS-2026-10-31":"FILM-0378","BETA-T1101-CAN-01":"DIR
   if(h2==='#'+encodeURIComponent(decodeURIComponent(h.slice(1))))h2=h;
   if(q2!==q||h2!==h)history.replaceState(history.state,'',u.pathname+q2+h2);
  }catch(e){}
- // Selections saved in this browser (Connect collections, the screening list, recent posters): translated once per
- // version of the table.
+ // Selections saved in this browser (Connect collections, the screening list, recent posters): translated on every visit,
+ // since a tab opened before a publish can still save a former id after a newer one has been here.
  try{
-  var mark='atlas-ids-version',ver=String(M.size);
-  if(localStorage.getItem(mark)!==ver){
-   for(var i=0;i<localStorage.length;i++){
-    var k=localStorage.key(i);
-    if(!k||!/^(atlas|weave)/.test(k)||k===mark)continue;
-    var v=localStorage.getItem(k),t=v==null?v:translate(v);
-    if(t!==v)localStorage.setItem(k,t);
-   }
-   localStorage.setItem(mark,ver);
+  for(var i=0;i<localStorage.length;i++){
+   var k=localStorage.key(i);
+   if(!k||!/^(atlas|weave)/.test(k))continue;
+   var v=localStorage.getItem(k),t=translate(v);
+   if(t!==v)localStorage.setItem(k,t);
   }
  }catch(e){}
 })();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Watch: a role is never an affiliation, Related films, the list in the address, the phone's search row, card names.
    usage: ATLAS_QA_BASE=http://127.0.0.1:8765/beta/ python3 tools/qa/watch.py"""
-import asyncio, os
+import asyncio, json, os
 from playwright.async_api import async_playwright
 BASE = os.environ.get('ATLAS_QA_BASE', 'http://127.0.0.1:8765/beta/').rstrip('/') + '/'
 LABEL = 'Collaborator (Non-Indigenous)'
@@ -40,6 +40,13 @@ async def main():
         near = g.locator('#queue-list li', has=g.locator('a[data-play="FILM-4101"]'))
         fits = await near.evaluate("l=>{const b=l.querySelector('.by'),r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().bottom<=b.getBoundingClientRect().bottom+6&&l.querySelector('.q-text').offsetHeight<=l.clientHeight+12}")
         assert fits and '(Nahua)' in await near.inner_text()
+        # at the narrowest width that has the list, every credit in it is whole and every row shown is inside it
+        await g.set_viewport_size({'width': 1000, 'height': 800})
+        for fid in ('FILM-1605', 'FILM-1679', 'FILM-0317', 'FILM-0496'):
+            await go(g, '#' + fid); await g.wait_for_timeout(200)
+            rows = await g.evaluate("""()=>{const ol=document.querySelector('#queue-list'),end=ol.getBoundingClientRect().bottom+1;return [...ol.children].filter(l=>!l.hidden).map(l=>{
+              const b=l.querySelector('.by');return b.scrollHeight<=b.clientHeight+3&&l.querySelector('.q-text').offsetHeight<=l.offsetHeight&&l.getBoundingClientRect().bottom<=end})}""")
+            assert len(rows) > 1 and all(rows), (fid, rows)
         await g.set_viewport_size({'width': 1440, 'height': 900})
         print('ROLES', {m['fid'] for m in roles})
 
@@ -87,6 +94,18 @@ async def main():
             assert names and all(not n['label'] and n['title'] in n['text'] for n in names), names[:3]
         assert not g.errors, g.errors
         print('CARD_NAMES', len(names))
+
+        # five films of our own: a shared affiliation outweighs shared themes; a shared role weighs nothing
+        def film(fid, people='', role='', th=()):
+            return {'fid': fid, 't': fid, 'makers': [{'id': 'DIR-' + fid, 'name': 'Maker ' + fid, 'people': people, 'role': role}], 'th': list(th), 'links': [{'label': 'Free', 'url': 'https://vimeo.com/1', 'embed': 'https://player.vimeo.com/video/1'}]}
+        few = [film('FILM-1', 'Nahua', th=['Water']), film('FILM-2', 'Nahua'), film('FILM-3', role=LABEL, th=['Youth']), film('FILM-4', role=LABEL), film('FILM-5', 'Cree', th=['Water', 'Youth'])]
+        f5 = await page(1440, 900)
+        await f5.context.route('**/watch-data.js*', lambda r: r.fulfill(content_type='text/javascript', body='window.ATLAS_WATCH=' + json.dumps({'films': few})))
+        for fid, first in (('FILM-1', 'FILM-2'), ('FILM-3', 'FILM-5')):
+            await go(f5, '#' + fid)
+            assert await f5.locator('#queue-list a[data-play]').first.get_attribute('data-play') == first, fid
+        assert not f5.errors, f5.errors
+        print('AFFILIATION')
 
         # on a phone the player and the row under it stand in the first screen
         m = await page(390, 844, has_touch=True, is_mobile=True)

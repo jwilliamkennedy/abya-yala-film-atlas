@@ -30,10 +30,10 @@ TL_CSS = '''<style>
 /* 27 Dec 2026: with scripts on, the slider, the arrows and the eight stills hold their places from the first paint, so the decades below never move. */
 html[data-masthead] :is(.tl-time,.tl-stills)[hidden]{display:grid;visibility:hidden}
 .tl-year{font:400 clamp(30px,22px + 2.1vw,42px)/1 var(--serif);min-width:2.6em;font-variant-numeric:tabular-nums}
-.tl-n{color:var(--muted);font-size:14px;white-space:nowrap}
+.tl-n{color:var(--muted);font-size:15px;white-space:nowrap}
 .tl-range{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
-.tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:-10px}
-.tl-page{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:2px 0 8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:-10px}
+.tl-page{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:2px 0 8px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .tl-page{min-height:36px}.tl-page[hidden]{visibility:hidden}html:not([data-masthead]) .tl-page[hidden]{display:none}.tl-page span{margin-right:4px}
 .tl-page button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
 .tl-page button::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateX(-2px) rotate(-45deg)}
@@ -46,13 +46,13 @@ main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect
 :root main .tl-stills a[hidden]{display:block;visibility:hidden}
 .tl-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tl-stills span,.tl-stills span b,.tl-stills small{color:#fff}
-.tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.86));font:600 16.5px/1.2 'Atlas Serif','Atlas Serif Marks',Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.86));font:600 17.5px/1.2 'Atlas Serif','Atlas Serif Marks',Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .tl-stills span b{font-weight:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tl-stills small{display:block;margin-top:2px;font:400 12.5px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-stills small{display:block;margin-top:2px;font:400 13.5px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-stills a:hover img,.tl-stills a:focus-visible img{transform:scale(1.03)}.tl-stills img{transition:transform .3s ease}
 @media(max-width:700px){.tl-stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tl-time{grid-template-columns:auto 1fr}.tl-n{grid-column:1/-1;grid-row:3}}
 @media(prefers-reduced-motion:reduce){:root main .tl-stills a,.tl-stills img{transition:none;transform:none}}
-.decades-list{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink)}.decades-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border:0;border-bottom:1px solid var(--line);color:var(--ink)}.decades-list .nm{font:400 23px/1.2 AtlasTitle,var(--serif)}.decades-list .n{color:var(--muted);font-size:14px}.decades-list a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.decades-list{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink)}.decades-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border:0;border-bottom:1px solid var(--line);color:var(--ink)}.decades-list .nm{font:400 24px/1.2 AtlasTitle,var(--serif)}.decades-list .n{color:var(--muted);font-size:15px}.decades-list a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .dec{border-top:1px solid var(--ink);margin-top:22px}.dec .yr{margin-left:0}.dec:last-of-type{border-bottom:1px solid var(--line)}
 .dec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px}
 .dec>summary::-webkit-details-marker{display:none}
@@ -69,7 +69,7 @@ main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect
 .tl-stills a.w::after{content:"";position:absolute;top:9px;right:10px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 @media(max-width:700px){.yr{margin-left:.9em}}
 </style>'''
-TL_TIME = ('<div class="tl-time" hidden><output class="tl-year" id="tl-year" for="tl-range"></output>'
+TL_TIME = ('<div class="tl-time" hidden><output class="tl-year" id="tl-year" for="tl-range" aria-live="off"></output>'
            '<input class="tl-range" id="tl-range" type="range" min="0" max="0" step="1" value="0" aria-label="Year">'
            '<a class="tl-n" id="tl-all" href="#"><span id="tl-n"></span> →</a><div class="tl-ends"><span id="tl-first"></span><span id="tl-last"></span></div></div>'
            '<div class="tl-page" id="tl-page" hidden><span id="tl-where"></span><button type="button" id="tl-prev" aria-label="Earlier films of this year"></button><button type="button" id="tl-next" aria-label="More films of this year"></button></div>'
@@ -105,7 +105,9 @@ function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
   /* the arrows step through a year that has more than eight stills */
   /* a still that fails to load leaves the year's list, so the place counts only stills that can be shown */
   const mark=()=>{if(my!==turn)return;const tot=own(i).length,last=Math.max(0,Math.min(Math.min(nx,list.length)-fails,tot));page.hidden=!paged||!tot||(start<=0&&last>=tot&&nx>=list.length);if(page.hidden)return;
-    where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot+(tot===1?' still':' stills');prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
+    where.textContent=Math.min(start+1,tot)+'–'+last+' of '+tot+(tot===1?' still':' stills');
+    /* an arrow about to rest hands the keyboard to the other */
+    const here=document.activeElement;prev.disabled=next.disabled=false;if(here===prev&&start<=0)next.focus();if(here===next&&last>=tot)prev.focus();prev.disabled=start<=0;next.disabled=last>=tot;next.dataset.to=last;};
   mark();
   cards.forEach(c=>{const fill=()=>{if(my!==turn)return;const f=list[nx++];mark();
       if(!f){c.a.classList.remove('on');c.a.hidden=true;c.film=null;return;}
@@ -116,9 +118,10 @@ function show(i,from){const my=++turn,y=years[i],n=byYear.get(y).length;
         c.a.hidden=false;arrange();requestAnimationFrame(()=>c.a.classList.add('on'));};
       probe.onerror=()=>{bad.add(f.src);if(my===turn){fails++;fill();}};probe.src=f.src;};
     c.a.classList.remove('on');c.film=null;fill();});}
-let frame=0;range.addEventListener('input',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>show(+range.value));});
-next.addEventListener('click',()=>{starts.push(start);show(at,+next.dataset.to||start+N);});
-prev.addEventListener('click',()=>{show(at,starts.length?starts.pop():Math.max(0,start-N));});
+let frame=0;range.addEventListener('input',()=>{cancelAnimationFrame(frame);where.ariaLive='off';frame=requestAnimationFrame(()=>show(+range.value));});
+/* the slider says its own year and count; the arrows say which stills are shown */
+next.addEventListener('click',()=>{where.ariaLive='polite';starts.push(start);show(at,+next.dataset.to||start+N);});
+prev.addEventListener('click',()=>{where.ariaLive='polite';show(at,starts.length?starts.pop():Math.max(0,start-N));});
 range.max=years.length-1;range.value=years.length-1;$('tl-first').textContent=years[0];$('tl-last').textContent=years[years.length-1];
 time.hidden=false;box.hidden=false;
 show(years.length-1);
@@ -211,13 +214,13 @@ write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}
 .tabs button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ui-surface,#fbfcfc);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.12)}
-.tabs small{margin-left:6px;color:var(--muted);font-size:12px}
-#sets li{grid-template-columns:1fr}#views li{grid-template-columns:1fr auto}#views .open{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}</style>
+.tabs small{margin-left:6px;color:var(--muted);font-size:14px}
+#sets li{grid-template-columns:1fr}#views li{grid-template-columns:1fr auto}#views .open{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}</style>
 <h1>Saved</h1>
-<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false">Connect<small id="n-views"></small></button></div>
+<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false" tabindex="-1">Connect<small id="n-views"></small></button></div>
 <section id="p-films" role="tabpanel" aria-labelledby="t-films"><p class="who">Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.</p>
 <div class="actions"><button type="button" class="primary" id="copy">Copy as syllabus</button><button type="button" id="csv">Download CSV</button><button type="button" id="clear">Clear list</button></div>
-<p id="empty" class="who">Nothing here yet. Use “Save” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
+<p id="empty" class="who" tabindex="-1">Nothing here yet. Use “Save” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
 </section>
 <section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="sets-empty" class="who">Nothing saved yet. In Connect, choose films and press Save.</p><p id="sets-who" class="who" hidden>Saved in this browser. Only you see these.</p><ol class="tl" id="sets"></ol>
 <div id="old-views" hidden><h2>Map views</h2><ol class="tl" id="views"></ol></div></section>
@@ -231,18 +234,20 @@ const credit=x=>{const c=typeof C[x.fid]==='string'?C[C[x.fid]]:C[x.fid];return 
 const by=x=>{const name=esc(String(x.maker||'').split(', ')[0]),link=/^DIR-\\d+$/.test(x.rid||'')&&name;
  return credit(x).split('; ').map(v=>{const r=v.match(ROLE)?.[0]||'';const who=v.slice(r.length);let s=esc(who===x.maker?who:who.replaceAll(' and ',', '));if(link)s=s.replace(name,()=>'<a href="maker/'+x.rid+'.html">'+name+'</a>');
   return (r?'<span>'+r[0].toUpperCase()+r.slice(1).trim()+'</span> ':'')+s.replace(/ \\[(Collaborator [^\\]]*)\\]/g,' <span class="ctag">$1</span>')}).join(' · ')};
-const draw=()=>{const l=S().load();if(l.length)ask();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch</a>\\u00A0\\u2197\\uFE0E':''}</small></span>
-<span><button class="mv" data-up="${i}" aria-label="Move up">↑</button><button class="mv" data-down="${i}" aria-label="Move down">↓</button><button class="mv" data-rm="${i}" aria-label="Remove">✕</button></span>
-<textarea data-note="${i}" placeholder="Notes, week, discussion questions…">${esc(x.note)}</textarea></li>`).join('');};
-document.addEventListener('click',e=>{const l=S().load();const t=e.target;const mv=(i,j)=>{if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S().save(l);draw();};
- if(t.dataset.up)mv(+t.dataset.up,+t.dataset.up-1);if(t.dataset.down)mv(+t.dataset.down,+t.dataset.down+1);if(t.dataset.rm){l.splice(+t.dataset.rm,1);S().save(l);draw();}});
+const draw=()=>{const l=S().load();if(l.length)ask();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" id="film-${i}" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch</a>\\u00A0\\u2197\\uFE0E':''}</small></span>
+<span><button class="mv" data-up="${i}" aria-label="Move up" aria-describedby="film-${i}">↑</button><button class="mv" data-down="${i}" aria-label="Move down" aria-describedby="film-${i}">↓</button><button class="mv" data-rm="${i}" aria-label="Remove" aria-describedby="film-${i}">✕</button></span>
+<textarea data-note="${i}" placeholder="Notes, week, discussion questions…" aria-label="Notes" aria-describedby="film-${i}">${esc(x.note)}</textarea></li>`).join('');};
+/* The list is written again after each press: the keyboard stays with the film moved, or goes to the one after the film taken out. */
+const stay=(k,i)=>($(`[data-${k}="${i}"]`)||$('#empty')).focus();
+document.addEventListener('click',e=>{const l=S().load();const t=e.target;const mv=(i,j)=>{if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S().save(l);draw();stay(t.dataset.up?'up':'down',j);};
+ if(t.dataset.up)mv(+t.dataset.up,+t.dataset.up-1);if(t.dataset.down)mv(+t.dataset.down,+t.dataset.down+1);if(t.dataset.rm){l.splice(+t.dataset.rm,1);S().save(l);draw();stay('rm',Math.min(+t.dataset.rm,l.length-1));}});
 document.addEventListener('input',e=>{const n=e.target.dataset.note;if(n===undefined)return;const l=S().load();l[+n].note=e.target.value;try{localStorage.setItem('atlas-screening-v1',JSON.stringify(l));}catch(err){}});
 const short={directed:'dir. ','co-directed':'co-dir. ',produced:'prod. ',written:'writ. '};
 const text=()=>S().load().map((x,i)=>`${i+1}. ${x.title}${x.year?' ('+x.year+')':''}, ${credit(x).split('; ').map(v=>v.replace(ROLE,(m,r)=>short[r.toLowerCase()])).join('; ').replace(/\\.?$/,'.')}\\n   ${x.watch?'Watch: '+x.watch+'\\n   ':''}Atlas: ${at(x)}${x.note?'\\n   '+x.note:''}`).join('\\n\\n');
 $('#copy').onclick=async()=>{await ask();try{await navigator.clipboard.writeText('Screening list · Indigenous Cinema Atlas\\n\\n'+text());$('#msg').textContent='Copied. Paste it into your syllabus.';}catch(e){$('#msg').textContent='Select the list to copy it.';}};
 $('#csv').onclick=async()=>{await ask();const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['order','title','year','filmmaker','watch','atlas_page','notes','credit'],...S().load().map((x,i)=>[i+1,x.title,x.year,x.maker,x.watch,at(x),x.note,ROLE.test(credit(x))?credit(x):''])];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+rows.map(r=>r.map(q).join(',')).join('\\n')],{type:'text/csv'}));a.download='screening-list.csv';a.click();};
-$('#clear').onclick=()=>{if(S().load().length&&confirm('Clear your screening list?')){S().save([]);draw();}};
+$('#clear').onclick=()=>{if(S().load().length&&confirm('Clear your screening list?')){S().save([]);draw();$('#empty').focus();}};
 window.addEventListener('screening-change',()=>{if(!document.activeElement||!document.activeElement.dataset||document.activeElement.dataset.note===undefined)draw();});draw();
 /* Connect: the programmes saved there, in this browser (assets/collection-store.js keeps them). Connect has no address for a saved
    programme, so a press leaves it as the one Connect opens on, in the store's own draft, and follows the link. */
@@ -264,9 +269,10 @@ const drawViews=()=>{const v=views().saved;$('#old-views').hidden=!v.length;$('#
  $('#views').innerHTML=v.map((x,i)=>`<li><span><span class="t">${esc(x.label||'Saved view')}</span><small>${esc(kind[x.view]||'')}</small></span><span><button type="button" class="open" data-open="${i}">Open on the map</button><button type="button" class="mv" data-rmv="${i}" aria-label="Remove saved view">✕</button></span></li>`).join('');};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.open!==undefined){try{sessionStorage.setItem('atlas-rail-do','saved:'+t.dataset.open);}catch(err){}location.href='flat.html';}
- if(t.dataset.rmv!==undefined){const v=views();v.saved.splice(+t.dataset.rmv,1);try{localStorage.setItem(VK,JSON.stringify(v));}catch(err){}drawViews();}});
-const tab=which=>{for(const k of ['films','views']){const on=k===which;$('#t-'+k).setAttribute('aria-selected',String(on));$('#p-'+k).hidden=!on;}try{history.replaceState(null,'',which==='views'?'#connect':location.pathname+location.search);}catch(err){}};
+ if(t.dataset.rmv!==undefined){const v=views();v.saved.splice(+t.dataset.rmv,1);try{localStorage.setItem(VK,JSON.stringify(v));}catch(err){}drawViews();$('#t-views').focus();}});
+const tab=which=>{for(const k of ['films','views']){const on=k===which;$('#t-'+k).setAttribute('aria-selected',String(on));$('#t-'+k).tabIndex=on?0:-1;$('#p-'+k).hidden=!on;}try{history.replaceState(null,'',which==='views'?'#connect':location.pathname+location.search);}catch(err){}};
 $('#t-films').onclick=()=>tab('films');$('#t-views').onclick=()=>tab('views');
+$('.tabs').onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const to=e.target.id==='t-films'?'views':'films';tab(to);$('#t-'+to).focus()};
 window.addEventListener('screening-change',drawViews);window.addEventListener('storage',e=>{if(e.key===VK)drawViews();if(e.key===LIB)drawSets();});addEventListener('pageshow',drawSets);
 drawViews();drawSets();if(/^#(connect|views)$/.test(location.hash))tab('views');})();</script>''')
 print('timeline decades', len(decades), 'dated', len(dated))

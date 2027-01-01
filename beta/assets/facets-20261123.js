@@ -97,7 +97,7 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a && byId[a.getAttribute('href').slice(1)] && (bar.contains(a) || idx.contains(a))) { e.preventDefault(); go(a.getAttribute('href').slice(1)); return; }
+    if (a && byId[a.getAttribute('href').slice(1)] && (bar.contains(a) || idx.contains(a))) { e.preventDefault(); go(a.getAttribute('href').slice(1)); if (pick.contains(a)) sum.focus({ preventScroll: true }); return; }
     if (pick.open && !pick.contains(e.target)) pick.open = false;
   });
   prev.addEventListener('click', function () { var i = current(); if (i > 0) go(items[i - 1].id); });

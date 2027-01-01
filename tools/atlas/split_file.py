@@ -5,14 +5,16 @@ beta/atlas-detail.js   what is read once a film is open: the pages each record, 
                        credit under a still, and the title index the flat map searches. The home page asks for it after its
                        first view; flat.html loads it straight after atlas-data.js.
 Nothing is lost between them: atlas-detail.js puts every value back where it was, and this step refuses to write unless the
-two files together give exactly the data it was handed. ATLAS_UNCITED names any filmmaker with no page cited: the home page's
+two files together give exactly the data it was handed. Each names the build it belongs to (ATLAS_BUILD): a tab opened before a
+publish is handed the new atlas-detail.js whatever it asks for, and would put a new still's credit under the old still. It leaves
+that file aside, and shows no sources until the page is loaded again. ATLAS_UNCITED names any filmmaker with no page cited: the home page's
 programme passes over their films before the addresses themselves have come.
 
 usage: python3 tools/atlas/split_file.py beta            split
        python3 tools/atlas/split_file.py beta --reset    an empty atlas-detail.js (start of a rebuild: atlas-data.js is whole)
        python3 tools/atlas/split_file.py beta --check    exits 1 if atlas-data.js still carries what belongs in the other
 Python reads the two together through tools/atlas/public_rows.py."""
-import copy, json, pathlib, re, sys
+import copy, hashlib, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from public_file import LINE  # noqa: E402  (one table per line)
@@ -26,13 +28,14 @@ FILL = ('(()=>{const T=window.ATLAS_THEMES_1103,F={};for(const [k,v] of Object.e
         'for(const r of window.ATLAS_FLAT.records)for(const f of r.films||[]){const d=T.films[f.id];if(!d||f.themes)continue;'
         'f.themes=d[0].map(term=>({term,family:F[term]}));if(d[1])f.primaryTheme=d[1];if(d[2])f.weaveForm=d[2];if(d[3])f.weaveLength=d[3];}})();')
 # The browser's half of join(), below. A source that a page's script added in the meantime stays.
-JOIN = ('(()=>{const D=window.ATLAS_DETAIL,M=window.ATLAS_PROFILE_MEDIA,T=window.ATLAS_THEMES_1103,F=window.ATLAS_FACETS;if(!D.records)return;'
+JOIN = ('(()=>{const D=window.ATLAS_DETAIL,M=window.ATLAS_PROFILE_MEDIA,T=window.ATLAS_THEMES_1103,F=window.ATLAS_FACETS;if(F&&D.titleIndex)F.titleIndex=D.titleIndex;'
+        'if(!D.records||D.of!==window.ATLAS_BUILD)return;'
         'for(const [id,d] of Object.entries(D.themes))if(T.films[id])T.films[id][4]=d;'
         'for(const r of window.ATLAS_FLAT.records){const d=D.records[r.id];if(!d)continue;'
         'if(d.s){const have=new Set(d.s.map(s=>s.url));r.sources=[...d.s,...(r.sources||[]).filter(s=>!have.has(s.url))];}'
         'for(const f of r.films||[]){const x=d.f?.[f.id];if(x?.[0])f.sourceURL=x[0];const th=x?.[1]||D.themes[f.id];if(th)f.themeSource=th;}}'
         'for(const [id,d] of Object.entries(D.media))if(M[id])Object.assign(M[id],d);'
-        'if(F&&D.titleIndex)F.titleIndex=D.titleIndex;window.dispatchEvent?.(new Event("atlas-detail"));})();')
+        'window.dispatchEvent?.(new Event("atlas-detail"));})();')
 HEAD = '/* The second half of the atlas data, asked for after the first view: made by tools/atlas/split_file.py, which says what is in it. */\n'
 
 
@@ -174,7 +177,9 @@ def run(site, mode=''):
             text.append(prefix + dumps(v) + suffix)
     while text and not text[-1].strip():
         text.pop()
-    data.write_text('\n'.join(text) + '\nwindow.ATLAS_UNCITED=' + dumps(uncited) + ';\n' + FILL + '\n', encoding='utf-8')
+    first = '\n'.join(text) + '\nwindow.ATLAS_UNCITED=' + dumps(uncited) + ';\n'
+    D['of'] = hashlib.sha256(first.encode('utf-8')).hexdigest()[:8]
+    data.write_text(first + 'window.ATLAS_BUILD=' + dumps(D['of']) + ';\n' + FILL + '\n', encoding='utf-8')
     write(D)
     print(f'split: {before / 1e6:.1f} MB -> {data.stat().st_size / 1e6:.1f} MB to open, {out.stat().st_size / 1e6:.1f} MB after')
     return 0

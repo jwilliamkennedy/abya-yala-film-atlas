@@ -17,6 +17,13 @@ on:
       - 'beta/assets/maplibre/**'
       - 'beta/assets/constellate.js'
       - 'beta/patches-collections.js'
+      - 'beta/assets/home.js'
+      - 'beta/assets/home.css'
+      - 'beta/assets/index-page.js'
+      - 'beta/assets/index-page.css'
+      - 'beta/watch-20261122.js'
+      - 'beta/watch.html'
+      - 'tools/qa/browsers.py'
       - '.github/workflows/globe-browser-compatibility.yml'
   workflow_dispatch:
 permissions:
@@ -142,4 +149,38 @@ jobs:
         with:
           name: globe-browser-${{ matrix.profile }}
           path: shots/globe-browser/
+          if-no-files-found: warn
+  visit:
+    name: visit-${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: firefox, engine: firefox, device: ''}
+          - {profile: webkit, engine: webkit, device: ''}
+          - {profile: webkit-iphone, engine: webkit, device: 'iPhone 15'}
+    env:
+      ENGINE: ${{ matrix.engine }}
+      DEVICE: ${{ matrix.device }}
+      SHOTS: shots/visit
+      ATLAS_QA_BASE: http://127.0.0.1:8985/beta/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser
+        run: |
+          python3 -m pip install -q 'playwright==1.*'
+          python3 -m playwright install --with-deps "$ENGINE"
+      - name: Search, a theme, Connect, Index and Watch
+        run: |
+          python3 -m http.server 8985 --bind 127.0.0.1 >/tmp/visit.log 2>&1 &
+          sleep 2
+          mkdir -p "$SHOTS"
+          python3 tools/qa/browsers.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visit-${{ matrix.profile }}
+          path: shots/visit/
           if-no-files-found: warn

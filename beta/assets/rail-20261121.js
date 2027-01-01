@@ -210,7 +210,7 @@ function footer(){
   const h=one?one.querySelector('h2'):document.querySelector('main h1'),title=(h?h.textContent:document.title.split(' · ')[0]).trim().replace(/\s+/g,' '),mark=/[?!.]$/.test(title)?'':'.';
   const url=(location.host+location.pathname+(/(indexes|watch)\.html$/.test(location.pathname)?location.search:'')+(one?'#'+one.id:'')).replace(/index\.html$/,''),work='Indigenous Cinema Atlas: Abya Yala and Turtle Island',rest=', created by John Kennedy Godoy, University of Colorado Boulder, 2026, '+url+'. '+read;
   const text=own?own.textContent:'“'+title+mark+'” '+work+rest,html=own?own.innerHTML:'“'+title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+mark+'” <i>'+work+'</i>'+rest;
-  const said=()=>{const was=cite.textContent;cite.textContent=T('Copied');setTimeout(()=>{cite.textContent=was},1800)};
+  const said=()=>{const was=cite.textContent;cite.ariaLive='polite';cite.textContent=T('Copied');setTimeout(()=>{cite.ariaLive='off';cite.textContent=was},1800)};
   try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);said()}
   catch(e){try{await navigator.clipboard.writeText(text);said()}catch(e2){prompt(T('Cite this page'),text)}}
  });

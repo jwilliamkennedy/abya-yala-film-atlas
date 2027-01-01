@@ -1807,7 +1807,7 @@ html body #atlas-rotational-globe:not(#_) #globe-encounter[data-layout=wide]:not
 @media(min-width:761px){#atlas-rotational-globe .atlas-guide{resize:both;min-width:280px;min-height:200px;max-width:calc(100% - 56px)}}
 #atlas-rotational-globe .atlas-guide.is-moving{box-shadow:0 2px 4px rgba(20,24,28,.10),0 18px 40px rgba(20,24,28,.16)}
 #atlas-rotational-globe .atlas-guide.is-moving .atlas-guide-head{cursor:grabbing}
-.atlas-guide-head{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.atlas-guide-head{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .atlas-guide h2{margin:0;font:400 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--p-ink)}
 .atlas-guide-x{flex:none;width:30px;height:30px;margin:-6px -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-muted);font:300 22px/1 system-ui,sans-serif;cursor:pointer}
 .atlas-guide-x:hover{background:rgba(20,24,28,.06);color:var(--p-ink)}

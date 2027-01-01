@@ -4,7 +4,7 @@
    2. shows a small dated card at the lower left while no land is open: how many films and filmmakers came onto
       the atlas this week, with four of their stills that open the film. Closing it hides it until newer films arrive. */
 (()=>{'use strict';
-if(!window.AtlasRoute?.globe)return;
+if(!window.AtlasRoute?.globe||document.documentElement.dataset.atlasHome)return;   // the home marks nothing New
 const DAYS=7,SEEN='atlas-new-seen';
 const h=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

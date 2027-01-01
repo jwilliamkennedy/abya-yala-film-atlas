@@ -201,7 +201,7 @@ const T=[
 ['About','Acerca de','Sobre','À propos'],['Filmmakers','Cineastas','Cineastas','Cinéastes'],['Films','Películas','Filmes','Films'],
 ['Land','Tierra','Terra','Territoire'],['Watch','Ver','Assistir','Regarder'],['▸ Watch','▸ Ver','▸ Assistir','▸ Regarder'],['More','Más','Mais','Plus'],
 ['Filmmakers A–Z','Cineastas A–Z','Cineastas A–Z','Cinéastes A–Z'],['South at the top','El sur arriba','O sul em cima','Le sud en haut'],['North at the top','El norte arriba','O norte em cima','Le nord en haut'],['How the map works','Cómo funciona el mapa','Como funciona o mapa','Comment fonctionne la carte'],['Drag to turn the globe. Scroll or pinch to zoom.','Arrastra para girar el globo. Desplaza o pellizca para acercar.','Arraste para girar o globo. Role ou pince para aproximar.','Faites glisser pour tourner le globe. Faites défiler ou pincez pour zoomer.'],['Press a name for that land’s films. Press a still to play its film.','Pulsa un nombre para ver las películas de esa tierra. Pulsa una imagen para ver su película.','Toque num nome para ver os filmes dessa terra. Toque numa imagem para ver o filme.','Appuyez sur un nom pour voir les films de cette terre. Appuyez sur une image pour voir son film.'],['The arrows turn the globe south-up. The corners open the full map.','Las flechas ponen el sur arriba. Las esquinas abren el mapa completo.','As setas põem o sul em cima. Os cantos abrem o mapa completo.','Les flèches placent le sud en haut. Les coins ouvrent la carte entière.'],['Switch to the night theme','Cambiar al tema nocturno','Mudar para o tema noturno','Passer au thème nuit'],['Switch to the day theme','Cambiar al tema diurno','Mudar para o tema diurno','Passer au thème jour'],['Programme','Programa','Programa','Programme'],['Timeline','Cronología','Linha do tempo','Chronologie'],
-['Globe (preview)','Globo (vista previa)','Globo (prévia)','Globe (aperçu)'],['Screening list','Lista de proyección','Lista de exibição','Liste de projection'],
+['Globe (preview)','Globo (vista previa)','Globo (prévia)','Globe (aperçu)'],['Screening list','Lista de proyección','Lista de exibição','Liste de projection'],['Move up','Subir','Subir','Monter'],['Move down','Bajar','Descer','Descendre'],['Notes','Notas','Notas','Notes'],
 ['Data','Datos','Dados','Données'],['Suggest a correction','Sugerir una corrección','Sugerir uma correção','Suggérer une correction'],
 ['films','películas','filmes','films'],['filmmakers','cineastas','cineastas','cinéastes'],['Theme','Tema','Tema','Thème'],
 ['Sage & cochineal','Salvia y cochinilla','Sálvia e cochonilha','Sauge et cochenille'],['Starry night','Noche estrellada','Noite estrelada','Nuit étoilée'],
@@ -429,7 +429,7 @@ const T=[
 ["Watch at","Ver en","Assistir em","Voir sur"],["This film does not play on this page. Watch it at its source.","Esta película no se reproduce en esta página. Véala en su fuente.","Este filme não é reproduzido nesta página. Assista na fonte.","Ce film n’est pas lu sur cette page. Voyez-le à sa source."],
 ["In the player","En el reproductor","No reprodutor","Dans le lecteur"],["Play","Reproducir","Reproduzir","Lire"],["Collaborator (Non-Indigenous)","Colaborador (no indígena)","Colaborador (não indígena)","Collaborateur (non autochtone)"],["▶ Play","▶ Reproducir","▶ Reproduzir","▶ Lire"],["Play another","Reproducir otra","Reproduzir outro","Lire un autre"],
 ["Back row","Última fila","Última fila","Dernier rang"],["Leave","Salir","Sair","Quitter"],["Where you left off,","Donde la dejó:","Onde você parou:","Là où vous vous êtes arrêté :"],["Start again","Empezar de nuevo","Começar de novo","Reprendre au début"],
-["Films in this list","Películas de esta lista","Filmes desta lista","Films de cette liste"],["Leave the list","Salir de la lista","Sair da lista","Quitter la liste"],["Languages","Lenguas","Línguas","Langues"],
+["Films in this list","Películas de esta lista","Filmes desta lista","Films de cette liste"],["Under ten minutes","Menos de diez minutos","Menos de dez minutos","Moins de dix minutes"],["Leave the list","Salir de la lista","Sair da lista","Quitter la liste"],["Languages","Lenguas","Línguas","Langues"],
 ["One film in this list is not on Watch and was left out.","Una película de esta lista no está en Ver y se omitió.","Um filme desta lista não está em Assistir e foi omitido.","Un film de cette liste n’est pas sur Voir et a été omis."],["None of the films in this list is on Watch.","Ninguna película de esta lista está en Ver.","Nenhum filme desta lista está em Assistir.","Aucun film de cette liste n’est sur Voir."],
 ["No film matches.","Ninguna película coincide.","Nenhum filme corresponde.","Aucun film ne correspond."],["Find more through Indigenous film and media networks","Encuentra más en las redes de cine y medios indígenas","Encontre mais nas redes de cinema e mídia indígenas","Trouvez-en davantage dans les réseaux de cinéma et de médias autochtones"],["here","aquí","aqui","ici"]
 ];
@@ -464,6 +464,11 @@ const PAT=[
  [/^1 film$/,['1 película','1 filme','1 film']],[/^1 filmmaker$/,['1 cineasta','1 cineasta','1 cinéaste']],[/^([\d,]+) filmmakers$/,['$1 cineastas','$1 cineastas','$1 cinéastes']],
  [/^1 language$/,['1 lengua','1 língua','1 langue']],[/^([\d,]+) languages$/,['$1 lenguas','$1 línguas','$1 langues']],
  [/^1 film chosen$/,['1 película elegida','1 filme escolhido','1 film choisi']],[/^([\d,]+) films chosen$/,['$1 películas elegidas','$1 filmes escolhidos','$1 films choisis']],
+ [/^1 credited to (.+)$/,["1 acreditada a $1","1 creditado a $1","1 crédité à $1"]],[/^([\d,]+) credited to (.+)$/,["$1 acreditadas a $2","$1 creditados a $2","$1 crédités à $2"]],[/^Credited to (.+)$/,["Acreditadas a $1","Creditados a $1","Crédités à $1"]],
+ [/^Language is recorded for ([\d,]+) of ([\d,]+) films\.$/,["La lengua consta en $1 de $2 películas.","A língua consta em $1 de $2 filmes.","La langue est indiquée pour $1 films sur $2."]],
+ [/^Form is recorded for ([\d,]+) of ([\d,]+) films\.$/,["La forma consta en $1 de $2 películas.","A forma consta em $1 de $2 filmes.","La forme est indiquée pour $1 films sur $2."]],
+ [/^Theme is recorded for ([\d,]+) of ([\d,]+) films\.$/,["El tema consta en $1 de $2 películas.","O tema consta em $1 de $2 filmes.","Le thème est indiqué pour $1 films sur $2."]],
+ [/^Year is recorded for ([\d,]+) of ([\d,]+) films\.$/,["El año consta en $1 de $2 películas.","O ano consta em $1 de $2 filmes.","L’année est indiquée pour $1 films sur $2."]],
  [/^Film language|^Any language/,null],
  [/^Before ([\d,]+)$/,["Antes de $1","Antes de $1","Avant $1"]],
  [/^([\d,]+) films · ([\d,]+) of ([\d,]+) lands$/,["$1 películas · $2 de $3 territorios","$1 filmes · $2 de $3 territórios","$1 films · $2 territoires sur $3"]],
@@ -520,7 +525,8 @@ function textNode(n){
  if(o===undefined||(cur!==o&&cur!==n.__atlasT)){o=cur;orig.set(n,o);}
  if(lang==='en'){const w=shownEn(o);if(cur!==w){n.__atlasT=w;n.nodeValue=w;}return;}
  let t=tr(o);
- if(t==null&&p.matches('option')&&p.closest('#weave-theme-start,.cm-theme-select,#ws-theme-all,.ix-select')){const m=o.trim().match(/^(.+) \(([\d,]+)\)$/);if(m&&DICT[m[1]])t=DICT[m[1]][IDX[lang]]+' ('+m[2]+')';}
+ // a theme or a genre, with its number or without; the words are in assets/theme-names.js
+ if(t==null&&p.closest('#weave-theme-start,.cm-theme-select,#ws-theme-all,.ix-select,.ix-chosen,#theme,#now-in')){const m=o.trim().match(/^(All in )?(.+?)( \([\d,]+\))?$/),w=m&&(DICT[m[2]]?.[IDX[lang]]||window.atlasThemeWord?.(m[2],lang));if(w&&w!==m[2])t=(m[1]?['Todo en ','Tudo em ','Tout dans '][IDX[lang]-1]:'')+w+(m[3]||'');}
  if(t!=null&&cur!==t){n.__atlasT=t;n.nodeValue=t;}
 }
 function attrs(e){
@@ -556,5 +562,7 @@ function switcher(){
 function start(){switcher();mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','aria-valuetext','title','label']});if(lang!=='en')apply(lang);else walk(document.body);
  setTimeout(()=>{switcher();walk(document.body);},2500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+// A page brought back whole by Back or Forward takes the language chosen since.
+addEventListener('pageshow',e=>{let now='';try{now=e.persisted&&localStorage.getItem('atlas-ui-lang');}catch(x){}if(LANGS[now]&&now!==lang)apply(now);});
 window.AtlasI18n={set:apply,get:()=>lang,family:k=>FAMILY[k]||k};
 })();

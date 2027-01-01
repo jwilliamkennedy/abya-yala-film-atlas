@@ -33,6 +33,7 @@ class Split(unittest.TestCase):
             self.assertIn('window.ATLAS_UNCITED=["DIR-2"];', first)
             g = public_rows.baked_globals(d)
             g.pop('ATLAS_UNCITED')
+            self.assertEqual(g.pop('ATLAS_BUILD'), split_file.detail(d)['of'])
             self.assertEqual(split_file.even(g), whole)
             split_file.run(d)  # a second run changes nothing
             self.assertEqual((site / 'atlas-data.js').read_text(encoding='utf-8'), first)

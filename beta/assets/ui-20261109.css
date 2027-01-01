@@ -24,7 +24,7 @@ html:root{
  --ui-paper:#eceef0;--ui-surface:#f4f5f6;--ui-wash:#e3e5e8;--ui-line:#c6ccd1;--ui-ink:#1c2730;--ui-muted:#56636d;
  --ui-accent:#3d6178;--ui-accent-ink:#ffffff;--ui-maize:#d9a640;--ui-sage:#3e6b58;--ui-shadow:0 10px 30px rgba(28,39,48,.12),0 1px 2px rgba(28,39,48,.08);
  --ui-sans:'Atlas Sans','Atlas Sans Marks',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
- --ui-serif:'Atlas Text Serif','Noto Serif','Noto Sans Canadian Aboriginal','Noto Sans Cherokee','Noto Sans Osage',Georgia,serif;
+ --ui-serif:'Atlas Text Serif','Noto Serif','Atlas Serif','Atlas Serif Marks','Noto Sans Canadian Aboriginal','Noto Sans Cherokee','Noto Sans Osage',Georgia,serif;
  /* type scale */
  --t-caption:12px;--t-small:13px;--t-body:15px;--t-name:20px;--t-title:26px;--t-page:34px;--t-display:44px;
  /* the names older stylesheets use, pointed at the same values */
