@@ -86,21 +86,21 @@ def tabs(rel):
 
 # 27 Dec 2026: one quiet foot on every page. "Cite this page" copies the MLA line the filmmakers' pages use (assets/rail-20261121.js writes it);
 # the date is the catalogue's, from data/updated.js, so a rebuild does not touch two thousand pages to change a day.
-def foot(depth, rel):
+def foot(depth, rel, correct=''):
     up = '../' * depth
     return ('<!--foot--><footer class="page-foot"><button type="button" data-cite-page>Cite this page</button>'
-            f'<a href="{up}map-sources.html">Map sources</a><a href="{up}data.html">Data and CARE</a><a href="{up}corrections.html">Suggest a correction</a>'
+            f'<a href="{up}map-sources.html">Map sources</a><a href="{up}data.html">Data and CARE</a><a href="{correct or up + "corrections.html"}">Suggest a correction</a>'
             f'<span data-updated hidden></span></footer><script defer src="{up}data/updated.js"></script><!--/foot-->')
 # The next page is asked for when the pointer rests on its link. Browsers that do not know the rule pass over it.
 SPECULATE = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>'
 
-def bar(depth, rel):
+def bar(depth, rel, correct=''):
     """The top bar as assets/rail-20261121.js would build it (masthead()), written into the page so it is there at first paint."""
     up = '../' * depth
     # Bare query strings reload the current catalogue page. Target the Atlas entry.
     home = up or './'
     cur = 'film' if rel.startswith('film/') else 'index' if rel.startswith('maker/') else PAGE_KEY.get(home_of(rel), '')
-    target = lambda h: (home if h.startswith('?') else up) + h
+    target = lambda h: correct if correct and h == 'corrections.html' else (home if h.startswith('?') else up) + h
     # A page inside a section marks the section too: Themes, Languages and Timeline are the Index's, Data and CARE and Resources are About's.
     within = SECTION.get(cur)
     mark = lambda k: ' aria-current="page"' if k == cur else ' aria-current="true"' if k == within else ''
@@ -157,6 +157,7 @@ def main(root):
         new = re.sub(r'<link rel="stylesheet" href="(?:\.\./)*assets/ui-20261109\.css[^"]*"><script defer src="(?:\.\./)*assets/ui-20261109\.js[^"]*"></script>\n', '', new)
         new = re.sub(r'<main.*</main>', lambda m: re.sub(r'(<a [^>]*href="https?://[^"]*"[^>]*>)([^<]*?)</a>',
                      lambda a: a.group(0) if '\u2197' in a.group(2) or not a.group(2).strip() else f'{a.group(1)}{a.group(2)} \u2197</a>', m.group(0)), new, count=1, flags=re.S)
+        new = re.sub('\u2197\ufe0e?', '\u2197\ufe0e', new)   # a phone draws the bare arrow as a blue picture; with this sign it stays a letter
         new = re.sub(r'<script id="rail-early">.*?</script><link rel="stylesheet" href="(?:\.\./)*assets/rail-20261121\.css[^"]*"><script defer src="(?:\.\./)*assets/rail-20261121\.js[^"]*"></script>\n', '', new, flags=re.S)
         if 'id="site-nav-css"' in new:
             new = re.sub(r'<style id="site-nav-css">.*?</style>', lambda m: CSS, new, flags=re.S)
@@ -167,10 +168,13 @@ def main(root):
         new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/ui-20261109.css?v={V["ui-20261109.css"]}"><script defer src="{up}assets/ui-20261109.js?v={V["ui-20261109.js"]}"></script>\n</head>', 1)
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
         new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)
-        new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel)), new, count=1)
+        # On a film's or a filmmaker's page the menu and the foot pass the record too, by the page's own link.
+        own = rel.parts[0] in ('film', 'maker') and re.search(r'href="(\.\./corrections\.html\?about=[^"]*)"', new.split('<main', 1)[-1])
+        correct = own.group(1) if own else ''
+        new = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar(depth, str(rel), correct), new, count=1)
         new = re.sub(r'<!--foot-->.*?<!--/foot-->', '', new, flags=re.S)
         i = new.rfind('</main>')
-        if i >= 0: new = new[:i + 7] + foot(depth, str(rel)) + new[i + 7:]
+        if i >= 0: new = new[:i + 7] + foot(depth, str(rel), correct) + new[i + 7:]
         new = new.replace(SPECULATE, '').replace('</head>', SPECULATE + '</head>', 1)
         new = re.sub(r'<!--tabs-->.*?<!--/tabs-->', '', new, flags=re.S)
         if tabs(str(rel)):

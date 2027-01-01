@@ -121,7 +121,9 @@ const T=[
 ["Back to the film list", "Volver a la lista de películas", "Voltar à lista de filmes", "Retour à la liste des films"],
 ["Films that could come next", "Películas que podrían venir después", "Filmes que poderiam vir depois", "Films qui pourraient suivre"],
 ["Map views","Vistas del mapa","Vistas do mapa","Vues de la carte"],["Open on the map","Abrir en el mapa","Abrir no mapa","Ouvrir sur la carte"],
-["No saved map views yet. On the map, choose Save view to keep a selection with its filters and map position.","Aún no hay vistas guardadas. En el mapa, elige Guardar vista para conservar una selección con sus filtros y la posición del mapa.","Ainda não há vistas salvas. No mapa, escolha Salvar vista para guardar uma seleção com seus filtros e a posição do mapa.","Aucune vue enregistrée pour l’instant. Sur la carte, choisissez Enregistrer la vue pour conserver une sélection avec ses filtres et la position de la carte."],
+["Nothing saved yet. In Connect, choose films and press Save.","Aún no hay nada guardado. En Conectar, elige películas y pulsa Guardar.","Ainda não há nada salvo. Em Conectar, escolha filmes e toque em Salvar.","Rien d’enregistré pour l’instant. Dans Connecter, choisissez des films et appuyez sur Enregistrer."],
+["Saved in this browser. Only you see these.","Guardado en este navegador. Solo tú lo ves.","Salvo neste navegador. Só você vê.","Enregistré dans ce navigateur. Vous seul le voyez."],
+["Directed by","Dirigida por","Dirigido por","Réalisé par"],["Co-directed by","Codirigida por","Codirigido por","Coréalisé par"],["Produced by","Producida por","Produzido por","Produit par"],["Written by","Escrita por","Escrito por","Écrit par"],
 ["Remove saved view","Quitar la vista guardada","Remover a vista salva","Retirer la vue enregistrée"],["Saved view","Vista guardada","Vista salva","Vue enregistrée"],
 ["Watch the years pass on the map","Mira pasar los años en el mapa","Veja os anos passarem no mapa","Voir les années défiler sur la carte"],
 ["Timeline: every dated film, by decade","Cronología: todas las películas fechadas, por década","Linha do tempo: todos os filmes datados, por década","Chronologie : tous les films datés, par décennie"],
@@ -425,7 +427,7 @@ const T=[
 /* Watch (27 Dec 2026): the ways to watch, a list of films back to back, the back row */
 ["Free","Gratis","Grátis","Gratuit"],["Free with an account","Gratis con una cuenta","Grátis com uma conta","Gratuit avec un compte"],["With an account","Con una cuenta","Com uma conta","Avec un compte"],["Subscription","Suscripción","Assinatura","Abonnement"],["Rent or buy","Alquiler o compra","Aluguel ou compra","Location ou achat"],["Library or campus","Biblioteca o universidad","Biblioteca ou universidade","Bibliothèque ou campus"],["Paid","De pago","Pago","Payant"],
 ["Watch at","Ver en","Assistir em","Voir sur"],["This film does not play on this page. Watch it at its source.","Esta película no se reproduce en esta página. Véala en su fuente.","Este filme não é reproduzido nesta página. Assista na fonte.","Ce film n’est pas lu sur cette page. Voyez-le à sa source."],
-["In the player","En el reproductor","No reprodutor","Dans le lecteur"],["▶ Play","▶ Reproducir","▶ Reproduzir","▶ Lire"],["Play another","Reproducir otra","Reproduzir outro","Lire un autre"],
+["In the player","En el reproductor","No reprodutor","Dans le lecteur"],["Play","Reproducir","Reproduzir","Lire"],["Collaborator (Non-Indigenous)","Colaborador (no indígena)","Colaborador (não indígena)","Collaborateur (non autochtone)"],["▶ Play","▶ Reproducir","▶ Reproduzir","▶ Lire"],["Play another","Reproducir otra","Reproduzir outro","Lire un autre"],
 ["Back row","Última fila","Última fila","Dernier rang"],["Leave","Salir","Sair","Quitter"],["Where you left off,","Donde la dejó:","Onde você parou:","Là où vous vous êtes arrêté :"],["Start again","Empezar de nuevo","Começar de novo","Reprendre au début"],
 ["Films in this list","Películas de esta lista","Filmes desta lista","Films de cette liste"],["Leave the list","Salir de la lista","Sair da lista","Quitter la liste"],["Languages","Lenguas","Línguas","Langues"],
 ["One film in this list is not on Watch and was left out.","Una película de esta lista no está en Ver y se omitió.","Um filme desta lista não está em Assistir e foi omitido.","Un film de cette liste n’est pas sur Voir et a été omis."],["None of the films in this list is on Watch.","Ninguna película de esta lista está en Ver.","Nenhum filme desta lista está em Assistir.","Aucun film de cette liste n’est sur Voir."],
@@ -477,6 +479,8 @@ function shownEn(v){let s=String(v);if(s.indexOf(' and ')<0)return v;for(const k
 const SKIP='#atlas,#map-caption,#map-tip,#country-rail>button span,script,style,.land-word-label,[translate="no"],.ix-asis';
 const DATA_ZONE='#index-list,#search-relay,#selection-crumbs,#featured-weave .fw-body';
 function tr(en){
+ // the outside arrow carries a sign that keeps it a letter on phones; the words are listed without it
+ if(en.includes('\uFE0E')){const t=tr(en.replace(/\uFE0E/g,''));return t&&t.replace(/↗/g,'↗\uFE0E');}
  const k=en.trim();if(!k)return null;const i=IDX[lang];
  /* A live Connect guide includes the actual theme and number of films. */
  const guide=k.match(/^“(.+?)” runs through ([\d,]+) films\. Connect two films to say how they meet: answers, echoes, shares land, or your own words\.$/);

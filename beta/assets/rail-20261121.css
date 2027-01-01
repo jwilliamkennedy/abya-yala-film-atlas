@@ -1,4 +1,4 @@
-@import url("masthead.css?v=9ced77da");
+@import url("masthead.css?v=360585f3");
 @import url("fonts72.css?v=e60dae5c");
 /* Left rail, soft shell and map plate (2026-11-21). Loaded last on every page, after ui-20261109.css.
    Colour: two inks (ink, and greys tinted from the map's water) and the land. Selection is the gold the map
@@ -385,7 +385,7 @@ html[data-masthead] main:not(:has(>.about-tabs)) .src li{font-size:var(--t-small
 html[data-masthead] main .cite{background:none;border:0;padding:0;font-size:var(--t-small)}
 html[data-masthead] main .cite button{font-size:13px;margin-left:10px}html[data-masthead] main .cite p:last-child button{margin-left:0}
 html[data-masthead] main :is(.collab,.ctag){background:none;padding:0;color:var(--ui-muted);font:400 13px/1.5 var(--ui-sans);letter-spacing:0;text-transform:none}
-html[data-masthead] main .collab{font-size:var(--t-small)}html[data-masthead] main .ctag::before{content:"("}html[data-masthead] main .ctag::after{content:")"}
+html[data-masthead] main .collab{font-size:var(--t-small)}html[data-masthead] main .ctag::before{content:"· "}
 html[data-masthead] main.is-collaborator .who,html[data-masthead] main ul.dir li.is-collaborator{border-left:0;padding-left:0}
 /* A to Z */
 html[data-masthead] main .az{gap:2px 6px;margin:14px 0 8px}

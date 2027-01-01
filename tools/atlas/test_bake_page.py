@@ -23,7 +23,7 @@ class PageLoaderTest(unittest.TestCase):
         names = [name for name, _ in before]
         # The sources and the Watch list are asked for after the first view (24 Dec 2026), never before it.
         self.assertTrue({'atlas-detail.js', 'watch-data.js'}.isdisjoint(names))
-        self.assertIn("['atlas-detail.js','watch-data.js']", original)
+        self.assertRegex(original, r"\['atlas-detail\.js\?v=[0-9a-f]{8}','watch-data\.js\?v=[0-9a-f]{8}'\]")
         self.assertLess(names.index('assets/globe-core.js'), names.index('assets/globe.js'))
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'index.html'

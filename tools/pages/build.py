@@ -107,6 +107,11 @@ const ris=document.getElementById('ris');if(ris){ris.onclick=()=>{const t=ris.da
 # A non-Indigenous director credited with a named Indigenous community (John, 1 Dec 2026): listed with a label, never counted as an Indigenous filmmaker.
 COLLAB = 'Collaborator (Non-Indigenous)'
 def is_collab(r): return str(r.get('entity') or '').lower().startswith('collaborator')
+def part_of(credit):
+    """What the page tells search engines this person did on a film: a producer is not named as its director."""
+    c = credit if re.match(r'(other role|crew)\b', credit, re.I) else credit.split(' — ')[0]
+    c = '' if re.search('assistant director', c, re.I) else re.sub(r'^.*? — |[;(].*', '', c)
+    return 'director' if re.search('direct|filmmaker', c, re.I) else 'producer' if re.search('produc', c, re.I) else 'author' if re.search('writ', c, re.I) else 'contributor'
 def works_with(r): return ' · '.join(dict.fromkeys(x.strip() for x in [r.get('nation') or '', r.get('community') or ''] if x.strip()))
 
 pages = []
@@ -149,7 +154,7 @@ for r in data:
           'subjectOf': {'@type': 'WebSite', 'name': SITE},
           'sameAs': [s['url'] for s in r['sources'] if 'wikipedia.org/wiki/Category' not in s['url']][:6] or None}
     ld = {k: v for k, v in ld.items() if v}
-    movies = [{'@context': 'https://schema.org', '@type': 'Movie', 'name': f['title'], 'dateCreated': str(f['year']) if f['year'] else None, 'director': {'@type': 'Person', 'name': nm}} for f in films]
+    movies = [{'@context': 'https://schema.org', '@type': 'Movie', 'name': f['title'], 'dateCreated': str(f['year']) if f['year'] else None, part_of(f['credit']): {'@type': 'Person', 'name': nm}} for f in films]
     movies = [{k: v for k, v in m.items() if v} for m in movies]
     body = (f'<p class="crumb"><a href="./">Filmmakers A–Z</a></p>' + (f'<p class="collab">{COLLAB}</p>' if collab else '') + f'<h1>{esc(nm)}</h1>'
             + (f'<p class="who">{who}</p>' if who else '')

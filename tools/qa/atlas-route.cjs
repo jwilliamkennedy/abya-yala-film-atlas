@@ -21,7 +21,9 @@ const cases=[
  ['?c=example',false,'?c=example'],
  ['?dial=1995',false,'?dial=1995'],
  ['#view=filmmakers&browse=1',false,'#view=filmmakers&browse=1'],
- ['?at=1,2,3#weave=abc',true,'?at=1%2C2%2C3#weave=abc']
+ ['?at=1,2,3#weave=abc',true,'?at=1%2C2%2C3#weave=abc'],
+ ['?menu=collection&p=r.08406bLAND-1#words=abc',true,'?menu=collection&p=r.08406bLAND-1#words=abc'],
+ ['?menu=find#words=abc',true,'?menu=find']
 ];
 for(const [suffix,globe,expected] of cases){
  const result=resolve(base+suffix);

@@ -126,3 +126,6 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
  html:is(:lang(es),:lang(fr)) #atlas-rail.atlas-mast>.rail-item{margin-right:clamp(13px,1.6vw,26px)}
 }
 @media(min-width:601px) and (max-width:900px){html[data-masthead] #atlas-rail.atlas-mast{padding:0 var(--edge,24px)}}
+/* One line under one word: the line is the page you are on. Under the pointer a word only pales; the keyboard has its ring (1 January 2027). */
+:is(.bar,#atlas-rail).atlas-mast :is(a,button,.rail-item):hover,:is(.bar,#atlas-rail).atlas-mast a:hover .full{text-decoration:none}
+:is(.bar,#atlas-rail).atlas-mast :is(.rail-item,nav>a,.mast-title,.wordmark):hover{color:color-mix(in srgb,var(--mast-ink,#1c2940) 68%,var(--mast-paper,#f4f5f6))}

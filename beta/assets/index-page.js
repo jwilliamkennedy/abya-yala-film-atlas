@@ -1,6 +1,6 @@
 /* The Index page (17 Dec 2026). Data: data/index-data.js (tools/pages/index-data.cjs), the Atlas's own films, filmmakers and land links.
    Address: #films, #filmmakers or #languages; ?land= (an affiliation, as the Atlas's "View index" sends it), ?year= (a decade),
-   ?language=, ?form=, ?theme=, ?view=images.
+   ?language=, ?form=, ?theme=, ?length= (Short or Feature, as the Atlas sends it), ?view=images.
    27 Dec 2026: each part of a row goes where it says (title and still: the film; each filmmaker: their page; year: that decade;
    affiliation: that land); a count beside every filter choice; what is filtered in one line; films can be chosen, copied as an MLA
    list and sent to Connect. Titles in two languages: assets/title.js. The MLA form: assets/mla.js and data/index-mla.json. */
@@ -18,18 +18,19 @@ const letterOf=k=>rank(k)?'#':/^[a-z]/.test(k)?k[0].toUpperCase():'#';
 const fmt=n=>n.toLocaleString('en-US');
 const landName=Object.fromEntries(I.lands.map(([id,n])=>[id,n]));
 const landAt=new Map(I.lands.map(([id],i)=>[id,i]));
-const films=I.films.map(([title,makers,year,min,form,langs,themes,img,id,rec,watch])=>({title,makers,year,min,form,langs,themes,img,id,rec,watch,key:sortKey(title)}))
+const films=I.films.map(([title,makers,year,min,form,langs,themes,img,id,rec,watch,size,also])=>({title,makers,year,min,form,langs,themes,img,id,rec,watch,size,also,key:sortKey(title)}))
  .sort(byKey);
-const makers=I.makers.map(([id,name,nation,lands,n],i)=>({i,id,name,nation,lands,n,key:sortKey(name),find:fold(name+' '+nation)}));
+const makers=I.makers.map(([id,name,nation,lands,n,community=''],i)=>({i,id,name,nation,lands,n,key:sortKey(name),find:AtlasSearch.key([name,nation,community,...lands.map(l=>I.lands[l][1])].join(' '))}));
 const filmByID=new Map(films.map(f=>[f.id,f])),unpaged=new Set(I.noPage||[]);
-// A film is also found by whose it is: its makers' affiliation and the land names it stands under.
-for(const f of films)f.find=fold([f.title,...f.makers.flatMap(m=>[makers[m].name,makers[m].nation,...(makers[m].lands||[]).map(l=>landName[l]||I.lands[l]?.[1]||'')]),f.year].join(' '));
+// What a film is found by, as on the globe and Watch (assets/search-key.js): its title and year, everyone credited with their
+// affiliation and lands, its themes and its languages.
+for(const f of films)f.find=[AtlasSearch.key([f.title,f.also,f.year,...f.themes.map(t=>I.themes[t]),...f.langs.map(l=>I.langs[l][0])].join(' ')),...f.makers.map(m=>makers[m].find)].join(' ');
 const state={tab:'films'};
 /* The page as its address says it: at the start, and after Back or Forward. */
 function readAddress(){
  const params=new URLSearchParams(location.search),h=location.hash.slice(1);
  Object.assign(state,{tab:['films','filmmakers','languages'].includes(h)?h:'films',view:params.get('view')==='images'?'images':'list',land:params.get('land')||'',year:params.get('year')||'',
- language:params.get('language')||'',form:params.get('form')||'',theme:params.get('theme')||'',watch:['yes','no'].includes(params.get('watch'))?params.get('watch'):'',
+ language:params.get('language')||'',form:params.get('form')||'',theme:params.get('theme')||'',length:['Short','Feature'].includes(params.get('length'))?params.get('length'):'',watch:['yes','no'].includes(params.get('watch'))?params.get('watch'):'',
  q:params.get('q')||'',letter:/^[A-Z#]$/.test(params.get('letter')||'')?params.get('letter'):'',sort:/^-?(title|maker|nation|year|length|films)$/.test(params.get('sort')||'')?params.get('sort'):'title'});
 }
 readAddress();
@@ -93,15 +94,16 @@ function counts(){
   menus[k].value=state[k];menus[k].parentNode.classList.toggle('on',!!state[k]);
  }
 }
-const active=()=>!!(state.land||state.year||state.language||state.form||state.theme||state.watch||state.q||state.letter);
-const KEYS=['land','year','language','form','theme','watch','q','letter'];
-const words=()=>fold(state.q).split(/\s+/).filter(Boolean);
+const active=()=>!!(state.land||state.year||state.language||state.form||state.theme||state.length||state.watch||state.q||state.letter);
+const KEYS=['land','year','language','form','theme','length','watch','q','letter'];
+const words=()=>AtlasSearch.words(state.q);
 const TESTS={
  land:f=>{const li=landAt.get(state.land);return li!==undefined&&f.makers.some(m=>makers[m].lands.includes(li))},
  year:f=>Math.floor(f.year/10)*10===+state.year,
  language:f=>f.langs.some(l=>I.langs[l][0]===state.language),
  form:f=>I.forms[f.form]===state.form,
  theme:f=>f.themes.some(t=>I.themes[t]===state.theme),
+ length:f=>f.size===state.length,
  watch:f=>(state.watch==='yes')===!!f.watch
 };
 /* A film can have filmmakers of several lands; the list of filmmakers names only those of the land chosen. */
@@ -109,7 +111,7 @@ const ofLand=m=>!state.land||m.lands.includes(landAt.get(state.land));
 const filmMatches=f=>{for(const k in TESTS)if(state[k]&&!TESTS[k](f))return false;return true};
 /* What is filtered, each with its own ×: "Water × · 1990s × · 14 films". */
 function chosen(){
- const said={q:v=>'“'+v+'”',land:v=>landName[v]||v,theme:v=>v,language:v=>v,form:v=>v,year:v=>v+'s',watch:v=>v==='yes'?'Can be watched online':'No link to watch',letter:v=>v};
+ const said={q:v=>'“'+v+'”',land:v=>landName[v]||v,theme:v=>v,language:v=>v,form:v=>v,length:v=>v,year:v=>v+'s',watch:v=>v==='yes'?'Can be watched online':'No link to watch',letter:v=>v};
  const own=k=>k==='land'?' class="ix-asis"':'';
  $('.ix-chosen').innerHTML=Object.keys(said).filter(k=>state[k]&&!(state.tab==='languages'&&(k==='q'||k==='letter')))
   .map(k=>`<button type="button" data-clear="${k}"><span class="ix-vh">${esc(T('Remove'))}</span> <span${own(k)}>${esc(said[k](state[k]))}</span><b aria-hidden="true">×</b></button>`).join('');
@@ -121,9 +123,11 @@ const here=(set,tab=state.tab)=>{const q=new URLSearchParams();for(const k of KE
 const narrow=(key,value,label,title,cls='')=>`<a${cls?` class="${cls}"`:''} href="${esc(here({[key]:value}))}" data-narrow="${key}" data-value="${esc(value)}"${title?` title="${esc(title)}"`:''}>${esc(label)}</a>`;
 /* A blank in the record. The atlas does not hold the reason, so none is given. */
 const blank=()=>`<span class="ix-blank">${esc(T('Not recorded'))}</span>`;
-function thumb(f){return f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<span class="ix-thumb none" aria-hidden="true"></span>`}
-/* A still that will not load gives way to the title's first letter. */
-app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const s=document.createElement('span');s.className='ix-thumb none';s.setAttribute('aria-hidden','true');img.replaceWith(s);},true);
+/* A film with no still: its words take the whole row in the list; among the pictures it has the title card of the home page. */
+const titleCard=title=>`<span class="ix-thumb ix-titlecard" aria-hidden="true" data-size="${title.length>70?'s':title.length>32?'m':'l'}"><span>${esc(title)}</span></span>`;
+const thumb=f=>f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:state.view==='images'?titleCard(f.title):'';
+/* So has a film whose still will not load; in the list its place stays empty, so that no row moves. */
+app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const f=shown[img.closest('.ix-card')?.dataset.i];if(f)img.outerHTML=titleCard(f.title);else img.style.visibility='hidden';},true);
 /* Running times in whole minutes, as on every film card. */
 const mins=f=>f.min?Math.max(1,Math.round(+f.min)):0;
 /* The title is the one link that fills the row (index-page.css, .ix-t::after); the other links stand above it. */
@@ -243,7 +247,7 @@ history.scrollRestoration='manual';
 let resting=0;addEventListener('scroll',()=>{clearTimeout(resting);resting=setTimeout(keepPlace,160)},{passive:true});
 addEventListener('pagehide',keepPlace);
 /* After a press inside the list, the list is shown from its first row, with what is filtered in view above it. */
-function toTop(){const line=$('.ix-line').getBoundingClientRect().top-under()-12;if(line<0)scrollBy(0,line);}
+function toTop(){const line=$('.ix-said').getBoundingClientRect().top-under()-12;if(line<0)scrollBy(0,line);}
 
 /* Choosing films. A square at the head of each row; Shift for a range; the choice stays while the filters change and while the tab is open. */
 let shown=[],lastTick='',shiftDown=false,note='',noteTimer=0;

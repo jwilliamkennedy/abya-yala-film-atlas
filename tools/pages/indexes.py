@@ -23,14 +23,17 @@ h = h.replace('</head>', f'<link rel="stylesheet" href="assets/index-page.css?v=
               f'<script defer src="data/index-data.js?v={ver("data/index-data.js")}"></script>'
               f'<script defer src="assets/title.js?v={ver("assets/title.js")}"></script>'
               f'<script defer src="assets/mla.js?v={ver("assets/mla.js")}"></script>'
+              f'<script defer src="assets/search-key.js?v={ver("assets/search-key.js")}"></script>'
               f'<script defer src="assets/index-page.js?v={ver("assets/index-page.js")}"></script></head>', 1)
 foot = foot.replace('href="../', 'href="').replace('src="../', 'src="')
-# 18 Dec 2026: the title, tabs and List / Images stand in the page itself (as assets/index-page.js draws them), so the
+# 18 Dec 2026: the title, tabs, List / Images and the search stand in the page itself (as assets/index-page.js draws them), so the
 # first paint is the Index's own head and not an empty page that fills when the data arrives.
 SHELL = ('<div class="ix-top"><h1>Index</h1>'
          '<button class="ix-filtertoggle" type="button" aria-expanded="false">Filters <span aria-hidden="true">+</span></button>'
          '<nav class="ix-tabs" aria-label="Index"><a href="#films">Films</a><a href="#filmmakers">Filmmakers</a><a href="#languages">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a></nav>'
-         '<div class="ix-views"><button type="button" data-view="list">List</button><span>/</span><button type="button" data-view="images">Images</button><button type="button" class="ix-choose" aria-pressed="false">Choose films</button></div></div>')
+         '<div class="ix-views"><button type="button" data-view="list">List</button><span>/</span><button type="button" data-view="images">Images</button><button type="button" class="ix-choose" aria-pressed="false">Choose films</button></div></div>'
+         '<div class="ix-tools"><label class="ix-q"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" disabled placeholder="Type a title or a filmmaker" aria-label="Type a title or a filmmaker"></label></div>'
+         '<div class="ix-line"><div class="ix-said"></div></div>')
 body = ('<div id="ix-app" class="ix">' + SHELL + '<noscript><h1>Index</h1><p>The Index needs JavaScript. '
         '<a href="maker/index.html">Filmmakers A–Z</a> · <a href="languages.html">Languages</a> · '
         '<a href="themes.html">Themes</a> · <a href="timeline.html">Timeline</a></p></noscript></div>'

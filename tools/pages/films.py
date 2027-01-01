@@ -111,7 +111,8 @@ def make(x):
     acts = [f'<a class="primary" href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>' for w in watch]
     if globe: acts.append(f'<a href="../?film={globe}&amp;open=film">On the globe</a>')
     acts.append(f'<a href="../?menu=collection&amp;add={globe or x.id}">Add to Connect</a>')
-    acts.append(f'<button type="button" class="scr" data-screen data-fid="{x.id}" data-rid="{esc(people[0]["id"])}" data-title="{esc(x.title)}" data-year="{x.year or ""}" data-maker="{esc(", ".join(r["name"] for r in people))}" data-page="{x.id}.html" data-watch="{esc(watch[0] if watch else "")}">Save</button>')
+    also = f' data-also="{" ".join(g["ids"][1:])}"' if g['ids'][1:] else ''   # saved elsewhere under its other id, it is saved here
+    acts.append(f'<button type="button" class="scr" data-screen data-fid="{x.id}"{also} data-rid="{esc(people[0]["id"])}" data-title="{esc(x.title)}" data-year="{x.year or ""}" data-maker="{esc(", ".join(r["name"] for r in people))}" data-page="{x.id}.html" data-watch="{esc(watch[0] if watch else "")}">Save</button>')
     body = [f'<p class="crumb"><a href="../indexes.html#films">Films A–Z</a></p><article class="film{"" if image else " bare"}">{still}<h1{cls} translate="no">{title_html(x)}</h1><div class="told">'
             f'<ul class="people">{"".join(person(x, r) for r in people)}</ul>'
             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>']

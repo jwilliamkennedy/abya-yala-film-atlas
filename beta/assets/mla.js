@@ -6,14 +6,30 @@
 const curly=v=>v.replace(/(^|[\s([“‘–—])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s([“–—])'(?=\S)/g,'$1‘').replace(/'/g,'’');
 const place={'youtube.com':'YouTube','youtu.be':'YouTube','vimeo.com':'Vimeo','nfb.ca':'National Film Board of Canada','onf.ca':'National Film Board of Canada','isuma.tv':'IsumaTV','archive.org':'Internet Archive','netflix.com':'Netflix','primevideo.com':'Prime Video','tubitv.com':'Tubi','cbc.ca':'CBC','pbs.org':'PBS','kanopy.com':'Kanopy',
  'terranostrafilms.com':'Terra Nostra Films','production.nfbonf.ca':'National Film Board of Canada','alexandralazarowich.squarespace.com':'Alexandra Lazarowich','daupara.com':'Daupará','jornal.usp.br':'Jornal da USP','americanindian.si.edu':'Smithsonian NMAI','lanzaverde.cl':'Lanza Verde'};
-/* The people of a film: "Directed by X and Y". team: [{name, credit}] */
-function credits(team){
- const did=re=>team.filter(m=>re.test(m.credit)),direct=did(/direct|filmmaker/i),group=direct.length?direct:did(/produc/i).length?did(/produc/i):did(/writ/i);
- const names=group.map(m=>m.name),guests=group.map(m=>m.credit.match(/ — with (.+)$/)?.[1]).filter(Boolean).flatMap(v=>v.split(/, | and | & /)).map(v=>v.trim()).filter(Boolean);
- for(const g of guests)if(!names.includes(g))names.push(g);
- // A co-director whose partner is not recorded is not made the film's only director.
- const verb=direct.length?(names.length===1&&/co-direct/i.test(group[0].credit)?'Co-directed by ':'Directed by '):group.length&&/produc/i.test(group[0].credit)?'Produced by ':group.length?'Written by ':'';
- return group.length?verb+(names.length>2?names[0]+' et al.':names.join(' and ')):team.map(m=>m.name).join(' and ');
+/* What a credit says its person did. The role itself decides: "Producer — … direction: Colectivo TAWNA" is a producer. Only where
+   the role is "Other role" or "Crew" do the first words after it, and a festival's or a funder's remark is not a role. */
+function role(credit){
+ const [base,...more]=String(credit||'').split(' — '),said=/^(other role|crew)$/i.test(base)?more.join(' ').split(/[;(]/)[0]:base;
+ return /assistant director/i.test(said)?'':/direct|filmmaker/i.test(said)?'Directed by ':/produc/i.test(said)?'Produced by ':/writ/i.test(said)?'Written by ':'';
+}
+/* The people of a film: "Directed by X and Y". team: [{name, credit}]. With every: everyone on record, each by their own role
+   ("Directed by X, Y and Z; produced by W"), for the Saved page. A name with no role on record stands alone. */
+const parts=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+// "Lenny Chachai" is Lenny Francis Chachai: one of the two names holds every word of the other.
+const same=(a,b)=>{const x=parts(a),y=parts(b);return x.every(w=>y.includes(w))||y.every(w=>x.includes(w))};
+function credits(team,every){
+ const named=[];
+ const say=verb=>{
+  const group=team.filter(m=>role(m.credit)===verb),names=group.map(m=>m.name).filter(n=>verb||!named.includes(n));
+  const guests=verb?group.map(m=>m.credit.match(/ — with (.+?)(?:;.*| \((?:programme|program) .*)?$/)?.[1]).filter(Boolean).flatMap(v=>v.split(/, and |, | and | & /)).map(v=>v.trim()).filter(v=>v&&!/spelling\)$/.test(v)):[];
+  for(const g of guests)if(!names.some(n=>same(n,g)))names.push(team.find(m=>same(m.name,g))?.name||g);
+  named.push(...names);if(!names.length)return '';
+  // A co-director whose partner is not recorded is not made the film's only director.
+  const lead=names.length===1&&verb==='Directed by '&&/co-direct/i.test(group[0].credit)?'Co-directed by ':verb;
+  return lead+(names.length<3?names.join(' and '):every?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0]+' et al.');
+ };
+ const lines=['Directed by ','Produced by ','Written by ',''].map(say).filter(Boolean);
+ return every?lines.map((v,i)=>i?v.replace(/^(Produced|Written) by /,c=>c.toLowerCase()):v).join('; '):lines[0]||'';
 }
 /* One film as [plain text, HTML]. film: {title, year, people, watch} */
 function reference({title,year,people,watch}){

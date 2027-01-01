@@ -1,4 +1,4 @@
-"""timeline.html (films by decade) and screening.html (Saved: the viewer's screening list and saved map views) at the beta root. Run after build.py."""
+"""timeline.html (films by decade) and screening.html (Saved: the viewer's screening list and the programmes saved in Connect) at the beta root. Run after build.py."""
 import json, sys, os, html, re, glob, datetime
 d = json.load(open(sys.argv[1])); out = sys.argv[2]
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -207,45 +207,68 @@ rows = ''.join(f'<li><a href="timeline/{k}s.html"><span class="nm">{k}s</span><s
 write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{TOTAL:,} films on the public map; {len(dated):,} have a year and are shown by decade.',
       "<script>(function(){var m=/^#[dy](\\d{4})$/.exec(location.hash);if(m)location.replace('timeline/'+Math.floor(m[1]/10)*10+'s.html'+(location.hash[1]==='y'?location.hash:''))})()</script>"
       + EXTRA_CSS + TL_CSS + f'<h1>Timeline</h1><p class="who">{TOTAL:,} films on the public map. {len(dated):,} have a year and are shown here by decade; {UNDATED:,} have no year recorded yet. <a href="./?menu=more">See film periods on the map</a>.</p>' + decade_bars() + TL_TIME + f'<ul class="decades-list">{rows}</ul>' + TL_JS)
-write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and saved map views from the Indigenous Cinema Atlas.', EXTRA_CSS + '''
+write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and the films you saved in Connect, on the Indigenous Cinema Atlas.', EXTRA_CSS + '''
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}
 .tabs button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ui-surface,#fbfcfc);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.12)}
 .tabs small{margin-left:6px;color:var(--muted);font-size:12px}
-#views li{grid-template-columns:1fr auto}#views .open{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}</style>
+#sets li{grid-template-columns:1fr}#views li{grid-template-columns:1fr auto}#views .open{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}</style>
 <h1>Saved</h1>
-<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false">Map views<small id="n-views"></small></button></div>
+<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false">Connect<small id="n-views"></small></button></div>
 <section id="p-films" role="tabpanel" aria-labelledby="t-films"><p class="who">Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.</p>
 <div class="actions"><button type="button" class="primary" id="copy">Copy as syllabus</button><button type="button" id="csv">Download CSV</button><button type="button" id="clear">Clear list</button></div>
 <p id="empty" class="who">Nothing here yet. Use “Save” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
 </section>
-<section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="views-empty" class="who">No saved map views yet. On the map, choose Save view to keep a selection with its filters and map position.</p><ol class="tl" id="views"></ol></section>
+<section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="sets-empty" class="who">Nothing saved yet. In Connect, choose films and press Save.</p><p id="sets-who" class="who" hidden>Saved in this browser. Only you see these.</p><ol class="tl" id="sets"></ol>
+<div id="old-views" hidden><h2>Map views</h2><ol class="tl" id="views"></ol></div></section>
 <script>(()=>{const $=s=>document.querySelector(s),S=()=>window.AtlasScreening;const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const at=x=>String(x.page||'').replace('/timeline/maker/','/maker/'),by=x=>{const rid=/DIR-\\d+/.test(x.rid||'')?x.rid:'',m=String(x.maker||''),i=m.indexOf(', ');return rid?'<a href="maker/'+esc(rid)+'.html">'+esc(i<0?m:m.slice(0,i))+'</a>'+esc(i<0?'':m.slice(i)):esc(m)};
-const draw=()=>{const l=S().load();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch ↗</a>':''}</small></span>
+const at=x=>String(x.page||'').replace('/timeline/maker/','/maker/');
+/* Who made a film and as what: the credits on record (data/index-mla.json, built by index-data.cjs with assets/mla.js), by the film's id, so
+   that an older entry, which has only names, reads right too. Until they arrive, and for a film they do not hold, the names stand with no role. */
+let C={},asked=null;const ask=()=>asked||(asked=fetch('data/index-mla.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{C=c;if(document.activeElement?.dataset.note===undefined)draw()}).catch(()=>{}));
+const ROLE=/^(Directed|Co-directed|Produced|Written) by /i;
+const credit=x=>{const c=typeof C[x.fid]==='string'?C[C[x.fid]]:C[x.fid];return c?c[2]||c[0]:String(x.maker||'')};
+const by=x=>{const name=esc(String(x.maker||'').split(', ')[0]),link=/^DIR-\\d+$/.test(x.rid||'')&&name;
+ return credit(x).split('; ').map(v=>{const r=v.match(ROLE)?.[0]||'';const who=v.slice(r.length);let s=esc(who===x.maker?who:who.replaceAll(' and ',', '));if(link)s=s.replace(name,()=>'<a href="maker/'+x.rid+'.html">'+name+'</a>');
+  return (r?'<span>'+r[0].toUpperCase()+r.slice(1).trim()+'</span> ':'')+s.replace(/ \\[(Collaborator [^\\]]*)\\]/g,' <span class="ctag">$1</span>')}).join(' · ')};
+const draw=()=>{const l=S().load();if(l.length)ask();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch</a>\\u00A0\\u2197\\uFE0E':''}</small></span>
 <span><button class="mv" data-up="${i}" aria-label="Move up">↑</button><button class="mv" data-down="${i}" aria-label="Move down">↓</button><button class="mv" data-rm="${i}" aria-label="Remove">✕</button></span>
 <textarea data-note="${i}" placeholder="Notes, week, discussion questions…">${esc(x.note)}</textarea></li>`).join('');};
 document.addEventListener('click',e=>{const l=S().load();const t=e.target;const mv=(i,j)=>{if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S().save(l);draw();};
  if(t.dataset.up)mv(+t.dataset.up,+t.dataset.up-1);if(t.dataset.down)mv(+t.dataset.down,+t.dataset.down+1);if(t.dataset.rm){l.splice(+t.dataset.rm,1);S().save(l);draw();}});
 document.addEventListener('input',e=>{const n=e.target.dataset.note;if(n===undefined)return;const l=S().load();l[+n].note=e.target.value;try{localStorage.setItem('atlas-screening-v1',JSON.stringify(l));}catch(err){}});
-const text=()=>S().load().map((x,i)=>`${i+1}. ${x.title}${x.year?' ('+x.year+')':''}, dir. ${x.maker}.\\n   ${x.watch?'Watch: '+x.watch+'\\n   ':''}Atlas: ${at(x)}${x.note?'\\n   '+x.note:''}`).join('\\n\\n');
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('Screening list · Indigenous Cinema Atlas\\n\\n'+text());$('#msg').textContent='Copied. Paste it into your syllabus.';}catch(e){$('#msg').textContent='Select the list to copy it.';}};
-$('#csv').onclick=()=>{const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['order','title','year','filmmaker','watch','atlas_page','notes'],...S().load().map((x,i)=>[i+1,x.title,x.year,x.maker,x.watch,at(x),x.note])];
+const short={directed:'dir. ','co-directed':'co-dir. ',produced:'prod. ',written:'writ. '};
+const text=()=>S().load().map((x,i)=>`${i+1}. ${x.title}${x.year?' ('+x.year+')':''}, ${credit(x).split('; ').map(v=>v.replace(ROLE,(m,r)=>short[r.toLowerCase()])).join('; ').replace(/\\.?$/,'.')}\\n   ${x.watch?'Watch: '+x.watch+'\\n   ':''}Atlas: ${at(x)}${x.note?'\\n   '+x.note:''}`).join('\\n\\n');
+$('#copy').onclick=async()=>{await ask();try{await navigator.clipboard.writeText('Screening list · Indigenous Cinema Atlas\\n\\n'+text());$('#msg').textContent='Copied. Paste it into your syllabus.';}catch(e){$('#msg').textContent='Select the list to copy it.';}};
+$('#csv').onclick=async()=>{await ask();const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['order','title','year','filmmaker','watch','atlas_page','notes','credit'],...S().load().map((x,i)=>[i+1,x.title,x.year,x.maker,x.watch,at(x),x.note,ROLE.test(credit(x))?credit(x):''])];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+rows.map(r=>r.map(q).join(',')).join('\\n')],{type:'text/csv'}));a.download='screening-list.csv';a.click();};
 $('#clear').onclick=()=>{if(S().load().length&&confirm('Clear your screening list?')){S().save([]);draw();}};
 window.addEventListener('screening-change',()=>{if(!document.activeElement||!document.activeElement.dataset||document.activeElement.dataset.note===undefined)draw();});draw();
-/* Map views: the views saved on the map page (kept in this browser by the map, under atlas-exploration-v23) */
+/* Connect: the programmes saved there, in this browser (assets/collection-store.js keeps them). Connect has no address for a saved
+   programme, so a press leaves it as the one Connect opens on, in the store's own draft, and follows the link. */
+const LIB='atlas-collections-v1',DRAFT='atlas-connect-draft-v1',kept=k=>{try{const v=JSON.parse(localStorage.getItem(k)).collections;return Array.isArray(v)?v.filter(c=>c&&c.id):[]}catch(e){return []}};
+const filmsOf=c=>{const all=(c.items||[]).filter(x=>x&&x.type==='film'),on=(c.threads||[]).find(t=>t.id===c.activeThread);const got=(on?.items||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);return got.length?got:all};
+const drawSets=()=>{const l=kept(LIB).filter(c=>filmsOf(c).length&&!String(c.shareFingerprint||'').startsWith('pub:')).reverse();
+ $('#sets-empty').hidden=!!l.length;$('#sets-who').hidden=!l.length;$('#n-views').textContent=l.length||'';
+ $('#sets').innerHTML=l.map(c=>{const f=filmsOf(c),name=String(c.name||'').replace(/( \\(shared snapshot\\))+$/,'').trim(),own=name&&!/^(untitled (connections|programme)|my first (weave|encounters))$/i.test(name);
+  return `<li><span translate="no"><a class="t" href="./?menu=collection" data-set="${esc(c.id)}">${esc(own?name:f.map(x=>x.title).join(' + '))}</a>${own?'<small>'+esc(f.map(x=>x.title).join(' · '))+'</small>':''}</span></li>`}).join('')};
+for(const press of ['click','auxclick'])$('#sets').addEventListener(press,e=>{const id=e.target.closest('[data-set]')?.dataset.set;if(!id)return;
+ const draft=kept(DRAFT),c=kept(LIB).find(c=>c.id===id);if(!c)return;
+ // The saved copy opens, as it is listed. Changes to it that were never saved are kept beside it, as a programme of their own.
+ const at=draft.findIndex(d=>d.id===id),was=draft[at];if(was){draft.splice(at,1);if(JSON.stringify([was.items,was.threads,was.note])!==JSON.stringify([c.items,c.threads,c.note]))draft.push({...was,id:id+'-'+Date.now().toString(36)})}draft.push(c);
+ try{localStorage.setItem(DRAFT,JSON.stringify({version:1,active:id,collections:draft.slice(-60)}))}catch(err){}});
+/* Map views: kept by the earlier map, under atlas-exploration-v23. Listed only for a reader who still has some. */
 const VK='atlas-exploration-v23',views=()=>{try{const s=JSON.parse(localStorage.getItem(VK)||'{}');return {trail:Array.isArray(s.trail)?s.trail:[],saved:Array.isArray(s.saved)?s.saved:[]};}catch(e){return {trail:[],saved:[]};}};
 const kind={filmmakers:'Filmmakers',films:'Films',land:'Lands'};
-const drawViews=()=>{const v=views().saved;$('#views-empty').hidden=!!v.length;$('#n-views').textContent=v.length||'';$('#n-films').textContent=S().load().length||'';
+const drawViews=()=>{const v=views().saved;$('#old-views').hidden=!v.length;$('#n-films').textContent=S().load().length||'';
  $('#views').innerHTML=v.map((x,i)=>`<li><span><span class="t">${esc(x.label||'Saved view')}</span><small>${esc(kind[x.view]||'')}</small></span><span><button type="button" class="open" data-open="${i}">Open on the map</button><button type="button" class="mv" data-rmv="${i}" aria-label="Remove saved view">✕</button></span></li>`).join('');};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.open!==undefined){try{sessionStorage.setItem('atlas-rail-do','saved:'+t.dataset.open);}catch(err){}location.href='flat.html';}
  if(t.dataset.rmv!==undefined){const v=views();v.saved.splice(+t.dataset.rmv,1);try{localStorage.setItem(VK,JSON.stringify(v));}catch(err){}drawViews();}});
-const tab=which=>{for(const k of ['films','views']){const on=k===which;$('#t-'+k).setAttribute('aria-selected',String(on));$('#p-'+k).hidden=!on;}try{history.replaceState(null,'',which==='views'?'#views':location.pathname+location.search);}catch(err){}};
+const tab=which=>{for(const k of ['films','views']){const on=k===which;$('#t-'+k).setAttribute('aria-selected',String(on));$('#p-'+k).hidden=!on;}try{history.replaceState(null,'',which==='views'?'#connect':location.pathname+location.search);}catch(err){}};
 $('#t-films').onclick=()=>tab('films');$('#t-views').onclick=()=>tab('views');
-window.addEventListener('screening-change',drawViews);window.addEventListener('storage',e=>{if(e.key===VK)drawViews();});
-drawViews();if(location.hash==='#views')tab('views');})();</script>''')
+window.addEventListener('screening-change',drawViews);window.addEventListener('storage',e=>{if(e.key===VK)drawViews();if(e.key===LIB)drawSets();});addEventListener('pageshow',drawSets);
+drawViews();drawSets();if(/^#(connect|views)$/.test(location.hash))tab('views');})();</script>''')
 print('timeline decades', len(decades), 'dated', len(dated))
 # the new pages' addresses, after the filmmakers' (sitemap.xml is written by build.py)
 sm = os.path.join(out, 'sitemap.xml'); x = open(sm, encoding='utf-8').read()
