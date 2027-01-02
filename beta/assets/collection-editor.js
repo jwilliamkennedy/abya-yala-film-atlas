@@ -54,10 +54,11 @@ window.AtlasCollectionEditorReady=(async()=>{
   const list=(column,field)=>row[column]?csvList(row[column]):fac?.[field]?.length?fac[field]:compact[field]||[];
   const t=list('themes','t').filter(v=>FAM[v]),l=list('languages','l');
   const routes=[1,2].map(n=>({url:row['watch_'+n+'_url'],title:row['watch_'+n+'_label']||'Viewing page',context:row['watch_'+n+'_note']||'',source:'Published CSV'})).filter(v=>safeLink(v.url));
-  const result={row,t,l,f:value('form','f'),n:value('length','n'),p:value('primary_theme','p'),routes,
+  const g=String(value('form','f')).split('; ').filter(Boolean);   // a film's genres, the main one first
+  const result={row,t,l,f:g[0]||'',g,n:value('length','n'),p:value('primary_theme','p'),routes,
     image:row.image_url||'',themeSource:row.theme_source||'',languageSource:row.language_source||'',creditSource:row.film_source||'',
     film:{...raw,credit:row.credit||raw?.credit,medium:row.medium||raw?.medium,runtimeMinutes:row.runtime_min||raw?.runtimeMinutes,
-    languageLabels:l,weaveForm:value('form','f'),weaveLength:value('length','n'),primaryTheme:value('primary_theme','p'),themeSource:row.theme_source||raw?.themeSource,sourceURL:row.film_source||raw?.sourceURL}};
+    languageLabels:l,weaveForm:g[0]||'',weaveLength:value('length','n'),primaryTheme:value('primary_theme','p'),themeSource:row.theme_source||raw?.themeSource,sourceURL:row.film_source||raw?.sourceURL}};
   globeMetadataCache.set(key,result);return result;
  }
  function globeViewingRoutes(x){const m=globeMetadata(x),f=baseFilm(x);return m?.routes.length?m.routes:(f?A.viewingRoutes(f):[]);}
@@ -527,7 +528,7 @@ window.AtlasCollectionEditorReady=(async()=>{
   let value=facetCache.get(x.id);if(!value){
    const r=x.record&&A.recordById(x.record),f=filmOf(x),yr=yearNum(x);
    value={country:r?.country||'',decade:yr?String(Math.floor(yr/10)*10):'',
-          form:String(f?.weaveForm||''),length:String(f?.weaveLength||'')};
+          form:String(f?.weaveForm||'').split('; ')[0],length:String(f?.weaveLength||'')};
    facetCache.set(x.id,value);
   }
   return value[kind];

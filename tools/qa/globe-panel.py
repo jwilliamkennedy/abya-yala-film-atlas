@@ -101,7 +101,7 @@ async def main():
             await ask('speak', lang); await ask('press', '.filter')
             words = await ask('parts'); assert await ask('ids') == ids
             same = {a for a, b in zip(names, words) if a == b}
-            assert same <= {'MMIWG2S', 'LGBTQIA2S', 'Animation', 'Fiction', 'Experimental'}, (lang, same)
+            assert same <= {'MMIWG2S', 'LGBTQIA2S', 'Animation', 'Fiction', 'Experimental', 'Performance', 'Drama', 'Romance', 'Thriller', 'Western', 'Crime', 'Horror'}, (lang, same)
             assert await g.evaluate('document.documentElement.scrollWidth') <= 320
         await c.close()
         await browser.close()

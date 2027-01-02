@@ -40,6 +40,12 @@ var WORDS={
 'Collective and Community Media':['Medios colectivos y comunitarios','Mídias coletivas e comunitárias','Médias collectifs et communautaires'],
 'Documentary':['Documental','Documentário','Documentaire'],'Fiction':['Ficción','Ficção','Fiction'],'Animation':['Animación','Animação','Animation'],
 'Experimental':['Experimental','Experimental','Expérimental'],'Hybrid':['Híbrido','Híbrido','Hybride'],'Music Video':['Video musical','Videoclipe','Vidéoclip'],
+/* genres added on 2 Jan 2027, in the Criterion Channel's words where it has one */
+'Action/Adventure':['Acción/Aventura','Ação/Aventura','Action/Aventure'],'Biography':['Biografía','Biografia','Biographie'],'Comedy':['Comedia','Comédia','Comédie'],'Coming-of-Age':['Paso a la adultez','Amadurecimento','Passage à l’âge adulte'],
+'Crime':['Crimen','Crime','Policier'],'Drama':['Drama','Drama','Drame'],'Educational':['Educativo','Educativo','Éducatif'],'Essay Film':['Cine ensayo','Filme-ensaio','Film-essai'],'Fantasy':['Fantasía','Fantasia','Fantastique'],
+'Film Noir':['Cine negro','Filme noir','Film noir'],'Historical':['Histórico','Histórico','Historique'],'Horror':['Terror','Terror','Horreur'],'Music':['Música','Música','Musique'],'Musical':['Musical','Musical','Comédie musicale'],
+'Mystery':['Misterio','Mistério','Mystère'],'Performance':['Performance','Performance','Performance'],'Romance':['Romance','Romance','Romance'],'Science Fiction':['Ciencia ficción','Ficção científica','Science-fiction'],
+'Series':['Serie','Série','Série'],'Silent':['Cine mudo','Cinema mudo','Cinéma muet'],'Thriller':['Suspenso','Suspense','Thriller'],'Video Art':['Videoarte','Videoarte','Art vidéo'],'War':['Guerra','Guerra','Guerre'],'Western':['Wéstern','Faroeste','Western'],
 'Short':['Cortometraje','Curta-metragem','Court métrage'],'Feature':['Largometraje','Longa-metragem','Long métrage']
 };
 /* What a record calls its own form, where it says more than the genre (1 Jan 2027): the commonest of these, in small letters.

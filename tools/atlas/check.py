@@ -147,8 +147,12 @@ def check_rows(rows, L, sheet, statuses, errors, notes):
         for t in split_list(r.get('themes')):
             if t not in themes:
                 errors.append(f'{where}: theme "{t}" is not one of the themes (atlas/master/lists/themes.csv)')
-        if v(r.get('form')) and v(r.get('form')) not in forms:
-            errors.append(f"{where}: form \"{v(r.get('form'))}\" is not in the list")
+        genres = split_list(r.get('form'))   # one to four genres, the film's main one first (2 Jan 2027)
+        for g in genres:
+            if g not in forms:
+                errors.append(f'{where}: genre "{g}" is not in the list (atlas/master/lists/forms.csv)')
+        if len(genres) > 4 or len(set(genres)) < len(genres):
+            errors.append(f'{where}: form takes one to four genres, each once')
         if v(r.get('length')) and v(r.get('length')) not in lengths:
             errors.append(f"{where}: length \"{v(r.get('length'))}\" is not in the list")
         for c in ('source_1_url', 'source_2_url', 'source_3_url', 'film_source', 'image_url', 'image_page', 'watch_1_url', 'watch_2_url', 'language_source', 'theme_source', 'evidence_url'):

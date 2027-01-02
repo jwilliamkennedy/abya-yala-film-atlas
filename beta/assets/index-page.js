@@ -24,7 +24,7 @@ const makers=I.makers.map(([id,name,nation,lands,n,community=''],i)=>({i,id,name
 const filmByID=new Map(films.map(f=>[f.id,f])),unpaged=new Set(I.noPage||[]);
 // What a film is found by, as on the globe and Watch (assets/search-key.js): its title and year, everyone credited with their
 // affiliation and lands, its themes, its languages, its form and its length.
-for(const f of films)f.find=[AtlasSearch.key([f.title,f.also,f.year,...f.themes.map(t=>I.themes[t]),...f.langs.map(l=>I.langs[l][0]),I.forms[f.form],f.size].join(' ')),...f.makers.map(m=>makers[m].find)].join(' ');
+for(const f of films)f.find=[AtlasSearch.key([f.title,f.also,f.year,...f.themes.map(t=>I.themes[t]),...f.langs.map(l=>I.langs[l][0]),...f.form.map(g=>I.forms[g]),f.size].join(' ')),...f.makers.map(m=>makers[m].find)].join(' ');
 const state={tab:'films'};
 /* The page as its address says it: at the start, and after Back or Forward. */
 function readAddress(){
@@ -66,7 +66,7 @@ function makeFilters(){
  for(const t of I.themes){const g=familyOf[t]||T('Other');(themeGroups[g]=themeGroups[g]||[]).push([t,t]);}
  select('year','Decade','All decades',decades.map(d=>[String(d),d+'s']));
  select('language','Language','All languages',null,{[T('Indigenous languages')]:langs.filter(l=>l[2]),[T('Other languages')]:langs.filter(l=>!l[2])});
- select('form','Genre','All genres',I.forms.map(f=>[f,T(f)]));
+ select('form','Genre','All genres',I.forms.filter((g,i)=>films.reduce((n,f)=>n+f.form.includes(i),0)>=5||g===state.form).sort().map(f=>[f,T(f)]));   // a genre of fewer than five films stays off the menu
  select('theme','Topic','All topics',null,themeGroups);
  select('watch','Watch','Watch: all',[['yes',T('Can be watched online')],['no',T('No link to watch')]]);
  $('.ix-filters').insertAdjacentHTML('beforebegin',`<button class="ix-clear" type="button">${esc(T('Clear filters'))}</button>`);   // at the end of the search's line
@@ -84,7 +84,7 @@ function counts(){
   const free=k=>!n||failed===k;
   if(free('year')&&f.year)add(tally.year,String(Math.floor(f.year/10)*10),f);
   if(free('language'))for(const l of f.langs)add(tally.language,I.langs[l][0],f);
-  if(free('form')&&f.form>=0)add(tally.form,I.forms[f.form],f);
+  if(free('form'))for(const g of f.form)add(tally.form,I.forms[g],f);
   if(free('theme'))for(const t of f.themes)add(tally.theme,I.themes[t],f);
   if(free('watch'))add(tally.watch,f.watch?'yes':'no',f);
  }
@@ -103,7 +103,7 @@ const TESTS={
  land:f=>{const li=landAt.get(state.land);return li!==undefined&&f.makers.some(m=>makers[m].lands.includes(li))},
  year:f=>Math.floor(f.year/10)*10===+state.year,
  language:f=>f.langs.some(l=>I.langs[l][0]===state.language),
- form:f=>I.forms[f.form]===state.form,
+ form:f=>f.form.some(g=>I.forms[g]===state.form),
  theme:f=>f.themes.some(t=>I.themes[t]===state.theme),
  length:f=>f.size===state.length,
  maker:f=>f.makers.some(m=>makers[m].id===state.maker),
@@ -121,7 +121,7 @@ function chosen(){
 }
 /* Beside the count: when a filmmaker's whole name is typed, their own films among those found; and for a filter that not every film has a
    record for, how many have one (of two such filters, the one recorded for fewest). */
-const RECORDED={language:['Language',f=>f.langs.length],form:['Genre',f=>f.form>=0],theme:['Topic',f=>f.themes.length],year:['Year',f=>f.year]};
+const RECORDED={language:['Language',f=>f.langs.length],form:['Genre',f=>f.form.length],theme:['Topic',f=>f.themes.length],year:['Year',f=>f.year]};
 function aside(pool){
  const name=AtlasSearch.key(state.q),m=name&&!state.maker&&makers.find(m=>m.whole===name),n=m?pool.filter(f=>f.makers.includes(m.i)).length:0;
  const [least]=Object.keys(RECORDED).filter(k=>state[k]).map(k=>[films.filter(RECORDED[k][1]).length,RECORDED[k][0]]).sort((a,b)=>a[0]-b[0]);

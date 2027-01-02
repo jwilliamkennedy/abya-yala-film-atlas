@@ -110,7 +110,7 @@ def make(x):
     globe = next((f['id'] for f, r in g['credits'] if r['lands']), '')
     lang = lambda l: f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' if slug(l) in languages_made else esc(l)
     none = '<span class="none">Not recorded</span>'
-    facts = [('Year', f'{x.year}' if x.year else none), ('Length', esc(length) if length else none)] + ([('Genre', esc(form))] if form else []) \
+    facts = [('Year', f'{x.year}' if x.year else none), ('Length', esc(length) if length else none)] + ([('Genre', ', '.join(f'<span>{esc(v)}</span>' for v in form.split('; ')))] if form else []) \
         + [('Language' if len(langs) == 1 else 'Languages', ', '.join(map(lang, langs)) or none)]
     corrections = lambda about, kind='': (f'../corrections.html?about={quote(about)}&film={x.id}&maker={quote(people[0]["id"])}' + (f'&kind={quote(kind)}' if kind else '') + f'&page={quote(url, safe="")}')
     if image:

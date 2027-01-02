@@ -59,7 +59,7 @@ for (const g of groups) {
   const f = g.f, img = credits.map(c => MEDIA[c.f.id]?.image).find(Boolean) || '';
   const minutes = credits.map(c => c.f.runtimeMinutes).find(Boolean) || 0;
   const year = credits.map(c => c.f.year).find(Boolean) || 0;
-  films.push([f.title, who, year, minutes, tag.f ? forms.id(tag.f) : -1, [...new Set(tag.l)].map(langs.id), [...new Set(tag.t)].map(themes.id), img, f.id, g.r.id, credits.some(c => watchable(c)) ? 1 : 0, tag.n]);
+  films.push([f.title, who, year, minutes, tag.f ? tag.f.split('; ').map(forms.id) : [], [...new Set(tag.l)].map(langs.id), [...new Set(tag.t)].map(themes.id), img, f.id, g.r.id, credits.some(c => watchable(c)) ? 1 : 0, tag.n]);
   const also = credits.flatMap(c => alsoBy.get(c.f.id) || []); if (also.length) films.at(-1).push([...new Set(also)].join(', '));
   mla[f.id] = [MLA.credits([...new Map(credits.map(c => [c.r.id, {name: c.r.name, credit: c.f.credit || ''}])).values()]), credits.map(viewing).find(Boolean) || ''];
   if (filmPages && !fs.existsSync(path.join(BETA, 'film', f.id + '.html'))) noPage.push(f.id);

@@ -29,7 +29,7 @@ const mapHref=f=>`./?film=${encodeURIComponent(f.fid)}`;
 const filmHref=f=>`film/${encodeURIComponent(f.fid)}.html`,slug=t=>norm(t).replace(/[^a-z0-9]+/g,' ').trim().replace(/ /g,'-');
 const namesHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html">${esc(m.name)}</a>`).join(', ');
 // The record's line of facts: form and length, then the languages, which open their entries on Languages.
-const FORMS=new Set(data.flatMap(f=>(f.fx||'').split(' · ').slice(0,-1)).concat('Short','Feature'));
+const FORMS=new Set(data.flatMap(f=>(f.fx||'').split(' · ').slice(0,-1)).concat('Short','Feature','Documentary','Fiction','Animation','Experimental','Hybrid','Music Video','Action/Adventure','Biography','Comedy','Coming-of-Age','Crime','Drama','Educational','Essay Film','Fantasy','Film Noir','Historical','Horror','Music','Musical','Mystery','Performance','Romance','Science Fiction','Series','Silent','Thriller','Video Art','War','Western'));
 const facts=f=>{const p=(f.fx||'').split(' · ').filter(Boolean),last=p[p.length-1];return last&&!FORMS.has(last)?{form:p.slice(0,-1),langs:last.split(', ')}:{form:p,langs:[]};};
 // A film's genres: its forms, without its length.
 for(const f of data)f.gen=facts(f).form.filter(v=>v!=='Short'&&v!=='Feature');
@@ -218,8 +218,8 @@ const sel=$('#theme'),knownThemes=new Set(Object.values(THEME_VOCAB).flat());
  sel.insertAdjacentHTML('beforeend',h);}
 // the genres Watch holds, in a menu of their own beside the topics
 const gsel=$('#genre');
-{const first=['Documentary','Fiction','Animation','Experimental','Music Video','Hybrid'],gs=[...first.filter(g=>genCount.has(g)),...[...genCount.keys()].filter(g=>!first.includes(g)).sort()];
- gsel.insertAdjacentHTML('beforeend',gs.map(g=>`<option value="${esc(g)}">${esc(g)} (${genCount.get(g)})</option>`).join(''));}
+{const gs=[...genCount.keys()].filter(g=>genCount.get(g)>=5||g===params.get('genre')).sort();
+ gsel.insertAdjacentHTML('beforeend',gs.map(g=>`<option value="${esc(g)}">${esc(g)} (${genCount.get(g).toLocaleString('en-US')})</option>`).join(''));}
 // The view an address asks for: read on arrival, and again when the browser's Back returns to one.
 function readView(){const params=new URLSearchParams(location.search);state.q=$('#q').value=params.get('q')||'';state.here=params.get('here')==='1';state.theme=params.get('theme')||'';state.pick=null;state.view='browse';
 if(state.theme&&!knownThemes.has(state.theme)&&!(state.theme.startsWith('fam:')&&FAMILIES.includes(state.theme.slice(4))))state.theme='';

@@ -133,7 +133,8 @@ def facets(site_dir='beta'):
     for fid, v in baked_globals(site_dir).get('ATLAS_FACETS', {}).get('films', {}).items():
         out += [{'film_id': fid, 'field': 'language', 'value': x} for x in v.get('l') or []]
         out += [{'film_id': fid, 'field': 'theme', 'value': x, 'basis': 'primary theme' if x == v.get('p') else ''} for x in v.get('t') or []]
-        out += [{'film_id': fid, 'field': k, 'value': v[c]} for k, c in (('form', 'f'), ('length', 'n')) if v.get(c)]
+        out += [{'film_id': fid, 'field': 'form', 'value': x} for x in (v.get('f') or '').split('; ') if x]
+        out += [{'film_id': fid, 'field': 'length', 'value': v['n']}] if v.get('n') else []
     return out
 
 

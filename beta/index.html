@@ -2,7 +2,7 @@
 <html lang="en" data-atlas-entry="globe" data-globe-entry="pending" data-reading-theme="paper">
 <head>
 <meta charset="utf-8">
-<script defer src="ids-data.js?v=261de01d"></script><script defer src="assets/theme-names.js?v=0d2f8446"></script>
+<script defer src="ids-data.js?v=261de01d"></script><script defer src="assets/theme-names.js?v=c63fe9ff"></script>
 <script src="assets/atlas-route.js?v=e903f74e"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta/assets/og-title-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="atlas-early" content="2-9"><link rel="icon" href="assets/icon-title-card.svg" type="image/svg+xml">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
@@ -150,14 +150,14 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 </style>
 <script defer src="assets/d3.min.js?v=f2094bbf"></script>
 <script defer src="assets/topojson-client.min.js?v=25cd02ae"></script>
-<script defer src="atlas-data.js?v=f9140dcb"></script>
+<script defer src="atlas-data.js?v=bcc28454"></script>
 <script defer src="land-points-data.js?v=73c8aa20"></script>
 <script defer src="territory-fixes.js?v=4036b6b1"></script>
 <script defer src="patches-catalog.js?v=495e9610"></script>
 <script defer src="assets/catalogue.js?v=0cedd564"></script>
 <script defer src="assets/geo-integrity.js?v=afd46c68"></script>
 <script defer src="assets/collection-store.js?v=6d965f16"></script>
-<script defer src="assets/collection-editor.js?v=1e64cc0f"></script>
+<script defer src="assets/collection-editor.js?v=52a632ba"></script>
 <script defer src="i18n-20261107.js?v=be601283"></script>
 <script defer src="assets/ui-20261109.js?v=f7c6f291"></script>
 <script defer src="assets/site-menu.js?v=93b28274"></script>
@@ -167,15 +167,15 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/array.js?v=1d5550a9"></script>
 <script defer src="assets/globe-core.js?v=df4395dc"></script>
 <script defer src="assets/search-key.js?v=5b0ad30b"></script>
-<script defer src="assets/home.js?v=4ffa6d0d"></script>
-<script defer src="assets/globe.js?v=40b91352"></script>
+<script defer src="assets/home.js?v=feed6833"></script>
+<script defer src="assets/globe.js?v=42084a25"></script>
 <script defer src="assets/guide.js?v=7e2fbac6"></script>
 <script defer src="assets/opening.js?v=15e7fe4f"></script>
 <script defer src="assets/atlas-new.js?v=186c2bef"></script>
 <script defer src="assets/globe-locator.js?v=348ddb54"></script>
 <script>
 // After the first view (24 Dec 2026): the pages each record is cited from, then the Watch page's list. Neither is needed to draw the globe.
-(()=>{const root=document.documentElement,rest=['atlas-detail.js?v=11542978','watch-data.js?v=9dbcf7b5'];
+(()=>{const root=document.documentElement,rest=['atlas-detail.js?v=33ba3e6d','watch-data.js?v=cc7dfca7'];
  const ask=()=>{if(!rest.length)return;for(const src of rest.splice(0)){const s=document.createElement('script');s.async=false;s.src=src;if(/^watch/.test(src))s.onload=()=>dispatchEvent(new Event('atlas-watch'));document.head.append(s)}};
  const seen=new MutationObserver(()=>{if(/ready|error/.test(root.dataset.globeEntry||'')){seen.disconnect();requestAnimationFrame(()=>setTimeout(ask))}});
  seen.observe(root,{attributes:true,attributeFilter:['data-globe-entry']});addEventListener('load',()=>setTimeout(ask,12000));

@@ -155,7 +155,7 @@ for r in data:
         # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
         langs = ', '.join(f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' for l in f['languageLabels']) if isinstance(f.get('languageLabels'), list) else esc(f['languages'] or '')
         word = lambda v: f'<span>{esc(v)}</span>' if v else ''   # a form or a length: a word of the interface
-        facts = ' · '.join(dict.fromkeys(x for x in [word(f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')), word(f.get('length') or ''), langs] if x))   # "Short" once, where it is both the form and the length
+        facts = ' · '.join(dict.fromkeys(x for x in [*(word(v) for v in (f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')).split('; ')), word(f.get('length') or ''), langs] if x))   # "Short" once, where it is both the form and the length
         role = role_html(r, f)
         themes = ''.join(f'<a href="../themes/{esc(slug(t))}.html">{esc(t)}</a>' for t in f.get('themes') or [])
         items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft"><a href="../film/{esc(FILM_PAGE[f["id"]])}.html" translate="no">{esc(f["title"])}</a>{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'

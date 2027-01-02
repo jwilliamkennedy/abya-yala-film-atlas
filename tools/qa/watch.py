@@ -163,13 +163,13 @@ async def main():
 
         # genres: a menu of their own beside the topics, with every genre Watch holds and its count; a topic and a genre work together, through Back and Forward
         await go(g, '#FILM-4101')
-        gen = await g.evaluate("""()=>{const G=['Documentary','Fiction','Animation','Experimental','Music Video','Hybrid'],c={};
-          for(const f of ATLAS_WATCH.films)for(const x of new Set((f.fx||'').split(' · ')))if(G.includes(x))c[x]=(c[x]||0)+1;
+        gen = await g.evaluate("""()=>{const c={};
+          for(const f of ATLAS_WATCH.films)for(const x of new Set(f.gen))c[x]=(c[x]||0)+1;for(const x in c)if(c[x]<5)delete c[x];
           const o=[...document.querySelectorAll('#genre option')],r=s=>document.querySelector(s).getBoundingClientRect();
-          return {want:c,menu:Object.fromEntries(o.slice(1).map(x=>[x.value,+x.textContent.match(/\\((\\d+)\\)$/)[1]])),order:o.map(x=>x.value),first:o[0].textContent,
+          return {want:c,menu:Object.fromEntries(o.slice(1).map(x=>[x.value,+x.textContent.match(/\\(([\\d,]+)\\)$/)[1].replace(',','')])),order:o.map(x=>x.value),first:o[0].textContent,
            inTopics:document.querySelectorAll('#theme optgroup[label=Genre],#theme option[value^="form:"]').length,groups:[...document.querySelectorAll('#theme optgroup')].map(x=>x.label),
            line:[r('#q').top,r('#theme').top,r('#genre').top],font:[getComputedStyle(document.querySelector('#theme')).fontSize,getComputedStyle(document.querySelector('#genre')).fontSize],label:document.querySelector('#genre').getAttribute('aria-label')}}""")
-        assert gen['menu'] == gen['want'] and gen['order'] == [''] + [x for x in ('Documentary', 'Fiction', 'Animation', 'Experimental', 'Music Video', 'Hybrid') if x in gen['want']], gen
+        assert gen['menu'] == gen['want'] and gen['order'] == [''] + sorted(gen['want']), gen
         assert gen['first'] == 'All genres' and gen['label'] == 'Genre' and not gen['inTopics'] and len(gen['groups']) == 5 and len(set(gen['line'])) == 1 and gen['font'] == ['18px', '18px'], gen
         await g.select_option('#genre', 'Music Video'); shown = await g.evaluate(SHOWN)
         forms = lambda ids: g.evaluate("ids=>ids.map(id=>ATLAS_WATCH.films.find(f=>f.fid===id)).map(f=>[(f.fx||'').split(' · ').includes('Music Video'),(f.th||[]).includes('Music and Performance')])", ids)

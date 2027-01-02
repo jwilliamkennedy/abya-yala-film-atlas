@@ -91,7 +91,8 @@ for r in P:
                 continue
             if field in values:
                 e[field] = values[field]
-                add(field, e[field], '', sources[field], 'recorded in Published')
+                for v in e[field].split('; '):   # a film may have several genres, the main one first
+                    add(field, v, '', sources[field], 'recorded in Published')
             elif legacy:
                 e[field] = legacy
                 add(field, legacy, '', tsrc, 'from the published synopsis')
@@ -135,8 +136,8 @@ with open(f'{BETA}/data/languages.csv', 'w', newline='', encoding='utf-8') as fh
 doc = {'title': 'Indigenous Cinema Atlas · film facets', 'generated': TODAY, 'license': 'See data.html', 'films_on_public_map': WORKS, 'film_entries': len(films), 'published_field_conflicts': facet_conflicts,
        'fields': {'language': 'Languages spoken in the film; label is the atlas form, as_credited is the wording of the credit; codes from Glottolog (glottocode) and ISO 639-3',
                   'theme': 'Themes from the atlas vocabulary (' + str(sum(map(len, T['families'].values()))) + ' tags in ' + str(len(T['families'])) + ' families), tagged only from a published synopsis whose URL is kept',
-                  'form': 'Documentary, Fiction, Animation, Experimental, Hybrid or Music Video', 'length': 'Short, Mid-length, Feature or Series'},
-       'vocabularies': {'themes': T['families'], 'forms': ['Documentary', 'Fiction', 'Animation', 'Experimental', 'Hybrid', 'Music Video'],
+                  'form': 'One to four genres, separated by "; ", the main one first', 'length': 'Short, Mid-length, Feature or Series'},
+       'vocabularies': {'themes': T['families'], 'forms': sorted({v for e in films.values() for v in (e['form'] or '').split('; ') if v}),
                         'lengths': ['Short', 'Mid-length', 'Feature', 'Series']},
        'language_authority': {'source': 'Glottolog (glottolog-cldf, fetched ' + TODAY + ')', 'languages': lang_rows}, 'films': films}
 if EXPORTS:

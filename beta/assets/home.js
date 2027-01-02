@@ -725,7 +725,7 @@ void main(){
   const source=cited.find(u=>!/(^|\.)(wikipedia|wikidata|wikiwand)\./.test(u.hostname))||cited[0];
   const routes=editor.globeViewingRoutes(f).filter(r=>safe(r.url));
   const watch=viewing(routes);
-  const description=[f.year,row.runtime_min&&row.runtime_min+' min',row.medium&&row.medium!=='Film'?row.medium:meta.f].filter(Boolean).join(' · ');
+  const description=[f.year,row.runtime_min&&row.runtime_min+' min',...(meta.g?.length>1?meta.g:[row.medium&&row.medium!=='Film'?row.medium:meta.f])].filter(Boolean).join(' · ');
   const item={meta,source,routes,watch,description,themesFrom:themeSource(f,meta,source)};catalogue.set(f.id,item);return item;
  }
  function imageFor(f){
@@ -2026,7 +2026,7 @@ void main(){
  const entry=(f,id)=>({f,land:id||refs(f)[0]?.id||''});
  // The credits a few words find, by title, person, land, theme, language, form or length. Search and the waiting frames of Connect both ask here.
  function hitsFor(text){
-  if(!searchIndex)searchIndex=index.films.map(f=>({f,key:findKey([f.title,f.maker,f.year,f.community,data(f).meta.row.nation,...AtlasCatalogue.recordLandReferences(f.record).map(a=>landName(a.id)),...data(f).meta.t,...data(f).meta.l,data(f).meta.f,data(f).meta.n].join(' '))}));
+  if(!searchIndex)searchIndex=index.films.map(f=>({f,key:findKey([f.title,f.maker,f.year,f.community,data(f).meta.row.nation,...AtlasCatalogue.recordLandReferences(f.record).map(a=>landName(a.id)),...data(f).meta.t,...data(f).meta.l,...(data(f).meta.g||[]),data(f).meta.n].join(' '))}));
   const words=findWords(text);return searchIndex.filter(v=>words.every(w=>v.key.includes(w))).map(v=>v.f);
  }
  // A name that begins with the words comes first, then one with a word that does, then films and people found by something else.
@@ -2588,13 +2588,19 @@ void main(){
   foot.append(clear);
   drawer.scrollTop=keep;
  }
+ // The genres on the menus: those of five films or more, A to Z, and the one in force (2 Jan 2027).
+ let genreCount=null;
+ function genresShown(){
+  if(!genreCount){genreCount=new Map();const met=new Set();for(const f of index.films){if(met.has(f.film))continue;met.add(f.film);for(const g of editor.globeMetadata(f)?.g||[])genreCount.set(g,(genreCount.get(g)||0)+1)}}
+  return [...genreCount].filter(([g,n])=>n>=5||g===params.get('form')).map(([g])=>g).sort();
+ }
  function filters(){
   const top=make('div');top.className='drawerTop';top.append(make('h2',t('Filters')),button('×',back,'close'));drawer.append(top);
   const form=make('form');
   const opts=[
    ['period',t('Years'),t('All years'),new Set(index.films.map(f=>f.year&&Math.floor(Number(f.year)/20)*20).filter(y=>y>1800))],
    ['language',t('Language'),t('All languages'),new Set(index.films.flatMap(f=>data(f).meta.l))],
-   ['form',t('Genre'),t('All genres'),new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))],
+   ['form',t('Genre'),t('All genres'),new Set(genresShown())],
    ['length',t('Length'),t('All lengths'),new Set(index.films.map(f=>data(f).meta.n).filter(Boolean))],
    ['theme',t('Topic'),t('All topics'),new Set(index.byTheme.keys())]
   ];
@@ -2660,7 +2666,7 @@ void main(){
    family(familyWord(group),HUES[group]||'',themes.map(v=>{const on=filter.includes(v);return choice(v,on,to(setThemes(choices(),on?filter.filter(x=>x!==v):[v])))}));
   // Genre (John, 19 Dec 2026): the forms films are filed under; films with no form recorded are in no genre. The form alone is
   // read here: a film's whole record is read when it is opened (27 Dec 2026).
-  const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();
+  const forms=genresShown();
   if(forms.length)family(t('Genre'),'',forms.map(v=>{const q=choices();v===genre?q.delete('form'):q.set('form',v);return choice(v,v===genre,to(q))}));
   if(mode==='collection'&&!shown)for(const a of families.querySelectorAll('a')){
    const dest=new URL(a.href);dest.searchParams.set('menu','collection');a.href=dest.href;
@@ -2771,7 +2777,7 @@ void main(){
   term=filter.map(word).join(' · ');scope='';groups=allGroups;playing=false;
   let pool=index.films;
   if(term)pool=pool.filter(f=>filter.every(t=>data(f).meta.t.includes(t)));
-  for(const [key,field] of [['language','l'],['form','f'],['length','n']]){
+  for(const [key,field] of [['language','l'],['form','g'],['length','n']]){
    const val=params.get(key);if(!val)continue;
    pool=pool.filter(f=>[data(f).meta[field]].flat().includes(val));scope=word(val);
   }

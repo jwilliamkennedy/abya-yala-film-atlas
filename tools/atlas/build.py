@@ -187,7 +187,7 @@ def watch_index(records, explore, facets=None, media=None, countries=None, famil
             img = ((media or {}).get(f['id']) or {}).get('image')
             if img:
                 it['img'] = img
-            facts = [tags.get('f') or f.get('weaveForm') or '', tags.get('n') or '',
+            facts = [(tags.get('f') or f.get('weaveForm') or '').replace('; ', ' · '), tags.get('n') or '',
                      ', '.join(f['languageLabels']) if isinstance(f.get('languageLabels'), list) else (f.get('languages') or '')]
             if any(facts):
                 it['fx'] = ' · '.join(x for x in facts if x)
