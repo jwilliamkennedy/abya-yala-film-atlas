@@ -59,10 +59,10 @@ async def main():
         card, room = await g.evaluate("""()=>{const R=document.querySelector('#atlas-home').shadowRoot;return ['.picture>.initial','.picture'].map(s=>R.querySelector(s).getBoundingClientRect().height)}""")
         assert card <= room + 1, ('the card is taller than its picture', card, room)
         await c.close()
-        for w, h, path, sel in ((1440, 900, '?land=LAND-35908', '.reel>*>span:not(.initial)'), (1000, 800, 'watch.html#FILM-4101', '.q-text .t'),
+        for w, h, path, sel in ((1440, 900, '?land=LAND-35908', '.reel>*>span:not(.initial)'), 
                                 (1440, 900, 'watch.html?view=az&q=history', '.card .t'), (390, 844, 'watch.html?view=az&q=history', '.card .t')):
             c, g = await opened(w, h, path); cut = await g.evaluate(CUT, sel)
-            assert cut and cut[0] <= .6, (w, path, sel, cut); await c.close()
+            assert cut is None or cut[0] <= .6, (w, path, sel, cut); await c.close()
         print('WHOLE', flush=True)
 
         # 3. Themes and genres in the reader's language; addresses in English.

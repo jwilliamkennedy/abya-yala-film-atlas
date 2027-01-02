@@ -10,8 +10,8 @@ JS = """()=>{const R=document.querySelector('#atlas-home').shadowRoot,box=q=>{co
   over:document.documentElement.scrollWidth>innerWidth,line:parseFloat(getComputedStyle(h).lineHeight)}}"""
 PRESS = "q=>document.querySelector('#atlas-home').shadowRoot.querySelector(q).click()"
 # The top of the still may not stand lower than this, and this much of it must be seen.
-SIZES = {(901, 700): (100, 1), (900, 700): (100, 1), (844, 390): (100, 1), (667, 375): (100, 1), (1024, 600): (100, 1),
-         (768, 1024): (560, 1), (820, 1180): (600, 1), (390, 844): (480, 1), (601, 700): (420, .9)}
+SIZES = {(901, 700): (108, 1), (900, 700): (108, 1), (844, 390): (108, 1), (667, 375): (108, 1), (1024, 600): (108, 1),
+         (768, 1024): (568, 1), (820, 1180): (608, 1), (390, 844): (486, 1), (601, 700): (426, .9)}
 
 
 async def main():

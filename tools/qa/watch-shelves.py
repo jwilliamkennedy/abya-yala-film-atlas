@@ -10,7 +10,7 @@ SIZES = """()=>{const S=['.lede','#now-by','#now-ways','.now-acts .btn','#queue-
 SHELVES = """()=>{const r=e=>e.getBoundingClientRect(),t=document.querySelector('#tools'),W=document.documentElement.clientWidth;
  scrollTo(0,r(document.querySelector('#browse')).top+scrollY-r(t).bottom+r(t).top-parseFloat(getComputedStyle(t).top));
  const rows=[...document.querySelectorAll('.shelf')].map(s=>{const cs=[...s.querySelectorAll('.card')],p=r(cs[0].querySelector('.pic')),tr=r(s.querySelector('.track')),seen=cs.filter(c=>r(c).left<tr.right);
-  return {title:s.querySelector('h2').textContent,n:+s.querySelector('.n').textContent,head:r(s.querySelector('h2')).top,still:p.top,left:p.left,gap:r(cs[1]).left-r(cs[0]).right,right:tr.right,all:r(s.querySelector('.all')).right,
+  return {title:s.querySelector('h2').textContent,n:+s.querySelector('.n').textContent.replace(/\D/g,''),head:r(s.querySelector('h2')).top,still:p.top,left:p.left,gap:r(cs[1]).left-r(cs[0]).right,right:tr.right,all:r(s.querySelector('.all')).right,
    above:r(s.querySelector('h2')).top-r(s).top,under:r(s).bottom-Math.max(...cs.map(c=>r(c).bottom)),toStill:p.top-r(s.querySelector('h2')).bottom,
    end:Math.max(...seen.map(c=>r(c.querySelector('.meta')).bottom)),over:seen.filter(c=>r(c.querySelector('.t')).bottom>r(c.querySelector('.by')).top+parseFloat(getComputedStyle(c.querySelector('.by')).paddingTop)+1).length,
    two:seen.some(c=>{const t=c.querySelector('.t');return t.clientHeight>=2*parseFloat(getComputedStyle(t).lineHeight)-1})};});

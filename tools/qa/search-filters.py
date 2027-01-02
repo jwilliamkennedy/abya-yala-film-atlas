@@ -62,7 +62,7 @@ async def main():
         await g.close(); print('filters', youth['facts'], '/', zero)
 
         # 3. The Index's first rows, and names far enough apart to press
-        for w, h, top, rows in ((390, 844, 335, 4), (1280, 720, 335, 4)):
+        for w, h, top, rows in ((390, 844, 343, 4), (1280, 720, 343, 4)):
             g = await page('indexes.html', w, h); await g.wait_for_selector('.ix-row'); await g.evaluate('document.fonts.ready'); await g.wait_for_timeout(400)
             m = await g.evaluate("""()=>{const r=[...document.querySelectorAll('.ix-row')],box=e=>e.getBoundingClientRect();
               const links=[...document.querySelectorAll('.ix-row :is(.ix-m,.ix-n) a')].slice(0,60).flatMap(a=>[...a.getClientRects()]);

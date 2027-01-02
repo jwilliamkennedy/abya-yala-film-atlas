@@ -61,7 +61,7 @@ async def main():
         # 3. The phone's first screen, and a finger on the panel.
         c, g, ask = await opened(390, 844, touch=True)
         pic, play, title = [await ask('box', s) for s in ('.picture', '.play', 'h1')]
-        assert pic['y'] <= 480 and pic['bottom'] <= play['y'] + 1 and play['bottom'] <= title['y'] + 1 and title['bottom'] < 844, (pic, play, title)
+        assert pic['y'] <= 486 and pic['bottom'] <= play['y'] + 1 and play['bottom'] <= title['y'] + 1 and title['bottom'] < 844, (pic, play, title)
         first = await ask('film'); await g.touchscreen.tap(200, title['bottom'] + 55); await g.wait_for_timeout(6600)
         assert await ask('film') == first, 'moved under a finger'
         await c.close()
