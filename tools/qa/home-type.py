@@ -44,7 +44,7 @@ async def main():
             assert o['text'] >= 13.95 and o['names'] >= 10.5 and o['sideways'] <= 0, (w, o)
             assert 0 < o['strip'] <= h - 8 and (h < 900 or o['over'] <= 1), (w, o)
             if w == 1440:
-                assert o['names'] >= 12.95 and 6 <= o['shown'] <= 12, o   # 1 Jan 2027: a quarter of the names there were (about 10, from 37)
+                assert o['names'] >= 12.95 and 24 <= o['shown'] <= 32, o   # 1 Jan 2027: a fifth fewer names than there were (about 30, from 37)
         await c.close()
         print('PANEL', flush=True)
 
