@@ -6,7 +6,7 @@ html[data-masthead] body:not(.atlas-page){--atlas-select:#1c2940}
 html[data-masthead][data-reading-theme=night] body:not(.atlas-page){--atlas-select:#e9edf4}
 @media(min-width:901px){
 :is(.bar,html[data-masthead] #atlas-rail).atlas-mast{
- --mast-size:clamp(64px,5vw,72px);
+ --mast-size:clamp(72px,5.5vw,80px);
  display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,4.72vw,68px) clamp(50px,4.91vw,70px) clamp(55px,5.21vw,75px) clamp(73px,6.45vw,93px) clamp(56px,5.4vw,78px) clamp(37px,2.81vw,41px) clamp(46px,3.41vw,49px) clamp(37px,2.81vw,41px) 30px;
  align-items:center;justify-items:start;gap:0;box-sizing:border-box;
  position:fixed;inset:0 auto auto 0;width:100vw;height:var(--mast-size);padding:0 4.4444vw;
@@ -80,8 +80,8 @@ html[data-masthead] main figure.land-band{margin-top:30px!important;margin-botto
 html:not(#_):not(#__):not(#___):not(#____)[data-masthead] body:has(>#atlas-rail .rail-item.phone)>header{display:none!important}
 html[data-masthead] body:not(:has(>#atlas-rail .rail-item.phone)){padding-top:0!important}
 :is(#mast-early,html[data-masthead] #atlas-rail).atlas-mast{
- --mast-size:58px;display:flex;flex-direction:row;align-items:center;gap:clamp(9px,10vw - 23px,16px);box-sizing:border-box;
- position:fixed;inset:0 auto auto 0;width:100%;height:58px;padding:0 clamp(10px,8vw - 15px,16px);z-index:900;overflow:visible;
+ --mast-size:64px;display:flex;flex-direction:row;align-items:center;gap:clamp(9px,10vw - 23px,16px);box-sizing:border-box;
+ position:fixed;inset:0 auto auto 0;width:100%;height:64px;padding:0 clamp(10px,8vw - 15px,16px);z-index:900;overflow:visible;
  color:var(--mast-ink,#1c2940);background:var(--mast-paper,#f4f5f6);border-bottom:1px solid color-mix(in srgb,currentColor 8%,transparent);
  font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;letter-spacing:normal;text-align:left}
 :is(#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){display:flex!important;align-items:center;gap:6px;margin-right:auto;font:500 clamp(16px,4.85vw,21px)/1 "Atlas Serif",'Atlas Serif Marks',Georgia,serif;letter-spacing:-.035em;color:inherit;text-wrap:balance}
@@ -102,7 +102,7 @@ html[data-masthead] body:not(:has(>#atlas-rail .rail-item.phone)){padding-top:0!
 #atlas-rail.atlas-mast .mast-language>span{display:inline;margin:0;font:inherit;color:inherit}
 #atlas-rail.atlas-mast .mast-moon .disc,.atlas-mast .mast-moon[aria-pressed=true] .crescent{display:none}
 #atlas-rail.atlas-mast .mast-moon[aria-pressed=true] .disc{display:block;fill:#e9b949;stroke:none}
-#atlas-rail.atlas-mast details>div{position:fixed;inset:62px 10px auto auto;z-index:901;display:flex;flex-direction:column;box-sizing:border-box;width:min(290px,calc(100vw - 20px));max-height:calc(100dvh - 76px);overflow:auto;padding:10px 20px;
+#atlas-rail.atlas-mast details>div{position:fixed;inset:68px 10px auto auto;z-index:901;display:flex;flex-direction:column;box-sizing:border-box;width:min(290px,calc(100vw - 20px));max-height:calc(100dvh - 82px);overflow:auto;padding:10px 20px;
  background:var(--mast-paper,#f4f5f6);border:1px solid color-mix(in srgb,var(--mast-ink,#1c2940) 15%,transparent);box-shadow:0 5px 20px #1112}
 #atlas-rail.atlas-mast details:not([open])>div{display:none}
 #atlas-rail.atlas-mast details .rail-item{display:block;width:auto;min-height:0;padding:8px 0;font:400 16px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;color:inherit}
@@ -134,10 +134,10 @@ main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a{positio
 main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a::after{content:"";position:absolute;inset:calc(50% - 12px) 0}
 @media(min-width:901px){#atlas-rail.atlas-mast .mast-search{position:relative}#atlas-rail.atlas-mast .mast-search::after{content:"";position:absolute;inset:-11px -8px}}
 /* The title card (1 January 2027, John: "i like D."): the name set in a film frame, in place of the round mark. Three lines, small, the
-   same on a laptop and a phone (later that evening: "The three line logo can work if you size it down"); the bar's words stand level
+   same on a laptop and a phone (later that evening: "The three line logo can work if you size it down", then "maybe 15% larger", so the bar is 80 px on a laptop and 64 on a phone); the bar's words stand level
    with its middle line. The words stay live text, so the frame takes the page's ink by day and by night. */
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>.brand-mark{display:none}
-:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){flex:none;gap:0;box-sizing:border-box;padding:.38em .64em;border:1.5px solid currentColor;font-size:clamp(12.75px,.96vw,14px);line-height:1.06;letter-spacing:-.02em}
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){flex:none;gap:0;box-sizing:border-box;padding:.38em .64em;border:1.5px solid currentColor;font-size:clamp(14.7px,1.104vw,16.1px);line-height:1.06;letter-spacing:-.02em}
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>span{width:min-content;max-width:none;white-space:normal;text-wrap:wrap}
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark):focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(max-width:900px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){padding:3.5px 7px;font-size:12px;line-height:1.04}}
+@media(max-width:900px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){padding:4px 8px;font-size:13.8px;line-height:1.04}}

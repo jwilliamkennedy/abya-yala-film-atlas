@@ -44,9 +44,9 @@ async def main():
                     v = seen[name, w] = await g.evaluate(BAR); a = v['all']
                     assert not v['wide'], (lang, name, w, 'sideways scroll')
                     if w == 390:
-                        assert v['height'] == 58 and a[-1]['px'] >= 15, (lang, name, w, v['height'], a[-1])
+                        assert v['height'] == 64 and a[-1]['px'] >= 15, (lang, name, w, v['height'], a[-1])
                         continue
-                    assert len(a) == 7 and all(x['lines'] == 1 for x in a), (lang, name, w, 'a word wraps', a)
+                    assert len(a) == 7 and a[0]['lines'] in (2, 3) and all(x['lines'] == 1 for x in a[1:]), (lang, name, w, 'a word wraps', a)
                     assert all(x['px'] >= 14 for x in a), (lang, name, w, a)
                     gaps = [round(y['x'] - x['right'], 1) for x, y in zip(a, a[1:])]
                     assert min(gaps) >= 12 and a[5]['right'] <= v['search'] - 8, (lang, name, w, 'crowded', gaps)
@@ -61,7 +61,7 @@ async def main():
         # 2. The Index on a laptop: nothing to read under 14 px (13.5 for small capitals), the first title and four whole rows on the first screen.
         g = await page(1280, 720, 'en'); await index(g); v = await g.evaluate(INDEX); print('index 1280x720', v)
         assert all(s >= (13.5 if k in ('.ix-views button', '.ix-head') else 14) for k, s in v['sizes'].items()), v['sizes']
-        assert v['title'] <= 330 and v['whole'] >= 4 and v['headLine'] and not v['wide'], v
+        assert v['title'] <= 338 and v['whole'] >= 4 and v['headLine'] and not v['wide'], v
         await index(g, '?view=images', '.ix-card'); v = await g.evaluate(INDEX); assert v['sizes']['.ix-card .ix-by'] >= 15 and not v['wide'], v
         await index(g, '#filmmakers', '.ix-row.maker'); v = await g.evaluate(INDEX); assert v['sizes']['.ix-m small'] >= 15 and v['whole'] >= 4 and not v['wide'], v
         await g.context.close()
