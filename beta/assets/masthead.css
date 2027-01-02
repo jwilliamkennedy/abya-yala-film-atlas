@@ -133,11 +133,11 @@ main .section-tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--atlas-se
 main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a{position:relative}
 main :is(figcaption,.crumb,.src li,span.by,.now-cap .by,.now-cap .set)>a::after{content:"";position:absolute;inset:calc(50% - 12px) 0}
 @media(min-width:901px){#atlas-rail.atlas-mast .mast-search{position:relative}#atlas-rail.atlas-mast .mast-search::after{content:"";position:absolute;inset:-11px -8px}}
-/* The title card (1 January 2027, John: "i like D."): the name set in a film frame, in place of the round mark. One line in a wide
-   frame on a laptop, two lines on a phone. The words stay live text, so the frame takes the page's ink by day and by night. */
+/* The title card (1 January 2027, John: "i like D."): the name set in a film frame, in place of the round mark. Three lines, small, the
+   same on a laptop and a phone (later that evening: "The three line logo can work if you size it down"); the bar's words stand level
+   with its middle line. The words stay live text, so the frame takes the page's ink by day and by night. */
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>.brand-mark{display:none}
-:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){gap:0;box-sizing:border-box;border:2px solid currentColor}
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){flex:none;gap:0;box-sizing:border-box;padding:.38em .64em;border:1.5px solid currentColor;font-size:clamp(12.75px,.96vw,14px);line-height:1.06;letter-spacing:-.02em}
+:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>span{width:min-content;max-width:none;white-space:normal;text-wrap:wrap}
 :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark):focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(min-width:901px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){height:1.75em;padding:0 .5em}}
-@media(max-width:900px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){flex:none;height:46px;padding:0 8px;line-height:.95}
- :is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark)>span{width:5.85em;max-width:none}}
+@media(max-width:900px){:is(.bar,#mast-early,#atlas-rail).atlas-mast :is(.mast-title,.wordmark){padding:3.5px 7px;font-size:12px;line-height:1.04}}
