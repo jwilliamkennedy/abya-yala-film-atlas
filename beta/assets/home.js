@@ -1121,7 +1121,10 @@ void main(){
  const stillWidth=(z=closer())=>{const [from,to]=narrow?[64,92]:mode==='collection'?[104,132]:[84,128];return from+(to-from)*Math.min(1,z/2.6)};
  // 31 Dec 2026 (John: "15% less visual clutter on the stills map area. just a bit fewer"): about a sixth fewer stills at every
  // zoom, and names keep a little more room between them (ROOM, in layout).
- const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(7,3+1.45*z):Math.min(17,(full?8:5)+3.9*z))};
+ // 1 Jan 2027 (John: "too visually intense. too many names and thumbnails appear. it needs moderation to 20-30% and let zoom and pan
+ // recenter the amount"): about a quarter of the stills and names there were, at every zoom. The number no longer climbs as the globe
+ // grows: the same few are chosen again for whatever part of the globe is in view, so coming closer or turning brings the next ones.
+ const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(2,1+.4*z):Math.min(full?5:4,(full?2:1)+.9*z))};
  let laidWidth=84,laidRad=1;
  function growStills(){
   const k=(stillWidth()/laidWidth).toFixed(3);
@@ -1174,6 +1177,7 @@ void main(){
   const maxPhotos=connected?(narrow?6:crowd?8:28):stillCount();
   const seen=stillWidth();laidWidth=seen;laidRad=rad;delete labels.dataset.k;
   let count=0;
+  const GAP=narrow||cinema?64:104,apart=[];   // the least distance between two lands that are named
   const ROOM=6,collides=([l,t,h,b])=>bounds.some(q=>q[2]+ROOM>l&&q[0]-ROOM<h&&q[3]+ROOM>t&&q[1]-ROOM<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
@@ -1191,7 +1195,10 @@ void main(){
     f=best(alternatives)||f;media=imageFor(f);
     if(pictured.has(media))media='';
    }
-   if(kept.size>=(full?66:cinema?9:narrow?15:37)*Math.min(rad,2.3))break;   // 31 Dec 2026: about a sixth fewer names (were 78, 10, 18, 44)
+   // 1 Jan 2027: a quarter of the names (were 66, 9, 15, 37, times the zoom), and they stand apart from one another, so the few
+   // there are cover the view. The open film's land, the programme's lands and a reader's own chosen lands are always named.
+   const must=active||near||mine||lit||feat;
+   if(!must&&(kept.size>=(full?18:cinema?3:narrow?4:10)||apart.some(([a,b])=>Math.hypot(a-x,b-y)<GAP)))continue;
    // On a phone the open film's still is right under the globe, so the globe carries only its pin and name (28 Dec 2026).
    const echo=active&&(narrow||cinema)&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
    const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
@@ -1250,7 +1257,7 @@ void main(){
     if(photo){addPhoto(p,f);count++;p.photo.classList.toggle('rest',resting);Object.assign(p.photo.style,{width:seen+'px',height:ph+'px',scale:'',transformOrigin:top<y?'50% 100%':'50% 0'})}else dropPhoto(p);
     // A programme land with no clear ground for its name keeps its pin; the name is there on touch, focus and to a screen reader.
     const mute=blocked&&!(active||near||mine);node.classList.toggle('mute',mute);
-    bounds.push(mute?[x-7,y-7,x+7,y+7]:rect);kept.add(node);placed=true;p.at=photo||important||lit?null:[dx,dy];
+    bounds.push(mute?[x-7,y-7,x+7,y+7]:rect);kept.add(node);apart.push([x,y]);placed=true;p.at=photo||important||lit?null:[dx,dy];
     node.classList.remove('gone','off');node.classList.toggle('fresh',!p.shown);p.off=false;p.shown=true;
     node.classList.toggle('browsing',galleryLand===p.id);node.classList.toggle('in-program',mine);node.classList.toggle('kin',lit);
     seat(p,x,y);
@@ -2208,7 +2215,6 @@ void main(){
  Object.assign(ui,{
   'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistrés dans ce navigateur. Personne d’autre ne les voit.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
-  'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Choisissez une terre sur le globe pour ajouter un film.'],
   'These two share no theme on record.':['Estas dos no comparten ningún tema registrado.','Estes dois não têm nenhum tema registrado em comum.','Aucun thème en commun n’est indiqué pour ces deux films.'],
   'No themes are recorded for either film.':['No hay temas registrados para ninguna de las dos.','Não há temas registrados para nenhum dos dois.','Aucun thème n’est indiqué pour ces deux films.'],
   'Include my notes':['Incluir mis notas','Incluir minhas notas','Inclure mes notes'],
@@ -2218,6 +2224,7 @@ void main(){
   Undone:['Deshecho','Desfeito','Annulé'],Cleared:['Vaciado','Esvaziado','Effacé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
   'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
   'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],
+  'Press a name to add a film.':['Pulsa un nombre para añadir una película.','Toque num nome para adicionar um filme.','Choisissez un nom pour ajouter un film.'],
   'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou indiquez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
   'Draw the line':['Trazar la línea','Traçar a linha','Tracer la ligne']
  });
@@ -2328,7 +2335,7 @@ void main(){
   return got;
  }
  function openFrame(n,says){
-  const cell=make('div'),words=says?t('Press a land on the globe to add a film.'):'',b=button(words,()=>findFilm(cell,n));
+  const cell=make('div'),words=says?t('Press a name to add a film.'):'',b=button(words,()=>findFilm(cell,n));
   cell.className='open-frame';b.dataset.key='frame-'+n;b.setAttribute('aria-label',words?words+' '+t('Search'):t('Add a film'));
   // Typing on a frame begins its search with what is typed.
   b.onkeydown=e=>{if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)b.click()};
@@ -2546,7 +2553,8 @@ void main(){
   head(t('Connect'),'×',leaveConnect);
   if(!items.length)drawer.append(Object.assign(make('p',t('How can films encounter each other?')),{className:'lede'}));
   const theme=themeMenu('',v=>{theme.value='';openGallery('',v)});
-  row(theme,button(t('Draw a line'),()=>{task='draw';trail=null;crossed=[];connections();layout()})).classList.add('connect-ways');
+  // 1 Jan 2027 (John): "Draw a line" is gone from Connect, and the empty frame says "Press a name to add a film."
+  row(theme).classList.add('connect-ways');
   if(note)drawer.append(Object.assign(make('p',note),{className:'note said'}));
   // Two frames wait for two films. The next one to be filled says how (John, 30 Dec 2026: "a simple way to use atlas and add").
   const box=stills(items);if(items.length!==1)second=false;

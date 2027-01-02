@@ -9,7 +9,7 @@ from urllib.parse import urlsplit, parse_qs
 from playwright.async_api import async_playwright
 
 BASE = os.environ.get("ATLAS_QA_BASE", "http://127.0.0.1:8985/beta/")
-SAYS = "Press a land on the globe to add a film."
+SAYS = "Press a name to add a film."
 B36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 def digits(n, width=3):
