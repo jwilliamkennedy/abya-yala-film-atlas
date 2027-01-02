@@ -14,4 +14,4 @@ No copy yet: 1049 (143 are identity sources). Not looked up yet: 0. This run: 0 
 
 Pages the last link audit found broken that have a copy: 155 (repairable.csv). Read the copy before citing it: a copy made after a page died shows the dead page.
 
-Rows carried from earlier runs: 11764. Run 2027-01-01 20:05 UTC, 0 s.
+Rows carried from earlier runs: 11764. Run 2027-01-02 06:48 UTC, 0 s.
