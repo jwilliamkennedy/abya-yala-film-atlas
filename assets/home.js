@@ -1121,10 +1121,10 @@ void main(){
  const stillWidth=(z=closer())=>{const [from,to]=narrow?[64,92]:mode==='collection'?[104,132]:[84,128];return from+(to-from)*Math.min(1,z/2.6)};
  // 31 Dec 2026 (John: "15% less visual clutter on the stills map area. just a bit fewer"): about a sixth fewer stills at every
  // zoom, and names keep a little more room between them (ROOM, in layout).
- // 1 Jan 2027 (John: "too visually intense. too many names and thumbnails appear. it needs moderation to 20-30% and let zoom and pan
- // recenter the amount"): about a quarter of the stills and names there were, at every zoom. The number no longer climbs as the globe
- // grows: the same few are chosen again for whatever part of the globe is in view, so coming closer or turning brings the next ones.
- const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(2,1+.4*z):Math.min(full?5:4,(full?2:1)+.9*z))};
+ // 1 Jan 2027 (John: "too visually intense. too many names and thumbnails appear", then "20% less"): about a fifth fewer stills
+ // and names than on 31 Dec. The number of names holds steady as the globe grows: it is spent again on whatever part of the
+ // globe is in view, so coming closer or turning brings the next ones.
+ const stillCount=()=>{const z=closer();return Math.round(narrow?Math.min(6,2.4+1.16*z):Math.min(14,(full?6.4:4)+2.6*z))};
  let laidWidth=84,laidRad=1;
  function growStills(){
   const k=(stillWidth()/laidWidth).toFixed(3);
@@ -1177,7 +1177,7 @@ void main(){
   const maxPhotos=connected?(narrow?6:crowd?8:28):stillCount();
   const seen=stillWidth();laidWidth=seen;laidRad=rad;delete labels.dataset.k;
   let count=0;
-  const GAP=narrow||cinema?64:104,apart=[];   // the least distance between two lands that are named
+  const GAP=narrow||cinema?20:24,apart=[];   // the least distance between two lands that are named
   const ROOM=6,collides=([l,t,h,b])=>bounds.some(q=>q[2]+ROOM>l&&q[0]-ROOM<h&&q[3]+ROOM>t&&q[1]-ROOM<b);
   const side=3,rim=rest()-7,round=r>rest()*1.02;
   const within=([l,t,h,b])=>!round||Math.max(Math.hypot(l-cx,t-cy),Math.hypot(h-cx,t-cy),Math.hypot(l-cx,b-cy),Math.hypot(h-cx,b-cy))<rim;
@@ -1195,10 +1195,10 @@ void main(){
     f=best(alternatives)||f;media=imageFor(f);
     if(pictured.has(media))media='';
    }
-   // 1 Jan 2027: a quarter of the names (were 66, 9, 15, 37, times the zoom), and they stand apart from one another, so the few
-   // there are cover the view. The open film's land, the programme's lands and a reader's own chosen lands are always named.
+   // 1 Jan 2027: a fifth fewer names (were 66, 9, 15, 37), a little apart from one another. The open film's land, the
+   // programme's lands and a reader's own chosen lands are always named.
    const must=active||near||mine||lit||feat;
-   if(!must&&(kept.size>=(full?18:cinema?3:narrow?4:10)||apart.some(([a,b])=>Math.hypot(a-x,b-y)<GAP)))continue;
+   if(!must&&(kept.size>=(full?53:cinema?7:narrow?12:30)||apart.some(([a,b])=>Math.hypot(a-x,b-y)<GAP)))continue;
    // On a phone the open film's still is right under the globe, so the globe carries only its pin and name (28 Dec 2026).
    const echo=active&&(narrow||cinema)&&!connected&&!full,large=active&&!echo&&!!still.getAttribute('src');
    const pin=active||mine||feat||photoMode&&!!media&&count<maxPhotos;
