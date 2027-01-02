@@ -1075,7 +1075,7 @@ window.addEventListener('atlas-detail',()=>{
 // The Watch list comes last. The older globe's open film is drawn again, so that its Play button appears.
 window.addEventListener('atlas-watch',()=>{if(active&&!closed&&!document.documentElement.dataset.atlasHome){focusKey='';posterKey='';const film=featured?.film.id;if(film)pendingFilm=film;scheduleSettle(100);}});
 function filterKey(){return JSON.stringify([currentTheme(),yearBand,facetFilter,publicationStatus]);}
-function matchesFacets(f){const v=exactFacet(f);return (!facetFilter.language||(v.l||[]).includes(facetFilter.language))&&(!facetFilter.form||v.f===facetFilter.form)&&(!facetFilter.length||v.n===facetFilter.length);}
+function matchesFacets(f){const v=exactFacet(f);return (!facetFilter.language||(v.l||[]).includes(facetFilter.language))&&(!facetFilter.form||String(v.f||'').split('; ').includes(facetFilter.form))&&(!facetFilter.length||v.n===facetFilter.length);}
 let languageIndex=null,languageIndexPromise=null;
 function refreshFacetOptions(){
  const films=C().globeCreditIndex().films;

@@ -6,10 +6,10 @@
 (()=>{'use strict';
 const {has,drawn:mark,under}=document.currentScript.dataset,KEY='atlas-asked-again',missed=new Set();
 const WORDS={
- en:['The atlas’s data has not arrived.','Try again','Index','Watch'],
- es:['Los datos del atlas no han llegado.','Intentar de nuevo','Índice','Ver'],
- pt:['Os dados do atlas não chegaram.','Tentar de novo','Índice','Assistir'],
- fr:['Les données de l’atlas n’ont pas pu être chargées.','Réessayer','Index','Regarder']};
+ en:['The atlas’s data has not arrived.','Try again','Films','Watch'],
+ es:['Los datos del atlas no han llegado.','Intentar de nuevo','Películas','Ver'],
+ pt:['Os dados do atlas não chegaram.','Tentar de novo','Filmes','Assistir'],
+ fr:['Les données de l’atlas n’ont pas pu être chargées.','Réessayer','Films','Regarder']};
 const drawn=()=>!!window[has]&&!!document.querySelector(mark);
 const tongue=()=>{let l=window.AtlasI18n?.get?.()||new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('atlas-ui-lang')}catch{}return WORDS[l]?l:'en'};
 let note=null,said='';

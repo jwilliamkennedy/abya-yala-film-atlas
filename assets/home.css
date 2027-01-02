@@ -1,4 +1,4 @@
-@import url("masthead.css?v=0e99ea8a");
+@import url("masthead.css?v=c8e9af04");
 :host{all:initial;display:block;position:fixed;inset:0;z-index:1000000;overflow:auto;isolation:isolate;background:var(--paper);color:var(--ink);font:400 17px/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;--serif:"Atlas Serif",'Atlas Serif Marks',Georgia,serif;--grey:#515b70;--paper:#f4f5f6;--ink:#1c2940;--tile:#e6e9ed;--rule:#ccd1d8;--mast-paper:var(--paper);--mast-ink:var(--ink)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -17,19 +17,16 @@ svg{display:block;width:21px;fill:none;stroke:currentColor;stroke-width:1.55}
 .sphere{position:absolute;overflow:hidden;border-radius:50%;background:#1b2c47;isolation:isolate;pointer-events:none}
 .sphere>*,.sphere:after{position:absolute;inset:0;width:100%;height:100%}
 .sphere:after{content:"";background:radial-gradient(circle closest-side,transparent 58.82%,rgba(5,10,22,.55) 100%)}
-.water{mix-blend-mode:screen}
-.water img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:fill;opacity:0;transition:opacity 1.4s ease}
-.water img.on{opacity:1}
 .labels{position:absolute;inset:0;pointer-events:none;color:#f6f0e1}
 /* No capsules and no soft shadows: the globe's buttons are words on the page (30 Dec 2026). */
 .filter,.popup{position:absolute;left:var(--edge,64px);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.filter{top:112px;border:0;background:none;padding:0;height:44px;font-size:max(16px,var(--small));gap:11px}
+.filter{top:112px;border:0;background:none;padding:0;height:44px;font-size:var(--menu);gap:11px}
 .filter svg{width:16px}
 .popup{z-index:3;top:164px;padding:15px 20px;width:320px;max-height:590px;overflow:auto}
 .popup summary{cursor:pointer;padding:7px 0}
 .popup a{display:block;padding:6px 0}
 .popup details a{margin-left:14px;font-size:15px}
-:host{--mast-size:clamp(64px,5vw,72px)}
+:host{--mast-size:clamp(72px,5.5vw,80px)}
 .controls{position:absolute;bottom:9px;left:var(--edge,64px);gap:14px;color:var(--ink);font-size:max(16px,var(--small))}
 .controls button{text-shadow:inherit;height:42px}
 .controls a,.source a,.mapped-place a,.themes a{text-decoration:underline;text-underline-offset:2px}
@@ -40,7 +37,11 @@ svg{display:block;width:21px;fill:none;stroke:currentColor;stroke-width:1.55}
 .ticks button{height:20px;width:22px}
 .ticks button:after{display:block;content:"";height:2px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .ticks button[aria-pressed=true]:after,.ticks button:hover:after{background:var(--ink)}
-h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12px;letter-spacing:-.031em;text-wrap:balance}
+/* The pages' own sizes, as drawn whatever the frame's scale (1 Jan 2027): the title of what the panel shows 40 px (a phone 30; a long title
+   wraps), a film's title in a list 20 (18), filter menus and search fields 18 (16), counts, meta lines and the links under a film 15. */
+.frame{--title:calc(40px/var(--z,1));--list:calc(20px/var(--z,1));--menu:calc(18px/var(--z,1));--meta:calc(15px/var(--z,1))}
+.frame.narrow{--title:30px;--list:18px;--menu:16px;--meta:15px}
+h1{font:400 var(--title)/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12px;letter-spacing:-.026em;text-wrap:balance}
 .row{justify-content:space-between;flex-wrap:wrap;gap:5px 12px;align-items:baseline}
 .maker{font-size:20px}
 .meta,.themes span,.source,.mapped-place,.affiliation,.player{color:var(--grey)}
@@ -48,22 +49,20 @@ h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12p
 .themes{font-size:16px;gap:5px 15px;flex-wrap:wrap;margin:12px 0 13px}
 .source,.mapped-place,.affiliation,.themes span,.player{font-size:14px}.source a,.theme-source a{margin-left:2px}
 .affiliation{border-top:1px solid var(--ink);padding-top:13px}
-.land{font:500 27px/1.25 var(--serif);display:inline-block;margin:6px 0}
+.land{font:500 24px/1.25 var(--serif);display:inline-block;margin:6px 0}
 .land em{font-size:.87em}
 /* Every land a filmmaker is linked to, at one size: none is ranked under another. */
-.lands-more>*{font:500 21px/1.25 var(--serif)}
+.lands-more>*{font:500 20px/1.25 var(--serif)}
 .lands-more{line-height:1.3;margin:-2px 0 6px}.lands-more[hidden]{display:none}
 .lands-more>*{display:inline}.lands-more>*+*:before{content:" · "}.lands-more em{font-size:.87em}
 .land:after,.watch:after,.prev:before,.next:after{content:"";display:inline-block;background:currentColor;width:32px;height:12px;margin-left:12px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath fill='none' stroke='black' stroke-width='1.4' d='M0 6h30m-5-5 5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat}
 .watch:after{vertical-align:middle}
 .source a:after,.theme-source a:after{content:'';display:inline-block;width:10px;height:10px;margin-left:4px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='none' stroke='black' d='M1 9 9 1M3 1h6v6'/%3E%3C/svg%3E") center/contain no-repeat}
-.actions{font-size:18px}
-.cite{margin-left:auto}
+.actions{font-size:var(--meta)}
 .player{justify-content:flex-end;gap:8px}
 .player button{height:40px}
 .prev:before,.next:after{margin:0 4px;vertical-align:middle;width:36px}
 .prev:before{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){.water img{transition:none}}
 .full .map{right:0}
 .labels>*{position:absolute;pointer-events:auto;color:inherit;font:400 13.5px/1.18 AtlasNames,var(--serif);text-align:center;white-space:nowrap}
 .labels span{position:absolute;display:block;width:max-content;max-width:255px;white-space:normal;text-wrap:balance}
@@ -83,7 +82,6 @@ h1{font:400 72px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12p
 article,.drawer{position:absolute;left:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel-w,436px) + 12px);top:calc(132px + var(--extra,0px));bottom:14px;overflow:auto;padding:0 12px 18px 0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;overflow-wrap:anywhere}
 article{overflow:visible;right:var(--edge,64px);width:var(--panel-w,436px);padding:0}
 article:has(.scope:not([hidden])),article:has(.facts:not([hidden])){overflow:auto;right:calc(var(--edge,64px) - 12px);width:calc(var(--panel-w,436px) + 12px);padding:0 12px 18px 0}
-article:has(.scope:not([hidden])) h1{font:400 43px/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .scope,.drawerTop,.tabs,.reel{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .scope{margin:0 0 12px;font-size:15px;color:var(--grey)}
@@ -96,17 +94,18 @@ article:has(.scope:not([hidden])) .actions{margin:14px 0 5px}
 .reel button[aria-pressed=true]{border-color:#b9770e}
 .reel img,.reel .initial,.results img,.results .initial{display:block;width:80px;height:45px;object-fit:cover}
 .initial{font:400 25px/45px HomeTitle,'Atlas Serif Marks',Georgia,serif;text-align:center;background:var(--tile)}
-.drawer h2{font:400 48px/1.2 HomeTitle,'Atlas Serif Marks',Georgia,serif;margin:0 0 12px}
+.drawer h2{font:400 var(--title)/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.026em;margin:0 0 12px}
 .close{font-size:30px}
 .drawer input,.drawer select{position:static;opacity:1;border:0;border-bottom:1px solid var(--ink);background:none;width:100%;padding:9px 0;font:inherit;color:inherit;height:auto}
-.drawer input[type=search]{font-size:21px}
+.drawer input[type=search]{font-size:var(--menu)}
 .tabs{justify-content:flex-start;gap:25px;margin:17px 0}
-.tabs button{padding:6px 0;border-bottom:1px solid transparent}
+.tabs button{padding:6px 0;border-bottom:1px solid transparent;font-size:var(--menu)}
 .tabs [aria-pressed=true]{border-color:currentColor}
 .total,.results small,.facts{display:block;color:var(--grey);font-size:max(16px,var(--small))}
+.total{font-size:var(--meta)}
 .results{margin:8px 0 15px}
-.results a{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font:500 21px/1.25 var(--serif)}
-.results small{font:400 max(16px,var(--small))/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;margin-top:4px}
+.results a{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font:500 var(--list)/1.25 var(--serif)}
+.results small{font:400 var(--meta)/1.3 "Atlas Sans",'Atlas Sans Marks',sans-serif;margin-top:4px}
 .more,.facts a,.drawer form{display:block;margin:16px 0;text-decoration:underline;text-underline-offset:3px}
 .drawer form{display:grid;gap:10px;text-decoration:none}
 .drawer form button{justify-self:end;padding:7px 0}
@@ -133,12 +132,14 @@ article.details h1{margin-top:10px}
 .scope .return{min-width:120px}
 /* Connect greys the Earth: a daylight grey, with the names in ink. */
 /* A close view fades at its sides instead of ending on a hard edge. */
-/* The film's light stays a tint on the water. */
-.water{opacity:.62}
-.water img{filter:blur(44px) saturate(1.15) brightness(.82)}
 /* The film column keeps its lines in place while the seven films play. */
-.ticks:not([hidden])~h1{min-height:72px;display:flex;align-items:flex-end}
 .ticks:not([hidden])~.themes{min-height:48px;align-content:flex-start}
+/* The title wraps and never shrinks (1 Jan 2027): when its lines would push the Programme off the page, the still gives up the height. */
+.frame:not(.narrow,.film) article:has(>.ticks:not([hidden])){display:flex;flex-direction:column}
+.frame:not(.narrow,.film) article:has(>.ticks:not([hidden]))>*{flex:none}
+.frame:not(.narrow,.film) article:has(>.ticks:not([hidden]))>.stage{flex:0 1 245px;min-height:140px}
+.frame:not(.narrow,.film) article:has(>.ticks:not([hidden])) :is(.picture,.picture img){height:100%}
+.frame:not(.narrow,.film) article:has(>.ticks:not([hidden]))>.programme{margin-top:0}
 /* The land, painted for the visible map. */
 .terra{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sphere.deep{border-radius:0}
@@ -154,7 +155,6 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .drawer input[type=search]{padding:9px 1px}
 .drawer input:focus-visible{outline:0;box-shadow:0 1px 0 var(--ink)}
 /* Stills on the land, large enough to read. */
-.labels button:is(:hover,:focus-visible) img.preview{transform:scale(1.25)}
 /* The Earth keeps its round outline at every zoom: closer in, the land grows inside the same circle. */
 .frame .map,.frame.close .map{-webkit-mask-image:linear-gradient(transparent,#000 16px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(transparent,#000 16px),radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .frame.full .map{-webkit-mask-image:linear-gradient(transparent,#000 12px),radial-gradient(circle var(--gr,614px) at var(--gx,720px) var(--gy,402px),#000 calc(100% - 1.5px),transparent);mask-image:linear-gradient(transparent,#000 12px),radial-gradient(circle var(--gr,614px) at var(--gx,720px) var(--gy,402px),#000 calc(100% - 1.5px),transparent)}
@@ -232,16 +232,19 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .frame.connect .lens{background:radial-gradient(circle var(--gr,458px) at var(--gx,460px) var(--gy,402px),transparent 62%,rgba(5,10,22,.5))}
 .ties .trail,.frame.connect .ties .trail{stroke:#f6f0e1}
 /* Connect's own field for a title or a name. */
-.drawer>input[type=search]{font-size:19px;margin:2px 0 6px}
-.results .hit{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;width:100%;padding:10px 0;border-bottom:1px solid var(--rule);font:500 19px/1.25 var(--serif);text-align:left}
+.drawer>input[type=search]{margin:2px 0 6px}
+.results .hit{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:14px;width:100%;padding:10px 0;border-bottom:1px solid var(--rule);font:500 var(--list)/1.25 var(--serif);text-align:left}
 .results .hit:enabled:hover{text-decoration:none;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .results:has(.hit){margin:0 0 14px}
 /* ---- Phone and narrow windows: the bar, the round Earth, then the film beneath it. ---- */
 .popup a.phone{display:none}
+/* The three-line menu is the pages' own (1 Jan 2027): 16 px words in rows of 44, on a laptop and on a phone, one thin rule. */
+.atlas-mast+#pages a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0;font-size:16px}
+@media(min-width:901px){.atlas-mast+#pages a:nth-of-type(2){min-height:50px;margin-top:6px;padding-top:6px}}
 @media(max-width:900px){
  /* The header and filmstrip stay in the viewport. Only the middle row scrolls. */
- :host{--mast-size:58px;display:grid;grid-template:var(--mast-size) minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden;bottom:auto;height:100%;height:100dvh}
- .bar{position:relative;grid-area:1/1;z-index:6;display:flex;align-items:center;gap:clamp(9px,10vw - 23px,16px);height:58px;padding:0 clamp(10px,8vw - 15px,16px);background:var(--paper);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+ :host{--mast-size:64px;display:grid;grid-template:var(--mast-size) minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden;bottom:auto;height:100%;height:100dvh}
+ .bar{position:relative;grid-area:1/1;z-index:6;display:flex;align-items:center;gap:clamp(9px,10vw - 23px,16px);height:64px;padding:0 clamp(10px,8vw - 15px,16px);background:var(--paper);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
  .bar .wordmark{display:flex;align-items:center;gap:6px;margin-right:auto;font:500 clamp(16px,4.85vw,21px)/1 var(--serif);letter-spacing:-.035em;text-wrap:balance}
  .bar .brand-mark{flex:none}
  .bar nav{display:none}
@@ -250,19 +253,17 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
  .bar .lang select{position:absolute;inset:-13px -6px;opacity:0;width:44px;height:44px;z-index:1}
  .bar .menu{display:flex;align-items:center;height:44px}
  .bar .menu svg{width:30px;height:19px}
- #pages{position:fixed;inset:62px 10px auto auto;left:auto;z-index:7;display:flex;flex-direction:column;width:min(290px,calc(100vw - 20px));max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);padding:10px 20px;overflow:auto}
- #pages a{display:block;padding:8px 0}
+ #pages{position:fixed;inset:68px 10px auto auto;left:auto;z-index:7;display:flex;flex-direction:column;width:min(290px,calc(100vw - 20px));max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);padding:10px 20px;overflow:auto}
  #pages a.phone{order:-1}
- #pages a.phone:last-of-type{margin-bottom:9px;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+ #pages a.phone:last-of-type{min-height:50px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
  #pages a[href="?map=full"]{display:none}
- #pages a:nth-of-type(2){margin-top:9px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 }
 .frame.narrow{grid-area:2/1;min-width:0;min-height:0;width:auto;height:auto;margin:0;overflow:auto;overscroll-behavior-y:contain}
 .frame.narrow .map{position:relative;inset:auto;width:100%;height:min(104vw,560px);-webkit-mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);mask-image:radial-gradient(circle var(--gr,190px) at var(--gx,50%) var(--gy,50%),#000 calc(100% - 1.5px),transparent);-webkit-mask-composite:source-over;mask-composite:add}
 .frame.narrow{--mt:44px}
 .frame.narrow:is(.connect,.reading,.walled){--mt:0px}
 .frame.narrow .map{margin-top:var(--mt)}
-.frame.narrow .filter{left:var(--side);top:1px;height:44px;font-size:15px}
+.frame.narrow .filter{left:var(--side);top:1px;height:44px}
 .frame.narrow .controls{left:var(--side);right:var(--side);top:calc(var(--mt) + var(--mh,400px) - 8px);bottom:auto;gap:4px;font-size:15px}
 .frame.narrow .south{margin-left:auto}
 .frame.narrow .controls button{height:44px;min-width:40px}
@@ -271,13 +272,12 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .frame.narrow .expand{display:none}
 .frame.narrow :is(article,.drawer){position:static;width:auto;margin:46px var(--side) 48px;padding:0;overflow:visible}
 .frame.narrow .picture,.frame.narrow .picture img,.frame.narrow article:has(.scope:not([hidden])) .picture,.frame.narrow article:has(.scope:not([hidden])) .picture img,.frame.narrow .shot img,.frame.narrow .shot .initial{height:auto;aspect-ratio:16/9}
-.frame.narrow h1{font-size:clamp(30px,8.8vw,42px)!important;margin-bottom:10px}
-.frame.narrow .ticks:not([hidden])~h1,.frame.narrow .ticks:not([hidden])~.themes{min-height:0}
+.frame.narrow h1{margin-bottom:10px}
+.frame.narrow .ticks:not([hidden])~.themes{min-height:0}
 .frame.narrow .maker{font-size:17px}
 .frame.narrow .land{font-size:21px}
 .frame.narrow .reel,.frame.narrow .tabs{overflow-x:auto;scrollbar-width:none}
 .frame.narrow .reel button{flex:none}
-.frame.narrow .drawer h2{font-size:35px}
 .frame.narrow .drawer .lede{font-size:21px}
 .frame.narrow .drawer h2.film{font-size:30px}
 .frame.narrow .labels img{width:104px;height:58px}
@@ -305,7 +305,7 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .gallery-head button{min-height:42px;font-size:18px}
 .gallery-globe{display:none}
 .land-film:focus-visible{outline-offset:-2px}
-.drawer.land-gallery h2{font-size:36px;line-height:1.08;margin-bottom:6px;overflow-wrap:anywhere}
+.drawer.land-gallery h2{margin-bottom:6px;overflow-wrap:anywhere}
 .land-gallery h2:focus{outline:none}
 .land-gallery h2 em{display:block;font-size:.65em;margin-top:4px}
 .land-gallery .land-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:16px 0;align-items:start}
@@ -313,7 +313,7 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .land-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
 .land-gallery :is(img,.initial){display:block;width:100%;height:100%;object-fit:cover}
 .land-gallery .initial{display:grid;place-items:center;background:var(--tile);font:500 24px/1 var(--serif);color:#515b70}
-.land-film strong{display:block;font:500 21px/1.14 var(--serif);margin:8px 0 4px}
+.land-film strong{display:block;font:500 var(--list)/1.14 var(--serif);margin:8px 0 4px}
 .land-film small{display:block;color:var(--grey);font-size:var(--small);line-height:1.3}
 .land-badge{position:absolute;bottom:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;background:var(--paper);color:var(--ink);border-radius:50%;font:400 22px/1 "Atlas Sans",'Atlas Sans Marks',sans-serif}
 .land-film[aria-pressed=true] .land-badge{background:var(--ink);color:var(--paper);font-size:18px}
@@ -325,19 +325,18 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
  .frame.narrow .map{height:min(104vw,clamp(180px,54dvh,280px));clip-path:circle(var(--gr,100px) at 50% 50%)}
 }
 .frame.narrow .land-gallery{overscroll-behavior:auto}
-.frame.narrow .land-film strong{font-size:18px}
 .frame.narrow .land-film{scroll-margin-top:50px}
 /* The same program remains in reach above and below the mobile breakpoint. */
 .frame.connect .ties :is(.line-bed,.sequence-line,.connection-line){stroke:var(--hue);stroke-linecap:round}
 .frame.connect .ties .line-bed{stroke:rgba(8,14,28,.6)}
-.frame.connect .ties .drawn{stroke-dasharray:1;animation:draw-line .7s cubic-bezier(.3,.1,.2,1) both}
+.frame.connect .ties .drawn{stroke-dasharray:1;animation:draw-line .3s ease-out both}
 @keyframes draw-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.frame.connect .ties .drawn{animation:none;stroke-dasharray:none}}
 .frame.connect .labels .in-program:before{width:11px;height:11px;background:#e0a23a;border:1px solid #f6f0e1}
 .frame.connect .labels .in-program span{font-size:16px}
 .frame.connect.narrow .labels .in-program span{font-size:15px}
 .crew .outside{display:block}
-.pair-editor,.program-feedback{position:fixed;background:var(--paper);border-top:1px solid color-mix(in srgb,var(--ink) 17%,transparent);box-shadow:0 -4px 20px #101c2c09;z-index:4}
+.pair-editor,.program-feedback{position:fixed;background:var(--paper);border-top:1px solid color-mix(in srgb,var(--ink) 17%,transparent);z-index:4}
 .undo-film{padding:4px 0;color:#82520e}
 .reorder{width:100%;display:block;position:relative}
 .reorder{touch-action:none;-webkit-touch-callout:none;cursor:grab}
@@ -359,21 +358,16 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
  .land-film,.pair-editor button{touch-action:manipulation}
  .pair-editor form{gap:14px}
 }
-.drawer .theme-select{width:100%;max-width:100%;font-size:19px;min-height:44px;margin:0 0 14px;overflow:hidden;text-overflow:ellipsis}
-.ways .theme-select{width:auto;min-width:0;max-width:72%;font-size:16px;margin:0;flex:0 1 auto}
-/* The lights (19 Dec 2026). The moon in the bar brings the house lights down: paper and ink change places, the still and the Earth keep their own light. */
+.drawer .theme-select{width:100%;max-width:100%;min-height:44px;margin:0 0 14px;overflow:hidden;text-overflow:ellipsis}
+.ways .theme-select{width:auto;min-width:0;max-width:72%;margin:0;flex:0 1 auto}
+/* The lights (19 Dec 2026). The moon in the bar changes the colours, all at once (1 Jan 2027): paper and ink change places; nothing fades, glows or moves. */
 :host([night]){--paper:#0f1830;--ink:#f2e8cf;--grey:#b9c1d6;--tile:#1b2542;--rule:#2c3757;color-scheme:dark}
-:host,.bar,.controls,.filter{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
-@media(prefers-reduced-motion:reduce){:host,.bar,.controls,.filter{transition:none}}
 :host([night]) .ways .filled:hover{background:#ddd2b6}
 :host([night]) :is(.undo-film){color:#e9b949}
-:host([night]) .picture{box-shadow:0 0 90px rgba(255,226,170,.13)}
 /* The moon on a phone, where the shared bar's rules do not reach. */
 .mast-moon{position:relative;display:grid;place-items:center;flex:none;width:22px;height:44px}
 .mast-moon svg{width:21px;height:21px;stroke-linejoin:round}
 .mast-moon .disc{display:none}
-.mast-moon[aria-pressed=true] .crescent{display:none}
-.mast-moon[aria-pressed=true] .disc{display:block;fill:#e9b949;stroke:none}
 /* The map's tools (19 Dec 2026): reset, zoom, the inversion, the full map and a short guide. Map sources moved to the guide and the Data page. */
 .south,.help{width:30px;display:grid;place-items:center}
 .south svg{width:20px;stroke-linecap:round;stroke-linejoin:round}
@@ -385,16 +379,16 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 #how p{margin:0 0 9px;font-size:max(16px,var(--small));line-height:1.4}
 #how a{display:inline-block;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
 .frame.narrow #how{left:var(--side);right:var(--side);bottom:auto;top:calc(var(--mt) + var(--mh,400px) - 8px);transform:translateY(-100%);width:auto}
-.sphere,.terra{transition:rotate .75s cubic-bezier(.4,0,.2,1)}
+.sphere,.terra{transition:rotate .3s cubic-bezier(.4,0,.2,1)}
 .frame.south-up :is(.sphere,.terra){rotate:180deg}
 .labels,.ties{transition:opacity .2s ease}
 .frame.turning :is(.labels,.ties){opacity:0}
 @media(prefers-reduced-motion:reduce){.sphere,.terra,.labels,.ties{transition:none}}
 /* The programme's films on their lands at rest: small stills that settle onto the Earth as they load. */
-.labels img.preview.rest.ready{animation:land-in .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes land-in{from{opacity:0;translate:0 -26px}}
+.labels img.preview.rest.ready{animation:land-in .24s linear both}
+@keyframes land-in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.labels img.preview.rest.ready{animation:none}}
-/* Cite is a gold ribbon on the still (19 Dec 2026): open to add the film to Connect, filled once it is there. */
+/* A gold ribbon on the still (19 Dec 2026) adds the film to the Playlist, filled once it is there; the same is a word in the line of links (1 Jan 2027). */
 .stage{position:relative}
 .ribbon{position:absolute;top:0;right:4%;width:44px;height:52px;display:grid;justify-items:center}
 .ribbon svg{width:36px;height:43px;stroke:#e9b949;stroke-width:1.5}
@@ -406,7 +400,6 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .ribbon[aria-pressed=true] .rb-tick{display:block}
 .ribbon:enabled:hover .rb-flag{fill:rgba(14,20,31,.8)}
 .ribbon[aria-pressed=true]:enabled:hover .rb-flag{fill:#f0c765}
-.cite{display:none}
 /* The programme (19 Dec 2026): the seven films of the opening as a strip of stills, with play and the arrows in its heading. */
 .ticks{display:none!important}
 .programme{margin-top:6px}
@@ -416,7 +409,7 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .pstrip{display:flex;gap:8px;margin-top:10px}
 .pstrip button{flex:1 1 0;min-width:0;padding-top:5px;border-top:2px solid transparent;text-align:left}
 .pstrip button[aria-pressed=true]{border-top-color:var(--ink)}
-.pstrip :is(img,.initial){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.72;transition:opacity .3s ease}
+.pstrip :is(img,.initial){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.72;transition:opacity .15s ease}
 .pstrip .initial{display:grid;place-items:center;background:var(--tile);font:400 20px/1 HomeTitle,'Atlas Serif Marks',Georgia,serif}
 .pstrip button:is([aria-pressed=true],:hover,:focus-visible) :is(img,.initial){opacity:1}
 .pstrip button:enabled:hover{text-decoration:none}
@@ -432,11 +425,11 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .frame.film .labels img{display:none}
 .frame.film .labels>*{font-size:13px}
 .frame.film .pin[aria-pressed=true] span{font-size:16px;padding-bottom:4px}
-.frame.film article{left:var(--edge,64px);right:var(--edge,64px);top:calc(112px + var(--extra,0px));bottom:auto;width:auto;overflow:visible;display:grid;align-items:start}
-.frame.film .stage{grid-area:1/1/2/3}
-.frame.film .picture,.frame.film .picture img{height:416px}
+.frame.film article{left:var(--edge,64px);right:var(--edge,64px);top:calc(112px + var(--extra,0px));width:auto;overflow:visible;display:grid;align-items:start;align-content:start}
+.frame.film .stage{grid-area:1/1/2/3;align-self:stretch;margin-bottom:0}
+.frame.film .picture,.frame.film .picture img{height:100%}
 .frame.film .ribbon svg{width:44px;height:52px}
-.frame.film h1{grid-area:2/1;font-size:var(--film,72px)!important;margin:14px 0 0;min-height:0!important;display:block!important}
+.frame.film h1{grid-area:2/1;margin:14px 0 0}
 .frame.film article>.row:not(.actions){display:contents}
 .frame.film .meta{grid-area:3/1;margin-top:8px;letter-spacing:.02em}
 .frame.film .maker{grid-area:2/2;align-self:end;justify-self:start;margin:0 0 4px 40px;font:400 27px/1.12 var(--serif)}
@@ -450,21 +443,20 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .frame.film .pstrip{gap:14px;margin-top:10px}
 .frame.film .pstrip span:not(.initial){display:block;margin-top:7px;font:400 max(16px,var(--small))/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame.film .reel,.frame.film .scope,.frame.film .facts{display:none}
-/* The sea is painted with the land now, in the picture's own colours; the film's tint on the water is retired. */
-.water{display:none}
 .stage{margin-bottom:10px}
 /* Film large, second pass (19 Dec 2026, after checking all seven films): the land and the Watch link stand under the globe on their
    own, so a long land name or a two-line title no longer pushes the Programme off the page. */
 .frame.film .map{width:420px;height:420px;-webkit-mask-image:radial-gradient(circle var(--gr,206px) at var(--gx,210px) var(--gy,210px),#000 calc(100% - 1.5px),transparent);mask-image:radial-gradient(circle var(--gr,206px) at var(--gx,210px) var(--gy,210px),#000 calc(100% - 1.5px),transparent)}
-.frame.film article{grid-template-columns:fit-content(520px) minmax(300px,1fr) 135px 420px;grid-template-rows:416px minmax(100px,auto) auto auto}
-.frame.film h1{max-width:520px;line-height:1.03;text-wrap:balance}
+/* 1 Jan 2027: the title is one size and wraps; the still gives up the height a second line needs. */
+.frame.film article{grid-template-columns:fit-content(calc(520px/var(--z,1))) minmax(300px,1fr) 135px 420px;grid-template-rows:minmax(300px,416px) minmax(100px,auto) auto auto}
+.frame.film h1{max-width:calc(520px/var(--z,1))}
 .frame.film .place{grid-area:auto;position:absolute;left:calc(100% - 420px);top:436px;width:420px;margin:0}
 .frame.film .land{font-size:25px;margin:5px 0 4px}
-.frame.film .actions{grid-area:auto;position:absolute;left:calc(100% - 420px);top:544px;margin:0;font-size:max(16px,var(--small));line-height:20px}
+.frame.film .actions{grid-area:auto;position:absolute;left:calc(100% - 420px);top:544px;margin:0;line-height:20px}
 .frame.film .themes{max-height:calc(2.6em + 6px);overflow:hidden}
 .frame.film .programme{grid-area:4/1/5/5}
 /* The film count, at the top of the Atlas beside the themes button; it opens the Index. */
-.count{position:absolute;left:var(--edge,64px);top:166px;padding:4px 2px;font-size:max(16px,var(--small));color:var(--grey);white-space:nowrap}
+.count{position:absolute;left:var(--edge,64px);top:166px;padding:4px 2px;font-size:var(--meta);color:var(--grey);white-space:nowrap}
 .count:hover{color:var(--ink)}
 .frame:not(.small) .count,.frame.full .count,.frame.film .count,.frame.connect .count{display:none}
 .frame.narrow .count{left:auto;right:var(--side);top:1px;padding:0;line-height:44px;font-size:15px}
@@ -496,7 +488,7 @@ article:has(.scope:not([hidden])) .picture,article:has(.scope:not([hidden])) .pi
 .reader-end{margin-left:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .reader-bar{position:relative;display:flex;gap:3px;margin-top:12px;padding:9px 50%;background:#10151d;overflow-x:auto;scrollbar-width:none}
 .reader-bar::-webkit-scrollbar{display:none}
-.reader-bar button{flex:0 0 138px;height:78px;padding:0;overflow:hidden;opacity:.42;transition:opacity .45s ease}
+.reader-bar button{flex:0 0 138px;height:78px;padding:0;overflow:hidden;opacity:.42;transition:opacity .15s ease}
 .reader-bar button:is([aria-pressed=true],:hover,:focus-visible){opacity:1}
 .reader-bar button[aria-pressed=true]{box-shadow:0 3px 0 #e9b949}
 .reader-bar :is(img,.initial){display:block;width:100%;height:100%;object-fit:cover}
@@ -569,7 +561,7 @@ span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
 /* Beside the wall the panel shows the film alone: the wall already has the heading, the count and every film. */
 .frame.walled:not(.narrow) article>:is(.scope,.films){display:none}
 .wall-top{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0 10px;margin-bottom:18px;background:var(--paper);border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
-.wall-top h2{margin:0;font:400 36px/1.12 HomeTitle,'Atlas Serif Marks',Georgia,serif;overflow-wrap:anywhere}
+.wall-top h2{margin:0;font:400 var(--title)/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.026em;overflow-wrap:anywhere}
 .wall-top h2 em{font-size:.72em}
 .wall-top h2 small{font:400 max(16px,var(--small)) "Atlas Sans",'Atlas Sans Marks',sans-serif;color:var(--grey);white-space:nowrap;margin-left:6px}
 .wall-back{flex:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -580,7 +572,7 @@ span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
 .wall-film>a:hover strong{text-decoration:underline;text-underline-offset:3px}
 .wall-art{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--tile)}
 .wall-art :is(img,.initial){display:block;width:100%;height:100%;object-fit:cover}
-.wall-film strong{display:block;margin-top:8px;font:500 19px/1.2 var(--serif)}
+.wall-film strong{display:block;margin-top:8px;font:500 var(--list)/1.2 var(--serif)}
 .wall-film p{margin:3px 0 0;font-size:var(--small);line-height:1.4;color:var(--grey)}
 .wall-film p a{display:inline-block;padding:3px 0;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .wall-film p a:hover{text-decoration-color:currentColor}
@@ -606,15 +598,13 @@ span.initial.initial.initial{background:#1b2c47;color:#f6f0e1}
 .frame.narrow.walled article{display:none}
 .frame.narrow .wall{position:static;padding:0 var(--side) 48px;overflow:visible}
 .frame.narrow .wall-top{padding-top:12px}
-.frame.narrow .wall-top h2{font-size:27px}
 .frame.narrow .wall-back{min-height:44px}
 .frame.narrow .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-.frame.narrow .wall-film strong{font-size:17px}
 /* 27 Dec 2026: the film panel says whose films these are. The view's name stands first, with its count, its own page and what else
    narrows it; its films follow as one strip; then the film. Every person credited is named, and what is chosen carries the ochre line. */
 article .scope{display:block;margin:0 0 10px}
 article .scope .return{display:block;min-width:0;min-height:36px;margin:-8px 0 0;padding:8px 14px 8px 0}
-.view-name{margin:0;font:400 38px/1.1 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.view-name{margin:0;font:400 var(--title)/1.15 HomeTitle,'Atlas Serif Marks',Georgia,serif;letter-spacing:-.026em;color:var(--ink);text-wrap:balance}
 .view-name em{font-size:.72em}
 .view-name a{text-decoration:underline;text-decoration-color:#b9770e;text-decoration-thickness:2px;text-underline-offset:7px}
 .view-facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:7px 0 0;font-size:max(16px,var(--small));line-height:24px}
@@ -645,7 +635,7 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .crew{margin:7px 0 14px;font-size:max(16px,var(--small,0px));line-height:1.4;color:var(--grey)}
 .crew a{color:var(--ink)}
 .lands-more>*+*:before{white-space:normal}
-.actions .about-film{min-height:36px;font-size:max(16px,var(--small));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.actions :is(.cite,.about-film){min-height:36px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .also{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .also h2{margin:13px 0 7px;font:500 20px/1.25 var(--serif)}
 .also h2 a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 32%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
@@ -662,7 +652,6 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .close{min-width:36px;min-height:36px}
 :host([night]) :is(.view-name a,article [aria-current=true]){text-decoration-color:#e9b949}
 :host([night]) article .reel [aria-pressed=true] :is(img,.initial){box-shadow:0 3px 0 #e9b949}
-.frame.narrow .view-name{font-size:32px}
 .frame.narrow article:has(.films:not([hidden])) h1{font-size:28px!important}
 .frame.narrow article:has(.films:not([hidden])) :is(.picture,.picture img){height:auto}
 .frame.narrow article .reel{scrollbar-width:none}
@@ -681,7 +670,7 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .face-words{position:relative;padding:8px 12px 0 0;overflow-wrap:anywhere}
 .face+.face .face-words{padding-left:12px;border-left:1px solid var(--rule)}
 .face-words p{margin:0}
-.face-title{font:500 19px/1.22 var(--serif)}
+.face-title{font:500 var(--list)/1.22 var(--serif)}
 .face-by{font-size:max(16px,var(--small,0px));line-height:1.35;margin-top:3px!important}
 .face-words a,.drawer h2.film a,.place a,.theme-links a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
 :is(.face-words,.place,.theme-links) a:hover,.drawer h2.film a:hover{text-decoration-color:currentColor}
@@ -744,10 +733,10 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .others button:first-child{display:block;width:100%;padding:11px 0;text-align:left}
 .others button:first-child:enabled:hover{text-decoration:none}
 .others button:first-child:hover strong{text-decoration:underline;text-underline-offset:3px}
-.others strong{display:block;font:500 19px/1.3 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.others strong{display:block;font:500 var(--list)/1.3 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .others small{display:block;margin-top:2px;font-size:var(--small);line-height:1.35;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .others .remove{width:40px;height:40px}
-.drawer h2.sent-title{font-size:42px;line-height:1.1;text-wrap:balance;margin:0 0 10px}
+.drawer h2.sent-title{text-wrap:balance;margin:0 0 10px}
 .drawer .sent-ways{align-items:center;margin:16px 0 26px}
 .sent-ways :is(a,button){min-height:40px;display:inline-flex;align-items:center;box-sizing:border-box}
 .sent{list-style:none;margin:0;padding:0}
@@ -766,7 +755,6 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 .drawer .sent-join.apart{margin:0 0 14px}
 .sent+.note,.sent-join+.note{margin-top:22px}
 @media(max-width:900px){
- .frame.narrow .drawer h2.sent-title{font-size:34px}
  .sent-watch{min-height:44px}
 }
 /* 28 December 2026: names travel with the globe, and come and go softly when it rests. */
@@ -888,7 +876,6 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 @media(min-width:601px) and (max-width:900px){.bar{padding:0 var(--side)}}
 @media(max-width:900px){
  #how .wide-only{display:none}
- #pages a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
  .bar .menu{position:relative}.bar .menu::after{content:"";position:absolute;inset:0 -7px}
  .connect-foot button,.pair-head button,.connect-ways>button{min-height:44px}
  .crossed .remove{width:40px;height:40px;font-size:20px}
@@ -899,12 +886,12 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 }
 /* Menus in the panels, 30 December 2026: a line of type on one rule, as the search field is. The words start at the margin, the
    arrow ends at it, and in focus the rule is heavier; no box, which the panel's edge used to cut. */
-.drawer select{appearance:none;-webkit-appearance:none;min-height:46px;padding:9px 24px 9px 0;font-size:19px;line-height:1.4;text-indent:0;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%231c2940' stroke-width='1.5'/%3E%3C/svg%3E") right 1px center/12px 8px no-repeat}
+.drawer select{appearance:none;-webkit-appearance:none;min-height:46px;padding:9px 24px 9px 0;font-size:var(--menu);line-height:1.4;text-indent:0;text-overflow:ellipsis;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%231c2940' stroke-width='1.5'/%3E%3C/svg%3E") right 1px center/12px 8px no-repeat}
 :host([night]) .drawer select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%23f2e8cf' stroke-width='1.5'/%3E%3C/svg%3E")}
 .drawer select:focus-visible{outline:0;box-shadow:0 1px 0 var(--ink)}
-.drawer.land-gallery>:is(.theme-select,input[type=search]){min-height:46px;box-sizing:border-box;margin:0;padding-left:0;font-size:19px}
+.drawer.land-gallery>:is(.theme-select,input[type=search]){min-height:46px;box-sizing:border-box;margin:0;padding-left:0}
 .drawer.land-gallery>.note{margin:10px 0 8px;font-size:max(16px,var(--small))}
-.connect-ways{align-items:stretch}.connect-ways .theme-select{width:100%;max-width:100%;font-size:19px}.connect-ways>button{align-self:end;min-height:46px}
+.connect-ways{align-items:stretch}.connect-ways .theme-select{width:100%;max-width:100%}.connect-ways>button{align-self:end;min-height:46px}
 .see-two{font-size:19px;min-height:46px}
 .pair-editor:not([hidden]){animation:pair-in .3s linear}
 @keyframes pair-in{from{background-color:transparent}}
@@ -933,7 +920,7 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 #families>a{grid-area:1/2;display:block;padding:0;margin:0;font-size:max(16px,var(--small));text-decoration:underline;text-underline-offset:3px}
 #families>a.more-filters{grid-area:1/3}
 /* While the strip is open the button keeps to the width of its own name, so the families always have their line. */
-.frame:not(.narrow) .filter[aria-expanded=true]{z-index:4;max-width:232px}.filter svg{flex:none}.frame.full .filter[aria-expanded=true]{max-width:260px}
+.frame:not(.narrow) .filter[aria-expanded=true]{z-index:4;max-width:246px}.filter svg{flex:none}.frame.full .filter[aria-expanded=true]{max-width:260px}
 .filter svg:last-child{transition:transform .18s ease}.filter[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 /* On a phone: under the button's row, the families wrap to two lines and the themes are set for a thumb. */
 .frame.narrow .popup#families{top:45px;padding:4px var(--side) 30px;max-height:calc(100dvh - var(--mast-size) - 45px);overflow:auto;overscroll-behavior:contain}
@@ -953,10 +940,10 @@ article [aria-current=true]{text-decoration:underline;text-decoration-color:#b97
 article,.drawer{transition:translate .18s ease-out}
 .frame:not(.narrow):has(#families:not([hidden])) :is(article,.drawer){translate:0 var(--give,0px)}
 @media(prefers-reduced-motion:reduce){article,.drawer{transition:none}}
-/* The home is drawn smaller on a low window (--z): the panel's small type keeps 13 px there. */
-.frame{--small:max(15px,calc(14px/var(--z,1)));font-size:max(17px,var(--small))}
+/* The home is drawn smaller or larger with the window (--z): the panel's small type is 15 px as drawn at every scale. */
+.frame{--small:calc(15px/var(--z,1));font-size:max(17px,var(--small))}
 article :is(.source,.mapped-place,.affiliation,.player,.themes>span,.films-head,.reel>*>span:not(.initial)){font-size:var(--small)}
-article :is(.meta,.scope,.view-facts,.crew,.total,.facts,.about-film){font-size:max(16px,var(--small))}
+article :is(.meta,.scope,.view-facts,.crew,.total){font-size:var(--meta)}article .facts{font-size:max(16px,var(--small))}
 article .themes{font-size:max(17px,var(--small))}
 article .reel>*>small{font-size:max(14px,calc(14px/var(--z,1)))}
 @media(min-width:901px) and (max-height:760px){.frame:not(.film) .actions{margin:8px 0 6px}}
@@ -978,7 +965,6 @@ article .reel>*>small{font-size:max(14px,calc(14px/var(--z,1)))}
  .frame.narrow:not(.connect,.reading,.walled) :is(#how,.popup#families){right:50%}
  .frame.narrow:not(.connect,.reading,.walled) :is(article,.drawer){position:absolute;inset:0 0 0 50%;margin:0;padding:12px var(--side) 20px;overflow:auto;overscroll-behavior:contain}
  .frame.narrow:not(.connect,.reading,.walled) :is(article,article .programme)>*{flex:none}
- .frame.narrow:not(.connect,.reading,.walled) h1{font-size:clamp(26px,3.7vw,33px)!important}
  .frame.narrow .gallery-globe{display:none}
 }
 /* Keyboard and screen reader (1 Jan 2027). Themes and Genres, the count and "All films" stand before the globe, as they are seen;
@@ -988,3 +974,5 @@ article .reel>*>small{font-size:max(14px,calc(14px/var(--z,1)))}
 .atlas-mast .search{position:relative}.atlas-mast .search::after{content:"";position:absolute;inset:-9px}
 :is(.maker,.crew) a,.frame:not(.narrow) .themes a{padding-block:4px;margin-block:-4px}
 .watch,.frame:not(.narrow) :is(.more-filters,.wall-open,.wall-back),:is(.source,.theme-source,.mapped-place) a{padding-block:5px;margin-block:-5px}
+/* The word between the arrows changes; the arrows stay where they are (1 Jan 2027). */
+.play{min-width:6.2em;text-align:center}.play:not(:lang(en)){min-width:8.7em}

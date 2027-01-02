@@ -37,6 +37,8 @@ html[data-reading-theme="night"]:root{
  color-scheme:dark;
 }
 html,body{background:var(--ui-paper)}
+/* A phone that opens the Atlas with night saved paints night from the first frame (1 Jan 2027); the page's own rule kept the ground pale until the globe stood. */
+html[data-atlas-home][data-reading-theme="night"] body.atlas-page{background:#0f1830!important}
 body{font-family:var(--ui-sans)!important;color:var(--ui-ink)}
 button,input,select,textarea,summary,output{font-family:inherit}
 :focus-visible{outline:2px solid var(--ui-accent)!important;outline-offset:2px}

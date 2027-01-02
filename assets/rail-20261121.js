@@ -19,9 +19,9 @@ const PAGE={'indexes.html':'index','watch.html':'watch','themes.html':'themes','
 const MENU=[
  ['map','Atlas','Atlas',''],['languages','Languages','Languages','languages.html'],['watch','Watch','Watch','watch.html'],
  'Indexes',
- ['themes','Themes','Themes','themes.html'],['timeline','Timeline','Timeline','timeline.html'],
+ ['themes','Topics','Topics','themes.html'],['timeline','Timeline','Timeline','timeline.html'],
  '',
- ['screening','Saved','Saved','screening.html'],['about','About','About','about.html'],['data','Data and CARE','Data','data.html'],['resources','Resources','Resources','resources.html']
+ ['screening','Saved','Saved','screening.html'],['about','About','About','about.html'],['data','Data Ethics','Data','data.html'],['resources','Resources','Resources','resources.html']
 ];
 const ICON={
  search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
@@ -154,7 +154,7 @@ function masthead(){
  // 19 Dec 2026: a short menu (Languages, Themes and Timeline are reached from Index; the full map and filters from the Atlas), and the lights as a moon in the bar.
  menu.append(item('screening'),item('resources'),item('data'),row(['correct','Suggest a correction','','corrections.html']));
  const moon=document.createElement('button');moon.type='button';moon.className='mast-moon';moon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crescent" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><circle class="disc" cx="12" cy="12" r="8.5"/></svg>';
- nav.append(brand,item('map'),row(['index','Index','','indexes.html']),item('watch'),row(['connect','Connect','','?menu=collection']),item('about'),search,lang,moon,more);
+ nav.append(brand,item('map'),row(['index','Films','','indexes.html']),item('watch'),row(['connect','Playlist','','?menu=collection']),item('about'),search,lang,moon,more);
  document.body.prepend(nav);
  wire(lang,code,more,toggle,menu);
 }
@@ -236,7 +236,7 @@ function start(){
   const links=$('body>header nav.primary details.more-menu>div');
   if(links&&!links.querySelector('[data-compact-connect]')){
    const fragment=document.createDocumentFragment();
-   for(const [text,key] of [['Connect','collection'],['Search','find'],['Filters','more']]){
+   for(const [text,key] of [['Playlist','collection'],['Search','find'],['Filters','more']]){
     const a=document.createElement('a');
     a.href=HOME+'?menu='+key;a.textContent=text;
     if(key==='collection')a.dataset.compactConnect='';
