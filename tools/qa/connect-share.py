@@ -92,13 +92,13 @@ async def main():
         await hits.filter(has_text="Lo’Hil K’in").first.press("Enter")
         await home.locator(".still").nth(1).wait_for()
         assert "Lo’Hil" in await home.locator(".still .face-title").first.inner_text()
-        assert await home.locator(".stills>.common").inner_text() == "These two share no theme on record."
+        assert await home.locator(".stills>.common").inner_text() == "These two share no topic on record."
         print("FRAMES", flush=True)
 
         # ---- The words under a pair, and whole pictures ----
         await page.evaluate("localStorage.clear()")
         await open_at(page, "?menu=collection&add=FILM-0227,FILM-1382")
-        assert await home.locator(".stills>.common").inner_text() == "No themes are recorded for Stoic Off!!!."
+        assert await home.locator(".stills>.common").inner_text() == "No topics are recorded for Stoic Off!!!."
         await page.evaluate("localStorage.clear()")
         await open_at(page, "?menu=collection&add=FILM-0006,FILM-0390")   # a poster, and a wide still
         await home.locator(".see-two").click()

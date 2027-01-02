@@ -33,7 +33,7 @@ with sync_playwright() as p:
     assert g.locator('.decades a.col').first.get_attribute('title').startswith(('1 film dans les années', '2 films dans les années'))
     c.close()
     c, g = opened('fr', 'themes.html'); lead = g.inner_text('main .who >> nth=0')
-    assert re.search(r'\d\u202f\d{3} des \d\u202f\d{3} films', lead) and not re.search(r'\d,\d{3}|\d{4}-\d\d-\d\d', lead) and 'Mis à jour le ' in lead, lead
+    assert re.search(r'\d\u202f\d{3} des \d\u202f\d{3} films', lead) and not re.search(r'\d,\d{3}', lead) and lead.startswith('À ce jour, ') and lead.endswith(' films sont rattachés à un thème.'), lead
     c.close()
     c, g = opened('fr', 'corrections.html?about=Test&kind=geographic%20visibility')
     assert g.input_value('#kind') == 'Change geographic visibility' and g.evaluate("document.querySelector('#kind').selectedOptions[0].text") == 'Modifier la visibilité géographique'

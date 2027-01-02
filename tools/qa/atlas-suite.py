@@ -176,7 +176,7 @@ async def dial_closed(page, base):
 
 
 async def con_start(page, base):
-    """24 Nov 2026: the map's Constellate button opens straight onto a night-sky map, with no start screen;
+    """24 Nov 2026: the map's Constellate button opens straight onto the map, with no start screen (1 Jan 2027: in the reader's own theme, not at night);
     an empty constellation leaves the side panel closed; a land's films can be added from the panel."""
     await page.goto(base + "?globe=0", wait_until="load")
     await page.wait_for_function("window.AtlasConstellate && window.AtlasCollections", timeout=60000); await fallback_map(page)
@@ -192,7 +192,7 @@ async def con_start(page, base):
       start: !!document.querySelector('#weave-start') && document.querySelector('#weave-start').getClientRects().length > 0,
       rail: !!document.querySelector('#atlas-rail [data-rail="constellate"]') })""")
     if "/beta/" in base:
-        need(s["night"] and not s["start"] and not s["rail"], "Hidden beta Constellate should open on a night map, with no start screen or left-menu item", s)
+        need(not s["night"] and not s["start"] and not s["rail"], "Hidden beta Constellate should leave the theme alone, with no start screen or left-menu item", s)
     else:
         need(await page.evaluate("window.AtlasConstellate.enabled && !!window.AtlasCollections.current()"), "Published legacy Constellate did not initialize", s)
 
@@ -351,11 +351,11 @@ async def con_unmapped(page, base):
 
 
 async def con_night(page, base):
-    """Constellate opens at night (24 Nov 2026); the theme switch still gives a day view inside it."""
+    """Constellate opens in the reader's theme (1 Jan 2027; the published site still opens at night); the theme switch works inside it."""
     await con_build(page, base)
     initial=await page.evaluate("document.documentElement.dataset.readingTheme")
     if "/beta/" in base:
-        need(initial=="night", "Beta Constellate did not open at night")
+        need(initial=="paper", "Beta Constellate changed the theme")
     else:
         need(initial in ("paper","night"), "Unknown reading theme", initial)
     for target in (("paper" if initial=="night" else "night"),initial):

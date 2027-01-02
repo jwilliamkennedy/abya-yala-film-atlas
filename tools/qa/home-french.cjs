@@ -26,8 +26,8 @@ for(const s of french){
 }
 
 // 3. The fixed vocabulary.
-const fixed={Watch:'Regarder',Index:'Index',Connect:'Connecter',About:'À propos',Save:'Enregistrer',Saved:'Enregistrés',Share:'Partager',Clear:'Effacer',Remove:'Retirer',Close:'Fermer',Search:'Rechercher',
- Filters:'Filtres','Clear filters':'Effacer les filtres','No matches':'Aucun résultat',Reset:'Réinitialiser','Suggest a correction':'Suggérer une correction','Map sources':'Sources de la carte','Data and CARE':'Données et CARE',
+const fixed={Watch:'Regarder',Films:'Films',Genre:'Genre',Playlist:'Liste de lecture',Topics:'Thèmes','Add to Playlist':'Ajouter à la liste de lecture','In Playlist':'Dans la liste de lecture','Topics and Genres':'Thèmes et genres',About:'À propos',Save:'Enregistrer',Saved:'Enregistrés',Share:'Partager',Clear:'Effacer',Remove:'Retirer',Close:'Fermer',Search:'Rechercher',
+ Filters:'Filtres','Clear filters':'Effacer les filtres','No matches':'Aucun résultat',Reset:'Réinitialiser','Suggest a correction':'Suggérer une correction','Map sources':'Sources de la carte','Data Ethics':'Éthique des données',
  Playing:'Lecture',Paused:'En pause',of:'sur',Play:'Lire',Lands:'Terres',Filmmakers:'Cinéastes','Filmmaker affiliation':'Affiliation du ou de la cinéaste','Collaborator (Non-Indigenous)':'Collaboration (non autochtone)',
  'works with':'avec','Also credited':'Également au générique',Programme:'Programme',Notes:'Notes','More filters':'Plus de filtres',Sovereignty:'Souveraineté',Knowledge:'Savoirs',Relationality:'Relationnalité',Expressiveness:'Expressivité'};
 for(const [k,v] of Object.entries(fixed))assert.strictEqual(t(k),v,k);

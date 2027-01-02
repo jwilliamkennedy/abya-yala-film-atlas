@@ -1,5 +1,5 @@
 /* The Index page (17 Dec 2026). Data: data/index-data.js (tools/pages/index-data.cjs), the Atlas's own films, filmmakers and land links.
-   Address: #films, #filmmakers or #languages; ?land= (an affiliation, as the Atlas's "View index" sends it), ?year= (a decade),
+   Address: #films or #filmmakers (Languages is its own page, languages.html; 1 Jan 2027); ?land= (an affiliation, as the Atlas's "View index" sends it), ?year= (a decade),
    ?language=, ?form=, ?theme=, ?length= (Short or Feature, as the Atlas sends it), ?maker= (films credited to them), ?view=images.
    27 Dec 2026: each part of a row goes where it says (title and still: the film; each filmmaker: their page; year: that decade;
    affiliation: that land); a count beside every filter choice; what is filtered in one line; films can be chosen, copied as an MLA
@@ -29,7 +29,7 @@ const state={tab:'films'};
 /* The page as its address says it: at the start, and after Back or Forward. */
 function readAddress(){
  const params=new URLSearchParams(location.search),h=location.hash.slice(1);
- Object.assign(state,{tab:['films','filmmakers','languages'].includes(h)?h:'films',view:params.get('view')==='images'?'images':'list',land:params.get('land')||'',maker:params.get('maker')||'',year:params.get('year')||'',
+ Object.assign(state,{tab:h==='filmmakers'?h:'films',view:params.get('view')==='images'?'images':'list',land:params.get('land')||'',maker:params.get('maker')||'',year:params.get('year')||'',
  language:params.get('language')||'',form:params.get('form')||'',theme:params.get('theme')||'',length:['Short','Feature'].includes(params.get('length'))?params.get('length'):'',watch:['yes','no'].includes(params.get('watch'))?params.get('watch'):'',
  q:params.get('q')||'',letter:/^[A-Z#]$/.test(params.get('letter')||'')?params.get('letter'):'',sort:/^-?(title|maker|nation|year|length|films)$/.test(params.get('sort')||'')?params.get('sort'):'title'});
 }
@@ -39,22 +39,22 @@ const decades=[...new Set(films.filter(f=>f.year).map(f=>Math.floor(f.year/10)*1
 const familyOf={};for(const [fam,ts] of Object.entries(I.families||{}))for(const t of ts)familyOf[t]=fam;
 
 app.innerHTML=`
-<div class="ix-top"><h1>${esc(T('Index'))}</h1>
+<div class="ix-top"><h1>${esc(T('Films'))}</h1>
  <button class="ix-filtertoggle" type="button" aria-expanded="false">${esc(T('Filters'))} <span aria-hidden="true">+</span></button>
- <nav class="ix-tabs" aria-label="${esc(T('Index'))}"><a href="#films">${esc(T('Films'))}</a><a href="#filmmakers">${esc(T('Filmmakers'))}</a><a href="#languages">${esc(T('Languages'))}</a><a href="themes.html">${esc(T('Themes'))}</a><a href="timeline.html">${esc(T('Timeline'))}</a></nav>
+ <nav class="ix-tabs" aria-label="${esc(T('Films'))}"><a href="#films">${esc(T('All films'))}</a><a href="#filmmakers">${esc(T('Filmmakers'))}</a><a href="languages.html">${esc(T('Languages'))}</a><a href="themes.html">${esc(T('Topics'))}</a><a href="timeline.html">${esc(T('Timeline'))}</a></nav>
  <div class="ix-views"><button type="button" data-view="list">${esc(T('List'))}</button><span aria-hidden="true">/</span><button type="button" data-view="images">${esc(T('Images'))}</button><button type="button" class="ix-choose" aria-pressed="false">${esc(T('Choose films'))}</button></div></div>
 <div class="ix-tools"><label class="ix-q"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(T('Type a title or a filmmaker'))}" aria-label="${esc(T('Type a title or a filmmaker'))}" value="${esc(state.q)}"></label><div class="ix-filters"></div></div>
 <div class="ix-line"><div class="ix-said"><span class="ix-chosen"></span><p class="ix-count" aria-live="polite" tabindex="-1"></p></div><p class="ix-aside"></p><nav class="ix-az" aria-label="A–Z"></nav></div>
-<div class="ix-pick-bar" role="region" aria-label="${esc(T('Films chosen'))}" hidden><p aria-live="polite"></p><button type="button" data-pick="mla">${esc(T('Copy as an MLA list'))}</button><button type="button" data-pick="connect">${esc(T('Send to Connect'))}</button><button type="button" data-pick="clear">${esc(T('Clear'))}</button><button type="button" data-pick="close" class="x" aria-label="${esc(T('Close'))}">×</button></div>
+<div class="ix-pick-bar" role="region" aria-label="${esc(T('Films chosen'))}" hidden><p aria-live="polite"></p><button type="button" data-pick="mla">${esc(T('Copy as an MLA list'))}</button><button type="button" data-pick="connect">${esc(T('Send to Playlist'))}</button><button type="button" data-pick="clear">${esc(T('Clear'))}</button><button type="button" data-pick="close" class="x" aria-label="${esc(T('Close'))}">×</button></div>
 <div class="ix-body"></div>`;
 const $=s=>app.querySelector(s);
 app.classList.add('ix');
 
 /* The menus are made once and kept, so the one in hand is never taken away; each draw changes only the counts. */
 const menus={};
-function select(key,label,options,groups){
+function select(key,label,all,options,groups){   // all: the first line, "All topics" (1 Jan 2027, after the POV film archive)
  const wrap=document.createElement('label'),el=document.createElement('select');wrap.className='ix-select';el.dataset.key=key;el.setAttribute('aria-label',T(label));
- el.add(new Option(T(label),''));
+ el.add(new Option(T(all),''));
  const put=(host,[value,name])=>{const o=new Option(name,value);o.dataset.name=name;host.append(o)};
  for(const o of options||[])put(el,o);
  for(const [g,list] of Object.entries(groups||{})){const box=document.createElement('optgroup');box.label=g;for(const o of list)put(box,o);el.append(box);}
@@ -62,22 +62,23 @@ function select(key,label,options,groups){
 }
 function makeFilters(){
  const langs=I.langs.map(([n,ind])=>[n,n,ind]).sort((a,b)=>sortKey(a[1])<sortKey(b[1])?-1:1);
- const themeGroups={};for(const t of I.themes){const g=familyOf[t]||T('Other');(themeGroups[g]=themeGroups[g]||[]).push([t,t]);}
- select('year','Year',decades.map(d=>[String(d),d+'s']));
- select('language','Language',null,{[T('Indigenous languages')]:langs.filter(l=>l[2]),[T('Other languages')]:langs.filter(l=>!l[2])});
- select('form','Form',I.forms.map(f=>[f,T(f)]));
- select('theme','Theme',null,themeGroups);
- select('watch','Watch',[['yes',T('Can be watched online')],['no',T('No link to watch')]]);
- $('.ix-filters').insertAdjacentHTML('beforeend',`<button class="ix-clear" type="button">${esc(T('Clear filters'))}</button>`);
+ const themeGroups=Object.fromEntries(Object.keys(I.families||{}).map(g=>[g,[]]));   // the families in their own order, Land first, as on Watch and Playlist
+ for(const t of I.themes){const g=familyOf[t]||T('Other');(themeGroups[g]=themeGroups[g]||[]).push([t,t]);}
+ select('year','Decade','All decades',decades.map(d=>[String(d),d+'s']));
+ select('language','Language','All languages',null,{[T('Indigenous languages')]:langs.filter(l=>l[2]),[T('Other languages')]:langs.filter(l=>!l[2])});
+ select('form','Genre','All genres',I.forms.map(f=>[f,T(f)]));
+ select('theme','Topic','All topics',null,themeGroups);
+ select('watch','Watch','Watch: all',[['yes',T('Can be watched online')],['no',T('No link to watch')]]);
+ $('.ix-filters').insertAdjacentHTML('beforebegin',`<button class="ix-clear" type="button">${esc(T('Clear filters'))}</button>`);   // at the end of the search's line
 }
 /* The number beside a choice: how many the list would hold with that choice and the other filters as they are. */
 function counts(){
- const q=words(),byMaker=state.tab==='filmmakers',plain=state.tab==='languages',tests=Object.entries(TESTS).filter(([k])=>state[k]);
+ const q=words(),byMaker=state.tab==='filmmakers',tests=Object.entries(TESTS).filter(([k])=>state[k]);
  const makerIn=byMaker&&makers.map(m=>ofLand(m)&&q.every(w=>m.find.includes(w))&&(!state.letter||letterOf(m.key)===state.letter));
  const tally={};for(const k in menus)tally[k]=new Map();
  const add=(map,v,f)=>{if(!byMaker){map.set(v,(map.get(v)||0)+1);return}let set=map.get(v);if(!set)map.set(v,set=new Set());for(const m of f.makers)if(makerIn[m])set.add(m);};
  for(const f of films){
-  if(!byMaker&&!plain&&!(q.every(w=>f.find.includes(w))&&(!state.letter||letterOf(f.key)===state.letter)))continue;
+  if(!byMaker&&!(q.every(w=>f.find.includes(w))&&(!state.letter||letterOf(f.key)===state.letter)))continue;
   let failed='',n=0;for(const [k,test] of tests)if(!test(f)){failed=k;if(++n>1)break;}
   if(n>1)continue;
   const free=k=>!n||failed===k;
@@ -89,7 +90,8 @@ function counts(){
  }
  for(const k in menus){
   for(const o of menus[k].options){if(!o.value)continue;const v=tally[k].get(o.value),n=v?(byMaker?v.size:v):0;
-   if(o._n!==n){o._n=n;o.textContent=o.dataset.name+' ('+fmt(n)+')';}
+   const said=state[k]===o.value?o.dataset.name:o.dataset.name+' ('+fmt(n)+')';   // the choice made is named alone: its count is the list's
+   if(o._said!==said){o._said=said;o.textContent=said;}
    o.disabled=!n&&state[k]!==o.value;}
   menus[k].value=state[k];menus[k].parentNode.classList.toggle('on',!!state[k]);
  }
@@ -114,12 +116,12 @@ const filmMatches=f=>{for(const k in TESTS)if(state[k]&&!TESTS[k](f))return fals
 function chosen(){
  const said={q:v=>'“'+v+'”',maker:v=>'Credited to '+(makers.find(m=>m.id===v)?.name||v),land:v=>landName[v]||v,theme:v=>v,language:v=>v,form:v=>v,length:v=>v,year:v=>v+'s',watch:v=>v==='yes'?'Can be watched online':'No link to watch',letter:v=>v};
  const own=k=>k==='land'?' class="ix-asis"':'';
- $('.ix-chosen').innerHTML=Object.keys(said).filter(k=>state[k]&&!(state.tab==='languages'&&(k==='q'||k==='letter')))
+ $('.ix-chosen').innerHTML=Object.keys(said).filter(k=>state[k])
   .map(k=>`<button type="button" data-clear="${k}"><span class="ix-vh">${esc(T('Remove'))}</span> <span${own(k)}>${esc(said[k](state[k]))}</span><b aria-hidden="true">×</b></button>`).join('');
 }
 /* Beside the count: when a filmmaker's whole name is typed, their own films among those found; and for a filter that not every film has a
    record for, how many have one (of two such filters, the one recorded for fewest). */
-const RECORDED={language:['Language',f=>f.langs.length],form:['Form',f=>f.form>=0],theme:['Theme',f=>f.themes.length],year:['Year',f=>f.year]};
+const RECORDED={language:['Language',f=>f.langs.length],form:['Genre',f=>f.form>=0],theme:['Topic',f=>f.themes.length],year:['Year',f=>f.year]};
 function aside(pool){
  const name=AtlasSearch.key(state.q),m=name&&!state.maker&&makers.find(m=>m.whole===name),n=m?pool.filter(f=>f.makers.includes(m.i)).length:0;
  const [least]=Object.keys(RECORDED).filter(k=>state[k]).map(k=>[films.filter(RECORDED[k][1]).length,RECORDED[k][0]]).sort((a,b)=>a[0]-b[0]);
@@ -128,7 +130,7 @@ function aside(pool){
 /* The film's own page where it has one, and otherwise the film on the Atlas. */
 const filmURL=f=>I.filmPages&&!unpaged.has(f.id)?'film/'+encodeURIComponent(f.id)+'.html':'./?'+new URLSearchParams(Object.assign({film:f.id},state.land?{land:state.land}:{}));
 /* The Index again with one more filter: a real address, so it opens in a new tab as well. */
-const here=(set,tab=state.tab)=>{const q=new URLSearchParams();for(const k of KEYS)if(state[k]&&k!=='letter')q.set(k,state[k]);for(const k in set)q.set(k,set[k]);return '?'+q+'#'+tab};
+const here=set=>{const q=new URLSearchParams();for(const k of KEYS)if(state[k]&&k!=='letter')q.set(k,state[k]);for(const k in set)q.set(k,set[k]);return '?'+q+'#'+state.tab};
 const narrow=(key,value,label,title,cls='')=>`<a${cls?` class="${cls}"`:''} href="${esc(here({[key]:value}))}" data-narrow="${key}" data-value="${esc(value)}"${title?` title="${esc(title)}"`:''}>${esc(label)}</a>`;
 /* A blank in the record. The atlas does not hold the reason, so none is given. */
 const blank=()=>`<span class="ix-blank">${esc(T('Not recorded'))}</span>`;
@@ -148,7 +150,7 @@ const people=f=>f.makers.map(m=>`<a class="ix-asis" href="maker/${esc(makers[m].
 const yearOf=f=>{if(!f.year)return '';const d=String(Math.floor(f.year/10)*10);return state.year===d?String(f.year):narrow('year',d,String(f.year),d+'s')};
 const tick=f=>choosing?`<label class="ix-tick"><input type="checkbox" data-tick="${esc(f.id)}"${picked.has(f.id)?' checked':''} aria-label="${esc(f.title)}" translate="no"></label>`:'';
 function filmRow(f,i){return `<div class="ix-row${picked.has(f.id)&&choosing?' picked':''}" role="row" aria-rowindex="${i+2}" data-i="${i}">${choosing?`<span class="ix-c" role="cell">${tick(f)}</span>`:''}<span class="ix-film" role="cell">${thumb(f)}${titleLink(f)}</span><span class="ix-m" role="cell">${people(f)||blank()}</span><span class="ix-n yr" role="cell">${yearOf(f)||blank()}</span><span class="ix-n len" role="cell">${mins(f)?mins(f)+' min':blank()}</span><span class="ix-go" aria-hidden="true">→</span></div>`}
-function filmCard(f,i){return `<div class="ix-card${picked.has(f.id)&&choosing?' picked':''}" role="listitem" data-i="${i}">${tick(f)}${thumb(f)}${titleLink(f)}<small class="ix-by">${[people(f),yearOf(f)].filter(Boolean).join(' · ')}</small></div>`}
+function filmCard(f,i){return `<div class="ix-card${picked.has(f.id)&&choosing?' picked':''}" role="listitem" data-i="${i}">${tick(f)}${thumb(f)}${titleLink(f)}${[[yearOf(f),mins(f)?mins(f)+' min':''].filter(Boolean).join(' · '),people(f)].filter(Boolean).map(line=>`<small class="ix-by">${line}</small>`).join('')}</div>`}
 /* The affiliation as recorded filters by its land. Where the atlas links several lands, each one named in the affiliation is pressed
    there, and those it knows by another name are given under it. */
 function nationCell(m){
@@ -186,7 +188,7 @@ function ordered(list){
 function heading(key,label){const k=state.sort.replace('-',''),on=k===key,down=on&&state.sort[0]==='-';
  return `<span role="columnheader" aria-sort="${on?(down?'descending':'ascending'):'none'}"${on?` class="on"`:''}><button type="button" data-sort="${key}" title="${esc(T(on&&!down?'Reverse the order':'Order by this column'))}">${esc(T(label))}<i aria-hidden="true">${on?(down?'↓':'↑'):''}</i></button></span>`}
 function letters(pool){
- const nav=$('.ix-az'),show=!state.q&&state.tab!=='languages'&&state.sort.replace('-','')===(state.tab==='films'?'title':'title');nav.hidden=!show;if(!show)return;
+ const nav=$('.ix-az'),show=!state.q&&state.sort.replace('-','')===(state.tab==='films'?'title':'title');nav.hidden=!show;if(!show)return;
  const have=new Set(pool.map(x=>letterOf(x.key)));
  nav.innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].map(l=>`<button type="button" data-letter="${l}" aria-pressed="${state.letter===l}"${have.has(l)?'':' disabled'}${l==='#'?` aria-label="${esc(T('Numbers and other scripts'))}"`:''}>${l}</button>`).join('');
 }
@@ -196,35 +198,23 @@ function draw(){
  for(const b of app.querySelectorAll('.ix-views [data-view]'))b.setAttribute('aria-pressed',b.dataset.view===state.view);
  $('.ix-views').hidden=state.tab!=='films';$('.ix-aside').textContent='';pickBar();
  const body=$('.ix-body'),q=words(),inLetter=x=>!state.letter||letterOf(x.key)===state.letter;
- $('.ix-q').hidden=state.tab==='languages';
  let pool=films.filter(filmMatches);
  if(state.tab==='films'){pool=pool.filter(f=>q.every(w=>f.find.includes(w)));letters(pool);pool=ordered(pool.filter(inLetter));}
  if(state.tab==='films'){
-  $('.ix-count').textContent=fmt(pool.length)+' '+(pool.length===1?T('film'):T('films'));shown=pool;aside(pool);
+  $('.ix-count').textContent=fmt(pool.length)+' '+(pool.length===1?'film':'films');shown=pool;aside(pool);   // said in English and put into the reader's language whole, so French writes 5 065 in every tab
   $('.ix-count').append(state.watch==='no'?Object.assign(document.createElement('small'),{textContent:T('The atlas has no link to watch these. Some may be shown by a festival, a library or their makers.')}):'');
   if(!pool.length){body.innerHTML=`<p class="ix-empty">${esc(T('No films match these filters.'))}</p>`;return;}
   if(state.view==='images'){body.innerHTML='<div class="ix-grid" role="list"></div>';chunked(pool,filmCard,body.firstChild);}
   else{body.innerHTML=`<div class="ix-table" role="table" aria-label="${esc(T('Films'))}" aria-rowcount="${pool.length+1}"><div class="ix-head" role="row" aria-rowindex="1">${choosing?`<span class="ix-c" role="columnheader"><label class="ix-tick"><input type="checkbox" data-tick-all aria-label="${esc(T('All of these films'))}"></label></span>`:''}${heading('title','Film')}${heading('maker','Filmmaker')}${heading('year','Year')}${heading('length','Length')}</div><div class="ix-list" role="rowgroup"></div></div>`;chunked(pool,filmRow,body.querySelector('.ix-list'));}
   markAll();
- }else if(state.tab==='filmmakers'){
+ }else{
   const counts=new Map();for(const f of pool)for(const m of f.makers)counts.set(m,(counts.get(m)||0)+1);
   let list=makers.filter(m=>counts.has(m.i)&&ofLand(m)&&q.every(w=>m.find.includes(w))).sort(byKey);for(const m of list)m.shown=counts.get(m.i);
   letters(list);list=ordered(list.filter(inLetter));
-  $('.ix-count').textContent=fmt(list.length)+' '+(list.length===1?T('filmmaker'):T('filmmakers'));
+  $('.ix-count').textContent=fmt(list.length)+' '+(list.length===1?'filmmaker':'filmmakers');
   if(!list.length){body.innerHTML=`<p class="ix-empty">${esc(T('No matches'))}</p>`;return;}
   body.innerHTML=`<div class="ix-table" role="table" aria-label="${esc(T('Filmmakers'))}" aria-rowcount="${list.length+1}"><div class="ix-head maker" role="row" aria-rowindex="1">${heading('title','Filmmaker')}${heading('nation','Affiliation')}${heading('films','Films')}</div><div class="ix-list" role="rowgroup"></div></div>`;
   chunked(list,(m,i)=>`<div class="ix-row maker" role="row" aria-rowindex="${i+2}" data-i="${i}"><span role="cell"><a class="ix-t ix-asis" href="maker/${esc(m.id)}.html">${esc(m.name)}</a></span><span class="ix-m" role="cell">${nationCell(m)}</span><span class="ix-n" role="cell">${counts.get(m.i)}</span><span class="ix-go" aria-hidden="true">→</span></div>`,body.querySelector('.ix-list'));
- }else{
-  $('.ix-az').hidden=true;
-  const counts=new Map();for(const f of pool)for(const l of f.langs)counts.set(l,(counts.get(l)||0)+1);
-  const rows=[...counts].map(([l,n])=>({name:I.langs[l][0],ind:I.langs[l][1],n})).sort((a,b)=>sortKey(a.name)<sortKey(b.name)?-1:1);
-  $('.ix-count').textContent=fmt(rows.length)+' '+(rows.length===1?T('language'):T('languages'));
-  const row=r=>`<div class="ix-row lang" role="row"><span role="cell"><a class="ix-t" href="${esc(here({language:r.name},'films'))}" data-narrow="language" data-value="${esc(r.name)}" data-tab="films">${esc(r.name)}</a></span><span class="ix-n" role="cell">${r.n}</span><span class="ix-go" aria-hidden="true">→</span></div>`;
-  const table=(name,list,head)=>list.length?`<div class="ix-table" role="table" aria-label="${esc(T(name))}">${head}${list.map(row).join('')}</div>`:'';
-  const head=`<div class="ix-head lang" role="row"><span role="columnheader">${esc(T('Language'))}</span><span role="columnheader">${esc(T('Films'))}</span></div>`;
-  const ind=rows.filter(r=>r.ind),other=rows.filter(r=>!r.ind);
-  body.innerHTML=(rows.length?table('Indigenous languages',ind,head)+(other.length?`<p class="ix-sub">${esc(T('Other languages'))}</p>`+table('Other languages',other,''):''):`<p class="ix-empty">${esc(T('No matches'))}</p>`)
-   +`<p class="ix-note">${esc(T('Languages are recorded only as a film’s credits or synopsis state them.'))} <a href="languages.html">${esc(T('Languages'))} →</a></p>`;
  }
 }
 /* The address follows what is shown. Pressing a year, a land, a language or a tab is a step that Back undoes; a menu, a letter or the
@@ -236,7 +226,7 @@ function write(push){
  if(push)keepPlace();
  if(push||!step)step=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  history[push?'pushState':'replaceState']({...(push?{}:history.state),ix:step},'',to);
- document.title=[T('Index'),state.land&&landName[state.land]].filter(Boolean).join(' · ')+' · Indigenous Cinema Atlas';
+ document.title=[T('Films'),state.land&&landName[state.land]].filter(Boolean).join(' · ')+' · Indigenous Cinema Atlas';
 }
 const memory={get:k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const under=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('scroll-padding-top'))||0;
@@ -263,7 +253,7 @@ let shown=[],lastTick='',shiftDown=false,note='',noteTimer=0;
 function pickBar(){
  const bar=$('.ix-pick-bar'),n=picked.size,open=choosing&&state.tab==='films';bar.hidden=!open;app.classList.toggle('choosing',open);
  $('.ix-choose').setAttribute('aria-pressed',choosing);
- const said=note||(n?fmt(n)+' '+T(n===1?'film chosen':'films chosen'):T('No films chosen')),p=bar.querySelector('p');if(p.textContent!==said)p.textContent=said;
+ const said=note||(n?fmt(n)+' '+(n===1?'film chosen':'films chosen'):T('No films chosen')),p=bar.querySelector('p');if(p.said!==said)p.textContent=p.said=said;
  for(const b of bar.querySelectorAll('[data-pick]:not(.x)'))b.disabled=!n;
 }
 function markAll(){const all=app.querySelector('[data-tick-all]');if(!all)return;const n=picked.size?shown.reduce((k,f)=>k+picked.has(f.id),0):0;all.checked=!!n&&n===shown.length;all.indeterminate=!!n&&n<shown.length;}
@@ -285,7 +275,7 @@ async function copyMLA(){
 }
 const MANY=200;
 function sendToConnect(){
- if(picked.size>MANY){say(T('Connect takes up to 200 films at a time.'));return}
+ if(picked.size>MANY){say(T('Playlist takes up to 200 films at a time.'));return}
  location.href='./?menu=collection&add='+[...picked].map(encodeURIComponent).join(',');
 }
 for(const kind of ['pointerdown','keydown'])app.addEventListener(kind,e=>{shiftDown=e.shiftKey},true);
@@ -303,7 +293,7 @@ app.addEventListener('change',e=>{const k=e.target.dataset.key;if(!k)return;stat
 app.addEventListener('click',e=>{
  const c=e.target.closest('[data-clear]');if(c){const all=[...app.querySelectorAll('[data-clear]')],at=all.indexOf(c);state[c.dataset.clear]='';if(c.dataset.clear==='q')$('.ix-q input').value='';write();draw();const left=app.querySelectorAll('[data-clear]');(left[Math.min(at,left.length-1)]||$('.ix-tabs [aria-current]')).focus();return;}
  if(e.target.closest('.ix-clear')){for(const k of KEYS)state[k]='';$('.ix-q input').value='';write();draw();$('.ix-tabs [aria-current]').focus();return;}   // the count says itself
- const go=e.target.closest('[data-narrow]');if(go){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();write();state[go.dataset.narrow]=go.dataset.value;state.letter='';if(go.dataset.tab){state.tab=go.dataset.tab;state.sort='title'}write(true);draw();$(`[data-clear="${go.dataset.narrow}"]`)?.focus({preventScroll:true});toTop();return;}
+ const go=e.target.closest('[data-narrow]');if(go){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();write();state[go.dataset.narrow]=go.dataset.value;state.letter='';write(true);draw();$(`[data-clear="${go.dataset.narrow}"]`)?.focus({preventScroll:true});toTop();return;}
  const so=e.target.closest('[data-sort]');if(so){const k=so.dataset.sort,now=state.sort;/* years, lengths and counts open on the newest, longest and most */state.sort=now===k?'-'+k:now==='-'+k?k:['year','length','films'].includes(k)?'-'+k:k;if(k!=='title')state.letter='';write();draw();toTop();$(`[data-sort="${k}"]`)?.focus({preventScroll:true});return;}
  const le=e.target.closest('[data-letter]');if(le){state.letter=state.letter===le.dataset.letter?'':le.dataset.letter;write();draw();$(`[data-letter="${le.dataset.letter}"]`)?.focus();return;}
  const v=e.target.closest('[data-view]');if(v){state.view=v.dataset.view;write();draw();toTop();return;}
@@ -314,7 +304,7 @@ app.addEventListener('click',e=>{
 });
 let typing=0;$('.ix-q input').addEventListener('input',e=>{state.q=e.target.value.trim();state.letter=state.maker='';clearTimeout(typing);typing=setTimeout(()=>{write();draw()},120)});
 /* "/" goes to the Index's own search here */
-document.addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox'||state.tab==='languages')return;e.preventDefault();e.stopImmediatePropagation();$('.ix-q input').focus()},true);
+document.addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox')return;e.preventDefault();e.stopImmediatePropagation();$('.ix-q input').focus()},true);
 /* Back and Forward, and an address changed by hand. */
 function arrive(){clearTimeout(typing);clearTimeout(resting);step=history.state?.ix||'';readAddress();$('.ix-q input').value=state.q;if(!step)write();draw();findPlace();}
 addEventListener('popstate',arrive);

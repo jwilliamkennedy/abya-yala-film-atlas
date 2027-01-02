@@ -41,7 +41,7 @@ async def main():
         print('credited', broad['count'], '/', broad['aside'], '/', both['chosen'].replace('\n', ' '), both['count'])
 
         # 2. How many films have what is filtered recorded: only then, the fewest of two, and in four languages
-        for query, said in (('?language=Cree', 'Language is recorded for'), ('?language=English&theme=Water', 'Language'), ('?form=Documentary', 'Form'), ('?theme=Water', 'Theme'), ('?year=1990', 'Year'), ('?watch=yes', '')):
+        for query, said in (('?language=Cree', 'Language is recorded for'), ('?language=English&theme=Water', 'Language'), ('?form=Documentary', 'Genre'), ('?theme=Water', 'Topic'), ('?year=1990', 'Year'), ('?watch=yes', '')):
             await g.goto(BASE + 'indexes.html' + query); await g.wait_for_selector('.ix-row'); got = (await see())['aside']
             assert got.startswith(said) and bool(got) == bool(said) and got.count('.') <= 1, (query, got); print(query, got)
         await g.close()

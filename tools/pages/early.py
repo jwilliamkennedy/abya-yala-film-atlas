@@ -36,8 +36,10 @@ def main():
             pg = c.new_page()
             pg.goto(urljoin(url, './') + f'?programme={week}', wait_until='domcontentloaded')
             pg.wait_for_function("document.documentElement.dataset.atlasHome==='ready'&&document.querySelector('#atlas-home').shadowRoot.querySelector('.picture img').getAttribute('src')", timeout=90000)
+            # the pages it is cited from come a moment later; with them here, the panel does not move when the home takes over
+            pg.wait_for_function("!document.querySelector('#atlas-home').shadowRoot.querySelector('.source').hidden", timeout=60000)
             got = pg.evaluate(TAKE)
-            assert got['week'] == week and got['title'] == got['shown'] and got['playing'].startswith('Paused · 1 '), got
+            assert got['week'] == week and got['title'] == got['shown'] and got['playing'].startswith('Play · 1 '), got
             made[week] = got
             pg.close()
         b.close()

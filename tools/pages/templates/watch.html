@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- YouTube requires the site origin as HTTP Referer for embedded playback (error 153). -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/atlas-route.js?v=5"></script><script>if(/[?&]row=back(&|$)/.test(location.search))document.documentElement.dataset.row='back'</script>
+<script src="assets/atlas-route.js?v=5"></script>
 <script src="assets/arrival.js?v=1" data-has="ATLAS_WATCH" data-drawn=":is(#browse,#az)>*" data-under=".w-head"></script>
 <title>Watch · Indigenous Cinema Atlas</title>
 <meta name="description" content="Films by Indigenous filmmakers on the atlas that you can watch in full: on this page when the host allows it, or at their source.">
@@ -60,7 +60,7 @@ h1{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);margin:0;letter-spacing:-.01
 #now .by{font-size:15px;color:var(--muted);margin:0}
 #now .by a{color:var(--ink)}#now-out{white-space:nowrap}
 .now-acts{display:flex;flex-wrap:wrap;gap:6px;flex:none}@media (max-width:560px){.now-acts{flex:1 1 100%;min-width:0}}
-.now-acts .btn{padding:0 13px;font-size:14.5px}
+.now-acts .btn{padding:0 13px;font-size:15px}
 .now-acts{position:relative}#share-note{position:absolute;right:0;top:calc(100% + 6px);font-size:14px;color:var(--muted);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#share-note.on{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;text-decoration:none}
 .btn:hover,.btn:focus-visible{border-color:var(--ink)}
@@ -74,29 +74,29 @@ a.btn{border-bottom:1px solid var(--line)}
 }
 #queue-h{font:500 14px/20px var(--sans);color:var(--muted);margin:0}
 /* each row is as tall as its whole credit; the script shows the rows that fit and they share the height, so the last one ends with the caption */
-#queue-list{position:absolute;inset:30px 0 0;display:grid;grid-auto-rows:minmax(min-content,auto);gap:12px;overflow:hidden;list-style:none;margin:0;padding:0}
+#queue-list{position:absolute;inset:30px 0 0;display:grid;grid-auto-rows:minmax(min-content,auto);gap:18px;overflow:hidden;list-style:none;margin:0;padding:0}
 #queue-list li{min-height:76px}
-.q-item{display:grid;grid-template-columns:clamp(96px,38%,124px) minmax(0,1fr);gap:12px;align-items:center;width:100%;height:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px}
+.q-item{display:grid;grid-template-columns:clamp(144px,46%,186px) minmax(0,1fr);gap:16px;align-items:start;width:100%;height:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px}
 .q-pic{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
 .q-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.q-pic img.on{opacity:1}
 .q-pic .tile{padding:0}
 .q-text{display:block;min-width:0}
-.q-text .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 17.5px/1.24 var(--serif);color:var(--ink)}
-.q-text .t small{font:14px var(--sans);color:var(--muted);margin-left:6px}
+.q-text .t{font:400 20px/1.24 var(--serif);color:var(--ink)}
+.q-text .t small{font:15px var(--sans);color:var(--muted);margin-left:6px}
 .q-text .by{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:0}.q-text .by a{padding:4px 0}
 .q-item:hover .t,.q-item:focus-visible .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .q-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* the bar: Browse | A–Z, search and themes; in A–Z also the order, Plays here and the letter strip */
-.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* the bar: Browse | A–Z, search, topics and genres; in A–Z also the order, Plays here and the letter strip */
+.tools{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .tools-row #q{margin:0!important}.tools-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px var(--pad)}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--wash)}
-.seg button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:clamp(14px,1.18vw,15px);cursor:pointer}
+.seg button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.12)}
 #q{flex:1 1 220px;min-width:0;height:38px;font:inherit;font-size:15px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .tools select{font:inherit;font-size:14px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
 .check{font-size:15px;min-height:44px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
-.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.count{font-size:15px;color:var(--muted);white-space:nowrap}
 #pick:empty{display:none}
 .tools[data-view=browse] #sort,.tools[data-view=browse] .check,.tools[data-view=browse] .count,.jump:empty{display:none}
 .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;border:0;cursor:pointer}
@@ -115,14 +115,14 @@ a.btn{border-bottom:1px solid var(--line)}
 .shelf{padding:14px 0 0;scroll-margin-top:calc(var(--stick,110px) + 8px)}
 .shelf-head{display:flex;align-items:baseline;gap:12px;padding:0 var(--pad);margin:0 0 2px}
 .shelf h2{font:400 22px/1.2 var(--serif);margin:0}
-.shelf-head .n{font-size:14px;color:var(--muted)}
-.shelf-head .all{margin-left:auto;font-size:14.5px;color:var(--muted);border:0;background:none;cursor:pointer;padding:4px 0}
+.shelf-head .n{font-size:15px;color:var(--muted)}
+.shelf-head .all{margin-left:auto;font-size:15px;color:var(--muted);border:0;background:none;cursor:pointer;padding:4px 0}
 .shelf-head .all:hover{color:var(--ink)}
 /* countries: one row of names in place of a shelf each */
 .places{padding:26px var(--pad) 0}.places h2{font:400 clamp(21px,1.72vw,22px)/1.2 var(--serif);margin:0 0 12px}
 .places ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .places button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
-.places button:hover,.places button:focus-visible{border-color:var(--ink)}.places small{font-size:14px;color:var(--muted)}
+.places button:hover,.places button:focus-visible{border-color:var(--ink)}.places small{font-size:15px;color:var(--muted)}
 .track-wrap{position:relative}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:var(--tile);gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
  scroll-padding:0 var(--pad);padding:4px var(--pad) 12px;scrollbar-width:none;list-style:none;margin:0}
@@ -138,8 +138,8 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 /* a film card */
 .card{position:relative}
 .card .pic{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--wash);border:0;padding:0;cursor:pointer;
- box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);transition:transform .18s ease,box-shadow .18s ease}
-.card .pic:hover,.card .pic:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);transition:box-shadow .18s ease}
+.card .pic:hover,.card .pic:focus-visible{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
 .card .pic:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .card img.on{opacity:1}
@@ -148,20 +148,20 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 .tile svg{display:none}
 .tile i{position:relative;font:normal 500 14px/1.35 var(--sans);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .badge{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 8px;border-radius:999px;
- background:rgba(13,16,19,.72);color:#fff;font:500 13px/1 var(--sans);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
-.card .pic:hover .badge,.card .pic:focus-visible .badge,.card.now .badge{opacity:1;transform:none}
+ background:rgba(13,16,19,.72);color:#fff;font:500 14px/1 var(--sans);opacity:0;transition:opacity .15s}
+.card .pic:hover .badge,.card .pic:focus-visible .badge,.card.now .badge{opacity:1}
 .card.now .pic{box-shadow:0 0 0 2px var(--gold)}
 .card .save{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(13,16,19,.62);color:#fff;font-size:15px;line-height:28px;
  text-align:center;cursor:pointer;opacity:0;transition:opacity .15s;z-index:1;padding:0}
 .card:hover .save,.card .save:focus-visible,.card .save[aria-pressed=true]{opacity:1}
 .card .save[aria-pressed=true]{background:var(--gold);color:#14181c}
-@media (hover:none){.card .save{opacity:.9}.card .badge{opacity:1;transform:none}}
+@media (hover:none){.card .save{opacity:.9}.card .badge{opacity:1}}
 .card .meta{padding:8px 2px 0}
-.card .t{font:400 18px/1.26 var(--serif);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .t small{font:14px var(--sans);color:var(--muted);margin-left:6px}
+.card .t{font:400 20px/1.26 var(--serif);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .t small{font:15px var(--sans);color:var(--muted);margin-left:6px}
 /* accents on capitals stay whole, and the year goes to the next line when a long word leaves it no room */
 :is(.q-text,.card) .t{padding-top:2px;margin-top:-2px;overflow-wrap:break-word}:is(.q-text,.card) .t small::before{content:"\200B"}
-.card .by{font-size:14px;color:var(--muted);margin:1px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .by{font-size:15px;color:var(--muted);margin:1px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #az .card .by{display:block}.card .by a{color:var(--muted);border:0}.card .by a:hover{color:var(--ink)}
 .more-tile{height:100%;min-height:130px;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px dashed var(--line);border-radius:6px;
  background:none;color:var(--muted);font-size:15px;cursor:pointer;width:100%}
@@ -171,32 +171,32 @@ main.w{--serif:'Atlas Serif','Atlas Serif Marks',Georgia,serif}
 #az{padding:0 var(--pad)}
 .az-sec{padding-top:22px;scroll-margin-top:calc(var(--stick,110px) + 8px)}
 .az-sec h2{display:flex;align-items:baseline;gap:10px;font:400 26px/1 var(--serif);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.az-sec h2 small{font:13px var(--sans);color:var(--muted)}
+.az-sec h2 small{font:15px var(--sans);color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile),1fr));gap:20px var(--gap);list-style:none;margin:0;padding:0}
 .empty{color:var(--muted);font-size:16px;padding:40px var(--pad)}#az>.empty{padding-left:0;padding-right:0}
 .credit{color:var(--muted);font-size:14px;margin:40px 0 0;padding:0 var(--pad)}
 
-@media (max-width:760px){:root{--tile:168px;--gap:10px;--pad:18px}.card .t{font-size:16px;padding-bottom:1px;margin-bottom:-1px}.shelf h2{font-size:19px}.tools select{flex:1 1 40%}.tools-row #q{flex:1 1 55%}
+@media (max-width:760px){:root{--tile:168px;--gap:10px;--pad:18px}.card .t{font-size:18px;padding-bottom:1px;margin-bottom:-1px}.shelf h2{font-size:19px}.tools select{flex:1 1 40%}.tools-row #q{flex:1 1 55%}
  .tools{top:var(--tools-top,0px)}}
 html[data-reading-theme="night"] .card .pic{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 html[data-reading-theme="night"] main.w .card,html[data-reading-theme="night"] main.w .track>li,html[data-reading-theme="night"] main.w .shelf-head .all,html[data-reading-theme="night"] main.w .q-item{background:transparent!important;border:0!important;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.card .pic,.card img,.q-pic img,.nudge,.card .badge{transition:none}}
 .now-external{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:24px;color:#eef0ec}.now-external[hidden],#now-frame[hidden]{display:none!important}.now-external strong{font:400 clamp(20px,3vw,32px)/1.25 var(--serif)}.now-external p{max-width:38ch;margin:0;line-height:1.45;color:#d3d9da}.now-external .btn{background:#eef0ec;color:#192327;text-decoration:none}.frame.external-only{width:100%;min-width:0;max-width:100%;min-height:210px;aspect-ratio:16/7}@media (max-width:600px){.frame.external-only{aspect-ratio:auto;height:auto}.frame.external-only .now-external{position:relative;min-height:210px;box-sizing:border-box}}.now-services{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#watch-return-globe{white-space:nowrap}
-/* 27 Dec 2026: every name leads somewhere, a list of films back to back, the way back to a film's minute, the back row. */
+/* 27 Dec 2026: every name leads somewhere, a list of films back to back, the way back to a film's minute. */
 #now{scroll-margin-top:calc(var(--mast-size,64px) + 4px)}
 #now-title a{border:0!important}#now-title a:hover,#now-title a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-#now-title .yr{font-size:.72em;color:var(--muted)!important;white-space:nowrap}
+#now-title .yr{font-size:20px;color:var(--muted)!important;white-space:nowrap}
 #now-by{flex:0 1 auto}#now .now-row{gap:0 26px;justify-content:flex-start}#now-in:empty{display:none}#now .by b{font-weight:400;margin-right:4px}#now-ways i{font-style:normal}
 #now .by{line-height:1.7}#now-in .set{display:inline-block;margin-right:22px}#now-ways a{white-space:nowrap;border:0;color:var(--ink)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}#now-ways a:hover{text-decoration-color:currentColor}
 .again{min-height:28px;padding:0 2px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 #now-from .again{margin-left:10px}
 #now .now-acts{flex-wrap:wrap}#now .btn[hidden]{display:none!important}#share-note{right:auto;left:0}
 .steps{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:2px}.steps[hidden],.steps button[hidden]{display:none}
-.steps button{display:flex;gap:9px;align-items:baseline;min-width:0;min-height:36px;padding:6px 0;border:0;background:none;color:var(--ink);font:400 15.5px/1.4 var(--sans);cursor:pointer}
+.steps button{display:flex;gap:9px;align-items:baseline;min-width:0;min-height:36px;padding:6px 0;border:0;background:none;color:var(--ink);font:400 15px/1.4 var(--sans);cursor:pointer}
 .steps .to{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.steps button:hover .to,.steps button:focus-visible .to{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#trail-fwd{margin-left:auto}
 #list-note{margin:14px var(--pad) 0;font-size:16px;color:var(--ink)}#list-note[hidden]{display:none}
 /* the list beside the player */
-.q-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;min-height:22px}.q-head #queue-h:focus{outline:0}#list-n{font-size:14px;color:var(--muted)}.q-head .again{margin-left:auto;font-size:14.5px}#list-n[hidden],#list-leave[hidden]{display:none}
+.q-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;min-height:22px}.q-head #queue-h:focus{outline:0}#list-n{font-size:15px;color:var(--muted)}.q-head .again{margin-left:auto;font-size:15px}#list-n[hidden],#list-leave[hidden]{display:none}
 .q-item{cursor:default}.q-item[hidden]{display:none}button.q-pic{padding:0;border:0;cursor:pointer}.q-text p{margin:0}.q-text .t a,.card .t a{color:inherit!important;border:0!important}
 .q-text .t a:hover,.q-text .t a:focus-visible,.card .t a:hover,.card .t a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .q-item:hover .t{text-decoration:none}.q-text .by a{color:inherit!important;border:0!important}.q-text .by a:hover,.q-text .by a:focus-visible{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
@@ -214,20 +214,8 @@ html main.w .card.now .pic,html[data-reading-theme="night"] main.w .card.now .pi
 :root{--chosen:#ad884e}html[data-reading-theme="night"]{--chosen:#e9b949}
 html[data-reading-theme="night"] main.w :is(.steps button,.again,button.q-pic,.now-acts .btn){background:transparent!important;border:0!important;box-shadow:none;text-decoration-color:currentColor}
 #now-external .btn{border-radius:0!important}
-/* the back row: dark in either theme */
-#row-leave{display:none}
-html[data-row=back]{overflow:hidden;background:#070a12}html[data-row=back] body{padding:0!important;overflow:hidden;background:#070a12!important}
-html[data-row=back] :is(#atlas-rail,body>header,.page-foot,.w-head,#list-note,.tools,#browse,#az,#queue,.ribbon,#now-in,#now-ways,#now-from,.now-acts,.steps,.fact,.yr){display:none!important}
-html[data-row=back] main.w{padding:0;margin:0}
-html[data-row=back] #now{--ink:#f2e8cf;--muted:#c9c2b0;position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:16px;background:#070a12;color:var(--ink)}
-html[data-row=back] #now .frame{flex:none;width:min(100%,calc((100vh - 170px)*16/9));width:min(100%,calc((100dvh - 170px)*16/9));aspect-ratio:16/9;min-height:0;background:#000}
-html[data-row=back] #now .now-cap{width:min(100%,calc((100vh - 170px)*16/9));width:min(100%,calc((100dvh - 170px)*16/9));flex:none;gap:2px;padding-right:80px;box-sizing:border-box}
-html[data-row=back] #now :is(#now-title,#now-title a,.by a){color:#f2e8cf!important}html[data-row=back] #now .by{color:#c9c2b0}
-html[data-row=back] #row-leave{display:block;position:fixed;right:16px;bottom:14px;min-height:40px;padding:0 6px;border:0;background:none;color:#a9a493;font:400 15px var(--sans);cursor:pointer}
-html[data-row=back] #row-leave:is(:hover,:focus-visible){color:#f2e8cf;text-decoration:underline;text-underline-offset:4px}
-#now-scr{display:none!important} /* the ribbon on the player saves the film; one Save for a film (28 Dec 2026) */
 /* Search and the menus: a line of type on one rule, as everywhere on the Atlas; in focus the rule is heavier (30 Dec 2026). */
-html[data-masthead] main .tools :is(#q,select){height:44px;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background-color:transparent!important;padding:0!important;font-size:clamp(16px,1.33vw,17px);line-height:1.3;box-shadow:none;color:var(--ink)}
+html[data-masthead] main .tools :is(#q,select){height:44px;border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background-color:transparent!important;padding:0!important;font-size:18px;line-height:1.3;box-shadow:none;color:var(--ink)}
 html[data-masthead] main .tools select{appearance:none;-webkit-appearance:none;padding-right:24px!important;text-overflow:ellipsis;min-width:0;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%231c2940' stroke-width='1.5'/%3E%3C/svg%3E") right 1px center/12px 8px no-repeat}
 html[data-masthead][data-reading-theme=night] main .tools select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.2 5 5 5-5' fill='none' stroke='%23f2e8cf' stroke-width='1.5'/%3E%3C/svg%3E")}
 html[data-masthead][data-reading-theme=night] main .tools select option{background:#16223d;color:#f2e8cf}
@@ -236,9 +224,35 @@ html[data-masthead] main .tools :is(#q,select):focus-visible{outline:0!important
 #now .q-text .by{line-height:1.35}
 #q:placeholder-shown{text-overflow:ellipsis}#q:placeholder-shown::-webkit-search-cancel-button{display:none}
 /* on a phone Browse, A–Z and the search stand on one line */
-@media (max-width:760px){.tools-row{column-gap:16px}.tools-row .seg{margin-right:0}}
+@media (max-width:760px){.tools-row{column-gap:16px}.tools-row .seg{margin-right:0}html[data-masthead] body>main .tools-row .seg{gap:15px}}   /* Browse and A–Z at 15px: the search keeps the width its words need */
+/* topics and genres: two menus in the room the one had; at a phone's width the menus and the search are 16px and the year of the film playing 16px */
+@media (min-width:761px){.tools-row #theme{flex:0 1 250px;width:250px}.tools-row #genre{flex:0 1 170px;width:170px}.tools-row #q{max-width:none!important}}
+@media (max-width:900px){html[data-masthead] main .tools :is(#q,select){font-size:16px}#now-title .yr{font-size:16px}}
 #now-by .credit-role{white-space:nowrap}
 .card .by{padding:3px 0;margin:-2px 0 -3px}.card .by a{padding:5px 0}   /* room for a finger, in the same place */
+/* Under the player (1 Jan 2027), four lines with even steps and one left edge: the title and its year; the credit, minutes, genre and where it plays;
+   the topics, with Play another at the right end; Save, On the globe and Share, with Full screen at the right end. The two words that act on the player
+   stand one under the other on the player's right edge, each on the first line of its row however far the words at its left wrap. A film with no topics
+   has Play another at the end of the credit's line. Every word is 15px on a line of 25.5px; what is pressed reaches 36px (44px on a phone) without moving a line. */
+#now .now-cap{gap:10px}#now-title{margin:0 0 4px;font-size:24px}
+/* One size for each kind of thing, as on the other pages (1 Jan 2027): section heading 24 (22 on a phone), text 18, the rest 15. */
+main :is(.shelf,.places,.az-sec) h2{font-size:24px}main .lede{font-size:18px}main .q-text .by{font-size:15px}main #queue:not([data-list]) #queue-h{font-size:18px}.card .t small{white-space:nowrap}
+@media(max-width:900px){#now-title,main :is(.shelf,.places,.az-sec) h2{font-size:22px}}
+.now-line{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:26px;align-items:start}.now-line[hidden]{display:none}
+#now .now-row{align-items:baseline}
+html[data-masthead] body>main #now :is(.now-acts .btn,#next){min-height:0;padding:5px 0!important;margin-top:-5px;margin-bottom:-5px;font:400 15px/1.7 var(--sans);white-space:nowrap}
+#next{text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}#next:is(:hover,:focus-visible){text-decoration-color:currentColor}
+#now .now-acts{align-items:flex-start}#now-full{margin-left:auto}
+@media (max-width:760px){#now .now-acts{margin-top:8px;row-gap:18px}html[data-masthead] body>main #now :is(.now-acts .btn,#next){padding:9px 0!important;margin-top:-9px;margin-bottom:-9px}}
+/* Full screen: the page's own frame fills the screen, whatever plays in it; the film is black-edged where its shape differs */
+.frame:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:#000}.frame:fullscreen .ribbon{display:none}
+/* on a phone a card's title and credit keep the line they had at the smaller size, so three shelves still stand on the first screen */
+@media (max-width:760px){.card .t{line-height:1.2}.card .by{line-height:1.6}}
+/* wider than a phone, a row is as wide as the page's text: it starts and is cut on the margins, where See all ends; the arrows stand in the margins.
+   The marks of the film playing and of the keyboard are drawn inside the still, so the cut never takes a side of them. */
+@media (min-width:761px){.track-wrap{margin:0 var(--pad)}.track{padding:4px 0 12px;scroll-padding:0}
+ .nudge{width:var(--pad);padding:0}.nudge.l{left:auto;right:100%;background:none}.nudge.r{right:auto;left:100%;background:none}
+ html main.w .track .card.now .pic{box-shadow:none!important;outline:2px solid var(--chosen);outline-offset:-2px}.track :is(.pic,.more-tile):focus-visible{outline-offset:-2px}}
 </style><script defer src="assets/counter.js"></script>
 <style id="site-nav-css">
 /* the header sits exactly where the map's does: brand at left, the menu right after it, same sizes */
@@ -266,21 +280,23 @@ main a[href^="http"]{color:var(--accent,var(--gold))}
 <link rel="stylesheet" href="assets/site-menu.css?v=15"><script defer src="assets/site-menu.js?v=3"></script><script defer src="i18n-20261107.js?v=8"></script>
 </head><body>
 <header><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="7"/><path class="meridian" d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="#5f8199" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="60" r="7" fill="currentColor"/></svg><span>Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a>
-<nav class="primary" aria-label="Explore the atlas"><a href="about.html">About</a><a href="./#view=filmmakers">Filmmakers</a><a href="./#view=films">Films</a><a href="./#view=land">Land</a><a href="./?constellate=1">Constellate</a><a href="watch.html" aria-current="page">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Screening list</a><span class="more-sep"></span><a href="data.html">Data, Reuse, and CARE</a><a href="corrections.html">Suggest a correction</a></div></details></nav></header>
+<nav class="primary" aria-label="Explore the atlas"><a href="about.html">About</a><a href="./#view=filmmakers">Filmmakers</a><a href="./#view=films">Films</a><a href="./#view=land">Land</a><a href="./?constellate=1">Constellate</a><a href="watch.html" aria-current="page">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Topics</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Screening list</a><span class="more-sep"></span><a href="data.html">Data, Reuse, and CARE</a><a href="corrections.html">Suggest a correction</a></div></details></nav></header>
 <main class="w">
 <div class="w-head"><h1>Watch</h1><a class="btn" id="watch-return-globe" href="./">← Return to globe</a><p class="lede">Find more through Indigenous film and media networks <a href="resources.html#platforms" aria-label="Indigenous film and media networks: here">here</a>.</p></div>
 <p id="list-note" role="status" hidden></p>
 <section id="now" aria-label="Player"><div class="frame"><iframe id="now-frame" title="Player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><div id="now-external" class="now-external" hidden><strong id="now-external-title" translate="no"></strong><p>This film does not play on this page. Watch it at its source.</p><a id="now-external-link" class="btn" target="_blank" rel="noopener noreferrer">Watch at source</a></div><button type="button" class="ribbon" id="now-ribbon" aria-pressed="false" title="Save" aria-label="Save"><svg viewBox="0 0 44 52" aria-hidden="true"><path class="rb-flag" d="M6 0h32v48L22 38 6 48z"/><path class="rb-plus" d="M22 11v14M15 18h14"/><path class="rb-tick" d="M15 18.5l5 5 9-10"/></svg></button></div>
 <div class="now-cap"><h2 id="now-title">&nbsp;</h2>
-<div class="now-row"><p class="by" id="now-by"></p><p class="by" id="now-ways"></p></div><p class="by" id="now-in"></p>
+<div class="now-line"><div class="now-row"><p class="by" id="now-by"></p><p class="by" id="now-ways"></p></div><button type="button" class="again" id="next">Play another</button></div>
+<div class="now-line" hidden><p class="by" id="now-in"></p></div>
 <p class="by" id="now-from" hidden>Where you left off, <span id="now-at"></span> <button type="button" class="again" id="now-again">Start again</button></p>
-<div class="now-acts"><button type="button" class="btn" id="next">Play another</button><a class="btn" id="now-map" href="./">On the globe</a><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">Save</button><button type="button" class="btn" id="now-share" title="Share this film">Share</button><button type="button" class="btn" id="row-on">Back row</button></div>
+<div class="now-acts"><button type="button" class="btn" id="now-scr" data-screen data-fid="" data-rid="" data-title="" data-year="" data-maker="" data-page="" data-watch="">Save</button><a class="btn" id="now-map" href="./">On the globe</a><button type="button" class="btn" id="now-share" title="Share this film">Share</button><button type="button" class="btn" id="now-full" hidden>Full screen</button></div>
 <div class="steps" id="steps" hidden><button type="button" id="trail-back" hidden><span aria-hidden="true">←</span><span class="to" translate="no"></span></button><button type="button" id="trail-fwd" hidden><span class="to" translate="no"></span><span aria-hidden="true">→</span></button></div></div>
-<aside id="queue" aria-labelledby="queue-h"><div class="q-head"><h2 id="queue-h" tabindex="-1">Related films</h2><span id="list-n" hidden></span><button type="button" class="again" id="list-leave" hidden>Leave the list</button></div><ol id="queue-list"></ol></aside><button type="button" id="row-leave">Leave</button></section>
+<aside id="queue" aria-labelledby="queue-h"><div class="q-head"><h2 id="queue-h" tabindex="-1">Related films</h2><span id="list-n" hidden></span><button type="button" class="again" id="list-leave" hidden>Leave the list</button></div><ol id="queue-list"></ol></aside></section>
 <div class="tools" id="tools"><div class="tools-row">
 <div class="seg" role="group" aria-label="View"><button type="button" id="v-browse" aria-pressed="true">Browse</button><button type="button" id="v-az" aria-pressed="false">A–Z</button></div>
 <input id="q" type="search" placeholder="Search films, filmmakers, peoples" aria-label="Search films">
-<select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+<select id="theme" aria-label="Topic"><option value="">All topics</option></select>
+<select id="genre" aria-label="Genre"><option value="">All genres</option></select>
 <select id="sort" aria-label="Order"><option value="title">Title A–Z</option><option value="maker">Filmmaker A–Z</option><option value="new">Newest first</option></select>
 <label class="check"><input id="here" type="checkbox"> Plays here</label><span id="pick"></span><span class="count" id="count" aria-live="polite"></span></div>
 <nav class="jump" id="jump" aria-label="Jump to"></nav></div>

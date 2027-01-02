@@ -50,3 +50,13 @@ def names_html(names, link=None):
 
 def film_total(records):
     return len(group_credits([(f, r) for r in records if not is_collab(r) for f in r['films']]))
+
+def on_watch(beta):
+    """The ids of the films the Watch page holds (beta/watch-data.js, written by tools/atlas/build.py before the pages are built).
+    A film's own page and a filmmaker's list send the reader to Watch for these (John, 1 Jan 2027), and outside only after that."""
+    import json, os
+    try:
+        w = open(os.path.join(beta, 'watch-data.js'), encoding='utf-8').read()
+        return {f['fid'] for f in json.loads(w[w.index('window.ATLAS_WATCH=') + len('window.ATLAS_WATCH='):].rstrip().rstrip(';'))['films']}
+    except (OSError, ValueError, KeyError):
+        return set()

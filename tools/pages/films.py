@@ -9,6 +9,7 @@ from titles import split_title
 from schema import search_key as key   # works.py puts tools/atlas on the path
 
 data = json.load(open(sys.argv[1], encoding='utf-8')); out = sys.argv[2]; BASE = sys.argv[3].rstrip('/')
+ON_WATCH = works.on_watch(out)
 esc = lambda s: html.escape(str(s or ''), quote=True)
 SITE = 'Indigenous Cinema Atlas: Abya Yala and Turtle Island'
 COLLAB = 'Collaborator (Non-Indigenous)'
@@ -109,7 +110,7 @@ def make(x):
     globe = next((f['id'] for f, r in g['credits'] if r['lands']), '')
     lang = lambda l: f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' if slug(l) in languages_made else esc(l)
     none = '<span class="none">Not recorded</span>'
-    facts = [('Year', f'{x.year}' if x.year else none), ('Length', esc(length) if length else none)] + ([('Form', esc(form))] if form else []) \
+    facts = [('Year', f'{x.year}' if x.year else none), ('Length', esc(length) if length else none)] + ([('Genre', esc(form))] if form else []) \
         + [('Language' if len(langs) == 1 else 'Languages', ', '.join(map(lang, langs)) or none)]
     corrections = lambda about, kind='': (f'../corrections.html?about={quote(about)}&film={x.id}&maker={quote(people[0]["id"])}' + (f'&kind={quote(kind)}' if kind else '') + f'&page={quote(url, safe="")}')
     if image:
@@ -118,9 +119,12 @@ def make(x):
         still = (f'<figure>{pic}' + (f'<figcaption><a href="{esc(page_of_image)}" target="_blank" rel="noopener">Image · {esc(host(page_of_image))} ↗</a></figcaption>' if page_of_image else '') + '</figure>')
     else: still = ''
     size = len(x.main); cls = ' class="xl"' if size > 110 else ' class="l"' if size > 48 else ' class="m"' if size > 24 else ''
-    acts = [f'<a class="primary" href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>' for w in watch]
+    # A film that is on the Watch page is watched there first; its outside pages follow, named by their site alone (1 Jan 2027).
+    here = next((i for i in g['ids'] if i in ON_WATCH), '')
+    acts = ([f'<a class="primary" href="../watch.html#{here}">Watch</a>'] + [f'<a href="{esc(w)}" target="_blank" rel="noopener">{esc(host(w))} ↗</a>' for w in watch] if here
+            else [f'<a class="primary" href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>' for w in watch])
     if globe: acts.append(f'<a href="../?film={globe}&amp;open=film">On the globe</a>')
-    acts.append(f'<a href="../?menu=collection&amp;add={globe or x.id}">Add to Connect</a>')
+    acts.append(f'<a href="../?menu=collection&amp;add={globe or x.id}">Add to Playlist</a>')
     also = f' data-also="{" ".join(g["ids"][1:])}"' if g['ids'][1:] else ''   # saved elsewhere under its other id, it is saved here
     acts.append(f'<button type="button" class="scr" data-screen data-fid="{x.id}"{also} data-rid="{esc(people[0]["id"])}" data-title="{esc(x.title)}" data-year="{x.year or ""}" data-maker="{esc(", ".join(r["name"] for r in people))}" data-page="{x.id}.html" data-watch="{esc(watch[0] if watch else "")}">Save</button>')
     body = [f'<p class="crumb"><a href="../indexes.html#films">Films A–Z</a></p><article class="film{"" if image else " bare"}">{still}<h1{cls} translate="no">{title_html(x)}</h1><div class="told">'
@@ -149,14 +153,14 @@ def make(x):
             body.append('<p class="all">' + ' '.join(f'<a href="../maker/{esc(r["id"])}.html">All {len(by_person[r["id"]]):,} films by {esc(r["name"])}</a>' for r in many) + '</p>')
         body.append('</section>')
     used = {}
-    for what, u in [('credit', f['source']) for f, _ in g['credits']] + [('themes', themes_from)] + [('languages', f.get('languageSource') if langs else '') for f, _ in g['credits']] + [('image', page_of_image)]:
+    for what, u in [('credit', f['source']) for f, _ in g['credits']] + [('topics', themes_from)] + [('languages', f.get('languageSource') if langs else '') for f, _ in g['credits']] + [('image', page_of_image)]:
         if u and re.match(r'https?://', u): used.setdefault(u, dict())[what] = 1
     if used:
         body.append('<h2>Sources</h2><ul class="src">' + ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(host(u))} ↗</a> · {esc(", ".join(w))}</li>' for u, w in used.items()) + '</ul>')
     body.append(f'<h2 id="cite">Cite this page</h2><div class="cite"><p id="mla-{x.id}" translate="no">“<i>{esc(x.title)}</i>{"" if re.search(r"[?!.…]$", x.title) else "."}” <i>{SITE}</i>, created by John Kennedy Godoy, University of Colorado Boulder, 2026, '
                 f'<span data-url>{esc(re.sub("^https?://", "", url))}</span>.<span data-accessed></span></p><button type="button" data-cite-page>Copy</button></div>'
                 f'<p class="note" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="{esc(corrections(x.title + " — " + names(people, 3)))}">Request a correction or withdrawal</a>'
-                + (f'<a href="{esc(corrections(x.title + ": themes", "film’s details"))}">Question a theme</a>' if themes else '') + f'</p><script defer src="../assets/screening.js"></script>')
+                + (f'<a href="{esc(corrections(x.title + ": topics", "film’s details"))}">Question a topic</a>' if themes else '') + f'</p><script defer src="../assets/screening.js"></script>')
     # what a shared link shows
     head = f'{x.title}{f" ({x.year})" if x.year else ""} · Indigenous Cinema Atlas'
     lead = 'With' if all(re.match(r'(other role|crew)\b', f['credit'] or '', re.I) for f, _ in g['credits']) else 'By'   # a producer alone did not make the film "by" themself

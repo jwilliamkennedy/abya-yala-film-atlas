@@ -8,8 +8,8 @@ and for the rail to draw on. The current page is marked. Safe to run again.
 usage: python3 tools/pages/nav.py beta"""
 import sys, re, pathlib
 
-TOP = [('About', 'about.html'), ('Atlas', './'), ('Index', 'indexes.html'), ('Watch', 'watch.html')]
-MORE = [[('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')],
+TOP = [('About', 'about.html'), ('Atlas', './'), ('Films', 'indexes.html'), ('Watch', 'watch.html')]
+MORE = [[('Languages', 'languages.html'), ('Topics', 'themes.html'), ('Timeline', 'timeline.html')],
         [('Saved', 'screening.html')],
         [('Suggest a correction', 'corrections.html')]]   # Data and CARE, and Resources, are tabs at the top of About
 # the atlas mark (lens and meridian, 2026-11-15), drawn in the page's ink (the same icon on every page, in light and night themes)
@@ -58,19 +58,20 @@ def fonts(rel):
     return ''.join(_font(f) for f in FONTS_BAR + FONTS_PAGE.get(key, ()))
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>'
-BAR_ITEMS = [('map', 'Atlas', './'), ('index', 'Index', 'indexes.html'), ('watch', 'Watch', 'watch.html'), ('connect', 'Connect', '?menu=collection'), ('about', 'About', 'about.html')]
+BAR_ITEMS = [('map', 'Atlas', './'), ('index', 'Films', 'indexes.html'), ('watch', 'Watch', 'watch.html'), ('connect', 'Playlist', '?menu=collection'), ('about', 'About', 'about.html')]
 # 19 Dec 2026: a short menu. Languages, Themes and Timeline are reached from Index; the full map and filters from the Atlas.
 MENU_ITEMS = [('screening', 'Saved', 'screening.html'), ('resources', 'Resources', 'resources.html'),
-              ('data', 'Data and CARE', 'data.html'), ('correct', 'Suggest a correction', 'corrections.html')]
+              ('data', 'Data Ethics', 'data.html'), ('correct', 'Suggest a correction', 'corrections.html')]
 # The lights: a moon in the bar, wired by assets/rail-20261121.js.
-MOON = '<button class="mast-moon" type="button" aria-pressed="false" aria-label="Switch to the night theme" title="Switch to the night theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crescent" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><circle class="disc" cx="12" cy="12" r="8.5"/></svg></button>'
+MOON = '<button class="mast-moon" type="button" aria-pressed="false" aria-label="Switch to the night theme" title="Switch to the night theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crescent" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>'
 PAGE_KEY = {'indexes.html': 'index', 'watch.html': 'watch', 'about.html': 'about', 'languages.html': 'languages', 'themes.html': 'themes',
             'timeline.html': 'timeline', 'screening.html': 'screening', 'resources.html': 'resources', 'data.html': 'data', 'corrections.html': 'correct'}
 
 SECTION = {'film': 'index', 'languages': 'index', 'themes': 'index', 'timeline': 'index', 'data': 'about', 'resources': 'about'}
 # 27 Dec 2026: the tabs above the title, written into the page so that nothing moves when the scripts run.
-TABS = {'About the atlas': [('About', 'about.html'), ('Data and CARE', 'data.html'), ('Resources', 'resources.html')],
-        'Index': [('Films', 'indexes.html#films'), ('Filmmakers', 'indexes.html#filmmakers'), ('Languages', 'languages.html'), ('Themes', 'themes.html'), ('Timeline', 'timeline.html')]}
+# 1 Jan 2027: the section that was "Index" is "Films" (the bar's word and the head's); its first menu item, the list itself, is "All films".
+TABS = {'About the atlas': [('About', 'about.html'), ('Data Ethics', 'data.html'), ('Resources', 'resources.html')],
+        'Films': [('All films', 'indexes.html#films'), ('Filmmakers', 'indexes.html#filmmakers'), ('Languages', 'languages.html'), ('Topics', 'themes.html'), ('Timeline', 'timeline.html')]}
 def home_of(rel):
     """themes/water.html belongs to themes.html; timeline/1990s.html to timeline.html."""
     first = rel.split('/')[0]
@@ -80,7 +81,8 @@ def tabs(rel):
     up, rel = '../' * rel.count('/'), home_of(rel)
     for label, items in TABS.items():
         if any(h == rel for _, h in items):
-            return (f'<!--tabs--><nav class="{"about-tabs" if label != "Index" else "section-tabs"}" aria-label="{label}">'
+            return (f'<!--tabs--><nav class="{"about-tabs" if label != "Films" else "section-tabs index-band"}" aria-label="{label}">'
+                    + (f'<a class="index-name" href="{up}indexes.html">Films</a>' if label == 'Films' else '')
                     + ''.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == rel else ""}>{t}</a>' for t, h in items) + '</nav><!--/tabs-->')
     return ''
 
@@ -89,7 +91,7 @@ def tabs(rel):
 def foot(depth, rel, correct=''):
     up = '../' * depth
     return ('<!--foot--><footer class="page-foot"><button type="button" data-cite-page>Cite this page</button>'
-            f'<a href="{up}map-sources.html">Map sources</a><a href="{up}data.html">Data and CARE</a><a href="{correct or up + "corrections.html"}">Suggest a correction</a>'
+            f'<a href="{up}map-sources.html">Map sources</a><a href="{up}data.html">Data Ethics</a><a href="{correct or up + "corrections.html"}">Suggest a correction</a>'
             f'<span data-updated hidden></span></footer><script defer src="{up}data/updated.js"></script><!--/foot-->')
 # The next page is asked for when the pointer rests on its link. Browsers that do not know the rule pass over it.
 SPECULATE = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>'

@@ -33,7 +33,7 @@ const ui={
  Films:['Películas','Filmes','Films'],Filmmakers:['Cineastas','Cineastas','Cinéastes'],Lands:['Tierras','Terras','Terres'],
  Close:['Cerrar','Fechar','Fermer'],Back:['Volver','Voltar','Retour'],More:['Más','Mais','Plus'],Save:['Guardar','Salvar','Enregistrer'],
  'No matches':['Sin resultados','Sem resultados','Aucun résultat'],'Film details':['Detalles','Detalhes','Détails'],
- Resources:['Recursos','Recursos','Ressources'],'Data and CARE':['Datos y CARE','Dados e CARE','Données et CARE'],
+ Resources:['Recursos','Recursos','Ressources'],'Data Ethics':['Ética de datos','Ética de dados','Éthique des données'],
  'Cited films':['Películas citadas','Filmes citados','Films cités'],'Connection':['Conexión','Conexão','Lien'],
  'No still available':['Sin imagen','Sem imagem','Aucune image disponible'],
  'No mapped affiliation':['Sin afiliación cartografiada','Sem afiliação mapeada','Aucune affiliation cartographiée'],
@@ -46,26 +46,26 @@ const ui={
  'Switch to the night theme':['Cambiar al tema nocturno','Mudar para o tema noturno','Passer au thème de nuit'],'Switch to the day theme':['Cambiar al tema diurno','Mudar para o tema diurno','Passer au thème de jour'],
  'More filters':['Más filtros','Mais filtros','Plus de filtres'],
  'Full map':['Mapa completo','Mapa completo','Carte complète'],
- Watch:['Ver','Assistir','Regarder'],Index:['Índice','Índice','Index'],Connect:['Conectar','Conectar','Connecter'],About:['Acerca de','Sobre','À propos'],
+ Watch:['Ver','Assistir','Regarder'],Connect:['Conectar','Conectar','Connecter'],Playlist:['Playlist','Playlist','Liste de lecture'],About:['Acerca de','Sobre','À propos'],
  Menu:['Menú','Menu','Menu'],'Interface language':['Idioma de la interfaz','Idioma da interface','Langue de l’interface'],'Zoom in':['Acercar','Aproximar','Zoom avant'],'Zoom out':['Alejar','Afastar','Zoom arrière'],
- Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
- Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
+ Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],Topics:['Temas','Temas','Thèmes'],
+ Timeline:['Cronología','Linha do tempo','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
  'Suggest a correction':['Sugerir una corrección','Sugerir correção','Suggérer une correction'],
  'View index':['Ver índice','Ver índice','Voir l’index'],
  'Map sources':['Fuentes del mapa','Fontes do mapa','Sources de la carte'],Reset:['Restablecer','Redefinir','Réinitialiser'],
- 'Themes and Genres':['Temas y géneros','Temas e gêneros','Thèmes et genres'],Source:['Fuente','Fonte','Source'],
+ 'Topics and Genres':['Temas y géneros','Temas e gêneros','Thèmes et genres'],Source:['Fuente','Fonte','Source'],
  Years:['Años','Anos','Années'],'All films':['Todas las películas','Todos os filmes','Tous les films'],
  'Undated films are left out.':['No se incluyen las películas sin fecha.','Os filmes sem data ficam de fora.','Les films sans date ne sont pas inclus.'],
  'Previous year':['Año anterior','Ano anterior','Année précédente'],'Next year':['Año siguiente','Ano seguinte','Année suivante'],
  'No films':['Ninguna película','Nenhum filme','Aucun film'],
  'Copy a link to this view':['Copiar un enlace a esta vista','Copiar um link para esta vista','Copier un lien vers cette vue'],
  'The arrow keys go from land to land once the globe is chosen with Tab.':['Las teclas de flecha van de tierra en tierra cuando el globo se elige con Tab.','As teclas de seta vão de terra em terra quando o globo é escolhido com Tab.','Une fois le globe choisi avec la touche Tab, les flèches du clavier mènent d’une terre à l’autre.'],
- 'In Connect, a line joins two films, in color if they share a theme.':['En Conectar, una línea une dos películas, en color si comparten un tema.','Em Conectar, uma linha une dois filmes, colorida se têm um tema em comum.','Dans Connecter, une ligne relie deux films, en couleur s’ils ont un thème en commun.'],
+ 'In Playlist, a line joins two films, in color if they share a topic.':['En Playlist, una línea une dos películas, en color si comparten un tema.','Na Playlist, uma linha une dois filmes, colorida se têm um tema em comum.','Dans la liste de lecture, une ligne relie deux films, en couleur s’ils ont un thème en commun.'],
  'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
  'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du ou de la cinéaste'],
  'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaboration (non autochtone)'],'works with':['trabaja con','trabalha com','avec'],
  'Also credited':['También en los créditos','Também nos créditos','Également au générique'],
- 'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page du ou de la cinéaste'],'Theme page':['Página del tema','Página do tema','Page du thème'],
+ 'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page du ou de la cinéaste'],'Topic page':['Página del tema','Página do tema','Page du thème'],
  'Film page':['Página de la película','Página do filme','Page du film'],'Hide details':['Ocultar detalles','Ocultar detalhes','Masquer les détails'],
  Producer:['producción','produção','production'],'Executive producer':['producción ejecutiva','produção executiva','production exécutive'],Writer:['guion','roteiro','scénario'],
  Cinematography:['fotografía','fotografia','image'],Camera:['cámara','câmera','caméra'],Editor:['montaje','montagem','montage'],Story:['argumento','argumento','histoire'],
@@ -74,14 +74,15 @@ const ui={
  'Director and writer':['Dirección y guion','Direção e roteiro','Réalisation et scénario'],'Director and producer':['Dirección y producción','Direção e produção','Réalisation et production'],
  'Director, writer and producer':['Dirección, guion y producción','Direção, roteiro e produção','Réalisation, scénario et production'],
  'Segment director':['Dirección de un segmento','Direção de um segmento','Réalisation d’un segment'],'Other role':['Otra función','Outra função','Autre rôle'],Crew:['Equipo','Equipe','Équipe'],
- Cite:['Citar','Citar','Citer'],Cited:['Citada','Citado','Cité'],Playing:['En curso','Em exibição','Lecture'],
+ 'All years':['Todos los años','Todos os anos','Toutes les années'],'All languages':['Todas las lenguas','Todas as línguas','Toutes les langues'],'All genres':['Todos los géneros','Todos os gêneros','Tous les genres'],'All lengths':['Todas las duraciones','Todas as durações','Toutes les durées'],'All topics':['Todos los temas','Todos os temas','Tous les thèmes'],Topic:['Tema','Tema','Thème'],
+ 'Add to Playlist':['Añadir a Playlist','Adicionar à Playlist','Ajouter à la liste de lecture'],'In Playlist':['En Playlist','Na Playlist','Dans la liste de lecture'],Playing:['En curso','Em exibição','Lecture'],
  Paused:['En pausa','Em pausa','En pause'],of:['de','de','sur'],Land:['Tierra','Terra','Terre'],Filmmaker:['Cineasta','Cineasta','Cinéaste'],
- Sovereignty:['Soberanía','Soberania','Souveraineté'],Knowledge:['Conocimiento','Conhecimento','Savoirs'],
+ Sovereignty:['Soberanía','Soberania','Souveraineté'],Knowledge:['Saberes','Saberes','Savoirs'],
  Relationality:['Relacionalidad','Relacionalidade','Relationnalité'],Expressiveness:['Expresividad','Expressividade','Expressivité'],'Land and Environment':['Tierra','Terra','Territoire'],
  'How can films encounter each other?':['¿Cómo pueden encontrarse las películas?','Como os filmes podem se encontrar?','Comment les films peuvent-ils se rencontrer\u202f?'],
  'Add a film':['Añadir una película','Adicionar um filme','Ajouter un film'],
  'Add a second film.':['Añade una segunda película.','Adicione um segundo filme.','Ajoutez un second film.'],
- 'Choose by theme':['Elegir por tema','Escolher por tema','Choisir par thème'],Draw:['Trazar','Traçar','Tracer'],
+ 'Choose by topic':['Elegir por tema','Escolher por tema','Choisir par thème'],Draw:['Trazar','Traçar','Tracer'],
  Play:['Reproducir','Reproduzir','Lire'],Clear:['Borrar','Limpar','Effacer'],Done:['Listo','Pronto','Terminé'],
  Cancel:['Cancelar','Cancelar','Annuler'],End:['Terminar','Encerrar','Terminer'],No:['No','Não','Non'],
  'Yes, clear':['Sí, borrar','Sim, limpar','Oui, effacer'],
@@ -102,17 +103,17 @@ const ui={
  'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
  'Say how they meet.':['Di cómo se encuentran.','Diga como se encontram.','Dites comment ils se rencontrent.'],
  Remove:['Quitar','Remover','Retirer'],'Move up':['Subir','Subir','Monter'],Share:['Compartir','Compartilhar','Partager'],'Link copied':['Enlace copiado','Link copiado','Lien copié'],Pause:['Pausar','Pausar','Mettre en pause'],'Could not cite':['No se pudo citar','Não foi possível citar','Impossible de citer'],'Could not save':['No se pudo guardar','Não foi possível salvar','Impossible d’enregistrer'],Credit:['Crédito','Crédito','Générique'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant'],
- 'Play this theme':['Reproducir este tema','Reproduzir este tema','Faire défiler ce thème'],
+ 'Play this topic':['Reproducir este tema','Reproduzir este tema','Faire défiler ce thème'],
  'One still from each land, in silence.':['Una imagen de cada tierra, en silencio.','Uma imagem de cada terra, em silêncio.','Une image de chaque terre, en silence.'],
  'A third film can join them.':['Una tercera película puede unirlas.','Um terceiro filme pode uni-los.','Un troisième film peut les relier.'],
  'Type a title or a filmmaker':['Escribe un título o un cineasta','Digite um título ou um cineasta','Titre ou cinéaste'],
  'Show in a room':['Mostrar en una sala','Mostrar em uma sala','Projeter en salle'],
- 'Full screen and silent. One theme follows another until you end it.':['Pantalla completa y sin sonido. Un tema sigue a otro hasta que lo termines.','Tela cheia e sem som. Um tema segue o outro até você encerrar.','En plein écran, sans son. Les thèmes se succèdent jusqu’à ce que vous y mettiez fin.'],
+ 'Full screen and silent. One topic follows another until you end it.':['Pantalla completa y sin sonido. Un tema sigue a otro hasta que lo termines.','Tela cheia e sem som. Um tema segue o outro até você encerrar.','En plein écran, sans son. Les thèmes se succèdent jusqu’à ce que vous y mettiez fin.'],
  'How they meet':['Cómo se encuentran','Como se encontram','Comment ils se rencontrent'],
  'Press what joins them.':['Pulsa lo que las une.','Toque no que os une.','Choisissez ce qui les relie.'],
  'Compare the two':['Comparar las dos','Comparar os dois','Comparer les deux'],
  'Find a film between them':['Buscar una película entre las dos','Encontrar um filme entre os dois','Trouver un film entre les deux'],
- 'They share no theme, language, year or affiliation.':['No comparten tema, lengua, año ni afiliación.','Não compartilham tema, língua, ano nem afiliação.','Ils n’ont en commun ni thème, ni langue, ni année, ni affiliation.'],
+ 'They share no topic, language, year or affiliation.':['No comparten tema, lengua, año ni afiliación.','Não compartilham tema, língua, ano nem afiliação.','Ils n’ont en commun ni thème, ni langue, ni année, ni affiliation.'],
  'Shared theme':['Tema en común','Tema em comum','Thème commun'],
  'Same affiliation':['La misma afiliación','A mesma afiliação','Même affiliation'],
  'Same filmmaker':['La misma dirección','A mesma direção','Même cinéaste'],
@@ -151,7 +152,7 @@ const num=(n,bare)=>tongue()===3?n.toLocaleString('en-US').replace(/,/g,'\u202f'
 const colon=()=>tongue()===3?'\u00a0: ':': ';
 const plural=(n,word)=>num(n,true)+' '+nouns[word][tongue()].split('|')[n===1?0:1];
 const lines={
- bare:[f=>`No themes are recorded for ${f}.`,f=>`No hay temas registrados para ${f}.`,f=>`Não há temas registrados para ${f}.`,f=>`Aucun thème n’est indiqué pour ${f}.`],
+ bare:[f=>`No topics are recorded for ${f}.`,f=>`No hay temas registrados para ${f}.`,f=>`Não há temas registrados para ${f}.`,f=>`Aucun thème n’est indiqué pour ${f}.`],
  crossed:[(l,f)=>`Your line crossed at least ${l} and ${f}.`,(l,f)=>`Tu línea cruzó al menos ${l} y ${f}.`,(l,f)=>`Sua linha cruzou pelo menos ${l} e ${f}.`,(l,f)=>`Votre ligne a croisé au moins ${l} et ${f}.`],
  addLine:[n=>n===1?'Add this film':`Add these ${n} films, in the order of your line`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas, en el orden de tu línea`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes, na ordem da sua linha`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films, dans l’ordre de votre ligne`],
  add:[n=>n===1?'Add this film':`Add these ${n} films`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films`],
@@ -813,10 +814,10 @@ void main(){
   ([...drawer.querySelectorAll('.face-art')].find(el=>el.dataset.key===openedBy)||drawer.querySelector('.see-two'))?.focus({preventScroll:true});
  }
  // A still moves from where the reader last saw it to its new place, in one short step.
- function travel(el,from,ms=460){
+ function travel(el,from,ms=300){
   const to=el?.getBoundingClientRect();if(motion.matches||!to?.width||!from?.width||!el.animate)return;
   const k=from.width/to.width,x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2;
-  el.animate([{transform:'translate('+x/scale+'px,'+y/scale+'px) scale('+k+')',zIndex:5},{transform:'none',zIndex:5}],{duration:ms,easing:'cubic-bezier(.3,.05,.15,1)'});
+  el.animate([{transform:'translate('+x/scale+'px,'+y/scale+'px) scale('+k+')',zIndex:5},{transform:'none',zIndex:5}],{duration:ms,easing:'cubic-bezier(.4,0,.2,1)'});
  }
  function openEditor(push=false){
   if(!composer.hidden)return;
@@ -831,7 +832,7 @@ void main(){
   frame.inert=true;host.setAttribute('connecting','');root.append(composer);composer.hidden=false;paintPair();
   document.title=t('Side by side')+' · Indigenous Cinema Atlas';
   composer.scrollTop=0;composer.tabIndex=-1;composer.focus({preventScroll:true});
-  if(seats)for(const el of composer.querySelectorAll('.face'))travel(el.querySelector('.face-art'),seats.get(el.dataset.film),520);
+  if(seats)for(const el of composer.querySelectorAll('.face'))travel(el.querySelector('.face-art'),seats.get(el.dataset.film));
  }
  // Leave the map and the panel mounted, so the browser's Back returns to the exact place.
  function followHistory(){
@@ -868,8 +869,8 @@ void main(){
  const rank=f=>{const src=imageFor(f);return !src?0:/^https?:/i.test(src)?1:2};
  function themeMenu(value,change){
   const select=make('select');select.className='theme-select';
-  select.setAttribute('aria-label',t('Choose by theme'));
-  if(!value)select.add(new Option(t('Choose by theme'),''));
+  select.setAttribute('aria-label',t('Choose by topic'));
+  if(!value)select.add(new Option(t('Choose by topic'),''));
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
    const opt=make('optgroup');opt.label=familyWord(group);
    for(const theme of themes)if(index.byTheme.get(theme)?.some(f=>refs(f).length))opt.append(new Option(word(theme),theme));
@@ -907,7 +908,7 @@ void main(){
   drawer.hidden=true;drawer.after(gallery);gallery.replaceChildren();gallery.scrollTop=0;
   const header=make('div'),title=theme?themeMenu(theme,next=>openGallery('',next)):make('h2');
   header.className='gallery-head';
-  header.append(button('↑ '+t('Globe'),()=>{frame.scrollTop=0},'gallery-globe'),button('← '+t('Connect'),closeGallery,'gallery-program'));
+  header.append(button('↑ '+t('Globe'),()=>{frame.scrollTop=0},'gallery-globe'),button('← '+t('Playlist'),closeGallery,'gallery-program'));
   if(!theme){title.tabIndex=-1;name(title,landName(id))}
   gallery.setAttribute('aria-label',theme&&word(theme)||landName(id));
   const grid=make('div'),count=make('p');
@@ -1437,7 +1438,7 @@ void main(){
    frame.classList.add('at-once');frame.classList.toggle('south-up',south);draw();requestAnimationFrame(()=>requestAnimationFrame(()=>frame.classList.remove('at-once')));return;
   }
   frame.classList.add('turning');frame.classList.toggle('south-up',south);
-  clearTimeout(turnTimer);turnTimer=setTimeout(()=>{frame.classList.remove('turning');draw()},760);
+  clearTimeout(turnTimer);turnTimer=setTimeout(()=>{frame.classList.remove('turning');draw()},310);
  }
  function southLabel(){const b=$('.south');b.setAttribute('aria-pressed',south);b.title=t(south?'North at the top':'South at the top');b.setAttribute('aria-label',b.title)}
  $('.reset').onclick=()=>{if(!mode){navigate('');return}cancelZoom();lon=-92;lat=13;rad=1;draw();remember()};
@@ -1527,23 +1528,23 @@ void main(){
  article.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchedAt=Date.now();schedule()}});
  article.addEventListener('focusin',()=>{obeyed=false;schedule()});article.addEventListener('focusout',()=>setTimeout(schedule,0));
  function status(){
-  const b=$('.play');b.textContent=t(playing?'Playing':'Paused')+' · '+num(films.length?selected+1:0,true)+' '+t('of')+' '+num(films.length,true);
+  const b=$('.play');b.textContent=t(playing?'Playing':'Play')+' · '+num(films.length?selected+1:0,true)+' '+t('of')+' '+num(films.length,true);
   b.title=t(playing?'Pause':'Play');b.setAttribute('aria-pressed',playing);
   if(playing)b.setAttribute('aria-label',t('Playing'));else b.removeAttribute('aria-label');   // its name does not change at every turn
   $('.player').hidden=films.length<2;
  }
  function tally(){
   const n=store.current().items.filter(x=>byID.has(x.id)).length;
-  const a=$('.bar nav a[href="?menu=collection"]');a.textContent=t('Connect');
-  a.toggleAttribute('data-count',!!n);if(n){const s=make('small',' '+n);a.append(s);a.setAttribute('aria-label',t('Connect')+' ('+n+')')}else a.removeAttribute('aria-label');
-  const phoneLink=$('#pages a.phone[href="?menu=collection"]');if(phoneLink)phoneLink.textContent=t('Connect')+(n?' ('+n+')':'');
+  const a=$('.bar nav a[href="?menu=collection"]');a.textContent=t('Playlist');
+  a.toggleAttribute('data-count',!!n);if(n){const s=make('small',' '+n);a.append(s);a.setAttribute('aria-label',t('Playlist')+' ('+n+')')}else a.removeAttribute('aria-label');
+  const phoneLink=$('#pages a.phone[href="?menu=collection"]');if(phoneLink)phoneLink.textContent=t('Playlist')+(n?' ('+n+')':'');
  }
  function citation(){
   tally();
   const i=current();if(!i)return;
   const cited=store.activeThread()?.items.includes(i.f.id);
-  $('.cite').textContent=(cited?'✓ ':'＋ ')+t(cited?'Cited':'Cite');$('.cite').title=cited?t('Connect'):'';
-  const ribbon=$('.ribbon');ribbon.setAttribute('aria-pressed',!!cited);ribbon.title=cited?t('Cited')+' · '+t('Connect'):t('Cite');ribbon.setAttribute('aria-label',ribbon.title+colon()+i.f.title);
+  const word=t(cited?'In Playlist':'Add to Playlist'),ribbon=$('.ribbon');$('.cite').textContent=word;
+  ribbon.setAttribute('aria-pressed',!!cited);ribbon.title=word;ribbon.setAttribute('aria-label',word+colon()+i.f.title);
  }
  function filmURL(f,land){
   const q=new URLSearchParams();q.set('film',f.id);if(land)q.set('land',land);
@@ -1600,13 +1601,12 @@ void main(){
  }
  function paintStill(i){
   const key=++serial,source=imageFor(i.f);
-  const large=$('.picture img'),water=$('.water');
+  const large=$('.picture img');
   all('.picture .leaving').forEach(old=>old.remove());
   let leaving=null;
   if(reading&&!motion.matches&&large.getAttribute('src')){leaving=large.cloneNode();leaving.className='leaving';leaving.hidden=false;$('.picture').append(leaving)}
   large.hidden=true;large.removeAttribute('src');still.remove();still.removeAttribute('src');
   $('.picture').classList.add('empty');
-  for(const old of water.children){old.classList.remove('on');setTimeout(()=>old.remove(),1500)}
   const noStill=()=>$('.picture').append(Object.assign(titleCard(i.f),{className:'initial large'}));
   $('.picture > .initial')?.remove();$('.picture').classList.toggle('waiting',!!source);
   if(!source){noStill();layout();return}
@@ -1616,11 +1616,10 @@ void main(){
    large.src=still.src=source;large.hidden=false;$('.picture').classList.remove('empty');
    $('.picture').classList.toggle('whole',reading&&(img.naturalWidth/img.naturalHeight<1.15||img.naturalWidth/img.naturalHeight>2.7));
    if(leaving){
-    const way=readerWay,run={duration:820,easing:'cubic-bezier(.45,.05,.2,1)'};
+    const way=readerWay,run={duration:400,easing:'cubic-bezier(.4,0,.2,1)'};
     leaving.animate([{transform:'none'},{transform:'translateX('+-100*way+'%)'}],{...run,fill:'forwards'}).onfinish=()=>leaving.remove();
     large.animate([{transform:'translateX('+100*way+'%)'},{transform:'none'}],run);
    }
-   const wash=img.cloneNode();water.append(wash);requestAnimationFrame(()=>{if(key===serial)wash.classList.add('on')});
    layout();
   };
   if(img.complete&&img.naturalWidth)done();
@@ -1655,7 +1654,9 @@ void main(){
  // Where a film's record comes from: the page its affiliation cites, the page its themes were read on, and the details.
  // These addresses arrive after the first view (atlas-detail.js), so an open film draws this part again then.
  function sources({f,land}){
-  const {meta,source,watch,routes,themesFrom}=data(f);
+  let {meta,source,watch,routes,themesFrom}=data(f);
+  // Until they come, the early page's own source lines stand, so nothing under them moves down.
+  const kept=window.AtlasEarly?.kept;if(!source&&[f.id,f.film].includes(kept?.film)){source=safe(kept.source);themesFrom||=safe(kept.themes)}
   $('.theme-source')?.remove();
   if(themesFrom){
    const from=make('span'),site=themesFrom.hostname.replace(/^www\./,'');from.className='theme-source';
@@ -1686,6 +1687,7 @@ void main(){
    for(const a of refs(f))if(a.id!==land&&!named.has(a.id))facts.append(link(landName(a.id),landHref(a.id)));
   }
  }
+ window.addEventListener('atlas-watch',()=>{const i=current();if(i&&mode!=='collection')sources(i)});
  window.addEventListener('atlas-sources',()=>{
   catalogue.clear();
   const i=current();if(!i)return;
@@ -1838,11 +1840,9 @@ void main(){
   }
   article.classList.toggle('details',detail);$('.picture').href=target;$('.picture').setAttribute('aria-label',f.title);$('.picture').dataset.empty=t('No still available');
   $('h1 a').textContent=f.title;$('h1 a').href=detail&&!initial&&filmPage(f)||target;
-  // 19 Dec 2026 (John: "the title should be a bit smaller"): 64, 54, 42 or 36 px at rest, by the title's length.
-  const tier=f.title.length<12?0:f.title.length<20?1:f.title.length<34?2:3,size=[64,54,42,36][tier];
-  $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
+  fitFilm();
   const made=people(f);$('.affiliation').textContent=(outside.has(f.record)?t('Collaborator (Non-Indigenous)')+', '+t('works with'):t('Filmmaker affiliation'))+(made.length>1?' · '+f.maker:'');$('.meta').textContent=inFacts(description);
-  all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(v=>{const a=themeLink(v);if(filter.includes(v)){a.href='themes/'+slug(v)+'.html';chosen(a,true,t('Theme page'))}return a}));$('.themes').hidden=!meta.t.length;
+  all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(v=>{const a=themeLink(v);if(filter.includes(v)){a.href='themes/'+slug(v)+'.html';chosen(a,true,t('Topic page'))}return a}));$('.themes').hidden=!meta.t.length;
   sources(i);
   // An unmapped affiliation belongs to the maker. A separate mapped place
   // can still take visitors to the correct location on the globe.
@@ -1864,7 +1864,12 @@ void main(){
   }
   rest.hidden=!rest.childElementCount;$('.place').classList.toggle('several',!rest.hidden);
   $('.watch').hidden=!watch;
-  if(watch){$('.watch').href=watch.url;$('.watch').textContent=watchLabel(watch)}
+  // A film the Watch page holds is watched there; outside only when it is not (1 Jan 2027). Until the list has come the word is the same.
+  if(watch){
+   const list=window.ATLAS_WATCH?.films,here=list?.some(w=>w.fid===f.film),a=$('.watch');
+   a.href=here?'watch.html#'+f.film:watch.url;a.textContent=here||!list?t('Watch'):watchLabel(watch);
+   if(here){a.removeAttribute('target');a.removeAttribute('rel')}else{a.target='_blank';a.rel='noopener'}
+  }
   else $('.watch').removeAttribute('href');
   if(cinema)$('.actions').style.top=$('.place').offsetTop+$('.place').offsetHeight+5+'px';
   $('.ticks').hidden=!initial;$('.programme').hidden=!initial&&!reading;
@@ -1898,13 +1903,9 @@ void main(){
  $('.ribbon').onclick=()=>$('.cite').click();
  // The film and the globe trade places (19 Dec 2026): pressing the still makes the film large and the globe small;
  // pressing the globe, or Escape, brings the globe back. Only for the opening programme, at desktop widths.
- // With the film large, the title steps down until it stands in the height of one 84 px line (88 px beside the 416 px still),
- // so that no title, whatever its length, pushes the Programme off the page (19 Dec 2026: the Programme now changes weekly).
+ // The title is one size in home.css (1 Jan 2027); a long one wraps. With the film large, the Watch link stands under the land.
  function fitFilm(){
   $('.actions').style.top=cinema?$('.place').offsetTop+$('.place').offsetHeight+5+'px':'';
-  if(!cinema)return;
-  const h=$('h1'),still=$('.picture').offsetHeight||416,from=parseFloat(h.style.getPropertyValue('--film'))||84;
-  for(const px of [84,72,60,50,40,32,28].filter(v=>v<=from)){h.style.setProperty('--film',px+'px');if(h.offsetHeight/still<=88/416)break}
  }
  function setCinema(on){
   if(reading||cinema===on||on&&(!initial||mode||full||detail||narrow))return;
@@ -1912,9 +1913,9 @@ void main(){
   cinema=on;cancelZoom();popup();resize();draw();
   // The strip is three times as wide beside the large film: it takes the full stills then.
   if(on)for(const img of all('.pstrip img')){const src=img.getAttribute('src');if(src?.startsWith('assets/film-thumbs/'))img.src=src.replace('film-thumbs','film-images')}
-  if(on){const i=current();if(i){const n=i.f.title.length;$('h1').style.setProperty('--film',[84,60,40,32][n<12?0:n<20?1:n<34?2:3]+'px')}fitFilm()}
+  if(on)fitFilm();
   if(!motion.matches){
-   const to=stage.getBoundingClientRect(),ease={duration:520,easing:'cubic-bezier(.4,0,.2,1)'};
+   const to=stage.getBoundingClientRect(),ease={duration:300,easing:'cubic-bezier(.4,0,.2,1)'};
    stage.animate([{transformOrigin:'0 0',transform:'translate('+(from.left-to.left)/scale+'px,'+(from.top-to.top)/scale+'px) scale('+from.width/to.width+','+from.height/to.height+')'},{transformOrigin:'0 0',transform:'none'}],ease);
    for(const el of [map,$('.programme'),$('.place'),$('h1')])el.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],ease);
   }
@@ -2110,7 +2111,7 @@ void main(){
  }
  const brand=document.title;
  function titleNow(){
-  const part=mode==='collection'?(shown?shown.title||t('Programme'):t('Connect')):mode==='find'?t('Search'):mode==='films'?t('Films'):mode?t('Filters'):!initial&&current()?[current().f.title,view?.name].filter(Boolean).join(' · '):'';
+  const part=mode==='collection'?(shown?shown.title||t('Programme'):t('Playlist')):mode==='find'?t('Search'):mode==='films'?t('Films'):mode?t('Filters'):!initial&&current()?[current().f.title,view?.name].filter(Boolean).join(' · '):'';
   document.title=part?part+' · Indigenous Cinema Atlas':brand;
   if(mode)drawer.setAttribute('aria-label',part);
  }
@@ -2143,7 +2144,7 @@ void main(){
  const gathered=()=>programItems(store.current(),store.activeThread());
  const refresh=()=>{gatherCited();tally();connections();markCards?.();layout()};
  const leave=()=>{task='';trail=null;crossed=[];primary='';connections();layout()};
- const head=(title,label,fn)=>{const top=make('div'),shut=button(label,fn,label==='×'?'close':'done');if(label==='×'){shut.title=t(task?'Back':'Close Connect');shut.setAttribute('aria-label',shut.title)}top.className='drawerTop';top.append(make('h2',title),shut);drawer.append(top)};
+ const head=(title,label,fn)=>{const top=make('div'),shut=button(label,fn,label==='×'?'close':'done');if(label==='×'){shut.title=t(task?'Back':'Close Playlist');shut.setAttribute('aria-label',shut.title)}top.className='drawerTop';top.append(make('h2',title),shut);drawer.append(top)};
  const row=(...nodes)=>{const d=make('div');d.className='ways';d.append(...nodes);drawer.append(d);return d};
  const shares=(a,b)=>data(a).meta.t.filter(v=>data(b).meta.t.includes(v));
  const shot=(b,f)=>{b.title=f.title+' · '+f.maker+collaborator(f);thumbnail(b,f);return b};
@@ -2215,14 +2216,14 @@ void main(){
  Object.assign(ui,{
   'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistrés dans ce navigateur. Personne d’autre ne les voit.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
-  'These two share no theme on record.':['Estas dos no comparten ningún tema registrado.','Estes dois não têm nenhum tema registrado em comum.','Aucun thème en commun n’est indiqué pour ces deux films.'],
-  'No themes are recorded for either film.':['No hay temas registrados para ninguna de las dos.','Não há temas registrados para nenhum dos dois.','Aucun thème n’est indiqué pour ces deux films.'],
+  'These two share no topic on record.':['Estas dos no comparten ningún tema registrado.','Estes dois não têm nenhum tema registrado em comum.','Aucun thème en commun n’est indiqué pour ces deux films.'],
+  'No topics are recorded for either film.':['No hay temas registrados para ninguna de las dos.','Não há temas registrados para nenhum dos dois.','Aucun thème n’est indiqué pour ces deux films.'],
   'Include my notes':['Incluir mis notas','Incluir minhas notas','Inclure mes notes'],
-  'Themes in common':['Temas en común','Temas em comum','Thèmes communs'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Glissez pour modifier la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
+  'Topics in common':['Temas en común','Temas em comum','Thèmes communs'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Glissez pour modifier la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
   'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Glissez cette image sur une autre pour les intervertir.'],
   Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
   Undone:['Deshecho','Desfeito','Annulé'],Cleared:['Vaciado','Esvaziado','Effacé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
-  'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
+  'Close Playlist':['Cerrar Playlist','Fechar Playlist','Fermer la liste de lecture'],
   'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],
   'Press a name to add a film.':['Pulsa un nombre para añadir una película.','Toque num nome para adicionar um filme.','Choisissez un nom pour ajouter un film.'],
   'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou indiquez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
@@ -2242,7 +2243,7 @@ void main(){
  }
  function themeLinks(list,common=[],from=''){
   const box=make('p');
-  for(const term of list){const a=button(word(term),()=>byTheme(term,from),'by-theme');a.dataset.hue=hues.get(term)||'';if(common.includes(term)){const m=make('mark');m.title=t('Themes in common');m.append(a);box.append(m)}else box.append(a)}
+  for(const term of list){const a=button(word(term),()=>byTheme(term,from),'by-theme');a.dataset.hue=hues.get(term)||'';if(common.includes(term)){const m=make('mark');m.title=t('Topics in common');m.append(a);box.append(m)}else box.append(a)}
   return box;
  }
  // A theme pressed in Connect lists its films. The film chosen there is set beside the film whose theme was pressed, large.
@@ -2265,14 +2266,14 @@ void main(){
    for(const [n,f] of items.slice(i,i+2).entries())box.append(stillOf(f,items,i+n));
    const both=items[i+1]?shares(items[i],items[i+1]):[];
    if(items[i+1]&&!both.length)box.append(unshared(items[i],items[i+1]));
-   if(both.length)box.append(Object.assign(themeLinks(both,[],items[i+1].id),{className:'theme-links common',title:t('Themes in common')}));
+   if(both.length)box.append(Object.assign(themeLinks(both,[],items[i+1].id),{className:'theme-links common',title:t('Topics in common')}));
   }
   return box;
  }
  // Why a line is pale: no theme in common, or no theme recorded, which is another thing.
  function unshared(a,b){
   const bare=[a,b].filter(f=>!data(f).meta.t.length);
-  return Object.assign(make('p',bare.length>1?t('No themes are recorded for either film.'):bare.length?say('bare',bare[0].title):t('These two share no theme on record.')),{className:'common'});
+  return Object.assign(make('p',bare.length>1?t('No topics are recorded for either film.'):bare.length?say('bare',bare[0].title):t('These two share no topic on record.')),{className:'common'});
  }
  function stillOf(f,items,i){
   const cell=make('div'),art=button('',()=>{if(performance.now()-heldEnd>300&&items.length>1){pairAt=Math.min(i-i%2,items.length-2);openEditor(true)}}),words=make('div'),title=make('p');
@@ -2400,7 +2401,7 @@ void main(){
   pairAt=Math.max(0,Math.min(pairAt,items.length-2));
   const [a,b]=[items[pairAt],items[pairAt+1]],body=make('div'),top=make('div'),faces=make('div'),both=shares(a,b);
   body.className='pair-body';top.className='pair-head';faces.className='faces';
-  top.append(button('← '+t('Connect'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'),...keepers());
+  top.append(button('← '+t('Playlist'),exitEditor,'pair-back'),button(t('Swap'),()=>swap(a.id,b.id),'pair-swap'),...keepers());
   if(items.length>2){
    const step=n=>{pairAt+=n;paintPair();composer.querySelector(n<0?'.prev':'.next')?.focus({preventScroll:true})},prev=button('',()=>step(-1),'prev'),next=button('',()=>step(1),'next'),bar=make('div');
    prev.setAttribute('aria-label',t('Previous film'));next.setAttribute('aria-label',t('Next film'));prev.disabled=!pairAt;next.disabled=pairAt>=items.length-2;bar.className='pair-steps';bar.append(prev,next);top.append(bar);
@@ -2497,7 +2498,7 @@ void main(){
  function readShown(){
   const c=shown,items=programItems(c,c.thread),part=(tag,words,cls)=>{const el=make(tag,words);if(cls)el.className=cls;drawer.append(el);return el};
   drawer.replaceChildren();drawer.dataset.task='read';
-  part('h2',c.broken?t('This link could not be read.'):c.title||t('Connect'),'sent-title');
+  part('h2',c.broken?t('This link could not be read.'):c.title||t('Playlist'),'sent-title');
   if(c.note.trim())part('p',c.note.trim(),'lede');
   if(c.question)part('p',c.question,'asked').prepend(make('small',t('Question')));
   if(c.skipped)part('p',say('skipped',c.skipped),'note');
@@ -2550,7 +2551,7 @@ void main(){
   drawer.replaceChildren();drawer.dataset.task=task;
   frame.classList.toggle('drawing',task==='draw');
   if(task){lineTask();row(...keepers()).classList.add('connect-foot');drawer.scrollTop=keep;return}
-  head(t('Connect'),'×',leaveConnect);
+  head(t('Playlist'),'×',leaveConnect);
   if(!items.length)drawer.append(Object.assign(make('p',t('How can films encounter each other?')),{className:'lede'}));
   const theme=themeMenu('',v=>{theme.value='';openGallery('',v)});
   // 1 Jan 2027 (John): "Draw a line" is gone from Connect, and the empty frame says "Press a name to add a film."
@@ -2591,11 +2592,11 @@ void main(){
   const top=make('div');top.className='drawerTop';top.append(make('h2',t('Filters')),button('×',back,'close'));drawer.append(top);
   const form=make('form');
   const opts=[
-   ['period',t('Timeline'),new Set(index.films.map(f=>f.year&&Math.floor(Number(f.year)/20)*20).filter(y=>y>1800))],
-   ['language',t('Languages'),new Set(index.films.flatMap(f=>data(f).meta.l))],
-   ['form',t('Genre'),new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))],
-   ['length',t('Length'),new Set(index.films.map(f=>data(f).meta.n).filter(Boolean))],
-   ['theme',t('Themes'),new Set(index.byTheme.keys())]
+   ['period',t('Years'),t('All years'),new Set(index.films.map(f=>f.year&&Math.floor(Number(f.year)/20)*20).filter(y=>y>1800))],
+   ['language',t('Language'),t('All languages'),new Set(index.films.flatMap(f=>data(f).meta.l))],
+   ['form',t('Genre'),t('All genres'),new Set(index.films.map(f=>data(f).meta.f).filter(Boolean))],
+   ['length',t('Length'),t('All lengths'),new Set(index.films.map(f=>data(f).meta.n).filter(Boolean))],
+   ['theme',t('Topic'),t('All topics'),new Set(index.byTheme.keys())]
   ];
   // Each choice changes the globe at once (John, 20 Dec 2026): the drawer stays open, the camera stays where it is, and
   // the address is replaced, not added to, so Back leaves the filters in one step. Nothing waits for a button.
@@ -2606,8 +2607,14 @@ void main(){
    (focus?drawer.querySelector('select[name="'+focus+'"]'):drawer.querySelector('select'))?.focus();
   };
   let chosen=0;
-  for(const [key,title,values] of opts){
-   const wrap=make('label'),el=make('select');el.name=key;el.setAttribute('aria-label',title);el.add(new Option(title,''));
+  for(const [key,title,every,values] of opts){
+   const wrap=make('label'),el=make('select');el.name=key;el.setAttribute('aria-label',title);el.add(new Option(every,''));
+   // Topics stand under their five families, as in the Playlist's own menu, A to Z within each.
+   if(key==='theme')for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
+    const opt=make('optgroup');opt.label=familyWord(group);
+    for(const v of themes.filter(v=>values.delete(v)).sort((a,b)=>word(a).localeCompare(word(b),AtlasI18n.get())))opt.append(new Option(word(v),v));
+    if(opt.children.length)el.append(opt);
+   }
    for(const val of [...values].sort())el.add(new Option(key==='period'?val+'–'+(val+19):word(val),val));
    el.value=key==='theme'?one:params.get(key)||'';el.onchange=()=>apply(chosenNow(),key);
    // once a value is chosen the box shows only the value, so its name sits above it
@@ -2637,7 +2644,7 @@ void main(){
   const to=q=>q.size?'?'+q:'./';
   // Themes and Genres (30 and 31 Dec 2026), the same on every screen: the families are a line of words, and the themes of the
   // one pressed lie beneath it. A family changes when it is pressed or reached by the arrow keys, never by pointing alone.
-  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');fams.setAttribute('aria-label',t('Themes and Genres'));
+  const fams=make('div');fams.className='fams';fams.setAttribute('role','tablist');fams.setAttribute('aria-label',t('Topics and Genres'));
   const parts=make('div');parts.className='parts';families.append(fams,parts);
   if(view&&(view.limits.length||!['land','maker'].includes(view.kind)))families.append(link(t('Clear filters')+' ×','./'));
   const family=(name,hue,links)=>{
@@ -2663,9 +2670,9 @@ void main(){
    const more=link(t('More filters')+' →','?'+q);more.className='more-filters';families.append(more)}
   pickPart(fams.children[Math.max(0,[...parts.children].findIndex(d=>d.querySelector('[aria-current]')))]);
   map.setAttribute('aria-label',t('Globe'));grip.setAttribute('aria-label',t('Panel width'));grip.title=t('Drag to resize');
-  $('.filter span').textContent=[term,genre&&word(genre)].filter(Boolean).join(' · ')||t('Themes and Genres');leadParts();
+  $('.filter span').textContent=[term,genre&&word(genre)].filter(Boolean).join(' · ')||t('Topics and Genres');leadParts();
   for(const n of soon){n.el.firstChild.textContent=t(n.name);n.el.lastChild.textContent=t('Under construction')}
-  readerPlay.textContent=t('Play this theme');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One theme follows another until you end it.');
+  readerPlay.textContent=t('Play this topic');readerPlay.title=t('One still from each land, in silence.');readerEnd.textContent=t('End');roomPlay.textContent=t('Show in a room');roomPlay.title=t('Full screen and silent. One topic follows another until you end it.');
   tally();
  }
  function pickPart(b){
@@ -2805,7 +2812,7 @@ void main(){
   selected=Math.max(0,films.findIndex(i=>i.f===active));primary=current()?.land||'';
   if(!active&&!initial&&!reading&&films.length){const preferred=best(films.map(i=>i.f));selected=films.findIndex(i=>i.f===preferred);primary=current().land}
   if(mode)primary='';
-  playing=reading?room||!motion.matches:initial&&!motion.matches&&!mode&&!full&&!history.state?.atlasStep&&!history.state?.credit;
+  playing=reading&&(room||!motion.matches);  // the Programme waits for a press (1 Jan 2027); a topic the reader plays goes on by itself
   $('.bar nav a[aria-current]')?.removeAttribute('aria-current');
   $(mode==='collection'?'.bar nav a[href="?menu=collection"]':'.bar nav a[href="./"]').setAttribute('aria-current','page');
   // A land reached from the page itself is turned to from where the globe stands; an address opens on its own view.
@@ -2828,7 +2835,6 @@ void main(){
    else if(!initial&&primary&&!sent&&(!year||lid))fit(primary,!cam||!!lid&&rad<1.15,!!cam);
    paintStill(current());render();
   }else{
-   $('.water').replaceChildren();
    if(mode==='find')search();
    else if(mode==='more'||mode==='theme')filters();
    else if(mode==='collection')connections();

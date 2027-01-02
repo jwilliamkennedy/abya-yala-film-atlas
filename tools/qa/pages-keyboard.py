@@ -31,14 +31,14 @@ with sync_playwright() as p:
         assert want in at(), (what, 'leaves the keyboard on', at() or 'nothing')
 
     g.goto(BASE + 'screening.html'); g.evaluate("v=>localStorage.setItem('atlas-screening-v1',v)", json.dumps(saved))
-    for path in ['indexes.html#films', 'indexes.html?view=images#films', 'indexes.html#filmmakers', 'indexes.html#languages', 'watch.html#FILM-0247', 'watch.html?view=az#FILM-0247', 'screening.html',
+    for path in ['indexes.html#films', 'indexes.html?view=images#films', 'indexes.html#filmmakers', 'languages.html', 'watch.html#FILM-0247', 'watch.html?view=az#FILM-0247', 'screening.html',
                  'film/FILM-4101.html', 'maker/DIR-0059.html', 'themes.html', 'themes/water.html', 'timeline.html', 'timeline/1990s.html', 'corrections.html', 'about.html']:
         g.goto('about:blank'); g.goto(BASE + path); g.wait_for_timeout(400); r = g.evaluate(OUTLINE)
         assert r == {'h1': 1, 'skips': 0, 'main': 1, 'unnamed': []}, (path, r)
 
     # Index: after the last choice is taken off, the keyboard is on the tab; the bar for the films chosen comes before the list
     g.goto(BASE + 'indexes.html?year=1990#films'); g.wait_for_selector('.ix-row')
-    press('[data-clear=year]', 'Films')
+    press('[data-clear=year]', 'All films')
     press('.ix-choose', 'ix-choose'); g.locator('[data-tick]').nth(2).focus(); g.keyboard.press('Space')
     assert '1 film' in g.inner_text('.ix-pick-bar p')
     assert g.evaluate("()=>!!(document.querySelector('.ix-pick-bar').compareDocumentPosition(document.querySelector('.ix-body'))&4)")

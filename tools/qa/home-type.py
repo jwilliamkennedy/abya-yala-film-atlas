@@ -1,6 +1,7 @@
 """The home's type (1 Jan 2027): on a laptop nothing a reader reads is under 14 px as drawn (names on the globe 13, with the second
 name in brackets smaller; small capitals 13), a phone's small text is 15, the film panel still ends on the page, the globe keeps its
-names, and nothing scrolls sideways.
+names, and nothing scrolls sideways. The title of what the panel shows is one size as drawn, 40 px on a laptop and 30 on a phone,
+for each of the seven opening films, the drawers, a land and a topic; a long title wraps and the Programme stays on the page.
 Usage: ATLAS_QA_BASE=http://127.0.0.1:8832/beta/ python3 tools/qa/home-type.py"""
 import asyncio, os
 from playwright.async_api import async_playwright
@@ -16,6 +17,8 @@ JS = """()=>{
   const px=parseFloat(c.fontSize)*(F.contains(e)?z:1),k=e.closest('.labels')?(e.tagName==='EM'?'':'names'):c.textTransform==='uppercase'?'caps':'text';
   if(k&&px<o[k]){o[k]=px;if(k==='text')o.what=e.className||e.tagName}
  }
+ const seen=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden',second=e=>e.matches('h1')&&!!R.querySelector('article .films:not([hidden])');
+ o.titles=[...R.querySelectorAll('article h1,.drawer h2,.view-name,.wall-top h2')].filter(e=>seen(e)&&!second(e)).map(e=>Math.round(parseFloat(getComputedStyle(e).fontSize)*(F.contains(e)?z:1)*10)/10);
  const a=$('article'),strip=$('.pstrip');
  o.strip=strip&&strip.getClientRects().length?strip.getBoundingClientRect().bottom:0;o.over=a&&!a.hidden?a.scrollHeight-a.clientHeight:0;
  o.sideways=Math.max(document.documentElement.scrollWidth-innerWidth,R.host.scrollWidth-R.host.clientWidth);
@@ -43,6 +46,13 @@ async def main():
             o = await g.evaluate(JS)
             assert o['text'] >= 13.95 and o['names'] >= 10.5 and o['sideways'] <= 0, (w, o)
             assert 0 < o['strip'] <= h - 8 and (h < 900 or o['over'] <= 1), (w, o)
+            for i in range(7):   # each of the seven films: the title 40 px whatever its length, the Programme on the page
+                await g.evaluate("i=>document.querySelector('#atlas-home').shadowRoot.querySelectorAll('.ticks button')[i].click()", i)
+                await g.wait_for_timeout(350)
+                o = await g.evaluate(JS)
+                assert o['titles'] == [40] and 0 < o['strip'] <= h - 8 and o['sideways'] <= 0, (w, i, o)
+            await g.evaluate("document.querySelector('#atlas-home').shadowRoot.querySelector('.ticks button').click()")
+            await g.wait_for_timeout(350)
             if w == 1440:
                 assert o['names'] >= 12.95 and 24 <= o['shown'] <= 32, o   # 1 Jan 2027: a fifth fewer names than there were (about 30, from 37)
         await c.close()
@@ -53,13 +63,24 @@ async def main():
             c, g = await opened(1280, 720, query)
             o = await g.evaluate(JS)
             assert o['text'] >= 13.95 and o['caps'] >= 12.95 and o['sideways'] <= 0, (query, o)
+            assert all(t == 40 for t in o['titles']), (query, o)
+            await c.close()
+        # Every other title the panel shows, at two laptop windows and on a phone: one size.
+        for w, h, touch, px in ((1460, 900, False, 40), (1280, 720, False, 40), (390, 844, True, 30)):
+            c, g = await opened(w, h, touch=touch)
+            for query in ('?menu=collection', '?menu=find', '?menu=more', '?land=LAND-36573', '?themes=%5B%22Water%22%5D', '?film=FILM-0247', '?land=LAND-36573&wall=1'):
+                await g.goto(BASE + 'index.html' + query)
+                await g.wait_for_function("document.documentElement.dataset.atlasHome==='ready'&&!document.querySelector('#atlas-early')")
+                await g.wait_for_timeout(500)
+                o = await g.evaluate(JS)
+                assert o['titles'] and all(t == px for t in o['titles']) and o['sideways'] <= 0, (w, query, o)
             await c.close()
         print('DRAWERS', flush=True)
 
         # 3. A phone: small text is 15 px, names 13, and the page is no wider than the screen.
         c, g = await opened(390, 844, touch=True)
         o = await g.evaluate(JS)
-        assert o['text'] >= 14.95 and o['names'] >= 12.95 and o['sideways'] <= 0, o
+        assert o['text'] >= 14.95 and o['names'] >= 12.95 and o['sideways'] <= 0 and o['titles'] == [30], o
         await c.close()
         await browser.close()
     print('HOME TYPE OK')

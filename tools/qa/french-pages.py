@@ -22,7 +22,7 @@ async def main():
         g = await page('fr', 'indexes.html#films', '.ix-row')
         count = (await text(g, '.ix-count'))[0]; assert re.fullmatch(r'\d' + NN + r'\d{3} films', count), count
         years = await g.evaluate("[...document.querySelector('[data-key=year]').options].map(o=>o.textContent)")
-        assert years[0] == 'Année' and all(re.fullmatch(r'Années \d{3}0 \([\d' + NN + r']+\)', y) for y in years[1:]), years
+        assert years[0] == 'Toutes les décennies' and all(re.fullmatch(r'Années \d{3}0 \([\d' + NN + r']+\)', y) for y in years[1:]), years
         assert any(NN in y for y in years), years
         await g.goto(BASE + 'indexes.html?q=zzzzqq#films'); await g.wait_for_selector('.ix-empty'); await g.wait_for_timeout(600)
         assert (await text(g, '.ix-chosen button span:not(.ix-vh)'))[0] == '«' + NB + 'zzzzqq' + NB + '»'
@@ -44,7 +44,7 @@ async def main():
 
         # the Timeline: the sentence, the bars, the stills
         g = await page('fr', 'timeline.html', '.tl-stills a.on')
-        who = (await text(g, 'p.who'))[0]; assert re.match(r'\d' + NN + r'\d{3} films sur la carte publique\. ', who) and ('décennie' + NN + '; ') in who, who
+        who = (await text(g, 'p.who'))[0]; assert re.match(r'La carte publique compte \d' + NN + r'\d{3} films' + NN + '; ', who) and 'par décennie. ' in who, who
         assert re.fullmatch(r'\d{3}0', (await text(g, '.bars i'))[0]) and 'dans les années' in await g.get_attribute('.bars a', 'title')
         assert (await text(g, '.decades-list .nm'))[0].startswith('Années ')
         await g.context.close()
@@ -65,7 +65,7 @@ async def main():
         assert re.fullmatch(r'\d{3}0s \([\d,]+\)', (await g.evaluate("document.querySelector('[data-key=year]').options[1].textContent")))
         await g.context.close()
         g = await page('en', 'watch.html?view=az#FILM-3867', '#az .card')
-        assert re.fullmatch(r'\d+ films', (await text(g, '#count'))[0]) and await g.title() == 'Watch · Indigenous Cinema Atlas'
+        assert re.fullmatch(r'[\d,]+ films', (await text(g, '#count'))[0]) and await g.title() == 'Watch · Indigenous Cinema Atlas'
         await g.context.close()
         await b.close()
     print('French pages: the Index, Watch, Saved and the Timeline pass')

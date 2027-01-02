@@ -44,6 +44,7 @@ main.is-collaborator .who{border-left:4px solid #d9a25a;padding-left:10px}ul.dir
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atlas'))
 from schema import INTERNAL_WORDS_PAGE as INTERNAL, search_key  # noqa: E402
 import works  # noqa: E402
+ON_WATCH = works.on_watch(out)
 from works import public_credit  # noqa: E402
 FILM_PAGE = works.film_pages(data)   # each film has its own page, film/<id>.html (films.py)
 
@@ -146,8 +147,10 @@ for r in data:
         img = f'<a class="thumbln" href="../film/{esc(FILM_PAGE[f["id"]])}.html" aria-label="{esc(f["title"])}">{img}</a>'
         links, used = [], set()
         host = lambda u: urlparse(u).netloc.replace('www.', '')
-        for w in f['watch'][:2]:
-            if w not in used: used.add(w); links.append(f'<a href="{esc(w)}" target="_blank" rel="noopener">Watch · {esc(host(w))} ↗</a>')
+        here = f['id'] in ON_WATCH   # on the Watch page: watched there first, its outside page after, by its site's name
+        if here: links.append(f'<a href="../watch.html#{esc(f["id"])}">Watch</a>')
+        for w in f['watch'][:1 if here else 2]:
+            if w not in used: used.add(w); links.append(f'<a href="{esc(w)}" target="_blank" rel="noopener">{"" if here else "Watch · "}{esc(host(w))} ↗</a>')
         # Only where to watch stands in the list (28 Dec 2026). The film's own page has its sources, the map, Save and the correction form.
         # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
         langs = ', '.join(f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' for l in f['languageLabels']) if isinstance(f.get('languageLabels'), list) else esc(f['languages'] or '')

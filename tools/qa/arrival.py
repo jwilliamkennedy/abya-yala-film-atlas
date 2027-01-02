@@ -45,13 +45,13 @@ async def main():
             now = await pg.evaluate('k=>k.map(x=>localStorage.getItem(x))', list(SAVED))
             assert now == list(SAVED.values()), 'saved work changed: ' + str([k for k, a, b in zip(SAVED, now, SAVED.values()) if a != b])
             assert pg.url.replace('index.html', '') == (BASE + path).replace('index.html', ''), pg.url
-        EN = ['The atlas’s data has not arrived.', 'Try again', 'Index', 'Watch']
+        EN = ['The atlas’s data has not arrived.', 'Try again', 'Films', 'Watch']
 
         # 1. Away for good, then there again. The plain address, a film's, a programme's.
         for path, size, lang, want in [
-                ('index.html', (1280, 720), 'en', EN), ('index.html', (390, 844), 'en', EN), ('index.html', (1440, 900), 'fr', ['Les données de l’atlas n’ont pas pu être chargées.', 'Réessayer', 'Index', 'Regarder']),
-                ('index.html?film=FILM-0247', (1280, 720), 'es', ['Los datos del atlas no han llegado.', 'Intentar de nuevo', 'Índice', 'Ver']),
-                ('index.html?menu=collection&p=r08406b00ed0au0', (390, 844), 'pt', ['Os dados do atlas não chegaram.', 'Tentar de novo', 'Índice', 'Assistir'])]:
+                ('index.html', (1280, 720), 'en', EN), ('index.html', (390, 844), 'en', EN), ('index.html', (1440, 900), 'fr', ['Les données de l’atlas n’ont pas pu être chargées.', 'Réessayer', 'Films', 'Regarder']),
+                ('index.html?film=FILM-0247', (1280, 720), 'es', ['Los datos del atlas no han llegado.', 'Intentar de nuevo', 'Películas', 'Ver']),
+                ('index.html?menu=collection&p=r08406b00ed0au0', (390, 844), 'pt', ['Os dados do atlas não chegaram.', 'Tentar de novo', 'Filmes', 'Assistir'])]:
             there = [False]
             pg = await visit(path, 'atlas-data.js', lambda n: there[0], size, atlas_ui_lang=lang)
             await note(pg, want, f'home-{lang}-{size[0]}'); await same(pg, path); assert len(pg.asked) == 2, len(pg.asked)
@@ -80,13 +80,13 @@ async def main():
             assert await pg.evaluate(f'!{NOTE}'); await pg.context.close(); print('without', name, 'the globe opens' + (', and it comes the second time' if has else ''))
 
         # 5. Index and Watch, and their own data.
-        for path, name, here in (('indexes.html?view=images#films', 'index-data.js', 'Index'), ('watch.html?theme=Kinship#FILM-0472', 'watch-data.js', 'Watch')):
-            there = [False]; pg = await visit(path, name, lambda n: there[0], (1280, 720) if here == 'Index' else (390, 844))
+        for path, name, here in (('indexes.html?view=images#films', 'index-data.js', 'Films'), ('watch.html?theme=Kinship#FILM-0472', 'watch-data.js', 'Watch')):
+            there = [False]; pg = await visit(path, name, lambda n: there[0], (1280, 720) if here == 'Films' else (390, 844))
             await note(pg, [w for w in EN if w != here], here.lower()); await same(pg, path)
             assert await pg.evaluate("[...document.querySelector('#atlas-missed').parentElement.children].every((e,i,a)=>i<=a.findIndex(x=>x.id==='atlas-missed')||!e.getClientRects().length)")
             await pg.evaluate("AtlasI18n.set('es')"); await pg.wait_for_function(f"{NOTE}.textContent.includes('no han llegado')", timeout=3000); await pg.evaluate("AtlasI18n.set('en')")
             there[0] = True; await pg.get_by_role('button', name=re.compile('Try again|Intentar')).click()
-            await pg.wait_for_function({'Index': "document.querySelector('.ix-body')?.children.length", 'Watch': "document.querySelector(':is(#browse,#az)>section')"}[here], timeout=30000)
+            await pg.wait_for_function({'Films': "document.querySelector('.ix-body')?.children.length", 'Watch': "document.querySelector(':is(#browse,#az)>section')"}[here], timeout=30000)
             await pg.wait_for_function(f'!{NOTE}', timeout=5000); await same(pg, path); await pg.context.close(); print(here, f'said after {pg.after:.1f} s, back at its address')
         await browser.close()
     print('arrival: all passed')

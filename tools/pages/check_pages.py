@@ -16,7 +16,7 @@ JS = '''() => { const r = s => { const e = document.querySelector(s); if (!e) re
   return { brand: r('header .brand'), nav: r('header nav.primary'), more: r('header .more-menu summary'),
            items: [...document.querySelectorAll('header nav.primary > a, header nav.primary > button')].filter(e=>!e.getAttribute('href')?.endsWith('?constellate=1')).map(e => e.textContent.trim()).join('|'),
            total: (()=>{ const l=document.querySelector('.atlas-ledger b'); if(l) return l.textContent.trim();
-             const m=/([0-9,]+) films on the public map|of ([0-9,]+) films tagged/.exec(document.querySelector('p.who')?.textContent||''); return m?(m[1]||m[2]):''; })(),
+             const m=/([0-9,]+) films on the public map|of ([0-9,]+) films adjoined to a theme/.exec(document.querySelector('p.who')?.textContent||''); return m?(m[1]||m[2]):''; })(),
            publicBar: document.documentElement.hasAttribute('data-masthead'),
            mast: r('#atlas-rail.atlas-mast .mast-title'), mastMenu: r('#atlas-rail.atlas-mast summary'), mastWide: document.documentElement.scrollWidth - innerWidth,
            rail: r('#atlas-rail .rail-item[data-rail="map"]'),
@@ -53,7 +53,8 @@ async def main(base, chrome=None):
                     if watch['loaders'] != 1 or watch['films'] <= 0 or not watch['ordered']:
                         problems.append(f'{w}px {page}: Watch data missing, duplicated, empty or loaded after globe: {watch}')
                 # One figure for the collection on every page that states it (the map's count; tools/pages/works.py).
-                if page in ('flat.html', 'languages.html', 'themes.html', 'timeline.html') and w == WIDTHS[0][0]:
+                # 1 Jan 2027: Languages opens with its own count of languages and no longer states the total.
+                if page in ('flat.html', 'themes.html', 'timeline.html') and w == WIDTHS[0][0]:
                     totals[page] = got['total']
                 await ctx.close()
                 if errors:
@@ -71,7 +72,7 @@ async def main(base, chrome=None):
                     for query in ('?menu=collection', '?menu=find'):
                         if base + query not in routes:
                             problems.append(f'{w}px {page}: wrong Atlas destination for {query}')
-                    if not got['publicBar'] or 'Atlas|Index|Watch|Connect|About' not in got['railItems']:
+                    if not got['publicBar'] or 'Atlas|Films|Watch|Playlist|About' not in got['railItems']:
                         problems.append(f'{w}px {page}: missing desktop navigation')
                 if w < 901 and page != 'flat.html':
                     # 27 Dec 2026: phones wear the Atlas's own bar on every page; the older header stays with the older map.

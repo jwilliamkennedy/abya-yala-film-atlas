@@ -89,6 +89,8 @@ async def main():
 
         # 5. With motion, the seven turn in silence, and Play keeps one name; a film asked for is said once.
         c, g, ask = await opened(still=False); await ask('listen'); film = await ask('film'); await g.wait_for_timeout(7000)
+        assert await ask('film') == film, 'the seven wait for Play'
+        await ask('focus', '.play'); await keys(g, 'Enter'); await ask('focus', '.map'); await ask('said'); await g.wait_for_timeout(7000)
         assert await ask('film') != film and await ask('said') == []
         await ask('focus', '.next'); await keys(g, 'Enter'); said = await ask('said'); assert len(said) == 1 and await ask('film') in said[0], said
         await browser.close()

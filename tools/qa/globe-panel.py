@@ -40,12 +40,15 @@ async def main():
             assert film is None or await ask('film') == film
             await c.close()
 
-        # 2. The seven wait for the pointer and the keyboard, and go on after; Play pressed in the panel is obeyed; Pause stays.
+        # 2. The seven wait for a press of Play (1 Jan 2027). Then they wait for the pointer and the keyboard, and go on after; Play pressed in the panel is obeyed; Pause stays.
         c, g, ask = await opened(1280, 720)
-        first = await ask('film'); await g.mouse.move(1000, 400); await g.wait_for_timeout(6600)
-        assert await ask('film') == first, 'moved under the pointer'
-        await g.mouse.move(400, 400); await g.wait_for_timeout(6600)
+        first = await ask('film'); await g.mouse.move(400, 400); await g.wait_for_timeout(6600)
+        assert await ask('film') == first and await ask('state') == 'false', 'moved unasked'
+        await ask('press', '.play'); await g.mouse.move(1000, 400); await g.mouse.move(400, 400); await g.wait_for_timeout(6600)
         second = await ask('film'); assert second != first, 'did not go on after the pointer left'
+        await g.mouse.move(1000, 400); await g.wait_for_timeout(300); under = await ask('film'); await g.wait_for_timeout(6600)
+        assert await ask('film') == under, 'moved under the pointer'
+        await g.mouse.move(400, 400)
         await g.keyboard.press('Tab'); await ask('focus', '.picture')
         assert (await ask('focused')).startswith('picture')
         held = await ask('film'); await g.wait_for_timeout(6600)

@@ -240,8 +240,9 @@ for l in order:
 n_lang_films = works_with('languages')
 ind = [l for l in order if A.get(l, {}).get('indigenous') == 'yes']
 page('languages.html', 'Languages', f'Films on the Indigenous Cinema Atlas by the languages spoken in them, with Glottolog and ISO 639-3 codes.',
-     f'<h1>Languages</h1>'
-     f'<p class="who">{len(ind)} Indigenous languages across {n_lang_films:,} films with a recorded language, of {WORKS:,} films on the public map. Each language links to its Glottolog entry; where a credit names a language group rather than one variety, the group is linked. Languages are recorded only as a film’s credits or synopsis state them. Updated {TODAY}.</p>'
+     f'<h1 class="visually-hidden">Languages</h1>'
+     # John's wording, 1 Jan 2027
+     f'<p class="who">There are {len(ind)} languages across {n_lang_films:,} films that have been catalogued so far.</p>'
      # the index: Indigenous languages by region, then the other languages in the films; each with its count and decade strip
      + FACET_BAR + f'<div class="facet-index" data-choose="Choose a language" data-all="All languages" data-prev="Previous language" data-next="Next language">'
      + strip_key(LANG_LO)
@@ -269,7 +270,7 @@ def theme_menu(here):
     step = lambda j, arrow, word: (f'<a class="step" href="{esc(slug(ALL[j][1]))}.html" title="{esc(ALL[j][1])}" aria-label="{word}: {esc(ALL[j][1])}">{arrow}</a>' if 0 <= j < len(ALL)
                                    else f'<span class="step" aria-hidden="true">{arrow}</span>')
     return (f'<div class="facet-bar own"><details class="facet-pick"><summary><span>{esc(here)}</span></summary><div>{cols}</div></details>'
-            f'{step(i - 1, "←", "Previous theme")}{step(i + 1, "→", "Next theme")}<a class="all" href="../themes.html">All themes</a></div>')
+            f'{step(i - 1, "←", "Previous topic")}{step(i + 1, "→", "Next topic")}<a class="all" href="../themes.html">All topics</a></div>')
 OWN_CSS = '<link rel="stylesheet" href="../assets/facets-20261123.css?v=4">'
 PICK_JS = ("<script>document.addEventListener('click',function(e){var d=document.querySelector('.facet-pick');if(d.open&&!d.contains(e.target))d.open=false});"
            "document.addEventListener('keydown',function(e){var d=document.querySelector('.facet-pick');if(e.key==='Escape'&&d.open){d.open=false;d.firstChild.focus()}})</script>")
@@ -296,9 +297,10 @@ for old, now in OLD.items():
         f'<script>location.replace("{now}.html"+location.hash)</script></head><body><p>This theme is now called <a href="{now}.html">{esc(t)}</a>.</p></body></html>\n')
 for old_page in os.listdir(f'{BETA}/themes'):
     if old_page not in kept: os.remove(f'{BETA}/themes/{old_page}')
-page('themes.html', 'Themes', f'Films on the Indigenous Cinema Atlas by theme: {len(ALL)} themes in {len({f for f, _ in ALL})} families, each tagged from a published synopsis.',
-     f'<h1>Themes</h1>'
-     f'<p class="who">There are {n_th:,} of {WORKS:,} films tagged with a theme or themes so far, each from a published synopsis, with its source and link. While a film can carry several themes, its primary theme is listed first in the data. Updated {TODAY}.</p>'
+page('themes.html', 'Topics', f'Films on the Indigenous Cinema Atlas by theme: {len(ALL)} themes in {len({f for f, _ in ALL})} families, each tagged from a published synopsis.',
+     f'<h1 class="visually-hidden">Topics</h1>'
+     # John's wording, 1 Jan 2027
+     f'<p class="who">There are {n_th:,} of {WORKS:,} films adjoined to a theme so far.</p>'
      # the index: the five families, each theme with its count and decade strip
      + '<div class="facet-index">' + strip_key(THEME_LO) + ''.join(
          f'<section><h2>{esc(fam)}</h2><ul>' + ''.join(facet_row(esc(slug(t)), t, by_theme[t], THEME_LO).replace('href="#' + esc(slug(t)) + '"', f'href="themes/{esc(slug(t))}.html"') for t in tags if by_theme.get(t)) + '</ul></section>'

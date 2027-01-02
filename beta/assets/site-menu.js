@@ -39,7 +39,7 @@
 
 /* About, Data and CARE, and Resources read as one About: the same three tabs at the top of each page (22 Nov 2026). */
 (function(){
-  var pages=[['about.html','About'],['data.html','Data and CARE'],['resources.html','Resources']];
+  var pages=[['about.html','About'],['data.html','Data Ethics'],['resources.html','Resources']];
   var here=location.pathname.split('/').pop()||'index.html';
   if(here.indexOf('.')<0)here+='.html'; /* the .org serves /about for about.html */
   if(!pages.some(function(p){return p[0]===here;}))return;

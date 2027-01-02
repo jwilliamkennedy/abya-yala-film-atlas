@@ -29,7 +29,7 @@ TL_CSS = '''<style>
 .tl-time[hidden],.tl-stills[hidden]{display:none}
 /* 27 Dec 2026: with scripts on, the slider, the arrows and the eight stills hold their places from the first paint, so the decades below never move. */
 html[data-masthead] :is(.tl-time,.tl-stills)[hidden]{display:grid;visibility:hidden}
-.tl-year{font:400 clamp(30px,22px + 2.1vw,42px)/1 var(--serif);min-width:2.6em;font-variant-numeric:tabular-nums}
+.tl-year{font:400 30px/1 var(--serif);min-width:2.6em;font-variant-numeric:tabular-nums}@media(min-width:901px){.tl-year{font-size:40px}}
 .tl-n{color:var(--muted);font-size:15px;white-space:nowrap}
 .tl-range{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
 .tl-ends{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:-10px}
@@ -41,15 +41,14 @@ html[data-masthead] :is(.tl-time,.tl-stills)[hidden]{display:grid;visibility:hid
 .tl-page button:hover:not(:disabled){border-color:var(--ink)}.tl-page button:disabled{opacity:.35;cursor:default}
 @media(max-width:700px){.tl-page button{width:44px;height:44px}}
 .tl-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px}
-main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transform:translateY(6px) scale(.985);transition:opacity .28s ease,transform .28s ease}
+main .tl-stills a,:root main .tl-stills a{position:relative;display:block;aspect-ratio:16/9;border:0;overflow:hidden;background:var(--ui-wash,#e9ebed);color:#fff;opacity:0;transition:opacity .2s linear}
 :root main .tl-stills a.on{opacity:1;transform:none}
 :root main .tl-stills a[hidden]{display:block;visibility:hidden}
 .tl-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tl-stills span,.tl-stills span b,.tl-stills small{color:#fff}
 .tl-stills span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(12,14,16,.86));font:600 17.5px/1.2 'Atlas Serif','Atlas Serif Marks',Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .tl-stills span b{font-weight:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tl-stills small{display:block;margin-top:2px;font:400 13.5px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-stills a:hover img,.tl-stills a:focus-visible img{transform:scale(1.03)}.tl-stills img{transition:transform .3s ease}
+.tl-stills small{display:block;margin-top:2px;font:400 14px/1.3 var(--sans);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.tl-stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tl-time{grid-template-columns:auto 1fr}.tl-n{grid-column:1/-1;grid-row:3}}
 @media(prefers-reduced-motion:reduce){:root main .tl-stills a,.tl-stills img{transition:none;transform:none}}
 .decades-list{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink)}.decades-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border:0;border-bottom:1px solid var(--line);color:var(--ink)}.decades-list .nm{font:400 24px/1.2 AtlasTitle,var(--serif)}.decades-list .n{color:var(--muted);font-size:15px}.decades-list a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -209,20 +208,20 @@ json.dump([slim(f, r) for k in ks for f, r in sorted(decades[k], key=lambda x: (
 rows = ''.join(f'<li><a href="timeline/{k}s.html"><span class="nm">{k}s</span><span class="n">{len(decades[k]):,} film{s(len(decades[k]))}</span></a></li>' for k in ks)
 write('timeline.html', 'Timeline · Indigenous Cinema Atlas', f'{TOTAL:,} films on the public map; {len(dated):,} have a year and are shown by decade.',
       "<script>(function(){var m=/^#[dy](\\d{4})$/.exec(location.hash);if(m)location.replace('timeline/'+Math.floor(m[1]/10)*10+'s.html'+(location.hash[1]==='y'?location.hash:''))})()</script>"
-      + EXTRA_CSS + TL_CSS + f'<h1>Timeline</h1><p class="who">{TOTAL:,} films on the public map. {len(dated):,} have a year and are shown here by decade; {UNDATED:,} have no year recorded yet. <a href="./?menu=more">See film periods on the map</a>.</p>' + decade_bars() + TL_TIME + f'<ul class="decades-list">{rows}</ul>' + TL_JS)
-write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and the films you saved in Connect, on the Indigenous Cinema Atlas.', EXTRA_CSS + '''
+      + EXTRA_CSS + TL_CSS + f'<h1 class="visually-hidden">Timeline</h1><p class="who">There are {TOTAL:,} films on the public map; {len(dated):,} have a year noted in their sources. They are shown here by decade. {UNDATED:,} have no year recorded yet. <a href="./?menu=more">See film periods on the map</a>.</p>' + decade_bars() + TL_TIME + f'<ul class="decades-list">{rows}</ul>' + TL_JS)
+write('screening.html', 'Saved · Indigenous Cinema Atlas', 'Your screening list and the films you saved in Playlist, on the Indigenous Cinema Atlas.', EXTRA_CSS + '''
 <style>.tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--ui-wash,#e9ebed);margin:14px 0 18px}
 .tabs button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ui-surface,#fbfcfc);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.12)}
 .tabs small{margin-left:6px;color:var(--muted);font-size:14px}
 #sets li{grid-template-columns:1fr}#views li{grid-template-columns:1fr auto}#views .open{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}</style>
 <h1>Saved</h1>
-<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false" tabindex="-1">Connect<small id="n-views"></small></button></div>
+<div class="tabs" role="tablist" aria-label="Saved"><button type="button" role="tab" id="t-films" aria-controls="p-films" aria-selected="true">Screening list<small id="n-films"></small></button><button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false" tabindex="-1">Playlist<small id="n-views"></small></button></div>
 <section id="p-films" role="tabpanel" aria-labelledby="t-films"><p class="who">Films you add from filmmaker pages, the timeline and Watch gather here, kept in this browser. Reorder them, add notes, and copy the list into a syllabus.</p>
 <div class="actions"><button type="button" class="primary" id="copy">Copy as syllabus</button><button type="button" id="csv">Download CSV</button><button type="button" id="clear">Clear list</button></div>
 <p id="empty" class="who" tabindex="-1">Nothing here yet. Use “Save” on any film.</p><ol class="tl" id="list"></ol><p id="msg" class="note" aria-live="polite"></p>
 </section>
-<section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="sets-empty" class="who">Nothing saved yet. In Connect, choose films and press Save.</p><p id="sets-who" class="who" hidden>Saved in this browser. Only you see these.</p><ol class="tl" id="sets"></ol>
+<section id="p-views" role="tabpanel" aria-labelledby="t-views" hidden><p id="sets-empty" class="who">Nothing saved yet. In Playlist, choose films and press Save.</p><p id="sets-who" class="who" hidden>Saved in this browser. Only you see these.</p><ol class="tl" id="sets"></ol>
 <div id="old-views" hidden><h2>Map views</h2><ol class="tl" id="views"></ol></div></section>
 <script>(()=>{const $=s=>document.querySelector(s),S=()=>window.AtlasScreening;const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const at=x=>String(x.page||'').replace('/timeline/maker/','/maker/');

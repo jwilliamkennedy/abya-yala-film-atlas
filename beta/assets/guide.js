@@ -7,7 +7,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
 const forced=/[?&]guide=1\b/.test(location.search);
 const h=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
-const ROWS=[['Find','Films, filmmakers, languages'],['Filmmakers','A to Z, or those at the centre'],['Themes','Light every land whose films carry a theme'],['Genres','Form, length, years'],['Connect','Set two films side by side and cite why']];
+const ROWS=[['Find','Films, filmmakers, languages'],['Filmmakers','A to Z, or those at the centre'],['Topics','Light every land whose films carry a topic'],['Genres','Form, length, years'],['Playlist','Set two films side by side and cite why']];
 let card=null,opener=null;
 
 function build(){
@@ -58,7 +58,7 @@ function linesNote(){
  if(get(LINES))return;const panel=document.getElementById('globe-theme-panel');if(!panel||document.getElementById('atlas-guide-note'))return;
  const n=h('div','atlas-guide-note');n.id='atlas-guide-note';n.setAttribute('role','note');
  const ok=h('button',null,'Got it');ok.type='button';ok.addEventListener('click',()=>{set(LINES);n.remove();});
- n.append(h('span',null,'Lines connect films that share a theme.'),ok);panel.after(n);
+ n.append(h('span',null,'Lines connect films that share a topic.'),ok);panel.after(n);
 }
 document.addEventListener('change',e=>{if(e.target?.id!=='weave-map-theme')return;if(e.target.value)linesNote();else document.getElementById('atlas-guide-note')?.remove();},true);
 

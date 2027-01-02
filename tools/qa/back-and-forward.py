@@ -79,14 +79,14 @@ async def main():
         await press(g, HOME + '.all-films')
         await walk(g, 'pictures', [(lambda: scroll(g, '.wall', 700), lambda: press(g, HOME + '.wall-film a[href*="film"]', 14)), (None, None)]); await g.context.close()
 
-        # Watch: the player adds no step of its own, and a theme taken off by Back leaves the film playing
-        g = await page(); await go(g, 'watch.html?q=maya#FILM-4307'); await g.select_option('#theme', 'Kinship')
+        # Watch: the player adds no step of its own; a film started is a step and so is a theme: Back returns to the film before, then takes the theme off
+        g = await page(); await go(g, 'watch.html?q=maya#FILM-4307'); first = (await g.evaluate(SEEN))['film']; await g.select_option('#theme', 'Kinship')
         await walk(g, 'Watch', [(lambda: press(g, '#az .card .t a'), lambda: press(g, '#now-title a')), (None, None)])
         await g.evaluate('void setTimeout(()=>history.back(),20)'); await ready(g)
-        for go_on in (False, True):
-            if go_on: await g.evaluate('history.back()'); await g.wait_for_timeout(600)
-            seen = await g.evaluate(SEEN); playing = seen['film'] if not go_on else playing
-            assert seen['film'] == playing and seen['theme'] == ('' if go_on else 'Kinship') and seen['q'] == 'maya' and '#FILM-4307' not in seen['url'], seen
+        seen = await g.evaluate(SEEN); assert seen['film'] != first and seen['theme'] == 'Kinship' and '#FILM-4307' not in seen['url'], seen
+        for theme in ('Kinship', ''):
+            await g.evaluate('history.back()'); await g.wait_for_timeout(600); seen = await g.evaluate(SEEN)
+            assert seen['film'] == first and seen['theme'] == theme and seen['q'] == 'maya' and '#FILM-4307' in seen['url'], seen
         await walk(g, 'Watch to globe', [(None, lambda: press(g, '#now-map')), (None, None)])
         # a page brought back whole from the browser's cache shows what was saved and the language chosen since
         await g.evaluate('void setTimeout(()=>history.back(),20)'); await g.wait_for_timeout(300); await ready(g)
