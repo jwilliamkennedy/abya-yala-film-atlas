@@ -3,7 +3,7 @@
    Browse: shelves you scroll sideways (newest, short and feature films, the five theme families), then countries by name;
    A–Z: every film in one index under letters (by title or filmmaker) or decades (newest first), with a strip to jump.
    Data: beta/watch-data.js, written by tools/atlas/build.py. A card plays its film in the player; a film whose host does
-   not allow playing here shows the ways to watch it in the player's place. Addresses: watch.html?theme=Kinship · ?c=CAN · ?view=az · #<film id>
+   not allow playing here shows the ways to watch it in the player's place. Addresses: watch.html?theme=Kinship · ?c=CAN · ?view=az · ?q=luna&here=1 · #<film id>
    · ?list=FILM-1,FILM-2&title=… (films back to back) · ?row=back (the back row). Ways to watch are worded and ordered by assets/watching.js. */
 (()=>{'use strict';
 const W=window.ATLAS_WATCH||{},data=W.films||[],COUNTRY=W.countries||{};
@@ -13,15 +13,18 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}};
 // Each film's links stand in the order a reader should meet them; the first that plays here is the one played (27 Dec 2026).
 const A=window.AtlasWatching;for(const f of data)f.links=A.order(f.links);
+// A film under ten minutes with no form recorded is a short film: the one shelf of short films holds it (1 Jan 2027).
+for(const f of data)if(f.brief&&!f.len)f.len='S';
 const byFid=new Map(data.map(f=>[f.fid,f]));
 // A page that rents, sells or asks for a sign-in does not show the whole film in a frame, so it is offered as a link.
 const SHUT=new Set(['rent','subscription','library','signin','paid']),open=l=>!!l.embed&&!SHUT.has(A.kind(l)),plays=new Map();
 const playable=f=>{if(!plays.has(f))plays.set(f,f.links.find(open));return plays.get(f);};
 // Every service that has the film, once each (24 Dec 2026): the one used here first, then the others.
 const services=(f,first)=>[first,...f.links].filter((l,i,a)=>l&&/^https:/.test(l.url)&&a.findIndex(m=>m&&A.site(m)===A.site(l))===i);
-const wayHTML=(l,attr='')=>{const w=A.words(l);return `<a${attr} href="${esc(l.url)}" target="_blank" rel="noopener">${w?`<span>${esc(w)}</span> · `:''}<span>${esc(A.site(l))}</span> ↗</a>`;};
+const wayHTML=(l,attr='')=>{const w=A.words(l);return `<a${attr} href="${esc(l.url)}" target="_blank" rel="noopener">${w?`<span>${esc(w)}</span> · `:''}<span>${esc(A.site(l))}</span> ↗\uFE0E</a>`;};
 const makerText=f=>f.makers.map(m=>m.name).join(', ');
-const peopleText=f=>[...new Set(f.makers.map(m=>m.people).filter(Boolean))].join(', ');
+// A maker carries an affiliation (people) or, for a collaborator, a role. The two are never read as one another.
+const peopleText=f=>[...new Set(f.makers.map(m=>m.people||m.role).filter(Boolean))].join(', ');
 const mapHref=f=>`./?film=${encodeURIComponent(f.fid)}`;
 const filmHref=f=>`film/${encodeURIComponent(f.fid)}.html`,slug=t=>norm(t).replace(/[^a-z0-9]+/g,' ').trim().replace(/ /g,'-');
 const namesHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html">${esc(m.name)}</a>`).join(', ');
@@ -29,7 +32,7 @@ const namesHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.h
 const FORMS=new Set(data.flatMap(f=>(f.fx||'').split(' · ').slice(0,-1)).concat('Short','Feature'));
 const facts=f=>{const p=(f.fx||'').split(' · ').filter(Boolean),last=p[p.length-1];return last&&!FORMS.has(last)?{form:p.slice(0,-1),langs:last.split(', ')}:{form:p,langs:[]};};
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`;};
-const makersHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html">${esc(m.name)}</a>${m.people?` (${esc(m.people)})`:''}`).join(', ');
+const makersHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html" translate="no">${esc(m.name)}</a>${m.people?` (${esc(m.people)})`:''}${m.role?` · <span class="credit-role">${esc(m.role)}</span>`:''}`).join(', ');
 const THEME_VOCAB=W.families||{"Land and Environment":["Land Defense","Water","Extractivism","Environmental Change","More-than-Human Relations","Food Sovereignty"],"Sovereignty and Politics":["Sovereignty and Self-Determination","Resistance Movements","Borders","Displacement and Migration","State Violence and Genocide","Justice, Truth and Reconciliation","MMIWG2S"],"Knowledge and Continuity":["Linguistic Preservation","Memory and Oral History","Elders and Knowledge","Cosmology and Origin Stories","Residential and Boarding Schools","Archives, Museums and Repatriation"],"Lives and Relations":["Kinship","Youth","Women and Gender","LGBTQIA2S","Health and Healing","Urban Indigeneity"],"Expression and Representation":["Music and Performance","Art, Craft and Making","Non-Conformity / Punk Film","Self-Representation and Countering Stereotypes","Collective and Community Media"]},FAMILIES=Object.keys(THEME_VOCAB);
 const params=new URLSearchParams(location.search);
 // The presence of fromGlobe is the navigation intent, even when a camera
@@ -41,29 +44,31 @@ function syncGlobeReturn(){
 }
 syncGlobeReturn();addEventListener('pageshow',syncGlobeReturn);addEventListener('popstate',syncGlobeReturn);addEventListener('hashchange',syncGlobeReturn);
 const state={view:'browse',q:'',theme:params.get('theme')||'',pick:null,sort:'title',here:false,now:null};
-try{const s=JSON.parse(localStorage.getItem('atlas-watch-view')||'{}');if(['maker','new','title'].includes(s.sort))state.sort=s.sort;state.here=!!s.here;}catch(e){}
-const remember=()=>{try{localStorage.setItem('atlas-watch-view',JSON.stringify({sort:state.sort,here:state.here}));}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('atlas-watch-view')||'{}');if(['maker','new','title'].includes(s.sort))state.sort=s.sort;}catch(e){}
+const remember=()=>{try{localStorage.setItem('atlas-watch-view',JSON.stringify({sort:state.sort}));}catch(e){}};
 const countryName=c=>COUNTRY[c]||c;
 const listNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 /* ---------- the player ---------- */
-let airTimer=0,airEnds=0;
 const frame=$('#now-frame');frame.referrerPolicy='strict-origin-when-cross-origin';
 const onYouTube=u=>/youtube/.test(u||''),onVimeo=u=>/vimeo/.test(u||'');
 // The player's address: the film from a given second, playing only when the reader's own press asked for it.
 function playerURL(u,{auto,from}){let p;try{p=new URL(u);}catch(e){return u;}
  if(onYouTube(u)){p.searchParams.set('enablejsapi','1');if(/^http/.test(location.origin))p.searchParams.set('origin',location.origin);if(from>0)p.searchParams.set('start',String(from));}
  if(auto)p.searchParams.set('autoplay','1');if(onVimeo(u)&&from>0)p.hash='t='+from+'s';return p.href;}
-function play(f,{scroll=false,quiet=false,auto=false,walk=false,air=-1,link:chosen=null,shut=false}={}){
+function play(f,{scroll=false,quiet=false,auto=false,walk=false,link:chosen=null,shut=false}={}){
  syncGlobeReturn();
- const kept=!chosen&&air<0&&!shut?place(f):null;
- const embed=shut?null:chosen||kept?.link||playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;state.now=f.fid;if(air<0&&airEnds){airEnds=0;clearTimeout(airTimer);airPaint();}if(!walk)trailAdd(f.fid);
- const from=air>0?air:kept?kept.at:0;listen(f,embed);
+ const kept=!chosen&&!shut?place(f):null;
+ const embed=shut?null:chosen||kept?.link||playable(f),l=embed||f.links.find(v=>{try{return new URL(v.url).protocol==='https:';}catch{return false;}});if(!l)return;
+ // A new film is said once: by its title where the keyboard goes there, and otherwise as it changes.
+ $('#now-title').ariaLive=scroll||quiet||!state.now?'off':'polite';state.now=f.fid;if(!walk)trailAdd(f.fid);
+ const from=kept?kept.at:0;listen(f,embed);
  const box=frame.parentElement,outside=$('#now-external'),link=$('#now-external-link');
  // Keep a single permanent provider link and switch its visibility only after its target is set.
  if(embed){const u=playerURL(embed.embed,{auto,from});
   // a new film replaces the player's page instead of adding a step to the browser's history, so Back leaves Watch as expected (13 Dec 2026)
-  if(frame.getAttribute('src')&&frame.contentWindow){try{frame.contentWindow.location.replace(u);frame.dataset.src=u;}catch(x){frame.src=u;}}else frame.src=u;frame.title='Player: '+f.t;}
+  // the first film too: on the way back to Watch the browser has already filled the player, and a second address there cut off Forward (1 Jan 2027)
+  try{frame.contentWindow.location.replace(u);}catch(x){frame.src=u;}frame.title='Player: '+f.t;}
  else{frame.removeAttribute('src');$('#now-external-title').textContent=f.t;
   let row=link.parentElement;if(!row.classList.contains('now-services')){row=document.createElement('div');row.className='now-services';link.before(row);row.append(link);}
   while(link.nextSibling)link.nextSibling.remove();
@@ -71,7 +76,7 @@ function play(f,{scroll=false,quiet=false,auto=false,walk=false,air=-1,link:chos
   for(const s of ways.slice(1)){const a=document.createElement('a');a.className='btn';a.href=s.url;a.target='_blank';a.rel='noopener';a.innerHTML=wayInside(s);row.append(a);}}
  outside.hidden=!!embed;frame.hidden=!embed;box.classList.toggle('external-only',!embed);
  const x=facts(f);
- $('#now-title').innerHTML=`<a href="${esc(filmHref(f))}">${esc(f.t)}</a>${f.y?` <a class="yr" href="timeline/${Math.floor(f.y/10)*10}s.html#y${f.y}">${f.y}</a>`:''}`;
+ $('#now-title').innerHTML=`<a href="${esc(filmHref(f))}" translate="no">${esc(f.t)}</a>${f.y?` <a class="yr" href="timeline/${Math.floor(f.y/10)*10}s.html#y${f.y}">${f.y}</a>`:''}`;
  $('#now-by').innerHTML=`<span class="who">${makersHTML(f)}</span>`+[f.min&&`${f.min} min`,...x.form].filter(Boolean).map(v=>`<span class="fact"> · <span>${esc(v)}</span></span>`).join('');
  const list_=(label,items)=>items.length?`<span class="set"><b>${label}</b> ${items.join(', ')}</span>`:'';
  $('#now-in').innerHTML=list_('Themes',(f.th||[]).map(t=>`<a href="themes/${esc(slug(t))}.html">${esc(t)}</a>`))+list_('Languages',x.langs.map(v=>`<a href="languages.html#${esc(slug(v))}">${esc(v)}</a>`));
@@ -79,14 +84,14 @@ function play(f,{scroll=false,quiet=false,auto=false,walk=false,air=-1,link:chos
  $('#now-ways').innerHTML='<b>Watch</b> '+services(f,l).map((s,i)=>wayHTML(s,i?'':' id="now-out"')).join('<i>, </i>');
  $('#now-from').hidden=!(kept&&embed);if(kept)$('#now-at').textContent=clock(kept.at);
  const map=$('#now-map');map.href=mapHref(f);
- const scr=$('#now-scr');Object.assign(scr.dataset,{fid:f.fid,rid:f.makers[0].id,title:f.t,year:f.y||'',maker:makerText(f),
+ const scr=$('#now-scr');Object.assign(scr.dataset,{fid:f.fid,also:ALSO[f.fid]||'',rid:f.makers[0].id,title:f.t,year:f.y||'',maker:makerText(f),
   page:`maker/${encodeURIComponent(f.makers[0].id)}.html#${encodeURIComponent(f.fid)}`,watch:l.url});
  window.dispatchEvent(new Event('screening-change'));
  for(const c of document.querySelectorAll('.card'))paintCard(c);
  renderQueue(f);stepsPaint();
  if(scroll){const b=box.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight)$('#now').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
  if(!quiet)try{history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(f.fid));}catch(e){}}
-const wayInside=l=>{const w=A.words(l);return (w?`<span>${esc(w)}</span> · `:'<span>Watch at</span> ')+`<span>${esc(A.site(l))}</span> ↗`;};
+const wayInside=l=>{const w=A.words(l);return (w?`<span>${esc(w)}</span> · `:'<span>Watch at</span> ')+`<span>${esc(A.site(l))}</span> ↗\uFE0E`;};
 
 /* What the player says (27 Dec 2026). YouTube and Vimeo tell the page that holds them how far a film has run and when it ends.
    With that a list goes on to its next film, a film in two parts goes on to its second, and a film left half way
@@ -108,8 +113,8 @@ addEventListener('message',e=>{if(!ear.loaded||!ear.link||e.source!==frame.conte
   if(d.event==='onStateChange'&&i===0)finished();}
  else{if(d.event==='ready'){ask();return;}ear.heard=true;const v=d.data||{};if(v.duration>0)ear.d=Number(v.duration);
   if(d.event==='ended'||d.event==='finish')finished();else if(v.seconds!==undefined)reached(Number(v.seconds));}});
-function reached(t){if(airEnds||ear.ended||Math.abs(t-ear.saved)<5)return;ear.saved=t;keepPlace(ear.fid,ear.link.embed,t,ear.d);}
-function finished(){if(ear.ended)return;ear.ended=true;keepPlace(ear.fid,'',0,0);if(airEnds)return;
+function reached(t){if(ear.ended||Math.abs(t-ear.saved)<5)return;ear.saved=t;keepPlace(ear.fid,ear.link.embed,t,ear.d);}
+function finished(){if(ear.ended)return;ear.ended=true;keepPlace(ear.fid,'',0,0);
  const f=byFid.get(ear.fid),parts=f?f.links.filter(l=>open(l)&&A.part(l)):[],p=parts[parts.indexOf(ear.link)+1];
  if(p&&A.part(ear.link)){play(f,{auto:true,link:p,walk:true});return;}
  const next=inList(ear.fid)?listStep(1):null;if(next)play(next,{auto:true});}
@@ -119,7 +124,7 @@ function keepPlace(fid,embed,t,d){const p=places_();if(t<30||(d&&t>d-Math.max(15
  const ids=Object.keys(p);if(ids.length>300)for(const id of ids.sort((a,b)=>p[a][2]-p[b][2]).slice(0,ids.length-300))delete p[id];
  try{localStorage.setItem(PLACES,JSON.stringify(p));}catch(e){}}
 function place(f){const p=places_()[f.fid];if(!Array.isArray(p)||!(p[1]>=30))return null;const link=f.links.find(l=>open(l)&&l.embed===p[0]);return link?{link,at:Math.floor(p[1])}:null;}
-$('#now-again').onclick=()=>{const f=byFid.get(state.now),l=ear.link;if(!f)return;keepPlace(f.fid,'',0,0);play(f,{auto:true,walk:true,link:A.part(l||{})?null:l});$('#now-title a')?.focus({preventScroll:true});};
+$('#now-again').onclick=()=>{const f=byFid.get(state.now),l=ear.link;if(!f)return;keepPlace(f.fid,'',0,0);play(f,{auto:true,walk:true,link:A.part(l||{})?null:l});toTitle();};
 
 /* Films back to back (27 Dec 2026): watch.html?list=FILM-1,FILM-2,… plays those films in that order; ?title= names the list.
    The list stands where Related films stands. A film that cannot play here shows its ways to watch and waits for the reader. */
@@ -154,23 +159,25 @@ function shareFilm(){const f=data.find(g=>g.fid===state.now);if(!f)return;const 
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>said('Link copied'),fallback);else fallback();}
 $('#now-share')?.addEventListener('click',shareFilm);
 /* Related films: films that play here, nearest to the one playing first. Nearest means the same filmmaker, then the same
-   people, then a shared country, then the most shared themes; among equals, films with a picture, then a fixed mix. */
-function related(f){const mk=new Set(f.makers.map(m=>m.id)),pp=new Set(f.makers.map(m=>m.people).filter(Boolean)),cc=new Set(f.c||[]),th=new Set(f.th||[]),fm=new Set(f.fam||[]);
- const near=g=>(g.makers.some(m=>mk.has(m.id))?4000:0)+(g.makers.some(m=>m.people&&pp.has(m.people))?2000:0)+((g.c||[]).some(c=>cc.has(c))?1000:0)
+   affiliation as the record words it, then the most shared themes; among equals, a shared country, then films with a picture, then a fixed mix.
+   A value that names no people of its own ("Multiple Indigenous peoples") is not an affiliation two films can share. */
+const affiliations=f=>f.makers.map(m=>m.people).filter(p=>p&&!/\bindigenous\b|pueblos ind[ií]genas/i.test(p)).map(slug);
+function related(f){const mk=new Set(f.makers.map(m=>m.id)),pp=new Set(affiliations(f)),cc=new Set(f.c||[]),th=new Set(f.th||[]),fm=new Set(f.fam||[]);
+ const near=g=>(g.makers.some(m=>mk.has(m.id))?4000:0)+(affiliations(g).some(p=>pp.has(p))?2000:0)+((g.c||[]).some(c=>cc.has(c))?1:0)
   +(g.th||[]).filter(x=>th.has(x)).length*6+(g.fam||[]).filter(x=>fm.has(x)).length*2;
  return data.filter(g=>g.fid!==f.fid&&playable(g)).map(g=>[near(g),(g.img||ytId(playable(g).embed))?1:0,hash(f.fid+g.fid),g])
   .sort((a,b)=>b[0]-a[0]||b[1]-a[1]||a[2]-b[2]).slice(0,12).map(x=>x[3]);}
-// as many rows as fit whole (64px or taller, 12px apart); they share the height, and the rest are hidden
-function fitQueue(){const ol=$('#queue-list'),h=ol.clientHeight;if(!h||$('#queue').dataset.list)return;const n=Math.max(1,Math.floor((h+12)/76));
- [...ol.children].forEach((li,i)=>{li.hidden=i>=n;});ol.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;}
+// whole rows only, each as tall as its credit needs (76px or more, 12px apart); one that does not fit is passed over, and the rows shown share the height
+function fitQueue(){const ol=$('#queue-list'),rows=[...ol.children];let room=ol.clientHeight+12;if(room<13||$('#queue').dataset.list)return;
+ ol.style.alignContent='start';for(const li of rows)li.hidden=false;const tall=rows.map(li=>li.offsetHeight+12);ol.style.alignContent='';
+ rows.forEach((li,i)=>{li.hidden=i>0&&tall[i]>room;if(!li.hidden)room-=tall[i];});}
 function renderQueue(f){const q=$('#queue'),back=inList(f.fid)||list.ids.length>0,items=back?list.ids.map(id=>byFid.get(id)):related(f),ol=$('#queue-list');q.hidden=!items.length;
  if(back)q.dataset.list='1';else delete q.dataset.list;
  $('#queue-h').textContent=back?list.title||'Films in this list':'Related films';$('#list-leave').hidden=!back;
  const whole=items.reduce((n,g)=>n+(g.min||NaN),0);$('#list-n').hidden=!back;$('#list-n').innerHTML=back?`<span>${items.length} film${items.length===1?'':'s'}</span>${whole?` · <span>${whole} min</span>`:''}`:'';
- ol.style.gridTemplateRows='';
- ol.innerHTML=items.map(g=>{const on=g.fid===f.fid,w=playable(g)?'':A.say(g.links[0]);return `<li class="q-item${on?' now':''}">`
-  +`<button type="button" class="q-pic" data-play="${esc(g.fid)}" tabindex="-1" aria-hidden="true">${picture(g,false)}</button><div class="q-text"><p class="t"><a href="#${esc(g.fid)}" data-play="${esc(g.fid)}"${on?' aria-current="true"':''}>${esc(g.t)}</a>${g.y?`<small>${g.y}</small>`:''}</p>`
-  +`<p class="by">${makersHTML(g)}${back&&w?` · ${esc(w)}`:''}</p></div></li>`;}).join('');
+ ol.innerHTML=items.map(g=>{const on=g.fid===f.fid,w=playable(g)?'':sayHTML(g.links[0]);return `<li class="q-item${on?' now':''}">`
+  +`<button type="button" class="q-pic" data-play="${esc(g.fid)}" tabindex="-1" aria-hidden="true">${picture(g,false)}</button><div class="q-text"><p class="t"><a href="#${esc(g.fid)}" data-play="${esc(g.fid)}" translate="no"${on?' aria-current="true"':''}>${esc(g.t)}</a>${g.y?`<small>${g.y}</small>`:''}</p>`
+  +`<p class="by">${makersHTML(g)}${back&&w?` · ${w}`:''}</p></div></li>`;}).join('');
  watchImages(ol);if(back){const now=ol.querySelector('.now');if(now&&ol.scrollHeight>ol.clientHeight)ol.scrollTop=now.offsetTop-ol.offsetTop-76;}else requestAnimationFrame(fitQueue);}
 /* Back and Forward (19 Dec 2026): the films played in this tab, in order, so a viewer can return to one and come forward again.
    Kept for the tab only (sessionStorage); playing a new film from the middle drops the films that were ahead, as a browser does. */
@@ -184,8 +191,11 @@ const stepTo=d=>inList(state.now)?listStep(d):byFid.get(trail.list[trail.at+d])|
 function stepsPaint(){for(const [id,d,word] of [['#trail-back',-1,'Back to '],['#trail-fwd',1,'On to ']]){const b=$(id),f=stepTo(d);b.hidden=!f;if(!f)continue;
   b.querySelector('.to').textContent=f.t;b.setAttribute('aria-label',word+f.t);b.title=word+f.t;}
  $('#steps').hidden=!stepTo(-1)&&!stepTo(1);$('#next').hidden=inList(state.now);}
-function trailStep(d){const f=stepTo(d);if(!f)return;if(!inList(state.now)){trail.at+=d;try{sessionStorage.setItem('atlas-watch-trail',JSON.stringify(trail));}catch(e){}play(f,{auto:true,walk:true});}else play(f,{auto:true});}
+function trailStep(d){const f=stepTo(d);if(!f)return;if(!inList(state.now)){trail.at+=d;try{sessionStorage.setItem('atlas-watch-trail',JSON.stringify(trail));}catch(e){}play(f,{auto:true,walk:true});}else play(f,{auto:true});
+ if($(d<0?'#trail-back':'#trail-fwd').hidden)toTitle();}
 $('#trail-back').onclick=()=>trailStep(-1);$('#trail-fwd').onclick=()=>trailStep(1);
+// Where the pressed control is gone, or the player is elsewhere on the page, the keyboard goes on from the film's title.
+const toTitle=()=>$('#now-title a')?.focus({preventScroll:true});
 $('#now-ribbon').onclick=()=>$('#now-scr').click();
 $('#next').onclick=()=>{const p=visible().filter(f=>playable(f)&&f.fid!==state.now);const all=p.length?p:data.filter(f=>playable(f)&&f.fid!==state.now);
  if(all.length)play(all[Math.floor(Math.random()*all.length)],{auto:true});};
@@ -199,40 +209,44 @@ const sel=$('#theme'),knownThemes=new Set(Object.values(THEME_VOCAB).flat());
    +ts.filter(t=>themeCount.get(t)).map(t=>`<option value="${esc(t)}">${esc(t)} (${themeCount.get(t)||0})</option>`).join('')+'</optgroup>';}
  sel.insertAdjacentHTML('beforeend',h);}
 // The view an address asks for: read on arrival, and again when the browser's Back returns to one.
-function readView(){const params=new URLSearchParams(location.search);state.theme=params.get('theme')||'';state.pick=null;state.view='browse';
+function readView(){const params=new URLSearchParams(location.search);state.q=$('#q').value=params.get('q')||'';state.here=params.get('here')==='1';state.theme=params.get('theme')||'';state.pick=null;state.view='browse';
 if(state.theme&&!knownThemes.has(state.theme)&&!(state.theme.startsWith('fam:')&&FAMILIES.includes(state.theme.slice(4))))state.theme='';
 if(params.get('c')){const cs=params.get('c').split(',').filter(c=>COUNTRY[c]);if(cs.length)state.pick={kind:'c',keys:cs,label:listNames(cs.map(countryName))};}
 if(params.get('brief'))state.pick={kind:'brief',keys:['10'],label:'Under ten minutes'};
 if(params.get('len')==='S'||params.get('len')==='F')state.pick={kind:'len',keys:[params.get('len')],label:params.get('len')==='S'?'Short films':'Feature films'};
-if(state.theme||state.pick||params.get('view')==='az')state.view='az';}
+if(state.q||state.here||state.theme||state.pick||params.get('view')==='az')state.view='az';}
 readView();
 
-const hay=new Map(data.map(f=>[f.fid,norm([f.t,f.y,makerText(f),peopleText(f),...(f.th||[]),...(f.c||[]).map(countryName),f.fx].join(' '))]));
-function visible(){const q=norm(state.q).trim(),th=state.theme,p=state.pick;
+// What a film is found by, in the one search key of the home, the Index and Watch (assets/search-key.js).
+const LANDS=window.ATLAS_WATCH_LANDS||{};
+const hay=new Map(data.map(f=>[f.fid,AtlasSearch.key([f.t,f.y,makerText(f),peopleText(f),...f.makers.map(m=>LANDS[m.id]),...(f.th||[]),...(f.c||[]).map(countryName),f.fx].join(' '))]));
+function visible(){const q=AtlasSearch.words(state.q),th=state.theme,p=state.pick;
  return data.filter(f=>(!state.here||playable(f))
   &&(!th||(th.startsWith('fam:')?(f.fam||[]).includes(th.slice(4)):(f.th||[]).includes(th)))
   &&(!p||(p.kind==='c'?(f.c||[]).some(c=>p.keys.includes(c)):p.kind==='brief'?!!f.brief:p.keys.includes(f.len)))
-  &&(!q||q.split(/\s+/).every(w=>hay.get(f.fid).includes(w))));}
+  &&q.every(w=>hay.get(f.fid).includes(w)));}
 
 /* ---------- cards ---------- */
 const THREAD='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="3"/><path d="M44 16 C66 30 50 46 62 60 C74 74 56 88 66 104" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 const ytId=e=>(e.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/)||[])[1];
 const vimeoId=e=>(e.match(/player\.vimeo\.com\/video\/(\d+)/)||[])[1];
-const isSaved=fid=>{try{return (window.AtlasScreening?.load()||JSON.parse(localStorage.getItem('atlas-screening-v1')||'[]')).some(x=>x.fid===fid);}catch(e){return false;}};
-// a film's picture: a typographic tile (with the people's name on cards) under the image, which fades in when it loads
-function picture(f,named=true){const l=playable(f),people=named?peopleText(f):'';
+const ALSO=window.ATLAS_WATCH_ALSO||{};   // a film's other id, when it has one
+const isSaved=fid=>{try{return (window.AtlasScreening?.load()||JSON.parse(localStorage.getItem('atlas-screening-v1')||'[]')).some(x=>x.fid===fid||x.fid===ALSO[fid]);}catch(e){return false;}};
+// a film's picture: a typographic tile (with the affiliation on cards) under the image, which fades in when it loads
+function picture(f,named=true){const l=playable(f),people=named?[...new Set(f.makers.map(m=>m.people).filter(Boolean))].join(', '):'';
  const imgs=[f.img,l&&ytId(l.embed)&&`https://i.ytimg.com/vi/${ytId(l.embed)}/mqdefault.jpg`].filter(Boolean);
  const vim=!imgs.length&&l&&vimeoId(l.embed);
- return `<span class="tile" aria-hidden="true">${THREAD}${people?`<i>${esc(people)}</i>`:''}</span>`
+ return `<span class="tile" aria-hidden="true">${THREAD}${people?`<i translate="no">${esc(people)}</i>`:''}</span>`
   +`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${imgs.length?` src="${esc(imgs[0])}" data-next="${esc(imgs.slice(1).join(' '))}"`:''}${vim?` data-vimeo="${vim}"`:''}>`;}
-const badgeText=(f,on)=>on?'In the player':playable(f)?'▶ Play':A.say(f.links[0]);
+const sayHTML=l=>[A.words(l),A.site(l)].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join(' · ');   // the words and the site apart, so that each is put into the reader's language
+const badgeHTML=(f,on)=>on?'In the player':playable(f)?'Play':sayHTML(f.links[0]);
 function card(f){const on=isSaved(f.fid),now=f.fid===state.now;
- return `<li class="card${now?' now':''}" data-fid="${esc(f.fid)}"><button type="button" class="pic" data-play="${esc(f.fid)}" aria-label="${playable(f)?'Play '+esc(f.t):esc(f.t)+': '+esc(A.say(f.links[0]))}">${picture(f)}<span class="badge">${esc(badgeText(f,now))}</span></button>`
-  +`<button type="button" class="save" data-card-save aria-pressed="${on}" aria-label="${on?'Saved':'Save'}: ${esc(f.t)}" title="${on?'Saved':'Save'}">${on?'✓':'＋'}</button>`
-  +`<div class="meta"><p class="t"><a href="#${esc(f.fid)}" data-play="${esc(f.fid)}"${now?' aria-current="true"':''}>${esc(f.t)}</a>${f.y||f.min?`<small>${[f.y,f.min&&f.min+' min'].filter(Boolean).join(' · ')}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
+ return `<li class="card${now?' now':''}" data-fid="${esc(f.fid)}"><button type="button" class="pic" data-play="${esc(f.fid)}">${picture(f)}<span class="badge${playable(f)?' plays':''}">${badgeHTML(f,now)}</span> <span class="visually-hidden" translate="no">${esc(f.t)}</span></button>`
+  +`<button type="button" class="save" data-card-save aria-pressed="${on}" title="${on?'Saved':'Save'}"><span aria-hidden="true">${on?'✓':'＋'}</span><span class="visually-hidden">Save</span> <span class="visually-hidden" translate="no">${esc(f.t)}</span></button>`
+  +`<div class="meta"><p class="t"><a href="#${esc(f.fid)}" data-play="${esc(f.fid)}" translate="no"${now?' aria-current="true"':''}>${esc(f.t)}</a>${f.y||f.min?`<small>${[f.y,f.min&&f.min+' min'].filter(Boolean).join(' · ')}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
 // the film in the player is marked wherever it stands on the shelves
 function paintCard(c){const now=c.dataset.fid===state.now;if(now===c.classList.contains('now'))return;c.classList.toggle('now',now);const f=byFid.get(c.dataset.fid),a=c.querySelector('.t a');
- c.querySelector('.badge').textContent=badgeText(f,now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
+ c.querySelector('.badge').innerHTML=badgeHTML(f,now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
 // images: the atlas's own image of the film, else the video's own thumbnail; a typographic tile shows until one loads
 document.addEventListener('load',e=>{if(e.target.matches?.('.card img,.q-pic img'))e.target.classList.add('on');},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.card img,.q-pic img'))return;const n=(i.dataset.next||'').split(' ').filter(Boolean);
@@ -256,7 +270,6 @@ const ranked=(seed,a)=>{SEED=seed;return a.sort(byRank);};
 function shelves(){const pool=data,out=[];
  const add=(group,id,title,items,all)=>{if(items.length>=3)out.push({group,id,title,items,all});};
  add('','newest','Newest',pool.filter(f=>f.y).sort((a,b)=>(b.y-a.y)||norm(a.t).localeCompare(norm(b.t))),{sort:'new'});
- add('','brief','Under ten minutes',ranked('10',pool.filter(f=>f.brief)),{pick:{kind:'brief',keys:['10'],label:'Under ten minutes'}});
  add('','shorts','Short films',ranked('S',pool.filter(f=>f.len==='S')),{pick:{kind:'len',keys:['S'],label:'Short films'}});
  add('','features','Feature films',ranked('F',pool.filter(f=>f.len==='F')),{pick:{kind:'len',keys:['F'],label:'Feature films'}});
  for(const fam of FAMILIES)add('','fam-'+fam.replace(/\W+/g,'-').toLowerCase(),fam,ranked(fam,pool.filter(f=>(f.fam||[]).includes(fam))),{theme:'fam:'+fam});
@@ -307,39 +320,45 @@ function render(){const az=state.view==='az';$('#tools').dataset.view=state.view
  $('#pick').innerHTML=state.pick?`<button type="button" class="chip" id="pick-x" aria-label="Remove filter: ${esc(state.pick.label)}">${esc(state.pick.label)} <span aria-hidden="true">×</span></button>`:'';
  if(az)renderAZ();else renderBrowse();
  const n=az?visible().length:null;$('#count').textContent=az?`${n} film${n===1?'':'s'}`:'';if(typeof stick==='function')requestAnimationFrame(stick);
- const u=new URL(location.href);for(const k of ['theme','c','len','brief','view'])u.searchParams.delete(k);
+ // the address says which list this is: a reload, Back or a copied address brings it again; each letter typed replaces the last
+ const u=new URL(location.href);for(const k of ['q','here','theme','c','len','brief','view'])u.searchParams.delete(k);
+ if(az&&state.q.trim())u.searchParams.set('q',state.q.trim());if(az&&state.here)u.searchParams.set('here','1');
  if(state.theme)u.searchParams.set('theme',state.theme);
  if(state.pick)u.searchParams.set(state.pick.kind,state.pick.keys.join(','));
- if(az&&!state.theme&&!state.pick)u.searchParams.set('view','az');
+ if(az&&!state.q.trim()&&!state.here&&!state.theme&&!state.pick)u.searchParams.set('view','az');
  try{history.replaceState(history.state,'',u.href);}catch(e){}
  window.dispatchEvent(new Event('screening-change'));}
 // A change of view is a step the browser's Back undoes: the address before it is kept, and render() writes the new one.
 const keepStep=()=>{try{history.pushState({...history.state,row:undefined},'',location.href);}catch(e){}};
-addEventListener('popstate',()=>{const was=[state.view,state.theme,JSON.stringify(state.pick)].join();state.q=$('#q').value='';readView();
- if([state.view,state.theme,JSON.stringify(state.pick)].join()!==was)render();});
+const listKey=()=>JSON.stringify([state.view,state.q.trim(),state.here,state.theme,state.pick]);
+// The film in the player stays: the list changes round it, and the address keeps naming it.
+addEventListener('popstate',()=>{const was=listKey();readView();if(listKey()===was)return;
+ if(state.now)try{history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(state.now));}catch(e){}render();});
 const toTop=()=>{const t=$('#tools');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'});};
+// The button pressed goes with the list it stood in: the keyboard goes on from Browse | A–Z, and the count is read once.
+const toView=()=>$(state.view==='az'?'#v-az':'#v-browse').focus({preventScroll:true});
 const setView=v=>{if(v===state.view)return;keepStep();if(v==='browse'){state.q='';$('#q').value='';state.theme='';state.pick=null;}state.view=v;render();toTop();};
 $('#v-browse').onclick=()=>setView('browse');$('#v-az').onclick=()=>setView('az');
 $('#q').addEventListener('input',e=>{state.q=e.target.value;if(state.q.trim())state.view='az';render();});
 sel.onchange=()=>{keepStep();state.theme=sel.value;if(state.theme)state.view='az';render();toTop();};
 $('#sort').onchange=e=>{state.sort=e.target.value;state.view='az';remember();render();toTop();};
-$('#here').onchange=e=>{state.here=e.target.checked;remember();render();};
+$('#here').onchange=e=>{keepStep();state.here=e.target.checked;render();};
 document.addEventListener('click',e=>{
- const x=e.target.closest('#pick-x');if(x){keepStep();state.pick=null;render();return;}
+ const x=e.target.closest('#pick-x');if(x){keepStep();state.pick=null;render();toView();return;}
  const all=e.target.closest('[data-all]');if(all){const s=SHELVES[+all.dataset.all];if(!s)return;keepStep();
-  state.theme=s.all.theme||'';state.pick=s.all.pick||null;if(s.all.sort){state.sort=s.all.sort;remember();}state.view='az';render();toTop();return;}
- const pc=e.target.closest('[data-country]');if(pc){const c=pc.dataset.country;keepStep();state.theme='';state.pick={kind:'c',keys:[c],label:countryName(c)};state.view='az';render();toTop();return;}
- const jl=e.target.closest('[data-letter]');if(jl){document.getElementById('az-'+jl.dataset.letter)?.scrollIntoView({block:'start'});return;}
+  state.theme=s.all.theme||'';state.pick=s.all.pick||null;if(s.all.sort){state.sort=s.all.sort;remember();}state.view='az';render();toTop();toView();return;}
+ const pc=e.target.closest('[data-country]');if(pc){const c=pc.dataset.country;keepStep();state.theme='';state.pick={kind:'c',keys:[c],label:countryName(c)};state.view='az';render();toTop();toView();return;}
+ const jl=e.target.closest('[data-letter]');if(jl){const s=document.getElementById('az-'+jl.dataset.letter),h=s.querySelector('h2');s.scrollIntoView({block:'start'});h.tabIndex=-1;h.focus({preventScroll:true});return;}
  const sv=e.target.closest('[data-card-save]');if(sv){const f=data.find(x=>x.fid===sv.closest('.card').dataset.fid),S=window.AtlasScreening;if(!f||!S)return;
-  const l=S.load(),i=l.findIndex(x=>x.fid===f.fid);
+  const l=S.load(),i=l.findIndex(x=>x.fid===f.fid||x.fid===ALSO[f.fid]);
   if(i>=0)l.splice(i,1);else l.push({fid:f.fid,rid:f.makers[0].id,title:f.t,year:f.y||'',maker:makerText(f),
    page:new URL(`maker/${encodeURIComponent(f.makers[0].id)}.html#${encodeURIComponent(f.fid)}`,location.href).href,watch:f.links[0].url,added:Date.now(),note:''});
   S.save(l);return;}
- if(e.target.closest('[data-clear]')){keepStep();state.q='';$('#q').value='';state.theme='';state.pick=null;state.here=false;remember();render();return;}
+ if(e.target.closest('[data-clear]')){keepStep();state.q='';$('#q').value='';state.theme='';state.pick=null;state.here=false;render();toView();return;}
  // a still or a title puts its film in the player; opened in a new tab, a title is the film's address on Watch
- const go=e.target.closest('[data-play]');if(go&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();const f=byFid.get(go.dataset.play);if(f&&f.fid!==state.now)play(f,{scroll:true,auto:true});else if(f)play(f,{scroll:true,auto:true,walk:true});}});
+ const go=e.target.closest('[data-play]');if(go&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();const f=byFid.get(go.dataset.play);if(f&&f.fid!==state.now)play(f,{scroll:true,auto:true});else if(f)play(f,{scroll:true,auto:true,walk:true});toTitle();}});
 window.addEventListener('screening-change',()=>{for(const b of document.querySelectorAll('[data-card-save]')){const on=isSaved(b.closest('.card').dataset.fid);
- b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓':'＋';const t=(on?'Saved':'Save');b.title=t;}
+ b.setAttribute('aria-pressed',String(on));b.firstChild.textContent=on?'✓':'＋';b.title=on?'Saved':'Save';}
  const r=$('#now-ribbon'),on=!!state.now&&isSaved(state.now);if(r){r.setAttribute('aria-pressed',String(on));r.title=on?'Saved':'Save';r.setAttribute('aria-label',r.title);}});
 
 /* on phones only the jump strip stays in view; the controls above it scroll away */
@@ -348,25 +367,7 @@ const stick=()=>{const row=$('.tools-row'),small=matchMedia('(max-width:760px)')
 addEventListener('resize',stick);
 // the list refits whenever the player or its caption changes height (a resize, the rail opening, a longer title)
 if('ResizeObserver' in window)new ResizeObserver(fitQueue).observe($('#queue'));else addEventListener('resize',fitQueue);
-/* On now (25 Dec 2026): one continuous programme, the same for everyone. Every film that plays here and has a running time
-   stands in one fixed order and the clock decides which is on. Joining starts it at the minute it has reached; the next film
-   follows by itself until another film is chosen. The order is redrawn only when the list of films changes. */
-const airing=data.filter(f=>f.min&&playable(f)&&/youtube|vimeo/.test(playable(f).embed)).sort((a,b)=>hash('air'+a.fid)-hash('air'+b.fid));
-const airAt=[];let airTotal=0;for(const f of airing){airAt.push(airTotal);airTotal+=f.min;}
-function onAir(when=Date.now()){const at=(when/6e4)%airTotal;let lo=0,hi=airing.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(airAt[m]<=at)lo=m;else hi=m-1;}
- const f=airing[lo],into=at-airAt[lo];return {f,into,ends:when+(f.min-into)*6e4,next:airing[(lo+1)%airing.length]};}
-let airKey='';
-function airPaint(){if(!airing.length)return;const {f,into,ends,next}=onAir(),el=$('#on-now'),key=f.fid+(airEnds?'+':'')+Math.round(ends/6e4);el.hidden=false;
- // between films only the minute changes, so a reader's place on the strip is kept
- if(key===airKey){el.querySelector('.minute').textContent=`minute ${Math.floor(into)+1} of ${f.min}`;return;}airKey=key;
- const clock=new Date(ends).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
- el.innerHTML=`<b>On now</b><a class="t" href="${esc(filmHref(f))}">${esc(f.t)}</a><span class="by">${namesHTML(f)} · <span class="minute">minute ${Math.floor(into)+1} of ${f.min}</span></span><button type="button" class="btn" id="air-join"${airEnds?' disabled':''}>${airEnds?'You are watching':'Join'}</button><span class="by next">Next at ${esc(clock)}: <a href="${esc(filmHref(next))}">${esc(next.t)}</a></span>`;}
-function airJoin(){const {f,into,ends}=onAir(),l=playable(f),from=Math.floor(into*60);airEnds=ends;
- // The film starts where the programme has reached: YouTube takes a second in its address, Vimeo a time after #.
- play(f,{auto:true,air:from});clearTimeout(airTimer);airTimer=setTimeout(airJoin,Math.max(1000,ends-Date.now()+500));airPaint();}
-document.addEventListener('click',e=>{if(e.target.closest('#air-join'))airJoin();});
-airPaint();setInterval(airPaint,20000);
-if(params.get('on')==='now')requestAnimationFrame(()=>$('#on-now').scrollIntoView({block:'center'}));
+document.fonts?.ready.then(fitQueue);
 render();stick();
 /* first film: the one named in the address (#film id), else one at random that plays here */
 function requestedFilm(){let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{}return data.find(f=>f.fid===id);}

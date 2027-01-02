@@ -20,6 +20,8 @@ function resolve(href){
  // Old film/profile/land links use explicit IDs, never a geographic guess.
  if(mappedHash)for(const k of ['maker','film','land'])if(hash.has(k)&&!canonical.searchParams.has(k))canonical.searchParams.set(k,hash.get(k));
  if(hash.has('weave'))canonical.hash='weave='+hash.get('weave');
+ // The words sent with a programme (?p=) stay after the #, out of the address a server is sent.
+ else if(hash.has('words')&&q.has('p'))canonical.hash='words='+hash.get('words');
  return {globe:true,canonical:canonical.href};
 }
 // Watch origin belongs to the query, not to the currently playing film hash.

@@ -234,7 +234,7 @@ function canonicalize(){
 }
 function fallback(e){
  bootFailure=String(e?.stack||e);console.warn('Globe discovery unavailable',bootFailure);close();canonicalize();
- if(window.AtlasRoute?.globe){document.documentElement.dataset.globeEntry='error';const p=$('#globe-stage-loading');if(p){p.replaceChildren();const box=el('span',null,'The map could not initialize. ');const retry=button('Reload',()=>location.reload());box.append(retry);p.append(box);}return;}
+ if(window.AtlasRoute?.globe){document.documentElement.dataset.globeEntry='error';window.atlasMissed?.();return;}
  const p=el('p','globe-fallback','The globe could not initialize.');$('.map-panel')?.append(p);
 }
 function normalizeGeometry(g){
@@ -2846,9 +2846,7 @@ async function boot(){
   bootLive();
  }catch(e){
   if(document.documentElement.dataset.atlasHome){
-   console.error('Atlas unavailable',e);
-   const retry=button('Reload Atlas',()=>location.reload());
-   retry.style.cssText='position:fixed;left:5vw;top:20vh;z-index:1000001';document.body.append(retry);
+   console.error('Atlas unavailable',e);window.atlasMissed?.();
    return;
   }
   fallback(e);

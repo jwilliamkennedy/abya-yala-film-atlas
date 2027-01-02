@@ -24,12 +24,12 @@ html.facets-js .facet-bar{display:flex;align-items:center;gap:8px;position:stick
 html.facets-js .facet-bar[data-early]{min-height:56px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}  /* its place before the script fills it (18 Dec 2026) */
 html.facets-js.facet-open .facet-bar{border-bottom:1px solid var(--th-line);margin-bottom:18px}
 .facet-bar button,.facet-pick>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--th-line);border-radius:999px;
-  background:var(--th-surface);color:var(--th-ink);font:500 14px/1 var(--th-sans);cursor:pointer;box-shadow:none}
+  background:var(--th-surface);color:var(--th-ink);font:500 15px/1 var(--th-sans);cursor:pointer;box-shadow:none}
 .facet-bar button:hover,.facet-pick>summary:hover{border-color:color-mix(in srgb,var(--th-ink) 35%,transparent)}
 .facet-bar button[disabled]{opacity:.35;cursor:default;border-color:var(--th-line)}
 .facet-bar .step{width:36px;padding:0;justify-content:center;font-size:16px}
 .facet-bar .all{margin-left:auto;white-space:nowrap}
-@media(max-width:480px){html.facets-js .facet-bar{gap:6px}.facet-bar button,.facet-pick>summary{padding:0 12px;font-size:13.5px}.facet-pick>summary{min-width:0!important;white-space:nowrap}}
+@media(max-width:480px){html.facets-js .facet-bar{gap:6px}.facet-bar button,.facet-pick>summary{padding:0 12px;font-size:14.5px}.facet-pick>summary{min-width:0!important;white-space:nowrap}}
 .facet-bar .all[aria-pressed=true]{background:var(--th-wash);border-color:transparent;font-weight:600}
 .facet-pick{position:relative}
 .facet-pick>summary{list-style:none;min-width:250px;justify-content:space-between}
@@ -39,9 +39,9 @@ html.facets-js.facet-open .facet-bar{border-bottom:1px solid var(--th-line);marg
 .facet-pick>div{position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:min(760px,calc(100vw - 32px));max-height:min(70vh,620px);overflow:auto;
   display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px 24px;padding:18px 20px;background:var(--th-surface);
   border:1px solid var(--th-line);border-radius:12px;box-shadow:var(--ui-shadow,0 10px 30px rgba(28,39,48,.12))}
-.facet-pick h3{font:400 16px/1.25 var(--th-serif);color:var(--th-ink);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--th-line)}
+.facet-pick h3{font:400 17px/1.25 var(--th-serif);color:var(--th-ink);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--th-line)}
 .facet-pick a{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin:0 -8px;border:0!important;border-radius:6px;font-size:14.5px;color:var(--th-ink)}
-.facet-pick a .n{color:var(--th-muted);font-variant-numeric:tabular-nums;font-size:13px}
+.facet-pick a .n{color:var(--th-muted);font-variant-numeric:tabular-nums;font-size:14px}
 .facet-pick a:hover,.facet-pick a:focus-visible{background:var(--th-wash);outline:none}
 .facet-pick a[aria-current=true]{font-weight:600}
 
@@ -74,7 +74,7 @@ html[data-reading-theme="night"] .facet-bar{background:color-mix(in srgb,var(--u
 @media (max-width:720px){
   .facet-index>section{grid-template-columns:1fr}
   .facet-index ul{grid-template-columns:1fr}
-  .facet-pick>summary{min-width:0;max-width:52vw}.facet-pick>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .facet-pick{min-width:0}.facet-pick>summary{min-width:0;max-width:min(52vw,100%)}.facet-pick>summary span{line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   ol.films>li{grid-template-columns:48px 1fr;gap:0 12px}
   .facet-list>li>h2{font-size:28px!important}
 }

@@ -16,7 +16,12 @@ try{(function(){
  ['FILM-0327','SA50-20261014-eee8df9ab785-WORK-01','SAB2-20261014-0aef6d0ac10e-WORK-01','SAB2-20261014-cc42652768df-WORK-01','SAB2-20261014-c9a2bcfd4699-WORK-01'],
  ['FILM-0321','SAB2-20261014-4af382f5d619-WORK-01'],
  ['SAB2-20261014-5b6dc34f3c55-WORK-01','SAB2-20261014-df9a2b0fb783-WORK-01'],
- ['SAB2-20261014-e3499178f69e-WORK-01','FILM-0371']
+ ['SAB2-20261014-e3499178f69e-WORK-01','FILM-0371'],
+ ['FILM-2124','FILM-2333'],
+ ['FILM-2538','FILM-3828'],
+ ['FILM-3550','FILM-3559'],
+ ['FILM-1606','FILM-3996'],
+ ['FILM-0759','FILM-0779']
  ];
  const aliases=new Map(groups.flatMap(g=>g.map(id=>[id,g[0]])));
  const workKey=x=>{const id=x.film||x.f?.id||x.id;return aliases.get(id)||id;};
@@ -31,31 +36,11 @@ try{(function(){
 
 /* ==== films-merge-20261107.js ==== */
 try{(function(){
-/* Beta, 2026-11-07: a film credited to several filmmakers shows as one row in the Films list, with every director.
-   Rows already merge when they share a film ID; this also merges copies of the same title from different records
-   when their years agree (or one is missing). Short or generic titles merge only when both years are present and equal.
-   17 Dec 2026: the main title is what stands before " / " (a translation). A subtitle after ": " no longer joins two
-   films: it had folded the episodes of a series, and a film with its sequel, into one row.
-   workGroupKeys gives, for every film id, the film it is counted under by this same rule (the home's counts). */
+/* A film is its id. Two ids are one film only where the reviewed groups above say so (30 Dec 2026). Until then rows with the
+   same title and year were joined too, which put different films of one title together (three called Crossing the Line) and
+   hid films whose titles are written in Chinese. workGroupKeys gives, for every film id, the film it is counted under. */
 (()=>{'use strict';const A=window.AtlasArtwork;if(!A||typeof A.groupCredits!=='function')return;
-const base=A.groupCredits.bind(A);
-const plain=s=>/^[\x00-\x7f]*$/.test(s)?s:s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const norm=s=>plain(String(s||'')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const main=t=>norm(String(t||'').split(/\s+\/\s+/)[0]);
-const join=(groups,currentRecord,currentFilm,keys)=>{
- const out=[],byTitle=new Map(),byMain=new Map();
- for(const g of groups){const t=norm(g.f.title),y=g.f.year||null,list=byTitle.get(t)||[];
-  let match=list.find(o=>{const oy=o.f.year||null;if(y&&oy)return y===oy;return t.length>=10;});
-  const mk=main(g.f.title)+'|'+(y||'');if(!match&&y&&mk.length>8)match=byMain.get(mk);
-  if(keys)for(const c of g.credits)keys.set(c.f.id,(match||g).credits[0].f.id);
-  if(match){for(const c of g.credits)if(!match.credits.some(x=>x.r.id===c.r.id))match.credits.push(c);
-   if(!match.f.year&&y)match.f=Object.assign({},match.f,{year:y});
-   if(g.credits.some(x=>x.r.id===currentRecord&&x.f.id===currentFilm)){match.r=g.r;match.f=Object.assign({},g.f,{year:g.f.year||match.f.year});}
-   continue;}
-  list.push(g);byTitle.set(t,list);if(y)byMain.set(mk,g);out.push(g);}
- return out;};
-A.groupCredits=(items,currentRecord,currentFilm)=>join(base(items,currentRecord,currentFilm),currentRecord,currentFilm);
-A.workGroupKeys=items=>{const keys=new Map();join(base(items,null,null),null,null,keys);return keys;};
+A.workGroupKeys=items=>{const keys=new Map();for(const g of A.groupCredits(items,null,null))for(const c of g.credits)keys.set(c.f.id,g.credits[0].f.id);return keys;};
 })();
 
 }).call(window);}catch(e){setTimeout(function(){throw e;});}

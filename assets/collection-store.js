@@ -18,7 +18,9 @@ window.AtlasCollections=(()=>{
  function stored(raw){return new Map((Array.isArray(raw?.collections)?raw.collections:[]).filter(c=>c&&typeof c.id==='string').map(c=>[c.id,clone(c)]));}
  function readLibrary(){try{const v=localStorage.getItem(key);return v===null?new Map():stored(JSON.parse(v));}catch{return null;}}
  function revive(raw){const c=collection(raw);if(raw.editedAt)c.editedAt=raw.editedAt;const links=new Map((raw.links||[]).map(l=>[l.id,l.kind]));for(const l of c.links)if(links.get(l.id)==='atlas-record')l.kind='atlas-record';return c;}
- function loadLibrary(){const saved=readLibrary();if(!saved)return; savedSnapshots=saved;for(const raw of saved.values())state.collections.push(revive(raw));}
+ // A saved programme that cannot be read is passed over; it never stops the page.
+ const revived=raw=>{try{return revive(raw)}catch{return null}};
+ function loadLibrary(){const saved=readLibrary();if(!saved)return; savedSnapshots=saved;for(const raw of saved.values()){const c=revived(raw);if(c)state.collections.push(c)}}
  loadLibrary();
  const current=()=>state.collections.find(c=>c.id===state.active)||state.collections[0];
  const notify=()=>listeners.forEach(f=>f());
@@ -43,7 +45,7 @@ window.AtlasCollections=(()=>{
  // Another tab's change is read without leaving the programme this tab is on (27 Dec 2026: several drafts can stand at once).
  function syncDraft(stay=false){
   const draft=drafting&&!refused&&readDraft();if(!draft)return false;
-  const own=current(),follow=!own.items.length||drafts.has(own.id),list=draft.collections.filter(c=>c&&typeof c.id==='string').map(revive).filter(c=>c.items.length),ids=new Set(list.map(c=>c.id));
+  const own=current(),follow=!own.items.length||drafts.has(own.id),list=draft.collections.filter(c=>c&&typeof c.id==='string').map(revived).filter(c=>c?.items.length),ids=new Set(list.map(c=>c.id));
   for(const [i,c] of state.collections.entries())if(drafts.has(c.id)&&!ids.has(c.id))state.collections[i]=collection({id:c.id,name:c.name});
   for(const c of list){const i=state.collections.findIndex(x=>x.id===c.id);if(i<0)state.collections.push(c);else state.collections[i]=c;}
   drafts=ids;
@@ -74,7 +76,7 @@ window.AtlasCollections=(()=>{
  function threadNote(threadId,id,note){const t=current().threads.find(t=>t.id===threadId);if(!t?.items.includes(id))return false;t.notes[id]=text(note,10000);return save();}
  function offset(id,p){if(!current().items.some(x=>x.id===id)||!Number.isFinite(p.dx)||!Number.isFinite(p.dy))return false;current().offsets[id]={dx:Math.max(-600,Math.min(600,p.dx)),dy:Math.max(-600,Math.min(600,p.dy))};return save();}
  function importWeave(raw,fingerprint=''){if(!raw||!Array.isArray(raw.items)||raw.items.length>1000)throw Error('Invalid connections.');const existing=state.collections.find(c=>fingerprint&&c.shareFingerprint===fingerprint&&!saved(c.id));if(existing){state.active=existing.id;save();return existing.id;}if(state.collections.length>=100)throw Error('Close and reopen this tab or remove a draft before importing another.');const c=collection(raw),same=state.collections.find(x=>x.id===c.id);if(same){const content=v=>{const x=JSON.parse(JSON.stringify(v));delete x.updatedAt;delete x.shareFingerprint;return JSON.stringify(x);};if(!saved(same.id)&&content(same)===content(c)){same.shareFingerprint=text(fingerprint,100);state.active=same.id;save();return same.id;}const unused=!saved(same.id)&&same.id==='first'&&(same.name==='My first weave'||same.name==='My first encounters')&&!same.items.length&&!same.note&&!same.author&&same.threads.length===1&&same.threads[0].name==='First thread';if(unused)state.collections=state.collections.filter(x=>x.id!==same.id);else{c.id=uid();c.name+=' (shared snapshot)';}}c.shareFingerprint=text(fingerprint,100);state.collections.push(c);state.active=c.id;untouched.set(c.id,mark(c));save();return c.id;}
- window.addEventListener('storage',e=>{if(e.key===draftKey){if(syncDraft(true))notify();return;}if(e.key!==key)return;const latest=readLibrary();if(!latest)return;savedSnapshots=latest;for(const raw of latest.values())if(!state.collections.some(c=>c.id===raw.id))state.collections.push(collection(raw));notify();});
+ window.addEventListener('storage',e=>{if(e.key===draftKey){if(syncDraft(true))notify();return;}if(e.key!==key)return;const latest=readLibrary();if(!latest)return;savedSnapshots=latest;for(const raw of latest.values())if(!state.collections.some(c=>c.id===raw.id)){const c=revived(raw);if(c)state.collections.push(c)}notify();});
  // Beta 86: clear the current weave (undoable from Connect) or discard it.
  function clear(){const c=current(),fresh=collection({id:c.id,question:c.question,shareFingerprint:c.shareFingerprint,author:c.author,createdAt:c.createdAt});const i=state.collections.findIndex(x=>x.id===c.id);state.collections[i]=fresh;return save();}
  // 29 Dec 2026: empties Connect. A programme that was saved goes back among the saved ones, as it was saved.

@@ -210,11 +210,11 @@ function footer(){
   const h=one?one.querySelector('h2'):document.querySelector('main h1'),title=(h?h.textContent:document.title.split(' · ')[0]).trim().replace(/\s+/g,' '),mark=/[?!.]$/.test(title)?'':'.';
   const url=(location.host+location.pathname+(/(indexes|watch)\.html$/.test(location.pathname)?location.search:'')+(one?'#'+one.id:'')).replace(/index\.html$/,''),work='Indigenous Cinema Atlas: Abya Yala and Turtle Island',rest=', created by John Kennedy Godoy, University of Colorado Boulder, 2026, '+url+'. '+read;
   const text=own?own.textContent:'“'+title+mark+'” '+work+rest,html=own?own.innerHTML:'“'+title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+mark+'” <i>'+work+'</i>'+rest;
-  const said=()=>{const was=cite.textContent;cite.textContent=T('Copied');setTimeout(()=>{cite.textContent=was},1800)};
+  const said=()=>{const was=cite.textContent;cite.ariaLive='polite';cite.textContent=T('Copied');setTimeout(()=>{cite.ariaLive='off';cite.textContent=was},1800)};
   try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);said()}
   catch(e){try{await navigator.clipboard.writeText(text);said()}catch(e2){prompt(T('Cite this page'),text)}}
  });
- const date=()=>{if(!when||!window.ATLAS_UPDATED)return;const d=new Date(Math.min(new Date(ATLAS_UPDATED+'T12:00:00'),new Date()));when.textContent=T('Updated')+' '+d.toLocaleDateString(root.lang==='en'||!root.lang?'en-GB':root.lang,{day:'numeric',month:'long',year:'numeric'});when.hidden=false};
+ const date=()=>{if(!when||!window.ATLAS_UPDATED)return;const d=new Date(Math.min(new Date(ATLAS_UPDATED+'T12:00:00'),new Date()));when.textContent=T('Updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));when.hidden=false};   /* the words and the day's form are i18n-20261107.js's: "Mis à jour le 1er janvier 2027" */
  date();addEventListener('atlas-updated',date);new MutationObserver(date).observe(root,{attributes:true,attributeFilter:['lang']});
 }
 /* 27 Dec 2026: tabs that are wider than the phone scroll sideways; the chosen one is always in view. */

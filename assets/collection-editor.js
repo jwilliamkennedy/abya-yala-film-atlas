@@ -1536,7 +1536,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
  // Keep the next-film choices immediately after the selected film card.
  $('#constellate-context').after($('#weave-suggest'));
  function setTab(tab){if(tab==='add'){closePreview();showLand('');closeFilmPair();}const ed=$('#weave-editor');$('#weave-browse-films')?.setAttribute('aria-pressed',String(tab==='add'));if(ed.dataset.tab!==tab){ed.dataset.tab=tab;panel.scrollTop=0;}if(tab==='add')renderResults();}
- setTab(S.current().items.length?'thread':'add');
+ setTab(document.documentElement.dataset.atlasHome||S.current().items.length?'thread':'add');
 
  function syncStage(){const root=document.documentElement;if(enabled)root.dataset.weaveStage=player?'play':reading?'read':'build';else delete root.dataset.weaveStage;}
  function modeButtons(m){syncStage();clearNotice();[['constellate-edit','edit'],['constellate-read','read'],['constellate-share','share'],['weave-play','play']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',String(m===k)));}
@@ -1590,7 +1590,7 @@ function stopPlay(){if(!player)return;playThread=null;pausePlay(true);player.hid
    const encoded=compressed?payload.slice(1):payload;
    const bytes=Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
    const json=compressed?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(bytes);
-   const raw=JSON.parse(json);
+   const raw=JSON.parse(window.AtlasIds?.translate(json)||json);   // a former id in an older link
    if(raw.version!==2||!raw.weave)throw Error('Unsupported connections link.');
    const fingerprint=String([...payload].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0);
    busy=true;

@@ -1,1 +1,1 @@
-window.ATLAS_UPDATED='2026-12-30';dispatchEvent(new Event('atlas-updated'));
+window.ATLAS_UPDATED='2027-01-02';dispatchEvent(new Event('atlas-updated'));

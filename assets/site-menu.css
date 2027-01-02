@@ -174,3 +174,5 @@ main:is(:has(> nav.eyebrow.pair),:has(> nav.about-tabs),:has(#care-downloads)) >
 
 /* The globe is the public beta Map. Keep the old Constellate navigation only in explicitly opened legacy workspaces. */
 html:not(#_):not(#__):not(#___):not([data-legacy-workspace]) body>header nav.primary>a[href$='?constellate=1']{display:none!important}
+/* Safari on a phone held sideways enlarges some paragraphs and not others unless told to leave them */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

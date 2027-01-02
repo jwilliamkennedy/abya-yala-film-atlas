@@ -29,9 +29,9 @@ function kind(l){
  if(!/(^|\.)nfb\.ca$/.test(h)&&(LIBRARY_SITE.test(h)||LIBRARY.test(s))&&!/\b(individual rental|rental option)\b/i.test(s))return 'library';
  if(isFree(l))return ACCOUNT.test(s)?'account':'free';
  if(/\b(rent|rental|rentals|buy|purchase|tvod)\b/i.test(s)||/\bstorefront\b/i.test(s)&&!/subscription/i.test(s))return 'rent';
- if(SUBSCRIPTION_SITE.test(h)||/\bsubscription\b|premium account|\bpassport\b|(station|tv) membership|paid membership/i.test(s))return 'subscription';
+ if(SUBSCRIPTION_SITE.test(h)||/\bsubscription\b|\bsubscriber access\b|premium account|\bpassport\b|(station|tv) membership|paid membership/i.test(s))return 'subscription';
  if(ACCOUNT.test(s))return 'signin';
- return /\bpaid\b/i.test(s)?'paid':'';
+ return /\bpaid\b|\bfor a donation\b/i.test(s)?'paid':'';
 }
 const WORDS={free:'Free',account:'Free with an account',signin:'With an account',subscription:'Subscription',rent:'Rent or buy',library:'Library or campus',paid:'Paid'};
 const words=l=>WORDS[kind(l)]||'';
