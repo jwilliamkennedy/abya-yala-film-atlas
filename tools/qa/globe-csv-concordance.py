@@ -24,7 +24,7 @@ async def main():
         live=await page.evaluate("""() => {
           const A=window.AtlasCatalogue,C=window.AtlasCollectionEditor,I=C.globeCreditIndex(),F=window.ATLAS_FACETS||{};
           return {makers:A.allRecords().map(r=>({id:r.id,name:r.name,community:r.community,nation:r.nation,countries:r.countryCodes,refs:A.recordLandReferences(r.id),publicMaker:C.globeMakerMetadata(r.id)})),
-            films:I.films.map(x=>{const r=A.recordById(x.record),f=r.films.find(f=>f.id===x.film),m=C.globeMetadata(x);return {maker:x.record,film:x.film,title:x.title,year:x.year,credit:m?.film.credit||f.credit,refs:I.refs.get(x.id),terms:C.terms(x),image:C.sourceImage(x),watch:C.globeViewingRoutes(x).map(l=>l.url),facets:m?{l:m.l,f:m.f,n:m.n,p:m.p,t:m.t}:F.films?.[x.film]||{},exportFacet:C.globeFacetExport(x.film),baked:F.films?.[x.film]||{},hasPublic:!!m,publicRow:m?.row||null}}),
+            films:I.films.map(x=>{const r=A.recordById(x.record),f=r.films.find(f=>f.id===x.film),m=C.globeMetadata(x);return {maker:x.record,film:x.film,title:x.title,year:x.year,credit:m?.film.credit||f.credit,refs:I.refs.get(x.id),terms:C.terms(x),image:C.sourceImage(x),watch:C.globeViewingRoutes(x).map(l=>l.url),facets:m?{l:m.l,f:m.f,g:m.g,n:m.n,p:m.p,t:m.t}:F.films?.[x.film]||{},exportFacet:C.globeFacetExport(x.film),baked:F.films?.[x.film]||{},hasPublic:!!m,publicRow:m?.row||null}}),
             languages:F.languages||{},terms:Object.values(F.families||{}).flat(),
             canon:Object.fromEntries((window.__landIds||[]).map(i=>[i,A.canonicalLandId(i)]))};
         }""")
@@ -63,7 +63,10 @@ async def main():
             if r.get(col) and str(r[col]).strip()!=str(x.get(col) or "").strip():note("published_"+col,k,r[col],x.get(col))
         if r.get("themes") and not parts(r["themes"]).issubset(set(x["terms"])):note("published_theme",k,r["themes"],x["terms"])
         if r.get("languages") and not parts(r["languages"]).issubset(set(x["facets"].get("l",[]))):note("published_language",k,r["languages"],x["facets"].get("l",[]))
-        for col,field in [("form","f"),("length","n"),("primary_theme","p")]:
+        # A film may carry several genres: the facts keep them all in g, the main one in f.
+        genres=[v.strip() for v in (r.get("form") or "").split(";") if v.strip()]
+        if genres and (genres!=x["facets"].get("g") or genres[0]!=x["facets"].get("f")):note("published_form",k,genres,[x["facets"].get("f"),x["facets"].get("g")])
+        for col,field in [("length","n"),("primary_theme","p")]:
             if r.get(col) and r[col]!=x["facets"].get(field):note("published_"+col,k,r[col],x["facets"].get(field))
         for n in (1,2):
             url=r.get(f"watch_{n}_url")
@@ -78,6 +81,7 @@ async def main():
         field={"language":"l","theme":"t","form":"f","length":"n"}.get(r["field"])
         if not field:continue
         value=facet_index.get(r["film_id"],{}).get(field)
+        if field=="f":value=[v.strip() for v in str(value or "").split(";")]
         if not (r["value"] in value if isinstance(value,list) else r["value"]==value):note("facet_export_"+r["field"],r["film_id"],r["value"],value)
     for r in langs:
         if r.get('match')=='not in authority':continue
