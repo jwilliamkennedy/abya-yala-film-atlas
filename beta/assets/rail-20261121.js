@@ -214,7 +214,7 @@ function footer(){
   try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);said()}
   catch(e){try{await navigator.clipboard.writeText(text);said()}catch(e2){prompt(T('Cite this page'),text)}}
  });
- const date=()=>{if(!when||!window.ATLAS_UPDATED)return;const d=new Date(Math.min(new Date(ATLAS_UPDATED+'T12:00:00'),new Date()));when.textContent=T('Updated')+' '+d.toLocaleDateString(root.lang==='en'||!root.lang?'en-GB':root.lang,{day:'numeric',month:'long',year:'numeric'});when.hidden=false};
+ const date=()=>{if(!when||!window.ATLAS_UPDATED)return;const d=new Date(Math.min(new Date(ATLAS_UPDATED+'T12:00:00'),new Date()));when.textContent=T('Updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));when.hidden=false};   /* the words and the day's form are i18n-20261107.js's: "Mis à jour le 1er janvier 2027" */
  date();addEventListener('atlas-updated',date);new MutationObserver(date).observe(root,{attributes:true,attributeFilter:['lang']});
 }
 /* 27 Dec 2026: tabs that are wider than the phone scroll sideways; the chosen one is always in view. */

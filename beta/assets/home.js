@@ -21,8 +21,8 @@ const lookup={
 };
 const ui={
  Undo:['Deshacer','Desfazer','Annuler'],Removed:['Se quitó','Removido','Retiré'],Restored:['Se restauró','Restaurado','Rétabli'],
- 'Swipe to browse. Hold and drag to reorder.':['Desliza para explorar. Mantén pulsado y arrastra para reordenar.','Deslize para explorar. Pressione e arraste para reordenar.','Balayez pour parcourir. Maintenez et faites glisser pour réorganiser.'],
- 'Drag to reorder':['Arrastra para reordenar','Arraste para reordenar','Faire glisser pour réorganiser'],
+ 'Swipe to browse. Hold and drag to reorder.':['Desliza para explorar. Mantén pulsado y arrastra para reordenar.','Deslize para explorar. Pressione e arraste para reordenar.','Balayez pour parcourir. Maintenez, puis glissez pour changer l’ordre.'],
+ 'Drag to reorder':['Arrastra para reordenar','Arraste para reordenar','Glisser pour changer l’ordre'],
  Program:['Programa','Programa','Programme'],Globe:['Globo','Globo','Globe'],
  'Choose a name on the globe to add films.':['Elige un nombre en el globo para añadir películas.','Escolha um nome no globo para adicionar filmes.','Choisissez un nom sur le globe pour ajouter des films.'],
  'Could not create link':['No se pudo crear el enlace','Não foi possível criar o link','Impossible de créer le lien'],
@@ -35,23 +35,22 @@ const ui={
  'No matches':['Sin resultados','Sem resultados','Aucun résultat'],'Film details':['Detalles','Detalhes','Détails'],
  Resources:['Recursos','Recursos','Ressources'],'Data and CARE':['Datos y CARE','Dados e CARE','Données et CARE'],
  'Cited films':['Películas citadas','Filmes citados','Films cités'],'Connection':['Conexión','Conexão','Lien'],
- 'No still available':['Sin imagen','Sem imagem','Image indisponible'],
+ 'No still available':['Sin imagen','Sem imagem','Aucune image disponible'],
  'No mapped affiliation':['Sin afiliación cartografiada','Sem afiliação mapeada','Aucune affiliation cartographiée'],
  Programme:['Programa','Programa','Programme'],'South at the top':['El sur arriba','O sul em cima','Le sud en haut'],'North at the top':['El norte arriba','O norte em cima','Le nord en haut'],
  'How the map works':['Cómo funciona el mapa','Como funciona o mapa','Comment fonctionne la carte'],'Enlarge the film':['Ampliar la película','Ampliar o filme','Agrandir le film'],
- 'Drag to turn the globe. Scroll or pinch to zoom.':['Arrastra para girar el globo. Desplaza o pellizca para acercar.','Arraste para girar o globo. Role ou pince para aproximar.','Faites glisser pour tourner le globe. Faites défiler ou pincez pour zoomer.'],
- 'Press a name for that land’s films. Press a still to play its film.':['Pulsa un nombre para ver las películas de esa tierra. Pulsa una imagen para ver su película.','Toque num nome para ver os filmes dessa terra. Toque numa imagem para ver o filme.','Appuyez sur un nom pour voir les films de cette terre. Appuyez sur une image pour voir son film.'],
+ 'Drag to turn the globe. Scroll or pinch to zoom.':['Arrastra para girar el globo. Desplaza o pellizca para acercar.','Arraste para girar o globo. Role ou pince para aproximar.','Glissez pour faire tourner le globe. Faites défiler ou pincez pour zoomer.'],
+ 'Press a name for that land’s films. Press a still to play its film.':['Pulsa un nombre para ver las películas de esa tierra. Pulsa una imagen para ver su película.','Toque num nome para ver os filmes dessa terra. Toque numa imagem para ver o filme.','Choisissez un nom pour voir les films de cette terre. Choisissez une image pour voir son film.'],
  'The arrows turn the globe south-up.':['Las flechas ponen el sur arriba.','As setas põem o sul em cima.','Les flèches placent le sud en haut.'],
- 'The corners open the full map.':['Las esquinas abren el mapa completo.','Os cantos abrem o mapa completo.','Les coins ouvrent la carte entière.'],
- 'Watch on':['Ver en','Ver no','Voir sur'],'Watch at':['Ver en','Ver em','Voir sur'],
- 'Switch to the night theme':['Cambiar al tema nocturno','Mudar para o tema noturno','Passer au thème nuit'],'Switch to the day theme':['Cambiar al tema diurno','Mudar para o tema diurno','Passer au thème jour'],
+ 'The corners open the full map.':['Las esquinas abren el mapa completo.','Os cantos abrem o mapa completo.','Les quatre coins ouvrent la carte complète.'],
+ 'Switch to the night theme':['Cambiar al tema nocturno','Mudar para o tema noturno','Passer au thème de nuit'],'Switch to the day theme':['Cambiar al tema diurno','Mudar para o tema diurno','Passer au thème de jour'],
  'More filters':['Más filtros','Mais filtros','Plus de filtres'],
  'Full map':['Mapa completo','Mapa completo','Carte complète'],
- Watch:['Ver','Assistir','Voir'],Connect:['Conectar','Conectar','Connecter'],About:['Acerca de','Sobre','À propos'],
+ Watch:['Ver','Assistir','Regarder'],Index:['Índice','Índice','Index'],Connect:['Conectar','Conectar','Connecter'],About:['Acerca de','Sobre','À propos'],
  Menu:['Menú','Menu','Menu'],'Interface language':['Idioma de la interfaz','Idioma da interface','Langue de l’interface'],'Zoom in':['Acercar','Aproximar','Zoom avant'],'Zoom out':['Alejar','Afastar','Zoom arrière'],
  Search:['Buscar','Buscar','Rechercher'],Languages:['Lenguas','Línguas','Langues'],Themes:['Temas','Temas','Thèmes'],
  Timeline:['Cronología','Cronologia','Chronologie'],Saved:['Guardados','Salvos','Enregistrés'],
- 'Suggest a correction':['Sugerir una corrección','Sugerir correção','Proposer une correction'],
+ 'Suggest a correction':['Sugerir una corrección','Sugerir correção','Suggérer une correction'],
  'View index':['Ver índice','Ver índice','Voir l’index'],
  'Map sources':['Fuentes del mapa','Fontes do mapa','Sources de la carte'],Reset:['Restablecer','Redefinir','Réinitialiser'],
  'Themes and Genres':['Temas y géneros','Temas e gêneros','Thèmes et genres'],Source:['Fuente','Fonte','Source'],
@@ -60,92 +59,99 @@ const ui={
  'Previous year':['Año anterior','Ano anterior','Année précédente'],'Next year':['Año siguiente','Ano seguinte','Année suivante'],
  'No films':['Ninguna película','Nenhum filme','Aucun film'],
  'Copy a link to this view':['Copiar un enlace a esta vista','Copiar um link para esta vista','Copier un lien vers cette vue'],
- 'The arrow keys go from land to land once the globe is chosen with Tab.':['Las teclas de flecha van de tierra en tierra cuando el globo se elige con Tab.','As teclas de seta vão de terra em terra quando o globo é escolhido com Tab.','Les touches fléchées vont de terre en terre une fois le globe choisi avec Tab.'],
- 'In Connect, a line joins two films, in color if they share a theme.':['En Conectar, una línea une dos películas, en color si comparten un tema.','Em Conectar, uma linha une dois filmes, colorida se têm um tema em comum.','Dans Connecter, une ligne relie deux films, en couleur s’ils partagent un thème.'],
+ 'The arrow keys go from land to land once the globe is chosen with Tab.':['Las teclas de flecha van de tierra en tierra cuando el globo se elige con Tab.','As teclas de seta vão de terra em terra quando o globo é escolhido com Tab.','Une fois le globe choisi avec la touche Tab, les flèches du clavier mènent d’une terre à l’autre.'],
+ 'In Connect, a line joins two films, in color if they share a theme.':['En Conectar, una línea une dos películas, en color si comparten un tema.','Em Conectar, uma linha une dois filmes, colorida se têm um tema em comum.','Dans Connecter, une ligne relie deux films, en couleur s’ils ont un thème en commun.'],
  'Mapped place':['Lugar en el mapa','Local no mapa','Lieu sur la carte'],
- 'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du cinéaste'],
- 'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaborateur (non autochtone)'],'works with':['trabaja con','trabalha com','travaille avec'],
- 'Also by':['También de','Também de','Aussi de'],'Also credited':['También en los créditos','Também nos créditos','Également au générique'],
- 'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page de cinéaste'],'Theme page':['Página del tema','Página do tema','Page du thème'],
+ 'Filmmaker affiliation':['Afiliación del cineasta','Afiliação do cineasta','Affiliation du ou de la cinéaste'],
+ 'Collaborator (Non-Indigenous)':['Colaborador (no indígena)','Colaborador (não indígena)','Collaboration (non autochtone)'],'works with':['trabaja con','trabalha com','avec'],
+ 'Also credited':['También en los créditos','Também nos créditos','Également au générique'],
+ 'Filmmaker’s page':['Página de cineasta','Página de cineasta','Page du ou de la cinéaste'],'Theme page':['Página del tema','Página do tema','Page du thème'],
  'Film page':['Página de la película','Página do filme','Page du film'],'Hide details':['Ocultar detalles','Ocultar detalhes','Masquer les détails'],
- Producer:['producción','produção','production'],'Executive producer':['producción ejecutiva','produção executiva','production déléguée'],Writer:['guion','roteiro','scénario'],
+ Producer:['producción','produção','production'],'Executive producer':['producción ejecutiva','produção executiva','production exécutive'],Writer:['guion','roteiro','scénario'],
  Cinematography:['fotografía','fotografia','image'],Camera:['cámara','câmera','caméra'],Editor:['montaje','montagem','montage'],Story:['argumento','argumento','histoire'],
  'Assistant director':['asistencia de dirección','assistência de direção','assistance à la réalisation'],Artist:['artista','artista','artiste'],
- Cite:['Citar','Citar','Citer'],Cited:['Citada','Citado','Cité'],Playing:['En curso','Em exibição','En cours'],
+ Director:['Dirección','Direção','Réalisation'],'Co-director':['Codirección','Codireção','Coréalisation'],'Collective direction':['Dirección colectiva','Direção coletiva','Réalisation collective'],
+ 'Director and writer':['Dirección y guion','Direção e roteiro','Réalisation et scénario'],'Director and producer':['Dirección y producción','Direção e produção','Réalisation et production'],
+ 'Director, writer and producer':['Dirección, guion y producción','Direção, roteiro e produção','Réalisation, scénario et production'],
+ 'Segment director':['Dirección de un segmento','Direção de um segmento','Réalisation d’un segment'],'Other role':['Otra función','Outra função','Autre rôle'],Crew:['Equipo','Equipe','Équipe'],
+ Cite:['Citar','Citar','Citer'],Cited:['Citada','Citado','Cité'],Playing:['En curso','Em exibição','Lecture'],
  Paused:['En pausa','Em pausa','En pause'],of:['de','de','sur'],Land:['Tierra','Terra','Terre'],Filmmaker:['Cineasta','Cineasta','Cinéaste'],
  Sovereignty:['Soberanía','Soberania','Souveraineté'],Knowledge:['Conocimiento','Conhecimento','Savoirs'],
- Relationality:['Relacionalidad','Relacionalidade','Relationnalité'],Expressiveness:['Expresividad','Expressividade','Expression'],
- 'How can films encounter each other?':['¿Cómo pueden encontrarse las películas?','Como os filmes podem se encontrar?','Comment les films peuvent-ils se rencontrer ?'],
+ Relationality:['Relacionalidad','Relacionalidade','Relationnalité'],Expressiveness:['Expresividad','Expressividade','Expressivité'],'Land and Environment':['Tierra','Terra','Territoire'],
+ 'How can films encounter each other?':['¿Cómo pueden encontrarse las películas?','Como os filmes podem se encontrar?','Comment les films peuvent-ils se rencontrer\u202f?'],
  'Add a film':['Añadir una película','Adicionar um filme','Ajouter un film'],
  'Add a second film.':['Añade una segunda película.','Adicione um segundo filme.','Ajoutez un second film.'],
  'Choose by theme':['Elegir por tema','Escolher por tema','Choisir par thème'],Draw:['Trazar','Traçar','Tracer'],
- Play:['Reproducir','Reproduzir','Lecture'],Clear:['Borrar','Limpar','Effacer'],Done:['Listo','Pronto','Terminé'],
+ Play:['Reproducir','Reproduzir','Lire'],Clear:['Borrar','Limpar','Effacer'],Done:['Listo','Pronto','Terminé'],
  Cancel:['Cancelar','Cancelar','Annuler'],End:['Terminar','Encerrar','Terminer'],No:['No','Não','Non'],
  'Yes, clear':['Sí, borrar','Sim, limpar','Oui, effacer'],
- 'Clear every film and connection?':['¿Borrar todas las películas y conexiones?','Limpar todos os filmes e conexões?','Effacer tous les films et tous les liens ?'],
+ 'Clear every film and connection?':['¿Borrar todas las películas y conexiones?','Limpar todos os filmes e conexões?','Effacer tous les films et tous les liens\u202f?'],
  'Press a film to choose it.':['Pulsa una película para elegirla.','Toque em um filme para escolhê-lo.','Appuyez sur un film pour le choisir.'],
  'Draw across the globe.':['Traza una línea sobre el globo.','Trace uma linha sobre o globo.','Tracez une ligne sur le globe.'],
  'Move the globe':['Mover el globo','Mover o globo','Déplacer le globe'],
- 'Draw again':['Trazar de nuevo','Traçar de novo','Tracer à nouveau'],
+ 'Draw again':['Trazar de nuevo','Traçar de novo','Tracer de nouveau'],
  'Your line crossed no films.':['Tu línea no cruzó ninguna película.','Sua linha não cruzou nenhum filme.','Votre ligne n’a croisé aucun film.'],
  'Shared themes':['Temas en común','Temas em comum','Thèmes communs'],
  'Your connection':['Tu conexión','Sua conexão','Votre lien'],
- 'No shared themes listed.':['No hay temas en común registrados.','Não há temas em comum registrados.','Aucun thème commun répertorié.'],
+ 'No shared themes listed.':['No hay temas en común registrados.','Não há temas em comum registrados.','Aucun thème commun indiqué.'],
  'Choose a theme or describe the connection.':['Elige un tema o describe la conexión.','Escolha um tema ou descreva a conexão.','Choisissez un thème ou décrivez le lien.'],
- 'Shorten the connection to 180 characters.':['Reduce la conexión a 180 caracteres.','Reduza a conexão a 180 caracteres.','Limitez le lien à 180 caractères.'],
+ 'Shorten the connection to 180 characters.':['Reduce la conexión a 180 caracteres.','Reduza a conexão a 180 caracteres.','Réduisez le lien à 180 caractères.'],
  'Could not add connection.':['No se pudo añadir la conexión.','Não foi possível adicionar a conexão.','Impossible d’ajouter le lien.'],
  'Say how they meet':['Di cómo se encuentran','Diga como se encontram','Dites comment ils se rencontrent'],
- 'Add and connect in this order':['Añadir y conectar en este orden','Adicionar e conectar nesta ordem','Ajouter et connecter dans cet ordre'],
+ 'Add and connect in this order':['Añadir y conectar en este orden','Adicionar e conectar nesta ordem','Ajouter et relier dans cet ordre'],
  'Choose two different films.':['Elige dos películas distintas.','Escolha dois filmes diferentes.','Choisissez deux films différents.'],
  'Say how they meet.':['Di cómo se encuentran.','Diga como se encontram.','Dites comment ils se rencontrent.'],
- Remove:['Quitar','Remover','Retirer'],'Move up':['Subir','Subir','Monter'],Share:['Compartir','Compartilhar','Partager'],'Link copied':['Enlace copiado','Link copiado','Lien copié'],Pause:['Pausar','Pausar','Pause'],'Could not cite':['No se pudo citar','Não foi possível citar','Impossible de citer'],'Could not save':['No se pudo guardar','Não foi possível salvar','Impossible d’enregistrer'],Credit:['Crédito','Crédito','Crédit'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant'],
- 'Play this theme':['Reproducir este tema','Reproduzir este tema','Lire ce thème'],
+ Remove:['Quitar','Remover','Retirer'],'Move up':['Subir','Subir','Monter'],Share:['Compartir','Compartilhar','Partager'],'Link copied':['Enlace copiado','Link copiado','Lien copié'],Pause:['Pausar','Pausar','Mettre en pause'],'Could not cite':['No se pudo citar','Não foi possível citar','Impossible de citer'],'Could not save':['No se pudo guardar','Não foi possível salvar','Impossible d’enregistrer'],Credit:['Crédito','Crédito','Générique'],Image:['Imagen','Imagem','Image'],'Previous film':['Película anterior','Filme anterior','Film précédent'],'Next film':['Película siguiente','Próximo filme','Film suivant'],
+ 'Play this theme':['Reproducir este tema','Reproduzir este tema','Faire défiler ce thème'],
  'One still from each land, in silence.':['Una imagen de cada tierra, en silencio.','Uma imagem de cada terra, em silêncio.','Une image de chaque terre, en silence.'],
  'A third film can join them.':['Una tercera película puede unirlas.','Um terceiro filme pode uni-los.','Un troisième film peut les relier.'],
- 'Type a title or a filmmaker':['Escribe un título o un cineasta','Digite um título ou um cineasta','Tapez un titre ou un cinéaste'],
- 'Show in a room':['Mostrar en una sala','Mostrar em uma sala','Montrer dans une salle'],
- 'Full screen and silent. One theme follows another until you end it.':['Pantalla completa y sin sonido. Un tema sigue a otro hasta que lo termines.','Tela cheia e sem som. Um tema segue o outro até você encerrar.','Plein écran et sans son. Un thème suit l’autre jusqu’à ce que vous arrêtiez.'],
+ 'Type a title or a filmmaker':['Escribe un título o un cineasta','Digite um título ou um cineasta','Titre ou cinéaste'],
+ 'Show in a room':['Mostrar en una sala','Mostrar em uma sala','Projeter en salle'],
+ 'Full screen and silent. One theme follows another until you end it.':['Pantalla completa y sin sonido. Un tema sigue a otro hasta que lo termines.','Tela cheia e sem som. Um tema segue o outro até você encerrar.','En plein écran, sans son. Les thèmes se succèdent jusqu’à ce que vous y mettiez fin.'],
  'How they meet':['Cómo se encuentran','Como se encontram','Comment ils se rencontrent'],
- 'Press what joins them.':['Pulsa lo que las une.','Toque no que os une.','Appuyez sur ce qui les relie.'],
+ 'Press what joins them.':['Pulsa lo que las une.','Toque no que os une.','Choisissez ce qui les relie.'],
  'Compare the two':['Comparar las dos','Comparar os dois','Comparer les deux'],
  'Find a film between them':['Buscar una película entre las dos','Encontrar um filme entre os dois','Trouver un film entre les deux'],
- 'They share no theme, language, year or affiliation.':['No comparten tema, lengua, año ni afiliación.','Não compartilham tema, língua, ano nem afiliação.','Ils ne partagent ni thème, ni langue, ni année, ni affiliation.'],
+ 'They share no theme, language, year or affiliation.':['No comparten tema, lengua, año ni afiliación.','Não compartilham tema, língua, ano nem afiliação.','Ils n’ont en commun ni thème, ni langue, ni année, ni affiliation.'],
  'Shared theme':['Tema en común','Tema em comum','Thème commun'],
- 'Same affiliation':['La misma afiliación','A mesma afiliação','La même affiliation'],
- 'Same filmmaker':['La misma dirección','A mesma direção','Le même cinéaste'],
+ 'Same affiliation':['La misma afiliación','A mesma afiliação','Même affiliation'],
+ 'Same filmmaker':['La misma dirección','A mesma direção','Même cinéaste'],
  Connected:['Conectadas','Conectados','Reliés'],
  'Saved in this browser':['Guardado en este navegador','Salvo neste navegador','Enregistré dans ce navigateur'],
  'Print the programme':['Imprimir el programa','Imprimir o programa','Imprimer le programme'],
  'Print':['Imprimir','Imprimir','Imprimer'],
- 'Make a class':['Armar una clase','Montar uma aula','Composer un cours'],
+ 'Make a class':['Armar una clase','Montar uma aula','Préparer un cours'],
  'No film that fits was found.':['No se encontró ninguna película que quepa.','Nenhum filme que caiba foi encontrado.','Aucun film de cette durée n’a été trouvé.'],
  'Films it could meet':['Películas que podría encontrar','Filmes que poderia encontrar','Films qu’il pourrait rencontrer'],
- 'Same year':['El mismo año','O mesmo ano','La même année'],Language:['Lengua','Língua','Langue'],
- 'Copy as an MLA filmography':['Copiar como filmografía MLA','Copiar como filmografia MLA','Copier en filmographie MLA'],
+ 'Same year':['El mismo año','O mesmo ano','Même année'],Language:['Lengua','Língua','Langue'],
+ 'Copy as an MLA filmography':['Copiar como filmografía MLA','Copiar como filmografia MLA','Copier la filmographie au format MLA'],
  'Filmography copied':['Filmografía copiada','Filmografia copiada','Filmographie copiée'],
  'Each of these shares a theme with both.':['Cada una comparte un tema con las dos.','Cada um compartilha um tema com os dois.','Chacun partage un thème avec les deux.'],
  'Add between them':['Añadir entre las dos','Adicionar entre os dois','Ajouter entre les deux'],
  Affiliation:['Afiliación','Afiliação','Affiliation'],
- 'No themes recorded.':['Sin temas registrados.','Sem temas registrados.','Aucun thème répertorié.'],
+ 'No themes recorded.':['Sin temas registrados.','Sem temas registrados.','Aucun thème indiqué.'],
  'Request a correction or withdrawal':['Solicitar una corrección o el retiro','Solicitar correção ou retirada','Demander une correction ou un retrait'],
  Title:['Título','Título','Titre'],'Opening line':['Frase inicial','Frase de abertura','Phrase d’ouverture'],Question:['Pregunta','Pergunta','Question'],
- 'Make it yours':['Hazlo tuyo','Torne-o seu','Faites-en le vôtre'],'Back to the Atlas':['Volver al Atlas','Voltar ao Atlas','Retour à l’Atlas'],
- 'Made by a reader. The words are theirs, not the Atlas’s.':['Hecho por un lector. Las palabras son suyas, no del Atlas.','Feito por um leitor. As palavras são dele, não do Atlas.','Composé par un lecteur. Les mots sont les siens, non ceux de l’Atlas.'],
- 'This link could not be read.':['No se pudo leer este enlace.','Não foi possível ler este link.','Ce lien n’a pas pu être lu.'],
+ 'Make it yours':['Hazlo tuyo','Torne-o seu','Reprendre ce programme'],'Back to the Atlas':['Volver al Atlas','Voltar ao Atlas','Retour à l’Atlas'],
+ 'Made by a reader. The words are theirs, not the Atlas’s.':['Hecho por un lector. Las palabras son suyas, no del Atlas.','Feito por um leitor. As palavras são dele, não do Atlas.','Composé par une personne qui consulte l’Atlas. Ces mots sont les siens, pas ceux de l’Atlas.'],
+ 'This link could not be read.':['No se pudo leer este enlace.','Não foi possível ler este link.','Impossible de lire ce lien.'],
  'Assignment link':['Enlace para una tarea','Link para uma tarefa','Lien pour un devoir'],'Question for the class':['Pregunta para la clase','Pergunta para a turma','Question pour la classe'],
  'Write the question first.':['Escribe primero la pregunta.','Escreva primeiro a pergunta.','Écrivez d’abord la question.'],'Copy link':['Copiar el enlace','Copiar o link','Copier le lien'],
  'Your other programmes':['Tus otros programas','Seus outros programas','Vos autres programmes'],'New programme':['Programa nuevo','Novo programa','Nouveau programme'],
  'Your earlier programme is kept, at the foot of this panel.':['Tu programa anterior se conserva al pie de este panel.','Seu programa anterior continua ao pé deste painel.','Votre programme précédent est conservé au bas de ce panneau.'],
- 'Remove this programme?':['¿Quitar este programa?','Remover este programa?','Retirer ce programme ?'],'Yes, remove':['Sí, quitar','Sim, remover','Oui, retirer'],
+ 'Remove this programme?':['¿Quitar este programa?','Remover este programa?','Retirer ce programme\u202f?'],'Yes, remove':['Sí, quitar','Sim, remover','Oui, retirer'],
  'The line runs between the lands the atlas links to each filmmaker. It does not say that either film is about that land, or that the nations are related.':['La línea va entre las tierras que el atlas vincula a cada cineasta. No dice que las películas traten de esas tierras ni que las naciones estén relacionadas.','A linha liga as terras que o atlas associa a cada cineasta. Não diz que os filmes tratem dessas terras nem que as nações sejam relacionadas.','La ligne relie les terres que l’atlas associe à chaque cinéaste. Elle ne dit pas que les films parlent de ces terres, ni que les nations sont apparentées.']
 };
 const t=s=>ui[s]?.[['es','pt','fr'].indexOf(AtlasI18n.get())]||s;
 const tongue=()=>['es','pt','fr'].indexOf(AtlasI18n.get())+1;
 const nouns={filmmaker:['filmmaker|filmmakers','cineasta|cineastas','cineasta|cineastas','cinéaste|cinéastes'],film:['film|films','película|películas','filme|filmes','film|films'],land:['land|lands','tierra|tierras','terra|terras','terre|terres'],
  connection:['connection|connections','conexión|conexiones','conexão|conexões','lien|liens']};
-const plural=(n,word)=>n+' '+nouns[word][tongue()].split('|')[n===1?0:1];
+// Figures and the colon by language: 5,065 and "Source: " in English, 5 065 (a narrow space that does not break) and "Source : " in French.
+const num=(n,bare)=>tongue()===3?n.toLocaleString('en-US').replace(/,/g,'\u202f'):bare?String(n):n.toLocaleString('en-US');
+const colon=()=>tongue()===3?'\u00a0: ':': ';
+const plural=(n,word)=>num(n,true)+' '+nouns[word][tongue()].split('|')[n===1?0:1];
 const lines={
- bare:[f=>`No themes are recorded for ${f}.`,f=>`No hay temas registrados para ${f}.`,f=>`Não há temas registrados para ${f}.`,f=>`Aucun thème n’est enregistré pour ${f}.`],
+ bare:[f=>`No themes are recorded for ${f}.`,f=>`No hay temas registrados para ${f}.`,f=>`Não há temas registrados para ${f}.`,f=>`Aucun thème n’est indiqué pour ${f}.`],
  crossed:[(l,f)=>`Your line crossed at least ${l} and ${f}.`,(l,f)=>`Tu línea cruzó al menos ${l} y ${f}.`,(l,f)=>`Sua linha cruzou pelo menos ${l} e ${f}.`,(l,f)=>`Votre ligne a croisé au moins ${l} et ${f}.`],
  addLine:[n=>n===1?'Add this film':`Add these ${n} films, in the order of your line`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas, en el orden de tu línea`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes, na ordem da sua linha`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films, dans l’ordre de votre ligne`],
  add:[n=>n===1?'Add this film':`Add these ${n} films`,n=>n===1?'Añadir esta película':`Añadir estas ${n} películas`,n=>n===1?'Adicionar este filme':`Adicionar estes ${n} filmes`,n=>n===1?'Ajouter ce film':`Ajouter ces ${n} films`],
@@ -153,15 +159,19 @@ const lines={
  share:[(n,x)=>(n===2?'Both share ':`All ${['','','','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||n} share `)+x+'.',(n,x)=>`Las ${n===2?'dos':n} comparten ${x}.`,(n,x)=>`Os ${n===2?'dois':n} compartilham ${x}.`,(n,x)=>`Les ${n===2?'deux':n} partagent ${x}.`],
  joins:[(f,a,b)=>`${f} joins ${a} and ${b}`,(f,a,b)=>`${f} une ${a} y ${b}`,(f,a,b)=>`${f} une ${a} e ${b}`,(f,a,b)=>`${f} relie ${a} et ${b}`],
  length:[(time,n)=>n?`At least ${time}. No running time is recorded for ${n===1?'one film':n+' films'}.`:time,(time,n)=>n?`Al menos ${time}. No consta la duración de ${n===1?'una película':n+' películas'}.`:time,(time,n)=>n?`Pelo menos ${time}. Não consta a duração de ${n===1?'um filme':n+' filmes'}.`:time,(time,n)=>n?`Au moins ${time}. La durée ${n===1?'d’un film':'de '+n+' films'} n’est pas indiquée.`:time],
- watchable:[(n,of)=>n===of?(of===1?'It can be watched online.':of===2?'Both can be watched online.':`All ${of} can be watched online.`):n?`${n} of ${of} can be watched online.`:'No link to watch is recorded.',(n,of)=>n===of?(of===1?'Se puede ver en línea.':of===2?'Las dos se pueden ver en línea.':`Las ${of} se pueden ver en línea.`):n?`${n} de ${of} se pueden ver en línea.`:'No consta ningún enlace para verlas.',(n,of)=>n===of?(of===1?'Pode ser visto on-line.':of===2?'Os dois podem ser vistos on-line.':`Os ${of} podem ser vistos on-line.`):n?`${n} de ${of} podem ser vistos on-line.`:'Não consta nenhum link para assistir.',(n,of)=>n===of?(of===1?'Visible en ligne.':of===2?'Les deux sont visibles en ligne.':`Les ${of} sont visibles en ligne.`):n?`${n} sur ${of} sont visibles en ligne.`:'Aucun lien de visionnage n’est indiqué.'],
+ watchable:[(n,of)=>n===of?(of===1?'It can be watched online.':of===2?'Both can be watched online.':`All ${of} can be watched online.`):n?`${n} of ${of} can be watched online.`:'No link to watch is recorded.',(n,of)=>n===of?(of===1?'Se puede ver en línea.':of===2?'Las dos se pueden ver en línea.':`Las ${of} se pueden ver en línea.`):n?`${n} de ${of} se pueden ver en línea.`:'No consta ningún enlace para verlas.',(n,of)=>n===of?(of===1?'Pode ser visto on-line.':of===2?'Os dois podem ser vistos on-line.':`Os ${of} podem ser vistos on-line.`):n?`${n} de ${of} podem ser vistos on-line.`:'Não consta nenhum link para assistir.',(n,of)=>n===of?(of===1?'Offert en ligne.':of===2?'Les deux sont offerts en ligne.':`Les ${of} sont offerts en ligne.`):n?`${n} sur ${of} sont offerts en ligne.`:'Aucun lien de visionnement n’est indiqué.'],
  fits:[(n,left)=>`Fits a ${n}-minute class${left?`, with ${left} min left`:''}.`,(n,left)=>`Cabe en una clase de ${n} minutos${left?` y sobran ${left} min`:''}.`,(n,left)=>`Cabe em uma aula de ${n} minutos${left?` e sobram ${left} min`:''}.`,(n,left)=>`Tient dans un cours de ${n} minutes${left?`, avec ${left} min de reste`:''}.`],
- allFilms:[n=>`All ${n} films`,n=>`Las ${n} películas`,n=>`Todos os ${n} filmes`,n=>`Les ${n} films`],
+ allFilms:[n=>`All ${n} films`,n=>`Las ${n} películas`,n=>`Todos os ${n} filmes`,n=>`Les ${num(n)} films`],
+ alsoBy:[()=>'Also by ',()=>'También de ',()=>'Também de ',name=>'Autres films '+(/^[aeiouyàâäéèêëîïôöùûüœ]/i.test(name)?'d’':'de ')],
  skipped:[n=>n===1?'One film in this programme is no longer in the Atlas.':`${n} films in this programme are no longer in the Atlas.`,n=>n===1?'Una película de este programa ya no está en el Atlas.':`${n} películas de este programa ya no están en el Atlas.`,n=>n===1?'Um filme deste programa não está mais no Atlas.':`${n} filmes deste programa não estão mais no Atlas.`,n=>n===1?'Un film de ce programme ne figure plus dans l’Atlas.':`${n} films de ce programme ne figurent plus dans l’Atlas.`],
 };
 const say=(key,...a)=>lines[key][tongue()](...a);
 const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node};
 const url=(key,id)=>'?'+new URLSearchParams({[key]:id});
+const familyWord=group=>tongue()&&ui[group]?t(group):t(AtlasI18n.family(group));   // in French the family Land is not the word for a land
 const word=v=>window.atlasThemeWord?.(v,AtlasI18n.get())||v;   // a theme or a genre in the reader's language (assets/theme-names.js)
+const savedMark=()=>'✓ '+(tongue()===3?'Enregistré':t('Saved'));   // the state of one thing; "Enregistrés" is the page
+const inFacts=line=>line.split(' · ').map(v=>tongue()===3&&/^[\d.]+ min$/.test(v)?v.replace('.',','):word(v)).join(' · ');   // year · minutes · form
 const themeLink=term=>{const a=make('a',word(term));a.href=url('themes',JSON.stringify([term]));return a};
 const safe=s=>{try{const u=new URL(s);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
 function name(node,text){
@@ -525,7 +535,35 @@ void main(){
   return first&&isPaid(first)&&(whole.find(isFree)||whole.find(l=>!isPaid(l)&&site(l)!==site(first)))||first;
  }
  // A label that names only the place ("Tubi") is given the verb: "Watch · Tubi".
- const watchLabel=l=>/^Watch/.test(l.title)?l.title.replace(/^Watch (?:on|at)(?= )|^Watch/,v=>t(v)):/watch|^(Stream|View|Ver|Voir|Rent|Buy|Borrow|License)\b/i.test(l.title)?l.title:t('Watch')+' · '+l.title;
+ // The records write a link's label in English, in a few set forms ("Watch at the NFB", "Rent on Vimeo (sign-in required)"). In
+ // Spanish, Portuguese and French those set words are said in the reader's language, the first form that fits first; the site's
+ // name and any other note stay as recorded. "Voir" is the link to a film; the Watch page is "Regarder".
+ const LABELS=[
+  [/^Watch at (?:the )?NFB\b/,'Ver en el NFB','Ver no NFB','Voir à l’ONF'],
+  [/^Watch at the National Film Board of Canada/,'Ver en el National Film Board of Canada','Ver no National Film Board of Canada','Voir à l’Office national du film du Canada'],
+  [/^Watch (?:(?:on|at) the (?:film)?maker[’']s site|from the filmmaker)/,'Ver en el sitio del cineasta','Ver no site do cineasta','Voir sur le site du ou de la cinéaste'],
+  [/^Watch on the filmmaker[’']s Vimeo/,'Ver en el Vimeo del cineasta','Ver no Vimeo do cineasta','Voir sur le Vimeo du ou de la cinéaste'],
+  [/^Watch (?:full|complete) film (?:on|at|via)(?= )/,'Ver la película completa en','Ver o filme completo em','Voir le film complet sur'],
+  [/^Watch film (?:on|at)(?= )/,'Ver la película en','Ver o filme em','Voir le film sur'],
+  [/^Watch original short (?:on|at)(?= )/,'Ver el cortometraje original en','Ver o curta original em','Voir le court métrage original sur'],
+  [/^Watch full episodes (?:on|at)(?= )/,'Ver los episodios completos en','Ver os episódios completos em','Voir les épisodes complets sur'],
+  [/^Watch the series (?:on|at)(?= )/,'Ver la serie en','Ver a série em','Voir la série sur'],
+  [/^Watch part (\d+) (?:on|at)(?= )/i,'Ver la parte $1 en','Ver a parte $1 em','Voir la partie $1 sur'],
+  [/^Watch episode (\d+) (?:on|at)(?= )/i,'Ver el episodio $1 en','Ver o episódio $1 em','Voir l’épisode $1 sur'],
+  [/^Watch season (\d+) (?:on|at)(?= )/i,'Ver la temporada $1 en','Ver a temporada $1 em','Voir la saison $1 sur'],
+  [/^Watch on(?= )/,'Ver en','Ver no','Voir sur'],[/^(?:Watch|Stream) (?:at|via|from|through)(?= )/,'Ver en','Ver em','Voir sur'],
+  [/^Rent or buy (?:on|at|from)(?= )/,'Alquilar o comprar en','Alugar ou comprar em','Louer ou acheter sur'],[/^Rent (?:on|at|from)(?= )/,'Alquilar en','Alugar em','Louer sur'],
+  [/^Watch full film\b/,'Ver la película completa','Ver o filme completo','Voir le film complet'],[/^Watch film\b/,'Ver la película','Ver o filme','Voir le film'],
+  [/^Watch\b/,'Ver','Assistir','Voir'],[/^Trailer\b/,'Tráiler','Trailer','Bande-annonce'],
+  [/^(.+? (?:en|em|no|sur)) the (?=\p{Lu})/u,'$1 ','$1 ','$1 '],
+  [/\(sign-in required\)$/,'(requiere iniciar sesión)','(requer login)','(connexion requise)'],
+  [/\(subscription required\)$/,'(requiere suscripción)','(requer assinatura)','(abonnement requis)'],[/\(subscription\)$/,'(suscripción)','(assinatura)','(abonnement)'],
+  [/\(paid rental\)$/,'(alquiler de pago)','(aluguel pago)','(location payante)'],
+  [/\(filmmaker upload\)$/,'(subido por el cineasta)','(enviado pelo cineasta)','(mis en ligne par le ou la cinéaste)'],
+  [/\(English subtitles\)$/,'(subtítulos en inglés)','(legendas em inglês)','(sous-titres anglais)'],[/\(Spanish subtitles\)$/,'(subtítulos en español)','(legendas em espanhol)','(sous-titres espagnols)']
+ ];
+ const inWords=label=>{const n=tongue();return n?LABELS.reduce((s,[form,...said])=>s.replace(form,said[n-1]),label):label};
+ const watchLabel=l=>inWords(/watch|^(Stream|View|Ver|Voir|Rent|Buy|Borrow|License)\b/i.test(l.title)?l.title:'Watch · '+l.title);
  // Where the themes were read, when that is not the page the affiliation cites.
  function themeSource(f,meta,source){
   const from=meta.t.length&&(safe(window.ATLAS_THEMES_1103?.films?.[f.film]?.[4])||safe(meta.themeSource));
@@ -833,7 +871,7 @@ void main(){
   select.setAttribute('aria-label',t('Choose by theme'));
   if(!value)select.add(new Option(t('Choose by theme'),''));
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families)){
-   const opt=make('optgroup');opt.label=t(AtlasI18n.family(group));
+   const opt=make('optgroup');opt.label=familyWord(group);
    for(const theme of themes)if(index.byTheme.get(theme)?.some(f=>refs(f).length))opt.append(new Option(word(theme),theme));
    if(opt.children.length)select.append(opt);
   }
@@ -1482,7 +1520,7 @@ void main(){
  article.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchedAt=Date.now();schedule()}});
  article.addEventListener('focusin',()=>{obeyed=false;schedule()});article.addEventListener('focusout',()=>setTimeout(schedule,0));
  function status(){
-  const b=$('.play');b.textContent=t(playing?'Playing':'Paused')+' · '+(films.length?selected+1:0)+' '+t('of')+' '+films.length;
+  const b=$('.play');b.textContent=t(playing?'Playing':'Paused')+' · '+num(films.length?selected+1:0,true)+' '+t('of')+' '+num(films.length,true);
   b.title=t(playing?'Pause':'Play');b.setAttribute('aria-pressed',playing);
   if(playing)b.setAttribute('aria-label',t('Playing'));else b.removeAttribute('aria-label');   // its name does not change at every turn
   $('.player').hidden=films.length<2;
@@ -1498,7 +1536,7 @@ void main(){
   const i=current();if(!i)return;
   const cited=store.activeThread()?.items.includes(i.f.id);
   $('.cite').textContent=(cited?'✓ ':'＋ ')+t(cited?'Cited':'Cite');$('.cite').title=cited?t('Connect'):'';
-  const ribbon=$('.ribbon');ribbon.setAttribute('aria-pressed',!!cited);ribbon.title=cited?t('Cited')+' · '+t('Connect'):t('Cite');ribbon.setAttribute('aria-label',ribbon.title+': '+i.f.title);
+  const ribbon=$('.ribbon');ribbon.setAttribute('aria-pressed',!!cited);ribbon.title=cited?t('Cited')+' · '+t('Connect'):t('Cite');ribbon.setAttribute('aria-label',ribbon.title+colon()+i.f.title);
  }
  function filmURL(f,land){
   const q=new URLSearchParams();q.set('film',f.id);if(land)q.set('land',land);
@@ -1592,7 +1630,7 @@ void main(){
   const from=primary,i=current();primary=i.land;paintStill(i);
   if(reading)glideTo(from,i.land);else if(!initial)fit(primary);
   render();if(!glide)layout();schedule();titleNow();markWall();
-  if(manual)tell(i.f.title+' · '+(selected+1)+' '+t('of')+' '+films.length);
+  if(manual)tell(i.f.title+' · '+num(selected+1,true)+' '+t('of')+' '+num(films.length,true));
   if(!initial){
    params.set('film',i.f.id);
    if(params.has('land')&&primary)params.set('land',primary);else params.delete('land');
@@ -1614,14 +1652,14 @@ void main(){
   $('.theme-source')?.remove();
   if(themesFrom){
    const from=make('span'),site=themesFrom.hostname.replace(/^www\./,'');from.className='theme-source';
-   from.append(t('Source')+': ',external(lookup[site]||site,themesFrom.href));$('.themes').append(from);
+   from.append(t('Source')+colon(),external(lookup[site]||site,themesFrom.href));$('.themes').append(from);
   }
   const a=$('.source a');$('.source').hidden=!source;
   if(source){const domain=source.hostname.replace(/^www\./,'');a.href=source.href;a.textContent=lookup[domain]||domain}
   const facts=$('.facts');facts.hidden=!detail;facts.replaceChildren();
   if(detail){
    const saved=AtlasScreening.load().some(item=>item.fid===f.film);
-   facts.append(button(saved?'✓ '+t('Saved'):'＋ '+t('Save'),()=>{
+   facts.append(button(saved?savedMark():'＋ '+t('Save'),()=>{
     const items=AtlasScreening.load();
     if(items.some(item=>item.fid===f.film)){location.assign('screening.html');return}
     const page=new URL(filmURL(f,land)+'&open=film',base).href;
@@ -1632,10 +1670,10 @@ void main(){
     const said=make('p',t('Languages')+' · ');
     meta.l.forEach((v,n)=>said.append(n?', ':'',link(v,params.get('language')===v?'languages.html#'+slug(v):url('language',v))));facts.append(said);
    }
-   if(meta.row.credit){const {made,rest}=credited(f);facts.append(make('p',t('Credit')+' · '+(made.length+rest.length>1?f.maker+', ':'')+meta.row.credit))}
+   if(meta.row.credit){const {made,rest}=credited(f);facts.append(make('p',t('Credit')+' · '+(made.length+rest.length>1?f.maker+', ':'')+creditWords(meta.row.credit)))}
    if(meta.row.image_credit)facts.append(make('p',t('Image')+' · '+meta.row.image_credit));
-   for(const route of routes)if(route!==watch)facts.append(external(route.title+' ↗︎',route.url));
-   if(safe(meta.creditSource))facts.append(external(t('Credit')+' · '+t('Source')+': '+safe(meta.creditSource).hostname.replace(/^www\./,'')+' ↗︎',meta.creditSource));
+   for(const route of routes)if(route!==watch)facts.append(external(inWords(route.title)+' ↗︎',route.url));
+   if(safe(meta.creditSource))facts.append(external(t('Credit')+' · '+t('Source')+colon()+safe(meta.creditSource).hostname.replace(/^www\./,'')+' ↗︎',meta.creditSource));
    if(filmPage(f))facts.append(link(t('Film page'),filmPage(f)));
    const named=new Set(AtlasCatalogue.recordLandReferences(f.record).map(a=>a.id));
    for(const a of refs(f))if(a.id!==land&&!named.has(a.id))facts.append(link(landName(a.id),landHref(a.id)));
@@ -1672,6 +1710,12 @@ void main(){
   return ([[/executive producer/i,'Executive producer'],[/producer/i,'Producer'],[/writer/i,'Writer'],[/\bstory\b/i,'Story'],[/cinematograph/i,'Cinematography'],
    [/camera|filming|\bvideo\b/i,'Camera'],[/\beditor\b/i,'Editor'],[/assistant director/i,'Assistant director'],[/artist/i,'Artist']].find(([re])=>re.test(w))||[,'Other role'])[1];
  }
+ // The recorded credit in the reader's language: its set words ("Co-director — with …"); a note after the dash stays as it was written.
+ function creditWords(said){
+  const n=tongue(),[base,...more]=String(said).split(' — ');if(!n)return said;
+  const words=t(base),role=m=>m[0].toUpperCase()+m.slice(1);
+  return [role(words),...more.map(m=>ui[role(m)]?t(role(m)):m.replace(/^with (?=\p{Lu})/u,['con ','com ','avec '][n-1]))].join(' — ');
+ }
  // Everyone credited with a film: this credit first, labelled collaborators after the others.
  function team(f){
   shelves();const seen=new Map([[f.record,f]]);
@@ -1693,7 +1737,7 @@ void main(){
   const list=(el,who)=>who.forEach((x,n)=>{const s=person(x);if(n<who.length-1)s.append(',');el.append(n?' ':'',s)});
   line.replaceChildren();list(line,made);line.classList.toggle('many',made.length>2);
   crew.replaceChildren();crew.hidden=!rest.length;
-  if(rest.length){crew.append(t('Also credited')+': ');list(crew,rest)}
+  if(rest.length){crew.append(t('Also credited')+colon());list(crew,rest)}
   return made;
  }
  // The view's own name and, where more than one thing narrows it, all of them: each can be taken off by itself.
@@ -1731,7 +1775,7 @@ void main(){
   if(films.length&&indexHref()&&home!==indexHref())to(t('View index'),indexHref());
   if(view.kind==='land'){
    const from=safe(AtlasCatalogue.landById(view.id)?.groups?.[0]?.features?.[0]?.properties?.url);
-   if(from){const s=make('span',t('Source')+': ');s.append(external(from.hostname.replace(/^www\./,''),from.href));bits.push(s)}
+   if(from){const s=make('span',t('Source')+colon());s.append(external(from.hostname.replace(/^www\./,''),from.href));bits.push(s)}
   }
   facts.append(...bits,...limitButtons(view.limits,navigate));return [...head,title,facts];
  }
@@ -1755,7 +1799,7 @@ void main(){
     at.className='at';head.replaceChildren(all,step(-1,'Previous film'),at,step(1,'Next film'));
    }
   }
-  head.querySelector('.at').textContent=selected+1+' '+t('of')+' '+films.length;
+  head.querySelector('.at').textContent=num(selected+1,true)+' '+t('of')+' '+num(films.length,true);
   markTiles([...strip.children],selected-reelFrom,true,along);
   const on=strip.children[selected-reelFrom],left=on.offsetLeft-strip.offsetLeft;
   if(fresh||left<strip.scrollLeft||left+on.offsetWidth>strip.scrollLeft+strip.clientWidth)
@@ -1769,7 +1813,7 @@ void main(){
   for(const {f:o} of made.slice(0,3)){
    const works=[];for(const other of [...byMaker.get(o.record)||[]].sort(byYear)){const w=workOf(other);if(!shown.has(w)){shown.add(w);works.push(other)}}
    if(!works.length)continue;
-   const title=make('h2',t('Also by')+' '),strip=make('div');title.append(link(o.maker,makerHref(o.record)));strip.className='reel';
+   const title=make('h2',say('alsoBy',o.maker)),strip=make('div');title.append(link(o.maker,makerHref(o.record)));strip.className='reel';
    strip.append(...works.map(w=>tile(link('',filmAlone(w)),w)));box.append(title,strip);box.hidden=false;
   }
  }
@@ -1790,7 +1834,7 @@ void main(){
   // 19 Dec 2026 (John: "the title should be a bit smaller"): 64, 54, 42 or 36 px at rest, by the title's length.
   const tier=f.title.length<12?0:f.title.length<20?1:f.title.length<34?2:3,size=[64,54,42,36][tier];
   $('h1').style.fontSize=size+'px';$('h1').style.setProperty('--film',[84,60,40,32][tier]+'px');fitFilm();
-  const made=people(f);$('.affiliation').textContent=(outside.has(f.record)?t('Collaborator (Non-Indigenous)')+', '+t('works with'):t('Filmmaker affiliation'))+(made.length>1?' · '+f.maker:'');$('.meta').textContent=description.split(' · ').map(word).join(' · ');
+  const made=people(f);$('.affiliation').textContent=(outside.has(f.record)?t('Collaborator (Non-Indigenous)')+', '+t('works with'):t('Filmmaker affiliation'))+(made.length>1?' · '+f.maker:'');$('.meta').textContent=inFacts(description);
   all('.themes a').forEach(a=>a.remove());$('.themes').append(...meta.t.map(v=>{const a=themeLink(v);if(filter.includes(v)){a.href='themes/'+slug(v)+'.html';chosen(a,true,t('Theme page'))}return a}));$('.themes').hidden=!meta.t.length;
   sources(i);
   // An unmapped affiliation belongs to the maker. A separate mapped place
@@ -2007,7 +2051,7 @@ void main(){
     const lands=[...matched].filter(([id])=>named(landName(id))).sort((a,b)=>asTyped(landName(a[0]),landName(b[0]))||nWorks(b[1])-nWorks(a[1])).slice(0,2).map(([id,items])=>[landName(id),t('Land')+' · '+plural(nWorks(allGroups.get(id)||items),'film'),url('land',id),best(items)]);
     rows.unshift(...people,...lands);
    }
-   results.replaceChildren();total.textContent=count?count.toLocaleString()+' '+nouns[{Films:'film',Filmmakers:'filmmaker',Lands:'land'}[searchTab]][tongue()].split('|')[count===1?0:1]:t('No matches');
+   results.replaceChildren();total.textContent=count?(tongue()===3?num(count):count.toLocaleString())+' '+nouns[{Films:'film',Filmmakers:'filmmaker',Lands:'land'}[searchTab]][tongue()].split('|')[count===1?0:1]:t('No matches');
    for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.tab===searchTab);
    let start=0;
    function more(){
@@ -2162,19 +2206,19 @@ void main(){
  }
  // ---- Connect (John, 28 Dec 2026): "draw and theme and thumbnail counterpositioning and a little notes section is all it needs" ----
  Object.assign(ui,{
-  'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistré dans ce navigateur. Vous seul le voyez.'],
+  'Saved in this browser. Only you see these.':['Guardado en este navegador. Solo tú lo ves.','Salvo neste navegador. Só você vê.','Enregistrés dans ce navigateur. Personne d’autre ne les voit.'],
   'Side by side':['Una junto a otra','Lado a lado','Côte à côte'],Swap:['Intercambiar','Trocar de lado','Intervertir'],Notes:['Notas','Notas','Notes'],
-  'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Touchez une terre sur le globe pour ajouter un film.'],
-  'These two share no theme on record.':['Estas dos no comparten ningún tema registrado.','Estes dois não têm nenhum tema registrado em comum.','Ces deux films n’ont aucun thème enregistré en commun.'],
-  'No themes are recorded for either film.':['No hay temas registrados para ninguna de las dos.','Não há temas registrados para nenhum dos dois.','Aucun thème n’est enregistré pour ces deux films.'],
+  'Press a land on the globe to add a film.':['Pulsa una tierra en el globo para añadir una película.','Toque em uma terra no globo para adicionar um filme.','Choisissez une terre sur le globe pour ajouter un film.'],
+  'These two share no theme on record.':['Estas dos no comparten ningún tema registrado.','Estes dois não têm nenhum tema registrado em comum.','Aucun thème en commun n’est indiqué pour ces deux films.'],
+  'No themes are recorded for either film.':['No hay temas registrados para ninguna de las dos.','Não há temas registrados para nenhum dos dois.','Aucun thème n’est indiqué pour ces deux films.'],
   'Include my notes':['Incluir mis notas','Incluir minhas notas','Inclure mes notes'],
-  'Themes in common':['Temas en común','Temas em comum','Thèmes en commun'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Faites glisser pour changer la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
-  'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Faites-la glisser sur une autre pour les intervertir.'],
+  'Themes in common':['Temas en común','Temas em comum','Thèmes communs'],'Panel width':['Ancho del panel','Largura do painel','Largeur du panneau'],'Drag to resize':['Arrastra para cambiar el ancho','Arraste para mudar a largura','Glissez pour modifier la largeur'],'See the stills side by side':['Ver los fotogramas lado a lado','Ver os fotogramas lado a lado','Voir les images côte à côte'],
+  'Drag onto another still to change places.':['Arrástrala sobre otra para cambiarlas de lugar.','Arraste sobre outra para trocar de lugar.','Glissez cette image sur une autre pour les intervertir.'],
   Next:['Siguiente','Próximo','Suivant'],Added:['Añadida','Adicionado','Ajouté'],
-  Undone:['Deshecho','Desfeito','Annulé'],Cleared:['Vaciado','Esvaziado','Vidé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
+  Undone:['Deshecho','Desfeito','Annulé'],Cleared:['Vaciado','Esvaziado','Effacé'],'Could not add':['No se pudo añadir','Não foi possível adicionar','Impossible d’ajouter'],
   'Close Connect':['Cerrar Conectar','Fechar Conectar','Fermer Connecter'],
   'Draw a line':['Trazar una línea','Traçar uma linha','Tracer une ligne'],
-  'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou nommez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
+  'Or name both ends.':['O nombra los dos extremos.','Ou nomeie as duas pontas.','Ou indiquez les deux extrémités.'],From:['Desde','De','De'],To:['Hasta','Até','À'],
   'Draw the line':['Trazar la línea','Traçar a linha','Tracer la ligne']
  });
 
@@ -2271,7 +2315,7 @@ void main(){
   },'keep-clear');
   const marks=()=>{
    const any=!!store.current().items.length,kept=any&&store.saved(store.current().id)&&!store.dirty();
-   save.textContent=kept?'✓ '+t('Saved'):t('Save');save.disabled=!any||kept;clear.disabled=!any;
+   save.textContent=kept?savedMark():t('Save');save.disabled=!any||kept;clear.disabled=!any;
   };
   keepMarks=keepMarks.filter(([el])=>el.isConnected);keepMarks.push([save,marks]);marks();return [save,clear];
  }
@@ -2374,7 +2418,7 @@ void main(){
  // which browsers send to no server; the reader's notes only when asked. Links made before 1 January carry a place in the
  // filmmaker's list of lands instead of the land's id, and the words in ?p= itself; they still open.
  // A shared theme travels as a theme and is said again in the language of whoever opens it.
- const joinCodes=new Map(['Shared theme','Shared themes','Language','Same filmmaker','Same affiliation','Same year'].flatMap(k=>[k,...ui[k]].map(v=>[v,{Shared:'s',Language:'l'}[k.split(' ')[0]]||{filmmaker:'m',affiliation:'a',year:'y'}[k.split(' ')[1]]])));
+ const joinCodes=new Map(['Shared theme','Shared themes','Language','Same filmmaker','Same affiliation','Same year'].flatMap(k=>[k,...ui[k]].map(v=>[v,{Shared:'s',Language:'l'}[k.split(' ')[0]]||{filmmaker:'m',affiliation:'a',year:'y'}[k.split(' ')[1]]])).concat([['Le même cinéaste','m'],['La même affiliation','a'],['La même année','y']]));   // and the French of before 1 Jan 2027
  function joinParts(label){
   const read=words=>{
    const out=[];
@@ -2455,7 +2499,7 @@ void main(){
   ways.append(link(t('Back to the Atlas'),'./'));
   const list=make('ol');list.className='sent';drawer.append(list);
   items.forEach((f,i)=>{
-   const {description,watch}=data(f),id=c.pins[f.id]||refs(f)[0]?.id,li=make('li'),art=link('',filmURL(f,id)),title=make('h3'),by=make('p'),facts=make('p',description.split(' · ').map(word).join(' · '));
+   const {description,watch}=data(f),id=c.pins[f.id]||refs(f)[0]?.id,li=make('li'),art=link('',filmURL(f,id)),title=make('h3'),by=make('p'),facts=make('p',inFacts(description));
    li.dataset.film=f.id;art.className='sent-still';art.setAttribute('aria-label',f.title);thumbnail(art,f);
    title.append(make('small',String(i+1)),' ',link(f.title,filmURL(f,id)));
    const land=id?link('',url('land',id)):'',aside=outside.has(f.record);if(id)name(land,landName(id));
@@ -2563,7 +2607,7 @@ void main(){
    wrap.append(make('span',title),el);form.append(wrap);
   }
   const n=initial?new Set(filmKeys.values()).size:nWorks(films);
-  const submit=make('button',n.toLocaleString('en-US')+' '+nouns.film[tongue()].split('|')[n===1?0:1]+' →');submit.disabled=!n;
+  const submit=make('button',num(n)+' '+nouns.film[tongue()].split('|')[n===1?0:1]+' →');submit.disabled=!n;
   // What the menus do not show (a land, a filmmaker, a year, several themes) is named above the count, with its own ×.
   const rest=view?(view.limits.length?view.limits:[{key:view.kind,v:view.id,name:view.name}]).filter(l=>l.key==='themes'?!one:['land','maker','year'].includes(l.key)):[];
   if(rest.length){const line=make('p');line.className='view-facts';line.append(...limitButtons(rest,apply));form.append(line)}
@@ -2573,11 +2617,11 @@ void main(){
   drawer.append(form);
  }
  function localize(){
-  all('[data-text]').forEach(el=>el.textContent=t(el.dataset.text));
+  all('[data-text]').forEach(el=>el.textContent=t(el.dataset.text));$('.source span').nextSibling.data=colon();
   $('.prev').setAttribute('aria-label',t('Previous film'));$('.next').setAttribute('aria-label',t('Next film'));
   $('.lang select').value=AtlasI18n.get();$('.lang span').textContent=AtlasI18n.get().toUpperCase();
   // The film count, back at the top of the Atlas (John, 19 Dec 2026): the Atlas's one count of films, as on the Index, and a way into it.
-  $('.count').textContent=new Set(filmKeys.values()).size.toLocaleString('en-US')+' '+nouns.film[tongue()].split('|')[1];
+  $('.count').textContent=num(new Set(filmKeys.values()).size)+' '+nouns.film[tongue()].split('|')[1];
   for(const [at,words] of [['.search','Search'],['.lang select','Interface language'],['.menu','Menu'],['.minus','Zoom out'],['.plus','Zoom in']])$('.bar '+at+',.controls '+at).setAttribute('aria-label',t(words));
   lights();southLabel();$('.help').title=t('How the map works');$('.help').setAttribute('aria-label',$('.help').title);
   const families=$('#families');families.replaceChildren();
@@ -2598,7 +2642,7 @@ void main(){
   const choice=(v,on,to)=>{const a=link(word(v)+(on?' ×':''),to);if(on){a.setAttribute('aria-current','true');a.setAttribute('aria-label',t('Remove')+' · '+word(v))}return a};
   // A theme keeps the genre, the land, the language and whatever else is chosen, and a genre keeps the theme, so "Land · Documentary" is two presses.
   for(const [group,themes] of Object.entries(ATLAS_THEMES_1103.families))
-   family(t(AtlasI18n.family(group)),HUES[group]||'',themes.map(v=>{const on=filter.includes(v);return choice(v,on,to(setThemes(choices(),on?filter.filter(x=>x!==v):[v])))}));
+   family(familyWord(group),HUES[group]||'',themes.map(v=>{const on=filter.includes(v);return choice(v,on,to(setThemes(choices(),on?filter.filter(x=>x!==v):[v])))}));
   // Genre (John, 19 Dec 2026): the forms films are filed under; films with no form recorded are in no genre. The form alone is
   // read here: a film's whole record is read when it is opened (27 Dec 2026).
   const forms=[...new Set(index.films.map(f=>editor.globeMetadata(f)?.f).filter(Boolean))].sort();
@@ -2714,7 +2758,7 @@ void main(){
   if(term)pool=pool.filter(f=>filter.every(t=>data(f).meta.t.includes(t)));
   for(const [key,field] of [['language','l'],['form','f'],['length','n']]){
    const val=params.get(key);if(!val)continue;
-   pool=pool.filter(f=>[data(f).meta[field]].flat().includes(val));scope=val;
+   pool=pool.filter(f=>[data(f).meta[field]].flat().includes(val));scope=word(val);
   }
   if(params.has('period')){const y=Number(params.get('period'));pool=pool.filter(f=>+f.year>=y&&+f.year<y+20);scope=String(y)}
   pool=takeYear(pool);

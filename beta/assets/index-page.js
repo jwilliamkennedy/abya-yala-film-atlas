@@ -133,7 +133,7 @@ const narrow=(key,value,label,title,cls='')=>`<a${cls?` class="${cls}"`:''} href
 /* A blank in the record. The atlas does not hold the reason, so none is given. */
 const blank=()=>`<span class="ix-blank">${esc(T('Not recorded'))}</span>`;
 /* A film with no still: its words take the whole row in the list; among the pictures it has the title card of the home page. */
-const titleCard=title=>`<span class="ix-thumb ix-titlecard" aria-hidden="true" data-size="${title.length>70?'s':title.length>31?'m':'l'}"><span>${esc(title)}</span></span>`;
+const titleCard=title=>`<span class="ix-thumb ix-titlecard" aria-hidden="true" translate="no" data-size="${title.length>70?'s':title.length>31?'m':'l'}"><span>${esc(title)}</span></span>`;
 const thumb=f=>f.img?`<img class="ix-thumb" src="${esc(f.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:state.view==='images'?titleCard(f.title):'';
 /* So has a film whose still will not load; in the list its place stays empty, so that no row moves. */
 app.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.classList.contains('ix-thumb'))return;const f=shown[img.closest('.ix-card')?.dataset.i];if(f)img.outerHTML=titleCard(f.title);else img.style.visibility='hidden';},true);
@@ -146,7 +146,7 @@ function titleLink(f){
 }
 const people=f=>f.makers.map(m=>`<a class="ix-asis" href="maker/${esc(makers[m].id)}.html">${esc(makers[m].name)}</a>`).join(', ');
 const yearOf=f=>{if(!f.year)return '';const d=String(Math.floor(f.year/10)*10);return state.year===d?String(f.year):narrow('year',d,String(f.year),d+'s')};
-const tick=f=>choosing?`<label class="ix-tick"><input type="checkbox" data-tick="${esc(f.id)}"${picked.has(f.id)?' checked':''} aria-label="${esc(f.title)}"></label>`:'';
+const tick=f=>choosing?`<label class="ix-tick"><input type="checkbox" data-tick="${esc(f.id)}"${picked.has(f.id)?' checked':''} aria-label="${esc(f.title)}" translate="no"></label>`:'';
 function filmRow(f,i){return `<div class="ix-row${picked.has(f.id)&&choosing?' picked':''}" role="row" aria-rowindex="${i+2}" data-i="${i}">${choosing?`<span class="ix-c" role="cell">${tick(f)}</span>`:''}<span class="ix-film" role="cell">${thumb(f)}${titleLink(f)}</span><span class="ix-m" role="cell">${people(f)||blank()}</span><span class="ix-n yr" role="cell">${yearOf(f)||blank()}</span><span class="ix-n len" role="cell">${mins(f)?mins(f)+' min':blank()}</span><span class="ix-go" aria-hidden="true">→</span></div>`}
 function filmCard(f,i){return `<div class="ix-card${picked.has(f.id)&&choosing?' picked':''}" role="listitem" data-i="${i}">${tick(f)}${thumb(f)}${titleLink(f)}<small class="ix-by">${[people(f),yearOf(f)].filter(Boolean).join(' · ')}</small></div>`}
 /* The affiliation as recorded filters by its land. Where the atlas links several lands, each one named in the affiliation is pressed

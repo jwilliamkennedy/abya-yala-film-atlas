@@ -166,12 +166,12 @@ def page(path, title, desc, body, head_extra=''):
 # each film's title leads to its own page, film/<id>.html (tools/pages/films.py; 27 Dec 2026)
 FILM_PAGE = works.film_pages(P)
 def film_li(fid, e):
-    makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}">{esc(m["name"])}</a>' for m in e['makers'])
-    return f'<li><cite>{esc(e["title"])}</cite>{" (" + str(e["year"]) + ")" if e["year"] else ""} · {makers}</li>'
+    makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}" translate="no">{esc(m["name"])}</a>' for m in e['makers'])
+    return f'<li><cite translate="no">{esc(e["title"])}</cite>{" (" + str(e["year"]) + ")" if e["year"] else ""} · {makers}</li>'
 def facet_film(fid, e):
-    """A film on the Themes and Languages pages: year column, then the title and the filmmakers."""
-    makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}">{esc(m["name"])}</a>' for m in e['makers'])
-    return f'<li><span class="yr">{e["year"] or "—"}</span><span class="ti"><a class="film-link" href="film/{esc(FILM_PAGE.get(fid, fid))}.html"><cite>{esc(e["title"])}</cite></a><span class="by">{makers}</span></span></li>'
+    """A film on the Themes and Languages pages: year column, then the title and the filmmakers (names and titles are not for translating)."""
+    makers = ', '.join(f'<a href="maker/{esc(m["id"])}.html#{esc(fid)}" translate="no">{esc(m["name"])}</a>' for m in e['makers'])
+    return f'<li><span class="yr">{e["year"] or "—"}</span><span class="ti"><a class="film-link" href="film/{esc(FILM_PAGE.get(fid, fid))}.html"><cite translate="no">{esc(e["title"])}</cite></a><span class="by">{makers}</span></span></li>'
 def film_list(fl, at=''):
     """The films in order of year; the first of each decade carries the address its column leads to."""
     out, seen = '', set()

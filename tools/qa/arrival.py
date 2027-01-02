@@ -49,7 +49,7 @@ async def main():
 
         # 1. Away for good, then there again. The plain address, a film's, a programme's.
         for path, size, lang, want in [
-                ('index.html', (1280, 720), 'en', EN), ('index.html', (390, 844), 'en', EN), ('index.html', (1440, 900), 'fr', ['Les données de l’atlas ne sont pas arrivées.', 'Réessayer', 'Index', 'Regarder']),
+                ('index.html', (1280, 720), 'en', EN), ('index.html', (390, 844), 'en', EN), ('index.html', (1440, 900), 'fr', ['Les données de l’atlas n’ont pas pu être chargées.', 'Réessayer', 'Index', 'Regarder']),
                 ('index.html?film=FILM-0247', (1280, 720), 'es', ['Los datos del atlas no han llegado.', 'Intentar de nuevo', 'Índice', 'Ver']),
                 ('index.html?menu=collection&p=r08406b00ed0au0', (390, 844), 'pt', ['Os dados do atlas não chegaram.', 'Tentar de novo', 'Índice', 'Assistir'])]:
             there = [False]

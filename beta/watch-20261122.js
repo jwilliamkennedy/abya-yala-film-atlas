@@ -32,7 +32,7 @@ const namesHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.h
 const FORMS=new Set(data.flatMap(f=>(f.fx||'').split(' · ').slice(0,-1)).concat('Short','Feature'));
 const facts=f=>{const p=(f.fx||'').split(' · ').filter(Boolean),last=p[p.length-1];return last&&!FORMS.has(last)?{form:p.slice(0,-1),langs:last.split(', ')}:{form:p,langs:[]};};
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`;};
-const makersHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html">${esc(m.name)}</a>${m.people?` (${esc(m.people)})`:''}${m.role?` · <span class="credit-role">${esc(m.role)}</span>`:''}`).join(', ');
+const makersHTML=f=>f.makers.map(m=>`<a href="maker/${encodeURIComponent(m.id)}.html" translate="no">${esc(m.name)}</a>${m.people?` (${esc(m.people)})`:''}${m.role?` · <span class="credit-role">${esc(m.role)}</span>`:''}`).join(', ');
 const THEME_VOCAB=W.families||{"Land and Environment":["Land Defense","Water","Extractivism","Environmental Change","More-than-Human Relations","Food Sovereignty"],"Sovereignty and Politics":["Sovereignty and Self-Determination","Resistance Movements","Borders","Displacement and Migration","State Violence and Genocide","Justice, Truth and Reconciliation","MMIWG2S"],"Knowledge and Continuity":["Linguistic Preservation","Memory and Oral History","Elders and Knowledge","Cosmology and Origin Stories","Residential and Boarding Schools","Archives, Museums and Repatriation"],"Lives and Relations":["Kinship","Youth","Women and Gender","LGBTQIA2S","Health and Healing","Urban Indigeneity"],"Expression and Representation":["Music and Performance","Art, Craft and Making","Non-Conformity / Punk Film","Self-Representation and Countering Stereotypes","Collective and Community Media"]},FAMILIES=Object.keys(THEME_VOCAB);
 const params=new URLSearchParams(location.search);
 // The presence of fromGlobe is the navigation intent, even when a camera
@@ -76,7 +76,7 @@ function play(f,{scroll=false,quiet=false,auto=false,walk=false,link:chosen=null
   for(const s of ways.slice(1)){const a=document.createElement('a');a.className='btn';a.href=s.url;a.target='_blank';a.rel='noopener';a.innerHTML=wayInside(s);row.append(a);}}
  outside.hidden=!!embed;frame.hidden=!embed;box.classList.toggle('external-only',!embed);
  const x=facts(f);
- $('#now-title').innerHTML=`<a href="${esc(filmHref(f))}">${esc(f.t)}</a>${f.y?` <a class="yr" href="timeline/${Math.floor(f.y/10)*10}s.html#y${f.y}">${f.y}</a>`:''}`;
+ $('#now-title').innerHTML=`<a href="${esc(filmHref(f))}" translate="no">${esc(f.t)}</a>${f.y?` <a class="yr" href="timeline/${Math.floor(f.y/10)*10}s.html#y${f.y}">${f.y}</a>`:''}`;
  $('#now-by').innerHTML=`<span class="who">${makersHTML(f)}</span>`+[f.min&&`${f.min} min`,...x.form].filter(Boolean).map(v=>`<span class="fact"> · <span>${esc(v)}</span></span>`).join('');
  const list_=(label,items)=>items.length?`<span class="set"><b>${label}</b> ${items.join(', ')}</span>`:'';
  $('#now-in').innerHTML=list_('Themes',(f.th||[]).map(t=>`<a href="themes/${esc(slug(t))}.html">${esc(t)}</a>`))+list_('Languages',x.langs.map(v=>`<a href="languages.html#${esc(slug(v))}">${esc(v)}</a>`));
@@ -175,9 +175,9 @@ function renderQueue(f){const q=$('#queue'),back=inList(f.fid)||list.ids.length>
  if(back)q.dataset.list='1';else delete q.dataset.list;
  $('#queue-h').textContent=back?list.title||'Films in this list':'Related films';$('#list-leave').hidden=!back;
  const whole=items.reduce((n,g)=>n+(g.min||NaN),0);$('#list-n').hidden=!back;$('#list-n').innerHTML=back?`<span>${items.length} film${items.length===1?'':'s'}</span>${whole?` · <span>${whole} min</span>`:''}`:'';
- ol.innerHTML=items.map(g=>{const on=g.fid===f.fid,w=playable(g)?'':A.say(g.links[0]);return `<li class="q-item${on?' now':''}">`
-  +`<button type="button" class="q-pic" data-play="${esc(g.fid)}" tabindex="-1" aria-hidden="true">${picture(g,false)}</button><div class="q-text"><p class="t"><a href="#${esc(g.fid)}" data-play="${esc(g.fid)}"${on?' aria-current="true"':''}>${esc(g.t)}</a>${g.y?`<small>${g.y}</small>`:''}</p>`
-  +`<p class="by">${makersHTML(g)}${back&&w?` · ${esc(w)}`:''}</p></div></li>`;}).join('');
+ ol.innerHTML=items.map(g=>{const on=g.fid===f.fid,w=playable(g)?'':sayHTML(g.links[0]);return `<li class="q-item${on?' now':''}">`
+  +`<button type="button" class="q-pic" data-play="${esc(g.fid)}" tabindex="-1" aria-hidden="true">${picture(g,false)}</button><div class="q-text"><p class="t"><a href="#${esc(g.fid)}" data-play="${esc(g.fid)}" translate="no"${on?' aria-current="true"':''}>${esc(g.t)}</a>${g.y?`<small>${g.y}</small>`:''}</p>`
+  +`<p class="by">${makersHTML(g)}${back&&w?` · ${w}`:''}</p></div></li>`;}).join('');
  watchImages(ol);if(back){const now=ol.querySelector('.now');if(now&&ol.scrollHeight>ol.clientHeight)ol.scrollTop=now.offsetTop-ol.offsetTop-76;}else requestAnimationFrame(fitQueue);}
 /* Back and Forward (19 Dec 2026): the films played in this tab, in order, so a viewer can return to one and come forward again.
    Kept for the tab only (sessionStorage); playing a new film from the middle drops the films that were ahead, as a browser does. */
@@ -236,16 +236,17 @@ const isSaved=fid=>{try{return (window.AtlasScreening?.load()||JSON.parse(localS
 function picture(f,named=true){const l=playable(f),people=named?[...new Set(f.makers.map(m=>m.people).filter(Boolean))].join(', '):'';
  const imgs=[f.img,l&&ytId(l.embed)&&`https://i.ytimg.com/vi/${ytId(l.embed)}/mqdefault.jpg`].filter(Boolean);
  const vim=!imgs.length&&l&&vimeoId(l.embed);
- return `<span class="tile" aria-hidden="true">${THREAD}${people?`<i>${esc(people)}</i>`:''}</span>`
+ return `<span class="tile" aria-hidden="true">${THREAD}${people?`<i translate="no">${esc(people)}</i>`:''}</span>`
   +`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${imgs.length?` src="${esc(imgs[0])}" data-next="${esc(imgs.slice(1).join(' '))}"`:''}${vim?` data-vimeo="${vim}"`:''}>`;}
-const badgeText=(f,on)=>on?'In the player':playable(f)?'Play':A.say(f.links[0]);
+const sayHTML=l=>[A.words(l),A.site(l)].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join(' · ');   // the words and the site apart, so that each is put into the reader's language
+const badgeHTML=(f,on)=>on?'In the player':playable(f)?'Play':sayHTML(f.links[0]);
 function card(f){const on=isSaved(f.fid),now=f.fid===state.now;
- return `<li class="card${now?' now':''}" data-fid="${esc(f.fid)}"><button type="button" class="pic" data-play="${esc(f.fid)}">${picture(f)}<span class="badge${playable(f)?' plays':''}">${esc(badgeText(f,now))}</span> <span class="visually-hidden" translate="no">${esc(f.t)}</span></button>`
+ return `<li class="card${now?' now':''}" data-fid="${esc(f.fid)}"><button type="button" class="pic" data-play="${esc(f.fid)}">${picture(f)}<span class="badge${playable(f)?' plays':''}">${badgeHTML(f,now)}</span> <span class="visually-hidden" translate="no">${esc(f.t)}</span></button>`
   +`<button type="button" class="save" data-card-save aria-pressed="${on}" title="${on?'Saved':'Save'}"><span aria-hidden="true">${on?'✓':'＋'}</span><span class="visually-hidden">Save</span> <span class="visually-hidden" translate="no">${esc(f.t)}</span></button>`
-  +`<div class="meta"><p class="t"><a href="#${esc(f.fid)}" data-play="${esc(f.fid)}"${now?' aria-current="true"':''}>${esc(f.t)}</a>${f.y||f.min?`<small>${[f.y,f.min&&f.min+' min'].filter(Boolean).join(' · ')}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
+  +`<div class="meta"><p class="t"><a href="#${esc(f.fid)}" data-play="${esc(f.fid)}" translate="no"${now?' aria-current="true"':''}>${esc(f.t)}</a>${f.y||f.min?`<small>${[f.y,f.min&&f.min+' min'].filter(Boolean).join(' · ')}</small>`:''}</p><p class="by">${makersHTML(f)}</p></div></li>`;}
 // the film in the player is marked wherever it stands on the shelves
 function paintCard(c){const now=c.dataset.fid===state.now;if(now===c.classList.contains('now'))return;c.classList.toggle('now',now);const f=byFid.get(c.dataset.fid),a=c.querySelector('.t a');
- c.querySelector('.badge').textContent=badgeText(f,now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
+ c.querySelector('.badge').innerHTML=badgeHTML(f,now);if(now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
 // images: the atlas's own image of the film, else the video's own thumbnail; a typographic tile shows until one loads
 document.addEventListener('load',e=>{if(e.target.matches?.('.card img,.q-pic img'))e.target.classList.add('on');},true);
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.card img,.q-pic img'))return;const n=(i.dataset.next||'').split(' ').filter(Boolean);

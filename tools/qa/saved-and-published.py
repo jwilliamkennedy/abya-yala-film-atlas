@@ -17,7 +17,7 @@ for page in (BETA / 'film').glob('FILM-*.html'):
     text = page.read_text(encoding='utf-8')
     people = re.search(r'<ul class="people">(.*?)</ul>', text, re.S)
     if not people: continue
-    roles = [html.unescape(r) for r in re.findall(r'<span class="role">(.*?)</span>', people[1])]
+    roles = [html.unescape(re.sub(r'<[^>]+>', '', r)) for r in re.findall(r'<span class="role">(.*?)</span>(?=<span class="nation"|</li>)', people[1])]
     if not any(led.search(re.sub(r'assistant director', '', r, flags=re.I)) for r in roles):
         undirected[page.stem] = re.search(r'<h1[^>]*>(.*?)</h1>', text, re.S)[1]
 assert len(undirected) > 50, len(undirected)

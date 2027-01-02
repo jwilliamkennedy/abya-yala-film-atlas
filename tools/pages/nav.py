@@ -132,7 +132,7 @@ def main(root):
     root = pathlib.Path(root)
     import hashlib
     ver = lambda name: hashlib.sha1((root / 'assets' / name).read_bytes()).hexdigest()[:8] if (root / 'assets' / name).exists() else '1'
-    V = {k: ver(k) for k in ('site-menu.css', 'site-menu.js', 'ui-20261109.css', 'ui-20261109.js', 'rail-20261121.css', 'rail-20261121.js')}
+    V = {k: ver(k) for k in ('site-menu.css', 'site-menu.js', 'ui-20261109.css', 'ui-20261109.js', 'rail-20261121.css', 'rail-20261121.js', 'theme-names.js')}
     # the interface words by their own hash, so a change of wording reaches every page (it was fixed at v=23)
     I18N = hashlib.sha1((root / 'i18n-20261107.js').read_bytes()).hexdigest()[:8]
     m = re.search(r'"built":"([\d-]+)"', (root / 'data' / 'index-data.js').read_text(encoding='utf-8')[:400])
@@ -153,7 +153,7 @@ def main(root):
                           f'<a class="brand" href="{up}./">{MARK}<span>Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a>')
         new = re.sub(r'<img src="(?:\.\./)*assets/icon-1107\.svg" alt="">', MARK, new)
         new = re.sub(r'<script id="site-nav-js">.*?</script>', '', new, flags=re.S)
-        new = re.sub(r'<link rel="stylesheet" href="(?:\.\./)*assets/site-menu\.css[^"]*"><script defer src="(?:\.\./)*assets/site-menu\.js[^"]*"></script>(?:<script defer src="(?:\.\./)*i18n-20261107\.js[^"]*"></script>)?\n', '', new)
+        new = re.sub(r'<link rel="stylesheet" href="(?:\.\./)*assets/site-menu\.css[^"]*"><script defer src="(?:\.\./)*assets/site-menu\.js[^"]*"></script>(?:<script defer src="(?:\.\./)*assets/theme-names\.js[^"]*"></script>)?(?:<script defer src="(?:\.\./)*i18n-20261107\.js[^"]*"></script>)?\n', '', new)
         new = re.sub(r'<link rel="stylesheet" href="(?:\.\./)*assets/ui-20261109\.css[^"]*"><script defer src="(?:\.\./)*assets/ui-20261109\.js[^"]*"></script>\n', '', new)
         new = re.sub(r'<main.*</main>', lambda m: re.sub(r'(<a [^>]*href="https?://[^"]*"[^>]*>)([^<]*?)</a>',
                      lambda a: a.group(0) if '\u2197' in a.group(2) or not a.group(2).strip() else f'{a.group(1)}{a.group(2)} \u2197</a>', m.group(0)), new, count=1, flags=re.S)
@@ -163,8 +163,10 @@ def main(root):
             new = re.sub(r'<style id="site-nav-css">.*?</style>', lambda m: CSS, new, flags=re.S)
         else:
             new = new.replace('</head>', CSS + '\n</head>', 1)
+        # a film's, a filmmaker's and the Themes pages name themes, forms and lengths: their words in other languages are in assets/theme-names.js
+        words = f'<script defer src="{up}assets/theme-names.js?v={V["theme-names.js"]}"></script>' if rel.parts[0] in ('film', 'maker', 'themes', 'themes.html') else ''
         # shared stylesheets last, after the page's own styles and site-nav-css, so the shared layer wins the cascade
-        new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/site-menu.css?v={V["site-menu.css"]}"><script defer src="{up}assets/site-menu.js?v={V["site-menu.js"]}"></script><script defer src="{up}i18n-20261107.js?v={I18N}"></script>\n</head>', 1)
+        new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/site-menu.css?v={V["site-menu.css"]}"><script defer src="{up}assets/site-menu.js?v={V["site-menu.js"]}"></script>{words}<script defer src="{up}i18n-20261107.js?v={I18N}"></script>\n</head>', 1)
         new = new.replace('</head>', f'<link rel="stylesheet" href="{up}assets/ui-20261109.css?v={V["ui-20261109.css"]}"><script defer src="{up}assets/ui-20261109.js?v={V["ui-20261109.js"]}"></script>\n</head>', 1)
         new = new.replace('</head>', f'{RAIL_EARLY}<link rel="stylesheet" href="{up}assets/rail-20261121.css?v={V["rail-20261121.css"]}"><script defer src="{up}assets/rail-20261121.js?v={V["rail-20261121.js"]}"></script>\n</head>', 1)
         new = re.sub(r'<!--mast-->.*?<!--/mast-->', '', new, flags=re.S)

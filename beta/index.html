@@ -2,11 +2,11 @@
 <html lang="en" data-atlas-entry="globe" data-globe-entry="pending" data-reading-theme="paper">
 <head>
 <meta charset="utf-8">
-<script defer src="ids-data.js?v=261de01d"></script><script defer src="assets/theme-names.js?v=693bdb40"></script>
+<script defer src="ids-data.js?v=261de01d"></script><script defer src="assets/theme-names.js?v=0d2f8446"></script>
 <script src="assets/atlas-route.js?v=e903f74e"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f5f6"><title>Indigenous Cinema Atlas · Films of Abya Yala and Turtle Island</title><meta name="description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island, placed on the lands they name."><meta property="og:title" content="Indigenous Cinema Atlas"><meta property="og:description" content="A map of Indigenous filmmakers and their films across Abya Yala and Turtle Island."><meta property="og:image" content="https://jwilliamkennedy.github.io/abya-yala-film-atlas/beta/assets/og-title-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="atlas-early" content="2-9"><link rel="icon" href="assets/icon-title-card.svg" type="image/svg+xml">
 <script id="rail-early">(function(){var d=document.documentElement,p=null;if(!matchMedia('(min-width:901px)').matches)return;try{p=localStorage.getItem('atlas-rail')}catch(e){}d.setAttribute('data-rail',p||(innerWidth<1440||d.dataset.globeEntry||/[?&]constellate=1/.test(location.search)?'compact':'full'))})()</script>
-<script src="assets/arrival.js?v=f4ef358a" data-has="ATLAS_FLAT" data-drawn="html[data-globe-entry=ready]"></script>
+<script src="assets/arrival.js?v=bc6b8add" data-has="ATLAS_FLAT" data-drawn="html[data-globe-entry=ready]"></script>
 <script>
 // Styles only the native map and the older panels use (27 Dec 2026). There they are read in place; on the home they wait
 // until it has mounted, and then take the same place among the other styles.
@@ -158,16 +158,16 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
 <script defer src="assets/geo-integrity.js?v=afd46c68"></script>
 <script defer src="assets/collection-store.js?v=6d965f16"></script>
 <script defer src="assets/collection-editor.js?v=b1917ac2"></script>
-<script defer src="i18n-20261107.js?v=1035dda2"></script>
+<script defer src="i18n-20261107.js?v=d7b35e51"></script>
 <script defer src="assets/ui-20261109.js?v=f7c6f291"></script>
 <script defer src="assets/site-menu.js?v=ee4a1eea"></script>
-<script defer src="assets/rail-20261121.js?v=5636489d"></script>
+<script defer src="assets/rail-20261121.js?v=8e12afcf"></script>
 <script defer src="assets/screening.js?v=abaff09b"></script>
 <script defer src="assets/counter.js?v=884bc4f6"></script>
 <script defer src="assets/array.js?v=1d5550a9"></script>
 <script defer src="assets/globe-core.js?v=df4395dc"></script>
 <script defer src="assets/search-key.js?v=5b0ad30b"></script>
-<script defer src="assets/home.js?v=b8947c3f"></script>
+<script defer src="assets/home.js?v=cc77bbdf"></script>
 <script defer src="assets/globe.js?v=40b91352"></script>
 <script defer src="assets/guide.js?v=a8da3bf6"></script>
 <script defer src="assets/opening.js?v=15e7fe4f"></script>
@@ -198,6 +198,11 @@ html[data-globe-entry] body.atlas-page>header{box-sizing:border-box}
    <button disabled class="mast-moon" type="button" aria-pressed="false" aria-label="Switch to the night theme" title="Switch to the night theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crescent" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><circle class="disc" cx="12" cy="12" r="8.5"/></svg></button>
    <button disabled class="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h30"/></svg></button>
 </div>
+<script>/* 1 Jan 2027: the stand-in bar is in the reader's language from the first frame, in the words assets/home.js will use. */
+(function(){var l='en',bar=document.getElementById('mast-early');try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('atlas-ui-lang')||'en'}catch(e){}
+ var w={es:['Índice','Ver','Conectar','Acerca de'],pt:['Índice','Assistir','Conectar','Sobre'],fr:['Index','Regarder','Connecter','À propos']}[l];if(!w)return;
+ document.documentElement.lang=l;bar.querySelector('.lang span').textContent=l.toUpperCase();
+ [].forEach.call(bar.querySelectorAll('nav a[data-text]'),function(a,i){a.textContent=w[i]})})()</script>
 <a class="skip" href="#atlas-globe-stage">Skip to globe</a>
 <header><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 4h32v24H0z"/><path style="fill:var(--reading-paper,var(--ui-paper,#f4f5f6));stroke:var(--reading-paper,var(--ui-paper,#f4f5f6));stroke-width:.9" d="M9.2 24.2 19.8 5.9H20.6L22.9 24.2H20L18.4 9.1L9.7 24.2ZM7.4 24.2V23.7H12.7V24.2ZM17.2 24.2V23.7H24.6V24.2ZM12.9 18.6V18.1H20.9V18.6Z"/></svg><span class="brand-title">Indigenous Cinema Atlas<small>Abya Yala and Turtle Island</small></span></a><nav class="primary" aria-label="Explore the atlas"><a href="about.html" class="about-link">About</a><a href="./" class="map-link" aria-current="page">Atlas</a><a href="watch.html" class="watch-link">Watch</a><details class="more-menu"><summary>More</summary><div><a href="languages.html">Languages</a><a href="themes.html">Themes</a><a href="timeline.html">Timeline</a><span class="more-sep"></span><a href="screening.html" data-screen-count>Saved</a><span class="more-sep"></span><a href="corrections.html">Suggest a correction</a></div></details></nav><nav class="atlas-utilities" aria-label="Atlas utilities"><button id="close-menus" hidden title="Close open menus without clearing your selection">Close menus ×</button></nav></header>
 <section id="atlas-globe-stage" tabindex="-1" role="main" aria-label="Cinema globe">

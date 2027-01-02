@@ -8,7 +8,7 @@ usage: from works import group_credits, film_total
   group_credits(items)  items = [(film, record), ...] in record order -> list of groups, each a list of (film, record)
   film_pages(records)   film id -> the id of its page
   film_total(records)   the rail's figure"""
-import re, os, sys, unicodedata
+import re, os, sys, unicodedata, html
 
 def _aliases():
     js = open(os.path.join(os.path.dirname(__file__), '..', '..', 'beta', 'patches-catalog.js'), encoding='utf-8').read()
@@ -41,6 +41,12 @@ def public_credit(c):
     if ' — ' not in c: return c
     role, d = c.split(' — ', 1)
     return role if INTERNAL.search(d) else role + (' ' + d if d.lower().startswith('with ') else ' · ' + d)
+
+def names_html(names, link=None):
+    """A list of names as the pages write it, "A, B and C": each name is kept out of translation, and the "and" stands on its own
+    so that the interface can say it in the reader's language (beta/i18n-20261107.js). link(name) may give a name's own link."""
+    out = [(link and link(n)) or f'<span translate="no">{html.escape(n, quote=True)}</span>' for n in names]
+    return out[0] if len(out) == 1 else ', '.join(out[:-1]) + ' <span>and</span> ' + out[-1]
 
 def film_total(records):
     return len(group_credits([(f, r) for r in records if not is_collab(r) for f in r['films']]))

@@ -50,11 +50,12 @@ FILM_PAGE = works.film_pages(data)   # each film has its own page, film/<id>.htm
 # 27 Dec 2026: what a filmmaker's page names can be pressed. A land opens on the Atlas, a theme or a language on its own page, a co-director on theirs.
 slug = lambda t: search_key(t).replace(' ', '-')
 def land_href(i): return f'../?land={quote(i)}'
+def as_is(v): return f'<span translate="no">{esc(v)}</span>' if v else ''   # a name as recorded: not for translating
 def lands_line(r):
     out = []
     for l in r.get('landRefs') or [{'name': n, 'id': ''} for n in r['lands']]:
         name, kind = re.fullmatch(r'(.*?)( \((?:Land|People|Language)\))?', l['name'], re.S).groups()
-        out.append((f'<a href="{esc(land_href(l["id"]))}">{esc(name)}</a>' if l['id'] else esc(name)) + esc(kind or ''))
+        out.append((f'<a href="{esc(land_href(l["id"]))}" translate="no">{esc(name)}</a>' if l['id'] else as_is(name)) + esc(kind or ''))
     return ', '.join(out)
 def words(s): return {w for w in search_key(s).split() if len(w) > 3 and w not in ('nation', 'nations', 'first', 'people', 'peoples', 'land', 'language', 'tribe', 'indigenous', 'community', 'from', 'filmmaker', 'pueblo', 'pueblos', 'reserve', 'north', 'south', 'east', 'west', 'upper', 'river')}
 def people_html(r):
@@ -77,13 +78,27 @@ for g in works.group_credits([(f, r) for r in data for f in r['films']]):
     people = list({r['id']: r for _, r in g['credits']}.values())
     for f, r in g['credits']: WITH[(r['id'], f['id'])] = [x for x in people if x['id'] != r['id']]
 def role_html(r, f):
-    """The credit, with each co-director's name leading to their page: the names the credit already carries where they stand, any others after it."""
-    role, more = esc(public_credit(f['credit'])), []
-    for x in WITH.get((r['id'], f['id']), []):
-        link = f'<a href="{esc(x["id"])}.html">{esc(x["name"])}</a>' + (f' <span class="ctag">{COLLAB}</span>' if is_collab(x) else '')
-        name = esc(x['name'])
-        if re.search(r'(?<![\w>])' + re.escape(name) + r'(?![\w<])', role): role = re.sub(r'(?<![\w>])' + re.escape(name) + r'(?![\w<])', lambda m: link, role, count=1)
-        else: more.append(link)
+    """The credit, with each co-director's name leading to their page: the names the credit already carries where they stand, any others after it.
+    The role, "with" and "and" each stand alone so the interface can say them in the reader's language; names and a source's own words are left as they are."""
+    base, sep, rest = re.match(r'(.*?)( with | · |$)(.*)', public_credit(f['credit']), re.S).groups()
+    if base in ('Other role', 'Crew') and sep == ' · ' and rest.strip():   # the role itself, as the film's page says it: "Producer", not "Other role · Producer"
+        d = re.sub(r'\s*\(.*', '', rest, flags=re.S).strip(); base, sep, rest = (d[:1].upper() + d[1:], '', '') if d else (base, sep, rest)
+    others, more = WITH.get((r['id'], f['id']), []), []
+    link = lambda x: f'<a href="{esc(x["id"])}.html" translate="no">{esc(x["name"])}</a>' + (f' <span class="ctag">{COLLAB}</span>' if is_collab(x) else '')
+    named = lambda x: r'(?<![\w>])' + re.escape(esc(x['name'])) + r'(?![\w<])'
+    # "with A, B and C": a plain list of names, when the credit writes it just so and no name there is only part of a longer one
+    names = sep == ' with ' and not re.search(r'[;·(]', rest) and [n for n in re.split(r',\s+and\s+|,\s+|\s+and\s+', rest) if n.strip()]
+    if names and (rest != ' and '.join([', '.join(names[:-1]), names[-1]] if len(names) > 1 else names) or any(re.search(named(x), esc(rest)) and x['name'] not in names for x in others)): names = []
+    if names:
+        more = [link(x) for x in others if x['name'] not in names]
+        role = works.names_html(names, lambda n: next((link(x) for x in others if x['name'] == n), None))
+    else:
+        role = esc(rest)
+        for x in others:
+            if re.search(named(x), role): role = re.sub(named(x), lambda m: link(x), role, count=1)
+            else: more.append(link(x))
+        if sep == ' · ': role = f'<span>{role}</span>'
+    role = (f'<span>{esc(base)}</span>' if base else '') + (sep.replace('with', '<span>with</span>') + role if sep else '')
     return ' · '.join(x for x in [role, f'<span>with</span> {", ".join(more)}' if more else ''] if x)
 
 def header(depth):
@@ -119,7 +134,7 @@ for r in data:
     films = sorted(r['films'], key=lambda f: (f['year'] or 9999, sortkey(f['title'])))
     nm = r['name']
     collab = is_collab(r)
-    who = ' · '.join(x for x in [esc('Works with ' + works_with(r)) if collab and works_with(r) else '' if collab else people_html(r), esc(r['country'])] if x)
+    who = ' · '.join(x for x in ['Works with ' + as_is(works_with(r)) if collab and works_with(r) else '' if collab else f'<span translate="no">{people_html(r)}</span>' if r['nation'] else '', esc(r['country'])] if x)
     items = []
     for f in films:
         thumb = f['image'].replace('assets/film-images/', 'assets/film-thumbs/') if f['image'] else ''
@@ -136,10 +151,11 @@ for r in data:
         # Only where to watch stands in the list (28 Dec 2026). The film's own page has its sources, the map, Save and the correction form.
         # one order for a film everywhere (map card, this page, Watch): title and year · role · form, length, language · themes · links
         langs = ', '.join(f'<a href="../languages.html#{esc(slug(l))}">{esc(l)}</a>' for l in f['languageLabels']) if isinstance(f.get('languageLabels'), list) else esc(f['languages'] or '')
-        facts = ' · '.join(x for x in [esc(f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')), esc(f.get('length') or ''), langs] if x)
+        word = lambda v: f'<span>{esc(v)}</span>' if v else ''   # a form or a length: a word of the interface
+        facts = ' · '.join(dict.fromkeys(x for x in [word(f.get('form') or (f['medium'] if f['medium'] and f['medium'] != 'Film' else '')), word(f.get('length') or ''), langs] if x))   # "Short" once, where it is both the form and the length
         role = role_html(r, f)
         themes = ''.join(f'<a href="../themes/{esc(slug(t))}.html">{esc(t)}</a>' for t in f.get('themes') or [])
-        items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft"><a href="../film/{esc(FILM_PAGE[f["id"]])}.html">{esc(f["title"])}</a>{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
+        items.append(f'<li id="{esc(f["id"])}">{img}<div><p class="ft"><a href="../film/{esc(FILM_PAGE[f["id"]])}.html" translate="no">{esc(f["title"])}</a>{f" <small>{esc(str(f["year"]))}</small>" if f["year"] else ""}</p>'
                      f'<p class="fm">{" · ".join(x for x in [role, facts] if x)}</p>{f"<p class=themes>{themes}</p>" if themes else ""}</div>{f'<p class="fl">{"".join(links)}</p>' if links else ""}</li>')
     shown_quote = lambda e: e if e and len(e.split()) >= 4 and not re.search(r'[+]|\w/\w', e) and not INTERNAL.search(e) else ''
     srcs = ''.join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(urlparse(s["url"]).netloc.replace("www.",""))}</a>'
@@ -184,7 +200,7 @@ for r in pages:
 order = sorted(k for k in letters if k != '#') + (['#'] if '#' in letters else [])
 az = ''.join(f'<a href="#L-{k}">{k}</a>' for k in order)
 blocks = ''.join(f'<h2 id="L-{k}">{k}</h2><ul class="dir">' + ''.join(
-    f'<li{" class=is-collaborator" if is_collab(r) else ""} data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"]) + (" collaborator" if is_collab(r) else "")).lower())}"><a href="{esc(r["id"])}.html">{esc(r["name"])}</a><small>{f"<span class=collab>{COLLAB}</span>Works with {esc(works_with(r) or r['country'])}" if is_collab(r) else esc(r["nation"] or r["country"])} · {len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</small></li>'
+    f'<li{" class=is-collaborator" if is_collab(r) else ""} data-q="{esc((r["name"] + " " + r["nation"] + " " + " ".join(r["aliases"]) + (" collaborator" if is_collab(r) else "")).lower())}"><a href="{esc(r["id"])}.html" translate="no">{esc(r["name"])}</a><small>{f"<span class=collab>{COLLAB}</span>Works with {as_is(works_with(r) or r['country'])}" if is_collab(r) else as_is(r["nation"] or r["country"])} · <span>{len(r["films"])} film{"s" if len(r["films"]) != 1 else ""}</span></small></li>'
     for r in letters[k]) + '</ul>' for k in order)
 makers_n = sum(1 for r in pages if not is_collab(r)); collab_n = len(pages) - makers_n
 body = (f'<h1>Filmmakers A–Z</h1><p class="who">{makers_n:,} filmmakers on the public map, each with a permanent page you can cite.'

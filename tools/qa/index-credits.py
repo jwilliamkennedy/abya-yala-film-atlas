@@ -45,7 +45,7 @@ async def main():
             await g.goto(BASE + 'indexes.html' + query); await g.wait_for_selector('.ix-row'); got = (await see())['aside']
             assert got.startswith(said) and bool(got) == bool(said) and got.count('.') <= 1, (query, got); print(query, got)
         await g.close()
-        for lang, a, c in (('es', 'acreditadas a Luna', 'La lengua consta'), ('pt', 'creditados a Luna', 'A língua consta'), ('fr', 'crédités à Luna', 'La langue est indiquée')):
+        for lang, a, c in (('es', 'acreditadas a Luna', 'La lengua consta'), ('pt', 'creditados a Luna', 'A língua consta'), ('fr', 'avec Luna Marán au générique', 'La langue est indiquée')):
             g = await page(f'indexes.html?lang={lang}&q=Luna+Marán'); await g.wait_for_selector('.ix-row'); await g.wait_for_timeout(400); assert a in (await see())['aside'], (lang, await see())
             await g.click('.ix-aside a'); await g.wait_for_timeout(400); assert a.split()[0].capitalize() in (await see())['chosen'], (lang, await see())
             await g.goto(BASE + f'indexes.html?lang={lang}&language=Cree'); await g.wait_for_selector('.ix-row'); await g.wait_for_timeout(400); assert (await see())['aside'].startswith(c), (lang, await see()); await g.close()

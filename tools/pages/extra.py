@@ -87,7 +87,7 @@ const all=$('tl-all');
 /* eight places, made once */
 box.replaceChildren();
 const cards=[];for(let i=0;i<N;i++){const a=document.createElement('a'),img=new Image(),s=document.createElement('span');
-  img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';a.hidden=true;a.append(img,s);box.append(a);cards.push({a,img,s,film:null});}
+  s.translate=false;img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';a.hidden=true;a.append(img,s);box.append(a);cards.push({a,img,s,film:null});}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* the year's own films first; a year with fewer than eight stills borrows from the nearest years */
 /* films that can be watched online come first */
@@ -170,11 +170,11 @@ def decade_bars(up='', here=None):
 def is_collab(x): return str(x.get('entity') or '').lower().startswith('collaborator')
 def who(f, r):
     rs = co.get(f['id'], [r]); named = next((x for x in rs if not is_collab(x) and x['nation']), None)
-    return ', '.join(f'<a href="../maker/{esc(x["id"])}.html">{esc(x["name"])}</a>' + (' <span class="ctag">Collaborator (Non-Indigenous)</span>' if is_collab(x) else '') for x in rs) + (' · ' + esc(named['nation'].split(';')[0]) if named else '')
+    return ', '.join(f'<a href="../maker/{esc(x["id"])}.html" translate="no">{esc(x["name"])}</a>' + (' <span class="ctag">Collaborator (Non-Indigenous)</span>' if is_collab(x) else '') for x in rs) + (' · ' + esc(named['nation'].split(';')[0]) if named else '')
 def row(f, r):
     img = next((x.get('image') for x in [f] if x.get('image')), '')
     placed = any(x.get('lands') for x in co.get(f['id'], [r]))   # on the globe: its still opens the film there
-    return (f'<li{(' data-img="' + esc(img) + '"') if img else ''}{' data-g' if placed else ''}><span class="y">{f["year"]}</span><span><a class="t" href="../film/{esc(FILM_PAGE[f["id"]])}.html">{esc(f["title"])}</a>'
+    return (f'<li{(' data-img="' + esc(img) + '"') if img else ''}{' data-g' if placed else ''}><span class="y">{f["year"]}</span><span><a class="t" href="../film/{esc(FILM_PAGE[f["id"]])}.html" translate="no">{esc(f["title"])}</a>'
             f'<small>{who(f, r)}</small></span>'
             f'<button type="button" class="scr" data-screen data-fid="{esc(f["id"])}" data-rid="{esc(r["id"])}" data-title="{esc(f["title"])}" data-year="{f["year"]}" data-maker="{esc(", ".join(x["name"] for x in co.get(f["id"], [r])))}" data-page="../film/{esc(FILM_PAGE[f["id"]])}.html" data-watch="{esc((f["watch"] or [""])[0])}">＋ Screening list</button></li>')
 BY_YEAR_OVER = 100   # a decade with more films than this folds again by year (John, 7 Dec 2026)
@@ -233,8 +233,8 @@ const ROLE=/^(Directed|Co-directed|Produced|Written) by /i;
 const credit=x=>{const c=typeof C[x.fid]==='string'?C[C[x.fid]]:C[x.fid];return c?c[2]||c[0]:String(x.maker||'')};
 const by=x=>{const name=esc(String(x.maker||'').split(', ')[0]),link=/^DIR-\\d+$/.test(x.rid||'')&&name;
  return credit(x).split('; ').map(v=>{const r=v.match(ROLE)?.[0]||'';const who=v.slice(r.length);let s=esc(who===x.maker?who:who.replaceAll(' and ',', '));if(link)s=s.replace(name,()=>'<a href="maker/'+x.rid+'.html">'+name+'</a>');
-  return (r?'<span>'+r[0].toUpperCase()+r.slice(1).trim()+'</span> ':'')+s.replace(/ \\[(Collaborator [^\\]]*)\\]/g,' <span class="ctag">$1</span>')}).join(' · ')};
-const draw=()=>{const l=S().load();if(l.length)ask();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" id="film-${i}" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch</a>\\u00A0\\u2197\\uFE0E':''}</small></span>
+  return (r?'<span>'+r[0].toUpperCase()+r.slice(1).trim()+'</span> ':'')+'<span translate="no">'+s.replace(/ \\[(Collaborator [^\\]]*)\\]/g,'</span> <span class="ctag">$1</span><span translate="no">')+'</span>'}).join(' · ')};
+const draw=()=>{const l=S().load();if(l.length)ask();$('#empty').hidden=!!l.length;$('#list').innerHTML=l.map((x,i)=>`<li data-i="${i}"><span class="y">${i+1}.</span><span><a class="t" id="film-${i}" href="${esc(at(x).replace(location.href.replace(/[^/]*$/,''),''))}" translate="no">${esc(x.title)}</a><small>${by(x)}${x.year?' · '+esc(x.year):''}${x.watch?' · <a href="'+esc(x.watch)+'" target="_blank" rel="noopener">Watch</a>\\u00A0\\u2197\\uFE0E':''}</small></span>
 <span><button class="mv" data-up="${i}" aria-label="Move up" aria-describedby="film-${i}">↑</button><button class="mv" data-down="${i}" aria-label="Move down" aria-describedby="film-${i}">↓</button><button class="mv" data-rm="${i}" aria-label="Remove" aria-describedby="film-${i}">✕</button></span>
 <textarea data-note="${i}" placeholder="Notes, week, discussion questions…" aria-label="Notes" aria-describedby="film-${i}">${esc(x.note)}</textarea></li>`).join('');};
 /* The list is written again after each press: the keyboard stays with the film moved, or goes to the one after the film taken out. */
@@ -247,7 +247,7 @@ const text=()=>S().load().map((x,i)=>`${i+1}. ${x.title}${x.year?' ('+x.year+')'
 $('#copy').onclick=async()=>{await ask();try{await navigator.clipboard.writeText('Screening list · Indigenous Cinema Atlas\\n\\n'+text());$('#msg').textContent='Copied. Paste it into your syllabus.';}catch(e){$('#msg').textContent='Select the list to copy it.';}};
 $('#csv').onclick=async()=>{await ask();const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['order','title','year','filmmaker','watch','atlas_page','notes','credit'],...S().load().map((x,i)=>[i+1,x.title,x.year,x.maker,x.watch,at(x),x.note,ROLE.test(credit(x))?credit(x):''])];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+rows.map(r=>r.map(q).join(',')).join('\\n')],{type:'text/csv'}));a.download='screening-list.csv';a.click();};
-$('#clear').onclick=()=>{if(S().load().length&&confirm('Clear your screening list?')){S().save([]);draw();$('#empty').focus();}};
+$('#clear').onclick=()=>{if(S().load().length&&confirm((window.AtlasI18n?.text||String)('Clear your screening list?'))){S().save([]);draw();$('#empty').focus();}};
 window.addEventListener('screening-change',()=>{if(!document.activeElement||!document.activeElement.dataset||document.activeElement.dataset.note===undefined)draw();});draw();
 /* Connect: the programmes saved there, in this browser (assets/collection-store.js keeps them). Connect has no address for a saved
    programme, so a press leaves it as the one Connect opens on, in the store's own draft, and follows the link. */

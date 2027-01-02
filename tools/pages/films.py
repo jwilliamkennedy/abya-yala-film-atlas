@@ -46,10 +46,15 @@ def names(rs, most=99):
     n = [r['name'] for r in rs]
     if len(n) > most: return ', '.join(n[:most]) + f' and {len(n) - most} others'
     return ' and '.join([', '.join(n[:-1]), n[-1]]) if len(n) > 1 else n[0]
+def names_html(rs, most=99):
+    """The same list for the page: the names are not for translating, "and" and "and 5 others" are."""
+    n = [r['name'] for r in rs]
+    if len(n) > most: return ', '.join(f'<span translate="no">{esc(v)}</span>' for v in n[:most]) + f' <span>and {len(n) - most} others</span>'
+    return works.names_html(n)
 def row(x, of=None):
-    with_ = [r['name'] for r in x.people.values()] if of is None else [r['name'] for i, r in x.people.items() if i != of]
-    by = (names(list(x.people.values()), 3) if of is None else ('with ' + names([r for i, r in x.people.items() if i != of], 3))) if with_ else ''
-    return f'<li><span>{x.year or ""}</span><span><a href="{x.id}.html" translate="no">{esc(x.main)}</a>{f"<small>{esc(by)}</small>" if by else ""}</span></li>'
+    with_ = [r for i, r in x.people.items() if i != of]
+    by = ('' if of is None else '<span>with</span> ') + names_html(with_, 3) if with_ else ''
+    return f'<li><span>{x.year or ""}</span><span><a href="{x.id}.html" translate="no">{esc(x.main)}</a>{f"<small>{by}</small>" if by else ""}</span></li>'
 
 SHOWN = 10    # a page lists this many of the same people's films, the nearest in years; the filmmaker's own page has them all
 def near(x, others):
@@ -58,29 +63,34 @@ def near(x, others):
 
 def role_of(credit, here):
     """The credit in the fewest words this page needs. Everyone who made the film already stands in the list, so "with …"
-    names only those who have no line of their own; how a source worded the credit stays on the filmmaker's page."""
+    names only those who have no line of their own; how a source worded the credit stays on the filmmaker's page.
+    Gives the role, what a source adds to it, and the names that follow "with"."""
     c = works.public_credit(credit)
     base, dot, d = c.partition(' · ')
     if base in ('Other role', 'Crew') and d:
-        d = re.sub(r'\s*\(.*', '', d); return d[:1].upper() + d[1:]
-    if dot: return c if re.match(r'(made by|created with)\b', d) else base
+        d = re.sub(r'\s*\(.*', '', d); return d[:1].upper() + d[1:], '', ()
+    if dot: return base, d if re.match(r'(made by|created with)\b', d) else '', ()
     base, with_, d = c.partition(' with ')
-    if not with_: return c
+    if not with_: return c, '', ()
     seen = {key(n) for n in here}
     rest = [n for n in re.split(r',\s+and\s+|,\s+|\s+and\s+', re.sub(r'\s*\([^)]*\)|;.*', '', d)) if n.strip() and n != 'others' and key(n) not in seen]
-    return base + (' with ' + ' and '.join([', '.join(rest[:-1]), rest[-1]] if len(rest) > 1 else rest) if rest else '')
+    return base, '', tuple(rest)
+def role_html(role, more, with_):
+    """Each part in its own place, so the role and "with" are read in the reader's language and the names are left alone."""
+    return f'<span>{esc(role)}</span>' + (f' · {esc(more)}' if more else '') + (f' <span>with</span> {works.names_html(with_)}' if with_ else '')
 
 def person(x, r):
     credits = [f['credit'] for f, q in x.g['credits'] if q['id'] == r['id']]
     here = [q['name'] for q in x.people.values()]
-    role = ', '.join(dict.fromkeys(c for c in (role_of(c, here) for c in credits) if c))
+    role = ', '.join(role_html(*c) for c in dict.fromkeys(c for c in (role_of(c, here) for c in credits) if c[0]))
+    as_is = lambda v: f'<span translate="no">{esc(v)}</span>' if v else ''   # a people's name, as recorded
     if works.is_collab(r):
         w = ' · '.join(dict.fromkeys(v.strip() for v in (r.get('nation') or '', r.get('community') or '') if v.strip()))
-        of = COLLAB + (', works with ' + w if w else '')
+        of = COLLAB + (', works with ' + as_is(w) if w else '')
     else:
-        of = (r['nation'] or '') + (' (ancestral affiliation unverified)' if r.get('unverified') else '')
-    return (f'<li><a href="../maker/{esc(r["id"])}.html" translate="no">{esc(r["name"])}</a>' + (f' <span class="role">{esc(role)}</span>' if role else '')
-            + (f'<span class="nation">{esc(of)}</span>' if of else '') + '</li>')
+        of = as_is(r['nation']) + (' (ancestral affiliation unverified)' if r.get('unverified') else '')
+    return (f'<li><a href="../maker/{esc(r["id"])}.html" translate="no">{esc(r["name"])}</a>' + (f' <span class="role">{role}</span>' if role else '')
+            + (f'<span class="nation">{of}</span>' if of else '') + '</li>')
 
 def write(name, text):
     p = os.path.join(DIR, name)
@@ -149,7 +159,8 @@ def make(x):
                 + (f'<a href="{esc(corrections(x.title + ": themes", "film’s details"))}">Question a theme</a>' if themes else '') + f'</p><script defer src="../assets/screening.js"></script>')
     # what a shared link shows
     head = f'{x.title}{f" ({x.year})" if x.year else ""} · Indigenous Cinema Atlas'
-    desc = (f'By {names(people, 3)}' + (f' ({people[0]["nation"]})' if len(people) == 1 and people[0]['nation'] and not works.is_collab(people[0]) else '') + '. '
+    lead = 'With' if all(re.match(r'(other role|crew)\b', f['credit'] or '', re.I) for f, _ in g['credits']) else 'By'   # a producer alone did not make the film "by" themself
+    desc = (f'{lead} {names(people, 3)}' + (f' ({people[0]["nation"]})' if len(people) == 1 and people[0]['nation'] and not works.is_collab(people[0]) else '') + '. '
             + ''.join(v + '. ' for v in (', '.join(v for v in (form, length) if v), ', '.join(langs)) if v) + 'A film on the Indigenous Cinema Atlas.')
     own = image.startswith('assets/film-images/')
     ld = {'@context': 'https://schema.org', '@type': 'Movie', 'name': x.title, 'url': url, 'dateCreated': str(x.year) if x.year else None,
